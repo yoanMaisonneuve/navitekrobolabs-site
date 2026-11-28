@@ -56,7 +56,12 @@ const classe = (v: string) => ({ confirmée: 'ok', réfutée: 'non', 'en cours':
 		<h1 class="p-titre">Pourquoi ce réseau&nbsp;? Combien de couches, combien de paramètres</h1>
 		<p class="p-chapeau">
 			Le cerveau de N0.1 est un réseau de neurones de 2 couches de 256 neurones. Nous l'avions choisi sans étude. Yoan a demandé de le
-			justifier, comme un chercheur&nbsp;: voici ce que nous avons testé, ce que nous avons trouvé, et ce qui tourne encore.
+			justifier, comme un chercheur&nbsp;: voici ce que nous avons testé, ce que nous avons trouvé, et notre verdict.
+		</p>
+		<p class="rr-verdict">
+			<b>Le verdict, 28 novembre&nbsp;:</b> pour apprendre de zéro avec notre récompense d'aujourd'hui, <b>4 couches de 256</b>&nbsp;: elles
+			apprennent à marcher en un tiers de temps de calcul de moins que notre réseau, sans rien perdre au banc (<a href="#n1">section 11</a>).
+			Pour reprendre nos lignées d'avant, notre 2 × 256 suffit (<a href="#b3">section 10</a>).
 		</p>
 	</header>
 
@@ -389,6 +394,10 @@ const classe = (v: string) => ({ confirmée: 'ok', réfutée: 'non', 'en cours':
 			16&nbsp;h). La règle, écrite avant&nbsp;: le meilleur réseau est celui qui apprend à marcher (suivre la commande à 8 dixièmes) en le
 			moins de temps de calcul, sans perdre plus de 1 cm/s au banc contre le nôtre.
 		</p>
+		<figure class="rr-fig">
+			<Fragment set:html={G.n1_suivi} />
+			<figcaption>Le suivi de la commande en apprenant (la vitesse du robot sur la vitesse demandée), la médiane des six graines&nbsp;; le trait pointillé&nbsp;: 8 sur 10, la règle de Yoan portée sur la marche.</figcaption>
+		</figure>
 		<div class="rr-tab">
 			<table>
 				<thead><tr><th>Forme</th><th class="rr-n">Marche après</th><th class="rr-n">Banc 28</th></tr></thead>
@@ -485,6 +494,15 @@ const classe = (v: string) => ({ confirmée: 'ok', réfutée: 'non', 'en cours':
 </script>
 
 <style>
+	.rr-verdict {
+		margin: 1rem 0 0;
+		padding: 0.8rem 1rem;
+		border-left: 3px solid var(--c-accent);
+		border-radius: 0 12px 12px 0;
+		background: var(--c-card);
+		font-size: 1rem;
+		line-height: 1.55;
+	}
 	.lh {
 		display: flex;
 		flex-wrap: wrap;
