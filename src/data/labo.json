@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-28 18:26",
+ "ecrit": "2026-11-28 18:28",
  "record": {
   "vitesse": 52.2,
   "commande": 50.0,
@@ -137,21 +137,49 @@
    "debout": 27
   }
  ],
- "cahiers": 197,
+ "cahiers": 198,
  "debut": "2026-10-06",
  "fin": "2026-11-28",
- "hypotheses": 1412,
+ "hypotheses": 1419,
  "verdicts": {
   "partielle": 113,
   "réfutée": 719,
   "confirmée": 470,
   "à revoir": 65,
-  "en attente": 45
+  "en attente": 52
  },
- "erreurs": 131,
+ "erreurs": 132,
  "apprentissages": 1371,
  "pas_simulation": 37932000000,
  "en_cours": [
+  {
+   "id": "R-248",
+   "date": "2026-11-28",
+   "titre": "La recette du record se répète-t-elle, et un autre réseau ou plus d'apprentissage la font-ils aller plus vite ?",
+   "attente": [
+    {
+     "code": "H1301",
+     "enonce": "La recette du record se répète : au moins 2 des 6 graines neuves de J1 (la réplique de C2) ont une vitesse tenue la plus haute (v★, 20 debout ou plus) de 45 cm/s ou plus.",
+     "credence": 0.5
+    },
+    {
+     "code": "H1302",
+     "enonce": "Le bruit de C2 est celui de la recette : la médiane des v★ de J1 est entre 41,5 et 47,5 cm/s (celle de C2, 44,5, à 3 près).",
+     "credence": 0.5
+    },
+    {
+     "code": "H1303",
+     "enonce": "Le réseau 512-256-128 va plus vite dans la recette du record : J3 − J1, au moins +2 cm/s de v★ en médiane des six paires.",
+     "credence": 0.3
+    },
+    {
+     "code": "H1304",
+     "enonce": "4 × 256 ne perd rien dans la recette du record : J2 − J1, au moins −1 cm/s de v★ en médiane des six paires.",
+     "credence": 0.5
+    }
+   ],
+   "n_attente": 7
+  },
   {
    "id": "R-247",
    "date": "2026-11-28",
@@ -193,24 +221,6 @@
     {
      "code": "H799",
      "enonce": "L24a2 va toujours trop vite à 10 cm/s (1,15 fois ou plus ; L24a : 1,26) : l'excès de vitesse vient de la bascule payée, pas du critique.",
-     "credence": 0.6
-    }
-   ],
-   "n_attente": 2
-  },
-  {
-   "id": "R-204",
-   "date": "2026-11-18",
-   "titre": "Des pieds moins larges aident-ils la marche et la course, et les vrais pieds tiennent-ils les marches apprises ?",
-   "attente": [
-    {
-     "code": "H796",
-     "enonce": "(écrite à 07:33 : l'entraîneur sauve désormais le critique avec la politique) L32a, la même étape que L31b (35 mm, 40 M depuis L31a), le critique de L31a repris et le gel ordinaire (10 itérations), tient autant que L31b : à 3 départs près sur 30, à 10 et à 20 cm/s.",
-     "credence": 0.6
-    },
-    {
-     "code": "H797",
-     "enonce": "Pendant l'apprentissage, la durée moyenne des épisodes de L32a ne creuse pas au départ : 4,5 s ou plus à 5 M (L29a, le critique neuf : 2,8 s ; L30a, le réchauffement : 4,9 s).",
      "credence": 0.6
     }
    ],
@@ -279,6 +289,14 @@
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-248",
+   "date": "2026-11-28",
+   "titre": "La recette du record se répète-t-elle, et un autre réseau ou plus d'apprentissage la font-ils aller plus vite ?",
+   "verdicts": {
+    "en attente": 7
+   }
+  },
   {
    "id": "R-247",
    "date": "2026-11-28",
