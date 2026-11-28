@@ -1,14 +1,14 @@
 {
- "ecrit": "2026-11-28 16:22",
+ "ecrit": "2026-11-28 18:16",
  "record": {
-  "vitesse": 39.11,
-  "commande": 36.0,
-  "debout": 30,
-  "course": "R245-Z3-150203",
+  "vitesse": 52.2,
+  "commande": 50.0,
+  "debout": 27,
+  "course": "R246-C2-150204",
   "date": "2026-11-28",
-  "froude": 0.0715,
-  "kmh_humain": 2.86,
-  "tailles_par_s": 1.04
+  "froude": 0.1274,
+  "kmh_humain": 3.82,
+  "tailles_par_s": 1.39
  },
  "objectif": {
   "vitesse": 60.0,
@@ -120,15 +120,21 @@
   },
   {
    "date": "2026-11-28",
-   "vitesse": 37.43,
+   "vitesse": 48.9,
    "course": "R245-Z3-150202",
    "debout": 30
   },
   {
    "date": "2026-11-28",
-   "vitesse": 39.11,
-   "course": "R245-Z3-150203",
-   "debout": 30
+   "vitesse": 51.27,
+   "course": "R246-C2-150202",
+   "debout": 25
+  },
+  {
+   "date": "2026-11-28",
+   "vitesse": 52.2,
+   "course": "R246-C2-150204",
+   "debout": 27
   }
  ],
  "cahiers": 197,
@@ -137,14 +143,14 @@
  "hypotheses": 1412,
  "verdicts": {
   "partielle": 113,
-  "réfutée": 717,
-  "confirmée": 461,
+  "réfutée": 719,
+  "confirmée": 470,
   "à revoir": 65,
-  "en attente": 56
+  "en attente": 45
  },
  "erreurs": 131,
- "apprentissages": 1350,
- "pas_simulation": 36852000000,
+ "apprentissages": 1370,
+ "pas_simulation": 37872000000,
  "en_cours": [
   {
    "id": "R-247",
@@ -175,70 +181,59 @@
    "n_attente": 5
   },
   {
-   "id": "R-246",
-   "date": "2026-11-28",
-   "titre": "Une course de référence fait-elle courir N0.1 à 42 cm/s, né de zéro ?",
+   "id": "R-205",
+   "date": "2026-11-18",
+   "titre": "Tomber en avant, le pied près du sol, le tronc jamais vers l'arrière, les coudes libres : la marche y gagne-t-elle ?",
    "attente": [
     {
-     "code": "H1284",
-     "enonce": "Avec la course de référence, au moins 3 graines sur 6 de C1 tiennent 42 cm/s commandés : au moins 20 robots debout, à 38 cm/s ou plus.",
-     "credence": 0.4
-    },
-    {
-     "code": "H1285",
-     "enonce": "La course de référence va plus vite que la marche de référence : à 42 cm/s commandés, C1 au moins 3 cm/s plus vite que C0 en médiane des paires.",
+     "code": "H798",
+     "enonce": "(écrite le 19.11 à 07:35, après R-204 § 7.5 : le critique neuf abîme une marche reprise) L24a2, L24a refait avec le critique réchauffé 60 itérations, garde la marche lente : 20 départs sur 30 ou plus à 5 cm/s (L24a : 7 ; L21d : 28).",
      "credence": 0.45
     },
     {
-     "code": "H1286",
-     "enonce": "Elle vole : au banc à 42 cm/s, les robots de C1 passent au moins 10 % du temps sans aucun pied au sol (médiane des graines) ; ceux de C0, moins de 3 %.",
-     "credence": 0.35
-    },
-    {
-     "code": "H1287",
-     "enonce": "Un record de N0.1 (4,8 V) : une graine de C1 ou de C2 au-delà de 34,19 cm/s avec 20 debout, à une commande jugée.",
-     "credence": 0.35
+     "code": "H799",
+     "enonce": "L24a2 va toujours trop vite à 10 cm/s (1,15 fois ou plus ; L24a : 1,26) : l'excès de vitesse vient de la bascule payée, pas du critique.",
+     "credence": 0.6
     }
    ],
-   "n_attente": 5
+   "n_attente": 2
+  },
+  {
+   "id": "R-204",
+   "date": "2026-11-18",
+   "titre": "Des pieds moins larges aident-ils la marche et la course, et les vrais pieds tiennent-ils les marches apprises ?",
+   "attente": [
+    {
+     "code": "H796",
+     "enonce": "(écrite à 07:33 : l'entraîneur sauve désormais le critique avec la politique) L32a, la même étape que L31b (35 mm, 40 M depuis L31a), le critique de L31a repris et le gel ordinaire (10 itérations), tient autant que L31b : à 3 départs près sur 30, à 10 et à 20 cm/s.",
+     "credence": 0.6
+    },
+    {
+     "code": "H797",
+     "enonce": "Pendant l'apprentissage, la durée moyenne des épisodes de L32a ne creuse pas au départ : 4,5 s ou plus à 5 M (L29a, le critique neuf : 2,8 s ; L30a, le réchauffement : 4,9 s).",
+     "credence": 0.6
+    }
+   ],
+   "n_attente": 2
+  }
+ ],
+ "derniers": [
+  {
+   "id": "R-246",
+   "date": "2026-11-28",
+   "titre": "Une course de référence fait-elle courir N0.1 à 42 cm/s, né de zéro ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 1
+   }
   },
   {
    "id": "R-245",
    "date": "2026-11-28",
    "titre": "Payer l'apprentissage plutôt que la tenue fait-il naître la marche, et plus vite ?",
-   "attente": [
-    {
-     "code": "H1280",
-     "enonce": "Demandé plus, le coureur né de zéro suit : la commande la plus haute de Z3 (la commande qui suit, jusqu'à 60 cm/s) atteint au moins 0,36 m/s en médiane, en 60 M de pas.",
-     "credence": 0.5
-    },
-    {
-     "code": "H1281",
-     "enonce": "À 36 cm/s commandés, au moins 20 robots debout dans au moins 4 graines sur 6 de Z3, à 32 cm/s ou plus en médiane de ces graines.",
-     "credence": 0.4
-    },
-    {
-     "code": "H1282",
-     "enonce": "Un record de N0.1 (4,8 V) : une graine de Z3 au-delà de 34,19 cm/s avec 20 debout, à une commande jugée.",
-     "credence": 0.25
-    },
-    {
-     "code": "H1283",
-     "enonce": "La règle de Pareto sur la marche : le suivi (la vitesse sur la commande) atteint 0,8 en moins de 10 M de pas, en médiane des graines de Z3.",
-     "credence": 0.5
-    }
-   ],
-   "n_attente": 6
-  }
- ],
- "derniers": [
-  {
-   "id": "R-245",
-   "date": "2026-11-28",
-   "titre": "Payer l'apprentissage plutôt que la tenue fait-il naître la marche, et plus vite ?",
    "verdicts": {
-    "confirmée": 3,
-    "réfutée": 2
+    "confirmée": 8,
+    "réfutée": 3
    }
   },
   {
@@ -280,15 +275,6 @@
     "réfutée": 11,
     "à revoir": 3
    }
-  },
-  {
-   "id": "R-237",
-   "date": "2026-11-26",
-   "titre": "N0.1 boite-t-il ? Il se penche toujours à gauche",
-   "verdicts": {
-    "confirmée": 6,
-    "réfutée": 6
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
@@ -306,7 +292,8 @@
    "date": "2026-11-28",
    "titre": "Une course de référence fait-elle courir N0.1 à 42 cm/s, né de zéro ?",
    "verdicts": {
-    "en attente": 5
+    "confirmée": 4,
+    "réfutée": 1
    }
   },
   {
@@ -314,9 +301,8 @@
    "date": "2026-11-28",
    "titre": "Payer l'apprentissage plutôt que la tenue fait-il naître la marche, et plus vite ?",
    "verdicts": {
-    "confirmée": 3,
-    "réfutée": 2,
-    "en attente": 6
+    "confirmée": 8,
+    "réfutée": 3
    }
   },
   {
