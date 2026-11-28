@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-28 16:14",
+ "ecrit": "2026-11-28 16:22",
  "record": {
   "vitesse": 39.11,
   "commande": 36.0,
@@ -131,21 +131,49 @@
    "debout": 30
   }
  ],
- "cahiers": 196,
+ "cahiers": 197,
  "debut": "2026-10-06",
  "fin": "2026-11-28",
- "hypotheses": 1407,
+ "hypotheses": 1412,
  "verdicts": {
   "partielle": 113,
   "réfutée": 717,
   "confirmée": 461,
   "à revoir": 65,
-  "en attente": 51
+  "en attente": 56
  },
  "erreurs": 131,
- "apprentissages": 1348,
- "pas_simulation": 36772000000,
+ "apprentissages": 1350,
+ "pas_simulation": 36852000000,
  "en_cours": [
+  {
+   "id": "R-247",
+   "date": "2026-11-28",
+   "titre": "Le meilleur réseau dans la recette du record bat-il 39,11 cm/s, et un apprentissage plus long monte-t-il vers 60 cm/s ?",
+   "attente": [
+    {
+     "code": "H1296",
+     "enonce": "Dans la recette du record, 4 × 256 atteint le suivi 0,8 en au moins 20 % de pas de moins que 2 × 256 (médiane des graines 150207 à 150212).",
+     "credence": 0.5
+    },
+    {
+     "code": "H1297",
+     "enonce": "4 × 256 ne perd rien au banc dans la recette du record : à 36 cm/s commandés, au plus 0,5 cm/s sous 2 × 256 en médiane des paires (ou au-dessus).",
+     "credence": 0.5
+    },
+    {
+     "code": "H1298",
+     "enonce": "512-256-128 va plus vite au banc que 2 × 256 dans la recette du record : au moins +1 cm/s à 36 cm/s commandés, en médiane des paires.",
+     "credence": 0.35
+    },
+    {
+     "code": "H1299",
+     "enonce": "Un nouveau record de N0.1 (4,8 V) parmi les 18 courses de Z4 et Z5 : au-delà de 39,11 cm/s avec au moins 20 robots debout, à une commande jugée.",
+     "credence": 0.35
+    }
+   ],
+   "n_attente": 5
+  },
   {
    "id": "R-246",
    "date": "2026-11-28",
@@ -201,24 +229,6 @@
     }
    ],
    "n_attente": 6
-  },
-  {
-   "id": "R-205",
-   "date": "2026-11-18",
-   "titre": "Tomber en avant, le pied près du sol, le tronc jamais vers l'arrière, les coudes libres : la marche y gagne-t-elle ?",
-   "attente": [
-    {
-     "code": "H798",
-     "enonce": "(écrite le 19.11 à 07:35, après R-204 § 7.5 : le critique neuf abîme une marche reprise) L24a2, L24a refait avec le critique réchauffé 60 itérations, garde la marche lente : 20 départs sur 30 ou plus à 5 cm/s (L24a : 7 ; L21d : 28).",
-     "credence": 0.45
-    },
-    {
-     "code": "H799",
-     "enonce": "L24a2 va toujours trop vite à 10 cm/s (1,15 fois ou plus ; L24a : 1,26) : l'excès de vitesse vient de la bascule payée, pas du critique.",
-     "credence": 0.6
-    }
-   ],
-   "n_attente": 2
   }
  ],
  "derniers": [
@@ -283,6 +293,14 @@
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-247",
+   "date": "2026-11-28",
+   "titre": "Le meilleur réseau dans la recette du record bat-il 39,11 cm/s, et un apprentissage plus long monte-t-il vers 60 cm/s ?",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
   {
    "id": "R-246",
    "date": "2026-11-28",
