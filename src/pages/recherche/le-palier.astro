@@ -1,0 +1,404 @@
+---
+/**
+ * « Le palier de 32 cm/s, et ce qui l'a débloqué » (Yoan, 28.11.2026 21:31 : « c'est quoi qui nous a débloqués ? On doit le noter : ça
+ * faisait des jours qu'on tournait autour de 32 cm/s. Ça doit être clairement expliqué comme un gros palier débloqué par la recherche, sur
+ * le site »). Écrit depuis les cahiers (dyad : R-245 § 4 et § 5.1, R-246 § 4, R-248 § 3) et les bancs : la puissance et la foulée des deux
+ * records lues dans leurs bilans (L76-chasse-150150, banc-fin-26-28-ref, à 27 cm/s ; R248-J3-512-256-128-150210, banc-course-42-60, à
+ * 60 cm/s), les pas d'apprentissage par jour comptés dans la file. Le graphique : navitek-recherche/graphique_palier.py (dérivé de
+ * historique-vitesse.json). La carte prêtée est décrite sans rien qui identifie son propriétaire.
+ * La lecture à voix haute : public/recherche/le-palier-lecture.mp3 (loops/outils/voix/lecture_haute.py, la voix Sylvie).
+ */
+import Base from '../../layouts/Base.astro';
+import '../../styles/pages.css';
+import G from '../../data/palier-graphiques.json';
+
+const etapes = [
+	{
+		h: '8 h 08',
+		t: 'Payer l’avance, pas la tenue',
+		qui: 'l’idée de Yoan · R-245',
+		avant: 'La récompense payait le robot de rester debout. Il apprenait d’abord à ne pas tomber, et un robot immobile touchait sa paie.',
+		apres: 'Tout ce qui n’est pas la vitesse est payé au prorata de l’avance : immobile, un robot ne touche plus rien. Et une première chute ne coûte rien ; seule la chute qui se répète coûte.',
+		preuve: 'Parti de zéro, il apprend à marcher dans les six graines sur six, en 20 millions de pas (cinq minutes et demie chacune) : 27,6 cm/s à 28 cm/s demandés. Le témoin, avec l’ancienne récompense, reste immobile (0,1 cm/s), comme 200 millions de pas la veille.',
+	},
+	{
+		h: '10 h 27',
+		t: 'Leur demander plus',
+		qui: 'R-245, Z3',
+		avant: 'On demandait au plus 30 cm/s, et notre banc jugeait à 28, 32 et 36.',
+		apres: 'La commande suit le robot : de 30 cm/s, elle monte jusqu’à 60 à mesure qu’il la tient.',
+		preuve: '39,1 cm/s à 36 demandés, les 30 robots debout : le premier record du jour, à 11 h 47. Sur douze graines, toutes tiennent 36. Un banc plus haut trouve 48,9 cm/s, les 30 debout : ils savaient aller plus vite que ce qu’on leur demandait.',
+	},
+	{
+		h: '14 h 46',
+		t: 'Une course à imiter, à quatre pas par seconde',
+		qui: 'l’idée de Yoan · R-246',
+		avant: 'Le robot imitait une marche humaine. Notre record faisait 2,5 pas par seconde.',
+		apres: 'Il imite une course humaine (deux courses de la base de mouvements de Carnegie Mellon) ramenée à sa taille et à ses servos : quatre pas par seconde, à toutes les vitesses.',
+		preuve: 'À 42 cm/s demandés, 6,9 cm/s de plus que la marche à imiter, en médiane de six paires de graines. Puis 52,2 cm/s. Les robots ont pris le tempo, quatre pas par seconde ; pas le vol : aucun pied ne quitte encore le sol.',
+	},
+	{
+		h: '18 h 31',
+		t: 'Répéter, puis apprendre plus longtemps',
+		qui: 'R-248',
+		avant: 'Un record d’une seule graine ne fait pas une loi.',
+		apres: 'Six graines neuves de la même recette ; trois formes de réseau ; et les six courses de l’après-midi reprises pour 40 millions de pas de plus.',
+		preuve: 'La recette se répète : 46,1 cm/s en médiane, les six à 29 ou 30 robots debout. Le réseau ne change presque rien en médiane. Apprendre plus longtemps, si : +5,3 cm/s en médiane. La meilleure des dix-huit graines : 56,3 cm/s, les 30 robots debout.',
+	},
+];
+const compare = [
+	{ q: 'Vitesse tenue (cm/s)', a: '34,2', b: '56,3' },
+	{ q: 'Robots debout, sur 30', a: '26', b: '30' },
+	{ q: 'Pas par seconde', a: '2,5', b: '4,0' },
+	{ q: 'Longueur du pas', a: '13,1 cm', b: '14,5 cm' },
+	{ q: 'Puissance électrique', a: '12,0 W', b: '11,9 W' },
+	{ q: 'Travail mécanique des servos', a: '2,09 W', b: '2,09 W' },
+	{ q: 'Coût du transport', a: '6,5', b: '3,9' },
+];
+// La typographie française : une espace insécable avant « : », « ; », « ? », « ! » (jamais une ligne qui commence par l'un d'eux).
+const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
+---
+
+<Base
+	title="Le palier de 32 cm/s — Navitek Robolabs"
+	description="Pendant sept jours, N0.1 a plafonné entre 28 et 34 cm/s. Le 28 novembre, il est passé à 56,3 cm/s. Ce qui l'a débloqué : quatre idées de recherche, chacune testée contre un témoin."
+	current="recherche"
+>
+	<header class="p-tete">
+		<p class="p-sur">Recherche · 28 novembre 2026 · le palier débloqué</p>
+		<h1 class="p-titre">Le palier de 32&nbsp;cm/s, et ce qui l’a débloqué</h1>
+		<p class="p-chapeau">
+			Du 21 au 27 novembre, N0.1 plafonnait entre 28 et 34&nbsp;cm/s, malgré deux semaines de programmes d’apprentissage. Le 28,
+			en une journée, il est passé à <strong>56,3&nbsp;cm/s, les 30 robots debout</strong>&nbsp;: 94&nbsp;% de notre objectif de 60.
+			Aucune pièce n’a changé, aucun moteur plus fort&nbsp;: les mêmes dix-sept servos SG90, sur les mêmes quatre piles. Ce sont
+			quatre idées de recherche, chacune testée contre un témoin. Les voici, dans l’ordre où elles sont venues.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">environ 4 min</span>
+		<audio id="lh-audio" src="/recherche/le-palier-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<figure class="pl-fig">
+		<Fragment set:html={G.par_jour} />
+		<figcaption>
+			Chaque barre&nbsp;: la meilleure vitesse tenue ce jour-là, 20 robots debout ou plus sur 30, à 4,8&nbsp;V, jugée à la physique
+			fine. Les records de la journée du 28, dans l’ordre&nbsp;: 39,1, puis 48,9, 52,2, 54,0 et 56,3&nbsp;cm/s.
+		</figcaption>
+	</figure>
+
+	<section class="p-section">
+		<p class="p-code">La réponse en bref</p>
+		<ol class="pl-bref">
+			<li><b>Ce n’étaient pas les moteurs.</b> Le record de 56,3&nbsp;cm/s dépense la même puissance que celui de 34,2&nbsp;; il va 65&nbsp;% plus vite.</li>
+			<li><b>C’était ce qu’on payait</b>&nbsp;: la récompense payait la tenue, il fallait payer l’avance.</li>
+			<li><b>Et ce qu’on montrait</b>&nbsp;: une marche à 2,5 pas par seconde&nbsp;; une course à quatre pas par seconde a montré le tempo.</li>
+			<li><b>Puis demander plus, et laisser apprendre plus longtemps</b>&nbsp;: les robots savaient aller plus vite que ce que notre banc leur demandait.</li>
+			<li><b>Les deux cartes graphiques n’ont pas débloqué le palier&nbsp;: elles ont accéléré les réponses.</b> Quatre idées, chacune testée sur six à douze graines, en une journée.</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Les quatre déblocages, le 28 novembre</p>
+		<ol class="pl-etapes">
+			{etapes.map((e, k) => (
+				<li class="pl-etape">
+					<p class="pl-quand"><span class="pl-num">{k + 1}</span>{e.h} · {e.qui}</p>
+					<h2 class="pl-t">{e.t}</h2>
+					<p><b>Avant&nbsp;:</b> {fr(e.avant)}</p>
+					<p><b>Le changement&nbsp;:</b> {fr(e.apres)}</p>
+					<p class="pl-preuve"><b>La preuve&nbsp;:</b> {fr(e.preuve)}</p>
+				</li>
+			))}
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Ce que nous croyions, et ce qui était vrai</p>
+		<p>
+			Nous pensions que les SG90 plafonnaient&nbsp;: quand on laissait monter la cadence, le pas raccourcissait d’autant, et vers
+			29&nbsp;cm/s, un servo de jambe restait à sa limite plus de neuf dixièmes du temps (R-217). Mesuré le 28 novembre, les deux records
+			côte à côte&nbsp;:
+		</p>
+		<div class="pl-tab">
+			<table>
+				<thead><tr><th></th><th class="pl-n pl-h">Le record du 25&nbsp;nov.</th><th class="pl-n pl-h">Le record du 28&nbsp;nov.</th></tr></thead>
+				<tbody>
+					{compare.map((x) => <tr><td>{x.q}</td><td class="pl-n">{x.a}</td><td class="pl-n pl-neuf">{x.b}</td></tr>)}
+				</tbody>
+			</table>
+		</div>
+		<p>
+			<b>La même puissance, 65&nbsp;% plus vite.</b> Le mur n’était pas dans les moteurs&nbsp;: il était dans ce que nous payions
+			(la tenue) et dans ce que nous montrions (une marche lente). Les servos compteront plus tard, peut-être vers 60&nbsp;cm/s&nbsp;;
+			pas à 34.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Et les deux cartes graphiques&nbsp;?</p>
+		<p>
+			Depuis le 28 novembre à 13&nbsp;h&nbsp;32, une RTX&nbsp;5070&nbsp;Ti prêtée par un proche apprend avec notre tour, sur une seule liste de
+			tâches. Ce jour-là, 6,7 milliards de pas d’apprentissage, dont 2,4 sur la carte prêtée&nbsp;; la veille, 4,9 sur la tour seule. C’est
+			elle qui a appris le record de 52,2&nbsp;cm/s. Elle n’a pas changé ce que le robot apprend&nbsp;: elle a raccourci le temps entre
+			une idée et sa preuve. <a href="/recherche/plusieurs-cartes">Notre méthode à deux cartes</a>.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Ce qui reste</p>
+		<ul class="pl-reste">
+			<li><b>60&nbsp;cm/s</b>&nbsp;: il manque 3,7&nbsp;cm/s.</li>
+			<li><b>Le vol</b>&nbsp;: aucun robot ne quitte encore le sol. C’est une marche très rapide, pas encore une course.</li>
+			<li><b>Le robot imprimé</b>&nbsp;: tout ceci est simulé, avec les vrais couples des SG90.</li>
+		</ul>
+		<p class="pl-liens">
+			<a href="/films">Les films</a> · <a href="/these/">la thèse, § 5.10</a> · <a href="/recherche/reseau">Pourquoi ce réseau&nbsp;?</a> · <a href="/recherche">les cahiers de recherche</a>
+		</p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Reprendre la lecture';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	/* Le graphique (graphique_palier.py) : dessiné à 380 de large, la colonne d'un téléphone ; plafonné à 480 px. Le 28 novembre en
+	   orange, comme N0.1 sur la courbe des records ; le palier en gris plus soutenu. */
+	.pl-fig {
+		margin: 0.4rem 0 1.4rem;
+		--rg-nous: #d9622b;
+		--rg-gris: #a7a7a7;
+		--rg-palier: #6f6f6f;
+	}
+	@media (prefers-color-scheme: dark) {
+		.pl-fig {
+			--rg-nous: #f07a3e;
+			--rg-gris: #6b6b6b;
+			--rg-palier: #a3a3a3;
+		}
+	}
+	.pl-fig :global(svg) {
+		display: block;
+		width: 100%;
+		max-width: 480px;
+		height: auto;
+		margin: 0 auto;
+		overflow: visible;
+		font-family: var(--sans);
+		font-size: 13px;
+	}
+	.pl-fig figcaption {
+		max-width: 480px;
+		margin: 0.55rem auto 0;
+		font-size: 0.86rem;
+		line-height: 1.5;
+		color: var(--c-muted);
+	}
+	.pl-fig :global(.rg-txt) {
+		fill: var(--c-ink);
+	}
+	.pl-fig :global(.rg-fort) {
+		font-weight: 700;
+		font-size: 15px;
+	}
+	.pl-fig :global(.rg-c-nous) {
+		fill: var(--rg-nous);
+	}
+	.pl-fig :global(.rg-grad) {
+		fill: var(--c-muted);
+		font-size: 12.5px;
+		font-variant-numeric: tabular-nums;
+	}
+	.pl-fig :global(.rg-grille) {
+		stroke: var(--c-rule);
+		stroke-width: 1;
+	}
+	.pl-fig :global(.rg-axe) {
+		stroke: var(--c-muted);
+		stroke-width: 1;
+		fill: none;
+	}
+	.pl-fig :global(.rg-seuil) {
+		stroke: var(--rg-nous);
+		stroke-width: 1.2;
+		stroke-dasharray: 4 4;
+	}
+	.pl-fig :global(.rg-barre) {
+		fill: var(--rg-gris);
+	}
+	.pl-fig :global(.rg-barre-palier) {
+		fill: var(--rg-palier);
+	}
+	.pl-fig :global(.rg-barre-nous) {
+		fill: var(--rg-nous);
+	}
+	.pl-bref,
+	.pl-etapes,
+	.pl-reste {
+		display: grid;
+		gap: 0.7rem;
+		padding-left: 1.3em;
+		margin: 0;
+	}
+	.pl-bref li::marker {
+		color: var(--c-accent);
+		font-weight: 700;
+	}
+	.pl-etapes {
+		list-style: none;
+		padding-left: 0;
+		gap: 1rem;
+	}
+	.pl-etape {
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		padding: 0.9rem 1rem 1rem;
+		display: grid;
+		gap: 0.45rem;
+	}
+	.pl-etape p {
+		margin: 0;
+	}
+	.pl-quand {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		font: 600 0.85rem var(--sans);
+		color: var(--c-muted);
+	}
+	.pl-num {
+		display: inline-grid;
+		place-items: center;
+		width: 1.7rem;
+		height: 1.7rem;
+		border-radius: 50%;
+		background: var(--c-accent);
+		color: var(--c-paper);
+		font-size: 0.9rem;
+		letter-spacing: 0;
+	}
+	.pl-t {
+		margin: 0;
+		font-size: 1.25rem;
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+	.pl-preuve {
+		border-left: 3px solid var(--c-accent);
+		padding-left: 0.7rem;
+	}
+	.pl-tab {
+		overflow-x: auto;
+		margin: 0.6rem 0 0.8rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 12px;
+		background: var(--c-card);
+	}
+	.pl-tab table {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: 0.95rem;
+	}
+	.pl-tab th,
+	.pl-tab td {
+		text-align: left;
+		vertical-align: top;
+		padding: 8px 12px;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.pl-tab tr:last-child td {
+		border-bottom: 0;
+	}
+	.pl-tab th {
+		font: 600 0.75rem var(--sans);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.pl-n {
+		text-align: right !important;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.pl-neuf {
+		font-weight: 700;
+		color: var(--c-accent);
+	}
+	.pl-tab th.pl-h {
+		white-space: normal;
+		width: 27%;
+	}
+	.pl-liens {
+		margin-top: 0.9rem;
+		color: var(--c-muted);
+	}
+</style>
