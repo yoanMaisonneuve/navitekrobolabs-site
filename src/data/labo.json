@@ -1,14 +1,14 @@
 {
- "ecrit": "2026-11-28 22:19",
+ "ecrit": "2026-11-29 01:53",
  "record": {
-  "vitesse": 57.85,
-  "commande": 80.0,
-  "debout": 23,
-  "course": "R248-J2-256x4-150207",
-  "date": "2026-11-28",
-  "froude": 0.1565,
-  "kmh_humain": 4.23,
-  "tailles_par_s": 1.54
+  "vitesse": 59.9,
+  "commande": 70.0,
+  "debout": 24,
+  "course": "R249-K2-J3-512-256-128-150210",
+  "date": "2026-11-29",
+  "froude": 0.1678,
+  "kmh_humain": 4.38,
+  "tailles_par_s": 1.6
  },
  "objectif": {
   "vitesse": 60.0,
@@ -141,50 +141,56 @@
    "vitesse": 57.85,
    "course": "R248-J2-256x4-150207",
    "debout": 23
+  },
+  {
+   "date": "2026-11-29",
+   "vitesse": 59.9,
+   "course": "R249-K2-J3-512-256-128-150210",
+   "debout": 24
   }
  ],
- "cahiers": 199,
+ "cahiers": 200,
  "debut": "2026-10-06",
- "fin": "2026-11-28",
- "hypotheses": 1429,
+ "fin": "2026-11-29",
+ "hypotheses": 1434,
  "verdicts": {
   "partielle": 113,
-  "réfutée": 722,
-  "confirmée": 478,
+  "réfutée": 725,
+  "confirmée": 481,
   "à revoir": 65,
-  "en attente": 51
+  "en attente": 50
  },
  "erreurs": 132,
- "apprentissages": 1414,
- "pas_simulation": 39932000000,
+ "apprentissages": 1458,
+ "pas_simulation": 42372000000,
  "en_cours": [
   {
-   "id": "R-249",
-   "date": "2026-11-28",
-   "titre": "Demander plus que 60 cm/s fait-il aller N0.1 plus vite, avec les bras débloqués et un apprentissage plus long ?",
+   "id": "R-250",
+   "date": "2026-11-29",
+   "titre": "La lignée passe-t-elle 60 cm/s, et lui demander vraiment plus aide-t-il ?",
    "attente": [
     {
-     "code": "H1312",
-     "enonce": "Demander plus que 60 cm/s (la course de référence prolongée jusqu'à 90, la commande qui suit le robot) fait aller plus vite : K1 − K0, au moins +2 cm/s de v★ en médiane des six paires.",
-     "credence": 0.4
-    },
-    {
-     "code": "H1313",
-     "enonce": "La commande monte au-delà de 60 : la commande la plus haute de K1 finit à 0,70 m/s ou plus en médiane des six graines.",
+     "code": "H1318",
+     "enonce": "La lignée paie encore : les six meilleures politiques reprises 80 M de pas (le seuil de la commande qui suit à 0,85) battent leurs mères d'au moins +1,5 cm/s de v★ en médiane.",
      "credence": 0.5
     },
     {
-     "code": "H1314",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) parmi les 15 courses de R-249 : au-delà de 56,32 cm/s avec au moins 20 robots debout, à une commande jugée.",
-     "credence": 0.55
+     "code": "H1319",
+     "enonce": "Demander vraiment plus fait monter la commande : avec le seuil à 0,75, la commande la plus haute finit à 0,66 m/s ou plus en médiane des six reprises.",
+     "credence": 0.5
     },
     {
-     "code": "H1315",
-     "enonce": "L'objectif : une course de R-249 tient 60 cm/s ou plus, avec au moins 20 robots debout, à une commande jugée.",
-     "credence": 0.2
+     "code": "H1320",
+     "enonce": "Et ça fait aller plus vite : le seuil à 0,75 contre 0,85 (la même mère), au moins +1 cm/s de v★ en médiane des six paires.",
+     "credence": 0.35
+    },
+    {
+     "code": "H1321",
+     "enonce": "L'objectif : une course de R-250 tient 60 cm/s ou plus, avec au moins 20 robots debout, à une commande jugée.",
+     "credence": 0.5
     }
    ],
-   "n_attente": 6
+   "n_attente": 5
   },
   {
    "id": "R-247",
@@ -235,6 +241,15 @@
  ],
  "derniers": [
   {
+   "id": "R-249",
+   "date": "2026-11-28",
+   "titre": "Demander plus que 60 cm/s fait-il aller N0.1 plus vite, avec les bras débloqués et un apprentissage plus long ?",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 3
+   }
+  },
+  {
    "id": "R-248",
    "date": "2026-11-28",
    "titre": "La recette du record se répète-t-elle, et un autre réseau ou plus d'apprentissage la font-ils aller plus vite ?",
@@ -279,26 +294,25 @@
     "réfutée": 14,
     "partielle": 1
    }
-  },
-  {
-   "id": "R-240",
-   "date": "2026-11-26",
-   "titre": "N0.2 : un tibia allongé, la cheville plus basse, fait-il marcher plus vite ?",
-   "verdicts": {
-    "réfutée": 18,
-    "partielle": 2,
-    "confirmée": 2
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
   {
+   "id": "R-250",
+   "date": "2026-11-29",
+   "titre": "La lignée passe-t-elle 60 cm/s, et lui demander vraiment plus aide-t-il ?",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
+  {
    "id": "R-249",
    "date": "2026-11-28",
    "titre": "Demander plus que 60 cm/s fait-il aller N0.1 plus vite, avec les bras débloqués et un apprentissage plus long ?",
    "verdicts": {
-    "en attente": 6
+    "réfutée": 3,
+    "confirmée": 3
    }
   },
   {
