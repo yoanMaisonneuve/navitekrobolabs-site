@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-29 10:04",
+ "ecrit": "2026-11-29 11:18",
  "record": {
   "vitesse": 63.18,
   "commande": 100.0,
@@ -173,45 +173,73 @@
    "debout": 29
   }
  ],
- "cahiers": 208,
+ "cahiers": 210,
  "debut": "2026-10-06",
  "fin": "2026-11-29",
- "hypotheses": 1472,
+ "hypotheses": 1481,
  "verdicts": {
   "partielle": 114,
-  "réfutée": 743,
-  "confirmée": 500,
+  "réfutée": 747,
+  "confirmée": 501,
   "à revoir": 65,
-  "en attente": 50
+  "en attente": 54
  },
  "erreurs": 135,
- "apprentissages": 1531,
- "pas_simulation": 47492000000,
+ "apprentissages": 1549,
+ "pas_simulation": 48212000000,
  "en_cours": [
   {
-   "id": "R-259",
+   "id": "R-261",
    "date": "2026-11-29",
-   "titre": "Les huit robots : l'écart des hanches (N0.3), l'épaule couchée (N0.4), la cheville inversée (N0.5), et les trois ensemble (N0.6)",
+   "titre": "N0.5 perd-il par sa forme, ou parce qu'il imite des angles faits pour N0.1 ? L'imitation moitié moins forte",
    "attente": [
     {
-     "code": "H1356",
-     "enonce": "La cheville inversée (N0.5) aide : la moyenne de v★ des douze courses avec, moins celle des douze sans, au moins +1 cm/s.",
+     "code": "H1366",
+     "enonce": "L'imitation moitié moins forte réduit le déficit de N0.5 : (N0.5 − N0.1) à 1,5, moins (N0.5 − N0.1) à 3, au moins +3 cm/s (moyennes de trois graines, au banc 50 à 80).",
+     "credence": 0.4
+    },
+    {
+     "code": "H1367",
+     "enonce": "À l'imitation 1,5, N0.5 va aussi vite que N0.1 : N0.5 − N0.1, au moins −1 cm/s (moyennes de trois graines).",
+     "credence": 0.25
+    },
+    {
+     "code": "H1368",
+     "enonce": "Pour N0.1, l'imitation moitié moins forte ne change presque rien : N0.1 à 1,5 − N0.1 à 3, entre −2 et +2 cm/s (moyennes de trois graines).",
+     "credence": 0.5
+    },
+    {
+     "code": "H1369",
+     "enonce": "Toujours pas de vol : 0 % du temps sans pied au sol (la mesure du banc) dans les six courses, à toutes les commandes.",
+     "credence": 0.8
+    }
+   ],
+   "n_attente": 4
+  },
+  {
+   "id": "R-260",
+   "date": "2026-11-29",
+   "titre": "Le plafond de 62-63 cm/s tient-il à une lignée ou à la recette ? La seule lignée qui gagne encore, et six lignées neuves",
+   "attente": [
+    {
+     "code": "H1361",
+     "enonce": "La lignée M-K2J3 gagne encore : la fille − sa mère (au banc 80 à 110), au moins +0,5 cm/s de v★ en médiane des trois.",
+     "credence": 0.4
+    },
+    {
+     "code": "H1362",
+     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-260 au-delà de 63,18 cm/s avec 20 robots debout ou plus.",
      "credence": 0.35
     },
     {
-     "code": "H1357",
-     "enonce": "Les hanches écartées de 10 % (N0.3) aident : l'effet principal sur v★ au moins +1 cm/s.",
-     "credence": 0.2
+     "code": "H1363",
+     "enonce": "Nées de zéro avec la recette entière, en 40 M de pas : la v★ médiane des six lignées neuves, au moins 55 cm/s (au banc 60 à 90).",
+     "credence": 0.35
     },
     {
-     "code": "H1358",
-     "enonce": "L'épaule plus haute (N0.4) aide : l'effet principal sur v★ au moins +1 cm/s.",
+     "code": "H1364",
+     "enonce": "La meilleure des six lignées neuves, au moins 58 cm/s.",
      "credence": 0.3
-    },
-    {
-     "code": "H1359",
-     "enonce": "N0.6 (les trois) bat N0.1 : la moyenne de v★ de ses trois graines moins celle de N0.1, au moins +2 cm/s.",
-     "credence": 0.25
     }
    ],
    "n_attente": 5
@@ -243,27 +271,18 @@
     }
    ],
    "n_attente": 5
-  },
-  {
-   "id": "R-205",
-   "date": "2026-11-18",
-   "titre": "Tomber en avant, le pied près du sol, le tronc jamais vers l'arrière, les coudes libres : la marche y gagne-t-elle ?",
-   "attente": [
-    {
-     "code": "H798",
-     "enonce": "(écrite le 19.11 à 07:35, après R-204 § 7.5 : le critique neuf abîme une marche reprise) L24a2, L24a refait avec le critique réchauffé 60 itérations, garde la marche lente : 20 départs sur 30 ou plus à 5 cm/s (L24a : 7 ; L21d : 28).",
-     "credence": 0.45
-    },
-    {
-     "code": "H799",
-     "enonce": "L24a2 va toujours trop vite à 10 cm/s (1,15 fois ou plus ; L24a : 1,26) : l'excès de vitesse vient de la bascule payée, pas du critique.",
-     "credence": 0.6
-    }
-   ],
-   "n_attente": 2
   }
  ],
  "derniers": [
+  {
+   "id": "R-259",
+   "date": "2026-11-29",
+   "titre": "Les huit robots : l'écart des hanches (N0.3), l'épaule couchée (N0.4), la cheville inversée (N0.5), et les trois ensemble (N0.6)",
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 1
+   }
+  },
   {
    "id": "R-258",
    "date": "2026-11-29",
@@ -308,25 +327,33 @@
    "verdicts": {
     "confirmée": 5
    }
-  },
-  {
-   "id": "R-253",
-   "date": "2026-11-29",
-   "titre": "Au-delà de 60 cm/s : la lignée continue-t-elle, et tient-elle 60 avec tous ses robots ?",
-   "verdicts": {
-    "réfutée": 4,
-    "confirmée": 1
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
   {
+   "id": "R-261",
+   "date": "2026-11-29",
+   "titre": "N0.5 perd-il par sa forme, ou parce qu'il imite des angles faits pour N0.1 ? L'imitation moitié moins forte",
+   "verdicts": {
+    "en attente": 4
+   }
+  },
+  {
+   "id": "R-260",
+   "date": "2026-11-29",
+   "titre": "Le plafond de 62-63 cm/s tient-il à une lignée ou à la recette ? La seule lignée qui gagne encore, et six lignées neuves",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
+  {
    "id": "R-259",
    "date": "2026-11-29",
    "titre": "Les huit robots : l'écart des hanches (N0.3), l'épaule couchée (N0.4), la cheville inversée (N0.5), et les trois ensemble (N0.6)",
    "verdicts": {
-    "en attente": 5
+    "réfutée": 4,
+    "confirmée": 1
    }
   },
   {
