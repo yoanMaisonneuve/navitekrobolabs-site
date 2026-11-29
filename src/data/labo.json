@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-28 20:41",
+ "ecrit": "2026-11-28 21:30",
  "record": {
   "vitesse": 56.32,
   "commande": 60.0,
@@ -155,14 +155,14 @@
  "hypotheses": 1423,
  "verdicts": {
   "partielle": 113,
-  "réfutée": 719,
-  "confirmée": 470,
+  "réfutée": 720,
+  "confirmée": 476,
   "à revoir": 65,
-  "en attente": 56
+  "en attente": 49
  },
  "erreurs": 132,
- "apprentissages": 1400,
- "pas_simulation": 39372000000,
+ "apprentissages": 1411,
+ "pas_simulation": 39812000000,
  "en_cours": [
   {
    "id": "R-248",
@@ -170,27 +170,27 @@
    "titre": "La recette du record se répète-t-elle, et un autre réseau ou plus d'apprentissage la font-ils aller plus vite ?",
    "attente": [
     {
-     "code": "H1301",
-     "enonce": "La recette du record se répète : au moins 2 des 6 graines neuves de J1 (la réplique de C2) ont une vitesse tenue la plus haute (v★, 20 debout ou plus) de 45 cm/s ou plus.",
-     "credence": 0.5
+     "code": "H1308",
+     "enonce": "Débloquer les coudes de N0.1 (jusqu'à ±60°, la limite du joint ; la demande de Yoan) ne coûte rien : J5 − J1, au moins −1 cm/s de v★ en médiane des six paires.",
+     "credence": 0.55
     },
     {
-     "code": "H1302",
-     "enonce": "Le bruit de C2 est celui de la recette : la médiane des v★ de J1 est entre 41,5 et 47,5 cm/s (celle de C2, 44,5, à 3 près).",
-     "credence": 0.5
+     "code": "H1309",
+     "enonce": "Débloquer les coudes fait aller plus vite : J5 − J1, au moins +1,5 cm/s de v★ en médiane des six paires.",
+     "credence": 0.2
     },
     {
-     "code": "H1303",
-     "enonce": "Le réseau 512-256-128 va plus vite dans la recette du record : J3 − J1, au moins +2 cm/s de v★ en médiane des six paires.",
-     "credence": 0.3
+     "code": "H1310",
+     "enonce": "Les coudes débloqués servent : au banc à 50 cm/s commandés, leur amplitude médiane dépasse 40° dans au moins 4 graines de J5 sur 6 (le record : 17 à 18°).",
+     "credence": 0.35
     },
     {
-     "code": "H1304",
-     "enonce": "4 × 256 ne perd rien dans la recette du record : J2 − J1, au moins −1 cm/s de v★ en médiane des six paires.",
-     "credence": 0.5
+     "code": "H1311",
+     "enonce": "Débloquer aussi les épaules (elles touchaient leur borne de ±20°) fait aller plus vite : J6 − J1, au moins +1,5 cm/s de v★ en médiane des six paires.",
+     "credence": 0.25
     }
    ],
-   "n_attente": 11
+   "n_attente": 4
   },
   {
    "id": "R-247",
@@ -241,6 +241,15 @@
  ],
  "derniers": [
   {
+   "id": "R-248",
+   "date": "2026-11-28",
+   "titre": "La recette du record se répète-t-elle, et un autre réseau ou plus d'apprentissage la font-ils aller plus vite ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 1
+   }
+  },
+  {
    "id": "R-246",
    "date": "2026-11-28",
    "titre": "Une course de référence fait-elle courir N0.1 à 42 cm/s, né de zéro ?",
@@ -286,17 +295,6 @@
     "partielle": 2,
     "confirmée": 2
    }
-  },
-  {
-   "id": "R-239",
-   "date": "2026-11-26",
-   "titre": "Une marche humaine mise à l'échelle de N0.1 : à 60 cm/s, ses articulations vont-elles plus vite qu'un SG90 ?",
-   "verdicts": {
-    "partielle": 2,
-    "confirmée": 4,
-    "réfutée": 11,
-    "à revoir": 3
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
@@ -306,7 +304,9 @@
    "date": "2026-11-28",
    "titre": "La recette du record se répète-t-elle, et un autre réseau ou plus d'apprentissage la font-ils aller plus vite ?",
    "verdicts": {
-    "en attente": 11
+    "confirmée": 6,
+    "réfutée": 1,
+    "en attente": 4
    }
   },
   {
