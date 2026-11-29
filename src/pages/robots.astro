@@ -1,0 +1,310 @@
+---
+/**
+ * « Nos robots, toutes les versions » (Yoan, 28.11.2026 22:48 : « ajouter une page sur le site avec tous les robots, toutes les
+ * versions »). Les faits de chaque robot relus le 28.11 : les pages de ymiaconseil.com/navitek (N0, N0.1, N1, N2, N3 : leurs titres et
+ * leurs chapeaux), le cahier R-240 (N0.2), la boîte à idées (dyad : fondation/IDEES.md, I-024 à I-027 : N0.3 à N0.6), l'historique des
+ * records (57,9 cm/s). Les images : les vues de la CAO de N0, le portrait de N0.1, une image du studio de N0.2, les simulations de N1,
+ * N2 et N3, et l'échelle des quatre (la page de N3). La lecture à voix haute : public/robots/robots-lecture.mp3.
+ */
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+
+const lignee = [
+	{
+		nom: 'N0', quand: '8 novembre 2026', etat: 'dessiné · fichiers publiés', titre: 'Le premier', img: '/robots/n0.jpg',
+		texte: '33,1 cm, 13 servos de modélisme (des MG90S aux jambes, des SG90 aux bras et au cou), une carte Raspberry Pi Pico 2 W. 38 pièces en PLA, imprimées sans support sur six plateaux : 15 h 21 d’impression, 256 g de plastique. Les fichiers sont publiés (STL, STEP et 3MF, sous licence CC BY 4.0). Pas encore imprimé.',
+		lien: { href: 'https://ymiaconseil.com/navitek/n0/', t: 'La page de N0' },
+	},
+	{
+		nom: 'N0.1', quand: '15 novembre', etat: 'le robot de nos records', titre: 'Celui qui court', img: '/robots/n01.jpg', fort: true,
+		texte: '37,5 cm, 679 g, dix-sept servos SG90 de 9 g, quatre piles AA (4,8 V), un Pico 2 W ; la hanche et l’épaule en deux servos croisés, la semelle arrondie. En simulation, il a appris à marcher, puis à courir : 57,9 cm/s, 96 % de notre objectif de 60. Pas encore imprimé.',
+		lien: { href: '/recherche/le-palier', t: 'Comment il a passé le palier de 32 cm/s' },
+	},
+	{
+		nom: 'N0.2', quand: '26 novembre', etat: 'simulé', titre: 'La cheville descendue', img: '/robots/n02.jpg',
+		texte: 'Le tibia allongé de 3,6 cm : l’axe avant-arrière de la cheville descend de 6,6 à 3,1 cm du sol (la cheville « croisée »), pour 6 g de plus. Il tient debout là où N0.1 tombe, mais ne va pas encore plus vite (32,3 cm/s au mieux). Il a été essayé avant la recette du palier, qu’il n’a pas encore eue.',
+		lien: null,
+	},
+];
+const idees = [
+	{
+		nom: 'N0.3', titre: 'Les jambes écartées',
+		texte: 'Changer l’écart des jambes à la jonction du tronc. N0.1 est déjà à la proportion humaine : les axes des hanches à 4,0 cm l’un de l’autre, pour une jambe de 21,8 cm. L’essai prévu : cinq écarts, de −20 à +20 %.',
+	},
+	{
+		nom: 'N0.4', titre: 'L’épaule plus haute',
+		texte: 'Coucher à l’horizontale le premier servo du bras, aujourd’hui debout contre le flanc : l’épaule qui balance le bras remonterait d’environ 2 cm, vers le haut du tronc, comme chez nous.',
+	},
+	{
+		nom: 'N0.5', titre: 'La cheville et le tibia inversés',
+		texte: 'L’avant-arrière dans le pied, le côté dans le tibia : l’axe avant-arrière de la cheville presque à la hauteur humaine (1,6 cm à cette échelle). N0.2 l’a déjà descendu à 3,1 cm ; N0.5 irait plus loin.',
+	},
+	{
+		nom: 'N0.6', titre: 'Les trois ensemble',
+		texte: 'N0.3, N0.4 et N0.5 dans un seul robot. Notre plan : huit robots en simulation, chacun des trois changements présent ou absent, à la même recette et au même banc ; N0.6 est le coin où les trois se rencontrent.',
+	},
+];
+const grands = [
+	{
+		nom: 'N1', etat: 'dessiné · simulé', titre: '62,1 cm, des servos qui parlent', img: '/robots/n1.jpg',
+		texte: 'Dix-sept servos à bus Feetech STS3215, qui renvoient leur position, leur charge, leur tension et leur température ; un Pico 2 W, une centrale inertielle, 67 pièces en PLA sans support. Le même module d’articulation que N0, deux fois plus grand, qui sait où il est.',
+		lien: { href: 'https://ymiaconseil.com/navitek/n1/', t: 'La page de N1' },
+	},
+	{
+		nom: 'N2', etat: 'concept', titre: 'Un mètre, des actionneurs imprimés', img: '/robots/n2.jpg',
+		texte: 'Un actionneur à réducteur cycloïdal imprimé, une jambe de cinq actionneurs, puis le robot entier, dessinés en CAO, le couple de chaque articulation tiré d’une simulation. Encore un concept : rien d’imprimé, aucun calcul de résistance.',
+		lien: { href: 'https://ymiaconseil.com/navitek/n2/', t: 'La page de N2' },
+	},
+	{
+		nom: 'N3', etat: 'le but de la série', titre: '1,5 m', img: '/robots/n3.jpg',
+		texte: 'Pas un projet de construction : ce qui s’imprimerait et ce qui ne s’imprimerait pas, ce qu’une simulation simplifiée donne comme couple, et ce qu’on ne sait pas. Aucune CAO de N3 n’existe.',
+		lien: { href: 'https://ymiaconseil.com/navitek/n3/', t: 'La page de N3' },
+	},
+];
+const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
+---
+
+<Base
+	title="Nos robots — Navitek Robolabs"
+	description="Tous les robots de Navitek, toutes les versions : N0, N0.1 (le robot de nos records), N0.2, les idées N0.3 à N0.6, puis N1, N2 et N3, de 33 cm à 1,5 m."
+	current="robots"
+>
+	<header class="p-tete">
+		<p class="p-sur">Navitek · tous nos robots · 28 novembre 2026</p>
+		<h1 class="p-titre">Nos robots, toutes les versions</h1>
+		<p class="p-chapeau">
+			Une seule idée, à plusieurs tailles&nbsp;: un humanoïde qu’on imprime soi-même. La lignée N0 est celle qu’on imprime, autour de
+			37&nbsp;cm et de servos à quelques dollars&nbsp;; N1, N2 et N3 sont les suites dessinées, de 62&nbsp;cm à 1,5&nbsp;m. Voici chacun&nbsp;: ce qu’il
+			est, ce qui change, où il en est.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">environ 2 min 30</span>
+		<audio id="lh-audio" src="/robots/robots-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<figure class="ro-echelle">
+		<img src="/robots/echelle.jpg" alt="N0, N1, N2 et N3 côte à côte, à la même échelle" loading="lazy" width="1600" height="533" />
+		<figcaption>N0, N1, N2 et N3 à la même échelle&nbsp;: 33&nbsp;cm, 62&nbsp;cm, 1&nbsp;m et 1,5&nbsp;m.</figcaption>
+	</figure>
+
+	<section class="p-section">
+		<p class="p-code">La lignée N0, le robot qu’on imprime</p>
+		<div class="ro-grille">
+			{lignee.map((r) => (
+				<article class={`ro-fiche${r.fort ? ' ro-fort' : ''}`}>
+					<div class="ro-img"><img src={r.img} alt={`${r.nom}, ${r.titre.toLowerCase()}`} loading="lazy" /></div>
+					<div class="ro-corps">
+						<p class="ro-tete"><span class="ro-nom">{r.nom}</span><span class="ro-etat">{r.etat}</span></p>
+						<h2 class="ro-titre">{r.titre}</h2>
+						<p class="ro-quand">{r.quand}</p>
+						<p>{fr(r.texte)}</p>
+						{r.lien && <p class="ro-lien"><a href={r.lien.href}>{r.lien.t}</a></p>}
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Les idées, pour la suite de la lignée</p>
+		<p>
+			Quatre idées de Yoan, le 28 novembre au soir, en regardant les films de N0.1. Rien n’est encore dessiné&nbsp;: chacune sera d’abord
+			essayée en simulation, à la recette de nos records, avant qu’on imprime quoi que ce soit.
+		</p>
+		<div class="ro-grille ro-idees">
+			{idees.map((r) => (
+				<article class="ro-fiche ro-idee">
+					<div class="ro-corps">
+						<p class="ro-tete"><span class="ro-nom">{r.nom}</span><span class="ro-etat">idée</span></p>
+						<h2 class="ro-titre">{r.titre}</h2>
+						<p>{fr(r.texte)}</p>
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Plus grands&nbsp;: les suites dessinées</p>
+		<div class="ro-grille">
+			{grands.map((r) => (
+				<article class="ro-fiche">
+					<div class="ro-img"><img src={r.img} alt={`${r.nom}, ${r.titre}`} loading="lazy" /></div>
+					<div class="ro-corps">
+						<p class="ro-tete"><span class="ro-nom">{r.nom}</span><span class="ro-etat">{r.etat}</span></p>
+						<h2 class="ro-titre">{r.titre}</h2>
+						<p>{fr(r.texte)}</p>
+						<p class="ro-lien"><a href={r.lien.href}>{r.lien.t}</a></p>
+					</div>
+				</article>
+			))}
+		</div>
+		<p class="ro-liens">
+			<a href="/these/">La thèse</a> · <a href="/films">Les films</a> · <a href="/build">Imprimer N0.1</a> · <a href="/recherche/le-palier">Le palier de 32&nbsp;cm/s</a>
+		</p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Reprendre la lecture';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.ro-echelle {
+		margin: 0.4rem 0 1.4rem;
+	}
+	.ro-echelle img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 14px;
+		border: 1px solid var(--c-card-border);
+	}
+	.ro-echelle figcaption,
+	.ro-liens {
+		margin-top: 0.55rem;
+		font-size: 0.9rem;
+		color: var(--c-muted);
+	}
+	.ro-grille {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+		gap: 1rem;
+	}
+	.ro-fiche {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		overflow: hidden;
+		min-width: 0;
+	}
+	.ro-fort {
+		border: 2px solid var(--c-accent);
+	}
+	.ro-idee {
+		grid-template-rows: 1fr;
+		border-style: dashed;
+		background: transparent;
+	}
+	.ro-img {
+		aspect-ratio: 4 / 3;
+		background: #15181f;
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+	}
+	.ro-img img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		display: block;
+	}
+	.ro-corps {
+		padding: 0.85rem 1rem 1rem;
+		display: grid;
+		gap: 0.45rem;
+		align-content: start;
+	}
+	.ro-corps p {
+		margin: 0;
+	}
+	.ro-tete {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.6rem;
+	}
+	.ro-nom {
+		font: 700 1.35rem var(--serif, Georgia, serif);
+		color: var(--c-accent);
+	}
+	.ro-etat {
+		font: 600 0.75rem var(--sans);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.ro-titre {
+		margin: 0;
+		font-size: 1.15rem;
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+	.ro-quand {
+		color: var(--c-muted);
+		font-size: 0.88rem;
+	}
+	.ro-lien {
+		font-weight: 600;
+	}
+</style>
