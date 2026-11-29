@@ -43,7 +43,7 @@ const etapes = [
 		qui: 'R-248',
 		avant: 'Un record d’une seule graine ne fait pas une loi.',
 		apres: 'Six graines neuves de la même recette ; trois formes de réseau ; et les six courses de l’après-midi reprises pour 40 millions de pas de plus.',
-		preuve: 'La recette se répète : 46,1 cm/s en médiane, les six à 29 ou 30 robots debout. Le réseau ne change presque rien en médiane. Apprendre plus longtemps, si : +5,3 cm/s en médiane. La meilleure des dix-huit graines : 56,3 cm/s, les 30 robots debout. Rejugée plus haut le soir même (70 et 80 cm/s demandés), une autre tient 57,9 cm/s, 23 robots debout. Et la meilleure, reprise la nuit suivante pour 40 millions de pas de plus : 59,9 cm/s, 24 robots debout. Reprises encore, avec une commande qui monte plus haut : 60,8 cm/s les 30 robots debout, et 61,9 cm/s les bras débloqués (25 debout) : l’objectif de 60 est dépassé.',
+		preuve: 'La recette se répète : 46,1 cm/s en médiane, les six à 29 ou 30 robots debout. Le réseau ne change presque rien en médiane. Apprendre plus longtemps, si : +5,3 cm/s en médiane. La meilleure des dix-huit graines : 56,3 cm/s, les 30 robots debout. Rejugée plus haut le soir même (70 et 80 cm/s demandés), une autre tient 57,9 cm/s, 23 robots debout. Et la meilleure, reprise la nuit suivante pour 40 millions de pas de plus : 59,9 cm/s, 24 robots debout. Reprises encore, en leur demandant de plus en plus : 61,9 cm/s les 30 robots debout, et 63,2 cm/s jugés à 100 demandés (29 debout) : l’objectif de 60 est dépassé.',
 	},
 ];
 const compare = [
@@ -61,7 +61,7 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 
 <Base
 	title="Le palier de 32 cm/s — Navitek Robolabs"
-	description="Pendant sept jours, N0.1 a plafonné entre 28 et 34 cm/s. Le 28 novembre, il est passé à 57,9 cm/s, puis à 61,9 la nuit suivante : notre objectif de 60 est dépassé. Ce qui l'a débloqué : quatre idées de recherche, chacune testée contre un témoin."
+	description="Pendant sept jours, N0.1 a plafonné entre 28 et 34 cm/s. Le 28 novembre, il est passé à 57,9 cm/s, puis à 63,2 la nuit suivante : notre objectif de 60 est dépassé. Ce qui l'a débloqué : quatre idées de recherche, chacune testée contre un témoin."
 	current="recherche"
 >
 	<header class="p-tete">
@@ -69,8 +69,8 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 		<h1 class="p-titre">Le palier de 32&nbsp;cm/s, et ce qui l’a débloqué</h1>
 		<p class="p-chapeau">
 			Du 21 au 27 novembre, N0.1 plafonnait entre 28 et 34&nbsp;cm/s, malgré deux semaines de programmes d’apprentissage. Le 28,
-			en une journée, il est passé à <strong>57,9&nbsp;cm/s</strong>. La nuit suivante, en continuant d’apprendre, il a dépassé <strong>notre objectif
-			de 60</strong>&nbsp;: 60,8&nbsp;cm/s avec les 30 robots debout, et <strong>61,9</strong> les bras débloqués (25 debout sur 30).
+			en une journée, il est passé à <strong>57,9&nbsp;cm/s</strong>. La nuit suivante, en continuant d’apprendre et en lui demandant toujours plus, il a dépassé <strong>notre objectif
+			de 60</strong>&nbsp;: <strong>63,2&nbsp;cm/s</strong> (29 robots debout sur 30), et 61,9 avec les 30 debout.
 			Aucune pièce n’a changé, aucun moteur plus fort&nbsp;: les mêmes dix-sept servos SG90, sur les mêmes quatre piles. Ce sont
 			quatre idées de recherche, chacune testée contre un témoin. Les voici, dans l’ordre où elles sont venues.
 		</p>
@@ -87,7 +87,7 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 		<Fragment set:html={G.par_jour} />
 		<figcaption>
 			Chaque barre&nbsp;: la meilleure vitesse tenue ce jour-là, 20 robots debout ou plus sur 30, à 4,8&nbsp;V, jugée à la physique
-			fine. Les records de la journée du 28, dans l’ordre&nbsp;: 39,1, puis 48,9, 52,2, 54,0, 56,3 et 57,9&nbsp;cm/s&nbsp;; la nuit suivante, 59,9, puis 60,9 et 61,9.
+			fine. Les records de la journée du 28, dans l’ordre&nbsp;: 39,1, puis 48,9, 52,2, 54,0, 56,3 et 57,9&nbsp;cm/s&nbsp;; la nuit suivante, 59,9, 60,9, 61,9, 62,2 et 63,2.
 		</figcaption>
 	</figure>
 
@@ -152,7 +152,7 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 	<section class="p-section">
 		<p class="p-code">Ce qui reste</p>
 		<ul class="pl-reste">
-			<li><b>Au-delà de 60&nbsp;cm/s</b>&nbsp;: l’objectif est atteint (60,8&nbsp;cm/s, les 30 robots debout) et dépassé (61,9). La suite&nbsp;:
+			<li><b>Au-delà de 60&nbsp;cm/s</b>&nbsp;: l’objectif est atteint (61,9&nbsp;cm/s, les 30 robots debout) et dépassé (63,2). La suite&nbsp;:
 				monter encore, avec tous les robots debout.</li>
 			<li><b>Le vol</b>&nbsp;: aucun robot ne quitte encore le sol. C’est une marche très rapide, pas encore une course.</li>
 			<li><b>Le robot imprimé</b>&nbsp;: tout ceci est simulé, avec les vrais couples des SG90.</li>

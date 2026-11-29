@@ -9,14 +9,21 @@ import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
 
 const vedette = {
-	src: '/these/film/n01-record-62cms.mp4',
-	affiche: '/these/film/n01-record-62cms.jpg',
-	titre: 'Le record : 61,9 cm/s',
+	src: '/these/film/n01-record-63cms.mp4',
+	affiche: '/these/film/n01-record-63cms.jpg',
+	titre: 'Le record : 63,2 cm/s',
 	texte:
-		"61,9 cm/s pour 80 demandés, 25 robots debout sur 30 : au-delà de notre objectif de 60. Les épaules et les coudes débloqués, une vitesse demandée qui monte à mesure qu'il la tient, et la lignée : né de zéro le 28 novembre au soir, repris deux fois dans la nuit. Toujours quatre pas par seconde, sans vol : une marche très rapide.",
-	ref: 'R-250 · R250-D-K2J6 · le 29 novembre',
+		"63,2 cm/s pour 100 demandés, 29 robots debout sur 30 ; à 90 demandés, 61,9 avec les 30. La lignée du record de 56,3, les bras bornés, reprise trois fois dans la nuit en lui demandant toujours plus. Toujours quatre pas par seconde, sans vol : une marche très rapide, et la plus économe des rapides (15 W).",
+	ref: 'R-254 · R254-D-K2J3 · le 29 novembre',
 };
 const films = [
+	{
+		src: '/these/film/n01-record-62cms.mp4',
+		affiche: '/these/film/n01-record-62cms.jpg',
+		titre: 'Les bras débloqués : 61,9 cm/s',
+		texte: "61,9 cm/s pour 80 demandés, 25 robots debout sur 30 : l'objectif dépassé pour la première fois, les épaules et les coudes libres. Ses bras balancent large, et il dépense 26 W.",
+		ref: 'R-250 · R250-D-K2J6 · le 29 novembre',
+	},
 	{
 		src: '/films/n01-objectif-60cms.mp4',
 		affiche: '/films/n01-objectif-60cms.jpg',
@@ -78,9 +85,9 @@ const films = [
 
 <Base
 	title="Les films de N0.1 — Navitek Robolabs"
-	description="Les meilleures courses de N0.1, l'humanoïde imprimé de Navitek, rendues au studio à partir de la simulation : le record de 61,9 cm/s, l'objectif atteint les 30 debout, le penché, la jambe tendue, et un échec."
+	description="Les meilleures courses de N0.1, l'humanoïde imprimé de Navitek, rendues au studio à partir de la simulation : le record de 63,2 cm/s, les bras débloqués, l'objectif atteint les 30 debout, le penché, la jambe tendue, et un échec."
 	current="films"
-	image="/these/film/n01-record-62cms.jpg"
+	image="/these/film/n01-record-63cms.jpg"
 >
 	<header class="p-tete">
 		<p class="p-sur">Les films</p>
@@ -92,7 +99,7 @@ const films = [
 	</header>
 
 	<figure class="p-film p-large vedette">
-		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 à 61,9 cm/s, simulation"></video>
+		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 à 63,2 cm/s, simulation"></video>
 		<figcaption>
 			<b>{vedette.titre}</b>
 			<span>{vedette.texte}</span>
