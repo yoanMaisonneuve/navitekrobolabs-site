@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-28 21:30",
+ "ecrit": "2026-11-28 21:43",
  "record": {
   "vitesse": 56.32,
   "commande": 60.0,
@@ -155,43 +155,15 @@
  "hypotheses": 1423,
  "verdicts": {
   "partielle": 113,
-  "réfutée": 720,
-  "confirmée": 476,
+  "réfutée": 722,
+  "confirmée": 478,
   "à revoir": 65,
-  "en attente": 49
+  "en attente": 45
  },
  "erreurs": 132,
- "apprentissages": 1411,
- "pas_simulation": 39812000000,
+ "apprentissages": 1414,
+ "pas_simulation": 39932000000,
  "en_cours": [
-  {
-   "id": "R-248",
-   "date": "2026-11-28",
-   "titre": "La recette du record se répète-t-elle, et un autre réseau ou plus d'apprentissage la font-ils aller plus vite ?",
-   "attente": [
-    {
-     "code": "H1308",
-     "enonce": "Débloquer les coudes de N0.1 (jusqu'à ±60°, la limite du joint ; la demande de Yoan) ne coûte rien : J5 − J1, au moins −1 cm/s de v★ en médiane des six paires.",
-     "credence": 0.55
-    },
-    {
-     "code": "H1309",
-     "enonce": "Débloquer les coudes fait aller plus vite : J5 − J1, au moins +1,5 cm/s de v★ en médiane des six paires.",
-     "credence": 0.2
-    },
-    {
-     "code": "H1310",
-     "enonce": "Les coudes débloqués servent : au banc à 50 cm/s commandés, leur amplitude médiane dépasse 40° dans au moins 4 graines de J5 sur 6 (le record : 17 à 18°).",
-     "credence": 0.35
-    },
-    {
-     "code": "H1311",
-     "enonce": "Débloquer aussi les épaules (elles touchaient leur borne de ±20°) fait aller plus vite : J6 − J1, au moins +1,5 cm/s de v★ en médiane des six paires.",
-     "credence": 0.25
-    }
-   ],
-   "n_attente": 4
-  },
   {
    "id": "R-247",
    "date": "2026-11-28",
@@ -237,6 +209,24 @@
     }
    ],
    "n_attente": 2
+  },
+  {
+   "id": "R-204",
+   "date": "2026-11-18",
+   "titre": "Des pieds moins larges aident-ils la marche et la course, et les vrais pieds tiennent-ils les marches apprises ?",
+   "attente": [
+    {
+     "code": "H796",
+     "enonce": "(écrite à 07:33 : l'entraîneur sauve désormais le critique avec la politique) L32a, la même étape que L31b (35 mm, 40 M depuis L31a), le critique de L31a repris et le gel ordinaire (10 itérations), tient autant que L31b : à 3 départs près sur 30, à 10 et à 20 cm/s.",
+     "credence": 0.6
+    },
+    {
+     "code": "H797",
+     "enonce": "Pendant l'apprentissage, la durée moyenne des épisodes de L32a ne creuse pas au départ : 4,5 s ou plus à 5 M (L29a, le critique neuf : 2,8 s ; L30a, le réchauffement : 4,9 s).",
+     "credence": 0.6
+    }
+   ],
+   "n_attente": 2
   }
  ],
  "derniers": [
@@ -245,8 +235,8 @@
    "date": "2026-11-28",
    "titre": "La recette du record se répète-t-elle, et un autre réseau ou plus d'apprentissage la font-ils aller plus vite ?",
    "verdicts": {
-    "confirmée": 6,
-    "réfutée": 1
+    "confirmée": 8,
+    "réfutée": 3
    }
   },
   {
@@ -304,9 +294,8 @@
    "date": "2026-11-28",
    "titre": "La recette du record se répète-t-elle, et un autre réseau ou plus d'apprentissage la font-ils aller plus vite ?",
    "verdicts": {
-    "confirmée": 6,
-    "réfutée": 1,
-    "en attente": 4
+    "confirmée": 8,
+    "réfutée": 3
    }
   },
   {
