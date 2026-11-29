@@ -1,14 +1,14 @@
 {
- "ecrit": "2026-11-29 02:00",
+ "ecrit": "2026-11-29 04:04",
  "record": {
-  "vitesse": 59.9,
-  "commande": 70.0,
-  "debout": 24,
-  "course": "R249-K2-J3-512-256-128-150210",
+  "vitesse": 61.9,
+  "commande": 80.0,
+  "debout": 25,
+  "course": "R250-D-K2J6",
   "date": "2026-11-29",
-  "froude": 0.1678,
-  "kmh_humain": 4.38,
-  "tailles_par_s": 1.6
+  "froude": 0.1792,
+  "kmh_humain": 4.53,
+  "tailles_par_s": 1.65
  },
  "objectif": {
   "vitesse": 60.0,
@@ -147,23 +147,91 @@
    "vitesse": 59.9,
    "course": "R249-K2-J3-512-256-128-150210",
    "debout": 24
+  },
+  {
+   "date": "2026-11-29",
+   "vitesse": 60.89,
+   "course": "R250-M-K2J3",
+   "debout": 22
+  },
+  {
+   "date": "2026-11-29",
+   "vitesse": 61.9,
+   "course": "R250-D-K2J6",
+   "debout": 25
   }
  ],
- "cahiers": 201,
+ "cahiers": 203,
  "debut": "2026-10-06",
  "fin": "2026-11-29",
- "hypotheses": 1437,
+ "hypotheses": 1447,
  "verdicts": {
   "partielle": 113,
-  "réfutée": 725,
-  "confirmée": 481,
+  "réfutée": 726,
+  "confirmée": 485,
   "à revoir": 65,
-  "en attente": 53
+  "en attente": 58
  },
  "erreurs": 133,
- "apprentissages": 1458,
- "pas_simulation": 42372000000,
+ "apprentissages": 1479,
+ "pas_simulation": 43692000000,
  "en_cours": [
+  {
+   "id": "R-254",
+   "date": "2026-11-29",
+   "titre": "La commande encore plus haute : le seuil à 0,65 paie-t-il plus que 0,75 ?",
+   "attente": [
+    {
+     "code": "H1331",
+     "enonce": "La commande monte encore : la commande la plus haute finit à 0,85 m/s ou plus en médiane des sept courses.",
+     "credence": 0.6
+    },
+    {
+     "code": "H1332",
+     "enonce": "0,65 paie plus que 0,75 : R-254 − R-253 (la même mère), au moins +1 cm/s de v★ en médiane des sept paires (au banc 60 à 90).",
+     "credence": 0.35
+    },
+    {
+     "code": "H1333",
+     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-254 au-delà de 61,90 cm/s avec 20 robots debout ou plus.",
+     "credence": 0.5
+    },
+    {
+     "code": "H1334",
+     "enonce": "Entraînés plus haut, ils tiennent mieux à 90 demandés : les robots debout à 90 cm/s, R-254 − R-253, au moins 0 en médiane des sept paires.",
+     "credence": 0.6
+    }
+   ],
+   "n_attente": 5
+  },
+  {
+   "id": "R-253",
+   "date": "2026-11-29",
+   "titre": "Au-delà de 60 cm/s : la lignée continue-t-elle, et tient-elle 60 avec tous ses robots ?",
+   "attente": [
+    {
+     "code": "H1326",
+     "enonce": "La lignée continue : la fille − sa mère, au moins +1 cm/s de v★ en médiane des six premières paires (au banc 60 à 90).",
+     "credence": 0.45
+    },
+    {
+     "code": "H1327",
+     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-253 au-delà de 60,89 cm/s avec 20 robots debout ou plus.",
+     "credence": 0.55
+    },
+    {
+     "code": "H1328",
+     "enonce": "60 cm/s avec tous ses robots : au moins deux courses de R-253 tiennent 60 cm/s ou plus, les 30 debout, à une commande jugée.",
+     "credence": 0.45
+    },
+    {
+     "code": "H1329",
+     "enonce": "La commande monte encore : la commande la plus haute finit à 0,80 m/s ou plus en médiane des six premières courses.",
+     "credence": 0.45
+    }
+   ],
+   "n_attente": 5
+  },
   {
    "id": "R-251",
    "date": "2026-11-29",
@@ -186,65 +254,18 @@
     }
    ],
    "n_attente": 3
-  },
+  }
+ ],
+ "derniers": [
   {
    "id": "R-250",
    "date": "2026-11-29",
    "titre": "La lignée passe-t-elle 60 cm/s, et lui demander vraiment plus aide-t-il ?",
-   "attente": [
-    {
-     "code": "H1318",
-     "enonce": "La lignée paie encore : les six meilleures politiques reprises 80 M de pas (le seuil de la commande qui suit à 0,85) battent leurs mères d'au moins +1,5 cm/s de v★ en médiane.",
-     "credence": 0.5
-    },
-    {
-     "code": "H1319",
-     "enonce": "Demander vraiment plus fait monter la commande : avec le seuil à 0,75, la commande la plus haute finit à 0,66 m/s ou plus en médiane des six reprises.",
-     "credence": 0.5
-    },
-    {
-     "code": "H1320",
-     "enonce": "Et ça fait aller plus vite : le seuil à 0,75 contre 0,85 (la même mère), au moins +1 cm/s de v★ en médiane des six paires.",
-     "credence": 0.35
-    },
-    {
-     "code": "H1321",
-     "enonce": "L'objectif : une course de R-250 tient 60 cm/s ou plus, avec au moins 20 robots debout, à une commande jugée.",
-     "credence": 0.5
-    }
-   ],
-   "n_attente": 5
+   "verdicts": {
+    "réfutée": 1,
+    "confirmée": 4
+   }
   },
-  {
-   "id": "R-247",
-   "date": "2026-11-28",
-   "titre": "Le meilleur réseau dans la recette du record bat-il 39,11 cm/s, et un apprentissage plus long monte-t-il vers 60 cm/s ?",
-   "attente": [
-    {
-     "code": "H1296",
-     "enonce": "Dans la recette du record, 4 × 256 atteint le suivi 0,8 en au moins 20 % de pas de moins que 2 × 256 (médiane des graines 150207 à 150212).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1297",
-     "enonce": "4 × 256 ne perd rien au banc dans la recette du record : à 36 cm/s commandés, au plus 0,5 cm/s sous 2 × 256 en médiane des paires (ou au-dessus).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1298",
-     "enonce": "512-256-128 va plus vite au banc que 2 × 256 dans la recette du record : au moins +1 cm/s à 36 cm/s commandés, en médiane des paires.",
-     "credence": 0.35
-    },
-    {
-     "code": "H1299",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) parmi les 18 courses de Z4 et Z5 : au-delà de 39,11 cm/s avec au moins 20 robots debout, à une commande jugée.",
-     "credence": 0.35
-    }
-   ],
-   "n_attente": 5
-  }
- ],
- "derniers": [
   {
    "id": "R-249",
    "date": "2026-11-28",
@@ -289,20 +310,26 @@
     "réfutée": 16,
     "confirmée": 7
    }
-  },
-  {
-   "id": "R-242",
-   "date": "2026-11-27",
-   "titre": "Combien de couches et de paramètres faut-il au réseau qui apprend à marcher à N0.1 ?",
-   "verdicts": {
-    "confirmée": 8,
-    "réfutée": 14,
-    "partielle": 1
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-254",
+   "date": "2026-11-29",
+   "titre": "La commande encore plus haute : le seuil à 0,65 paie-t-il plus que 0,75 ?",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
+  {
+   "id": "R-253",
+   "date": "2026-11-29",
+   "titre": "Au-delà de 60 cm/s : la lignée continue-t-elle, et tient-elle 60 avec tous ses robots ?",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
   {
    "id": "R-251",
    "date": "2026-11-29",
@@ -316,7 +343,8 @@
    "date": "2026-11-29",
    "titre": "La lignée passe-t-elle 60 cm/s, et lui demander vraiment plus aide-t-il ?",
    "verdicts": {
-    "en attente": 5
+    "réfutée": 1,
+    "confirmée": 4
    }
   },
   {

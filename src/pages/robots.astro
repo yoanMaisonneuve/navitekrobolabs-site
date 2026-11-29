@@ -2,12 +2,21 @@
 /**
  * « Nos robots, toutes les versions » (Yoan, 28.11.2026 22:48 : « ajouter une page sur le site avec tous les robots, toutes les
  * versions »). Les faits de chaque robot relus le 28.11 : les pages de ymiaconseil.com/navitek (N0, N0.1, N1, N2, N3 : leurs titres et
- * leurs chapeaux), le cahier R-240 (N0.2), la boîte à idées (dyad : fondation/IDEES.md, I-024 à I-027 : N0.3 à N0.6), l'historique des
- * records (57,9 cm/s). Les images : les vues de la CAO de N0, le portrait de N0.1, une image du studio de N0.2, les simulations de N1,
+ * leurs chapeaux), le cahier R-240 (N0.2), la boîte à idées (dyad : fondation/IDEES.md, I-024 à I-027 : N0.3 à N0.6), le record de
+ * N0.1 (dérivé : src/data/labo.json, écrit par exporter_labo_navitek.py). Les images : les vues de la CAO de N0, le portrait de N0.1, une image du studio de N0.2, les simulations de N1,
  * N2 et N3, et l'échelle des quatre (la page de N3). La lecture à voix haute : public/robots/robots-lecture.mp3.
  */
 import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
+import labo from '../data/labo.json';
+
+const rec = labo.record;
+const nf1 = (x: number) => x.toFixed(1).replace('.', ',');
+const recordN01 =
+	`${nf1(rec.vitesse)} cm/s, ` +
+	(rec.vitesse >= labo.objectif.vitesse
+		? 'au-delà de notre objectif de 60'
+		: `${Math.round((100 * rec.vitesse) / labo.objectif.vitesse)} % de notre objectif de 60`);
 
 const lignee = [
 	{
@@ -17,7 +26,7 @@ const lignee = [
 	},
 	{
 		nom: 'N0.1', quand: '15 novembre', etat: 'le robot de nos records', titre: 'Celui qui court', img: '/robots/n01.jpg', fort: true,
-		texte: '37,5 cm, 679 g, dix-sept servos SG90 de 9 g, quatre piles AA (4,8 V), un Pico 2 W ; la hanche et l’épaule en deux servos croisés, la semelle arrondie. En simulation, il a appris à marcher, puis à courir : 57,9 cm/s, 96 % de notre objectif de 60. Pas encore imprimé.',
+		texte: '37,5 cm, 679 g, dix-sept servos SG90 de 9 g, quatre piles AA (4,8 V), un Pico 2 W ; la hanche et l’épaule en deux servos croisés, la semelle arrondie. En simulation, il a appris à marcher, puis à presser le pas : ' + recordN01 + ' (aucun pied ne quitte encore le sol). Pas encore imprimé.',
 		lien: { href: '/recherche/le-palier', t: 'Comment il a passé le palier de 32 cm/s' },
 	},
 	{
