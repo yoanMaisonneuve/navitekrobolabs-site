@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-29 12:48",
+ "ecrit": "2026-11-29 13:14",
  "record": {
   "vitesse": 64.3,
   "commande": 90.0,
@@ -185,21 +185,49 @@
    "debout": 24
   }
  ],
- "cahiers": 211,
+ "cahiers": 212,
  "debut": "2026-10-06",
  "fin": "2026-11-29",
- "hypotheses": 1486,
+ "hypotheses": 1491,
  "verdicts": {
   "partielle": 114,
-  "réfutée": 749,
-  "confirmée": 504,
+  "réfutée": 752,
+  "confirmée": 505,
   "à revoir": 65,
-  "en attente": 54
+  "en attente": 55
  },
  "erreurs": 135,
- "apprentissages": 1562,
- "pas_simulation": 48892000000,
+ "apprentissages": 1566,
+ "pas_simulation": 49092000000,
  "en_cours": [
+  {
+   "id": "R-263",
+   "date": "2026-11-29",
+   "titre": "La lignée du record gagne-t-elle encore ? Ses deux meilleures reprises une sixième fois, sur deux graines",
+   "attente": [
+    {
+     "code": "H1375",
+     "enonce": "La lignée gagne encore : la fille − sa mère (au banc 80 à 110), au moins +0,5 cm/s de v★ en médiane des quatre.",
+     "credence": 0.45
+    },
+    {
+     "code": "H1376",
+     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-263 au-delà de 64,30 cm/s avec 20 robots debout ou plus.",
+     "credence": 0.45
+    },
+    {
+     "code": "H1377",
+     "enonce": "64 cm/s avec tous ses robots, deux fois : au moins deux des quatre courses tiennent 64 cm/s ou plus avec les 30 debout.",
+     "credence": 0.3
+    },
+    {
+     "code": "H1378",
+     "enonce": "La graine pèse : les deux graines d'une même mère diffèrent d'au moins 1 cm/s de v★, chez les deux mères.",
+     "credence": 0.5
+    }
+   ],
+   "n_attente": 5
+  },
   {
    "id": "R-262",
    "date": "2026-11-29",
@@ -227,34 +255,6 @@
     }
    ],
    "n_attente": 5
-  },
-  {
-   "id": "R-261",
-   "date": "2026-11-29",
-   "titre": "N0.5 perd-il par sa forme, ou parce qu'il imite des angles faits pour N0.1 ? L'imitation moitié moins forte",
-   "attente": [
-    {
-     "code": "H1366",
-     "enonce": "L'imitation moitié moins forte réduit le déficit de N0.5 : (N0.5 − N0.1) à 1,5, moins (N0.5 − N0.1) à 3, au moins +3 cm/s (moyennes de trois graines, au banc 50 à 80).",
-     "credence": 0.4
-    },
-    {
-     "code": "H1367",
-     "enonce": "À l'imitation 1,5, N0.5 va aussi vite que N0.1 : N0.5 − N0.1, au moins −1 cm/s (moyennes de trois graines).",
-     "credence": 0.25
-    },
-    {
-     "code": "H1368",
-     "enonce": "Pour N0.1, l'imitation moitié moins forte ne change presque rien : N0.1 à 1,5 − N0.1 à 3, entre −2 et +2 cm/s (moyennes de trois graines).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1369",
-     "enonce": "Toujours pas de vol : 0 % du temps sans pied au sol (la mesure du banc) dans les six courses, à toutes les commandes.",
-     "credence": 0.8
-    }
-   ],
-   "n_attente": 4
   },
   {
    "id": "R-247",
@@ -286,6 +286,15 @@
   }
  ],
  "derniers": [
+  {
+   "id": "R-261",
+   "date": "2026-11-29",
+   "titre": "N0.5 perd-il par sa forme, ou parce qu'il imite des angles faits pour N0.1 ? L'imitation moitié moins forte",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 1
+   }
+  },
   {
    "id": "R-260",
    "date": "2026-11-29",
@@ -330,20 +339,18 @@
     "réfutée": 3,
     "confirmée": 2
    }
-  },
-  {
-   "id": "R-255",
-   "date": "2026-11-29",
-   "titre": "La cadence au-delà de 60 : un pas plus court et plus rapide fait-il aller plus vite ?",
-   "verdicts": {
-    "partielle": 1,
-    "réfutée": 3,
-    "confirmée": 1
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-263",
+   "date": "2026-11-29",
+   "titre": "La lignée du record gagne-t-elle encore ? Ses deux meilleures reprises une sixième fois, sur deux graines",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
   {
    "id": "R-262",
    "date": "2026-11-29",
@@ -357,7 +364,8 @@
    "date": "2026-11-29",
    "titre": "N0.5 perd-il par sa forme, ou parce qu'il imite des angles faits pour N0.1 ? L'imitation moitié moins forte",
    "verdicts": {
-    "en attente": 4
+    "réfutée": 3,
+    "confirmée": 1
    }
   },
   {
