@@ -56,7 +56,7 @@ const last = chronologie[chronologie.length - 1];
 
 	<section class="p-chiffres" aria-label="The numbers">
 		<div><b>{nf(r.vitesse, 1)} cm/s</b><span>speed record, {r.debout} robots standing out of 30 ({day(r.date)})</span></div>
-		<div><b>{nf(o.vitesse)} cm/s</b><span>the goal: a normal human walk, at this size</span></div>
+		<div><b>{nf(o.vitesse)} cm/s</b><span>the goal: twice its height per second (the first one, 60 cm/s, passed on Nov. 29)</span></div>
 		<div><b>{labo.cahiers}</b><span>lab notebooks since {day(labo.debut)}</span></div>
 		<div><b>{nf(labo.hypotheses)}</b><span>predictions written before the run, {nf(v['réfutée'] ?? 0)} of them refuted and published</span></div>
 		<div><b>{nf(labo.pas_simulation / 1e9, 1)} G</b><span>simulation steps, {nf(labo.apprentissages)} training runs</span></div>
@@ -65,9 +65,9 @@ const last = chronologie[chronologie.length - 1];
 
 	<section class="p-section">
 		<p class="p-code">The race</p>
-		<h2>{r.vitesse >= o.vitesse ? '60 cm/s, and beyond' : 'Toward 60 cm/s'}</h2>
+		<h2>{r.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, and beyond` : `Toward ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
-			The goal, set on November 19: twice its height per second. Each point is a record, measured on the same bench (thirty robots,
+			The goal: twice its height per second (set on November 19 at 60 cm/s; passed on the 29th, raised to 75). Each point is a record, measured on the same bench (thirty robots,
 			ten seconds, the speed held by those still standing). Scaled to its size with the Froude number, the {nf(r.vitesse, 1)}&nbsp;cm/s
 			record equals {nf(r.kmh_humain, 1)}&nbsp;km/h for a human with the same proportions; the goal, {nf(o.kmh_humain, 1)}&nbsp;km/h: a
 			walk, not yet a run.

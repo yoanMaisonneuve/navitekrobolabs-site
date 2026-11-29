@@ -56,7 +56,7 @@ const essais = [
 
 	<section class="a-chiffres" aria-label="Les chiffres">
 		<div><b>{nf(r.vitesse, 1)}<small> cm/s</small></b><span>le record de vitesse, {r.debout} robots debout sur 30 ({jour(r.date)})</span></div>
-		<div><b>{nf(o.vitesse)}<small> cm/s</small></b><span>l'objectif&nbsp;: une marche humaine normale, à cette taille</span></div>
+		<div><b>{nf(o.vitesse)}<small> cm/s</small></b><span>l'objectif&nbsp;: deux fois sa taille par seconde (le premier, 60&nbsp;cm/s, dépassé le 29&nbsp;nov.)</span></div>
 		<div><b>{labo.cahiers}</b><span>cahiers de recherche depuis le {jour(labo.debut)}</span></div>
 		<div><b>{nf(labo.hypotheses)}</b><span>prédictions écrites avant l'essai, dont {nf(v['réfutée'] ?? 0)} réfutées et publiées</span></div>
 		<div><b>{nf(labo.pas_simulation / 1e9, 1)}<small> G</small></b><span>pas de simulation, {nf(labo.apprentissages)} apprentissages</span></div>
@@ -65,9 +65,9 @@ const essais = [
 
 	<section class="a-section">
 		<p class="a-code">La course</p>
-		<h2>{r.vitesse >= o.vitesse ? '60 cm/s, et au-delà' : 'Vers 60 cm/s'}</h2>
+		<h2>{r.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, et au-delà` : `Vers ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
-			Le but, posé le 19 novembre&nbsp;: deux fois sa taille par seconde. Chaque point est un record, mesuré au même banc (trente
+			Le but&nbsp;: deux fois sa taille par seconde (posé le 19 novembre à 60&nbsp;cm/s&nbsp;; dépassé le 29, remonté à 75). Chaque point est un record, mesuré au même banc (trente
 			robots, dix secondes, la vitesse tenue par ceux qui restent debout). Rapporté à sa taille par le nombre de Froude, le record de
 			{nf(r.vitesse, 1)}&nbsp;cm/s vaut {nf(r.kmh_humain, 1)}&nbsp;km/h pour un humain de mêmes proportions&nbsp;; l'objectif,
 			{nf(o.kmh_humain, 1)}&nbsp;km/h&nbsp;: une marche, pas encore une course.

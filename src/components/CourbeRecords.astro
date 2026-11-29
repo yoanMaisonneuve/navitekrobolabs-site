@@ -25,7 +25,7 @@ const r = labo.record;
 const o = labo.objectif;
 const t0 = Date.parse(labo.records[0].date);
 const t1 = Date.parse(labo.records[labo.records.length - 1].date) + 86400000;
-const VMAX = 65;
+const VMAX = Math.max(65, Math.ceil((Math.max(o.vitesse, r.vitesse) + 5) / 10) * 10);   // 29.11 : l'échelle suit l'objectif (75 : jusqu'à 80)
 const courbes = [
 	{
 		cls: 'large', W: 720, H: 300, G: { g: 46, d: 18, h: 22, b: 34 }, pas: 2,
@@ -45,8 +45,8 @@ const courbes = [
 	return { ...c, X, Y, pts, d, jours, dernier: pts[pts.length - 1] };
 });
 const aria = en
-	? `N0.1 speed records, from ${nf(labo.records[0].vitesse, 1)} to ${nf(r.vitesse, 1)} cm/s, against the 60 cm/s goal`
-	: `Les records de vitesse de N0.1, de ${nf(labo.records[0].vitesse, 1)} à ${nf(r.vitesse, 1)} cm/s, contre l'objectif de 60 cm/s`;
+	? `N0.1 speed records, from ${nf(labo.records[0].vitesse, 1)} to ${nf(r.vitesse, 1)} cm/s, against the ${nf(o.vitesse)} cm/s goal`
+	: `Les records de vitesse de N0.1, de ${nf(labo.records[0].vitesse, 1)} à ${nf(r.vitesse, 1)} cm/s, contre l'objectif de ${nf(o.vitesse)} cm/s`;
 const jours_n = Math.round((t1 - t0) / 86400000);
 ---
 
@@ -54,7 +54,7 @@ const jours_n = Math.round((t1 - t0) / 86400000);
 	{
 		courbes.map((c) => (
 			<svg class={`courbe-${c.cls}`} viewBox={`0 0 ${c.W} ${c.H}`} role="img" aria-label={aria}>
-				{[0, 20, 40, 60].map((v) => (
+				{[0, 20, 40, 60, 80, 100].filter((v) => v <= VMAX).map((v) => (
 					<g>
 						<line x1={c.G.g} x2={c.W - c.G.d} y1={c.Y(v)} y2={c.Y(v)} class={v === 0 ? 'axe' : 'grille'} />
 						<text x={c.G.g - 7} y={c.Y(v) + 4} text-anchor="end" class="graduation">{v}</text>

@@ -15,8 +15,8 @@ const nf1 = (x: number) => x.toFixed(1).replace('.', ',');
 const recordN01 =
 	`${nf1(rec.vitesse)} cm/s, ` +
 	(rec.vitesse >= labo.objectif.vitesse
-		? 'au-delà de notre objectif de 60'
-		: `${Math.round((100 * rec.vitesse) / labo.objectif.vitesse)} % de notre objectif de 60`);
+		? `au-delà de notre objectif de ${labo.objectif.vitesse}`
+		: `${Math.round((100 * rec.vitesse) / labo.objectif.vitesse)} % de notre objectif de ${labo.objectif.vitesse} (le premier, 60, dépassé le 29 novembre)`);
 
 const lignee = [
 	{
