@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-29 07:26",
+ "ecrit": "2026-11-29 08:14",
  "record": {
   "vitesse": 63.18,
   "commande": 100.0,
@@ -173,21 +173,77 @@
    "debout": 29
   }
  ],
- "cahiers": 206,
+ "cahiers": 208,
  "debut": "2026-10-06",
  "fin": "2026-11-29",
- "hypotheses": 1462,
+ "hypotheses": 1472,
  "verdicts": {
   "partielle": 114,
-  "réfutée": 734,
-  "confirmée": 494,
+  "réfutée": 737,
+  "confirmée": 496,
   "à revoir": 65,
-  "en attente": 55
+  "en attente": 60
  },
- "erreurs": 134,
- "apprentissages": 1506,
- "pas_simulation": 45732000000,
+ "erreurs": 135,
+ "apprentissages": 1512,
+ "pas_simulation": 46212000000,
  "en_cours": [
+  {
+   "id": "R-259",
+   "date": "2026-11-29",
+   "titre": "Les huit robots : l'écart des hanches (N0.3), l'épaule couchée (N0.4), la cheville inversée (N0.5), et les trois ensemble (N0.6)",
+   "attente": [
+    {
+     "code": "H1356",
+     "enonce": "La cheville inversée (N0.5) aide : la moyenne de v★ des douze courses avec, moins celle des douze sans, au moins +1 cm/s.",
+     "credence": 0.35
+    },
+    {
+     "code": "H1357",
+     "enonce": "Les hanches écartées de 10 % (N0.3) aident : l'effet principal sur v★ au moins +1 cm/s.",
+     "credence": 0.2
+    },
+    {
+     "code": "H1358",
+     "enonce": "L'épaule plus haute (N0.4) aide : l'effet principal sur v★ au moins +1 cm/s.",
+     "credence": 0.3
+    },
+    {
+     "code": "H1359",
+     "enonce": "N0.6 (les trois) bat N0.1 : la moyenne de v★ de ses trois graines moins celle de N0.1, au moins +2 cm/s.",
+     "credence": 0.25
+    }
+   ],
+   "n_attente": 5
+  },
+  {
+   "id": "R-258",
+   "date": "2026-11-29",
+   "titre": "Payer d'imiter des pas impossibles freine-t-il ? La course de référence arrêtée à 60 cm/s, la commande jusqu'à 90 et 100",
+   "attente": [
+    {
+     "code": "H1351",
+     "enonce": "Arrêter la référence à 60 fait aller plus vite : R-258 − R-256 (la même mère, le même plafond), au moins +1 cm/s de v★ en médiane des huit paires (au banc 70 à 100).",
+     "credence": 0.4
+    },
+    {
+     "code": "H1352",
+     "enonce": "Et ils ne reculent plus en apprenant encore : R-258 − la mère (R-254, au banc 70 à 100), au moins 0 en médiane des huit.",
+     "credence": 0.35
+    },
+    {
+     "code": "H1353",
+     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-258 au-delà de 63,18 cm/s avec 20 robots debout ou plus.",
+     "credence": 0.3
+    },
+    {
+     "code": "H1354",
+     "enonce": "La tenue en haut ne se perd pas : les robots debout à 100 cm/s demandés, R-258 − R-256, au moins 0 en médiane des huit paires.",
+     "credence": 0.5
+    }
+   ],
+   "n_attente": 5
+  },
   {
    "id": "R-257",
    "date": "2026-11-29",
@@ -215,65 +271,18 @@
     }
    ],
    "n_attente": 5
-  },
+  }
+ ],
+ "derniers": [
   {
    "id": "R-256",
    "date": "2026-11-29",
    "titre": "Le plafond relevé : leur laisser demander jusqu'à 100 cm/s fait-il aller plus vite ?",
-   "attente": [
-    {
-     "code": "H1341",
-     "enonce": "Le plafond relevé, la commande monte : la commande la plus haute des quatre P (le plafond à 1,00 m/s) finit à 0,95 m/s ou plus en médiane.",
-     "credence": 0.6
-    },
-    {
-     "code": "H1342",
-     "enonce": "Et la vitesse suit : P − T (la même mère ; T garde le plafond de 0,90), au moins +1 cm/s de v★ en médiane des quatre paires (au banc 70 à 100).",
-     "credence": 0.4
-    },
-    {
-     "code": "H1343",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-256 au-delà de 62,18 cm/s (le record à l'écriture) avec 20 robots debout ou plus.",
-     "credence": 0.5
-    },
-    {
-     "code": "H1344",
-     "enonce": "62 cm/s avec tous ses robots : au moins une course de R-256 tient 62 cm/s ou plus, les 30 debout, à une commande jugée.",
-     "credence": 0.45
-    }
-   ],
-   "n_attente": 5
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 2
+   }
   },
-  {
-   "id": "R-247",
-   "date": "2026-11-28",
-   "titre": "Le meilleur réseau dans la recette du record bat-il 39,11 cm/s, et un apprentissage plus long monte-t-il vers 60 cm/s ?",
-   "attente": [
-    {
-     "code": "H1296",
-     "enonce": "Dans la recette du record, 4 × 256 atteint le suivi 0,8 en au moins 20 % de pas de moins que 2 × 256 (médiane des graines 150207 à 150212).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1297",
-     "enonce": "4 × 256 ne perd rien au banc dans la recette du record : à 36 cm/s commandés, au plus 0,5 cm/s sous 2 × 256 en médiane des paires (ou au-dessus).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1298",
-     "enonce": "512-256-128 va plus vite au banc que 2 × 256 dans la recette du record : au moins +1 cm/s à 36 cm/s commandés, en médiane des paires.",
-     "credence": 0.35
-    },
-    {
-     "code": "H1299",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) parmi les 18 courses de Z4 et Z5 : au-delà de 39,11 cm/s avec au moins 20 robots debout, à une commande jugée.",
-     "credence": 0.35
-    }
-   ],
-   "n_attente": 5
-  }
- ],
- "derniers": [
   {
    "id": "R-255",
    "date": "2026-11-29",
@@ -318,19 +327,26 @@
     "réfutée": 1,
     "confirmée": 4
    }
-  },
-  {
-   "id": "R-249",
-   "date": "2026-11-28",
-   "titre": "Demander plus que 60 cm/s fait-il aller N0.1 plus vite, avec les bras débloqués et un apprentissage plus long ?",
-   "verdicts": {
-    "réfutée": 3,
-    "confirmée": 3
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-259",
+   "date": "2026-11-29",
+   "titre": "Les huit robots : l'écart des hanches (N0.3), l'épaule couchée (N0.4), la cheville inversée (N0.5), et les trois ensemble (N0.6)",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
+  {
+   "id": "R-258",
+   "date": "2026-11-29",
+   "titre": "Payer d'imiter des pas impossibles freine-t-il ? La course de référence arrêtée à 60 cm/s, la commande jusqu'à 90 et 100",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
   {
    "id": "R-257",
    "date": "2026-11-29",
@@ -344,7 +360,8 @@
    "date": "2026-11-29",
    "titre": "Le plafond relevé : leur laisser demander jusqu'à 100 cm/s fait-il aller plus vite ?",
    "verdicts": {
-    "en attente": 5
+    "réfutée": 3,
+    "confirmée": 2
    }
   },
   {
