@@ -2,7 +2,7 @@
 /**
  * « Nos robots, toutes les versions » (Yoan, 28.11.2026 22:48 : « ajouter une page sur le site avec tous les robots, toutes les
  * versions »). Les faits de chaque robot relus le 28.11 : les pages de ymiaconseil.com/navitek (N0, N0.1, N1, N2, N3 : leurs titres et
- * leurs chapeaux), le cahier R-240 (N0.2), la boîte à idées (dyad : fondation/IDEES.md, I-024 à I-027 : N0.3 à N0.6), le record de
+ * leurs chapeaux), le cahier R-240 (N0.2), la boîte à idées (dyad : fondation/IDEES.md, I-024 à I-029 : N0.3 à N0.8), le record de
  * N0.1 (dérivé : src/data/labo.json, écrit par exporter_labo_navitek.py). Les images : les vues de la CAO de N0, le portrait de N0.1, une image du studio de N0.2, les simulations de N1,
  * N2 et N3, et l'échelle des quatre (la page de N3). La lecture à voix haute : public/robots/robots-lecture.mp3.
  */
@@ -50,7 +50,16 @@ const idees = [
 	},
 	{
 		nom: 'N0.6', titre: 'Les trois ensemble',
-		texte: 'N0.3, N0.4 et N0.5 dans un seul robot. Les huit robots essayés le 29 novembre (chacun des trois changements présent ou absent, la même recette, le même banc, trois graines) : N0.6 va 7,5 cm/s moins vite que N0.1, à cause de la cheville inversée ; les hanches et l’épaule ne changent rien.',
+		texte: 'N0.3, N0.4 et N0.5 dans un seul robot. Les huit robots essayés le 29 novembre (chacun des trois changements présent ou absent, la même recette, le même banc, trois graines) : N0.6 va 7,5 cm/s moins vite que N0.1, à cause de la cheville inversée ; les hanches et l’épaule ne changent rien. Une passe depuis zéro ne dit pas tout : N0.1 s’entraîne depuis des semaines. En cours (R-264) : N0.6 repris depuis ses propres politiques, et la politique du record reprise sur N0.6.',
+	},
+	{
+		nom: 'N0.7', titre: 'Des ressorts dans les jambes',
+		texte: 'N0.6 avec des ressorts ou des élastiques en parallèle des servos des jambes : tendus quand la jambe plie, ils rendent leur énergie à la poussée, comme nos tendons. N0.1 en porte déjà deux par jambe dans notre modèle, à la cheville et à la hanche. L’hypothèse : en portant une part du poids, ils laissent le genou tourner plus vite (un servo va d’autant plus vite qu’il force moins), et ils ouvrent le chemin du vol, les deux pieds en l’air. Notre pari, avant l’essai : au moins 1 cm/s de plus, une chance sur trois. À essayer d’abord sur N0.1, pour mesurer les ressorts seuls : un élastique au genou et un tendon d’Achille, que notre modèle sait déjà poser.',
+	},
+	{
+		nom: 'N0.8', titre: 'Des servos plus forts aux hanches et aux genoux',
+		texte: 'N0.7 avec quatre servos TowerPro MG92B, à engrenages en métal, aux deux hanches avant-arrière et aux deux genoux : les articulations qui portent et qui poussent. Les treize autres restent des SG90. Un MG92B pèse 13,8 g, un SG90 9. Sa fiche le donne de 5 à 6,6 V. À 5 V : 3,1 kg·cm et 462 °/s à vide, plus fort que le SG90 (1,8 kg·cm) mais plus lent (500 à 600 °/s). À 6 V : 3,5 kg·cm et 750 °/s, plus fort et plus rapide. L’hypothèse : à 6 V, des hanches et des genoux plus forts et plus rapides passent le mur du genou. Ce qu’il faut pour ça : une autre batterie que nos quatre piles, qui tienne 6 V sous la charge, et une tension à part pour les SG90, que TowerPro donne à 4,8 V ; environ 19 g de plus en tout.',
+		lien: { href: '/recherche/choix-des-moteurs', t: 'Le choix des moteurs, fiche par fiche' },
 	},
 ];
 const grands = [
@@ -70,12 +79,16 @@ const grands = [
 		lien: { href: 'https://ymiaconseil.com/navitek/n3/', t: 'La page de N3' },
 	},
 ];
-const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
+// Un nombre reste collé à son unité (une espace insécable) : un téléphone ne coupe jamais « 4,8 » de « V ».
+const fr = (s: string) =>
+	(s || '')
+		.replace(/ ([:;?!])/g, '\u00a0$1')
+		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|%|\$|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1\u00a0');
 ---
 
 <Base
 	title="Nos robots — Navitek Robolabs"
-	description="Tous les robots de Navitek, toutes les versions : N0, N0.1 (le robot de nos records), N0.2, les idées N0.3 à N0.6, puis N1, N2 et N3, de 33 cm à 1,5 m."
+	description="Tous les robots de Navitek, toutes les versions : N0, N0.1 (le robot de nos records), N0.2, les idées N0.3 à N0.8, puis N1, N2 et N3, de 33 cm à 1,5 m."
 	current="robots"
 >
 	<header class="p-tete">
@@ -121,8 +134,10 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 	<section class="p-section">
 		<p class="p-code">Les idées, pour la suite de la lignée</p>
 		<p>
-			Quatre idées de Yoan, le 28 novembre au soir, en regardant les films de N0.1. Dessinées dans le modèle le 29 novembre, elles sont
-			essayées en simulation, à la recette de nos records, avant qu’on imprime quoi que ce soit&nbsp;: rien n’est encore imprimé.
+			Six idées de Yoan. Les quatre premières le 28 novembre au soir, en regardant les films de N0.1&nbsp;: dessinées dans le modèle le
+			29 novembre et déjà essayées. Les deux suivantes le 29 novembre, après une recherche sur <a href="/recherche/choix-des-moteurs">le
+			choix des moteurs</a>&nbsp;: des ressorts, puis des servos plus forts. Tout s’essaie en simulation, à la recette de nos records,
+			avant qu’on imprime quoi que ce soit&nbsp;: rien n’est encore imprimé.
 		</p>
 		<div class="ro-grille ro-idees">
 			{idees.map((r) => (
@@ -131,6 +146,7 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 						<p class="ro-tete"><span class="ro-nom">{r.nom}</span><span class="ro-etat">idée</span></p>
 						<h2 class="ro-titre">{r.titre}</h2>
 						<p>{fr(r.texte)}</p>
+						{r.lien && <p class="ro-lien"><a href={r.lien.href}>{r.lien.t}</a></p>}
 					</div>
 				</article>
 			))}

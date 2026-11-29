@@ -9,14 +9,21 @@ import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
 
 const vedette = {
-	src: '/these/film/n01-record-64cms.mp4',
-	affiche: '/these/film/n01-record-64cms.jpg',
-	titre: 'Le record : 64,3 cm/s, les 30 debout',
+	src: '/these/film/n01-record-65cms.mp4',
+	affiche: '/these/film/n01-record-65cms.jpg',
+	titre: 'Le record : 65,1 cm/s, les 30 debout',
 	texte:
-		"64,3 cm/s pour 90 demandés, et les trente robots restent debout (sa sœur fait 64,30 avec 24 debout). La lignée du record de 56,3, les bras bornés, reprise cinq fois dans la nuit et la matinée : la seule de nos lignées qui gagnait encore à chaque reprise. Toujours quatre pas par seconde, sans vol, 16 W.",
-	ref: 'R-260 · R260-A-R258-P-MK2J3 · le 29 novembre',
+		"65,1 cm/s pour 80 demandés, et les trente robots restent debout. La lignée du record de 56,3, reprise une sixième fois, sur une graine neuve : en moyenne, cette reprise ne gagnait plus, mais cette graine tient le record. Toujours quatre pas par seconde, sans vol, 21 W.",
+	ref: 'R-263 · R263-T-MK2J3-150261 · le 29 novembre',
 };
 const films = [
+	{
+		src: '/these/film/n01-record-64cms.mp4',
+		affiche: '/these/film/n01-record-64cms.jpg',
+		titre: 'Avant midi : 64,3 cm/s, les 30 debout',
+		texte: '64,3 cm/s pour 90 demandés, les trente robots debout (sa sœur fait 64,30 avec 24 debout) : la lignée du record de 56,3, les bras bornés, reprise cinq fois ; 16 W.',
+		ref: 'R-260 · R260-A-R258-P-MK2J3 · le 29 novembre',
+	},
 	{
 		src: '/these/film/n01-record-63cms.mp4',
 		affiche: '/these/film/n01-record-63cms.jpg',
@@ -92,9 +99,9 @@ const films = [
 
 <Base
 	title="Les films de N0.1 — Navitek Robolabs"
-	description="Les meilleures courses de N0.1, l'humanoïde imprimé de Navitek, rendues au studio à partir de la simulation : le record de 64,3 cm/s avec les 30 debout, les bras débloqués, l'objectif atteint les 30 debout, le penché, la jambe tendue, et un échec."
+	description="Les meilleures courses de N0.1, l'humanoïde imprimé de Navitek, rendues au studio à partir de la simulation : le record de 65,1 cm/s avec les 30 debout, les bras débloqués, l'objectif atteint les 30 debout, le penché, la jambe tendue, et un échec."
 	current="films"
-	image="/these/film/n01-record-64cms.jpg"
+	image="/these/film/n01-record-65cms.jpg"
 >
 	<header class="p-tete">
 		<p class="p-sur">Les films</p>
@@ -106,7 +113,7 @@ const films = [
 	</header>
 
 	<figure class="p-film p-large vedette">
-		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 à 64,3 cm/s, les 30 robots debout, simulation"></video>
+		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 à 65,1 cm/s, les 30 robots debout, simulation"></video>
 		<figcaption>
 			<b>{vedette.titre}</b>
 			<span>{vedette.texte}</span>

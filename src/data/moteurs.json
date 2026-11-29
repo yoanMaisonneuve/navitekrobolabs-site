@@ -1,0 +1,749 @@
+{
+ "date": "2026-11-29",
+ "genou": [
+  {
+   "v_cm_s": 15.0,
+   "genou_deg_s": 170
+  },
+  {
+   "v_cm_s": 30.0,
+   "genou_deg_s": 340
+  },
+  {
+   "v_cm_s": 45.0,
+   "genou_deg_s": 510
+  },
+  {
+   "v_cm_s": 60.0,
+   "genou_deg_s": 680
+  },
+  {
+   "v_cm_s": 75.0,
+   "genou_deg_s": 850
+  },
+  {
+   "v_cm_s": 90.0,
+   "genou_deg_s": 1020
+  }
+ ],
+ "cheville": {
+  "masse_kg": 0.6455,
+  "ecart_semelles_mm": 43.5,
+  "couple_Nm": 0.1377,
+  "part_sg90": 0.78
+ },
+ "record": {
+  "course": "N0.1-R260-A-R258-P-MK2J3",
+  "vitesse_cm_s": 64.26,
+  "debout": 30,
+  "watts_meca": 2.809,
+  "watts_joule": 16.315,
+  "watts": 19.12,
+  "amperes": 3.98
+ },
+ "sg90_Nm": 0.1766,
+ "servos": [
+  {
+   "modele": "TowerPro SG90",
+   "groupe": "micro",
+   "categorie": "le nôtre : analogique, engrenages en plastique",
+   "masse_g": 9,
+   "points": [
+    {
+     "v": 4.8,
+     "couple_kgcm": 1.8,
+     "s60": 0.12,
+     "note": "la fiche analogique",
+     "couple_Nm": 0.177,
+     "deg_s": 500,
+     "puissance_W": 0.385,
+     "mW_par_g": 42.8,
+     "kgcm_par_g": 0.2
+    },
+    {
+     "v": 4.8,
+     "couple_kgcm": 1.8,
+     "s60": 0.1,
+     "note": "la fiche numérique",
+     "couple_Nm": 0.177,
+     "deg_s": 600,
+     "puissance_W": 0.462,
+     "mW_par_g": 51.3,
+     "kgcm_par_g": 0.2
+    }
+   ],
+   "prix": "4 à 7 $ US",
+   "sources": [
+    "https://towerpro.com.tw/product/sg90-analog/",
+    "https://towerpro.com.tw/product/sg90-7/"
+   ]
+  },
+  {
+   "modele": "EMAX ES08MA II",
+   "groupe": "micro",
+   "categorie": "analogique, engrenages en métal",
+   "masse_g": 12,
+   "points": [
+    {
+     "v": 4.8,
+     "couple_kgcm": 1.6,
+     "s60": 0.12,
+     "couple_Nm": 0.157,
+     "deg_s": 500,
+     "puissance_W": 0.342,
+     "mW_par_g": 28.5,
+     "kgcm_par_g": 0.133
+    },
+    {
+     "v": 6.0,
+     "couple_kgcm": 2.0,
+     "s60": 0.1,
+     "couple_Nm": 0.196,
+     "deg_s": 600,
+     "puissance_W": 0.513,
+     "mW_par_g": 42.8,
+     "kgcm_par_g": 0.167
+    }
+   ],
+   "prix": "8 à 12 $ US",
+   "sources": [
+    "https://cdn.shopify.com/s/files/1/0371/2814/2907/files/EMX-SV-0275-DES-1.jpg",
+    "https://shop.emaxmodel.com/products/emax-es08ma-ii-12g-mini-metal-gear-analog-servo-for-rc-model-robot-pwm-servo"
+   ]
+  },
+  {
+   "modele": "Feetech SCS0009",
+   "groupe": "micro",
+   "categorie": "à bus : il dit sa position, sa charge, sa température",
+   "masse_g": 13.2,
+   "points": [
+    {
+     "v": 4.8,
+     "couple_kgcm": 1.89,
+     "s60": 0.125,
+     "couple_Nm": 0.185,
+     "deg_s": 480,
+     "puissance_W": 0.388,
+     "mW_par_g": 29.4,
+     "kgcm_par_g": 0.143
+    },
+    {
+     "v": 6.0,
+     "couple_kgcm": 2.3,
+     "s60": 0.1,
+     "couple_Nm": 0.226,
+     "deg_s": 600,
+     "puissance_W": 0.59,
+     "mW_par_g": 44.7,
+     "kgcm_par_g": 0.174
+    }
+   ],
+   "prix": "9 $ US",
+   "sources": [
+    "https://www.feetechrc.com/6v-23kg-serial-bus-steering-gear_65522.html",
+    "https://files.seeedstudio.com/products/Feetech/SCS0009-Specifications.pdf"
+   ]
+  },
+  {
+   "modele": "TowerPro MG90S",
+   "groupe": "micro",
+   "categorie": "engrenages en métal ; celui de notre N0",
+   "masse_g": 13.4,
+   "points": [
+    {
+     "v": 4.8,
+     "couple_kgcm": 1.8,
+     "s60": 0.1,
+     "couple_Nm": 0.177,
+     "deg_s": 600,
+     "puissance_W": 0.462,
+     "mW_par_g": 34.5,
+     "kgcm_par_g": 0.134
+    }
+   ],
+   "prix": "5 $ US",
+   "detail": "à 6,6 V : 2,2 kg·cm ; à 6 V : 0,08 s pour 60° (la fiche ne donne pas les deux à la même tension)",
+   "sources": [
+    "https://towerpro.com.tw/product/mg90s-3/"
+   ]
+  },
+  {
+   "modele": "TowerPro MG92B",
+   "groupe": "micro",
+   "categorie": "numérique, engrenages en métal ; prévu pour N0.8",
+   "masse_g": 13.8,
+   "points": [
+    {
+     "v": 5.0,
+     "couple_kgcm": 3.1,
+     "s60": 0.13,
+     "couple_Nm": 0.304,
+     "deg_s": 462,
+     "puissance_W": 0.612,
+     "mW_par_g": 44.4,
+     "kgcm_par_g": 0.225
+    },
+    {
+     "v": 6.0,
+     "couple_kgcm": 3.5,
+     "s60": 0.08,
+     "couple_Nm": 0.343,
+     "deg_s": 750,
+     "puissance_W": 1.123,
+     "mW_par_g": 81.4,
+     "kgcm_par_g": 0.254
+    }
+   ],
+   "prix": "12 $ US",
+   "detail": "TowerPro le donne de 5 à 6,6 V",
+   "sources": [
+    "https://towerpro.com.tw/product/mg92b/",
+    "https://www.adafruit.com/product/2307"
+   ]
+  },
+  {
+   "modele": "Dynamixel XL330-M288-T",
+   "groupe": "micro",
+   "categorie": "à bus : position, vitesse, courant, température",
+   "masse_g": 18,
+   "points": [
+    {
+     "v": 5.0,
+     "couple_kgcm": 5.3,
+     "s60": 0.097,
+     "couple_Nm": 0.52,
+     "deg_s": 619,
+     "puissance_W": 1.403,
+     "mW_par_g": 77.9,
+     "kgcm_par_g": 0.294
+    },
+    {
+     "v": 6.0,
+     "couple_kgcm": 6.12,
+     "s60": 0.081,
+     "couple_Nm": 0.6,
+     "deg_s": 741,
+     "puissance_W": 1.94,
+     "mW_par_g": 107.8,
+     "kgcm_par_g": 0.34
+    }
+   ],
+   "prix": "24 $ US",
+   "sources": [
+    "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+    "https://en.robotis.com/shop_en/item.php?it_id=902-0163-000"
+   ]
+  },
+  {
+   "modele": "Pro-Tronik (PTK) 9497 MG-D",
+   "groupe": "micro",
+   "categorie": "numérique, moteur sans fer, engrenages en métal",
+   "masse_g": 19.2,
+   "doute": true,
+   "points": [
+    {
+     "v": 4.8,
+     "couple_kgcm": 5.4,
+     "s60": 0.11,
+     "couple_Nm": 0.53,
+     "deg_s": 545,
+     "puissance_W": 1.26,
+     "mW_par_g": 65.6,
+     "kgcm_par_g": 0.281
+    },
+    {
+     "v": 6.0,
+     "couple_kgcm": 6.8,
+     "s60": 0.09,
+     "couple_Nm": 0.667,
+     "deg_s": 667,
+     "puissance_W": 1.94,
+     "mW_par_g": 101.0,
+     "kgcm_par_g": 0.354
+    },
+    {
+     "v": 7.4,
+     "couple_kgcm": 8.6,
+     "s60": 0.08,
+     "couple_Nm": 0.843,
+     "deg_s": 750,
+     "puissance_W": 2.76,
+     "mW_par_g": 143.7,
+     "kgcm_par_g": 0.448
+    }
+   ],
+   "prix": "35 à 40 $",
+   "sources": [
+    "https://www.scientific-mhd.co.uk/gb/servos-for-pro-tronik-micro-servo-num-coreless-9497-mg-d-s04379497-11059.html",
+    "https://www.flashrc.com/en/servos/21428-pro-tronik-digital-servo-9497-mg-d-3701383606298.html"
+   ]
+  },
+  {
+   "modele": "Feetech STS3032",
+   "groupe": "micro",
+   "categorie": "à bus, moteur sans fer",
+   "masse_g": 20.6,
+   "points": [
+    {
+     "v": 4.8,
+     "couple_kgcm": 3.5,
+     "s60": 0.11,
+     "couple_Nm": 0.343,
+     "deg_s": 545,
+     "puissance_W": 0.817,
+     "mW_par_g": 39.7,
+     "kgcm_par_g": 0.17
+    },
+    {
+     "v": 6.0,
+     "couple_kgcm": 4.5,
+     "s60": 0.09,
+     "couple_Nm": 0.441,
+     "deg_s": 667,
+     "puissance_W": 1.284,
+     "mW_par_g": 62.3,
+     "kgcm_par_g": 0.218
+    }
+   ],
+   "prix": "40 $ US",
+   "sources": [
+    "https://www.feetechrc.com/en/568388.html",
+    "https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772539739757769932408.pdf"
+   ]
+  },
+  {
+   "modele": "KST A15-1810",
+   "groupe": "gros",
+   "categorie": "moteur sans fer, engrenages en acier",
+   "masse_g": 42,
+   "points": [
+    {
+     "v": 6.0,
+     "couple_kgcm": 15,
+     "s60": 0.14,
+     "couple_Nm": 1.471,
+     "deg_s": 429,
+     "puissance_W": 2.751,
+     "mW_par_g": 65.5,
+     "kgcm_par_g": 0.357
+    },
+    {
+     "v": 7.4,
+     "couple_kgcm": 18,
+     "s60": 0.12,
+     "couple_Nm": 1.765,
+     "deg_s": 500,
+     "puissance_W": 3.851,
+     "mW_par_g": 91.7,
+     "kgcm_par_g": 0.429
+    },
+    {
+     "v": 8.4,
+     "couple_kgcm": 20,
+     "s60": 0.1,
+     "couple_Nm": 1.961,
+     "deg_s": 600,
+     "puissance_W": 5.135,
+     "mW_par_g": 122.3,
+     "kgcm_par_g": 0.476
+    }
+   ],
+   "prix": "80 $ US",
+   "sources": [
+    "https://www.kstsz.com/kstsz_Product_2061073828.html",
+    "https://cdn.shopify.com/s/files/1/0759/8009/files/KST_A15-1810_20210612.pdf"
+   ]
+  },
+  {
+   "modele": "Feetech STS3215 (7,4 V)",
+   "groupe": "gros",
+   "categorie": "à bus ; celui de notre N1, de Open Duck et du bras SO-100",
+   "masse_g": 55,
+   "points": [
+    {
+     "v": 6.0,
+     "couple_kgcm": 16.5,
+     "s60": 0.238,
+     "couple_Nm": 1.618,
+     "deg_s": 252,
+     "puissance_W": 1.78,
+     "mW_par_g": 32.4,
+     "kgcm_par_g": 0.3
+    },
+    {
+     "v": 7.4,
+     "couple_kgcm": 19.5,
+     "s60": 0.192,
+     "couple_Nm": 1.912,
+     "deg_s": 312,
+     "puissance_W": 2.607,
+     "mW_par_g": 47.4,
+     "kgcm_par_g": 0.355
+    }
+   ],
+   "prix": "14 à 34 $ US",
+   "sources": [
+    "https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear.html",
+    "https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf"
+   ]
+  },
+  {
+   "modele": "Dynamixel XL430-W250-T",
+   "groupe": "gros",
+   "categorie": "à bus ; celui des bras Koch et WidowX",
+   "masse_g": 57.2,
+   "points": [
+    {
+     "v": 11.1,
+     "couple_kgcm": 14.3,
+     "s60": 0.175,
+     "couple_Nm": 1.402,
+     "deg_s": 343,
+     "puissance_W": 2.098,
+     "mW_par_g": 36.7,
+     "kgcm_par_g": 0.25
+    },
+    {
+     "v": 12.0,
+     "couple_kgcm": 15.3,
+     "s60": 0.164,
+     "couple_Nm": 1.5,
+     "deg_s": 366,
+     "puissance_W": 2.395,
+     "mW_par_g": 41.9,
+     "kgcm_par_g": 0.267
+    }
+   ],
+   "prix": "24 $ US",
+   "sources": [
+    "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/"
+   ]
+  },
+  {
+   "modele": "JX CLS6322HV",
+   "groupe": "gros",
+   "categorie": "moteur sans fer, boîtier en aluminium",
+   "masse_g": 63,
+   "points": [
+    {
+     "v": 6.6,
+     "couple_kgcm": 17.21,
+     "s60": 0.09,
+     "couple_Nm": 1.688,
+     "deg_s": 667,
+     "puissance_W": 4.909,
+     "mW_par_g": 77.9,
+     "kgcm_par_g": 0.273
+    },
+    {
+     "v": 7.4,
+     "couple_kgcm": 21.06,
+     "s60": 0.07,
+     "couple_Nm": 2.065,
+     "deg_s": 857,
+     "puissance_W": 7.724,
+     "mW_par_g": 122.6,
+     "kgcm_par_g": 0.334
+    }
+   ],
+   "prix": "34 $",
+   "sources": [
+    "http://www.jx-servo.com/en/Product/EC/477.html"
+   ]
+  },
+  {
+   "modele": "KST DS725MG",
+   "groupe": "gros",
+   "categorie": "moteur sans fer, engrenages en acier",
+   "masse_g": 70,
+   "points": [
+    {
+     "v": 6.0,
+     "couple_kgcm": 13,
+     "s60": 0.09,
+     "couple_Nm": 1.275,
+     "deg_s": 667,
+     "puissance_W": 3.708,
+     "mW_par_g": 53.0,
+     "kgcm_par_g": 0.186
+    },
+    {
+     "v": 7.4,
+     "couple_kgcm": 16,
+     "s60": 0.08,
+     "couple_Nm": 1.569,
+     "deg_s": 750,
+     "puissance_W": 5.135,
+     "mW_par_g": 73.4,
+     "kgcm_par_g": 0.229
+    },
+    {
+     "v": 8.4,
+     "couple_kgcm": 18,
+     "s60": 0.07,
+     "couple_Nm": 1.765,
+     "deg_s": 857,
+     "puissance_W": 6.602,
+     "mW_par_g": 94.3,
+     "kgcm_par_g": 0.257
+    }
+   ],
+   "prix": "65 $ US",
+   "sources": [
+    "https://www.kstsz.com/kstsz_Product_18118550.html"
+   ]
+  },
+  {
+   "modele": "9imod DSC55MG",
+   "groupe": "gros",
+   "categorie": "moteur sans fer, codeur magnétique",
+   "masse_g": 78,
+   "doute": true,
+   "points": [
+    {
+     "v": 6.0,
+     "couple_kgcm": 43,
+     "s60": 0.13,
+     "couple_Nm": 4.217,
+     "deg_s": 462,
+     "puissance_W": 8.492,
+     "mW_par_g": 108.9,
+     "kgcm_par_g": 0.551
+    },
+    {
+     "v": 8.4,
+     "couple_kgcm": 58,
+     "s60": 0.08,
+     "couple_Nm": 5.688,
+     "deg_s": 750,
+     "puissance_W": 18.613,
+     "mW_par_g": 238.6,
+     "kgcm_par_g": 0.744
+    }
+   ],
+   "prix": "—",
+   "sources": [
+    "https://lxrcmodel.com/product/9imod-dsc55mg-55kg-high-torque-180-270-magnetic-sensor-ip67-waterproof-digital-servo-for-1-8-1-10-rc-cars/"
+   ]
+  }
+ ],
+ "batteries": [],
+ "robots": [
+  {
+   "robot": "ROBOTIS OP3",
+   "fabricant": "ROBOTIS (Corée)",
+   "taille": "51 cm, 3,5 kg",
+   "actionneurs": "20 Dynamixel XM430-W350 (4,1 N·m au blocage, 82 g)",
+   "famille": "servos à bus",
+   "sources": [
+    "https://emanual.robotis.com/docs/en/platform/op3/introduction/",
+    "https://en.robotis.com/model/page.php?co_id=prd_op3"
+   ]
+  },
+  {
+   "robot": "Kondo KHR-3HV",
+   "fabricant": "Kondo Kagaku (Japon)",
+   "taille": "40 cm, 1,5 kg",
+   "actionneurs": "17 KRS-2552R3HV (14 kg·cm à 11,1 V, 0,14 s pour 60°, 41,5 g) ; une batterie LiFe de 9,9 V",
+   "famille": "servos à bus",
+   "sources": [
+    "https://kondo-robot.com/product/03234",
+    "https://kondo-robot.com/product/03231"
+   ]
+  },
+  {
+   "robot": "Poppy Humanoid",
+   "fabricant": "Poppy Project (Inria, France)",
+   "taille": "—",
+   "actionneurs": "25 Dynamixel : 19 MX-28AT, 4 MX-64AT, 2 AX-12A ; les servos font environ 60 % du coût (8 000 à 9 000 $ US)",
+   "famille": "servos à bus",
+   "sources": [
+    "https://github.com/poppy-project/poppy-humanoid",
+    "https://github.com/poppy-project/poppy-humanoid/blob/2b6cd60404a45520d8332b1d7d3db10b0ff6218e/hardware/doc/BOM.md"
+   ]
+  },
+  {
+   "robot": "ToddlerBot",
+   "fabricant": "Stanford (2025, ouvert)",
+   "taille": "56 cm, 3,4 kg",
+   "actionneurs": "30 Dynamixel (XC330-T288, XC430-T240BB, XM430-W210, 2XL430-W250, 2XC430-W250 : 1,0 à 3,0 N·m) ; moins de 6 000 $ US",
+   "famille": "servos à bus",
+   "sources": [
+    "https://arxiv.org/abs/2502.00893"
+   ]
+  },
+  {
+   "robot": "Open Duck Mini v2",
+   "fabricant": "communauté Open Duck (ouvert)",
+   "taille": "environ 42 cm",
+   "actionneurs": "14 Feetech STS3215 (19,5 kg·cm à 6 V, 55 g, un codeur magnétique) et deux servos de 9 g ; moins de 400 $",
+   "famille": "servos à bus",
+   "sources": [
+    "https://github.com/apirrone/Open_Duck_Mini/tree/v2",
+    "https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear.html"
+   ]
+  },
+  {
+   "robot": "Berkeley Humanoid Lite",
+   "fabricant": "UC Berkeley (2025, ouvert)",
+   "taille": "80 cm, 16 kg",
+   "actionneurs": "22 moteurs sans balais de drone, chacun avec un réducteur cycloïdal imprimé en 3D (15:1) ; moins de 5 000 $",
+   "famille": "sans balais, faible réduction",
+   "sources": [
+    "https://arxiv.org/abs/2504.17249",
+    "https://berkeley-humanoid-lite.gitbook.io/docs/in-depth-contents/motor-characterization"
+   ]
+  },
+  {
+   "robot": "MIT Mini Cheetah",
+   "fabricant": "MIT",
+   "taille": "9 kg (quadrupède)",
+   "actionneurs": "12 actionneurs maison : un moteur sans balais et un réducteur planétaire 6:1 (17 N·m de pointe, 480 g)",
+   "famille": "sans balais, faible réduction",
+   "sources": [
+    "https://arxiv.org/abs/1909.06586",
+    "https://arxiv.org/abs/2202.12395"
+   ]
+  },
+  {
+   "robot": "Unitree G1",
+   "fabricant": "Unitree (Chine)",
+   "taille": "1,32 m, 35 kg",
+   "actionneurs": "23 moteurs synchrones à aimants et leur réducteur ; le genou, 90 N·m (120 en version EDU) ; 13 500 $ US",
+   "famille": "sans balais, réducteur",
+   "sources": [
+    "https://www.unitree.com/g1"
+   ]
+  },
+  {
+   "robot": "Unitree H1",
+   "fabricant": "Unitree (Chine)",
+   "taille": "1,80 m, 47 kg",
+   "actionneurs": "moteurs synchrones à aimants ; le genou, environ 360 N·m ; la hanche, 220",
+   "famille": "sans balais, réducteur",
+   "sources": [
+    "https://www.unitree.com/h1"
+   ]
+  },
+  {
+   "robot": "Tesla Optimus",
+   "fabricant": "Tesla (États-Unis)",
+   "taille": "—",
+   "actionneurs": "des actionneurs conçus par Tesla ; présentés en 2022 : rotatifs (réducteur à onde de déformation) et linéaires (vis à rouleaux planétaires)",
+   "famille": "maison, rotatifs et linéaires",
+   "sources": [
+    "https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q4-2023-Update"
+   ]
+  },
+  {
+   "robot": "Atlas (électrique)",
+   "fabricant": "Boston Dynamics (États-Unis)",
+   "taille": "1,9 m, 90 kg",
+   "actionneurs": "56 degrés de liberté, des actionneurs électriques maison (fournis par Hyundai Mobis) ; le réducteur n'est pas publié",
+   "famille": "maison, électriques",
+   "sources": [
+    "https://bostondynamics.com/products/atlas/",
+    "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf"
+   ]
+  },
+  {
+   "robot": "SO-100 et SO-101 (bras)",
+   "fabricant": "TheRobotStudio et Hugging Face",
+   "taille": "6 servos par bras",
+   "actionneurs": "Feetech STS3215, à 13,89 $ pièce ; le bras qui suit, environ 122 $ sans l'impression",
+   "famille": "servos à bus",
+   "sources": [
+    "https://github.com/TheRobotStudio/SO-ARM100"
+   ]
+  },
+  {
+   "robot": "Koch v1.1 (bras)",
+   "fabricant": "LeRobot (ouvert)",
+   "taille": "6 servos par bras",
+   "actionneurs": "Dynamixel XL430-W250 (1,5 N·m, 57 g) et XL330-M288 (0,52 N·m, 18 g)",
+   "famille": "servos à bus",
+   "sources": [
+    "https://github.com/jess-moss/koch-v1-1",
+    "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/"
+   ]
+  },
+  {
+   "robot": "WidowX 250 (bras)",
+   "fabricant": "Trossen Robotics",
+   "taille": "portée 65 cm",
+   "actionneurs": "9 Dynamixel : 7 XM430-W350 et 2 XL430-W250",
+   "famille": "servos à bus",
+   "sources": [
+    "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html"
+   ]
+  },
+  {
+   "robot": "myCobot 280 (bras)",
+   "fabricant": "Elephant Robotics (Chine)",
+   "taille": "portée 28 cm, 800 g",
+   "actionneurs": "6 servos intégrés, engrenages en acier, codeurs magnétiques (le modèle n'est pas publié) ; 599 $ US",
+   "famille": "servos intégrés",
+   "sources": [
+    "https://www.elephantrobotics.com/en/mycobot-280-m5-2023-specificatons-en/"
+   ]
+  },
+  {
+   "robot": "UFACTORY Lite 6 (bras)",
+   "fabricant": "UFACTORY (Chine)",
+   "taille": "portée 44 cm, 8 kg",
+   "actionneurs": "6 servomoteurs à réducteur harmonique (à onde de déformation) ; à partir de 2 999 $ US",
+   "famille": "réducteurs harmoniques",
+   "sources": [
+    "https://www.ufactory.cc/products/ufactory-lite-6"
+   ]
+  },
+  {
+   "robot": "UR5e (bras)",
+   "fabricant": "Universal Robots (Danemark)",
+   "taille": "portée 85 cm, 20,6 kg",
+   "actionneurs": "6 articulations, 180 °/s chacune ; le type d'actionneur n'est pas publié",
+   "famille": "industriel",
+   "sources": [
+    "https://www.universal-robots.com/media/1807465/ur5e_e-series_datasheets_web.pdf"
+   ]
+  },
+  {
+   "robot": "Franka Research 3 (bras)",
+   "fabricant": "Franka Robotics (Allemagne)",
+   "taille": "portée 85,5 cm, 18,3 kg",
+   "actionneurs": "7 axes avec un capteur de couple chacun ; 87 N·m aux quatre premiers ; le type n'est pas publié",
+   "famille": "industriel",
+   "sources": [
+    "https://franka.de/products/franka-research-3"
+   ]
+  }
+ ],
+ "doutes": [
+  "Le SG90 : TowerPro publie deux vitesses, 0,12 s pour 60° (sa fiche analogique) et 0,10 s (sa fiche numérique) ; des vendeurs donnent 1,2 ou 1,6 kg·cm au lieu de 1,8. Notre modèle lui donne 506 °/s, entre les deux fiches.",
+  "Le MG92B : TowerPro met le bas de sa plage à 5 V, Adafruit à 4,8 V ; 13,8 g chez l’un, 14 g chez l’autre.",
+  "Le Pro-Tronik 9497 MG-D (marqué d’un astérisque) : aucune fiche du fabricant ; trois vendeurs donnent les mêmes chiffres, sans doute d’une même source, et sa masse est celle d’un modèle voisin plus faible (le 9495).",
+  "Le 9imod DSC55MG (astérisque) : aucune page du fabricant ; les chiffres viennent d’un vendeur (la version à 180°), et la version à 270° pèserait plutôt 110 g.",
+  "Le Feetech STS3215 : sa page dit 19,5 kg·cm à 6 V, sa fiche 16,5 à 6 V et 19,5 à 7,4 V ; nous suivons la fiche. Le KST A15-1810 : aucune version « V8 » trouvée, contrairement à notre première liste.",
+  "Les robots : la taille de Poppy, la deuxième génération d’Optimus, les réducteurs d’Unitree, d’Atlas, d’UR et de Franka ne sont pas publiés. Les bras à moteurs pas à pas (comme l’AR4 d’Annin Robotics) manquent au tableau : leurs pages n’ont pas pu être ouvertes.",
+  "Les prix : ceux du 29 novembre 2026, souvent en rupture de stock ; ils changent."
+ ],
+ "notes": {
+  "retenons": [
+   "<b>N0.1 garde ses SG90 et ses quatre piles</b> : c’est sur eux que tout est mesuré, et ses records se comptent à 4,8 V.",
+   "<b>Le genou d’abord</b> : c’est là qu’est le mur. Un servo plus rapide aux deux genoux seulement coûterait peu de masse.",
+   "<b>N0.8 et ses MG92B demandent 6 V</b>. À 5 V, le bas de sa plage, le MG92B est plus fort que le SG90 (3,1 kg·cm contre 1,8) mais plus lent à vide (462 °/s contre 500 à 600) ; à 6 V, il est plus fort et plus rapide (3,5 kg·cm, 750 °/s). Il lui faudra une autre batterie que nos quatre piles, et une tension à part pour les SG90, que TowerPro donne à 4,8 V.",
+   "<b>Le Dynamixel XL330-M288 mérite un essai</b> : 18 g, 5,3 kg·cm à 5 V (2,9 fois le SG90), 619 °/s à vide, et il dit sa position et son courant. Le plus puissant par gramme, à la tension de nos piles, parmi ceux dont la fiche est sûre.",
+   "<b>Les ressorts avant les moteurs</b> : un élastique qui porte une part du poids laisse le servo tourner plus vite, sans un gramme de moteur en plus. C’est N0.7, gratuit à essayer en simulation.",
+   "<b>La tension compte autant que le servo</b> : nos piles baissent sous le courant du record, et un servo perd sa force et sa vitesse avec sa tension. Une batterie qui tient sa tension vaut peut-être un servo plus fort ; nous le mesurerons en mettant la batterie dans la simulation.",
+   "<b>Pour les tailles au-dessus</b>, les autres ont déjà tranché : des servos à bus pour savoir où l’on est (notre N1), des moteurs sans balais peu réduits pour courir et sauter (notre N2)."
+  ],
+  "familles": [
+   "<b>Les servos à bus</b> (Dynamixel, Feetech, Kondo) : les petits humanoïdes (OP3, Kondo, Poppy, ToddlerBot, Open Duck) et les bras d’apprentissage (SO-100, Koch, WidowX). Chaque servo dit sa position, sa charge, sa tension et sa température : le robot sait où il est. C’est le choix de notre N1.",
+   "<b>Les moteurs sans balais peu réduits</b> : les robots qui courent et sautent (Mini Cheetah, réduit 6 fois ; Berkeley Humanoid Lite, 15 fois, par un réducteur imprimé ; Unitree). Un moteur peu réduit se laisse pousser : il encaisse les chocs et rend sa force vite. C’est la voie de notre N2, à un mètre.",
+   "<b>Les réducteurs harmoniques et les actionneurs maison</b> : les bras de UFACTORY, les grands humanoïdes (Optimus, Atlas). Précis, sans jeu, chers.",
+   "<b>Les servos de modélisme</b> : notre N0.1 (des SG90), notre N0 (des MG90S), et deux petits servos d’Open Duck. Légers et bon marché, mais ils ne disent pas où ils sont. Dans ce tableau, aucun autre robot ne court avec."
+  ],
+  "regles_batterie": [],
+  "robots_intro": "Dix-huit robots et bras, chacun d’après la page de son fabricant, sa documentation ou sa publication. Quatre familles se dessinent."
+ }
+}

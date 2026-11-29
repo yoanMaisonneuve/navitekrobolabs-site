@@ -1,14 +1,14 @@
 {
- "ecrit": "2026-11-29 13:14",
+ "ecrit": "2026-11-29 15:37",
  "record": {
-  "vitesse": 64.3,
-  "commande": 90.0,
-  "debout": 24,
-  "course": "R260-A-R258-T-MK2J3",
+  "vitesse": 65.08,
+  "commande": 80.0,
+  "debout": 30,
+  "course": "R263-T-MK2J3-150261",
   "date": "2026-11-29",
-  "froude": 0.1933,
-  "kmh_humain": 4.7,
-  "tailles_par_s": 1.71
+  "froude": 0.198,
+  "kmh_humain": 4.76,
+  "tailles_par_s": 1.74
  },
  "objectif": {
   "vitesse": 75.0,
@@ -183,78 +183,62 @@
    "vitesse": 64.3,
    "course": "R260-A-R258-T-MK2J3",
    "debout": 24
+  },
+  {
+   "date": "2026-11-29",
+   "vitesse": 64.64,
+   "course": "R262-V-P-MK2J3-258",
+   "debout": 27
+  },
+  {
+   "date": "2026-11-29",
+   "vitesse": 65.08,
+   "course": "R263-T-MK2J3-150261",
+   "debout": 30
   }
  ],
- "cahiers": 212,
+ "cahiers": 213,
  "debut": "2026-10-06",
  "fin": "2026-11-29",
- "hypotheses": 1491,
+ "hypotheses": 1501,
  "verdicts": {
   "partielle": 114,
-  "réfutée": 752,
-  "confirmée": 505,
+  "réfutée": 758,
+  "confirmée": 509,
   "à revoir": 65,
   "en attente": 55
  },
- "erreurs": 135,
- "apprentissages": 1566,
- "pas_simulation": 49092000000,
+ "erreurs": 136,
+ "apprentissages": 1579,
+ "pas_simulation": 50132000000,
  "en_cours": [
   {
-   "id": "R-263",
+   "id": "R-264",
    "date": "2026-11-29",
-   "titre": "La lignée du record gagne-t-elle encore ? Ses deux meilleures reprises une sixième fois, sur deux graines",
+   "titre": "Quelle largeur de hanches fait courir le plus vite, et N0.4, N0.5 et N0.6 rattrapent-ils N0.1 quand on leur donne ses semaines d'entraînement ?",
    "attente": [
     {
-     "code": "H1375",
-     "enonce": "La lignée gagne encore : la fille − sa mère (au banc 80 à 110), au moins +0,5 cm/s de v★ en médiane des quatre.",
-     "credence": 0.45
+     "code": "H1380",
+     "enonce": "La largeur compte : sur les cinq largeurs (moyennes des deux mères), la meilleure n'est pas 4,0 cm et la dépasse d'au moins 1 cm/s de v★.",
+     "credence": 0.35
     },
     {
-     "code": "H1376",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-263 au-delà de 64,30 cm/s avec 20 robots debout ou plus.",
-     "credence": 0.45
-    },
-    {
-     "code": "H1377",
-     "enonce": "64 cm/s avec tous ses robots, deux fois : au moins deux des quatre courses tiennent 64 cm/s ou plus avec les 30 debout.",
+     "code": "H1381",
+     "enonce": "Plus étroit court plus vite : 3,6 cm − 4,0 cm, au moins +1 cm/s (moyennes des deux mères).",
      "credence": 0.3
     },
     {
-     "code": "H1378",
-     "enonce": "La graine pèse : les deux graines d'une même mère diffèrent d'au moins 1 cm/s de v★, chez les deux mères.",
-     "credence": 0.5
+     "code": "H1382",
+     "enonce": "Trop étroit : à 3,2 cm, les pieds se gênent : la v★ à 3,2 cm sous celle de 3,6 cm (moyennes).",
+     "credence": 0.55
+    },
+    {
+     "code": "H1383",
+     "enonce": "Plus large n'aide pas : 4,8 cm − 4,0 cm, au plus 0 (moyennes).",
+     "credence": 0.55
     }
    ],
-   "n_attente": 5
-  },
-  {
-   "id": "R-262",
-   "date": "2026-11-29",
-   "titre": "Le mur de 63 cm/s : est-ce la vitesse des servos ? Et une vraie course (le vol payé) le passerait-elle ?",
-   "attente": [
-    {
-     "code": "H1370",
-     "enonce": "Le mur est dans les servos : S (les servos à 6 V) − C (le témoin), la même mère, au moins +2 cm/s de v★ en médiane des trois paires (au banc 70 à 100).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1371",
-     "enonce": "À 6 V, une lignée passe 65 cm/s avec 20 robots debout ou plus (une mesure, pas un record).",
-     "credence": 0.4
-    },
-    {
-     "code": "H1372",
-     "enonce": "Le vol payé fait voler : au moins une course V passe 2 % du temps ou plus sans pied au sol, à une commande du banc.",
-     "credence": 0.2
-    },
-    {
-     "code": "H1373",
-     "enonce": "Et le vol paie : V − C, au moins +1 cm/s de v★ en médiane des trois paires.",
-     "credence": 0.15
-    }
-   ],
-   "n_attente": 5
+   "n_attente": 10
   },
   {
    "id": "R-247",
@@ -283,9 +267,45 @@
     }
    ],
    "n_attente": 5
+  },
+  {
+   "id": "R-205",
+   "date": "2026-11-18",
+   "titre": "Tomber en avant, le pied près du sol, le tronc jamais vers l'arrière, les coudes libres : la marche y gagne-t-elle ?",
+   "attente": [
+    {
+     "code": "H798",
+     "enonce": "(écrite le 19.11 à 07:35, après R-204 § 7.5 : le critique neuf abîme une marche reprise) L24a2, L24a refait avec le critique réchauffé 60 itérations, garde la marche lente : 20 départs sur 30 ou plus à 5 cm/s (L24a : 7 ; L21d : 28).",
+     "credence": 0.45
+    },
+    {
+     "code": "H799",
+     "enonce": "L24a2 va toujours trop vite à 10 cm/s (1,15 fois ou plus ; L24a : 1,26) : l'excès de vitesse vient de la bascule payée, pas du critique.",
+     "credence": 0.6
+    }
+   ],
+   "n_attente": 2
   }
  ],
  "derniers": [
+  {
+   "id": "R-263",
+   "date": "2026-11-29",
+   "titre": "La lignée du record gagne-t-elle encore ? Ses deux meilleures reprises une sixième fois, sur deux graines",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 3
+   }
+  },
+  {
+   "id": "R-262",
+   "date": "2026-11-29",
+   "titre": "Le mur de 63 cm/s : est-ce la vitesse des servos ? Et une vraie course (le vol payé) le passerait-elle ?",
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 1
+   }
+  },
   {
    "id": "R-261",
    "date": "2026-11-29",
@@ -321,34 +341,25 @@
     "réfutée": 3,
     "confirmée": 2
    }
-  },
-  {
-   "id": "R-257",
-   "date": "2026-11-29",
-   "titre": "N0.2 avec la lignée : la cheville descendue gagne-t-elle autant que N0.1 quand on la reprend ?",
-   "verdicts": {
-    "confirmée": 2,
-    "réfutée": 3
-   }
-  },
-  {
-   "id": "R-256",
-   "date": "2026-11-29",
-   "titre": "Le plafond relevé : leur laisser demander jusqu'à 100 cm/s fait-il aller plus vite ?",
-   "verdicts": {
-    "réfutée": 3,
-    "confirmée": 2
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
   {
+   "id": "R-264",
+   "date": "2026-11-29",
+   "titre": "Quelle largeur de hanches fait courir le plus vite, et N0.4, N0.5 et N0.6 rattrapent-ils N0.1 quand on leur donne ses semaines d'entraînement ?",
+   "verdicts": {
+    "en attente": 10
+   }
+  },
+  {
    "id": "R-263",
    "date": "2026-11-29",
    "titre": "La lignée du record gagne-t-elle encore ? Ses deux meilleures reprises une sixième fois, sur deux graines",
    "verdicts": {
-    "en attente": 5
+    "réfutée": 2,
+    "confirmée": 3
    }
   },
   {
@@ -356,7 +367,8 @@
    "date": "2026-11-29",
    "titre": "Le mur de 63 cm/s : est-ce la vitesse des servos ? Et une vraie course (le vol payé) le passerait-elle ?",
    "verdicts": {
-    "en attente": 5
+    "réfutée": 4,
+    "confirmée": 1
    }
   },
   {

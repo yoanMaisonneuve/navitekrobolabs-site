@@ -1,0 +1,589 @@
+---
+/**
+ * « Le choix des moteurs » : une ébauche de recherche (Yoan, 29.11.2026 13:39 : « une comparaison des moteurs avec tableau, comme pages
+ * d'analyse des choix de conception pour d'autres versions » ; 13:47 : « aussi la batterie, la décharge maximale, la baisse de tension ;
+ * et les moteurs utilisés par les robots et les fabricants de robots et de bras »). Tous les chiffres viennent de src/data/moteurs.json,
+ * écrit par navitek-recherche/choix_moteurs.py (dyad) : nos besoins calculés depuis la course de référence, le modèle et le banc du
+ * record ; les fiches des servos, des batteries et des robots, chacune avec ses sources, vérifiées le 29.11. Le point de départ : un
+ * brainstorming de Yoan avec un assistant IA (gardé dans dyad, recherche/agents/brainstorms/), dont chaque chiffre a été revérifié.
+ * La lecture à voix haute : public/recherche/choix-des-moteurs-lecture.mp3 (loops/outils/voix/lecture_haute.py, la voix Sylvie).
+ */
+import Base from '../../layouts/Base.astro';
+import '../../styles/pages.css';
+import M from '../../data/moteurs.json';
+
+const nf = (x: number | null | undefined, d = 1) =>
+	x == null ? '—' : x.toLocaleString('fr-CA', { minimumFractionDigits: d, maximumFractionDigits: d });
+const genou = (v: number) => M.genou.find((g) => g.v_cm_s === v)?.genou_deg_s ?? null;
+const g60 = genou(60);
+const g75 = genou(75);
+const g90 = genou(90);
+const sg90 = M.servos.find((s) => s.modele.includes('SG90'))!;
+const sgDeg = sg90.points.map((p) => p.deg_s).sort((a, b) => a - b);
+// TowerPro publie deux vitesses pour le SG90 (sa fiche analogique, sa fiche numérique) : on dit les deux
+const sgv = sgDeg[0] === sgDeg[sgDeg.length - 1] ? `${nf(sgDeg[0], 0)} °/s` : `${nf(sgDeg[0], 0)} à ${nf(sgDeg[sgDeg.length - 1], 0)} °/s`;
+const groupes = [
+	{ cle: 'micro', titre: 'Les micro-servos, de 9 à 21 g : la taille de N0.1' },
+	{ cle: 'gros', titre: 'Les plus gros, de 42 à 78 g : la taille de N1 et au-delà' },
+];
+const rec = M.record;
+const ch = M.cheville;
+const besoins = [
+	{ q: 'Le genou, à 60 cm/s', v: `${nf(g60, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
+	{ q: 'Le genou, à 75 cm/s, notre objectif', v: `${nf(g75, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
+	{ q: 'Le genou, à 90 cm/s', v: `${nf(g90, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
+	{ q: 'La cheville de côté, debout sur un pied', v: `${nf(ch.couple_Nm, 3)} N·m`, s: `un SG90 : ${nf(M.sg90_Nm, 3)} N·m, donc ${nf(100 * ch.part_sg90, 0)} % utilisé` },
+	{ q: `L’électricité, au record (${nf(rec.vitesse_cm_s, 2)} cm/s, les ${rec.debout} debout)`, v: `${nf(rec.watts, 1)} W, ${nf(rec.amperes, 1)} A`, s: `${nf(rec.watts_meca, 1)} W de travail, ${nf(rec.watts_joule, 1)} W de chaleur, sous 4,8 V` },
+];
+// La typographie française : une espace insécable avant « : », « ; », « ? », « ! » ; et un nombre reste collé à son unité (un
+// téléphone ne coupe jamais « 4,8 » de « V »).
+const fr = (s: string) =>
+	(s || '')
+		.replace(/ ([:;?!])/g, ' $1')
+		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|%|\$|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1 ');
+const hote = (u: string) => {
+	try {
+		return new URL(u).hostname.replace(/^www\./, '');
+	} catch {
+		return u;
+	}
+};
+---
+
+<Base
+	title="Le choix des moteurs — Navitek Robolabs"
+	description="Ce que N0.1 demande à ses moteurs, mesuré en simulation ; des servos plus rapides et plus forts comparés, chiffres vérifiés aux fiches des fabricants ; la batterie et la tension qui baisse ; ce qu'utilisent les autres robots et bras. Une ébauche de recherche pour nos versions suivantes."
+	current="recherche"
+>
+	<header class="p-tete">
+		<p class="p-sur">Recherche · 29 novembre 2026 · ébauche</p>
+		<h1 class="p-titre">Le choix des moteurs</h1>
+		<p class="p-chapeau">
+			N0.1 court sur dix-sept servos SG90, parmi les moins chers qui existent, et quatre piles AA. À {nf(rec.vitesse_cm_s)}&nbsp;cm/s, ses genoux
+			arrivent au bout de ce que ces servos savent faire. Cette page est une ébauche de recherche&nbsp;: ce que nos simulations disent des
+			besoins du robot, une comparaison de servos plus rapides et plus forts, la batterie qui les nourrit, et ce qu’utilisent les autres
+			robots. Chaque chiffre de fabricant a été vérifié à sa fiche, les sources sont en bas. <strong>Rien n’est encore acheté ni
+			imprimé</strong>&nbsp;: N0.1 garde ses SG90 et ses piles, et ses records se comptent à 4,8&nbsp;V.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">environ 5 min 20</span>
+		<audio id="lh-audio" src="/recherche/choix-des-moteurs-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<section class="p-section">
+		<p class="p-code">La réponse en bref</p>
+		<ol class="cm-bref">
+			<li><b>Le premier mur est la vitesse du genou.</b> À quatre pas par seconde, notre course de référence lui demande {nf(g60, 0)}&nbsp;°/s
+				à 60&nbsp;cm/s et {nf(g75, 0)}&nbsp;°/s à 75&nbsp;cm/s, notre objectif. Un SG90 tourne à {sgv}, à vide, selon la fiche.</li>
+			<li><b>Comparer des servos par leur couple ne suffit pas.</b> Pour courir et sauter, la <em>puissance</em> compte&nbsp;: le couple
+				multiplié par la vitesse. Nous la ramenons au gramme, parce que chaque servo pèse au bout d’une jambe.</li>
+			<li><b>La batterie compte autant que le moteur.</b> Au record, les servos tirent environ {nf(rec.amperes, 0)}&nbsp;A. Une pile cède
+				de la tension sous le courant, et un servo perd de la force et de la vitesse avec sa tension. Notre simulation suppose
+				4,8&nbsp;V constants&nbsp;: c’est un écart à mesurer.</li>
+			<li><b>Les robots qui courent vraiment n’utilisent pas de servos de modélisme.</b> Ils utilisent des moteurs sans balais à faible
+				réduction. Les petits humanoïdes et les bras d’apprentissage utilisent des servos à bus, qui disent leur position.</li>
+			<li><b>Tout passera d’abord par la simulation.</b> Un servo, dans notre modèle, c’est trois nombres&nbsp;: son couple, sa vitesse
+				et sa masse. On les change, on reprend l’apprentissage, on juge au même banc.</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Ce que N0.1 demande à ses moteurs</p>
+		<p>
+			Mesuré dans notre simulation, sur la course de référence, le modèle du robot et le banc du record. Le robot a dix-sept articulations&nbsp;:
+			cinq par jambe, trois par bras, une au cou.
+		</p>
+		<div class="cm-besoins">
+			{besoins.map((b) => (
+				<div class="cm-b">
+					<p class="cm-b-q">{fr(b.q)}</p>
+					<p class="cm-b-v">{b.v}</p>
+					<p class="cm-b-s">{fr(b.s)}</p>
+				</div>
+			))}
+		</div>
+		<p>
+			<b>Pourquoi le genou.</b> Notre robot court à un rythme fixe, quatre pas par seconde, comme sa course de référence. Pour aller plus
+			vite, il allonge son pas&nbsp;; ses angles balaient plus large dans le même temps, et la vitesse du genou monte avec celle du robot&nbsp;:
+			{nf(g60, 0)}&nbsp;°/s à 60&nbsp;cm/s, {nf(g90, 0)}&nbsp;°/s à 90. Un SG90 tourne à {sgv} sans charge (TowerPro en publie deux), et moins
+			sous charge&nbsp;; notre modèle lui en donne 506. C’est là que nous plaçons le mur autour de 63 à 64&nbsp;cm/s. Deux façons de le
+			passer&nbsp;: un genou plus rapide, ou le vol (les deux pieds en l’air, qui avancent sans balayer).
+		</p>
+		<p>
+			<b>Pourquoi la cheville de côté.</b> Sur un pied, tout le robot pèse à côté de l’axe de sa cheville&nbsp;: elle le tient déjà à
+			{nf(100 * ch.part_sg90, 0)}&nbsp;% de sa force. C’est aussi pour ça que nous essayons des hanches plus étroites
+			(<a href="/recherche">R-264</a>)&nbsp;: les pieds plus près l’un de l’autre, la cheville force moins.
+		</p>
+		<p>
+			<b>Où va l’électricité.</b> Au record, {nf(rec.watts, 1)}&nbsp;W entrent dans les servos&nbsp;; {nf(rec.watts_meca, 1)}&nbsp;W en
+			ressortent en travail. Le reste chauffe leurs bobinages&nbsp;: un petit moteur qui force lentement, c’est surtout un radiateur.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Comparer des servos</p>
+		<p>
+			Une fiche de servo donne trois nombres&nbsp;: son <b>couple de blocage</b> (la force la plus grande, arrêté, en kg·cm), sa
+			<b>vitesse à vide</b> (le temps pour tourner de 60° sans charge) et sa <b>masse</b>. Entre les deux extrêmes, un moteur à courant
+			continu échange l’un contre l’autre en ligne droite&nbsp;: à mi-vitesse, il ne donne plus que la moitié de son couple. Sa
+			<b>puissance de pointe</b>, c’est donc le quart du produit des deux&nbsp;:
+		</p>
+		<p class="cm-formule">puissance de pointe = couple de blocage × vitesse à vide ÷ 4</p>
+		<p>
+			Ramenée au gramme, elle dit ce qu’un servo apporte à une jambe qui doit le porter. Le couple par gramme, seul, favorise les servos
+			lents et forts&nbsp;; or courir demande de la vitesse. La dernière colonne de chaque fiche, et la puissance en watts sous elle,
+			sont calculées par nous à partir des chiffres du fabricant.
+		</p>
+		{groupes.map((gr) => (
+			<>
+				<h2 class="cm-st">{fr(gr.titre)}</h2>
+				<div class="cm-cartes">
+					{M.servos.filter((s) => s.groupe === gr.cle).map((s) => (
+						<article class={'cm-carte' + (s.modele.includes('SG90') ? ' cm-nous' : '')}>
+							<h3 class="cm-nom">{s.modele}{s.doute ? ' *' : ''}<span class="cm-masse">{nf(s.masse_g, s.masse_g % 1 ? 1 : 0)}&nbsp;g</span></h3>
+							<p class="cm-detail">{fr([s.categorie, s.detail, s.prix && s.prix !== '—' ? `environ ${s.prix} pièce` : ''].filter(Boolean).join(' · '))}</p>
+							<table class="cm-pts">
+								<thead><tr><th>Tension</th><th>Couple</th><th>À vide</th><th>Par gramme</th></tr></thead>
+								<tbody>
+									{s.points.map((p) => (
+										<tr>
+											<td>{nf(p.v, 1)}&nbsp;V{p.note && <span class="cm-petit">{p.note}</span>}</td>
+											<td>{nf(p.couple_kgcm, 1)}&nbsp;kg·cm</td>
+											<td class={p.deg_s >= (g75 ?? 1e9) ? 'cm-fort' : ''}>{nf(p.deg_s, 0)}&nbsp;°/s</td>
+											<td>{p.mW_par_g != null ? `${nf(p.mW_par_g, 0)} mW/g` : '—'}<span class="cm-petit">{nf(p.puissance_W, 2)}&nbsp;W</span></td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</article>
+					))}
+				</div>
+			</>
+		))}
+		<p class="cm-legende">
+			En gras&nbsp;: une vitesse à vide d’au moins {nf(g75, 0)}&nbsp;°/s, ce que notre genou demande à 75&nbsp;cm/s. Sous charge, un servo
+			tourne moins vite que sa vitesse à vide&nbsp;: il faut de la marge. Un astérisque&nbsp;: une fiche incertaine (voir les doutes, en bas).
+			1&nbsp;kg·cm = 0,098&nbsp;N·m&nbsp;; les prix, ceux du jour chez un vendeur.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">La batterie, et la tension qui baisse</p>
+		<p>
+			Une batterie n’est pas une source parfaite&nbsp;: elle a une <b>résistance interne</b>. Sous un courant, sa tension baisse d’autant&nbsp;:
+		</p>
+		<p class="cm-formule">tension aux servos = tension de la batterie − courant × résistance interne</p>
+		<p>
+			Or la force et la vitesse d’un servo suivent sa tension, à peu près en proportion&nbsp;: une baisse de 15&nbsp;% lui coûte environ
+			15&nbsp;% de couple et de vitesse. Au record, N0.1 tire environ {nf(rec.amperes, 0)}&nbsp;A en moyenne, plus aux poussées. Le
+			boîtier compte aussi&nbsp;: chaque ressort de contact ajoute sa résistance. Et chaque batterie a un courant qu’elle ne doit pas
+			dépasser.
+		</p>
+		{M.batteries.length > 0 && (
+			<div class="cm-cartes">
+				{M.batteries.map((b) => (
+					<article class={'cm-carte' + (b.nous ? ' cm-nous' : '')}>
+						<h3 class="cm-nom">{b.nom}<span class="cm-masse">{nf(b.v_nom, 1)}&nbsp;V</span></h3>
+						{b.note && <p class="cm-detail">{fr(b.note)}</p>}
+						<dl class="cm-dl">
+							<dt>Résistance interne</dt><dd>{nf(b.r_total_ohm[0], 2)} à {nf(b.r_total_ohm[1], 2)}&nbsp;Ω</dd>
+							<dt>Baisse à 4&nbsp;A</dt><dd class="cm-fort">{nf(b.chute_4A[0], 1)} à {nf(b.chute_4A[1], 1)}&nbsp;V</dd>
+							<dt>Courant permis</dt><dd>{b.courant_max || '—'}</dd>
+							<dt>Masse</dt><dd>{b.masse_g != null ? `${nf(b.masse_g, 0)} g` : '—'}</dd>
+							<dt>Au rythme du record</dt><dd>{b.autonomie_min != null ? `environ ${b.autonomie_min} min` : '—'}</dd>
+						</dl>
+					</article>
+				))}
+			</div>
+		)}
+		{M.batteries.length === 0 && (
+			<p class="cm-legende">
+				Les batteries une par une (leur résistance interne, le courant qu’elles permettent, leur baisse de tension à 4&nbsp;A, leur masse)
+				sont en cours de vérification à leurs fiches&nbsp;; elles s’ajouteront ici.
+			</p>
+		)}
+		{(M.notes.regles_batterie || []).length > 0 && (
+			<ul class="cm-regles">
+				{M.notes.regles_batterie.map((r: string) => <li set:html={fr(r)} />)}
+			</ul>
+		)}
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Ce qu’utilisent les autres robots</p>
+		<p>
+			{fr(M.notes.robots_intro || '')}
+		</p>
+		{M.robots.length > 0 && (
+			<div class="cm-cartes cm-robots">
+				{M.robots.map((r) => (
+					<article class="cm-carte">
+						<p class="cm-fam">{r.famille}</p>
+						<h3 class="cm-nom">{r.robot}</h3>
+						<p class="cm-detail">{fr([r.fabricant, r.taille && r.taille !== '—' ? r.taille : ''].filter(Boolean).join(' · '))}</p>
+						<p class="cm-txt">{fr(r.actionneurs)}</p>
+					</article>
+				))}
+			</div>
+		)}
+		<ul class="cm-regles">
+			{(M.notes.familles || []).map((r: string) => <li set:html={fr(r)} />)}
+		</ul>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Ce que nous en retenons, pour l’instant</p>
+		<ol class="cm-bref">
+			{(M.notes.retenons || []).map((r: string) => <li set:html={fr(r)} />)}
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Comment nous les essaierons, avant d’en acheter un seul</p>
+		<p>
+			Dans notre simulation, chaque servo est un moteur de position avec trois nombres&nbsp;: son couple le plus grand
+			({nf(M.sg90_Nm, 4)}&nbsp;N·m pour le SG90), un frottement qui fixe sa vitesse à vide (le couple divisé par le frottement&nbsp;: 506&nbsp;°/s
+			chez nous) et sa masse, au bout de la jambe. Pour essayer un autre servo, on change ces trois nombres, on reprend l’apprentissage
+			depuis nos meilleurs coureurs (les semaines de N0.1, comme pour les formes N0.3 à N0.6), et on juge au même banc. Un premier essai
+			tourne déjà (R-262)&nbsp;: la même reprise avec des servos 25&nbsp;% plus forts, comme un SG90 nourri en 6&nbsp;V. Il dira si le mur
+			est bien dans les servos.
+		</p>
+		<p>
+			Une suite à essayer&nbsp;: mettre la batterie dans la simulation (sa tension qui baisse avec le courant), pour que nos robots apprennent
+			avec les piles qu’ils porteront.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">D’où viennent les chiffres</p>
+		<p>
+			Le point de départ&nbsp;: une conversation de Yoan avec un assistant IA (Gemini, le 29 novembre), gardée dans nos brainstormings.
+			Ses listes de servos et de batteries étaient utiles, mais plusieurs chiffres changeaient d’une réponse à l’autre. Chaque chiffre de
+			cette page vient donc de la fiche du fabricant, ou d’un vendeur qui la reproduit, ou de la publication du robot&nbsp;; nos besoins
+			viennent de notre code. Les doutes qui restent&nbsp;:
+		</p>
+		<ul class="cm-regles">
+			{M.doutes.map((d: string) => <li set:html={fr(d)} />)}
+		</ul>
+		<details class="cm-sources">
+			<summary>Les sources, fiche par fiche</summary>
+			<ul>
+				{[...M.servos.map((s) => [s.modele, s.sources]), ...M.batteries.map((b) => [b.nom, b.sources]), ...M.robots.map((r) => [r.robot, r.sources])].map(
+					([n, us]) => (
+						<li>
+							<b>{n}</b>&nbsp;: {(us as string[]).map((u, k) => <>{k > 0 && ', '}<a href={u} rel="noopener">{hote(u)}</a></>)}
+						</li>
+					)
+				)}
+			</ul>
+		</details>
+		<p class="cm-liens">
+			<a href="/robots">Nos robots, N0.1 à N0.6</a> · <a href="/recherche/le-palier">Le palier de 32&nbsp;cm/s</a> · <a href="/these/">la thèse</a> · <a href="/recherche">les cahiers de recherche</a>
+		</p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Reprendre la lecture';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.cm-bref,
+	.cm-regles {
+		display: grid;
+		gap: 0.6rem;
+		padding-left: 1.3em;
+		margin: 0.4rem 0 0;
+	}
+	.cm-bref li::marker {
+		color: var(--c-accent);
+		font-weight: 700;
+	}
+	.cm-tab {
+		overflow-x: auto;
+		margin: 0.7rem 0 0.6rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 12px;
+		background: var(--c-card);
+	}
+	.cm-tab table {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: 0.92rem;
+	}
+	.cm-tab th,
+	.cm-tab td {
+		text-align: left;
+		vertical-align: top;
+		padding: 8px 10px;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.cm-tab tbody tr:last-child td {
+		border-bottom: 0;
+	}
+	.cm-tab th {
+		font: 600 0.72rem var(--sans);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		vertical-align: bottom;
+	}
+	.cm-n {
+		text-align: right !important;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.cm-fort {
+		font-weight: 700;
+		color: var(--c-accent);
+	}
+	.cm-detail {
+		display: block;
+		font-size: 0.8rem;
+		color: var(--c-muted);
+		margin-top: 2px;
+		min-width: 9rem;
+	}
+	/* Les besoins : une grille de petites cartes (deux par rang sur un téléphone) */
+	.cm-besoins {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+		gap: 10px;
+		margin: 0.7rem 0 0.9rem;
+	}
+	.cm-b {
+		border: 1px solid var(--c-card-border);
+		border-radius: 12px;
+		background: var(--c-card);
+		padding: 10px 12px;
+		display: grid;
+		gap: 3px;
+		align-content: start;
+	}
+	.cm-b p {
+		margin: 0;
+	}
+	.cm-b-q {
+		font-size: 0.86rem;
+		line-height: 1.35;
+	}
+	.cm-b-v {
+		font: 700 1.2rem/1.2 var(--sans);
+		color: var(--c-accent);
+		font-variant-numeric: tabular-nums;
+	}
+	.cm-b-s {
+		font-size: 0.8rem;
+		line-height: 1.35;
+		color: var(--c-muted);
+	}
+	/* Les fiches : une par servo, par batterie, par robot ; une colonne sur un téléphone */
+	.cm-cartes {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 12px;
+		margin: 0.6rem 0 0.8rem;
+	}
+	.cm-robots {
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	}
+	.cm-carte {
+		min-width: 0;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		padding: 12px 14px;
+		display: grid;
+		gap: 6px;
+		align-content: start;
+	}
+	.cm-nous {
+		border-color: var(--c-accent);
+	}
+	.cm-carte p {
+		margin: 0;
+	}
+	.cm-nom {
+		margin: 0;
+		font: 700 1rem/1.3 var(--sans);
+		display: flex;
+		justify-content: space-between;
+		gap: 10px;
+		align-items: baseline;
+	}
+	.cm-masse {
+		font-weight: 600;
+		color: var(--c-muted);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.cm-fam {
+		font: 600 0.7rem var(--sans);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--c-accent);
+	}
+	.cm-txt {
+		font-size: 0.9rem;
+		line-height: 1.45;
+	}
+	.cm-pts {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.84rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.cm-pts th {
+		font: 600 0.66rem var(--sans);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		text-align: right;
+		padding: 2px 4px 4px;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.cm-pts td {
+		text-align: right;
+		vertical-align: top;
+		padding: 5px 4px;
+		border-bottom: 1px solid var(--c-rule);
+		white-space: nowrap;
+	}
+	.cm-pts th:first-child,
+	.cm-pts td:first-child {
+		text-align: left;
+		padding-left: 0;
+	}
+	.cm-pts th:last-child,
+	.cm-pts td:last-child {
+		padding-right: 0;
+	}
+	.cm-pts tr:last-child td {
+		border-bottom: 0;
+	}
+	.cm-petit {
+		display: block;
+		font-size: 0.72rem;
+		color: var(--c-muted);
+		white-space: normal;
+	}
+	.cm-dl {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 4px 12px;
+		margin: 0;
+		font-size: 0.86rem;
+	}
+	.cm-dl dt {
+		color: var(--c-muted);
+	}
+	.cm-dl dd {
+		margin: 0;
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+	.cm-st {
+		margin: 1.1rem 0 0.2rem;
+		font-size: 1.02rem;
+		line-height: 1.3;
+		text-wrap: balance;
+	}
+	.cm-formule {
+		margin: 0.5rem 0;
+		padding: 0.6rem 0.9rem;
+		border-left: 3px solid var(--c-accent);
+		background: var(--c-card);
+		font-weight: 600;
+	}
+	.cm-legende {
+		font-size: 0.86rem;
+		color: var(--c-muted);
+	}
+	.cm-sources {
+		margin-top: 0.8rem;
+		font-size: 0.88rem;
+	}
+	.cm-sources summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+	.cm-sources ul {
+		display: grid;
+		gap: 0.35rem;
+		padding-left: 1.2em;
+		margin-top: 0.5rem;
+		overflow-wrap: anywhere;
+	}
+	.cm-liens {
+		margin-top: 0.9rem;
+		color: var(--c-muted);
+	}
+</style>
