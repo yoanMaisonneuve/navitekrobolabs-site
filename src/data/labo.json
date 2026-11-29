@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-29 08:59",
+ "ecrit": "2026-11-29 10:04",
  "record": {
   "vitesse": 63.18,
   "commande": 100.0,
@@ -179,14 +179,14 @@
  "hypotheses": 1472,
  "verdicts": {
   "partielle": 114,
-  "réfutée": 740,
-  "confirmée": 498,
+  "réfutée": 743,
+  "confirmée": 500,
   "à revoir": 65,
-  "en attente": 55
+  "en attente": 50
  },
  "erreurs": 135,
- "apprentissages": 1520,
- "pas_simulation": 46852000000,
+ "apprentissages": 1531,
+ "pas_simulation": 47492000000,
  "en_cours": [
   {
    "id": "R-259",
@@ -212,34 +212,6 @@
      "code": "H1359",
      "enonce": "N0.6 (les trois) bat N0.1 : la moyenne de v★ de ses trois graines moins celle de N0.1, au moins +2 cm/s.",
      "credence": 0.25
-    }
-   ],
-   "n_attente": 5
-  },
-  {
-   "id": "R-258",
-   "date": "2026-11-29",
-   "titre": "Payer d'imiter des pas impossibles freine-t-il ? La course de référence arrêtée à 60 cm/s, la commande jusqu'à 90 et 100",
-   "attente": [
-    {
-     "code": "H1351",
-     "enonce": "Arrêter la référence à 60 fait aller plus vite : R-258 − R-256 (la même mère, le même plafond), au moins +1 cm/s de v★ en médiane des huit paires (au banc 70 à 100).",
-     "credence": 0.4
-    },
-    {
-     "code": "H1352",
-     "enonce": "Et ils ne reculent plus en apprenant encore : R-258 − la mère (R-254, au banc 70 à 100), au moins 0 en médiane des huit.",
-     "credence": 0.35
-    },
-    {
-     "code": "H1353",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-258 au-delà de 63,18 cm/s avec 20 robots debout ou plus.",
-     "credence": 0.3
-    },
-    {
-     "code": "H1354",
-     "enonce": "La tenue en haut ne se perd pas : les robots debout à 100 cm/s demandés, R-258 − R-256, au moins 0 en médiane des huit paires.",
-     "credence": 0.5
     }
    ],
    "n_attente": 5
@@ -271,9 +243,36 @@
     }
    ],
    "n_attente": 5
+  },
+  {
+   "id": "R-205",
+   "date": "2026-11-18",
+   "titre": "Tomber en avant, le pied près du sol, le tronc jamais vers l'arrière, les coudes libres : la marche y gagne-t-elle ?",
+   "attente": [
+    {
+     "code": "H798",
+     "enonce": "(écrite le 19.11 à 07:35, après R-204 § 7.5 : le critique neuf abîme une marche reprise) L24a2, L24a refait avec le critique réchauffé 60 itérations, garde la marche lente : 20 départs sur 30 ou plus à 5 cm/s (L24a : 7 ; L21d : 28).",
+     "credence": 0.45
+    },
+    {
+     "code": "H799",
+     "enonce": "L24a2 va toujours trop vite à 10 cm/s (1,15 fois ou plus ; L24a : 1,26) : l'excès de vitesse vient de la bascule payée, pas du critique.",
+     "credence": 0.6
+    }
+   ],
+   "n_attente": 2
   }
  ],
  "derniers": [
+  {
+   "id": "R-258",
+   "date": "2026-11-29",
+   "titre": "Payer d'imiter des pas impossibles freine-t-il ? La course de référence arrêtée à 60 cm/s, la commande jusqu'à 90 et 100",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 2
+   }
+  },
   {
    "id": "R-257",
    "date": "2026-11-29",
@@ -318,15 +317,6 @@
     "réfutée": 4,
     "confirmée": 1
    }
-  },
-  {
-   "id": "R-251",
-   "date": "2026-11-29",
-   "titre": "N0.2, la cheville descendue, va-t-il plus vite avec la recette des records ?",
-   "verdicts": {
-    "confirmée": 2,
-    "réfutée": 1
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
@@ -344,7 +334,8 @@
    "date": "2026-11-29",
    "titre": "Payer d'imiter des pas impossibles freine-t-il ? La course de référence arrêtée à 60 cm/s, la commande jusqu'à 90 et 100",
    "verdicts": {
-    "en attente": 5
+    "réfutée": 3,
+    "confirmée": 2
    }
   },
   {
