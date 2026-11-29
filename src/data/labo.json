@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-29 12:04",
+ "ecrit": "2026-11-29 12:48",
  "record": {
   "vitesse": 64.3,
   "commande": 90.0,
@@ -191,14 +191,14 @@
  "hypotheses": 1486,
  "verdicts": {
   "partielle": 114,
-  "réfutée": 747,
-  "confirmée": 501,
+  "réfutée": 749,
+  "confirmée": 504,
   "à revoir": 65,
-  "en attente": 59
+  "en attente": 54
  },
  "erreurs": 135,
- "apprentissages": 1556,
- "pas_simulation": 48612000000,
+ "apprentissages": 1562,
+ "pas_simulation": 48892000000,
  "en_cours": [
   {
    "id": "R-262",
@@ -257,35 +257,44 @@
    "n_attente": 4
   },
   {
-   "id": "R-260",
-   "date": "2026-11-29",
-   "titre": "Le plafond de 62-63 cm/s tient-il à une lignée ou à la recette ? La seule lignée qui gagne encore, et six lignées neuves",
+   "id": "R-247",
+   "date": "2026-11-28",
+   "titre": "Le meilleur réseau dans la recette du record bat-il 39,11 cm/s, et un apprentissage plus long monte-t-il vers 60 cm/s ?",
    "attente": [
     {
-     "code": "H1361",
-     "enonce": "La lignée M-K2J3 gagne encore : la fille − sa mère (au banc 80 à 110), au moins +0,5 cm/s de v★ en médiane des trois.",
-     "credence": 0.4
+     "code": "H1296",
+     "enonce": "Dans la recette du record, 4 × 256 atteint le suivi 0,8 en au moins 20 % de pas de moins que 2 × 256 (médiane des graines 150207 à 150212).",
+     "credence": 0.5
     },
     {
-     "code": "H1362",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-260 au-delà de 63,18 cm/s avec 20 robots debout ou plus.",
+     "code": "H1297",
+     "enonce": "4 × 256 ne perd rien au banc dans la recette du record : à 36 cm/s commandés, au plus 0,5 cm/s sous 2 × 256 en médiane des paires (ou au-dessus).",
+     "credence": 0.5
+    },
+    {
+     "code": "H1298",
+     "enonce": "512-256-128 va plus vite au banc que 2 × 256 dans la recette du record : au moins +1 cm/s à 36 cm/s commandés, en médiane des paires.",
      "credence": 0.35
     },
     {
-     "code": "H1363",
-     "enonce": "Nées de zéro avec la recette entière, en 40 M de pas : la v★ médiane des six lignées neuves, au moins 55 cm/s (au banc 60 à 90).",
+     "code": "H1299",
+     "enonce": "Un nouveau record de N0.1 (4,8 V) parmi les 18 courses de Z4 et Z5 : au-delà de 39,11 cm/s avec au moins 20 robots debout, à une commande jugée.",
      "credence": 0.35
-    },
-    {
-     "code": "H1364",
-     "enonce": "La meilleure des six lignées neuves, au moins 58 cm/s.",
-     "credence": 0.3
     }
    ],
    "n_attente": 5
   }
  ],
  "derniers": [
+  {
+   "id": "R-260",
+   "date": "2026-11-29",
+   "titre": "Le plafond de 62-63 cm/s tient-il à une lignée ou à la recette ? La seule lignée qui gagne encore, et six lignées neuves",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 2
+   }
+  },
   {
    "id": "R-259",
    "date": "2026-11-29",
@@ -331,14 +340,6 @@
     "réfutée": 3,
     "confirmée": 1
    }
-  },
-  {
-   "id": "R-254",
-   "date": "2026-11-29",
-   "titre": "La commande encore plus haute : le seuil à 0,65 paie-t-il plus que 0,75 ?",
-   "verdicts": {
-    "confirmée": 5
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
@@ -364,7 +365,8 @@
    "date": "2026-11-29",
    "titre": "Le plafond de 62-63 cm/s tient-il à une lignée ou à la recette ? La seule lignée qui gagne encore, et six lignées neuves",
    "verdicts": {
-    "en attente": 5
+    "confirmée": 3,
+    "réfutée": 2
    }
   },
   {
