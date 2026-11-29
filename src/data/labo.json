@@ -1,14 +1,14 @@
 {
- "ecrit": "2026-11-29 11:18",
+ "ecrit": "2026-11-29 12:04",
  "record": {
-  "vitesse": 63.18,
-  "commande": 100.0,
-  "debout": 29,
-  "course": "R254-D-K2J3",
+  "vitesse": 64.3,
+  "commande": 90.0,
+  "debout": 24,
+  "course": "R260-A-R258-T-MK2J3",
   "date": "2026-11-29",
-  "froude": 0.1867,
-  "kmh_humain": 4.62,
-  "tailles_par_s": 1.68
+  "froude": 0.1933,
+  "kmh_humain": 4.7,
+  "tailles_par_s": 1.71
  },
  "objectif": {
   "vitesse": 75.0,
@@ -171,23 +171,63 @@
    "vitesse": 63.18,
    "course": "R254-D-K2J3",
    "debout": 29
+  },
+  {
+   "date": "2026-11-29",
+   "vitesse": 64.26,
+   "course": "R260-A-R258-P-MK2J3",
+   "debout": 30
+  },
+  {
+   "date": "2026-11-29",
+   "vitesse": 64.3,
+   "course": "R260-A-R258-T-MK2J3",
+   "debout": 24
   }
  ],
- "cahiers": 210,
+ "cahiers": 211,
  "debut": "2026-10-06",
  "fin": "2026-11-29",
- "hypotheses": 1481,
+ "hypotheses": 1486,
  "verdicts": {
   "partielle": 114,
   "réfutée": 747,
   "confirmée": 501,
   "à revoir": 65,
-  "en attente": 54
+  "en attente": 59
  },
  "erreurs": 135,
- "apprentissages": 1549,
- "pas_simulation": 48212000000,
+ "apprentissages": 1556,
+ "pas_simulation": 48612000000,
  "en_cours": [
+  {
+   "id": "R-262",
+   "date": "2026-11-29",
+   "titre": "Le mur de 63 cm/s : est-ce la vitesse des servos ? Et une vraie course (le vol payé) le passerait-elle ?",
+   "attente": [
+    {
+     "code": "H1370",
+     "enonce": "Le mur est dans les servos : S (les servos à 6 V) − C (le témoin), la même mère, au moins +2 cm/s de v★ en médiane des trois paires (au banc 70 à 100).",
+     "credence": 0.5
+    },
+    {
+     "code": "H1371",
+     "enonce": "À 6 V, une lignée passe 65 cm/s avec 20 robots debout ou plus (une mesure, pas un record).",
+     "credence": 0.4
+    },
+    {
+     "code": "H1372",
+     "enonce": "Le vol payé fait voler : au moins une course V passe 2 % du temps ou plus sans pied au sol, à une commande du banc.",
+     "credence": 0.2
+    },
+    {
+     "code": "H1373",
+     "enonce": "Et le vol paie : V − C, au moins +1 cm/s de v★ en médiane des trois paires.",
+     "credence": 0.15
+    }
+   ],
+   "n_attente": 5
+  },
   {
    "id": "R-261",
    "date": "2026-11-29",
@@ -240,34 +280,6 @@
      "code": "H1364",
      "enonce": "La meilleure des six lignées neuves, au moins 58 cm/s.",
      "credence": 0.3
-    }
-   ],
-   "n_attente": 5
-  },
-  {
-   "id": "R-247",
-   "date": "2026-11-28",
-   "titre": "Le meilleur réseau dans la recette du record bat-il 39,11 cm/s, et un apprentissage plus long monte-t-il vers 60 cm/s ?",
-   "attente": [
-    {
-     "code": "H1296",
-     "enonce": "Dans la recette du record, 4 × 256 atteint le suivi 0,8 en au moins 20 % de pas de moins que 2 × 256 (médiane des graines 150207 à 150212).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1297",
-     "enonce": "4 × 256 ne perd rien au banc dans la recette du record : à 36 cm/s commandés, au plus 0,5 cm/s sous 2 × 256 en médiane des paires (ou au-dessus).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1298",
-     "enonce": "512-256-128 va plus vite au banc que 2 × 256 dans la recette du record : au moins +1 cm/s à 36 cm/s commandés, en médiane des paires.",
-     "credence": 0.35
-    },
-    {
-     "code": "H1299",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) parmi les 18 courses de Z4 et Z5 : au-delà de 39,11 cm/s avec au moins 20 robots debout, à une commande jugée.",
-     "credence": 0.35
     }
    ],
    "n_attente": 5
@@ -331,6 +343,14 @@
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-262",
+   "date": "2026-11-29",
+   "titre": "Le mur de 63 cm/s : est-ce la vitesse des servos ? Et une vraie course (le vol payé) le passerait-elle ?",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
   {
    "id": "R-261",
    "date": "2026-11-29",
