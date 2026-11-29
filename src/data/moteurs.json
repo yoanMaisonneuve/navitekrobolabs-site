@@ -33,13 +33,13 @@
   "part_sg90": 0.78
  },
  "record": {
-  "course": "N0.1-R260-A-R258-P-MK2J3",
-  "vitesse_cm_s": 64.26,
+  "course": "N0.1-R263-T-MK2J3-150261",
+  "vitesse_cm_s": 65.08,
   "debout": 30,
-  "watts_meca": 2.809,
-  "watts_joule": 16.315,
-  "watts": 19.12,
-  "amperes": 3.98
+  "watts_meca": 3.087,
+  "watts_joule": 17.844,
+  "watts": 20.93,
+  "amperes": 4.36
  },
  "sg90_Nm": 0.1766,
  "servos": [
@@ -527,7 +527,104 @@
    ]
   }
  ],
- "batteries": [],
+ "batteries": [
+  {
+   "nom": "4 piles AA NiMH (eneloop)",
+   "nous": true,
+   "note": "les nôtres",
+   "tension": "4,8 V (5,5 chargées ; vides à 4,0)",
+   "r_interne": "25 à 29 mΩ par pile",
+   "a4A": "4,7 V au départ, 4,6 après 1 Ah, 4,4 après 1,5 Ah",
+   "courant": "pas de limite publiée ; essayées jusqu'à 10 A",
+   "masse": "108 g",
+   "autonomie": "environ 25 min (sous 4,5 V après 19 min)",
+   "sources": [
+    "https://www.peak-system.com/produktcd/Tools/PCAN-Diag%20FD/Documentation/Addendum%20Batteries/Panasonic_Cell%20Type%20BK-3MCC.pdf",
+    "https://lygte-info.dk/review/batteries2012/Eneloop%20AA%20BK-3MCC%201900mAh%20%28White%29%20UK.html",
+    "https://eneloop101.com/batteries/eneloop-test-results/"
+   ]
+  },
+  {
+   "nom": "4 piles AA alcalines (Energizer E91)",
+   "note": "à éviter",
+   "tension": "6,0 V (6,4 neuves ; vides à 3,2)",
+   "r_interne": "0,15 à 0,30 Ω par pile neuve ; le double à mi-charge",
+   "a4A": "environ 4,0 V, neuves",
+   "courant": "aucune limite publiée (la fiche s'arrête à 2 A)",
+   "masse": "92 g",
+   "autonomie": "impossible : 17 W au plus, il en faut 19",
+   "sources": [
+    "https://courses.egr.uh.edu/ECE/ECE2100/Archive/Spring%202024%20Honors/E91.pdf",
+    "https://data.energizer.com/pdfs/alkaline_appman.pdf"
+   ]
+  },
+  {
+   "nom": "5 piles AA NiMH (eneloop)",
+   "tension": "6,0 V (6,9 chargées ; vides à 5,0)",
+   "r_interne": "25 à 29 mΩ par pile",
+   "a4A": "5,9 V au départ, 5,5 après 1,5 Ah",
+   "courant": "pas de limite publiée",
+   "masse": "135 g",
+   "autonomie": "environ 33 min",
+   "sources": [
+    "https://www.peak-system.com/produktcd/Tools/PCAN-Diag%20FD/Documentation/Addendum%20Batteries/Panasonic_Cell%20Type%20BK-3MCC.pdf"
+   ]
+  },
+  {
+   "nom": "LiPo 2S (7,4 V) et un régulateur de 6 V",
+   "note": "pour N0.8",
+   "tension": "le rail des servos tient 6,0 V (la LiPo : 8,4 chargée ; vide à 6,0)",
+   "r_interne": "6 mΩ pour un bloc de 860 mAh (2S2P) ; non publiée pour les petits 2S1P",
+   "a4A": "6,0 V tenus par le régulateur ; la batterie tire 2,9 A et baisse de moins de 0,2 V",
+   "courant": "la batterie : 58 A (1 300 mAh, 45C) ; le régulateur : 5 A continus, 15 en pointe",
+   "masse": "environ 110 g (90 + 21)",
+   "autonomie": "environ 25 min (1 300 mAh) ; 16 min (850 mAh)",
+   "sources": [
+    "https://cdn.shopify.com/s/files/1/0609/0811/0079/files/MaxAmps_860_2S2P_LiPo_Data_Sheet.pdf",
+    "https://www.hobbywing.com/en/products/ubec-5a93",
+    "https://www.amainhobbies.com/gens-ace-2s-lipo-battery-45c-7.4v-1300mah-gea2s130045d/p1336212"
+   ]
+  },
+  {
+   "nom": "2 piles Li-ion 14500, sans protection",
+   "tension": "7,2 V (8,4 chargées ; vides à 5,0)",
+   "r_interne": "au plus 25 mΩ par pile (à 1 kHz)",
+   "a4A": "une baisse de 0,2 à 0,3 V",
+   "courant": "7 A (Vapcell 650 mAh)",
+   "masse": "environ 44 g",
+   "autonomie": "environ 12 min",
+   "sources": [
+    "https://lygte-info.dk/review/batteries2012/Vapcell%20INR14500%20650mAh%20(Blue)%20UK.html",
+    "https://lygte-info.dk/review/batteries2012/Efest%20IMR14500%20650mAh%20(Purple)%202017%20UK.html"
+   ]
+  },
+  {
+   "nom": "2 piles Li-ion 14500, protégées",
+   "note": "à éviter",
+   "tension": "7,2 V",
+   "r_interne": "leur circuit de protection en ajoute",
+   "a4A": "elles coupent avant : leur protection saute vers 2 à 3 A",
+   "courant": "2 à 3 A",
+   "masse": "environ 40 g",
+   "autonomie": "impossible : 19 W demandent 2,9 A en continu",
+   "sources": [
+    "https://lygte-info.dk/review/batteries2012/Vapcell%20INR14500%20950mAh%20P1409A%20(Black-red)%202020%20UK.html",
+    "https://lygte-info.dk/review/batteries2012/Keeppower%2014500%20800mAh%20(Black)%20UK.html"
+   ]
+  },
+  {
+   "nom": "2 piles Li-ion 18650 (Samsung 25R)",
+   "tension": "7,2 V (8,4 chargées ; vides à 5,0)",
+   "r_interne": "19 mΩ par pile (en continu)",
+   "a4A": "une baisse de 0,15 V",
+   "courant": "20 A en continu",
+   "masse": "87 g",
+   "autonomie": "environ 45 min avec un régulateur",
+   "sources": [
+    "https://www.akkuman.de/shop/mediafiles/PDF/18650%20Lithium/samsung%20inr18650-25r%2036v%202550mah%208c%2020a.pdf"
+   ]
+  }
+ ],
  "robots": [
   {
    "robot": "ROBOTIS OP3",
@@ -725,7 +822,8 @@
   "Le 9imod DSC55MG (astérisque) : aucune page du fabricant ; les chiffres viennent d’un vendeur (la version à 180°), et la version à 270° pèserait plutôt 110 g.",
   "Le Feetech STS3215 : sa page dit 19,5 kg·cm à 6 V, sa fiche 16,5 à 6 V et 19,5 à 7,4 V ; nous suivons la fiche. Le KST A15-1810 : aucune version « V8 » trouvée, contrairement à notre première liste.",
   "Les robots : la taille de Poppy, la deuxième génération d’Optimus, les réducteurs d’Unitree, d’Atlas, d’UR et de Franka ne sont pas publiés. Les bras à moteurs pas à pas (comme l’AR4 d’Annin Robotics) manquent au tableau : leurs pages n’ont pas pu être ouvertes.",
-  "Les prix : ceux du 29 novembre 2026, souvent en rupture de stock ; ils changent."
+  "Les prix : ceux du 29 novembre 2026, souvent en rupture de stock ; ils changent.",
+  "Les batteries : la baisse des NiMH est lue sur les courbes de décharge de la fiche Panasonic (à 1 ou 2 % près) ; à 8 A, elle est extrapolée. La résistance des petites LiPo 2S n'est publiée nulle part ; celle d'un boîtier de piles AA n'a jamais été mesurée dans une source fiable (le 50 milliohms est le plafond d'une norme). La fiche de la Samsung 25R est une copie publiée par un vendeur."
  ],
  "notes": {
   "retenons": [
@@ -743,7 +841,15 @@
    "<b>Les réducteurs harmoniques et les actionneurs maison</b> : les bras de UFACTORY, les grands humanoïdes (Optimus, Atlas). Précis, sans jeu, chers.",
    "<b>Les servos de modélisme</b> : notre N0.1 (des SG90), notre N0 (des MG90S), et deux petits servos d’Open Duck. Légers et bon marché, mais ils ne disent pas où ils sont. Dans ce tableau, aucun autre robot ne court avec."
   ],
-  "regles_batterie": [],
+  "regles_batterie": [
+   "<b>Jamais d'alcalines</b> : quatre piles alcalines neuves ont environ 0,6 Ω de résistance interne ; elles ne peuvent pas fournir 19 W (17 W au plus), et à 4 A leur tension tombe vers 4 V.",
+   "<b>Nos piles NiMH tiennent, mais baissent</b> : 4,7 V à 4 A au départ, sous 4,5 V après une vingtaine de minutes. Notre simulation suppose 4,8 V : à nous de la rendre plus vraie.",
+   "<b>La tension fait la force et la vitesse</b> : chez Hitec, de 4,8 à 6 V (×1,25), un servo gagne ×1,27 en vitesse et ×1,22 en couple ; à peu près en proportion.",
+   "<b>Séparer la carte des servos</b> : quand les servos tirent leur pointe, une carte peut redémarrer (un ESP32 sous 2,4 à 2,8 V) ; une alimentation à part pour la carte.",
+   "<b>Un condensateur près des servos</b> : un servo qui consomme 0,3 A en moyenne peut tirer 5 A en pointe ; environ 100 µF par servo pour commencer.",
+   "<b>Des piles Li-ion sans protection, à forte décharge</b> : les piles protégées coupent vers 2 à 3 A. Et une LiPo ne descend jamais sous 3,0 V par cellule : ni le régulateur ni les servos ne coupent seuls.",
+   "<b>Le boîtier compte</b> : un contact à ressort ajoute de quelques milliohms à 50 ; une connexion soudée, presque rien."
+  ],
   "robots_intro": "Dix-huit robots et bras, chacun d’après la page de son fabricant, sa documentation ou sa publication. Quatre familles se dessinent."
  }
 }

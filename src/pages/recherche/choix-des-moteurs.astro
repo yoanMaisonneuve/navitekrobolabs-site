@@ -70,7 +70,7 @@ const hote = (u: string) => {
 	<div class="lh" role="region" aria-label="Lecture à voix haute">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
 		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
-		<span id="lh-temps">environ 5 min 20</span>
+		<span id="lh-temps">environ 5 min 40</span>
 		<audio id="lh-audio" src="/recherche/choix-des-moteurs-lecture.mp3" preload="none"></audio>
 	</div>
 
@@ -187,14 +187,14 @@ const hote = (u: string) => {
 			<div class="cm-cartes">
 				{M.batteries.map((b) => (
 					<article class={'cm-carte' + (b.nous ? ' cm-nous' : '')}>
-						<h3 class="cm-nom">{b.nom}<span class="cm-masse">{nf(b.v_nom, 1)}&nbsp;V</span></h3>
-						{b.note && <p class="cm-detail">{fr(b.note)}</p>}
+						{b.note && <p class="cm-fam">{b.note}</p>}
+						<h3 class="cm-nom">{b.nom}<span class="cm-masse">{fr(b.masse)}</span></h3>
+						<p class="cm-detail">{fr(b.tension)}</p>
 						<dl class="cm-dl">
-							<dt>Résistance interne</dt><dd>{nf(b.r_total_ohm[0], 2)} à {nf(b.r_total_ohm[1], 2)}&nbsp;Ω</dd>
-							<dt>Baisse à 4&nbsp;A</dt><dd class="cm-fort">{nf(b.chute_4A[0], 1)} à {nf(b.chute_4A[1], 1)}&nbsp;V</dd>
-							<dt>Courant permis</dt><dd>{b.courant_max || '—'}</dd>
-							<dt>Masse</dt><dd>{b.masse_g != null ? `${nf(b.masse_g, 0)} g` : '—'}</dd>
-							<dt>Au rythme du record</dt><dd>{b.autonomie_min != null ? `environ ${b.autonomie_min} min` : '—'}</dd>
+							<dt>À 4&nbsp;A, aux servos</dt><dd class="cm-fort">{fr(b.a4A)}</dd>
+							<dt>Résistance interne</dt><dd>{fr(b.r_interne)}</dd>
+							<dt>Courant permis</dt><dd>{fr(b.courant)}</dd>
+							<dt>Au rythme du record</dt><dd>{fr(b.autonomie)}</dd>
 						</dl>
 					</article>
 				))}
@@ -535,19 +535,23 @@ const hote = (u: string) => {
 		color: var(--c-muted);
 		white-space: normal;
 	}
+	/* Les batteries : chaque mesure au-dessus de sa valeur (les valeurs sont des phrases courtes) */
 	.cm-dl {
 		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 4px 12px;
-		margin: 0;
-		font-size: 0.86rem;
+		gap: 2px;
+		margin: 2px 0 0;
+		font-size: 0.88rem;
+		line-height: 1.4;
 	}
 	.cm-dl dt {
+		font: 600 0.66rem var(--sans);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
 		color: var(--c-muted);
+		margin-top: 6px;
 	}
 	.cm-dl dd {
 		margin: 0;
-		text-align: right;
 		font-variant-numeric: tabular-nums;
 	}
 	.cm-st {
