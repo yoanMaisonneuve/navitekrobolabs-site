@@ -21,7 +21,7 @@ const g90 = genou(90);
 const sg90 = M.servos.find((s) => s.modele.includes('SG90'))!;
 const sgDeg = sg90.points.map((p) => p.deg_s).sort((a, b) => a - b);
 // TowerPro publie deux vitesses pour le SG90 (sa fiche analogique, sa fiche numérique) : on dit les deux
-const sgv = sgDeg[0] === sgDeg[sgDeg.length - 1] ? `${nf(sgDeg[0], 0)} °/s` : `${nf(sgDeg[0], 0)} à ${nf(sgDeg[sgDeg.length - 1], 0)} °/s`;
+const sgv = sgDeg[0] === sgDeg[sgDeg.length - 1] ? `${nf(sgDeg[0], 0)} °/s` : `entre ${nf(sgDeg[0], 0)} et ${nf(sgDeg[sgDeg.length - 1], 0)} °/s`;
 const groupes = [
 	{ cle: 'micro', titre: 'Les micro-servos, de 9 à 21 g : la taille de N0.1' },
 	{ cle: 'gros', titre: 'Les plus gros, de 42 à 78 g : la taille de N1 et au-delà' },
@@ -29,18 +29,31 @@ const groupes = [
 const rec = M.record;
 const ch = M.cheville;
 const besoins = [
-	{ q: 'Le genou, à 60 cm/s', v: `${nf(g60, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
-	{ q: 'Le genou, à 75 cm/s, notre objectif', v: `${nf(g75, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
-	{ q: 'Le genou, à 90 cm/s', v: `${nf(g90, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
+	{ q: 'La course de référence, au genou, à 60 cm/s', v: `${nf(g60, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
+	{ q: 'La course de référence, au genou, à 75 cm/s, notre objectif', v: `${nf(g75, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
+	{ q: 'La course de référence, au genou, à 90 cm/s', v: `${nf(g90, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
 	{ q: 'La cheville de côté, debout sur un pied', v: `${nf(ch.couple_Nm, 3)} N·m`, s: `un SG90 : ${nf(M.sg90_Nm, 3)} N·m, donc ${nf(100 * ch.part_sg90, 0)} % utilisé` },
-	{ q: `L’électricité, au record (${nf(rec.vitesse_cm_s, 2)} cm/s, les ${rec.debout} debout)`, v: `${nf(rec.watts, 1)} W, ${nf(rec.amperes, 1)} A`, s: `${nf(rec.watts_meca, 1)} W de travail, ${nf(rec.watts_joule, 1)} W de chaleur, sous 4,8 V` },
+	{ q: `L’électricité, au record (${nf(rec.vitesse_cm_s, 2)} cm/s, les ${rec.debout} debout)`, v: `${nf(rec.watts, 1)} W, ${nf(rec.amperes, 1)} A`, s: `${nf(rec.watts_meca, 1)} W de puissance mécanique, ${nf(rec.watts_joule, 1)} W de chaleur, sous 4,8 V` },
 ];
+// Ce que fait le robot au record (choix_moteurs.py, mesure : l'enregistrement de son banc) : par fonction, la gauche et la droite
+const MES = M.mesure.articulations as Record<string, { pic: number; saturation: number; amplitude: number }>;
+const FONCTIONS: [string, string][] = [['hanche', 'Hanche'], ['hanche-roulis', 'Hanche, de côté'], ['genou', 'Genou'],
+	['cheville-tangage', 'Cheville'], ['cheville-roulis', 'Cheville, de côté']];
+const mesures = FONCTIONS.map(([f, t]) => ({ t, g: MES[`jambe-gauche-${f}`], d: MES[`jambe-droite-${f}`] }));
+const toutes = Object.values(MES);
+const picMax = Math.max(...toutes.map((x) => x.pic));
+const satMin = Math.min(...toutes.map((x) => x.saturation));
+const satMax = Math.max(...toutes.map((x) => x.saturation));
+const ampMin = Math.min(...toutes.filter((_, i) => Object.keys(MES)[i].includes('genou')).map((x) => x.amplitude));
+const ampMax = Math.max(...toutes.filter((_, i) => Object.keys(MES)[i].includes('genou')).map((x) => x.amplitude));
+const genouMax = Math.max(MES['jambe-gauche-genou'].pic, MES['jambe-droite-genou'].pic);
 // La typographie française : une espace insécable avant « : », « ; », « ? », « ! » ; et un nombre reste collé à son unité (un
 // téléphone ne coupe jamais « 4,8 » de « V »).
 const fr = (s: string) =>
 	(s || '')
 		.replace(/ ([:;?!])/g, ' $1')
-		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|%|\$|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1 ');
+		.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
+		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|%|\$|€|min|s|h|mAh|Ah|kHz|µF|mW\/g|tr\/min)(?![A-Za-zÀ-ÿ]))/g, '$1\u00a0');
 const hote = (u: string) => {
 	try {
 		return new URL(u).hostname.replace(/^www\./, '');
@@ -52,15 +65,15 @@ const hote = (u: string) => {
 
 <Base
 	title="Le choix des moteurs — Navitek Robolabs"
-	description="Ce que N0.1 demande à ses moteurs, mesuré en simulation ; des servos plus rapides et plus forts comparés, chiffres vérifiés aux fiches des fabricants ; la batterie et la tension qui baisse ; ce qu'utilisent les autres robots et bras. Une ébauche de recherche pour nos versions suivantes."
+	description="Ce que la course demande à N0.1, et ce que ses servos font vraiment au record ; des servos plus forts et plus rapides comparés, chiffres vérifiés aux fiches des fabricants ; la batterie et la tension qui baisse ; ce qu'utilisent les autres robots et bras. Une ébauche de recherche pour nos versions suivantes."
 	current="recherche"
 >
 	<header class="p-tete">
 		<p class="p-sur">Recherche · 29 novembre 2026 · ébauche</p>
 		<h1 class="p-titre">Le choix des moteurs</h1>
 		<p class="p-chapeau">
-			N0.1 court sur dix-sept servos SG90, parmi les moins chers qui existent, et quatre piles AA. À {nf(rec.vitesse_cm_s)}&nbsp;cm/s, ses genoux
-			arrivent au bout de ce que ces servos savent faire. Cette page est une ébauche de recherche&nbsp;: ce que nos simulations disent des
+			N0.1 court sur dix-sept servos SG90, parmi les moins chers qui existent, et quatre piles AA. À {nf(rec.vitesse_cm_s)}&nbsp;cm/s, ses servos
+			de jambe poussent à leur force maximale jusqu’à {nf(100 * satMax, 0)}&nbsp;% du temps. Cette page est une ébauche de recherche&nbsp;: ce que nos simulations disent des
 			besoins du robot, une comparaison de servos plus rapides et plus forts, la batterie qui les nourrit, et ce qu’utilisent les autres
 			robots. Chaque chiffre de fabricant a été vérifié à sa fiche, les sources sont en bas. <strong>Rien n’est encore acheté ni
 			imprimé</strong>&nbsp;: N0.1 garde ses SG90 et ses piles, et ses records se comptent à 4,8&nbsp;V.
@@ -70,48 +83,64 @@ const hote = (u: string) => {
 	<div class="lh" role="region" aria-label="Lecture à voix haute">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
 		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
-		<span id="lh-temps">environ 5 min 40</span>
+		<span id="lh-temps">environ 6 min</span>
 		<audio id="lh-audio" src="/recherche/choix-des-moteurs-lecture.mp3" preload="none"></audio>
 	</div>
 
 	<section class="p-section">
 		<p class="p-code">La réponse en bref</p>
 		<ol class="cm-bref">
-			<li><b>Le premier mur est la vitesse du genou.</b> À quatre pas par seconde, notre course de référence lui demande {nf(g60, 0)}&nbsp;°/s
-				à 60&nbsp;cm/s et {nf(g75, 0)}&nbsp;°/s à 75&nbsp;cm/s, notre objectif. Un SG90 tourne à {sgv}, à vide, selon la fiche.</li>
+			<li><b>Le mur n’est pas la vitesse des servos, c’est leur force.</b> Au record, aucune articulation de jambe ne dépasse
+				{nf(picMax, 0)}&nbsp;°/s, loin des 506&nbsp;°/s à vide du SG90 dans notre modèle&nbsp;; mais les servos des hanches, des genoux et des
+				chevilles poussent à leur force maximale jusqu’à {nf(100 * satMax, 0)}&nbsp;% du temps. Notre course de référence demanderait
+				{nf(g60, 0)}&nbsp;°/s au genou à 60&nbsp;cm/s&nbsp;: le robot ne la suit pas, il fait des pas plus courts.</li>
 			<li><b>Comparer des servos par leur couple ne suffit pas.</b> Pour courir et sauter, la <em>puissance</em> compte&nbsp;: le couple
 				multiplié par la vitesse. Nous la ramenons au gramme, parce que chaque servo pèse au bout d’une jambe.</li>
-			<li><b>La batterie compte autant que le moteur.</b> Au record, les servos tirent environ {nf(rec.amperes, 0)}&nbsp;A. Une pile cède
+			<li><b>La batterie compte autant que le moteur.</b> Au record, les servos tirent environ {nf(rec.amperes, 1)}&nbsp;A. Une pile cède
 				de la tension sous le courant, et un servo perd de la force et de la vitesse avec sa tension. Notre simulation suppose
 				4,8&nbsp;V constants&nbsp;: c’est un écart à mesurer.</li>
 			<li><b>Les robots qui courent vraiment n’utilisent pas de servos de modélisme.</b> Ils utilisent des moteurs sans balais à faible
 				réduction. Les petits humanoïdes et les bras d’apprentissage utilisent des servos à bus, qui disent leur position.</li>
-			<li><b>Tout passera d’abord par la simulation.</b> Un servo, dans notre modèle, c’est trois nombres&nbsp;: son couple, sa vitesse
-				et sa masse. On les change, on reprend l’apprentissage, on juge au même banc.</li>
+			<li><b>Tout passera d’abord par la simulation.</b> Un servo, dans notre modèle, c’est trois nombres principaux&nbsp;: son couple, sa
+				vitesse et sa masse. On les change, on reprend l’apprentissage, on juge au même banc.</li>
 		</ol>
 	</section>
 
 	<section class="p-section">
-		<p class="p-code">Ce que N0.1 demande à ses moteurs</p>
+		<p class="p-code">Ce que la course demande, et ce que fait le robot</p>
 		<p>
-			Mesuré dans notre simulation, sur la course de référence, le modèle du robot et le banc du record. Le robot a dix-sept articulations&nbsp;:
-			cinq par jambe, trois par bras, une au cou.
+			Calculé à partir de notre simulation&nbsp;: la course de référence (ce qu’on lui montre à imiter), le modèle du robot et le banc du
+			record. Le robot a dix-sept articulations&nbsp;: cinq par jambe, trois par bras, une au cou.
 		</p>
 		<div class="cm-besoins">
 			{besoins.map((b) => (
 				<div class="cm-b">
 					<p class="cm-b-q">{fr(b.q)}</p>
-					<p class="cm-b-v">{b.v}</p>
+					<p class="cm-b-v">{fr(b.v)}</p>
 					<p class="cm-b-s">{fr(b.s)}</p>
 				</div>
 			))}
 		</div>
+		<p class="cm-st">Au record, mesuré sur son banc ({rec.debout} robots sur 30, une image toutes les 20&nbsp;ms)</p>
+		<div class="cm-tab">
+			<table>
+				<thead><tr><th>Avant-arrière, sauf « de côté »</th><th class="cm-n">Vitesse max.<br />G · D</th><th class="cm-n">À sa force max.<br />G · D, % du temps</th></tr></thead>
+				<tbody>
+					{mesures.map((x) => (
+						<tr><td>{x.t}</td><td class="cm-n">{nf(x.g.pic, 0)} · {nf(x.d.pic, 0)}&nbsp;°/s</td><td class={'cm-n' + (Math.max(x.g.saturation, x.d.saturation) >= 0.4 ? ' cm-fort' : '')}>{nf(100 * x.g.saturation, 0)} · {nf(100 * x.d.saturation, 0)}&nbsp;%</td></tr>
+					))}
+				</tbody>
+			</table>
+		</div>
 		<p>
-			<b>Pourquoi le genou.</b> Notre robot court à un rythme fixe, quatre pas par seconde, comme sa course de référence. Pour aller plus
-			vite, il allonge son pas&nbsp;; ses angles balaient plus large dans le même temps, et la vitesse du genou monte avec celle du robot&nbsp;:
-			{nf(g60, 0)}&nbsp;°/s à 60&nbsp;cm/s, {nf(g90, 0)}&nbsp;°/s à 90. Un SG90 tourne à {sgv} sans charge (TowerPro en publie deux), et moins
-			sous charge&nbsp;; notre modèle lui en donne 506. C’est là que nous plaçons le mur autour de 63 à 64&nbsp;cm/s. Deux façons de le
-			passer&nbsp;: un genou plus rapide, ou le vol (les deux pieds en l’air, qui avancent sans balayer).
+			<b>La course de référence et le robot.</b> Notre robot court à un rythme fixe, quatre pas par seconde, comme sa course de
+			référence. Pour aller plus vite, la référence allonge le pas, et la vitesse de son genou monte avec celle du robot&nbsp;:
+			{nf(g60, 0)}&nbsp;°/s à 60&nbsp;cm/s, {nf(g90, 0)}&nbsp;°/s à 90. Le robot, lui, ne la suit pas&nbsp;: au record, son genou ne dépasse pas
+			{nf(genouMax, 0)}&nbsp;°/s (le pic de chaque robot, la médiane des {rec.debout}), loin des 506&nbsp;°/s à vide de notre SG90, et il balance
+			de {nf(ampMin, 0)} à {nf(ampMax, 0)}°. Ce qui le retient, c’est la force&nbsp;: ses servos de jambe poussent à leur maximum de
+			{nf(100 * satMin, 0)} à {nf(100 * satMax, 0)}&nbsp;% du temps. Un servo qui pousse à son maximum ne peut pas tourner vite&nbsp;: sur sa droite
+			couple-vitesse, plus il force, moins il va vite. Deux façons d’en sortir&nbsp;: des servos plus forts là où ils saturent (N0.8), ou des
+			élastiques qui les soulagent (N0.7). Le 6&nbsp;V partout, lui, n’a fait gagner qu’un centimètre par seconde (R-262).
 		</p>
 		<p>
 			<b>Pourquoi la cheville de côté.</b> Sur un pied, tout le robot pèse à côté de l’axe de sa cheville&nbsp;: elle le tient déjà à
@@ -119,8 +148,10 @@ const hote = (u: string) => {
 			(<a href="/recherche">R-264</a>)&nbsp;: les pieds plus près l’un de l’autre, la cheville force moins.
 		</p>
 		<p>
-			<b>Où va l’électricité.</b> Au record, {nf(rec.watts, 1)}&nbsp;W entrent dans les servos&nbsp;; {nf(rec.watts_meca, 1)}&nbsp;W en
-			ressortent en travail. Le reste chauffe leurs bobinages&nbsp;: un petit moteur qui force lentement, c’est surtout un radiateur.
+			<b>Où va l’électricité.</b> Au record, {nf(rec.watts, 1)}&nbsp;W entrent dans les servos&nbsp;; {nf(rec.watts_meca, 1)}&nbsp;W sont
+			échangés en puissance mécanique (le travail fourni et le freinage, comptés ensemble). Le reste chauffe leurs bobinages&nbsp;: un petit
+			moteur qui force lentement, c’est surtout un radiateur. Ces chiffres sont calculés par notre banc, avec un modèle simple du SG90 (une
+			bobine de 7,4&nbsp;Ω, un réducteur sans perte).
 		</p>
 	</section>
 
@@ -132,7 +163,7 @@ const hote = (u: string) => {
 			continu échange l’un contre l’autre en ligne droite&nbsp;: à mi-vitesse, il ne donne plus que la moitié de son couple. Sa
 			<b>puissance de pointe</b>, c’est donc le quart du produit des deux&nbsp;:
 		</p>
-		<p class="cm-formule">puissance de pointe = couple de blocage × vitesse à vide ÷ 4</p>
+		<p class="cm-formule">puissance de pointe = couple de blocage × vitesse à vide ÷ 4<br /><small>(le couple en N·m, la vitesse en radians par seconde&nbsp;: des watts)</small></p>
 		<p>
 			Ramenée au gramme, elle dit ce qu’un servo apporte à une jambe qui doit le porter. Le couple par gramme, seul, favorise les servos
 			lents et forts&nbsp;; or courir demande de la vitesse. La dernière colonne de chaque fiche, et la puissance en watts sous elle,
@@ -179,7 +210,7 @@ const hote = (u: string) => {
 		<p class="cm-formule">tension aux servos = tension de la batterie − courant × résistance interne</p>
 		<p>
 			Or la force et la vitesse d’un servo suivent sa tension, à peu près en proportion&nbsp;: une baisse de 15&nbsp;% lui coûte environ
-			15&nbsp;% de couple et de vitesse. Au record, N0.1 tire environ {nf(rec.amperes, 0)}&nbsp;A en moyenne, plus aux poussées. Le
+			15&nbsp;% de couple et de vitesse. Au record, N0.1 tire environ {nf(rec.amperes, 1)}&nbsp;A en moyenne, plus aux poussées. Le
 			boîtier compte aussi&nbsp;: chaque ressort de contact ajoute sa résistance. Et chaque batterie a un courant qu’elle ne doit pas
 			dépasser.
 		</p>
@@ -245,12 +276,13 @@ const hote = (u: string) => {
 	<section class="p-section">
 		<p class="p-code">Comment nous les essaierons, avant d’en acheter un seul</p>
 		<p>
-			Dans notre simulation, chaque servo est un moteur de position avec trois nombres&nbsp;: son couple le plus grand
+			Dans notre simulation, chaque servo est un moteur de position avec trois nombres principaux&nbsp;: son couple le plus grand
 			({nf(M.sg90_Nm, 4)}&nbsp;N·m pour le SG90), un frottement qui fixe sa vitesse à vide (le couple divisé par le frottement&nbsp;: 506&nbsp;°/s
 			chez nous) et sa masse, au bout de la jambe. Pour essayer un autre servo, on change ces trois nombres, on reprend l’apprentissage
 			depuis nos meilleurs coureurs (les semaines de N0.1, comme pour les formes N0.3 à N0.6), et on juge au même banc. Un premier essai
-			tourne déjà (R-262)&nbsp;: la même reprise avec des servos 25&nbsp;% plus forts, comme un SG90 nourri en 6&nbsp;V. Il dira si le mur
-			est bien dans les servos.
+			l’a fait (R-262)&nbsp;: des servos 25&nbsp;% plus forts et plus rapides partout, comme un SG90 nourri en 6&nbsp;V, n’ont fait gagner qu’un
+			centimètre par seconde. Deux autres tournent&nbsp;: des élastiques (R-265, N0.7) et des servos plus forts aux hanches et aux genoux
+			(R-266, N0.8&nbsp;: le MG92B à 6 et à 5&nbsp;V, le XL330 à 5&nbsp;V).
 		</p>
 		<p>
 			Une suite à essayer&nbsp;: mettre la batterie dans la simulation (sa tension qui baisse avec le courant), pour que nos robots apprennent

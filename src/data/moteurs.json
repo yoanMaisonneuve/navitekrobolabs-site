@@ -39,9 +39,66 @@
   "watts_meca": 3.087,
   "watts_joule": 17.844,
   "watts": 20.93,
-  "amperes": 4.36
+  "amperes": 4.36,
+  "banc": "banc-course-80-110",
+  "commande": 80.0
  },
  "sg90_Nm": 0.1766,
+ "mesure": {
+  "debout": 30,
+  "articulations": {
+   "jambe-gauche-hanche": {
+    "pic": 339,
+    "saturation": 0.465,
+    "amplitude": 50
+   },
+   "jambe-gauche-hanche-roulis": {
+    "pic": 241,
+    "saturation": 0.35,
+    "amplitude": 29
+   },
+   "jambe-gauche-genou": {
+    "pic": 349,
+    "saturation": 0.438,
+    "amplitude": 48
+   },
+   "jambe-gauche-cheville-tangage": {
+    "pic": 280,
+    "saturation": 0.202,
+    "amplitude": 37
+   },
+   "jambe-gauche-cheville-roulis": {
+    "pic": 284,
+    "saturation": 0.111,
+    "amplitude": 39
+   },
+   "jambe-droite-hanche": {
+    "pic": 305,
+    "saturation": 0.658,
+    "amplitude": 54
+   },
+   "jambe-droite-hanche-roulis": {
+    "pic": 301,
+    "saturation": 0.505,
+    "amplitude": 34
+   },
+   "jambe-droite-genou": {
+    "pic": 289,
+    "saturation": 0.322,
+    "amplitude": 35
+   },
+   "jambe-droite-cheville-tangage": {
+    "pic": 273,
+    "saturation": 0.495,
+    "amplitude": 40
+   },
+   "jambe-droite-cheville-roulis": {
+    "pic": 237,
+    "saturation": 0.237,
+    "amplitude": 41
+   }
+  }
+ },
  "servos": [
   {
    "modele": "TowerPro SG90",
@@ -195,7 +252,7 @@
     }
    ],
    "prix": "12 $ US",
-   "detail": "TowerPro le donne de 5 à 6,6 V",
+   "detail": "TowerPro le donne de 5 à 6,6 V ; de 5 à 6 V, sa fiche fait gagner ×1,62 en vitesse pour ×1,13 en couple : l’une des deux vitesses est sans doute fausse",
    "sources": [
     "https://towerpro.com.tw/product/mg92b/",
     "https://www.adafruit.com/product/2307"
@@ -210,21 +267,21 @@
     {
      "v": 5.0,
      "couple_kgcm": 5.3,
-     "s60": 0.097,
+     "s60": 0.0971,
      "couple_Nm": 0.52,
-     "deg_s": 619,
-     "puissance_W": 1.403,
+     "deg_s": 618,
+     "puissance_W": 1.401,
      "mW_par_g": 77.9,
      "kgcm_par_g": 0.294
     },
     {
      "v": 6.0,
      "couple_kgcm": 6.12,
-     "s60": 0.081,
+     "s60": 0.0813,
      "couple_Nm": 0.6,
-     "deg_s": 741,
-     "puissance_W": 1.94,
-     "mW_par_g": 107.8,
+     "deg_s": 738,
+     "puissance_W": 1.933,
+     "mW_par_g": 107.4,
      "kgcm_par_g": 0.34
     }
    ],
@@ -232,7 +289,8 @@
    "sources": [
     "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
     "https://en.robotis.com/shop_en/item.php?it_id=902-0163-000"
-   ]
+   ],
+   "detail": "103 tr/min à 5 V, 123 à 6 V"
   },
   {
    "modele": "Pro-Tronik (PTK) 9497 MG-D",
@@ -272,7 +330,7 @@
      "kgcm_par_g": 0.448
     }
    ],
-   "prix": "35 à 40 $",
+   "prix": "35 € (FlashRC) à 40 $ US",
    "sources": [
     "https://www.scientific-mhd.co.uk/gb/servos-for-pro-tronik-micro-servo-num-coreless-9497-mg-d-s04379497-11059.html",
     "https://www.flashrc.com/en/servos/21428-pro-tronik-digital-servo-9497-mg-d-3701383606298.html"
@@ -357,7 +415,7 @@
   {
    "modele": "Feetech STS3215 (7,4 V)",
    "groupe": "gros",
-   "categorie": "à bus ; celui de notre N1, de Open Duck et du bras SO-100",
+   "categorie": "à bus ; celui de notre N1, d’Open Duck et du bras SO-100",
    "masse_g": 55,
    "points": [
     {
@@ -446,7 +504,7 @@
      "kgcm_par_g": 0.334
     }
    ],
-   "prix": "34 $",
+   "prix": "34 $ CA",
    "sources": [
     "http://www.jx-servo.com/en/Product/EC/477.html"
    ]
@@ -533,16 +591,19 @@
    "nous": true,
    "note": "les nôtres",
    "tension": "4,8 V (5,5 chargées ; vides à 4,0)",
-   "r_interne": "25 à 29 mΩ par pile",
-   "a4A": "4,7 V au départ, 4,6 après 1 Ah, 4,4 après 1,5 Ah",
-   "courant": "pas de limite publiée ; essayées jusqu'à 10 A",
+   "r_interne": "environ 25 mΩ par pile (à 1 kHz)",
+   "a4A": "4,7 V au départ, 4,6 après 1 Ah, 4,4 après 1,5 Ah (les courbes de Panasonic)",
+   "courant": "pas de limite publiée ; essayées jusqu’à 10 A",
    "masse": "108 g",
-   "autonomie": "environ 25 min (sous 4,5 V après 19 min)",
+   "wh_utile": 8.2,
+   "rendement": 1.0,
+   "v_batt": 4.6,
    "sources": [
     "https://www.peak-system.com/produktcd/Tools/PCAN-Diag%20FD/Documentation/Addendum%20Batteries/Panasonic_Cell%20Type%20BK-3MCC.pdf",
     "https://lygte-info.dk/review/batteries2012/Eneloop%20AA%20BK-3MCC%201900mAh%20%28White%29%20UK.html",
     "https://eneloop101.com/batteries/eneloop-test-results/"
-   ]
+   ],
+   "autonomie": "environ 24 min"
   },
   {
    "nom": "4 piles AA alcalines (Energizer E91)",
@@ -550,79 +611,107 @@
    "tension": "6,0 V (6,4 neuves ; vides à 3,2)",
    "r_interne": "0,15 à 0,30 Ω par pile neuve ; le double à mi-charge",
    "a4A": "environ 4,0 V, neuves",
-   "courant": "aucune limite publiée (la fiche s'arrête à 2 A)",
+   "courant": "aucune limite publiée (la fiche s’arrête à 2 A)",
    "masse": "92 g",
-   "autonomie": "impossible : 17 W au plus, il en faut 19",
+   "impossible": {
+    "v_oc": 6.4,
+    "r_pack": 0.6,
+    "v_servos": 4.8
+   },
    "sources": [
     "https://courses.egr.uh.edu/ECE/ECE2100/Archive/Spring%202024%20Honors/E91.pdf",
     "https://data.energizer.com/pdfs/alkaline_appman.pdf"
-   ]
+   ],
+   "p_max": 12.8,
+   "autonomie": "impossible : 12,8 W au plus en gardant 4,8 V aux servos, il en faut 20,9"
   },
   {
    "nom": "5 piles AA NiMH (eneloop)",
    "tension": "6,0 V (6,9 chargées ; vides à 5,0)",
-   "r_interne": "25 à 29 mΩ par pile",
+   "r_interne": "environ 25 mΩ par pile (à 1 kHz)",
    "a4A": "5,9 V au départ, 5,5 après 1,5 Ah",
    "courant": "pas de limite publiée",
    "masse": "135 g",
-   "autonomie": "environ 33 min",
+   "wh_utile": 10.6,
+   "rendement": 1.0,
+   "v_batt": 5.7,
    "sources": [
     "https://www.peak-system.com/produktcd/Tools/PCAN-Diag%20FD/Documentation/Addendum%20Batteries/Panasonic_Cell%20Type%20BK-3MCC.pdf"
-   ]
+   ],
+   "autonomie": "environ 30 min"
   },
   {
    "nom": "LiPo 2S (7,4 V) et un régulateur de 6 V",
    "note": "pour N0.8",
-   "tension": "le rail des servos tient 6,0 V (la LiPo : 8,4 chargée ; vide à 6,0)",
-   "r_interne": "6 mΩ pour un bloc de 860 mAh (2S2P) ; non publiée pour les petits 2S1P",
-   "a4A": "6,0 V tenus par le régulateur ; la batterie tire 2,9 A et baisse de moins de 0,2 V",
+   "tension": "le rail des servos tient 6,0 V (la LiPo : 8,4 V chargée ; vide à 6,0)",
+   "r_interne": "6 mΩ pour un bloc de 860 mAh (2S2P) ; pas dans les fiches consultées pour les petits 2S1P",
+   "a4A": "6,0 V tenus par le régulateur ; la batterie baisse de moins de 0,2 V",
    "courant": "la batterie : 58 A (1 300 mAh, 45C) ; le régulateur : 5 A continus, 15 en pointe",
    "masse": "environ 110 g (90 + 21)",
-   "autonomie": "environ 25 min (1 300 mAh) ; 16 min (850 mAh)",
+   "wh_utile": 8.6,
+   "rendement": 0.9,
+   "v_batt": 7.4,
+   "detail_autonomie": "avec 1 300 mAh",
    "sources": [
     "https://cdn.shopify.com/s/files/1/0609/0811/0079/files/MaxAmps_860_2S2P_LiPo_Data_Sheet.pdf",
     "https://www.hobbywing.com/en/products/ubec-5a93",
     "https://www.amainhobbies.com/gens-ace-2s-lipo-battery-45c-7.4v-1300mah-gea2s130045d/p1336212"
-   ]
+   ],
+   "autonomie": "environ 22 min avec 1 300 mAh",
+   "courant_tire": 3.1
   },
   {
    "nom": "2 piles Li-ion 14500, sans protection",
-   "tension": "7,2 V (8,4 chargées ; vides à 5,0)",
+   "tension": "7,2 V (8,4 V chargées ; vides à 5,0)",
    "r_interne": "au plus 25 mΩ par pile (à 1 kHz)",
    "a4A": "une baisse de 0,2 à 0,3 V",
    "courant": "7 A (Vapcell 650 mAh)",
    "masse": "environ 44 g",
-   "autonomie": "environ 12 min",
+   "wh_utile": 4.2,
+   "rendement": 0.9,
+   "v_batt": 7.2,
    "sources": [
     "https://lygte-info.dk/review/batteries2012/Vapcell%20INR14500%20650mAh%20(Blue)%20UK.html",
     "https://lygte-info.dk/review/batteries2012/Efest%20IMR14500%20650mAh%20(Purple)%202017%20UK.html"
-   ]
+   ],
+   "autonomie": "environ 11 min",
+   "courant_tire": 3.2
   },
   {
    "nom": "2 piles Li-ion 14500, protégées",
    "note": "à éviter",
-   "tension": "7,2 V",
+   "tension": "7,2 V (8,4 V chargées ; vides à 5,0)",
    "r_interne": "leur circuit de protection en ajoute",
    "a4A": "elles coupent avant : leur protection saute vers 2 à 3 A",
    "courant": "2 à 3 A",
    "masse": "environ 40 g",
-   "autonomie": "impossible : 19 W demandent 2,9 A en continu",
+   "coupe": {
+    "i_coupe": 3.0,
+    "v_batt": 7.2,
+    "rendement": 0.9
+   },
    "sources": [
     "https://lygte-info.dk/review/batteries2012/Vapcell%20INR14500%20950mAh%20P1409A%20(Black-red)%202020%20UK.html",
     "https://lygte-info.dk/review/batteries2012/Keeppower%2014500%20800mAh%20(Black)%20UK.html"
-   ]
+   ],
+   "autonomie": "impossible : il faut 3,2 A en continu, elles coupent vers 2 à 3"
   },
   {
    "nom": "2 piles Li-ion 18650 (Samsung 25R)",
-   "tension": "7,2 V (8,4 chargées ; vides à 5,0)",
-   "r_interne": "19 mΩ par pile (en continu)",
+   "tension": "7,2 V (8,4 V chargées ; vides à 5,0)",
+   "r_interne": "19 mΩ par pile (en courant continu)",
    "a4A": "une baisse de 0,15 V",
    "courant": "20 A en continu",
    "masse": "87 g",
-   "autonomie": "environ 45 min avec un régulateur",
+   "wh_utile": 15.8,
+   "rendement": 0.9,
+   "v_batt": 7.2,
+   "detail_autonomie": "avec un régulateur",
    "sources": [
     "https://www.akkuman.de/shop/mediafiles/PDF/18650%20Lithium/samsung%20inr18650-25r%2036v%202550mah%208c%2020a.pdf"
-   ]
+   ],
+   "autonomie": "environ 41 min avec un régulateur",
+   "courant_tire": 3.2
   }
  ],
  "robots": [
@@ -631,7 +720,7 @@
    "fabricant": "ROBOTIS (Corée)",
    "taille": "51 cm, 3,5 kg",
    "actionneurs": "20 Dynamixel XM430-W350 (4,1 N·m au blocage, 82 g)",
-   "famille": "servos à bus",
+   "famille": "servos à bus ou intégrés",
    "sources": [
     "https://emanual.robotis.com/docs/en/platform/op3/introduction/",
     "https://en.robotis.com/model/page.php?co_id=prd_op3"
@@ -642,7 +731,7 @@
    "fabricant": "Kondo Kagaku (Japon)",
    "taille": "40 cm, 1,5 kg",
    "actionneurs": "17 KRS-2552R3HV (14 kg·cm à 11,1 V, 0,14 s pour 60°, 41,5 g) ; une batterie LiFe de 9,9 V",
-   "famille": "servos à bus",
+   "famille": "servos à bus ou intégrés",
    "sources": [
     "https://kondo-robot.com/product/03234",
     "https://kondo-robot.com/product/03231"
@@ -652,8 +741,8 @@
    "robot": "Poppy Humanoid",
    "fabricant": "Poppy Project (Inria, France)",
    "taille": "—",
-   "actionneurs": "25 Dynamixel : 19 MX-28AT, 4 MX-64AT, 2 AX-12A ; les servos font environ 60 % du coût (8 000 à 9 000 $ US)",
-   "famille": "servos à bus",
+   "actionneurs": "25 Dynamixel : 19 MX-28AT, 4 MX-64AT, 2 AX-12A ; 8 000 à 9 000 $ US pour le construire",
+   "famille": "servos à bus ou intégrés",
    "sources": [
     "https://github.com/poppy-project/poppy-humanoid",
     "https://github.com/poppy-project/poppy-humanoid/blob/2b6cd60404a45520d8332b1d7d3db10b0ff6218e/hardware/doc/BOM.md"
@@ -664,20 +753,22 @@
    "fabricant": "Stanford (2025, ouvert)",
    "taille": "56 cm, 3,4 kg",
    "actionneurs": "30 Dynamixel (XC330-T288, XC430-T240BB, XM430-W210, 2XL430-W250, 2XC430-W250 : 1,0 à 3,0 N·m) ; moins de 6 000 $ US",
-   "famille": "servos à bus",
+   "famille": "servos à bus ou intégrés",
    "sources": [
-    "https://arxiv.org/abs/2502.00893"
+    "https://arxiv.org/abs/2502.00893",
+    "https://arxiv.org/html/2502.00893v4"
    ]
   },
   {
    "robot": "Open Duck Mini v2",
    "fabricant": "communauté Open Duck (ouvert)",
    "taille": "environ 42 cm",
-   "actionneurs": "14 Feetech STS3215 (19,5 kg·cm à 6 V, 55 g, un codeur magnétique) et deux servos de 9 g ; moins de 400 $",
-   "famille": "servos à bus",
+   "actionneurs": "14 Feetech STS3215 (19,5 kg·cm à 7,4 V, 55 g, un codeur magnétique) et deux servos de 9 g ; moins de 400 $",
+   "famille": "servos à bus ou intégrés",
    "sources": [
     "https://github.com/apirrone/Open_Duck_Mini/tree/v2",
-    "https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear.html"
+    "https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear.html",
+    "https://docs.google.com/spreadsheets/d/1gq4iWWHEJVgAA_eemkTEsshXqrYlFxXAPwO515KpCJc"
    ]
   },
   {
@@ -685,7 +776,7 @@
    "fabricant": "UC Berkeley (2025, ouvert)",
    "taille": "80 cm, 16 kg",
    "actionneurs": "22 moteurs sans balais de drone, chacun avec un réducteur cycloïdal imprimé en 3D (15:1) ; moins de 5 000 $",
-   "famille": "sans balais, faible réduction",
+   "famille": "sans balais, peu réduits",
    "sources": [
     "https://arxiv.org/abs/2504.17249",
     "https://berkeley-humanoid-lite.gitbook.io/docs/in-depth-contents/motor-characterization"
@@ -695,11 +786,10 @@
    "robot": "MIT Mini Cheetah",
    "fabricant": "MIT",
    "taille": "9 kg (quadrupède)",
-   "actionneurs": "12 actionneurs maison : un moteur sans balais et un réducteur planétaire 6:1 (17 N·m de pointe, 480 g)",
-   "famille": "sans balais, faible réduction",
+   "actionneurs": "12 actionneurs maison : un moteur sans balais et un réducteur planétaire 6:1 (17 N·m de pointe, 480 g ; Katz, Di Carlo et Kim, ICRA 2019)",
+   "famille": "sans balais, peu réduits",
    "sources": [
-    "https://arxiv.org/abs/1909.06586",
-    "https://arxiv.org/abs/2202.12395"
+    "https://ieeexplore.ieee.org/document/8793865"
    ]
   },
   {
@@ -727,7 +817,7 @@
    "fabricant": "Tesla (États-Unis)",
    "taille": "—",
    "actionneurs": "des actionneurs conçus par Tesla ; présentés en 2022 : rotatifs (réducteur à onde de déformation) et linéaires (vis à rouleaux planétaires)",
-   "famille": "maison, rotatifs et linéaires",
+   "famille": "maison ou industriels",
    "sources": [
     "https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q4-2023-Update"
    ]
@@ -736,8 +826,8 @@
    "robot": "Atlas (électrique)",
    "fabricant": "Boston Dynamics (États-Unis)",
    "taille": "1,9 m, 90 kg",
-   "actionneurs": "56 degrés de liberté, des actionneurs électriques maison (fournis par Hyundai Mobis) ; le réducteur n'est pas publié",
-   "famille": "maison, électriques",
+   "actionneurs": "56 degrés de liberté, des actionneurs électriques maison ; le réducteur n’est pas publié",
+   "famille": "maison ou industriels",
    "sources": [
     "https://bostondynamics.com/products/atlas/",
     "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf"
@@ -747,8 +837,8 @@
    "robot": "SO-100 et SO-101 (bras)",
    "fabricant": "TheRobotStudio et Hugging Face",
    "taille": "6 servos par bras",
-   "actionneurs": "Feetech STS3215, à 13,89 $ pièce ; le bras qui suit, environ 122 $ sans l'impression",
-   "famille": "servos à bus",
+   "actionneurs": "Feetech STS3215, à 13,89 $ pièce ; le bras qui suit, environ 122 $ sans l’impression",
+   "famille": "servos à bus ou intégrés",
    "sources": [
     "https://github.com/TheRobotStudio/SO-ARM100"
    ]
@@ -758,7 +848,7 @@
    "fabricant": "LeRobot (ouvert)",
    "taille": "6 servos par bras",
    "actionneurs": "Dynamixel XL430-W250 (1,5 N·m, 57 g) et XL330-M288 (0,52 N·m, 18 g)",
-   "famille": "servos à bus",
+   "famille": "servos à bus ou intégrés",
    "sources": [
     "https://github.com/jess-moss/koch-v1-1",
     "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/"
@@ -769,7 +859,7 @@
    "fabricant": "Trossen Robotics",
    "taille": "portée 65 cm",
    "actionneurs": "9 Dynamixel : 7 XM430-W350 et 2 XL430-W250",
-   "famille": "servos à bus",
+   "famille": "servos à bus ou intégrés",
    "sources": [
     "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html"
    ]
@@ -778,10 +868,11 @@
    "robot": "myCobot 280 (bras)",
    "fabricant": "Elephant Robotics (Chine)",
    "taille": "portée 28 cm, 800 g",
-   "actionneurs": "6 servos intégrés, engrenages en acier, codeurs magnétiques (le modèle n'est pas publié) ; 599 $ US",
-   "famille": "servos intégrés",
+   "actionneurs": "6 servos intégrés, engrenages en acier, codeurs magnétiques (le modèle n’est pas publié) ; 599 $ US",
+   "famille": "servos à bus ou intégrés",
    "sources": [
-    "https://www.elephantrobotics.com/en/mycobot-280-m5-2023-specificatons-en/"
+    "https://www.elephantrobotics.com/en/mycobot-280-m5-2023-specificatons-en/",
+    "https://www.elephantrobotics.com/en/mycobot-280-m5-2023-en/"
    ]
   },
   {
@@ -789,7 +880,7 @@
    "fabricant": "UFACTORY (Chine)",
    "taille": "portée 44 cm, 8 kg",
    "actionneurs": "6 servomoteurs à réducteur harmonique (à onde de déformation) ; à partir de 2 999 $ US",
-   "famille": "réducteurs harmoniques",
+   "famille": "maison ou industriels",
    "sources": [
     "https://www.ufactory.cc/products/ufactory-lite-6"
    ]
@@ -798,8 +889,8 @@
    "robot": "UR5e (bras)",
    "fabricant": "Universal Robots (Danemark)",
    "taille": "portée 85 cm, 20,6 kg",
-   "actionneurs": "6 articulations, 180 °/s chacune ; le type d'actionneur n'est pas publié",
-   "famille": "industriel",
+   "actionneurs": "6 articulations, 180 °/s chacune ; le type d’actionneur n’est pas publié",
+   "famille": "maison ou industriels",
    "sources": [
     "https://www.universal-robots.com/media/1807465/ur5e_e-series_datasheets_web.pdf"
    ]
@@ -808,47 +899,49 @@
    "robot": "Franka Research 3 (bras)",
    "fabricant": "Franka Robotics (Allemagne)",
    "taille": "portée 85,5 cm, 18,3 kg",
-   "actionneurs": "7 axes avec un capteur de couple chacun ; 87 N·m aux quatre premiers ; le type n'est pas publié",
-   "famille": "industriel",
+   "actionneurs": "7 axes avec un capteur de couple chacun ; 87 N·m aux quatre premiers ; le type n’est pas publié",
+   "famille": "maison ou industriels",
    "sources": [
-    "https://franka.de/products/franka-research-3"
+    "https://franka.de/products/franka-research-3",
+    "https://franka.de/hubfs/Datasheet_FrankaResearch3_R02212_2.4.pdf"
    ]
   }
  ],
  "doutes": [
   "Le SG90 : TowerPro publie deux vitesses, 0,12 s pour 60° (sa fiche analogique) et 0,10 s (sa fiche numérique) ; des vendeurs donnent 1,2 ou 1,6 kg·cm au lieu de 1,8. Notre modèle lui donne 506 °/s, entre les deux fiches.",
-  "Le MG92B : TowerPro met le bas de sa plage à 5 V, Adafruit à 4,8 V ; 13,8 g chez l’un, 14 g chez l’autre.",
-  "Le Pro-Tronik 9497 MG-D (marqué d’un astérisque) : aucune fiche du fabricant ; trois vendeurs donnent les mêmes chiffres, sans doute d’une même source, et sa masse est celle d’un modèle voisin plus faible (le 9495).",
+  "Le MG92B : TowerPro met le bas de sa plage à 5 V, Adafruit à 4,8 V ; 13,8 g chez l’un, 14 g chez l’autre. Et ses deux vitesses ne vont pas ensemble : de 5 à 6 V (×1,2), sa fiche le fait gagner ×1,62 en vitesse pour ×1,13 en couple, ce qu’un moteur à courant continu ne fait pas ; l’une des deux est sans doute fausse (Adafruit recopie les mêmes). Notre essai de N0.8 (R-266) prend la fiche telle quelle, aux deux tensions.",
+  "Le Pro-Tronik 9497 MG-D (marqué d’un astérisque) : aucune fiche du fabricant ; les vendeurs consultés donnent les mêmes chiffres, sans doute d’une même source, et sa masse est celle d’un modèle voisin plus faible (le 9495).",
   "Le 9imod DSC55MG (astérisque) : aucune page du fabricant ; les chiffres viennent d’un vendeur (la version à 180°), et la version à 270° pèserait plutôt 110 g.",
   "Le Feetech STS3215 : sa page dit 19,5 kg·cm à 6 V, sa fiche 16,5 à 6 V et 19,5 à 7,4 V ; nous suivons la fiche. Le KST A15-1810 : aucune version « V8 » trouvée, contrairement à notre première liste.",
-  "Les robots : la taille de Poppy, la deuxième génération d’Optimus, les réducteurs d’Unitree, d’Atlas, d’UR et de Franka ne sont pas publiés. Les bras à moteurs pas à pas (comme l’AR4 d’Annin Robotics) manquent au tableau : leurs pages n’ont pas pu être ouvertes.",
+  "Les robots : la taille de Poppy (environ 83 cm dans sa documentation, injoignable le 29 novembre), la taille et les actionneurs chiffrés d’Optimus, les réducteurs d’Unitree, d’Atlas, d’UR et de Franka ne sont pas dans les pages consultées. Les bras à moteurs pas à pas (comme l’AR4 d’Annin Robotics) manquent au tableau : leurs pages n’ont pas pu être ouvertes.",
+  "Ce que fait le robot au record : mesuré sur l’enregistrement de son banc, une image toutes les 20 ms ; un pic plus bref qu’une image peut y échapper. La saturation : la part du temps où le servo pousse à 98 % de son couple maximal ou plus.",
   "Les prix : ceux du 29 novembre 2026, souvent en rupture de stock ; ils changent.",
-  "Les batteries : la baisse des NiMH est lue sur les courbes de décharge de la fiche Panasonic (à 1 ou 2 % près) ; à 8 A, elle est extrapolée. La résistance des petites LiPo 2S n'est publiée nulle part ; celle d'un boîtier de piles AA n'a jamais été mesurée dans une source fiable (le 50 milliohms est le plafond d'une norme). La fiche de la Samsung 25R est une copie publiée par un vendeur."
+  "Les batteries : la baisse des NiMH est lue sur les courbes de décharge de la fiche Panasonic (à 1 ou 2 % près). La résistance des petites LiPo 2S n’est pas dans les fiches consultées ; celle d’un boîtier de piles AA n’a été mesurée dans aucune source fiable (le 50 milliohms est le plafond d’une norme). La fiche de la Samsung 25R est une copie publiée par un vendeur. Les autonomies supposent la puissance du record tenue sans pause, 90 % de l’énergie d’une pile au lithium utilisable, et un régulateur à 90 %."
  ],
  "notes": {
   "retenons": [
    "<b>N0.1 garde ses SG90 et ses quatre piles</b> : c’est sur eux que tout est mesuré, et ses records se comptent à 4,8 V.",
-   "<b>Le genou d’abord</b> : c’est là qu’est le mur. Un servo plus rapide aux deux genoux seulement coûterait peu de masse.",
-   "<b>N0.8 et ses MG92B demandent 6 V</b>. À 5 V, le bas de sa plage, le MG92B est plus fort que le SG90 (3,1 kg·cm contre 1,8) mais plus lent à vide (462 °/s contre 500 à 600) ; à 6 V, il est plus fort et plus rapide (3,5 kg·cm, 750 °/s). Il lui faudra une autre batterie que nos quatre piles, et une tension à part pour les SG90, que TowerPro donne à 4,8 V.",
-   "<b>Le Dynamixel XL330-M288 mérite un essai</b> : 18 g, 5,3 kg·cm à 5 V (2,9 fois le SG90), 619 °/s à vide, et il dit sa position et son courant. Le plus puissant par gramme, à la tension de nos piles, parmi ceux dont la fiche est sûre.",
-   "<b>Les ressorts avant les moteurs</b> : un élastique qui porte une part du poids laisse le servo tourner plus vite, sans un gramme de moteur en plus. C’est N0.7, gratuit à essayer en simulation.",
+   "<b>La force d’abord</b> : au record, les servos des hanches, des genoux et des chevilles sont à leur force maximale une bonne part du temps, alors que leur vitesse reste loin de la limite. Un servo plus fort là où il sature, ou un élastique qui le soulage, vaut plus qu’un servo plus rapide.",
+   "<b>N0.8 et ses MG92B demandent 6 V</b>. Selon la fiche TowerPro, à 5 V, le bas de sa plage, le MG92B est plus fort que le SG90 (3,1 kg·cm contre 1,8) mais plus lent à vide (462 °/s, contre entre 500 et 600) ; à 6 V, il est plus fort et plus rapide (3,5 kg·cm, 750 °/s). Il lui faudra une autre batterie que nos quatre piles, et une tension à part pour les SG90, que TowerPro donne à 4,8 V.",
+   "<b>Le Dynamixel XL330-M288 mérite un essai</b> : 18 g, 5,3 kg·cm à 5 V (2,9 fois le SG90), 618 °/s à vide, et il dit sa position et son courant. Le plus puissant par gramme à 5 V, parmi ceux dont la fiche est sûre (nos piles donnent un peu moins sous la charge).",
+   "<b>Les ressorts avant les moteurs</b> : un élastique qui porte une part du poids soulage un servo saturé, sans un gramme de moteur en plus. C’est N0.7, gratuit à essayer en simulation.",
    "<b>La tension compte autant que le servo</b> : nos piles baissent sous le courant du record, et un servo perd sa force et sa vitesse avec sa tension. Une batterie qui tient sa tension vaut peut-être un servo plus fort ; nous le mesurerons en mettant la batterie dans la simulation.",
    "<b>Pour les tailles au-dessus</b>, les autres ont déjà tranché : des servos à bus pour savoir où l’on est (notre N1), des moteurs sans balais peu réduits pour courir et sauter (notre N2)."
   ],
   "familles": [
-   "<b>Les servos à bus</b> (Dynamixel, Feetech, Kondo) : les petits humanoïdes (OP3, Kondo, Poppy, ToddlerBot, Open Duck) et les bras d’apprentissage (SO-100, Koch, WidowX). Chaque servo dit sa position, sa charge, sa tension et sa température : le robot sait où il est. C’est le choix de notre N1.",
-   "<b>Les moteurs sans balais peu réduits</b> : les robots qui courent et sautent (Mini Cheetah, réduit 6 fois ; Berkeley Humanoid Lite, 15 fois, par un réducteur imprimé ; Unitree). Un moteur peu réduit se laisse pousser : il encaisse les chocs et rend sa force vite. C’est la voie de notre N2, à un mètre.",
-   "<b>Les réducteurs harmoniques et les actionneurs maison</b> : les bras de UFACTORY, les grands humanoïdes (Optimus, Atlas). Précis, sans jeu, chers.",
-   "<b>Les servos de modélisme</b> : notre N0.1 (des SG90), notre N0 (des MG90S), et deux petits servos d’Open Duck. Légers et bon marché, mais ils ne disent pas où ils sont. Dans ce tableau, aucun autre robot ne court avec."
+   "<b>Les servos à bus ou intégrés</b> (Dynamixel, Feetech, Kondo, ceux de myCobot) : les petits humanoïdes (OP3, Kondo, Poppy, ToddlerBot, Open Duck) et les bras d’apprentissage (SO-100, Koch, WidowX, myCobot). Chaque servo dit sa position, souvent sa charge, sa tension et sa température : le robot sait où il est. C’est le choix de notre N1.",
+   "<b>Les moteurs sans balais peu réduits</b> : les robots qui courent et sautent (le Mini Cheetah, réduit 6 fois ; le Berkeley Humanoid Lite, 15 fois, par un réducteur imprimé). Un moteur peu réduit se laisse pousser : il encaisse les chocs et rend sa force vite. C’est la voie de notre N2, à un mètre.",
+   "<b>Les moteurs sans balais et leur réducteur</b> : les humanoïdes d’Unitree, dont le réducteur n’est pas publié ; des couples de 90 à 360 N·m au genou.",
+   "<b>Les actionneurs maison ou industriels</b> : les bras d’UFACTORY (des réducteurs harmoniques), d’Universal Robots et de Franka, les grands humanoïdes (Optimus, Atlas). Précis, sans jeu, chers. Et les servos de modélisme, comme nos SG90 : légers et bon marché, mais ils ne disent pas où ils sont ; dans ce tableau, aucun autre robot ne court avec."
   ],
   "regles_batterie": [
-   "<b>Jamais d'alcalines</b> : quatre piles alcalines neuves ont environ 0,6 Ω de résistance interne ; elles ne peuvent pas fournir 19 W (17 W au plus), et à 4 A leur tension tombe vers 4 V.",
+   "<b>Jamais d’alcalines</b> : quatre piles alcalines neuves ont environ 0,6 Ω de résistance interne ; pour garder 4,8 V aux servos, elles ne donnent que 2,7 A, soit 12,8 W, quand le record en demande 20,9.",
    "<b>Nos piles NiMH tiennent, mais baissent</b> : 4,7 V à 4 A au départ, sous 4,5 V après une vingtaine de minutes. Notre simulation suppose 4,8 V : à nous de la rendre plus vraie.",
-   "<b>La tension fait la force et la vitesse</b> : chez Hitec, de 4,8 à 6 V (×1,25), un servo gagne ×1,27 en vitesse et ×1,22 en couple ; à peu près en proportion.",
+   "<b>La tension fait la force et la vitesse</b> : chez Hitec, le HS-5065MG passe de 4,8 à 6 V (×1,25) et gagne ×1,27 en vitesse et ×1,22 en couple ; à peu près en proportion.",
    "<b>Séparer la carte des servos</b> : quand les servos tirent leur pointe, une carte peut redémarrer (un ESP32 sous 2,4 à 2,8 V) ; une alimentation à part pour la carte.",
-   "<b>Un condensateur près des servos</b> : un servo qui consomme 0,3 A en moyenne peut tirer 5 A en pointe ; environ 100 µF par servo pour commencer.",
+   "<b>Un condensateur près des servos</b> : un servo de modèle réduit qui consomme 0,3 A en moyenne a été mesuré à 5 A en pointe ; environ 100 µF par servo pour commencer.",
    "<b>Des piles Li-ion sans protection, à forte décharge</b> : les piles protégées coupent vers 2 à 3 A. Et une LiPo ne descend jamais sous 3,0 V par cellule : ni le régulateur ni les servos ne coupent seuls.",
-   "<b>Le boîtier compte</b> : un contact à ressort ajoute de quelques milliohms à 50 ; une connexion soudée, presque rien."
+   "<b>Le boîtier compte</b> : la norme EIA-540J000 tolère jusqu’à 50 milliohms par contact d’un boîtier de piles ; une connexion soudée, presque rien."
   ],
   "robots_intro": "Dix-huit robots et bras, chacun d’après la page de son fabricant, sa documentation ou sa publication. Quatre familles se dessinent."
  }
