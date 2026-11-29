@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-29 04:04",
+ "ecrit": "2026-11-29 04:20",
  "record": {
   "vitesse": 61.9,
   "commande": 80.0,
@@ -161,21 +161,49 @@
    "debout": 25
   }
  ],
- "cahiers": 203,
+ "cahiers": 204,
  "debut": "2026-10-06",
  "fin": "2026-11-29",
- "hypotheses": 1447,
+ "hypotheses": 1452,
  "verdicts": {
   "partielle": 113,
-  "réfutée": 726,
-  "confirmée": 485,
+  "réfutée": 727,
+  "confirmée": 487,
   "à revoir": 65,
-  "en attente": 58
+  "en attente": 60
  },
- "erreurs": 133,
- "apprentissages": 1479,
- "pas_simulation": 43692000000,
+ "erreurs": 134,
+ "apprentissages": 1483,
+ "pas_simulation": 43892000000,
  "en_cours": [
+  {
+   "id": "R-255",
+   "date": "2026-11-29",
+   "titre": "La cadence au-delà de 60 : un pas plus court et plus rapide fait-il aller plus vite ?",
+   "attente": [
+    {
+     "code": "H1336",
+     "enonce": "La cadence monte : à la commande la plus haute du banc (90 cm/s), la cadence mesurée (la fiche de la foulée du juge) atteint 4,3 pas/s ou plus en médiane des sept courses (R-250 : 3,99 partout).",
+     "credence": 0.7
+    },
+    {
+     "code": "H1337",
+     "enonce": "Plus vite : R-255 − R-253 (la même mère), au moins +1 cm/s de v★ en médiane des sept paires (au banc 60 à 90).",
+     "credence": 0.35
+    },
+    {
+     "code": "H1338",
+     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-255 au-delà de 61,90 cm/s avec 20 robots debout ou plus.",
+     "credence": 0.45
+    },
+    {
+     "code": "H1339",
+     "enonce": "Plus solides en haut : les robots debout à 90 cm/s demandés, R-255 − R-253, au moins +3 en médiane des sept paires.",
+     "credence": 0.4
+    }
+   ],
+   "n_attente": 5
+  },
   {
    "id": "R-254",
    "date": "2026-11-29",
@@ -231,32 +259,18 @@
     }
    ],
    "n_attente": 5
-  },
+  }
+ ],
+ "derniers": [
   {
    "id": "R-251",
    "date": "2026-11-29",
    "titre": "N0.2, la cheville descendue, va-t-il plus vite avec la recette des records ?",
-   "attente": [
-    {
-     "code": "H1323",
-     "enonce": "N0.2, la cheville descendue, avec la recette des records, ne coûte rien : N0.2 − N0.1, au moins −1 cm/s de v★ en médiane des six paires.",
-     "credence": 0.5
-    },
-    {
-     "code": "H1324",
-     "enonce": "N0.2 va plus vite avec la recette des records : N0.2 − N0.1, au moins +2 cm/s de v★ en médiane des six paires.",
-     "credence": 0.25
-    },
-    {
-     "code": "H1325",
-     "enonce": "N0.2 tient mieux debout : à 70 cm/s demandés, plus de robots debout que N0.1 en médiane des paires.",
-     "credence": 0.5
-    }
-   ],
-   "n_attente": 3
-  }
- ],
- "derniers": [
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 1
+   }
+  },
   {
    "id": "R-250",
    "date": "2026-11-29",
@@ -301,19 +315,18 @@
     "confirmée": 8,
     "réfutée": 3
    }
-  },
-  {
-   "id": "R-243",
-   "date": "2026-11-27",
-   "titre": "Une marche de référence qui va jusqu'à 60 cm/s fait-elle courir N0.1 et N0.2 plus vite ?",
-   "verdicts": {
-    "réfutée": 16,
-    "confirmée": 7
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-255",
+   "date": "2026-11-29",
+   "titre": "La cadence au-delà de 60 : un pas plus court et plus rapide fait-il aller plus vite ?",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
   {
    "id": "R-254",
    "date": "2026-11-29",
@@ -335,7 +348,8 @@
    "date": "2026-11-29",
    "titre": "N0.2, la cheville descendue, va-t-il plus vite avec la recette des records ?",
    "verdicts": {
-    "en attente": 3
+    "confirmée": 2,
+    "réfutée": 1
    }
   },
   {
