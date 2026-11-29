@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-29 05:50",
+ "ecrit": "2026-11-29 05:53",
  "record": {
   "vitesse": 63.18,
   "commande": 100.0,
@@ -173,14 +173,14 @@
    "debout": 29
   }
  ],
- "cahiers": 204,
+ "cahiers": 205,
  "debut": "2026-10-06",
  "fin": "2026-11-29",
- "hypotheses": 1452,
+ "hypotheses": 1457,
  "verdicts": {
   "partielle": 113,
-  "réfutée": 727,
-  "confirmée": 487,
+  "réfutée": 731,
+  "confirmée": 488,
   "à revoir": 65,
   "en attente": 60
  },
@@ -188,6 +188,34 @@
  "apprentissages": 1493,
  "pas_simulation": 44692000000,
  "en_cours": [
+  {
+   "id": "R-256",
+   "date": "2026-11-29",
+   "titre": "Le plafond relevé : leur laisser demander jusqu'à 100 cm/s fait-il aller plus vite ?",
+   "attente": [
+    {
+     "code": "H1341",
+     "enonce": "Le plafond relevé, la commande monte : la commande la plus haute des quatre P (le plafond à 1,00 m/s) finit à 0,95 m/s ou plus en médiane.",
+     "credence": 0.6
+    },
+    {
+     "code": "H1342",
+     "enonce": "Et la vitesse suit : P − T (la même mère ; T garde le plafond de 0,90), au moins +1 cm/s de v★ en médiane des quatre paires (au banc 70 à 100).",
+     "credence": 0.4
+    },
+    {
+     "code": "H1343",
+     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-256 au-delà de 62,18 cm/s (le record à l'écriture) avec 20 robots debout ou plus.",
+     "credence": 0.5
+    },
+    {
+     "code": "H1344",
+     "enonce": "62 cm/s avec tous ses robots : au moins une course de R-256 tient 62 cm/s ou plus, les 30 debout, à une commande jugée.",
+     "credence": 0.45
+    }
+   ],
+   "n_attente": 5
+  },
   {
    "id": "R-255",
    "date": "2026-11-29",
@@ -243,37 +271,18 @@
     }
    ],
    "n_attente": 5
-  },
+  }
+ ],
+ "derniers": [
   {
    "id": "R-253",
    "date": "2026-11-29",
    "titre": "Au-delà de 60 cm/s : la lignée continue-t-elle, et tient-elle 60 avec tous ses robots ?",
-   "attente": [
-    {
-     "code": "H1326",
-     "enonce": "La lignée continue : la fille − sa mère, au moins +1 cm/s de v★ en médiane des six premières paires (au banc 60 à 90).",
-     "credence": 0.45
-    },
-    {
-     "code": "H1327",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) : une course de R-253 au-delà de 60,89 cm/s avec 20 robots debout ou plus.",
-     "credence": 0.55
-    },
-    {
-     "code": "H1328",
-     "enonce": "60 cm/s avec tous ses robots : au moins deux courses de R-253 tiennent 60 cm/s ou plus, les 30 debout, à une commande jugée.",
-     "credence": 0.45
-    },
-    {
-     "code": "H1329",
-     "enonce": "La commande monte encore : la commande la plus haute finit à 0,80 m/s ou plus en médiane des six premières courses.",
-     "credence": 0.45
-    }
-   ],
-   "n_attente": 5
-  }
- ],
- "derniers": [
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 1
+   }
+  },
   {
    "id": "R-251",
    "date": "2026-11-29",
@@ -318,19 +327,18 @@
     "confirmée": 4,
     "réfutée": 1
    }
-  },
-  {
-   "id": "R-245",
-   "date": "2026-11-28",
-   "titre": "Payer l'apprentissage plutôt que la tenue fait-il naître la marche, et plus vite ?",
-   "verdicts": {
-    "confirmée": 8,
-    "réfutée": 3
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-256",
+   "date": "2026-11-29",
+   "titre": "Le plafond relevé : leur laisser demander jusqu'à 100 cm/s fait-il aller plus vite ?",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
   {
    "id": "R-255",
    "date": "2026-11-29",
@@ -352,7 +360,8 @@
    "date": "2026-11-29",
    "titre": "Au-delà de 60 cm/s : la lignée continue-t-elle, et tient-elle 60 avec tous ses robots ?",
    "verdicts": {
-    "en attente": 5
+    "réfutée": 4,
+    "confirmée": 1
    }
   },
   {
