@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-29 08:14",
+ "ecrit": "2026-11-29 08:59",
  "record": {
   "vitesse": 63.18,
   "commande": 100.0,
@@ -179,14 +179,14 @@
  "hypotheses": 1472,
  "verdicts": {
   "partielle": 114,
-  "réfutée": 737,
-  "confirmée": 496,
+  "réfutée": 740,
+  "confirmée": 498,
   "à revoir": 65,
-  "en attente": 60
+  "en attente": 55
  },
  "erreurs": 135,
- "apprentissages": 1512,
- "pas_simulation": 46212000000,
+ "apprentissages": 1520,
+ "pas_simulation": 46852000000,
  "en_cours": [
   {
    "id": "R-259",
@@ -245,28 +245,28 @@
    "n_attente": 5
   },
   {
-   "id": "R-257",
-   "date": "2026-11-29",
-   "titre": "N0.2 avec la lignée : la cheville descendue gagne-t-elle autant que N0.1 quand on la reprend ?",
+   "id": "R-247",
+   "date": "2026-11-28",
+   "titre": "Le meilleur réseau dans la recette du record bat-il 39,11 cm/s, et un apprentissage plus long monte-t-il vers 60 cm/s ?",
    "attente": [
     {
-     "code": "H1346",
-     "enonce": "La lignée paie aussi pour N0.2 : la reprise − sa mère, au moins +3 cm/s de v★ en médiane des trois N0.2 (au banc 60 à 90).",
-     "credence": 0.6
-    },
-    {
-     "code": "H1347",
-     "enonce": "Reprise, la cheville descendue ne coûte rien : N0.2 − N0.1 (la même graine), au moins −1 cm/s de v★ en médiane des trois paires.",
+     "code": "H1296",
+     "enonce": "Dans la recette du record, 4 × 256 atteint le suivi 0,8 en au moins 20 % de pas de moins que 2 × 256 (médiane des graines 150207 à 150212).",
      "credence": 0.5
     },
     {
-     "code": "H1348",
-     "enonce": "Reprise, elle fait aller plus vite : N0.2 − N0.1, au moins +2 cm/s de v★ en médiane des trois paires.",
-     "credence": 0.25
+     "code": "H1297",
+     "enonce": "4 × 256 ne perd rien au banc dans la recette du record : à 36 cm/s commandés, au plus 0,5 cm/s sous 2 × 256 en médiane des paires (ou au-dessus).",
+     "credence": 0.5
     },
     {
-     "code": "H1349",
-     "enonce": "Elle tient mieux debout en haut : à 80 cm/s demandés, plus de robots debout chez N0.2 que chez N0.1 en médiane des paires.",
+     "code": "H1298",
+     "enonce": "512-256-128 va plus vite au banc que 2 × 256 dans la recette du record : au moins +1 cm/s à 36 cm/s commandés, en médiane des paires.",
+     "credence": 0.35
+    },
+    {
+     "code": "H1299",
+     "enonce": "Un nouveau record de N0.1 (4,8 V) parmi les 18 courses de Z4 et Z5 : au-delà de 39,11 cm/s avec au moins 20 robots debout, à une commande jugée.",
      "credence": 0.35
     }
    ],
@@ -274,6 +274,15 @@
   }
  ],
  "derniers": [
+  {
+   "id": "R-257",
+   "date": "2026-11-29",
+   "titre": "N0.2 avec la lignée : la cheville descendue gagne-t-elle autant que N0.1 quand on la reprend ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 3
+   }
+  },
   {
    "id": "R-256",
    "date": "2026-11-29",
@@ -318,15 +327,6 @@
     "confirmée": 2,
     "réfutée": 1
    }
-  },
-  {
-   "id": "R-250",
-   "date": "2026-11-29",
-   "titre": "La lignée passe-t-elle 60 cm/s, et lui demander vraiment plus aide-t-il ?",
-   "verdicts": {
-    "réfutée": 1,
-    "confirmée": 4
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
@@ -352,7 +352,8 @@
    "date": "2026-11-29",
    "titre": "N0.2 avec la lignée : la cheville descendue gagne-t-elle autant que N0.1 quand on la reprend ?",
    "verdicts": {
-    "en attente": 5
+    "confirmée": 2,
+    "réfutée": 3
    }
   },
   {

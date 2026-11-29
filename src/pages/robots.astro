@@ -31,26 +31,26 @@ const lignee = [
 	},
 	{
 		nom: 'N0.2', quand: '26 novembre', etat: 'simulé', titre: 'La cheville descendue', img: '/robots/n02.jpg',
-		texte: 'Le tibia allongé de 3,6 cm : l’axe avant-arrière de la cheville descend de 6,6 à 3,1 cm du sol (la cheville « croisée »), pour 6 g de plus. Avec la recette de nos records (le 29 novembre) : 53,0 cm/s, les 30 robots debout, son record (32,3 avant). Sur six graines, 2,4 cm/s de plus que N0.1 en médiane, sans preuve encore, et moins solide à 70 cm/s demandés.',
+		texte: 'Le tibia allongé de 3,6 cm : l’axe avant-arrière de la cheville descend de 6,6 à 3,1 cm du sol (la cheville « croisée »), pour 6 g de plus. Avec la recette de nos records puis la lignée (le 29 novembre) : 59,8 cm/s, son record (32,3 avant), et 59,1 avec les 30 robots debout. À recette égale, ni plus ni moins vite que N0.1 : +2,4 cm/s en médiane depuis zéro, −1,6 après la reprise, dans le bruit des graines.',
 		lien: null,
 	},
 ];
 const idees = [
 	{
 		nom: 'N0.3', titre: 'Les jambes écartées',
-		texte: 'Changer l’écart des jambes à la jonction du tronc. N0.1 est déjà à la proportion humaine : les axes des hanches à 4,0 cm l’un de l’autre, pour une jambe de 21,8 cm. L’essai prévu : cinq écarts, de −20 à +20 %.',
+		texte: 'Changer l’écart des jambes à la jonction du tronc. N0.1 est déjà à la proportion humaine : les axes des hanches à 4,0 cm l’un de l’autre, pour une jambe de 21,8 cm. Dessiné dans le modèle le 29 novembre (les axes à 4,4 cm, +10 %) : en essai.',
 	},
 	{
 		nom: 'N0.4', titre: 'L’épaule plus haute',
-		texte: 'Coucher à l’horizontale le premier servo du bras, aujourd’hui debout contre le flanc : l’épaule qui balance le bras remonterait d’environ 2 cm, vers le haut du tronc, comme chez nous.',
+		texte: 'Coucher à l’horizontale le premier servo du bras, aujourd’hui debout contre le flanc : l’épaule qui balance le bras remonterait d’environ 2 cm, vers le haut du tronc, comme chez nous. Dessiné dans le modèle le 29 novembre (le balancier 2 cm plus haut) : en essai.',
 	},
 	{
 		nom: 'N0.5', titre: 'La cheville et le tibia inversés',
-		texte: 'L’avant-arrière dans le pied, le côté dans le tibia : l’axe avant-arrière de la cheville presque à la hauteur humaine (1,6 cm à cette échelle). N0.2 l’a déjà descendu à 3,1 cm ; N0.5 irait plus loin.',
+		texte: 'L’avant-arrière dans le pied, le côté dans le tibia : l’axe avant-arrière de la cheville presque à la hauteur humaine (1,6 cm à cette échelle). N0.2 l’a déjà descendu à 3,1 cm, sans changer la vitesse. Dessiné dans le modèle le 29 novembre (l’avant-arrière à 3,0 cm du sol au lieu de 6,6) : en essai.',
 	},
 	{
 		nom: 'N0.6', titre: 'Les trois ensemble',
-		texte: 'N0.3, N0.4 et N0.5 dans un seul robot. Notre plan : huit robots en simulation, chacun des trois changements présent ou absent, à la même recette et au même banc ; N0.6 est le coin où les trois se rencontrent.',
+		texte: 'N0.3, N0.4 et N0.5 dans un seul robot. Les huit robots sont en essai depuis le 29 novembre (chacun des trois changements présent ou absent, la même recette, le même banc, trois graines) ; N0.6 est le coin où les trois se rencontrent.',
 	},
 ];
 const grands = [
@@ -121,8 +121,8 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 	<section class="p-section">
 		<p class="p-code">Les idées, pour la suite de la lignée</p>
 		<p>
-			Quatre idées de Yoan, le 28 novembre au soir, en regardant les films de N0.1. Rien n’est encore dessiné&nbsp;: chacune sera d’abord
-			essayée en simulation, à la recette de nos records, avant qu’on imprime quoi que ce soit.
+			Quatre idées de Yoan, le 28 novembre au soir, en regardant les films de N0.1. Dessinées dans le modèle le 29 novembre, elles sont
+			essayées en simulation, à la recette de nos records, avant qu’on imprime quoi que ce soit&nbsp;: rien n’est encore imprimé.
 		</p>
 		<div class="ro-grille ro-idees">
 			{idees.map((r) => (
