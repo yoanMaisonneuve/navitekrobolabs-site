@@ -2,20 +2,35 @@
 /**
  * Les films de N0.1 (25.11.2026 ; remplace « Démos », dont les vidéos vivaient dans un dépôt privé). Tous au rendu du studio
  * (navitek-sim/studio_n01.py), à partir des positions enregistrées en simulation ; le robot du milieu de trente départs, jamais le
- * meilleur seul. Les fichiers : ceux de la thèse (/these/film/) et le penché (/films/).
+ * meilleur seul. Les fichiers : ceux de la thèse (/these/film/), le penché et l'objectif atteint (/films/ ; 29.11 : la vedette est
+ * le record de 61,9 cm/s, le record du 25.11 gardé dans la liste).
  */
 import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
 
 const vedette = {
-	src: '/these/film/n01-record-34cms.mp4',
-	affiche: '/these/film/n01-record-34cms.jpg',
-	titre: 'Le record : 34,2 cm/s',
+	src: '/these/film/n01-record-62cms.mp4',
+	affiche: '/these/film/n01-record-62cms.jpg',
+	titre: 'Le record : 61,9 cm/s',
 	texte:
-		"34,2 cm/s pour 27 demandés, 26 robots debout sur 30. Né d'une chasse neuve : quatre minutes d'apprentissage à partir d'une marche déjà rodée, sur une seule carte graphique.",
-	ref: 'R-217 § 62 · L76-chasse-150150 · le 25 novembre',
+		"61,9 cm/s pour 80 demandés, 25 robots debout sur 30 : au-delà de notre objectif de 60. Les épaules et les coudes débloqués, une vitesse demandée qui monte à mesure qu'il la tient, et la lignée : né de zéro le 28 novembre au soir, repris deux fois dans la nuit. Toujours quatre pas par seconde, sans vol : une marche très rapide.",
+	ref: 'R-250 · R250-D-K2J6 · le 29 novembre',
 };
 const films = [
+	{
+		src: '/films/n01-objectif-60cms.mp4',
+		affiche: '/films/n01-objectif-60cms.jpg',
+		titre: 'L’objectif atteint, les 30 debout',
+		texte: '60,8 cm/s pour 70 demandés, et les trente robots restent debout. La lignée du record de 56,3, reprise deux fois, les bras bornés : elle dépense 16 W, contre 26 au record.',
+		ref: 'R-250 · R250-D-K2J3 · le 29 novembre',
+	},
+	{
+		src: '/these/film/n01-record-34cms.mp4',
+		affiche: '/these/film/n01-record-34cms.jpg',
+		titre: 'Le record du 25 novembre : 34,2 cm/s',
+		texte: "34,2 cm/s pour 27 demandés, 26 robots debout sur 30 : le plafond d'alors, avant les quatre idées qui l'ont débloqué.",
+		ref: 'R-217 § 62 · L76-chasse-150150',
+	},
 	{
 		src: '/films/n01-penche-33cms.mp4',
 		affiche: '/films/n01-penche-33cms.jpg',
@@ -63,9 +78,9 @@ const films = [
 
 <Base
 	title="Les films de N0.1 — Navitek Robolabs"
-	description="Les meilleures courses de N0.1, l'humanoïde imprimé de Navitek, rendues au studio à partir de la simulation : le record de 34,2 cm/s, le penché, la jambe tendue, et un échec."
+	description="Les meilleures courses de N0.1, l'humanoïde imprimé de Navitek, rendues au studio à partir de la simulation : le record de 61,9 cm/s, l'objectif atteint les 30 debout, le penché, la jambe tendue, et un échec."
 	current="films"
-	image="/these/film/n01-record-34cms.jpg"
+	image="/these/film/n01-record-62cms.jpg"
 >
 	<header class="p-tete">
 		<p class="p-sur">Les films</p>
@@ -77,7 +92,7 @@ const films = [
 	</header>
 
 	<figure class="p-film p-large vedette">
-		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 à 34,2 cm/s, simulation"></video>
+		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 à 61,9 cm/s, simulation"></video>
 		<figcaption>
 			<b>{vedette.titre}</b>
 			<span>{vedette.texte}</span>
