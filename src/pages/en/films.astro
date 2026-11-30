@@ -1,0 +1,166 @@
+---
+/**
+ * N0.1's films, in English (29.11.2026): the same films as src/pages/films.astro. All rendered in the studio (navitek-sim/studio_n01.py)
+ * from the positions recorded in simulation; the median robot of thirty starts, never the single best one. The files: those of the
+ * thesis (/these/film/), the lean and the goal reached (/films/); the headline film is the 65.1 cm/s record, the record of November 25
+ * kept in the list.
+ */
+import Base from '../../layouts/Base.astro';
+import '../../styles/pages.css';
+
+const vedette = {
+	src: '/these/film/n01-record-65cms.mp4',
+	affiche: '/these/film/n01-record-65cms.jpg',
+	titre: 'The record: 65.1 cm/s, all 30 standing',
+	texte:
+		'65.1 cm/s for 80 commanded, and all thirty robots stay standing. The lineage of the 56.3 record, resumed a sixth time, on a fresh seed: on average this resumption no longer gained, but this seed holds the record. Still four steps per second, no flight phase, 21 W.',
+	ref: 'R-263 · R263-T-MK2J3-150261 · November 29',
+};
+const films = [
+	{
+		src: '/these/film/n01-record-64cms.mp4',
+		affiche: '/these/film/n01-record-64cms.jpg',
+		titre: 'Before noon: 64.3 cm/s, all 30 standing',
+		texte: '64.3 cm/s for 90 commanded, all thirty robots standing (its sister run does 64.30 with 24 standing): the lineage of the 56.3 record, arms bounded, resumed five times; 16 W.',
+		ref: 'R-260 · R260-A-R258-P-MK2J3 · November 29',
+	},
+	{
+		src: '/these/film/n01-record-63cms.mp4',
+		affiche: '/these/film/n01-record-63cms.jpg',
+		titre: 'The most economical: 63.2 cm/s',
+		texte: '63.2 cm/s for 100 commanded, 29 robots standing out of 30, in the early hours of November 29: the same lineage, resumed three times; 15 W.',
+		ref: 'R-254 · R254-D-K2J3 · November 29',
+	},
+	{
+		src: '/these/film/n01-record-62cms.mp4',
+		affiche: '/these/film/n01-record-62cms.jpg',
+		titre: 'Arms unlocked: 61.9 cm/s',
+		texte: '61.9 cm/s for 80 commanded, 25 robots standing out of 30: the goal passed for the first time, shoulders and elbows free. Its arms swing wide, and it spends 26 W.',
+		ref: 'R-250 · R250-D-K2J6 · November 29',
+	},
+	{
+		src: '/films/n01-objectif-60cms.mp4',
+		affiche: '/films/n01-objectif-60cms.jpg',
+		titre: 'The goal reached, all 30 standing',
+		texte: '60.8 cm/s for 70 commanded, and all thirty robots stay standing. The lineage of the 56.3 record, resumed twice, arms bounded: it spends 16 W, against 26 for the arms-unlocked record.',
+		ref: 'R-250 · R250-D-K2J3 · November 29',
+	},
+	{
+		src: '/these/film/n01-record-34cms.mp4',
+		affiche: '/these/film/n01-record-34cms.jpg',
+		titre: 'The November 25 record: 34.2 cm/s',
+		texte: '34.2 cm/s for 27 commanded, 26 robots standing out of 30: the ceiling of the time, before the four ideas that broke it.',
+		ref: 'R-217 § 62 · L76-chasse-150150',
+	},
+	{
+		src: '/films/n01-penche-33cms.mp4',
+		affiche: '/films/n01-penche-33cms.jpg',
+		titre: 'Leaning like a plane',
+		texte: 'Yoan’s idea: run with the torso tilted forward, like a plane taking off. 33.3 cm/s for 28 commanded, 26 standing out of 30, a stride of nearly 14 cm.',
+		ref: 'R-217 § 61 · L73-avion-150109',
+	},
+	{
+		src: '/these/film/these-l20c-elan-10cms.mp4',
+		affiche: '/these/film/these-l20c-elan-10cms.jpg',
+		titre: 'The leg landing straight',
+		texte: 'The first walk to reach the target: 44° between the legs, the knee at 4.7° when the heel touches down, at the commanded speed.',
+		ref: 'R-201 · L20c-elan · 10 cm/s',
+	},
+	{
+		src: '/these/film/these-l42d-28cms.mp4',
+		affiche: '/these/film/these-l42d-28cms.jpg',
+		titre: 'The straightest',
+		texte: '27.8 cm/s for 28 commanded, 6 cm of drift in ten seconds: the straightest runner of the race.',
+		ref: 'R-217 · L42d',
+	},
+	{
+		src: '/these/film/these-pivot-5cms.mp4',
+		affiche: '/these/film/these-pivot-5cms.jpg',
+		titre: 'The pivot',
+		texte: 'Rewarding the tip over the supporting foot makes a robot walk that used to slide on both feet: two steps per second.',
+		ref: 'R-197 · pivot-zero · 5 cm/s',
+	},
+	{
+		src: '/these/film/these-l18-suite-400-10cms.mp4',
+		affiche: '/these/film/these-l18-suite-400-10cms.jpg',
+		titre: 'The starting walk',
+		texte: '540 million steps: 31.5° between the legs, the knee at 11° when the heel touches down, 0.67 times the commanded speed.',
+		ref: 'L18-suite-400 · 10 cm/s',
+	},
+	{
+		src: '/these/film/these-l42d-piege-35cms.mp4',
+		affiche: '/these/film/these-l42d-piege-35cms.jpg',
+		titre: 'The clock trap',
+		texte: 'Forced to 35 cm/s, it keeps a cadence of 3.24 steps per second with 3.7 cm strides, shuffles in place, turns and leaves its line: 4 robots standing out of 30.',
+		ref: 'R-217 § 37 · L42d · a failure, shown too',
+	},
+];
+---
+
+<Base
+	title="The films of N0.1 — Navitek Robolabs"
+	description="The best runs of N0.1, the humanoid you can print, rendered in the studio from the simulation: the 65.1 cm/s record with all 30 standing, the arms unlocked, the goal reached with all 30 standing, the lean, the straight leg, and one failure."
+	current="films"
+	langue="en"
+	image="/these/film/n01-record-65cms.jpg"
+>
+	<header class="p-tete">
+		<p class="p-sur">The films</p>
+		<h1 class="p-titre">N0.1 in motion</h1>
+		<p class="p-chapeau">
+			Rendered in the studio from the positions recorded in simulation (MuJoCo, with the SG90’s real torques). Each film shows the
+			median robot of thirty starts, never the single best one; and one failure, because failures are what we learn from most.
+		</p>
+	</header>
+
+	<figure class="p-film p-large vedette">
+		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 at 65.1 cm/s, all 30 robots standing, simulation"></video>
+		<figcaption>
+			<b>{vedette.titre}</b>
+			<span>{vedette.texte}</span>
+			<span class="p-ref">{vedette.ref}</span>
+		</figcaption>
+	</figure>
+
+	<section class="p-section p-large">
+		<div class="p-grille">
+			{
+				films.map((f) => (
+					<figure class="p-film">
+						<video src={f.src} poster={f.affiche} controls playsinline preload="none" />
+						<figcaption>
+							<b>{f.titre}</b>
+							<span>{f.texte}</span>
+							<span class="p-ref">{f.ref}</span>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">And all the others</p>
+		<h2>248 trial films, successes and failures</h2>
+		<p>
+			Before the studio, every trial had its raw film: N3, the large robot, then N0, then N0.1. They remain published in the film log,
+			falls included.
+		</p>
+		<div class="p-boutons">
+			<a class="p-bouton second" href="https://ymiaconseil.com/navitek/reseaux/archives/" hreflang="fr">The film log (in French)</a>
+			<a class="p-bouton second" href="/these/" hreflang="fr">The thesis, where each film has its context (in French)</a>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.vedette video {
+		border-radius: 16px;
+		box-shadow: 0 30px 80px -40px rgba(10, 12, 18, 0.65);
+	}
+	.vedette figcaption {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 0 4px;
+	}
+</style>

@@ -1,0 +1,922 @@
+---
+/**
+ * "Why this network?", in English (29.11.2026): the English version of src/pages/recherche/reseau.astro, the report on notebook R-242
+ * (how many layers and parameters for N0.1's brain; the final verdict of November 28). Same structure, same figures: the SVGs come from
+ * src/data/reseau-graphiques.json (navitek-recherche/graphiques_reseau.py, drawn from the data, never by hand). That file is French, so
+ * the labels of the figures are translated here at render time, by exact match (svgEn, below); a label without an English entry stays
+ * as it is. Read aloud: public/en/recherche/reseau-lecture.mp3.
+ */
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/pages.css';
+import G from '../../../data/reseau-graphiques.json';
+
+const formes = [
+	{ nom: '2 × 256', role: 'ours (R-139, November 13)', couches: 2, largeur: '256', params: '93,714' },
+	{ nom: '512-256-128', role: "the field's", couches: 3, largeur: '512, 256, 128', params: '213,138' },
+	{ nom: '3 × 256', role: 'deeper', couches: 3, largeur: '256', params: '159,506' },
+	{ nom: '4 × 256', role: 'deeper', couches: 4, largeur: '256', params: '225,298' },
+	{ nom: '6 × 256', role: 'deeper', couches: 6, largeur: '256', params: '356,882' },
+	{ nom: '10 × 256', role: 'much deeper', couches: 10, largeur: '256', params: '620,050' },
+	{ nom: '512 × 2', role: 'wider', couches: 2, largeur: '512', params: '318,482' },
+	{ nom: '1,024 × 2', role: 'much wider', couches: 2, largeur: '1,024', params: '1,161,234' },
+];
+const hypotheses = [
+	{ h: 'H1241', txt: 'Started from scratch, the 2 × 256 shape learns to stand in 60 million steps.', k: '0.5', v: 'confirmed', note: '9.3 seconds standing at the end.' },
+	{ h: 'H1242', txt: 'It also learns to walk slowly (10 cm/s).', k: '0.3', v: 'refuted', note: 'Standing in place: 0.9 cm/s.' },
+	{ h: 'H1243', txt: "The field's shape learns faster (at least 10% better over the whole run).", k: '0.35', v: 'refuted', note: '+5% only, but it stands twice as early.' },
+	{ h: 'H1244', txt: 'Growing the network without changing what it computes does not change the walk (within 1 robot).', k: '0.8', v: 'refuted', note: 'The bench itself varies by 4 robots: the walk is the same, within that noise.' },
+	{ h: 'H1245', txt: 'Wider does not help speed, without hurting it.', k: '0.6', v: 'refuted', note: 'The wider networks collapsed (the learning rate).' },
+	{ h: 'H1246', txt: 'Deeper (3, 4, 6 layers) does not help, without hurting.', k: '0.55', v: 'refuted', note: 'Collapsed too, for the same reason.' },
+	{ h: 'H1247', txt: 'Too deep (10 layers) costs.', k: '0.35', v: 'confirmed', note: 'But through the learning rate, not through depth itself.' },
+	{ h: 'H1248', txt: 'A bigger shape goes faster than ours.', k: '0.25', v: 'refuted', note: 'None does.' },
+	{ h: 'H1249', txt: 'Started from scratch over 200 million steps, a shape learns to walk (10 cm/s).', k: '0.35', v: 'refuted', note: 'None: motionless, 0.2 to 0.7 cm/s.' },
+	{ h: 'H1250', txt: "The field's shape stands earlier than ours.", k: '0.6', v: 'confirmed', note: 'At 4.4 million steps versus 8.8; and 4 × 256 at 3.9.' },
+	{ h: 'H1257', txt: 'With a gentle start, no enlarged shape collapses.', k: '0.55', v: 'refuted', note: 'None up to 4 layers and 1,024 wide; at 6 and 10 layers, all six seeds.' },
+	{ h: 'H1258', txt: 'The gentle start costs our network nothing.', k: '0.6', v: 'partial', note: 'No seed collapsed (one before); speed, −0.9 cm/s in the median of the pairs: within the bench’s noise.' },
+	{ h: 'H1259', txt: 'Capacity still does not help speed (within 1 cm/s).', k: '0.5', v: 'refuted', note: '1,024 × 2: +2.2 cm/s; 4 × 256: +1.9.' },
+	{ h: 'H1260', txt: 'A bigger shape goes faster than ours (at least +1 cm/s, 5 pairs out of 6).', k: '0.2', v: 'confirmed', note: '1,024 × 2: +2.2 cm/s, 5 pairs out of 6. To be confirmed on more seeds.' },
+	{ h: 'H1271 to H1274', txt: 'On 12 new seeds, 1,024 × 2 and 4 × 256 go faster than our network, without collapsing.', k: '—', v: 'refuted', note: 'B3, 36 runs (Nov. 28, 2:35 p.m.): +0.4 cm/s for 1,024 × 2, −1.0 for 4 × 256; over the 18 seeds, the Wilcoxon test sees nothing (p = 0.14 and 0.30). None collapses (H1273, confirmed). B2’s gain was the noise of six pairs.' },
+	{ h: 'H1289', txt: 'With the new reward, 4 × 256 learns to walk faster than ours (at least 20% fewer steps).', k: '0.5', v: 'confirmed', note: '7.9 million steps versus 11.9: a third fewer.' },
+	{ h: 'H1290', txt: '4 × 256 loses nothing on the bench.', k: '0.55', v: 'confirmed', note: '+1.0 cm/s at 28 cm/s.' },
+	{ h: 'H1291', txt: "The field's shape also learns faster, but costs at least 50% more compute.", k: '0.4', v: 'refuted', note: 'Only 12% fewer steps, and +1% compute: the network is not what costs.' },
+	{ h: 'H1292', txt: '1,024 × 2 goes faster on the bench (at least +1 cm/s).', k: '0.35', v: 'refuted', note: '−6.3 cm/s: the worst of the four.' },
+	{ h: 'H1293', txt: 'By our decision rule, the best network for training is 4 × 256.', k: '0.45', v: 'confirmed', note: 'The least compute time to learn to walk, with no loss on the bench.' },
+];
+const classe = (v: string) => ({ confirmed: 'ok', refuted: 'non', 'in progress': 'attente' } as Record<string, string>)[v] ?? 'part';
+
+// The figures are drawn in French by the pipeline; each text node is translated here by exact match, and the numbers switch to the
+// English format (decimal point, commas). Anything not in this list stays as drawn.
+const SVG_EN: Record<string, string> = {
+	'90 mesures': '90 inputs',
+	'256 neurones': '256 neurons',
+	'17 servos': '17 servos',
+	'+ le rythme': '+ the tempo',
+	'deux couches cachées': 'two hidden layers',
+	'Chaque trait : un paramètre. En tout : 93 714.': 'Each line: one parameter. In all: 93,714.',
+	'Le réseau de N0.1, dessiné en réduit : 90 mesures entrent, deux couches de 256 neurones, 18 sorties (17 servos et le rythme de son horloge) ; 93 714 paramètres':
+		"N0.1's network, drawn reduced: 90 inputs come in, two layers of 256 neurons, 18 outputs (17 servos and the tempo of its clock); 93,714 parameters",
+	'93 714 (le nôtre)': '93,714 (ours)',
+	'213 138 (le domaine)': "213,138 (the field's)",
+	'Les paramètres des huit formes de réseau essayées, de 93 714 (le nôtre) à 1 161 234': 'The parameters of the eight network shapes tried, from 93,714 (ours) to 1,161,234',
+	'2 × 256 : 9,3 M': '2 × 256: 9.3 M',
+	'2 × 256 : 8,8 M': '2 × 256: 8.8 M',
+	'512-256-128 : 4,4 M': '512-256-128: 4.4 M',
+	'4 × 256 : 3,9 M': '4 × 256: 3.9 M',
+	'8 s sur 10': '8 s out of 10',
+	'8 s sur 10 atteintes :': '8 s out of 10 reached:',
+	'8 sur 10': '8 out of 10',
+	'après : immobiles': 'after: motionless',
+	'secondes debout, en moyenne': 'seconds standing, on average',
+	'millions de pas': 'million steps',
+	"millions de pas d'apprentissage": 'million training steps',
+	'Partis de zéro, les 20 premiers millions de pas : le réseau du domaine tient 8 secondes debout sur 10 à 4,4 millions de pas, le nôtre à 9,3 millions':
+		"From scratch, the first 20 million steps: the field's network holds 8 seconds standing out of 10 at 4.4 million steps, ours at 9.3 million",
+	'Partis de zéro, les 20 premiers millions de pas : 4 × 256 tient 8 secondes debout sur 10 à 3,9 millions de pas, la forme du domaine à 4,4, la nôtre à 8,8 ; jusqu\'à 200 millions, elles restent immobiles':
+		"From scratch, the first 20 million steps: 4 × 256 holds 8 seconds standing out of 10 at 3.9 million steps, the field's shape at 4.4, ours at 8.8; up to 200 million, they stay motionless",
+	'la bande du hasard : 19 à 26': 'the band of chance: 19 to 26',
+	'robots debout sur 30, commandés à 28 cm/s': 'robots standing out of 30, commanded at 28 cm/s',
+	'Le bruit du banc : notre réseau jugé trois fois garde 19, 23 puis 21 robots debout sur 30 ; ses six copies agrandies, de 20 à 26 : le même robot donne de 19 à 26':
+		"The bench's noise: our network judged three times keeps 19, 23 then 21 robots standing out of 30; its six enlarged copies, 20 to 26: the same robot gives 19 to 26",
+	'fin du gel': 'end of freeze',
+	"Le temps debout pendant l'apprentissage, graine 150201 : jusqu'à la fin du gel, les cinq réseaux font la même chose ; à la première mise à jour, le nôtre vacille puis se reprend, les plus gros s'effondrent":
+		'Time standing during training, seed 150201: until the end of the freeze, the five networks do the same thing; at the first update, ours wobbles then recovers, the biggest collapse',
+	'case pleine : une graine effondrée, sur 6 essais': 'filled box: one collapsed seed, out of 6 runs',
+	'case pleine : une graine effondrée, sur 6': 'filled box: one collapsed seed, out of 6',
+	'Les graines effondrées sur 6 par forme : 1 pour le nôtre, 4 pour 512 × 2, 6 pour toutes les autres': 'Collapsed seeds out of 6 per shape: 1 for ours, 4 for 512 × 2, 6 for all the others',
+	'dégel de toujours': 'usual start',
+	'dégel doux': 'gentle start',
+	"Les graines effondrées sur 6, avant et avec le dégel doux : avec le dégel doux, plus aucune jusqu'à 4 couches et 1 024 de large ; 6 et 10 couches s'effondrent encore":
+		'Collapsed seeds out of 6, before and with the gentle start: with the gentle start, none up to 4 layers and 1,024 wide; 6 and 10 layers still collapse',
+	'6 et 10 couches': '6 and 10 layers',
+	'effondrés : rien à comparer': 'collapsed: nothing to compare',
+	'cm/s de plus que notre réseau, à la même graine': 'cm/s more than our network, same seed',
+	"Avec le dégel doux, l'écart de vitesse de chaque forme à notre réseau, graine par graine, à 28 cm/s : la médiane de 1 024 × 2 à +2,2 cm/s, celle de 4 × 256 à +1,9":
+		"With the gentle start, each shape's speed gap to our network, seed by seed, at 28 cm/s: the median of 1,024 × 2 at +2.2 cm/s, that of 4 × 256 at +1.9",
+	'tronc penché': 'torso lean',
+	'imitation': 'imitation',
+	'centre de masse bas': 'low centre of mass',
+	'tronc à 20°': 'torso at 20°',
+	'bras': 'arms',
+	'genou en appui': 'stance knee',
+	'cap': 'heading',
+	'ligne': 'line',
+	'être là': 'being there',
+	'vitesse': 'speed',
+	'8 · 3,2': '8 · 3.2',
+	'6 · 4': '6 · 4',
+	'5 · 1,7': '5 · 1.7',
+	'3 · pas au journal': '3 · not logged',
+	'3 · 0,45': '3 · 0.45',
+	'3 · 1,1': '3 · 1.1',
+	'1 · 1': '1 · 1',
+	'0,5 · 0,45': '0.5 · 0.45',
+	'3 · 1,2 à 1,4': '3 · 1.2 to 1.4',
+	'pâle : au plus · foncé : mesuré': 'pale: at most · dark: measured',
+	'une chute coûte environ 1 600 : cent pas de tout ceci': 'a fall costs about 1,600: a hundred steps of all this',
+	"Ce que la récompense paie à chaque pas : le tronc penché jusqu'à 8, l'imitation 6, le centre de masse bas 5 ; la vitesse au plus 3, mesurée à 1,2 à 1,4 ; une chute coûte environ 1 600":
+		'What the reward pays at each step: the torso lean up to 8, imitation 6, the low centre of mass 5; speed at most 3, measured at 1.2 to 1.4; a fall costs about 1,600',
+	'témoin': 'control',
+	"à l'avance": 'for progress',
+	'+ chute libre': '+ first fall free',
+	'commandés à 10 cm/s': 'commanded at 10 cm/s',
+	'commandés à 20 cm/s': 'commanded at 20 cm/s',
+	'commandés à 28 cm/s': 'commanded at 28 cm/s',
+	'cm/s au banc, 30 robots par graine': 'cm/s on the bench, 30 robots per seed',
+	"Nés de zéro en 20 millions de pas : le témoin reste immobile ; payés à l'avance, ils marchent à 11 à 16 cm/s commandés à 10, à 17 à 24 commandés à 20, à 21 à 30 commandés à 28":
+		'Born from scratch in 20 million steps: the control stays motionless; paid for progress, they walk at 11 to 16 cm/s commanded at 10, 17 to 24 commanded at 20, 21 to 30 commanded at 28',
+	'témoin : debout vers 9 M de pas, puis immobile': 'control: standing around 9 M steps, then motionless',
+	"à l'avance : ils tombent plus, et marchent": 'for progress: they fall more, and walk',
+	'+ chute libre : pareil, un peu plus vite': '+ first fall free: the same, a bit faster',
+	"En apprenant : le témoin tient 8 secondes sur 10 vers 9 millions de pas, puis reste immobile ; payés à l'avance, ils tombent plus souvent et n'atteignent presque jamais 8 secondes, mais ils marchent":
+		'While learning: the control holds 8 seconds out of 10 around 9 million steps, then stays motionless; paid for progress, they fall more often and almost never reach 8 seconds, but they walk',
+	'le suivi de la commande': 'command tracking',
+	'2 × 256, le nôtre : 11,9 M de pas': '2 × 256, ours: 11.9 M steps',
+	'4 × 256 : 7,9 M de pas': '4 × 256: 7.9 M steps',
+	'512-256-128 : 10,5 M de pas': '512-256-128: 10.5 M steps',
+	'1 024 × 2 : 15,1 M de pas': '1,024 × 2: 15.1 M steps',
+	"Depuis zéro, avec la récompense payée à l'avance : le suivi de la commande en apprenant, la médiane des six graines ; 4 × 256 atteint 8 sur 10 le premier, à 7,9 millions de pas, notre réseau à 11,9":
+		'From scratch, with the reward paid for progress: command tracking while learning, the median of the six seeds; 4 × 256 reaches 8 out of 10 first, at 7.9 million steps, our network at 11.9',
+};
+const NUMERIQUE = /^[\d\s.,%+−\-–/×:  ]+$/;
+const svgEn = (svg: string) =>
+	(svg || '').replace(/>([^<>]+)</g, (m: string, t: string) => {
+		const s = t.trim();
+		if (!s) return m;
+		const i = t.indexOf(s);
+		const avant = t.slice(0, i);
+		const apres = t.slice(i + s.length);
+		const d = SVG_EN[s];
+		if (d !== undefined) return '>' + avant + d + apres + '<';
+		if (NUMERIQUE.test(s)) {
+			// French numbers to English: the decimal comma first (so that "0,5" never becomes a thousand), then the thousands
+			const n = s.replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)[   ](?=\d{3}(?!\d))/g, '$1,');
+			return '>' + avant + n + apres + '<';
+		}
+		return m;
+	});
+---
+
+<Base
+	title="Why this network? — Navitek Robolabs"
+	description="How many layers and parameters does the brain of a small humanoid learning to walk need? Our hypotheses, the range tested, the results, the method and the conclusions, in plain words."
+	current="recherche"
+	langue="en"
+>
+	<header class="p-tete">
+		<p class="p-sur">Research report · R-242 · November 27, 2026 · final verdict on November 28 at 4:12 p.m.</p>
+		<h1 class="p-titre">Why this network? How many layers, how many parameters</h1>
+		<p class="p-chapeau">
+			N0.1's brain is a neural network of 2 layers of 256 neurons. We had chosen it without a study. Yoan asked us to justify it, as a
+			researcher would: here is what we tested, what we found, and our verdict.
+		</p>
+		<p class="rr-verdict">
+			<b>The verdict, November 28:</b> to learn from scratch with today's reward, <b>4 layers of 256</b>: they learn to walk in a third
+			less compute time than our network, without losing anything on the bench (<a href="#n1">section 11</a>). To resume our earlier
+			lineages, our 2 × 256 is enough (<a href="#b3">section 10</a>).
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Read aloud">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
+		<select id="lh-vit" aria-label="Speed"><option value="1">1 ×</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option></select>
+		<span id="lh-temps">about 21 min</span>
+		<audio id="lh-audio" src="/en/recherche/reseau-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<section class="p-section">
+		<p class="p-code">In brief</p>
+		<ol class="rr-bref">
+			<li><b>Our network had never been put to the test.</b> It dates from November 13, when we wrote the training code by hand. The field mostly uses 3 layers (512, 256, 128), about twice as many parameters, without having studied it either.</li>
+			<li><b>Started from scratch, the networks learn to stand, not to walk</b>, even in 200 million steps. The field's network and a 4-layer network learn to stand twice as fast as ours.</li>
+			<li><b>A bigger network cannot take over our settings as they are.</b> Grown without changing anything it computes, it walks like ours; but at the first training update, it collapses. The cause is the learning rate, tuned for 2 × 256.</li>
+			<li><b>With a start ten times gentler, the big networks hold, and go a little faster</b>: 1,024 × 2 +2.2 cm/s, 4 layers +1.9, over six pairs. At 6 and 10 layers, everything still collapses. <b>On twelve new seeds, that gain vanishes</b>: it was the noise of six pairs.</li>
+			<li><b>What really holds the speed back is the reward</b>: it mostly pays for posture, speed counts for only 8 to 10%, and a fall is expensive. Standing still, a robot already collects almost everything.</li>
+			<li><b>Paid for progress rather than for staying up (Yoan's idea), walking emerges from scratch in five minutes</b>, on every seed: 25 to 28 cm/s with 28 requested, every robot standing.</li>
+			<li><b>Our test bench is not perfectly repeatable</b>: the same robot, judged ten times, keeps 19 to 26 robots standing out of 30. A gap on a single seed proves nothing.</li>
+			<li><b>The verdict: 4 × 256.</b> With today's reward, started from scratch, 4 layers of 256 learn to walk in a third less compute time than our network, without losing anything on the bench. To resume the earlier lineages, our 2 × 256 is enough.</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The network, in plain words</p>
+		<p>
+			Fifty times a second, the network reads 90 measurements of N0.1's body (its tilt, its speed, the joint angles, the speed command)
+			and decides the position of its 17 servos, plus the tempo of its internal clock: 18 outputs. Each <b>neuron</b> takes a weighted sum
+			of what it receives, then bends it (a curve called ELU). A <b>layer</b> lines up several of them; the layers are chained. A
+			<b>parameter</b> is one of the weights in those sums: learning means tuning those numbers. Ours has 93,714. During training, a
+			second network of the same shape, the critic, estimates whether a situation is good; it is not used afterwards.
+		</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.reseau)} />
+			<figcaption>
+				Reduced drawing: a few circles per layer. The 90 measurements: the tilt, speeds and height of the torso, the angles and speeds of
+				the 17 joints, the current targets, the previous decision, the heading, the speed command, the internal clock and the phase of
+				the reference gait. The 18 outputs: the target position of each servo, and the tempo of the clock that paces the stride.
+			</figcaption>
+		</figure>
+		<p>
+			More layers allow more composed computations; more neurons per layer, more nuance at each stage. But a bigger network is also
+			slower to tune, and it can go off the rails faster. The question: <b>where is the right balance for teaching a small humanoid to
+			walk?</b>
+		</p>
+		<p class="p-note">
+			Corrected on November 27 at 10:26 p.m.: the first version of this report said 91 measurements, 17 outputs and 93,713 parameters,
+			counted by hand. Recounted from the code and checked against the real networks: 90 measurements, 18 outputs, 93,714 parameters. The
+			other shapes were right.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Where our choice comes from, and what the field does</p>
+		<div class="rr-tab">
+			<table>
+				<thead><tr><th>Who</th><th>The network</th><th>Studied?</th></tr></thead>
+				<tbody>
+					<tr><td>Navitek, N0.1<span class="rr-note">November 13, 2026 (R-139)</span></td><td class="rr-n">2 × 256</td><td>no</td></tr>
+					<tr><td>legged_gym<span class="rr-note">ETH Zurich</span></td><td class="rr-n"><span class="rr-f">512-256-128</span></td><td>no</td></tr>
+					<tr><td>Isaac Lab<span class="rr-note">ANYmal, G1; flat terrain: 128 × 3</span></td><td class="rr-n"><span class="rr-f">512-256-128</span></td><td>no</td></tr>
+					<tr><td>Humanoid-Gym<span class="rr-note">the critic: 768-256-128</span></td><td class="rr-n"><span class="rr-f">512-256-128</span></td><td>no</td></tr>
+					<tr><td>mjlab<span class="rr-note">G1</span></td><td class="rr-n"><span class="rr-f">512-256-128</span></td><td>no</td></tr>
+					<tr><td>The large PPO study<span class="rr-note">Andrychowicz et al., 2021: 5 lab tasks, not a robot</span></td><td class="rr-n">64 × 2</td><td>in part</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="p-note">Our literature review (R-232, November 23): nobody has published why these shapes. That is what we are looking for here.</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The hypotheses, written before the trials</p>
+		<p>Each prediction is written before the trial, with the confidence we give it (the credence, from 0 to 1), then judged afterwards.</p>
+		<ul class="rr-hyp">
+			{hypotheses.map((x) => (
+				<li>
+					<p class="rr-hyp-tete">
+						<span class="rr-n"><b>{x.h}</b></span>
+						{x.k !== '—' && <span class="rr-k">credence {x.k}</span>}
+						<span class={'puce ' + classe(x.v)}>{x.v}</span>
+					</p>
+					<p>{x.txt}</p>
+					<p class="rr-note">{x.note}</p>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The range tested</p>
+		<p>From 2 to 10 layers, from 93,714 to 1,161,234 parameters in the action network (twelve times more), changing one thing at a time: depth at fixed width, width at fixed depth, and the field's shape.</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.parametres)} />
+			<figcaption>The parameters of each shape tried, on the same scale: ours in orange, the field's in blue.</figcaption>
+		</figure>
+		<div class="rr-tab">
+			<table>
+				<thead><tr><th>Shape</th><th>Layers</th><th>Parameters</th></tr></thead>
+				<tbody>
+					{formes.map((x) => (
+						<tr><td class="rr-n"><span class="rr-f">{x.nom}</span><span class="rr-note">{x.role}</span></td><td class="rr-n">{x.couches}</td><td class="rr-n">{x.params}</td></tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The results</p>
+		<h2 class="rr-h">1. From scratch, 60 million steps</h2>
+		<p>Without a starting robot, with our reward: both networks learn to stay standing, then stop there. Commanded at 10, 20 or 28 cm/s, they stay in place.</p>
+		<p><b>Our measure of learning speed</b>, Yoan's 80/20 rule: the number of training steps needed to stay <b>standing 8 seconds out of 10</b>. Everything happens in the first 20 million steps; that is where we look.</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.pilotes)} />
+			<figcaption>
+				The first 20 million steps, one seed each. The field's network (blue) holds 8 seconds out of 10 twice as early as ours (orange);
+				then, up to 60 million, both plateau around 9.3 and 9.5 seconds, without learning to walk.
+			</figcaption>
+		</figure>
+		<div class="rr-tab">
+			<table>
+				<thead><tr><th>Network</th><th>8 s standing at</th><th>Bench at 10 cm/s</th></tr></thead>
+				<tbody>
+					<tr><td class="rr-n"><span class="rr-f">2 × 256</span></td><td class="rr-n">9.3 million steps<span class="rr-note">3 s at 5.9; 9.3 s at the end</span></td><td>30 standing, 0.9 cm/s</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">512-256-128</span></td><td class="rr-n">4.4 million steps<span class="rr-note">3 s at 3.9; 9.5 s at the end</span></td><td>16 standing, 0.35 cm/s</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="p-note">One seed each. The field's network learns balance twice as fast; it needs 20 minutes instead of 15 for the same number of steps.</p>
+
+		<h2 class="rr-h">2. Growing our network without changing anything</h2>
+		<p>
+			To compare sizes in our real speed trials, we grow our starting robot: in width, each neuron is duplicated and its output weights
+			shared; in depth, we add layers that pass the signal through unchanged. Checked on 4,096 randomly drawn situations: the difference
+			is 0.000003 in depth (the precision of the arithmetic) and 0.4% in width (a small deliberate noise, so that the copies each learn
+			their own part). On the bench, all seven networks walk at 29.2 to 29.8 cm/s.
+		</p>
+		<p><b>A discovery along the way:</b> the same robot, judged three times in a row, keeps 19, then 23, then 21 robots standing out of 30. The graphics card does not always add in the same order, and a fall amplifies the smallest differences.</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.bruit)} />
+			<figcaption>
+				The same robot, judged ten times: our network three times (orange) and its six enlarged copies, which compute the same thing to
+				within 0.4% at most (grey). From 19 to 26 robots standing out of 30: that is the bench's chance, not the network.
+			</figcaption>
+		</figure>
+
+		<h2 class="rr-h">3. The enlarged networks, trained with our settings</h2>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.effondrees)} />
+			<figcaption>
+				Six seeds per shape, the same learning rate for all (the one tuned for 2 × 256): ours collapses once, 512 × 2 four times, all
+				the others six times out of six.
+			</figcaption>
+		</figure>
+		<div class="rr-tab">
+			<table>
+				<thead><tr><th>Shape</th><th>Collapsed<br />(out of 6)</th><th>Standing<br />at 28 cm/s</th></tr></thead>
+				<tbody>
+					<tr><td class="rr-n"><span class="rr-f">2 × 256</span><span class="rr-note">ours</span></td><td class="rr-n">1</td><td class="rr-n">106</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">512 × 2</span></td><td class="rr-n">4</td><td class="rr-n">51</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">1,024 × 2</span></td><td class="rr-n">6</td><td class="rr-n">0</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">3 × 256</span></td><td class="rr-n">6</td><td class="rr-n">0</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">4 × 256</span></td><td class="rr-n">6</td><td class="rr-n">0</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">6 × 256</span></td><td class="rr-n">6</td><td class="rr-n">0</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">10 × 256</span></td><td class="rr-n">6</td><td class="rr-n">0</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p>
+			During the warm-up, where only the critic learns, the seven networks do exactly the same thing. Everything breaks at the <b>first
+			update of the action network</b>: the optimizer (Adam) moves each weight by roughly the same small step, and in a wider or deeper
+			network those steps add up. At 10 layers, the gap between two versions of the policy jumps to nearly 2,000, against 0.01 usually.
+			That learning rate had been tuned on November 15 for 2 × 256, after a collapse of the same kind (E90).
+		</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.degel)} />
+			<figcaption>
+				One seed (150201), five of the seven shapes. Until the end of the freeze, the curves overlap. At the first update of the action
+				network, all of them dive: ours recovers (7.8 seconds at the end), 512 × 2 too on this seed (it collapses on four out of six),
+				3 × 256 halfway; the biggest stay on the ground.
+			</figcaption>
+		</figure>
+
+		<h2 class="rr-h">4. The gentle start: the big networks hold</h2>
+		<p>
+			We took the same six networks and ours again, with a first learning rate ten times smaller (training raises it again on its own
+			afterwards, if it can). Up to 4 layers and 1,024 neurons wide, <b>no seed collapses any more</b>. At 6 and 10 layers, everything
+			still falls: even that small step, repeated through eight chained layers, moves the policy too far.
+		</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.effondrees2)} />
+			<figcaption>Six seeds per shape, before and with the gentle start. Our network in orange.</figcaption>
+		</figure>
+		<p>
+			And those that hold go a little faster than ours, with the same gentle start: <b>1,024 × 2 by 2.2 cm/s</b> (5 pairs out of 6),
+			<b>4 × 256 by 1.9 cm/s</b> (4 out of 6), while keeping more robots standing. Six pairs is not many: five out of six above happens
+			once in nine by chance. We are checking it today on 12 new seeds.
+		</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.doux_vitesse)} />
+			<figcaption>
+				Each point: one seed, the speed gap to our network trained with the same seed, at 28 cm/s commanded. The line: the median. Seed
+				150203 is at the bottom everywhere: our network was very fast there (32.2 cm/s), not the others slow.
+			</figcaption>
+		</figure>
+		<div class="rr-tab">
+			<table>
+				<thead><tr><th>Shape</th><th>Against ours<br />at 28 cm/s</th><th>Compute time<br />(15 M steps)</th></tr></thead>
+				<tbody>
+					<tr><td class="rr-n"><span class="rr-f">2 × 256</span><span class="rr-note">ours, gentle start</span></td><td class="rr-n">29.6 cm/s</td><td class="rr-n">3.95 min</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">512 × 2</span></td><td class="rr-n">+0.06 cm/s<span class="rr-note">3 pairs out of 6</span></td><td class="rr-n">4.48 min<span class="rr-note">+13%</span></td></tr>
+					<tr><td class="rr-n"><span class="rr-f">1,024 × 2</span></td><td class="rr-n">+2.2 cm/s<span class="rr-note">5 pairs out of 6</span></td><td class="rr-n">6.24 min<span class="rr-note">+58%</span></td></tr>
+					<tr><td class="rr-n"><span class="rr-f">3 × 256</span></td><td class="rr-n">+0.9 cm/s<span class="rr-note">4 pairs out of 6</span></td><td class="rr-n">4.17 min<span class="rr-note">+6%</span></td></tr>
+					<tr><td class="rr-n"><span class="rr-f">4 × 256</span></td><td class="rr-n">+1.9 cm/s<span class="rr-note">4 pairs out of 6</span></td><td class="rr-n">4.37 min<span class="rr-note">+11%</span></td></tr>
+					<tr><td class="rr-n"><span class="rr-f">6 × 256</span></td><td>collapsed<span class="rr-note">6 out of 6</span></td><td class="rr-n">4.71 min</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">10 × 256</span></td><td>collapsed<span class="rr-note">6 out of 6</span></td><td class="rr-n">5.44 min</td></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h2 class="rr-h">5. From scratch, 200 million steps</h2>
+		<p>
+			Three shapes, three and a half times longer than the first trials: <b>none learns to walk</b>. All stand, and on the bench they stay
+			in place (0.2 to 0.7 cm/s, commanded at 10, 20 or 28 cm/s). For learning balance, on the other hand, depth helps: 4 × 256 gets
+			there first, at 3.9 million steps, against 4.4 for the field's shape and 8.8 for ours; and it costs only 8% more compute (the
+			field's shape: 70%).
+		</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.partie_a)} />
+			<figcaption>
+				The first 20 million steps of the three 200-million runs, one seed each. 4 × 256 (green) holds 8 seconds out of 10 first; then
+				the three curves merge around 9.5 seconds and stay there up to 200 million: motionless.
+			</figcaption>
+		</figure>
+		<div class="rr-tab">
+			<table>
+				<thead><tr><th>Shape</th><th>8 s standing at<br />(M steps)</th><th>Compute time<br />(200 M steps)</th></tr></thead>
+				<tbody>
+					<tr><td class="rr-n"><span class="rr-f">2 × 256</span><span class="rr-note">ours</span></td><td class="rr-n">8.8</td><td class="rr-n">50 min</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">512-256-128</span><span class="rr-note">the field's</span></td><td class="rr-n">4.4</td><td class="rr-n">85 min</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">4 × 256</span></td><td class="rr-n">3.9</td><td class="rr-n">54 min</td></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h2 class="rr-h">6. And the reward?</h2>
+		<p>
+			Why the stillness? We counted what the reward pays at each step (notebook R-243). It mostly pays for <b>posture</b>: the torso
+			leaning forward, the centre of mass low, the imitation of the reference gait, the arms. <b>Speed</b> is worth at most 3, and
+			measured, 8 to 10% of the reward. A <b>fall</b>, for its part, costs about 1,600: everything that was left to earn. Standing still,
+			a robot already collects almost everything; pushing the pace only pays if a fall becomes hardly any more likely. Our robots'
+			caution is the correct computation of this reward.
+		</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.paies)} />
+			<figcaption>
+				What each term can pay per 20-millisecond step (pale), and what it paid at the end of a recent training run (dark). Speed in
+				orange: measured while paying speed three times more, on the same seed.
+			</figcaption>
+		</figure>
+
+		<h2 class="rr-h">7. Paying speed three times more is not enough</h2>
+		<p>
+			The night's robots resumed, with a single difference, the weight of speed (9 instead of 3): <b>almost nothing changes</b>, half a
+			centimetre per second at 28 cm/s, nothing at 32. A walk already learned stays the same: the weight of speed is not the lever
+			(notebook R-243).
+		</p>
+
+		<h2 class="rr-h">8. Yoan's idea: pay for progress, not for staying up</h2>
+		<p>
+			On the morning of November 28, Yoan: “What matters is not preventing the fall… It is learning that gets rewarded, not standing up.”
+			Two new rules (notebook R-245): everything that is not speed is paid <b>in proportion to progress</b> (standing still, a robot no
+			longer collects anything); and a <b>first fall costs nothing</b>, only a repeated fall costs. From scratch, 20 million steps, five
+			and a half minutes of graphics card, six seeds per reward.
+		</p>
+		<p>
+			<b>Walking emerges, every time.</b> The control stays still, like the 200 million steps before; paid for progress, the six robots
+			walk, all standing on the bench: at 28 cm/s requested, 25.5 cm/s in median, and 27.6 with the first fall free (up to 30.1).
+		</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.r245_banc)} />
+			<figcaption>Each point: one seed, its speed on the bench (30 robots). The dotted line: the requested speed.</figcaption>
+		</figure>
+		<p>
+			<b>And staying up was not the right measure.</b> While learning, the robots paid for progress fall far more often (half the trials)
+			and almost never reach 8 seconds standing out of 10; on the bench, without the randomness of exploration, they all hold. The 80/20
+			rule moves to walking: count the steps needed to walk at 8 tenths of the requested speed.
+		</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.r245_courbes)} />
+			<figcaption>Time standing while learning, the median of the six seeds, the first 20 million steps.</figcaption>
+		</figure>
+
+		<h2 class="rr-h">9. What is running today</h2>
+		<ul class="rr-bref">
+			<li><b>Asking them for more, done</b>: the runners born from scratch, paid for progress, with a command rising from 30 to 60 cm/s as they follow it (60 million steps): <b>N0.1's record, 39.1 cm/s</b>, all 30 robots standing. Six more seeds are running, to know whether it is the recipe or one seed's luck.</li>
+			<li><b>Tonight, Yoan's run</b>: a jog at 42 cm/s, from scratch, with a reference run at 42, 50 and 60 cm/s.</li>
+			<li><b>N1, the last trial, finished</b>: the four shapes from scratch, with the reward paid for progress (24 runs, on the graphics card lent by a friend, <a href="/en/recherche/plusieurs-cartes">our second machine</a>). The verdict, in section 11.</li>
+		</ul>
+
+		<h2 class="rr-h" id="b3">10. B3: on twelve new seeds, the gain vanishes</h2>
+		<p>
+			The same trials as B2, on twelve new seeds (36 runs, finished November 28 at 2:35 p.m.). At 28 cm/s commanded, seed by seed
+			against our network with the gentle start:
+		</p>
+		<div class="rr-tab">
+			<table>
+				<thead><tr><th>The shape</th><th class="rr-n">Against ours</th><th class="rr-n">Standing (median)</th></tr></thead>
+				<tbody>
+					<tr><td class="rr-n"><span class="rr-f">2 × 256</span><span class="rr-note">ours, gentle start</span></td><td class="rr-n">29.4 cm/s</td><td class="rr-n">19.5 out of 30</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">1,024 × 2</span></td><td class="rr-n">+0.4 cm/s<span class="rr-note">7 pairs out of 12</span></td><td class="rr-n">21 out of 30</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">4 × 256</span></td><td class="rr-n">−1.0 cm/s<span class="rr-note">5 pairs out of 12</span></td><td class="rr-n">22.5 out of 30</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p>
+			Over the 18 seeds together (B2 and B3), the paired Wilcoxon test sees no gain (p = 0.14 for 1,024 × 2, 0.30 for 4 × 256). No seed
+			collapses: the gentle start holds. The large networks keep a few more robots standing, without going faster. B2's +2.2 and +1.9
+			were the noise of six pairs: that is why we redo everything on new seeds.
+		</p>
+
+		<h2 class="rr-h" id="n1">11. N1: with today's reward, 4 layers learn a third faster</h2>
+		<p>
+			The four shapes, started from scratch with the reward paid for progress, six seeds each (24 runs, finished November 28 at 4 p.m.).
+			The rule, written beforehand: the best network is the one that learns to walk (following the command at 8 tenths) in the least
+			compute time, without losing more than 1 cm/s on the bench against ours.
+		</p>
+		<figure class="rr-fig">
+			<Fragment set:html={svgEn(G.n1_suivi)} />
+			<figcaption>Command tracking while learning (the robot's speed over the requested speed), the median of the six seeds; the dotted line: 8 out of 10, Yoan's rule carried over to walking.</figcaption>
+		</figure>
+		<div class="rr-tab">
+			<table>
+				<thead><tr><th>Shape</th><th class="rr-n">Walks after</th><th class="rr-n">Bench 28</th></tr></thead>
+				<tbody>
+					<tr><td class="rr-n"><span class="rr-f">2 × 256</span><span class="rr-note">ours</span></td><td class="rr-n">11.9 M steps<span class="rr-note">3.3 min</span></td><td class="rr-n">27.8</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">4 × 256</span></td><td class="rr-n"><b>7.9 M steps</b><span class="rr-note">2.2 min</span></td><td class="rr-n">+1.0</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">512-256-128</span><span class="rr-note">the field's</span></td><td class="rr-n">10.5 M steps<span class="rr-note">2.9 min</span></td><td class="rr-n">+2.6</td></tr>
+					<tr><td class="rr-n"><span class="rr-f">1,024 × 2</span></td><td class="rr-n">15.1 M steps<span class="rr-note">4.8 min</span></td><td class="rr-n">−6.3</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p>
+			“Walks after”: the steps, then the minutes of compute, to follow the command at 8 tenths (median of the six seeds; one seed of
+			1,024 × 2 never gets there). “Bench 28”: the speed in cm/s at 28 cm/s commanded, then the gap to ours, seed by seed; all 30 robots
+			standing for every shape.
+		</p>
+		<p>
+			<b>The verdict: 4 × 256.</b> It learns to walk in a third less time than ours, and loses nothing on the bench. The field's shape goes
+			fastest on the bench (+2.6 cm/s), but learns more slowly: we are checking it in the record's recipe tonight. And a surprise: a
+			training step costs almost the same time for 94,000, 213,000 or 225,000 parameters. What costs is not the network, it is the
+			hundreds of small computations of the reward (<a href="/en/recherche/plusieurs-cartes">our bottleneck</a>).
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The method</p>
+		<ul class="rr-bref">
+			<li><b>One thing at a time.</b> Each shape differs from the control only by its network: the same recipe, the same robot, the same training time (15 million steps, about 4 minutes on our graphics card).</li>
+			<li><b>The same seeds.</b> Each shape is compared to the control seed by seed (the same starting randomness), and we read the median of the gaps.</li>
+			<li><b>Two ways to compare.</b> From scratch, which measures learning itself (slow); or by growing our starting robot, which measures capacity in our real trials (fast).</li>
+			<li><b>The bench.</b> 30 robots per commanded speed (28, 32, 36 cm/s), 10 seconds, in a finer physics than the one used for training; a robot counts if it stays standing (torso under 40°).</li>
+			<li><b>Predictions first.</b> Written beforehand, with their credence, then judged without retouching them; even those that turn out right for another reason are said to be so.</li>
+		</ul>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code" id="conclusions">The conclusions</p>
+		<ol class="rr-bref">
+			<li><b>To learn from scratch with today's reward, 4 × 256.</b> It learns to walk in a third less compute time than ours, without losing anything on the bench (N1, 24 runs).</li>
+			<li><b>To resume an earlier lineage, our 2 × 256 is enough.</b> Over 18 seeds, 1,024 × 2 and 4 × 256 go no faster (B2 and B3): all else equal, the smaller one.</li>
+			<li><b>Changing the network's shape also means changing its learning rate.</b> Without that, a bigger network collapses: our settings do not carry over from one size to another. This is known in deep learning (μP, Yang and Hu, 2021); we measured it on our robot. Beyond 4 layers, even the gentlest rate is not enough: it would take a rate that shrinks with depth.</li>
+			<li><b>For learning balance, depth helps</b>: 4 × 256 gets there twice as fast as ours, for 8 to 11% more compute.</li>
+			<li><b>The first brake on speed is not the network, it is the reward.</b> It pays for posture far more than for speed; from scratch, it leads to stillness, even in 200 million steps. And tripling the weight of speed is not enough: what it pays for has to change. Our lineage's walk came from a long training program, not from this reward alone.</li>
+			<li><b>A single seed proves nothing</b>: our bench varies by several robots from one judgement to the next; we always compare over several paired seeds.</li>
+		</ol>
+		<p class="p-note">
+			<b>Our recommendation, final:</b> for any new training from scratch, with the reward paid for progress (Yoan's idea, the one behind
+			the 39.1 cm/s record), <b>switch to 4 × 256</b>: a third less compute time to learn to walk, nothing lost on the bench. The earlier
+			lineages, learned with the old reward, keep their 2 × 256: enlarging them brings nothing. And do not grow any further: 1,024 × 2
+			learns less well and goes slower. Tonight, the record's recipe in 4 × 256 and in the field's shape, which goes fastest on the bench.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Further reading</p>
+		<ul class="rr-bref">
+			<li><a href="https://ymiaconseil.com/navitek/recherche/#R-242" hreflang="fr">Notebook R-242</a> (in French), its hypotheses and its verdicts, with all our notebooks.</li>
+			<li><a href="https://ymiaconseil.com/navitek/recherche/#R-243" hreflang="fr">Notebook R-243</a> (in French): the reference gait at 60 cm/s, the command that follows the robot, and the count of what the reward pays.</li>
+			<li><a href="/en/journal">The journal</a>: every notebook, from the most recent to the first.</li>
+			<li><a href="/en/recherche">Research</a>: the thesis, the notebooks, the data and the state of the art.</li>
+		</ul>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Tap again to play'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Resume';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' of ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.rr-verdict {
+		margin: 1rem 0 0;
+		padding: 0.8rem 1rem;
+		border-left: 3px solid var(--c-accent);
+		border-radius: 0 12px 12px 0;
+		background: var(--c-card);
+		font-size: 1rem;
+		line-height: 1.55;
+	}
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.rr-bref {
+		display: grid;
+		gap: 0.6rem;
+		margin: 0.4rem 0 0;
+		padding-left: 1.2rem;
+		max-width: 70ch;
+	}
+	.rr-h {
+		margin: 1.6rem 0 0.5rem;
+		font-size: 1.15rem;
+		text-wrap: balance;
+	}
+	.rr-tab {
+		overflow-x: auto;
+		margin: 0.8rem 0;
+		border: 1px solid var(--c-card-border);
+		border-radius: 12px;
+		background: var(--c-card);
+	}
+	.rr-tab table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.92rem;
+	}
+	.rr-tab th,
+	.rr-tab td {
+		padding: 0.55rem 0.7rem;
+		text-align: left;
+		vertical-align: top;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.rr-tab tr:last-child td {
+		border-bottom: 0;
+	}
+	.rr-tab th {
+		font-weight: 600;
+		color: var(--c-muted);
+		white-space: nowrap;
+	}
+	.rr-n {
+		font-variant-numeric: tabular-nums;
+	}
+	.rr-note {
+		display: block;
+		margin-top: 0.2rem;
+		color: var(--c-muted);
+		font-size: 0.86rem;
+	}
+	.rr-hyp {
+		list-style: none;
+		margin: 0.8rem 0 0;
+		padding: 0;
+		display: grid;
+		gap: 0.7rem;
+	}
+	.rr-hyp li {
+		padding: 0.7rem 0.9rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 12px;
+		background: var(--c-card);
+		display: grid;
+		gap: 0.3rem;
+	}
+	.rr-hyp p {
+		margin: 0;
+	}
+	.rr-hyp-tete {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 0.8rem;
+		align-items: center;
+	}
+	.rr-f {
+		white-space: nowrap;
+	}
+	.rr-k {
+		color: var(--c-muted);
+		font-size: 0.86rem;
+	}
+	.rr-bref a {
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
+	}
+	/* The figures (graphiques_reseau.py): drawn 380 wide, a phone's column, so their text keeps its size; capped at 480 px on a computer.
+	   Ours in orange, like N0.1 on the records curve; the field's in blue. */
+	.rr-fig {
+		margin: 1.1rem 0 1.3rem;
+		--rg-nous: #d9622b;
+		--rg-bleu: #3d6a96;
+		--rg-vert: #4b7f52;
+		--rg-prune: #7a4f8a;
+		--rg-gris: #7b7b7b;
+		--rg-chute: #a23b2c;
+	}
+	@media (prefers-color-scheme: dark) {
+		.rr-fig {
+			--rg-nous: #f07a3e;
+			--rg-bleu: #86b2dc;
+			--rg-vert: #8cc596;
+			--rg-prune: #c39ad3;
+			--rg-gris: #a3a3a3;
+			--rg-chute: #e0826f;
+		}
+	}
+	.rr-fig :global(svg) {
+		display: block;
+		width: 100%;
+		max-width: 480px;
+		height: auto;
+		margin: 0 auto;
+		overflow: visible;
+		font-family: var(--sans);
+		font-size: 13px;
+	}
+	.rr-fig figcaption {
+		max-width: 480px;
+		margin: 0.55rem auto 0;
+		font-size: 0.86rem;
+		line-height: 1.5;
+		color: var(--c-muted);
+	}
+	.rr-fig :global(.rg-txt) {
+		fill: var(--c-muted);
+	}
+	.rr-fig :global(.rg-fort) {
+		fill: var(--c-ink);
+		font-weight: 600;
+	}
+	.rr-fig :global(.rg-grad) {
+		fill: var(--c-muted);
+		font-family: var(--mono);
+	}
+	.rr-fig :global(.rg-c-nous),
+	.rr-fig :global(.rg-c-bleu),
+	.rr-fig :global(.rg-c-vert),
+	.rr-fig :global(.rg-c-prune),
+	.rr-fig :global(.rg-c-gris) {
+		font-weight: 600;
+	}
+	.rr-fig :global(.rg-c-nous) {
+		fill: var(--rg-nous);
+	}
+	.rr-fig :global(.rg-c-bleu) {
+		fill: var(--rg-bleu);
+	}
+	.rr-fig :global(.rg-c-vert) {
+		fill: var(--rg-vert);
+	}
+	.rr-fig :global(.rg-c-prune) {
+		fill: var(--rg-prune);
+	}
+	.rr-fig :global(.rg-c-gris) {
+		fill: var(--rg-gris);
+	}
+	.rr-fig :global(.rg-grille) {
+		stroke: var(--c-rule);
+		stroke-width: 1;
+	}
+	.rr-fig :global(.rg-axe) {
+		stroke: var(--c-muted);
+		stroke-width: 1;
+		opacity: 0.7;
+	}
+	.rr-fig :global(.rg-seuil) {
+		stroke: var(--c-muted);
+		stroke-width: 1.2;
+		stroke-dasharray: 4 4;
+	}
+	.rr-fig :global(.rg-lien) {
+		stroke: var(--c-muted);
+		stroke-width: 0.6;
+		opacity: 0.35;
+	}
+	.rr-fig :global(.rg-noeud) {
+		fill: var(--c-paper);
+		stroke: var(--c-ink);
+		stroke-width: 1.4;
+	}
+	.rr-fig :global(.rg-noeud-nous) {
+		fill: var(--rg-nous);
+		stroke: var(--c-paper);
+		stroke-width: 1.2;
+	}
+	.rr-fig :global(.rg-barre) {
+		fill: var(--rg-gris);
+		opacity: 0.45;
+	}
+	.rr-fig :global(.rg-barre-nous) {
+		fill: var(--rg-nous);
+	}
+	.rr-fig :global(.rg-barre-dom) {
+		fill: var(--rg-bleu);
+	}
+	.rr-fig :global(polyline) {
+		fill: none;
+		stroke-width: 2;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+	.rr-fig :global(.rg-l-nous) {
+		stroke: var(--rg-nous);
+		stroke-width: 2.8;
+	}
+	.rr-fig :global(.rg-l-bleu) {
+		stroke: var(--rg-bleu);
+	}
+	.rr-fig :global(.rg-l-vert) {
+		stroke: var(--rg-vert);
+	}
+	.rr-fig :global(.rg-l-prune) {
+		stroke: var(--rg-prune);
+	}
+	.rr-fig :global(.rg-l-gris) {
+		stroke: var(--rg-gris);
+	}
+	.rr-fig :global(.rg-p-nous),
+	.rr-fig :global(.rg-p-bleu),
+	.rr-fig :global(.rg-p-vert),
+	.rr-fig :global(.rg-p-gris) {
+		stroke: var(--c-paper);
+		stroke-width: 1.5;
+	}
+	.rr-fig :global(.rg-p-vert) {
+		fill: var(--rg-vert);
+	}
+	.rr-fig :global(.rg-p-nous) {
+		fill: var(--rg-nous);
+	}
+	.rr-fig :global(.rg-p-bleu) {
+		fill: var(--rg-bleu);
+	}
+	.rr-fig :global(.rg-p-gris) {
+		fill: var(--rg-gris);
+	}
+	.rr-fig :global(.rg-bande) {
+		fill: var(--c-accent-bright);
+		opacity: 0.16;
+	}
+	.rr-fig :global(.rg-case-chute) {
+		fill: var(--rg-chute);
+	}
+	.rr-fig :global(.rg-case-vide) {
+		fill: none;
+		stroke: var(--c-muted);
+		stroke-width: 1;
+		opacity: 0.55;
+	}
+	.rr-fig :global(.rg-med) {
+		stroke: var(--c-ink);
+		stroke-width: 2.5;
+	}
+	.rr-fig :global(.rg-med-nous) {
+		stroke: var(--rg-nous);
+		stroke-width: 3;
+	}
+	.rr-fig :global(.rg-barre-max) {
+		fill: var(--rg-gris);
+		opacity: 0.28;
+	}
+	.rr-fig :global(.rg-barre-mes) {
+		fill: var(--rg-gris);
+		opacity: 0.9;
+	}
+	.rr-fig :global(.rg-barre-max-nous) {
+		fill: var(--rg-nous);
+		opacity: 0.3;
+	}
+	.rr-fig :global(.rg-barre-mes-nous) {
+		fill: var(--rg-nous);
+	}
+</style>

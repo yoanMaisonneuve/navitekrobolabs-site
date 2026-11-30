@@ -1,0 +1,415 @@
+---
+/**
+ * "The 32 cm/s plateau, and what broke it": the English version of src/pages/recherche/le-palier.astro (29.11.2026). Same facts, same
+ * chart data (src/data/palier-graphiques.json, drawn by navitek-recherche/graphique_palier.py; its labels are in French, and the caption
+ * says so). Written from the lab notebooks (dyad: R-245 § 4 and § 5.1, R-246 § 4, R-248 § 3) and the benches: the power and the stride
+ * of the two records read from their reports (L76-chasse-150150, banc-fin-26-28-ref, at 27 cm/s; R248-J3-512-256-128-150210,
+ * banc-course-42-60, at 60 cm/s), the training steps per day counted in the queue. The lent card is described without anything that
+ * identifies its owner.
+ * Read aloud: public/en/recherche/le-palier-lecture.mp3, to be made by loops/outils/voix/lecture_haute.py from the English narration.
+ */
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/pages.css';
+import G from '../../../data/palier-graphiques.json';
+
+const steps = [
+	{
+		h: '8:08 a.m.',
+		t: 'Pay for progress, not for staying up',
+		qui: 'Yoan’s idea · R-245',
+		avant: 'The reward paid the robot for staying upright. It learned first not to fall, and a motionless robot still collected its pay.',
+		apres: 'Everything other than speed is now paid in proportion to progress: a robot that stands still collects nothing. And a first fall costs nothing; only the fall that repeats costs.',
+		preuve: 'Starting from scratch, it learns to walk in six seeds out of six, in 20 million steps (five and a half minutes each): 27.6 cm/s at 28 cm/s commanded. The control, with the old reward, stays put (0.1 cm/s), as it had for 200 million steps the day before.',
+	},
+	{
+		h: '10:27 a.m.',
+		t: 'Ask them for more',
+		qui: 'R-245, Z3',
+		avant: 'We asked for 30 cm/s at most, and our bench judged at 28, 32 and 36.',
+		apres: 'The command now follows the robot: from 30 cm/s, it climbs up to 60 as long as the robot keeps holding it.',
+		preuve: '39.1 cm/s at 36 commanded, all 30 robots standing: the day’s first record, at 11:47 a.m. Across twelve seeds, all hold 36. A higher bench finds 48.9 cm/s, all 30 standing: they could go faster than what we were asking of them.',
+	},
+	{
+		h: '2:46 p.m.',
+		t: 'A run to imitate, at four steps per second',
+		qui: 'Yoan’s idea · R-246',
+		avant: 'The robot imitated a human walk. Our record ran at 2.5 steps per second.',
+		apres: 'It now imitates a human run (two runs from Carnegie Mellon’s motion-capture database), scaled down to its size and its servos: four steps per second, at every speed.',
+		preuve: 'At 42 cm/s commanded, 6.9 cm/s more than with the walk to imitate, as the median of six pairs of seeds. Then 52.2 cm/s. The robots picked up the tempo, four steps per second; not flight: no foot leaves the ground yet.',
+	},
+	{
+		h: '6:31 p.m.',
+		t: 'Repeat, then train longer',
+		qui: 'R-248',
+		avant: 'A record from a single seed does not make a law.',
+		apres: 'Six fresh seeds of the same recipe; three network shapes; and the afternoon’s six runs resumed for 40 million more steps.',
+		preuve: 'The recipe repeats: 46.1 cm/s in the median, all six with 29 or 30 robots standing. The network changes almost nothing in the median. Training longer does: +5.3 cm/s in the median. The best of the eighteen seeds: 56.3 cm/s, all 30 robots standing. Judged again at higher commands the same evening (70 and 80 cm/s commanded), another holds 57.9 cm/s, 23 robots standing. And the best one, resumed the following night for 40 million more steps: 59.9 cm/s, 24 robots standing. Resumed again, asked for more and more: 63.2 cm/s in the early morning, then 64.3 cm/s with all 30 robots standing: the goal of 60 is passed. Resumed a sixth time, the lineage no longer gains on average; a fresh seed holds 65.1 cm/s, all 30 robots standing.',
+	},
+];
+const compare = [
+	{ q: 'Speed held (cm/s)', a: '34.2', b: '56.3' },
+	{ q: 'Robots standing, out of 30', a: '26', b: '30' },
+	{ q: 'Steps per second', a: '2.5', b: '4.0' },
+	{ q: 'Step length', a: '13.1 cm', b: '14.5 cm' },
+	{ q: 'Electricity drawn, in total', a: '14.1 W', b: '14.0 W' },
+	{ q: 'of which heat in the windings', a: '12.0 W', b: '11.9 W' },
+	{ q: 'Mechanical work of the servos', a: '2.09 W', b: '2.09 W' },
+	{ q: 'Cost of transport', a: '6.5', b: '3.9' },
+];
+// English typography: the only thing kept together is a number and its unit (a non-breaking space between them).
+const nb = (s: string) => s.replace(/(\d) (cm\/s|km\/h|cm|W|V|°C|ms|min|s|GB|million|billion)(?![\w/])/g, '$1 $2');
+---
+
+<Base
+	title="The 32 cm/s plateau — Navitek Robolabs"
+	description="For seven days, N0.1 plateaued between 28 and 34 cm/s. On November 28 it reached 57.9 cm/s, then 65.1 the next day: our goal of 60 is passed. What broke the plateau: four research ideas, each tested against a control."
+	current="recherche"
+	langue="en"
+>
+	<header class="p-tete">
+		<p class="p-sur">Research · November 28, 2026 · the plateau broken</p>
+		<h1 class="p-titre">The 32&nbsp;cm/s plateau, and what broke it</h1>
+		<p class="p-chapeau">
+			From November 21 to 27, N0.1 plateaued between 28 and 34&nbsp;cm/s, despite two weeks of training programs. On the 28th, in a
+			single day, it went to <strong>57.9&nbsp;cm/s</strong>. The following night, training on and being asked for ever more, it passed
+			<strong>our goal of 60</strong>: <strong>65.1&nbsp;cm/s</strong>, all 30 robots standing. No part changed, no stronger motor: the
+			same seventeen SG90 servos, on the same four batteries. Four research ideas did it, each tested against a control. Here they are,
+			in the order they came.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Read aloud">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
+		<select id="lh-vit" aria-label="Speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+		<span id="lh-temps">about 5 min</span>
+		<audio id="lh-audio" src="/en/recherche/le-palier-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<figure class="pl-fig">
+		<Fragment set:html={G.par_jour} />
+		<figcaption>
+			<span class="pl-fr">The chart’s labels are in French: « l’objectif » is the goal, « le palier : 7 jours » the seven-day plateau, « novembre » November, and decimals use a comma (34,2 reads 34.2).</span>
+			Each bar: the best speed held that day, 20 robots standing or more out of 30, at 4.8&nbsp;V, judged with the fine physics. The
+			records of November 28, in order: 39.1, then 48.9, 52.2, 54.0, 56.3 and 57.9&nbsp;cm/s; the following night and day, 59.9, 60.9,
+			61.9, 62.2, 63.2, 64.3, 64.6 and 65.1.
+		</figcaption>
+	</figure>
+
+	<section class="p-section">
+		<p class="p-code">The short answer</p>
+		<ol class="pl-bref">
+			<li><b>It wasn’t the motors.</b> The 56.3&nbsp;cm/s of the 28th (all 30 robots standing) draws the same power as the 34.2 record; it goes 65% faster.</li>
+			<li><b>It was what we paid for</b>: the reward paid for staying up; it had to pay for progress.</li>
+			<li><b>And what we showed</b>: a walk at 2.5 steps per second; a run at four steps per second showed the tempo.</li>
+			<li><b>Then asking for more, and letting it train longer</b>: the robots could go faster than what our bench was asking of them.</li>
+			<li><b>The two graphics cards did not break the plateau: they sped up the answers.</b> Four ideas, each tested on six to twelve seeds, in a single day.</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The four breakthroughs, November 28</p>
+		<ol class="pl-etapes">
+			{steps.map((e, k) => (
+				<li class="pl-etape">
+					<p class="pl-quand"><span class="pl-num">{k + 1}</span>{e.h} · {e.qui}</p>
+					<h2 class="pl-t">{e.t}</h2>
+					<p><b>Before:</b> {nb(e.avant)}</p>
+					<p><b>The change:</b> {nb(e.apres)}</p>
+					<p class="pl-preuve"><b>The evidence:</b> {nb(e.preuve)}</p>
+				</li>
+			))}
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">What we believed, and what was true</p>
+		<p>
+			We thought the SG90s had reached their ceiling: when we let the cadence rise, the step shortened by as much, and around
+			29&nbsp;cm/s a leg servo sat at its limit more than nine tenths of the time (R-217). Measured on November 28, the two records
+			side by side:
+		</p>
+		<div class="pl-tab">
+			<table>
+				<thead><tr><th></th><th class="pl-n pl-h">The Nov.&nbsp;25 record</th><th class="pl-n pl-h">Nov.&nbsp;28, all 30 standing</th></tr></thead>
+				<tbody>
+					{compare.map((x) => <tr><td>{x.q}</td><td class="pl-n">{x.a}</td><td class="pl-n pl-neuf">{x.b}</td></tr>)}
+				</tbody>
+			</table>
+		</div>
+		<p>
+			<b>The same power, 65% faster.</b> The wall was not in the motors: it was in what we paid for (staying up) and in what we
+			showed (a slow walk). The servos will matter later, perhaps beyond 60&nbsp;cm/s; not at 34.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">And the two graphics cards?</p>
+		<p>
+			Since November 28 at 1:32&nbsp;p.m., an RTX&nbsp;5070&nbsp;Ti lent by a friend has been training alongside our tower, from a single
+			task list. That day, 6.7 billion training steps, 2.4 of them on the lent card; the day before, 4.9 on the tower alone. It is the
+			lent card that learned the 52.2&nbsp;cm/s record. It did not change what the robot learns: it shortened the time between an idea
+			and its proof. <a href="/en/recherche/plusieurs-cartes">Our two-card method</a>.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">What remains</p>
+		<ul class="pl-reste">
+			<li><b>Beyond 60&nbsp;cm/s</b>: the goal is reached and passed (65.1&nbsp;cm/s, all 30 robots standing). The next one:
+				75&nbsp;cm/s, twice its height per second.</li>
+			<li><b>Flight</b>: no robot leaves the ground yet. This is a very fast walk, not yet a run.</li>
+			<li><b>The printed robot</b>: all of this is simulated, with the SG90’s real torques.</li>
+		</ul>
+		<p class="pl-liens">
+			<a href="/en/films">The films</a> · <a href="/these/" hreflang="fr">the thesis, §&nbsp;5.10 (in French)</a> · <a href="/en/recherche/reseau">Why this network?</a> · <a href="/en/recherche">the lab notebooks</a>
+		</p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Tap again to play'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Resume';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' of ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	/* The chart (graphique_palier.py): drawn 380 wide, a phone's column; capped at 480 px. November 28 in orange, like N0.1 on the
+	   records curve; the plateau in a deeper grey. */
+	.pl-fig {
+		margin: 0.4rem 0 1.4rem;
+		--rg-nous: #d9622b;
+		--rg-gris: #a7a7a7;
+		--rg-palier: #6f6f6f;
+	}
+	@media (prefers-color-scheme: dark) {
+		.pl-fig {
+			--rg-nous: #f07a3e;
+			--rg-gris: #6b6b6b;
+			--rg-palier: #a3a3a3;
+		}
+	}
+	.pl-fig :global(svg) {
+		display: block;
+		width: 100%;
+		max-width: 480px;
+		height: auto;
+		margin: 0 auto;
+		overflow: visible;
+		font-family: var(--sans);
+		font-size: 13px;
+	}
+	.pl-fig figcaption {
+		max-width: 480px;
+		margin: 0.55rem auto 0;
+		font-size: 0.86rem;
+		line-height: 1.5;
+		color: var(--c-muted);
+	}
+	/* the one line that says the chart's labels are in French */
+	.pl-fig .pl-fr {
+		display: block;
+		font-style: italic;
+		margin-bottom: 0.3rem;
+	}
+	.pl-fig :global(.rg-txt) {
+		fill: var(--c-ink);
+	}
+	.pl-fig :global(.rg-fort) {
+		font-weight: 700;
+		font-size: 15px;
+	}
+	.pl-fig :global(.rg-c-nous) {
+		fill: var(--rg-nous);
+	}
+	.pl-fig :global(.rg-grad) {
+		fill: var(--c-muted);
+		font-size: 12.5px;
+		font-variant-numeric: tabular-nums;
+	}
+	.pl-fig :global(.rg-grille) {
+		stroke: var(--c-rule);
+		stroke-width: 1;
+	}
+	.pl-fig :global(.rg-axe) {
+		stroke: var(--c-muted);
+		stroke-width: 1;
+		fill: none;
+	}
+	.pl-fig :global(.rg-seuil) {
+		stroke: var(--rg-nous);
+		stroke-width: 1.2;
+		stroke-dasharray: 4 4;
+	}
+	.pl-fig :global(.rg-barre) {
+		fill: var(--rg-gris);
+	}
+	.pl-fig :global(.rg-barre-palier) {
+		fill: var(--rg-palier);
+	}
+	.pl-fig :global(.rg-barre-nous) {
+		fill: var(--rg-nous);
+	}
+	.pl-bref,
+	.pl-etapes,
+	.pl-reste {
+		display: grid;
+		gap: 0.7rem;
+		padding-left: 1.3em;
+		margin: 0;
+	}
+	.pl-bref li::marker {
+		color: var(--c-accent);
+		font-weight: 700;
+	}
+	.pl-etapes {
+		list-style: none;
+		padding-left: 0;
+		gap: 1rem;
+	}
+	.pl-etape {
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		padding: 0.9rem 1rem 1rem;
+		display: grid;
+		gap: 0.45rem;
+	}
+	.pl-etape p {
+		margin: 0;
+	}
+	.pl-quand {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		font: 600 0.85rem var(--sans);
+		color: var(--c-muted);
+	}
+	.pl-num {
+		display: inline-grid;
+		place-items: center;
+		width: 1.7rem;
+		height: 1.7rem;
+		border-radius: 50%;
+		background: var(--c-accent);
+		color: var(--c-paper);
+		font-size: 0.9rem;
+		letter-spacing: 0;
+	}
+	.pl-t {
+		margin: 0;
+		font-size: 1.25rem;
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+	.pl-preuve {
+		border-left: 3px solid var(--c-accent);
+		padding-left: 0.7rem;
+	}
+	.pl-tab {
+		overflow-x: auto;
+		margin: 0.6rem 0 0.8rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 12px;
+		background: var(--c-card);
+	}
+	.pl-tab table {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: 0.95rem;
+	}
+	.pl-tab th,
+	.pl-tab td {
+		text-align: left;
+		vertical-align: top;
+		padding: 8px 12px;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.pl-tab tr:last-child td {
+		border-bottom: 0;
+	}
+	.pl-tab th {
+		font: 600 0.75rem var(--sans);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.pl-n {
+		text-align: right !important;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.pl-neuf {
+		font-weight: 700;
+		color: var(--c-accent);
+	}
+	.pl-tab th.pl-h {
+		white-space: normal;
+		width: 27%;
+	}
+	.pl-liens {
+		margin-top: 0.9rem;
+		color: var(--c-muted);
+	}
+</style>

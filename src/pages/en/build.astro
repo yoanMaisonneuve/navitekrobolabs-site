@@ -1,0 +1,122 @@
+---
+/**
+ * Print N0.1, in English (29.11.2026): the same facts as src/pages/build.astro, which come from N0.1's published page
+ * (ymiaconseil.com/navitek/: the shopping list, the files, what is left to do); the views are the studio renders
+ * (navitek-sim/vues_studio_n01.py). Honest first: N0.1 has not been printed yet.
+ */
+import Base from '../../layouts/Base.astro';
+import '../../styles/pages.css';
+
+const N01 = 'https://ymiaconseil.com/navitek/';
+const achats = [
+	['17 SG90 servos', 'The seventeen joints, 9 g each. One or two spares: the first one goes on the test jig.'],
+	['1 Raspberry Pi Pico 2 W', 'It drives the servos, one pin each; the Wi-Fi will be used to command it from a phone.'],
+	['4 AA NiMH cells and a 2 × 2 holder', '4.8 V, the servos’ voltage, with no regulator. NiMH only, never alkaline.'],
+	['The small hardware', 'A 1N5817 Schottky diode, a 1,000 µF capacitor, a perfboard, six 15 cm servo extension leads, wire.'],
+	['M2 self-tapping screws', 'About 88, mostly 6 mm (the exact count will come out of the CAD).'],
+	['PLA, 314 g', 'About 236 g of orange and 78 g of grey, on six plates.'],
+];
+const fichiers = [
+	{ nom: 'The parts', fmt: 'STL', poids: '0.2 MB', href: N01 + 'n01/fichiers/navitek-n01-stl.zip' },
+	{ nom: 'The six plates', fmt: '3MF', poids: '0.4 MB', href: N01 + 'n01/fichiers/navitek-n01-plateaux-3mf.zip' },
+	{ nom: 'The CAD', fmt: 'STEP', poids: '0.6 MB', href: N01 + 'n01/fichiers/navitek-n01-step.zip' },
+];
+---
+
+<Base
+	title="Print N0.1 — Navitek Robolabs"
+	description="N0.1, Navitek's humanoid to print: 37 cm, seventeen SG90 servos, a Raspberry Pi Pico, 314 g of PLA. The parts, the plates, the CAD and the shopping list, under open licences; and what is left to do before printing it."
+	current="build"
+	langue="en"
+	image="/imprimer/n01-trois-quarts.jpg"
+>
+	<header class="p-tete">
+		<p class="p-sur">Print it</p>
+		<h1 class="p-titre">N0.1, the humanoid you print</h1>
+		<p class="p-chapeau">
+			Everything is published: the parts, the plates, the CAD, the shopping list. But we have not printed it yet. Here is what exists,
+			and what is left to do first.
+		</p>
+	</header>
+
+	<figure class="p-image p-large">
+		<img src="/imprimer/n01-vues-studio.jpg" alt="N0.1 standing, seen from the front, the side and the back, in the studio." width="1800" height="780" />
+		<figcaption>N0.1 in its starting pose, from the front, the side and the back. The simulation model, the one that will be printed.</figcaption>
+	</figure>
+
+	<section class="p-chiffres" aria-label="N0.1 in brief">
+		<div><b>37.5&nbsp;cm</b><span>standing, from the soles to the top of the head</span></div>
+		<div><b>654&nbsp;g</b><span>the mass of the simulated model, part by part</span></div>
+		<div><b>17</b><span>SG90 servos: five per leg, three per arm, one in the neck</span></div>
+		<div><b>6</b><span>print plates, two colours</span></div>
+		<div><b>314&nbsp;g</b><span>of PLA</span></div>
+		<div><b>1</b><span>Raspberry Pi Pico 2&nbsp;W, the only brain on board</span></div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">To buy</p>
+		<h2>The list</h2>
+		<ul class="p-liste">
+			{
+				achats.map(([a, b]) => (
+					<li>
+						<b>{a}</b>
+						<span>{b}</span>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The files</p>
+		<h2>Everything, under open licences</h2>
+		<p>The parts and the drawings under CC BY 4.0, the code under MIT. Print, modify, share; credit Navitek Robolabs.</p>
+		<div class="p-boutons">
+			{
+				fichiers.map((f) => (
+					<a class="p-bouton" href={f.href}>
+						{f.nom} <small>{f.fmt} · {f.poids}</small>
+					</a>
+				))
+			}
+			<a class="p-bouton second" href="https://ymiaconseil.com/navitek/telechargements/" hreflang="fr">The walking model and the robot for MuJoCo</a>
+		</div>
+		<p class="p-note">
+			The complete guide, part by part, is on <a href={N01} hreflang="fr">N0.1’s page</a> (in French): the plates in order, the feet, the
+			battery holder, the assembly, the wiring and the Pico’s pin map.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Before printing</p>
+		<h2>What is left to do</h2>
+		<ol class="p-etapes">
+			<li>
+				<b>Measure a real SG90 on the jig.</b> The first measurement, before anything else: the simulation assumes its torques; they
+				must be checked.
+			</li>
+			<li>
+				<b>A walk that reads only what N0.1 will measure.</b> The simulation’s walk reads measurements the real robot will not have
+				(the SG90 does not report its position); deprived of them, it falls. It will be learned by imitating the walk that sees
+				everything, with an inertial measurement unit that costs a few dollars.
+			</li>
+			<li>
+				<b>The Pico’s program and the wiring diagram.</b> Seventeen servos, the seventeenth driven by a PIO state machine; those of N0,
+				the previous version, are the starting point.
+			</li>
+		</ol>
+		<p class="p-note">
+			Printing it before we do? A question, a part that does not fit, a photo: <span class="courriel">yoan@ymiaconseil.com</span>
+		</p>
+	</section>
+</Base>
+
+<style>
+	.courriel {
+		font-family: var(--mono);
+		font-size: 0.88em;
+		color: var(--c-ink);
+		user-select: all;
+	}
+</style>

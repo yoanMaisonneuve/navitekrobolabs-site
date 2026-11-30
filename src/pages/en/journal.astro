@@ -1,0 +1,197 @@
+---
+/**
+ * The journal, in English (29.11.2026): the English version of src/pages/journal.astro. Every research notebook, newest first, drawn from
+ * src/data/labo.json (never by hand), with what its predictions became; then the milestones, including the site's first entry, Yoan's of
+ * May 8, translated here (the French original is kept as is in src/pages/journal.astro and archive/v0.5-2026-05-08/). The notebooks and
+ * their titles are written in French: the page says so once and shows the titles as they are.
+ */
+import Base from '../../layouts/Base.astro';
+import '../../styles/pages.css';
+import labo from '../../data/labo.json';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (iso: string) => {
+	const [, m, j] = iso.split('-').map(Number);
+	return `${MONTHS[m - 1]} ${j}`;
+};
+// the verdict keys are those of labo.json (in French); only the labels shown are English
+const name = (k: string) =>
+	({ confirmée: 'confirmed', réfutée: 'refuted', partielle: 'partly', 'en attente': 'pending', 'à revoir': 'to review' } as Record<string, string>)[k] ?? k;
+const classe = (k: string) => ({ confirmée: 'ok', réfutée: 'non', 'en attente': 'attente' } as Record<string, string>)[k] ?? 'part';
+const ORDRE = ['en attente', 'confirmée', 'partielle', 'réfutée', 'à revoir'];
+const puces = (v: { [k: string]: number }) => ORDRE.filter((k) => v[k]).map((k) => ({ cls: classe(k), txt: `${v[k]} ${name(k)}` }));
+const mois = new Map<string, typeof labo.cahiers_liste>();
+for (const c of labo.cahiers_liste) {
+	const k = c.date.slice(0, 7);
+	if (!mois.has(k)) mois.set(k, []);
+	mois.get(k)!.push(c);
+}
+const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
+---
+
+<Base
+	title="The journal — Navitek Robolabs"
+	description={`Navitek's ${labo.cahiers} research notebooks, newest first: the question behind each run on N0.1, and what its predictions became.`}
+	current="journal"
+	langue="en"
+>
+	<header class="p-tete">
+		<p class="p-sur">The journal</p>
+		<h1 class="p-titre">{labo.cahiers} notebooks, newest first</h1>
+		<p class="p-chapeau">
+			Every run has its notebook: its question, its predictions written beforehand, its verdict afterwards. Here, the question and
+			what the predictions became; the full notebook is one click away. To follow along: <a href="/rss.xml">the RSS feed</a>.
+		</p>
+		<p class="j-langue">The notebooks are written in French, their titles too; your browser can translate them.</p>
+	</header>
+
+	{
+		[...mois.entries()].map(([k, liste]) => (
+			<section class="p-section j-mois">
+				<h2>
+					{MONTHS[Number(k.slice(5, 7)) - 1]} {k.slice(0, 4)} <small>{liste.length} {liste.length > 1 ? 'notebooks' : 'notebook'}</small>
+				</h2>
+				<ol class="j-liste">
+					{liste.map((c) => (
+						<li>
+							<time datetime={c.date}>{day(c.date)}</time>
+							<div>
+								<a href={RECHERCHE + c.id} hreflang="fr" lang="fr">
+									<span class="j-id">{c.id}</span> {c.titre}
+								</a>
+								<p class="j-puces">
+									{puces(c.verdicts).map((p) => (
+										<span class={`puce ${p.cls}`}>{p.txt}</span>
+									))}
+								</p>
+							</div>
+						</li>
+					))}
+				</ol>
+			</section>
+		))
+	}
+
+	<section class="p-section">
+		<p class="p-code">Milestones</p>
+		<h2>Before the notebooks, and alongside them</h2>
+		<article class="j-jalon">
+			<time datetime="2026-11-25">November 25, 2026</time>
+			<h3>The site of the work</h3>
+			<p>
+				navitekrobolabs.com becomes the research site: the thesis, N0.1 replayed in 3D in the browser, the studio films, the figures
+				drawn from the notebooks, this journal.
+			</p>
+		</article>
+		<article class="j-jalon">
+			<time datetime="2026-05-08">May 8, 2026</time>
+			<h3>navitekrobolabs.com is born</h3>
+			<p class="j-signe">Yoan, that day (translated from the French):</p>
+			<p>
+				First public day of the Navitek Robolabs entity. The domain had been sitting on Porkbun for a few months; I kept it quiet —
+				the captain pattern. Today I bring it out with my partner Claude.
+			</p>
+			<p>
+				The v0 site is a manifesto: <em>robotics is a programmed peace protocol</em>. No pre-orders, no flashy marketing. We state
+				the why, we document the 2026 → 2126 trajectory, we open the code.
+			</p>
+			<p>
+				<strong>Silent captain</strong> mode, deliberately, for 2026: we build while we scan the state of AI adoption worldwide. The
+				consumer humanoid market is not ripe yet. We prepare the ground, print the first parts, refine the cyborg-loop brain. When
+				the timing is right (probably 2027), we switch to commercial.
+			</p>
+			<p>
+				Target pricing: <strong>CAD 30k for the hardware + $199/month for the cyborg-loop brain subscription</strong>. Deliberately
+				premium. The robot is meant to be inherited — open by construction, repairable, modifiable.
+			</p>
+		</article>
+	</section>
+</Base>
+
+<style>
+	.j-langue {
+		font-size: 0.9rem;
+		color: var(--c-muted);
+		font-style: italic;
+		margin: 0.8rem 0 0;
+	}
+	.j-mois h2 {
+		text-transform: capitalize;
+	}
+	.j-mois h2 small {
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		font-weight: 400;
+		letter-spacing: 0.06em;
+		color: var(--c-muted);
+		text-transform: none;
+		margin-left: 0.5rem;
+	}
+	.j-liste {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.j-liste li {
+		display: grid;
+		grid-template-columns: 6.2rem minmax(0, 1fr);
+		gap: 0.2rem 1rem;
+		padding: 0.8rem 0;
+		border-top: 1px solid var(--c-rule);
+	}
+	.j-liste time {
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		color: var(--c-muted);
+		padding-top: 0.2rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.j-liste a {
+		color: var(--c-ink);
+		text-decoration: none;
+		line-height: 1.45;
+		font-size: 0.97rem;
+	}
+	.j-liste a:hover {
+		color: var(--c-accent);
+	}
+	.j-id {
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		color: var(--c-accent);
+		margin-right: 0.3rem;
+	}
+	.j-puces {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin: 0.45rem 0 0;
+	}
+	.j-jalon {
+		border-top: 1px solid var(--c-rule);
+		padding: 1.1rem 0 0.4rem;
+	}
+	.j-jalon time {
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		color: var(--c-accent);
+	}
+	.j-jalon h3 {
+		font-family: var(--serif);
+		font-size: 1.2rem;
+		font-weight: 600;
+		margin: 0.3rem 0 0.6rem;
+	}
+	.j-jalon p {
+		margin: 0 0 0.8rem;
+	}
+	.j-signe {
+		font-size: 0.88rem;
+		color: var(--c-muted);
+	}
+	@media (max-width: 560px) {
+		.j-liste li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

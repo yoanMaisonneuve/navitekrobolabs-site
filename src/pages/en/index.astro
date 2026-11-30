@@ -1,7 +1,8 @@
 ---
 /**
  * The English home page (25.11.2026). Same live data as the French one (src/data/labo.json, never written by hand), same 3D replays;
- * the thesis, the lab notebooks and the build guide are in French, and this page says so.
+ * the thesis and the lab notebooks are in French, and this page says so. Since 29.11.2026 every page of the site has its English
+ * version under /en/ (src/lib/langue.ts finds them), and this page links to them.
  */
 import Base from '../../layouts/Base.astro';
 import Replay3D from '../../components/Replay3D.astro';
@@ -75,8 +76,8 @@ const last = chronologie[chronologie.length - 1];
 		<p>
 			<strong>November 28, the plateau broken:</strong> after seven days between 28 and 34&nbsp;cm/s, 57.9&nbsp;cm/s in a single day,
 			with the same servos. Four research ideas, each tested against a control: paying for progress instead of for staying up, asking
-			for more speed, a human run to imitate at four steps per second, and longer training. <a href="/recherche/le-palier">The full
-			story, in French</a>.
+			for more speed, a human run to imitate at four steps per second, and longer training. <a href="/en/recherche/le-palier/">The full
+			story</a>.
 		</p>
 		<CourbeRecords langue="en" />
 	</section>
@@ -109,8 +110,8 @@ const last = chronologie[chronologie.length - 1];
 		<p class="p-code">In French, for now</p>
 		<h2>A Quebec lab</h2>
 		<p>
-			The thesis, the {labo.cahiers} lab notebooks and the build guide are written in French; your browser can translate them. The
-			numbers, the films and the 3D replays need no translation.
+			The thesis and the {labo.cahiers} lab notebooks are written in French; your browser can translate them. The rest of this site
+			is in English, and the numbers, the films and the 3D replays need no translation.
 		</p>
 	</section>
 
@@ -121,13 +122,13 @@ const last = chronologie[chronologie.length - 1];
 				<b>Teaching a printed humanoid to walk</b>
 				<span>The method, the results, the films and the mistakes: the whole work, kept up to date.</span>
 			</a>
-			<a class="p-carte" href="/films">
+			<a class="p-carte" href="/en/films/">
 				<span class="p-code">The films</span>
 				<b>N0.1's best runs, in the studio</b>
 				<span>The record, the lean, the straight-legged walk, and one failure.</span>
 			</a>
-			<a class="p-carte" href="/build" hreflang="fr">
-				<span class="p-code">Print it · in French</span>
+			<a class="p-carte" href="/en/build/">
+				<span class="p-code">Print it</span>
 				<b>Parts, plates, CAD, shopping list</b>
 				<span>Open licences (CC BY 4.0, MIT). Not printed by us yet: here is what is left to do.</span>
 			</a>

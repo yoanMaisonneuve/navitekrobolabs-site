@@ -1,6 +1,7 @@
 ---
 import Nav from '../components/Nav.astro';
 import labo from '../data/labo.json';
+import { enFace } from '../lib/langue';
 
 interface Props {
 	title: string;
@@ -9,10 +10,11 @@ interface Props {
 	pageClass?: string;
 	image?: string;
 	langue?: 'fr' | 'en';
-	autre?: string; // la même page dans l'autre langue (hreflang), s'il y en a une
+	autre?: string; // la même page dans l'autre langue ; sans lui, trouvée seule (src/lib/langue.ts)
 }
 
-const { title, description, current, pageClass = '', image = '/partage.jpg', langue = 'fr', autre } = Astro.props;
+const { title, description, current, pageClass = '', image = '/partage.jpg', langue = 'fr' } = Astro.props;
+const autre = Astro.props.autre ?? enFace(Astro.url.pathname);
 const en = langue === 'en';
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const [a, m, j] = labo.ecrit.slice(0, 10).split('-').map(Number);
@@ -43,7 +45,7 @@ const lastUpdated = en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j}
 		{autre && <link rel="alternate" hreflang={langue} href={`https://navitekrobolabs.com${Astro.url.pathname}`} />}
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="canonical" href={`https://navitekrobolabs.com${Astro.url.pathname}`} />
-		<link rel="alternate" type="application/rss+xml" title="Navitek Robolabs, le journal de recherche" href="/rss.xml" />
+		<link rel="alternate" type="application/rss+xml" title={en ? 'Navitek Robolabs, the research journal (in French)' : 'Navitek Robolabs, le journal de recherche'} href="/rss.xml" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,7 +58,7 @@ const lastUpdated = en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j}
 		<div class="scroll-progress" aria-hidden="true"></div>
 		<canvas id="constellation" aria-hidden="true"></canvas>
 
-		<Nav current={current} langue={langue} />
+		<Nav current={current} langue={langue} autre={autre} />
 
 		<main>
 			<slot />
@@ -660,6 +662,15 @@ const lastUpdated = en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j}
 				border: 1px solid var(--c-rule);
 				border-radius: 999px;
 				padding: 0.12rem 0.5rem;
+			}
+			/* en anglais, une page qui n'existe qu'en français le dit (29.11.2026) */
+			.nav-fr {
+				font-family: var(--mono);
+				font-size: 0.6rem;
+				letter-spacing: 0.06em;
+				margin-left: 0.25em;
+				vertical-align: super;
+				opacity: 0.75;
 			}
 		</style>
 		<!-- le compteur de visites : GoatCounter, sans témoin (navitek.goatcounter.com) -->

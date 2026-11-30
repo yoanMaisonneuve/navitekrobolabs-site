@@ -1,0 +1,395 @@
+---
+/**
+ * "Two cards, one queue": the English version of src/pages/recherche/plusieurs-cartes.astro (29.11.2026), the method for training on
+ * several machines at once, written from what was done and measured on 28.11 (dyad: loops/outils/gpu/veilleur_pc_lc.py, tableau_gpu.py,
+ * navitek-sim/trousse-gpu/; R-242 § 10.1). The lent card is described without anything that identifies its owner. The states of the queue
+ * keep their French names in small print under the English ones: that is what the kit actually writes in the queue file.
+ * Read aloud: public/en/recherche/plusieurs-cartes-lecture.mp3, to be made by loops/outils/voix/lecture_haute.py from the English narration.
+ */
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/pages.css';
+
+const states = [
+	{ e: 'waiting', f: 'en attente', d: 'in the list, not started yet' },
+	{ e: 'moved', f: 'déplacé', d: 'handed to the other card (its name is noted), which runs it' },
+	{ e: 'running', f: 'en cours', d: 'a training run is going, on one card' },
+	{ e: 'done', f: 'fait', d: 'finished; its card noted; through the bench on the reference machine' },
+	{ e: 'failed', f: 'échec', d: 'an error code, or the card too hot (“arrêté : chaleur”, stopped for heat): the run goes again later' },
+];
+const measures = [
+	{ q: 'Ping between the two houses', r: '5 ms', n: 'direct, over an encrypted private network (Tailscale); no relay' },
+	{ q: 'A full SSH connection', r: '0.55 s', n: 'the network slows nothing down: the files are small' },
+	{ q: 'Decisions per second, same recipe', r: '≈ 60,000', n: 'the tower (RTX 3060 Ti): 58,500 to 63,000; the lent card (RTX 5070 Ti): 63,000' },
+	{ q: 'The processor during a run', r: '90 to 99%', n: 'of a single core, on both machines: it is the bottleneck' },
+	{ q: 'The lent card during a run', r: '≈ 100 W', n: 'out of the 250 W allowed: it is waiting for the processor' },
+	{ q: 'Starting a run', r: '≈ 0.6 min', n: 'for 6 min of training: the only idle time left' },
+	{ q: 'Two runs at once, on the tower', r: '× 1.13', n: '37,000 decisions/s each, against 66,000 alone: under Windows, the card alternates between the programs instead of letting them compute together' },
+	{ q: 'Two, then three runs at once, on the lent card', r: '× 1.44; × 1.62', n: 'the big card takes it better: 3 runs at 36,000 decisions/s each; it has been running 3 since November 28 at 4:30 p.m.' },
+];
+// English typography: the only thing kept together is a number and its unit (a non-breaking space between them).
+const nb = (s: string) => s.replace(/(\d) (cm\/s|km\/h|cm|W|V|°C|ms|min|s|GB|million|billion)(?![\w/])/g, '$1 $2');
+---
+
+<Base
+	title="Two cards, one queue — Navitek Robolabs"
+	description="Our method for training a robot on several graphics cards at once, with no idle time: one shared list, the state of each task, the card that runs it. And a call: lend us GPU hours."
+	current="recherche"
+	langue="en"
+>
+	<header class="p-tete">
+		<p class="p-sur">Method · November 28, 2026 · open, free to reuse</p>
+		<h1 class="p-titre">Two cards, one queue: training on several machines, with no idle time</h1>
+		<p class="p-chapeau">
+			Since November 28, N0.1 has been learning on two graphics cards at once: our tower PC, and an RTX 5070 Ti lent by a friend, in
+			another house. Here is how we make them work together, what we measured, and how you can lend yours.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Read aloud">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
+		<select id="lh-vit" aria-label="Speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+		<span id="lh-temps">about 7 min</span>
+		<audio id="lh-audio" src="/en/recherche/plusieurs-cartes-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<section class="p-section">
+		<p class="p-code">In short</p>
+		<ol class="pc-bref">
+			<li><b>One list for all the machines.</b> Every training run has its name, its settings, its state and the card running it.</li>
+			<li><b>A watcher, every five minutes</b>, keeps the lent card two runs ahead, in priority order, and brings each finished run back to the reference machine.</li>
+			<li><b>Everything is judged on the same bench.</b> Wherever a run was trained, it is judged on our tower: the results compare.</li>
+			<li><b>The lender keeps control.</b> A PAUSE file, a stop at 83&nbsp;°C, our runs suspended while they play; no administrator rights, everything in a single folder.</li>
+			<li><b>Run for run, the newer card is no faster</b>: the processor is the limit. The gain comes from running in parallel: twice as many trials a day.</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The method</p>
+		<figure class="pc-fig">
+			<svg viewBox="0 0 360 600" role="img" aria-labelledby="pc-fig-t">
+				<title id="pc-fig-t">The path of a run: the shared list, the two cards, the return to the reference bench, the verdict.</title>
+				<defs>
+					<marker id="pc-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="pc-pointe"></path></marker>
+				</defs>
+				<rect class="pc-boite pc-fort" x="10" y="10" width="340" height="74" rx="12"></rect>
+				<text class="pc-t" x="180" y="38" text-anchor="middle">The shared list</text>
+				<text class="pc-s" x="180" y="58" text-anchor="middle">one queue: every run, its settings,</text>
+				<text class="pc-s" x="180" y="74" text-anchor="middle">its state, its card</text>
+
+				<path class="pc-trait" d="M95 84 V122" marker-end="url(#pc-fl)"></path>
+				<path class="pc-trait" d="M265 84 V122" marker-end="url(#pc-fl)"></path>
+
+				<rect class="pc-boite" x="10" y="126" width="165" height="104" rx="12"></rect>
+				<text class="pc-t" x="92" y="152" text-anchor="middle">The tower</text>
+				<text class="pc-s" x="92" y="172" text-anchor="middle">RTX 3060 Ti</text>
+				<text class="pc-s" x="92" y="192" text-anchor="middle">starts the first</text>
+				<text class="pc-s" x="92" y="210" text-anchor="middle">waiting run</text>
+
+				<rect class="pc-boite" x="185" y="126" width="165" height="104" rx="12"></rect>
+				<text class="pc-t" x="267" y="152" text-anchor="middle">The watcher</text>
+				<text class="pc-s" x="267" y="172" text-anchor="middle">every 5 minutes</text>
+				<text class="pc-s" x="267" y="192" text-anchor="middle">gives it runs 2 and 3,</text>
+				<text class="pc-s" x="267" y="210" text-anchor="middle">with their files</text>
+
+				<path class="pc-trait" d="M267 230 V268" marker-end="url(#pc-fl)"></path>
+
+				<rect class="pc-boite" x="185" y="272" width="165" height="122" rx="12"></rect>
+				<text class="pc-t" x="267" y="298" text-anchor="middle">The lent card</text>
+				<text class="pc-s" x="267" y="318" text-anchor="middle">RTX 5070 Ti</text>
+				<text class="pc-s" x="267" y="338" text-anchor="middle">two runs ahead,</text>
+				<text class="pc-s" x="267" y="356" text-anchor="middle">PAUSE, 83 °C,</text>
+				<text class="pc-s" x="267" y="374" text-anchor="middle">never during a game</text>
+
+				<path class="pc-trait" d="M92 230 V430" marker-end="url(#pc-fl)"></path>
+				<path class="pc-trait" d="M267 394 V430" marker-end="url(#pc-fl)"></path>
+
+				<rect class="pc-boite" x="10" y="434" width="340" height="74" rx="12"></rect>
+				<text class="pc-t" x="180" y="462" text-anchor="middle">Back to the reference bench</text>
+				<text class="pc-s" x="180" y="482" text-anchor="middle">every finished run, judged on the tower:</text>
+				<text class="pc-s" x="180" y="498" text-anchor="middle">all the results compare</text>
+
+				<path class="pc-trait" d="M180 508 V538" marker-end="url(#pc-fl)"></path>
+
+				<rect class="pc-boite pc-fort" x="40" y="542" width="280" height="48" rx="12"></rect>
+				<text class="pc-t" x="180" y="572" text-anchor="middle">The verdict, in the notebook</text>
+			</svg>
+			<figcaption>The path of a run. The list is the tower’s queue; the runs handed to the lent card stay in it, marked “moved”, until they come back.</figcaption>
+		</figure>
+
+		<ol class="pc-etapes">
+			<li>
+				<b>One shared list, one truth.</b> A single file holds every run: the name, the settings (the training’s environment variables),
+				the number of steps, the state. The reference machine always starts the first waiting run; runs can be added at any time,
+				without stopping anything.
+			</li>
+			<li>
+				<b>The states of each task, and its card.</b>
+				<div class="pc-tab">
+					<table>
+						<thead><tr><th>The state</th><th>What it means</th></tr></thead>
+						<tbody>
+							{states.map((x) => <tr><td class="pc-e">{x.e}<span class="pc-sous" lang="fr">{x.f}</span></td><td>{nb(x.d)}</td></tr>)}
+						</tbody>
+					</table>
+				</div>
+			</li>
+			<li>
+				<b>Assignment, with no idle time.</b> Every five minutes, a watcher checks the lent card. If it has fewer than two runs ahead
+				of it, the watcher hands it the next ones on the list, in order: the second, the third, never the first, which the tower may be
+				starting at that very moment. The two cards thus work down the same list together.
+			</li>
+			<li>
+				<b>The cache, before the run.</b> When it assigns a run, the watcher copies what the run needs (the starting policy, the
+				reference walk) onto the lent card, two runs ahead: it never waits for a file. The compiled compute kernels stay on each
+				machine.
+			</li>
+			<li>
+				<b>Back to the reference bench.</b> Every finished run comes back to the tower (its log and its final policy), marked
+				“done” with the name of its card, and goes through the same bench as all the others. Any card may train; only one judges.
+			</li>
+			<li>
+				<b>The lender’s guardrails.</b> A PAUSE file stops everything after the current run; at 83&nbsp;°C everything stops, and
+				restarts below 72&nbsp;°C; when the owner plays, our runs are suspended, never killed, and resume on their own. No
+				administrator rights: everything installs and runs in a single folder.
+			</li>
+			<li>
+				<b>Prove it before trusting it.</b> One test run, then a queue of four short runs (the chaining, the return, the bench), then
+				only the real runs. On November 28: the test at 1:23&nbsp;p.m., the queue of four from 1:24 to 1:29&nbsp;p.m., the 24 runs of
+				the network study from 1:32&nbsp;p.m.
+			</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">What we measured</p>
+		<div class="pc-tab">
+			<table>
+				<thead><tr><th>The measurement, and what it says</th><th class="pc-n">The figure</th></tr></thead>
+				<tbody>
+					{measures.map((x) => <tr><td>{x.q}<span class="pc-sous">{nb(x.n)}</span></td><td class="pc-n">{x.r}</td></tr>)}
+				</tbody>
+			</table>
+		</div>
+		<p>
+			<b>Why the newest card is no faster.</b> Our simulator computes 4,096 robots at once. The physics goes to the card in a single
+			block, but the rewards and the measurements are hundreds of small computations, which the processor launches one by one. Each is
+			quickly done; launching them is what takes the time. A more powerful card is a wider highway behind the same toll booth. The two
+			processors run about as fast on one core: so do the two cards.
+		</p>
+		<p>
+			<b>Several runs at once? It depends on the card.</b> On the tower, two runs at once give 1.13 times the throughput of one: each
+			drops by half, because the card alternates between the two programs. On the lent card, which is bigger: two at once, 1.44 times;
+			three, 1.62 times. So it has been running three since November 28 at 4:30&nbsp;p.m.; a run judged on compute time may need to
+			run alone. The tower stays at one.
+		</p>
+		<p>
+			<b>Next, in order.</b> (1) Record the rewards and the measurements as a single block too (a CUDA graph), like the physics: one
+			command per step instead of hundreds. (2) More robots per run: the same launches, four times the work each. We will publish the
+			figures here.
+		</p>
+	</section>
+
+	<section class="p-section pc-appel">
+		<p class="p-code">Lend us GPU hours</p>
+		<p>
+			Navitek is teaching a robot you print yourself, with seventeen small, cheap servos (SG90s), to walk and then to run. Everything
+			is open: the notebooks, the hypotheses, the failures. Every extra card means more trials a day, and answers sooner.
+		</p>
+		<ul class="pc-liste">
+			<li><b>What it takes:</b> an NVIDIA card (8&nbsp;GB or more), under Windows or Linux, and an Internet connection.</li>
+			<li><b>What we bring:</b> a kit that installs in a single folder, without administrator rights, and its guardrails (the pause, the heat, never while you play).</li>
+			<li><b>What you keep:</b> your card. You stop it whenever you want.</li>
+			<li><b>What you get:</b> your name, if you want it, in our notebooks and on this site, next to the results your card will have found.</li>
+		</ul>
+		<p class="pc-contact">Write to us: <span class="courriel">yoan@ymiaconseil.com</span></p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Tap again to play'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Resume';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' of ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.pc-bref,
+	.pc-etapes {
+		display: grid;
+		gap: 0.7rem;
+		padding-left: 1.3em;
+		margin: 0;
+	}
+	.pc-bref li::marker,
+	.pc-etapes li::marker {
+		color: var(--c-accent);
+		font-weight: 700;
+	}
+	.pc-fig {
+		margin: 0.5rem 0 1.4rem;
+	}
+	.pc-fig svg {
+		display: block;
+		width: 100%;
+		max-width: 520px;
+		height: auto;
+		margin: 0 auto;
+	}
+	.pc-fig figcaption {
+		margin-top: 0.5rem;
+		color: var(--c-muted);
+		font-size: 0.92rem;
+	}
+	.pc-boite {
+		fill: var(--c-card);
+		stroke: var(--c-card-border);
+		stroke-width: 1.5;
+	}
+	.pc-fort {
+		stroke: var(--c-accent);
+		stroke-width: 2;
+	}
+	.pc-t {
+		fill: var(--c-ink);
+		font: 700 15px var(--sans);
+	}
+	.pc-s {
+		fill: var(--c-muted);
+		font: 400 13px var(--sans);
+	}
+	.pc-trait {
+		stroke: var(--c-accent);
+		stroke-width: 2;
+		fill: none;
+	}
+	.pc-pointe {
+		fill: var(--c-accent);
+	}
+	.pc-tab {
+		overflow-x: auto;
+		margin: 0.6rem 0 0.4rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 12px;
+		background: var(--c-card);
+	}
+	.pc-tab table {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: 0.95rem;
+	}
+	.pc-tab th,
+	.pc-tab td {
+		text-align: left;
+		vertical-align: top;
+		padding: 8px 12px;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.pc-tab tr:last-child td {
+		border-bottom: 0;
+	}
+	.pc-tab th {
+		font: 600 0.75rem var(--sans);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.pc-e {
+		font-family: var(--mono);
+		font-size: 0.88rem;
+		width: 32%;
+	}
+	.pc-n {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		font-weight: 600;
+	}
+	.pc-note {
+		color: var(--c-muted);
+	}
+	.pc-sous {
+		display: block;
+		margin-top: 2px;
+		color: var(--c-muted);
+		font-size: 0.88rem;
+	}
+	.pc-appel {
+		border: 2px solid var(--c-accent);
+		border-radius: 16px;
+		padding: 1rem 1.1rem 1.1rem;
+		background: var(--c-card);
+	}
+	.pc-liste {
+		display: grid;
+		gap: 0.45rem;
+		padding-left: 1.2em;
+	}
+	.pc-contact {
+		font: 600 1.05rem var(--sans);
+	}
+	.courriel {
+		user-select: all;
+		color: var(--c-accent);
+	}
+</style>

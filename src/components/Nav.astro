@@ -1,10 +1,14 @@
 ---
-const { current, langue = 'fr' } = Astro.props as {
+import { versAnglais } from '../lib/langue';
+
+const { current, langue = 'fr', autre } = Astro.props as {
 	current: 'home' | 'these' | 'robots' | 'recherche' | 'build' | 'code' | 'films' | 'journal' | 'pourquoi' | 'en';
 	langue?: 'fr' | 'en';
+	autre?: string; // la même page dans l'autre langue, quand elle existe (Base.astro, src/lib/langue.ts)
 };
 const en = langue === 'en';
-// les pages intérieures sont en français ; en anglais, le menu les nomme en anglais et le dit d'un « FR » discret
+// En anglais, chaque lien mène à la version anglaise de sa page quand elle existe (29.11.2026) ; une page qui n'existe qu'en
+// français (la thèse) le dit d'un « FR » discret, pour qu'un lecteur anglais n'y tombe pas sans être prévenu.
 const links = [
 	{ id: 'these', label: en ? 'Thesis' : 'La thèse', href: '/these/' },
 	{ id: 'robots', label: 'Robots', href: '/robots' },
@@ -14,7 +18,11 @@ const links = [
 	{ id: 'films', label: 'Films', href: '/films' },
 	{ id: 'journal', label: 'Journal', href: '/journal' },
 	{ id: 'pourquoi', label: en ? 'Why' : 'Pourquoi', href: '/pourquoi' },
-];
+].map((l) => {
+	if (!en) return { ...l, fr: false };
+	const v = versAnglais(l.href);
+	return { ...l, href: v ?? l.href, fr: !v };
+});
 ---
 
 <nav class="site-nav" aria-label={en ? 'Main navigation' : 'Navigation principale'}>
@@ -25,17 +33,18 @@ const links = [
 		{
 			links.map((l) => (
 				<li>
-					<a href={l.href} class={current === l.id ? 'active' : ''} hreflang={en ? 'fr' : undefined}>
+					<a href={l.href} class={current === l.id ? 'active' : ''} hreflang={l.fr ? 'fr' : undefined} title={l.fr ? 'In French' : undefined}>
 						{l.label}
+						{l.fr && <span class="nav-fr" lang="fr">FR</span>}
 					</a>
 				</li>
 			))
 		}
 		<li class="nav-langue">
 			{en ? (
-				<a href="/" hreflang="fr" lang="fr" aria-label="Le site en français">FR</a>
+				<a href={autre ?? '/'} hreflang="fr" lang="fr" aria-label={autre ? 'Cette page en français' : 'Le site en français'}>FR</a>
 			) : (
-				<a href="/en/" hreflang="en" lang="en" aria-label="Navitek Robolabs in English">EN</a>
+				<a href={autre ?? '/en/'} hreflang="en" lang="en" aria-label={autre ? 'This page in English' : 'Navitek Robolabs in English'}>EN</a>
 			)}
 		</li>
 	</ul>

@@ -1,0 +1,804 @@
+---
+/**
+ * "Choosing the motors", in English (29.11.2026): the English version of src/pages/recherche/choix-des-moteurs.astro, a research draft
+ * comparing servos, batteries and the actuators of other robots. Every figure comes from src/data/moteurs.json, written by
+ * navitek-recherche/choix_moteurs.py (dyad) and never edited by hand: our needs computed from the reference run, the model and the
+ * record's bench; the datasheets of the servos, batteries and robots, each with its sources. The text fields of that file are French; their
+ * English versions live here, keyed by servo model, battery name, robot name or list index, and every sentence that carries a number
+ * computed by the pipeline (the record's watts and amperes, the runtimes, the saturations, the ratios between servos) is rebuilt from the
+ * numeric fields rather than copied. A missing English text falls back to the French one. Read aloud:
+ * public/en/recherche/choix-des-moteurs-lecture.mp3.
+ */
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/pages.css';
+import M from '../../../data/moteurs.json';
+
+// English numbers: decimal point, commas for the thousands, a real minus sign
+const nf = (x: number | null | undefined, d = 1) => {
+	if (x == null || !isFinite(x)) return '—';
+	const [e, f] = Math.abs(x).toFixed(d).split('.');
+	return (x < 0 ? '−' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : '');
+};
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dateEn = (iso: string) => {
+	const [a, m, j] = iso.split('-').map(Number);
+	return `${MONTHS[m - 1]} ${j}, ${a}`;
+};
+const MOTS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen',
+	'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+const mot = (n: number) => MOTS[n] ?? nf(n, 0);
+// English typography: a number stays glued to its unit (a phone never breaks "4.8" from "V"); nothing else changes.
+const en = (s: string) =>
+	(s || '').replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|ms|m|N·m|Wh|W|A|Ω|mΩ|%|min|s|h|mAh|Ah|kHz|µF|mW\/g|rpm)(?![A-Za-z]))/g, '$1 ');
+const hote = (u: string) => {
+	try {
+		return new URL(u).hostname.replace(/^www\./, '');
+	} catch {
+		return u;
+	}
+};
+
+const genou = (v: number) => M.genou.find((g) => g.v_cm_s === v)?.genou_deg_s ?? null;
+const g60 = genou(60);
+const g75 = genou(75);
+const g90 = genou(90);
+const sg90 = M.servos.find((s) => s.modele.includes('SG90'))!;
+const sgDeg = sg90.points.map((p) => p.deg_s).sort((a, b) => a - b);
+// TowerPro publishes two speeds for the SG90 (its analog datasheet, its digital one): we say both
+const sgv = sgDeg[0] === sgDeg[sgDeg.length - 1] ? `${nf(sgDeg[0], 0)} °/s` : `between ${nf(sgDeg[0], 0)} and ${nf(sgDeg[sgDeg.length - 1], 0)} °/s`;
+const sgvCourt = sgDeg[0] === sgDeg[sgDeg.length - 1] ? nf(sgDeg[0], 0) : `${nf(sgDeg[0], 0)} to ${nf(sgDeg[sgDeg.length - 1], 0)}`;
+const sgKgcm = sg90.points[0]?.couple_kgcm ?? null;
+const groupes = [
+	{ cle: 'micro', titre: 'Micro servos, 9 to 21 g: the size of N0.1' },
+	{ cle: 'gros', titre: 'The bigger ones, 42 to 78 g: the size of N1 and beyond' },
+];
+const rec = M.record;
+const ch = M.cheville;
+const besoins = [
+	{ q: 'The reference run, at the knee, at 60 cm/s', v: `${nf(g60, 0)} °/s`, s: `an SG90: ${sgv} with no load` },
+	{ q: 'The reference run, at the knee, at 75 cm/s, our goal', v: `${nf(g75, 0)} °/s`, s: `an SG90: ${sgv} with no load` },
+	{ q: 'The reference run, at the knee, at 90 cm/s', v: `${nf(g90, 0)} °/s`, s: `an SG90: ${sgv} with no load` },
+	{ q: 'The ankle, sideways, standing on one foot', v: `${nf(ch.couple_Nm, 3)} N·m`, s: `an SG90: ${nf(M.sg90_Nm, 3)} N·m, so ${nf(100 * ch.part_sg90, 0)}% used` },
+	{ q: `Electricity, at the record (${nf(rec.vitesse_cm_s, 2)} cm/s, all ${rec.debout} standing)`, v: `${nf(rec.watts, 1)} W, ${nf(rec.amperes, 1)} A`, s: `${nf(rec.watts_meca, 1)} W of mechanical power, ${nf(rec.watts_joule, 1)} W of heat, at 4.8 V` },
+];
+// What the robot does at the record (choix_moteurs.py, mesure: the recording of its bench): by function, left and right
+const MES = M.mesure.articulations as Record<string, { pic: number; saturation: number; amplitude: number }>;
+const FONCTIONS: [string, string][] = [['hanche', 'Hip'], ['hanche-roulis', 'Hip, sideways'], ['genou', 'Knee'],
+	['cheville-tangage', 'Ankle'], ['cheville-roulis', 'Ankle, sideways']];
+const mesures = FONCTIONS.map(([f, t]) => ({ t, g: MES[`jambe-gauche-${f}`], d: MES[`jambe-droite-${f}`] }));
+const toutes = Object.values(MES);
+const picMax = Math.max(...toutes.map((x) => x.pic));
+const satMin = Math.min(...toutes.map((x) => x.saturation));
+const satMax = Math.max(...toutes.map((x) => x.saturation));
+const genoux = Object.entries(MES).filter(([k]) => k.includes('genou')).map(([, x]) => x);
+const ampMin = Math.min(...genoux.map((x) => x.amplitude));
+const ampMax = Math.max(...genoux.map((x) => x.amplitude));
+const genouMax = Math.max(...genoux.map((x) => x.pic));
+
+// ---- The English versions of the French text fields of moteurs.json ----
+// Servos, keyed by model (nom: the name shown when the French one carries a French decimal)
+type ServoEn = { nom?: string; categorie?: string; detail?: string; prix?: string };
+const SERVOS_EN: Record<string, ServoEn> = {
+	'TowerPro SG90': { categorie: 'ours: analog, plastic gears', prix: 'US$4 to 7' },
+	'EMAX ES08MA II': { categorie: 'analog, metal gears', prix: 'US$8 to 12' },
+	'Feetech SCS0009': { categorie: 'bus servo: it reports its position, its load, its temperature', prix: 'US$9' },
+	'TowerPro MG90S': { categorie: 'metal gears; the servo of our N0', detail: 'at 6.6 V: 2.2 kg·cm; at 6 V: 0.08 s per 60° (the datasheet does not give both at the same voltage)', prix: 'US$5' },
+	'TowerPro MG92B': { categorie: 'digital, metal gears; planned for N0.8', detail: 'TowerPro rates it from 5 to 6.6 V; from 5 to 6 V, its datasheet gains ×1.62 in speed for ×1.13 in torque: one of the two speeds is probably wrong', prix: 'US$12' },
+	'Dynamixel XL330-M288-T': { categorie: 'bus servo: position, speed, current, temperature', detail: '103 rpm at 5 V, 123 at 6 V', prix: 'US$24' },
+	'Pro-Tronik (PTK) 9497 MG-D': { categorie: 'digital, coreless motor, metal gears', prix: '€35 (FlashRC) to US$40' },
+	'Feetech STS3032': { categorie: 'bus servo, coreless motor', prix: 'US$40' },
+	'KST A15-1810': { categorie: 'coreless motor, steel gears', prix: 'US$80' },
+	'Feetech STS3215 (7,4 V)': { nom: 'Feetech STS3215 (7.4 V)', categorie: 'bus servo; the servo of our N1, of Open Duck and of the SO-100 arm', prix: 'US$14 to 34' },
+	'Dynamixel XL430-W250-T': { categorie: 'bus servo; the servo of the Koch and WidowX arms', prix: 'US$24' },
+	'JX CLS6322HV': { categorie: 'coreless motor, aluminium case', prix: 'CA$34' },
+	'KST DS725MG': { categorie: 'coreless motor, steel gears', prix: 'US$65' },
+	'9imod DSC55MG': { categorie: 'coreless motor, magnetic encoder' },
+};
+type Servo = (typeof M.servos)[number];
+const servoNom = (s: Servo) => SERVOS_EN[s.modele]?.nom ?? s.modele;
+const servoLigne = (s: Servo) => {
+	const e = SERVOS_EN[s.modele];
+	const prix = e?.prix ?? s.prix;
+	return en([e?.categorie ?? s.categorie, e?.detail ?? s.detail, prix && prix !== '—' ? `about ${prix} each` : ''].filter(Boolean).join(' · '));
+};
+// The notes on a datasheet point ("la fiche analogique"), keyed by the French note
+const NOTES_EN: Record<string, string> = { 'la fiche analogique': 'analog datasheet', 'la fiche numérique': 'digital datasheet' };
+const noteEn = (n: string | undefined) => (n ? NOTES_EN[n] ?? n : n);
+
+// Batteries, keyed by name. The runtimes and the impossible cases are rebuilt from the numbers (wh_utile, rendement, p_max, coupe) and
+// the record's watts, never copied from the French sentence.
+type BattEn = { nom?: string; note?: string; tension?: string; r_interne?: string; a4A?: string; courant?: string; masse?: string; detail_autonomie?: string; coupe_vers?: string };
+const BATT_EN: Record<string, BattEn> = {
+	'4 piles AA NiMH (eneloop)': {
+		nom: '4 AA NiMH cells (eneloop)', note: 'ours', tension: '4.8 V (5.5 charged; empty at 4.0)', r_interne: 'about 25 mΩ per cell (at 1 kHz)',
+		a4A: '4.7 V to begin with, 4.6 after 1 Ah, 4.4 after 1.5 Ah (Panasonic’s curves)', courant: 'no published limit; tested up to 10 A', masse: '108 g',
+	},
+	'4 piles AA alcalines (Energizer E91)': {
+		nom: '4 AA alkaline cells (Energizer E91)', note: 'avoid', tension: '6.0 V (6.4 new; empty at 3.2)', r_interne: '0.15 to 0.30 Ω per new cell; double at half charge',
+		a4A: 'about 4.0 V, new', courant: 'no published limit (the datasheet stops at 2 A)', masse: '92 g',
+	},
+	'5 piles AA NiMH (eneloop)': {
+		nom: '5 AA NiMH cells (eneloop)', tension: '6.0 V (6.9 charged; empty at 5.0)', r_interne: 'about 25 mΩ per cell (at 1 kHz)',
+		a4A: '5.9 V to begin with, 5.5 after 1.5 Ah', courant: 'no published limit', masse: '135 g',
+	},
+	'LiPo 2S (7,4 V) et un régulateur de 6 V': {
+		nom: 'LiPo 2S (7.4 V) and a 6 V regulator', note: 'for N0.8', tension: 'the servo rail holds 6.0 V (the LiPo: 8.4 V charged; empty at 6.0)',
+		r_interne: '6 mΩ for an 860 mAh pack (2S2P); not in the datasheets consulted for the small 2S1P packs',
+		a4A: '6.0 V held by the regulator; the battery drops by less than 0.2 V', courant: 'the battery: 58 A (1,300 mAh, 45C); the regulator: 5 A continuous, 15 peak',
+		masse: 'about 110 g (90 + 21)', detail_autonomie: 'with 1,300 mAh',
+	},
+	'2 piles Li-ion 14500, sans protection': {
+		nom: '2 Li-ion 14500 cells, unprotected', tension: '7.2 V (8.4 V charged; empty at 5.0)', r_interne: 'at most 25 mΩ per cell (at 1 kHz)',
+		a4A: 'a drop of 0.2 to 0.3 V', courant: '7 A (Vapcell 650 mAh)', masse: 'about 44 g',
+	},
+	'2 piles Li-ion 14500, protégées': {
+		nom: '2 Li-ion 14500 cells, protected', note: 'avoid', tension: '7.2 V (8.4 V charged; empty at 5.0)', r_interne: 'their protection circuit adds some',
+		a4A: 'they cut out first: their protection trips around 2 to 3 A', courant: '2 to 3 A', masse: 'about 40 g', coupe_vers: '2 to 3',
+	},
+	'2 piles Li-ion 18650 (Samsung 25R)': {
+		nom: '2 Li-ion 18650 cells (Samsung 25R)', tension: '7.2 V (8.4 V charged; empty at 5.0)', r_interne: '19 mΩ per cell (DC)',
+		a4A: 'a drop of 0.15 V', courant: '20 A continuous', masse: '87 g', detail_autonomie: 'with a regulator',
+	},
+};
+type Batt = (typeof M.batteries)[number];
+const bt = (b: Batt, k: 'nom' | 'note' | 'tension' | 'r_interne' | 'a4A' | 'courant' | 'masse') => BATT_EN[b.nom]?.[k] ?? (b as Record<string, any>)[k];
+const autonomie = (b: Batt) => {
+	const e = BATT_EN[b.nom];
+	if (b.wh_utile != null && b.rendement != null && rec.watts > 0) {
+		const min = Math.round(((b.wh_utile * b.rendement) / rec.watts) * 60);
+		return `about ${nf(min, 0)} min${e?.detail_autonomie ? ' ' + e.detail_autonomie : ''}`;
+	}
+	if (b.p_max != null) {
+		return `impossible: ${nf(b.p_max, 1)} W at most while keeping ${nf(b.impossible?.v_servos ?? 4.8, 1)} V at the servos; it takes ${nf(rec.watts, 1)}`;
+	}
+	if (b.coupe) {
+		const amps = rec.watts / (b.coupe.v_batt * b.coupe.rendement);
+		return `impossible: it takes ${nf(amps, 1)} A continuously; they cut out around ${e?.coupe_vers ?? nf(b.coupe.i_coupe, 0)} A`;
+	}
+	return b.autonomie; // the French sentence, if the numbers are missing
+};
+
+// Robots, keyed by name; the families, keyed by the French family
+type RobotEn = { robot?: string; fabricant?: string; taille?: string; actionneurs?: string };
+const ROBOTS_EN: Record<string, RobotEn> = {
+	'ROBOTIS OP3': { fabricant: 'ROBOTIS (Korea)', taille: '51 cm, 3.5 kg', actionneurs: '20 Dynamixel XM430-W350 (4.1 N·m stall, 82 g)' },
+	'Kondo KHR-3HV': { fabricant: 'Kondo Kagaku (Japan)', taille: '40 cm, 1.5 kg', actionneurs: '17 KRS-2552R3HV (14 kg·cm at 11.1 V, 0.14 s per 60°, 41.5 g); a 9.9 V LiFe battery' },
+	'Poppy Humanoid': { fabricant: 'Poppy Project (Inria, France)', actionneurs: '25 Dynamixel: 19 MX-28AT, 4 MX-64AT, 2 AX-12A; US$8,000 to 9,000 to build' },
+	'ToddlerBot': { fabricant: 'Stanford (2025, open)', taille: '56 cm, 3.4 kg', actionneurs: '30 Dynamixel (XC330-T288, XC430-T240BB, XM430-W210, 2XL430-W250, 2XC430-W250: 1.0 to 3.0 N·m); under US$6,000' },
+	'Open Duck Mini v2': { fabricant: 'the Open Duck community (open)', taille: 'about 42 cm', actionneurs: '14 Feetech STS3215 (19.5 kg·cm at 7.4 V, 55 g, a magnetic encoder) and two 9 g servos; under $400' },
+	'Berkeley Humanoid Lite': { fabricant: 'UC Berkeley (2025, open)', taille: '80 cm, 16 kg', actionneurs: '22 brushless drone motors, each with a 3D-printed cycloidal gearbox (15:1); under $5,000' },
+	'MIT Mini Cheetah': { fabricant: 'MIT', taille: '9 kg (quadruped)', actionneurs: '12 in-house actuators: a brushless motor and a 6:1 planetary gearbox (17 N·m peak, 480 g; Katz, Di Carlo and Kim, ICRA 2019)' },
+	'Unitree G1': { fabricant: 'Unitree (China)', taille: '1.32 m, 35 kg', actionneurs: '23 permanent-magnet synchronous motors with their gearbox; the knee, 90 N·m (120 in the EDU version); US$13,500' },
+	'Unitree H1': { fabricant: 'Unitree (China)', taille: '1.80 m, 47 kg', actionneurs: 'permanent-magnet synchronous motors; the knee, about 360 N·m; the hip, 220' },
+	'Tesla Optimus': { fabricant: 'Tesla (United States)', actionneurs: 'actuators designed by Tesla; shown in 2022: rotary (strain-wave gearbox) and linear (planetary roller screw)' },
+	'Atlas (électrique)': { robot: 'Atlas (electric)', fabricant: 'Boston Dynamics (United States)', taille: '1.9 m, 90 kg', actionneurs: '56 degrees of freedom, in-house electric actuators; the gearbox is not published' },
+	'SO-100 et SO-101 (bras)': { robot: 'SO-100 and SO-101 (arms)', fabricant: 'TheRobotStudio and Hugging Face', taille: '6 servos per arm', actionneurs: 'Feetech STS3215, at $13.89 each; the follower arm, about $122 before printing' },
+	'Koch v1.1 (bras)': { robot: 'Koch v1.1 (arm)', fabricant: 'LeRobot (open)', taille: '6 servos per arm', actionneurs: 'Dynamixel XL430-W250 (1.5 N·m, 57 g) and XL330-M288 (0.52 N·m, 18 g)' },
+	'WidowX 250 (bras)': { robot: 'WidowX 250 (arm)', fabricant: 'Trossen Robotics', taille: '65 cm reach', actionneurs: '9 Dynamixel: 7 XM430-W350 and 2 XL430-W250' },
+	'myCobot 280 (bras)': { robot: 'myCobot 280 (arm)', fabricant: 'Elephant Robotics (China)', taille: '28 cm reach, 800 g', actionneurs: '6 integrated servos, steel gears, magnetic encoders (the model is not published); US$599' },
+	'UFACTORY Lite 6 (bras)': { robot: 'UFACTORY Lite 6 (arm)', fabricant: 'UFACTORY (China)', taille: '44 cm reach, 8 kg', actionneurs: '6 servomotors with harmonic (strain-wave) gearboxes; from US$2,999' },
+	'UR5e (bras)': { robot: 'UR5e (arm)', fabricant: 'Universal Robots (Denmark)', taille: '85 cm reach, 20.6 kg', actionneurs: '6 joints, 180 °/s each; the actuator type is not published' },
+	'Franka Research 3 (bras)': { robot: 'Franka Research 3 (arm)', fabricant: 'Franka Robotics (Germany)', taille: '85.5 cm reach, 18.3 kg', actionneurs: '7 axes, each with a torque sensor; 87 N·m on the first four; the type is not published' },
+};
+const FAMILLES_EN: Record<string, string> = {
+	'servos à bus ou intégrés': 'bus or integrated servos',
+	'sans balais, peu réduits': 'brushless, low gear ratio',
+	'sans balais, réducteur': 'brushless, geared',
+	'maison ou industriels': 'in-house or industrial',
+};
+type Robot = (typeof M.robots)[number];
+const rt = (r: Robot, k: 'robot' | 'fabricant' | 'taille' | 'actionneurs') => ROBOTS_EN[r.robot]?.[k] ?? r[k];
+const famille = (f: string) => FAMILLES_EN[f] ?? f;
+
+// The notes, keyed by their index in the French list; an undefined entry falls back to the French text. The sentences that carry a
+// computed number are built here from the data.
+const mg92 = M.servos.find((s) => s.modele.includes('MG92B'));
+const mg5 = mg92?.points.find((p) => p.v === 5);
+const mg6 = mg92?.points.find((p) => p.v === 6);
+const xl330 = M.servos.find((s) => s.modele.includes('XL330'));
+const xl5 = xl330?.points.find((p) => p.v === 5);
+const alc = M.batteries.find((b) => b.impossible);
+const RETENONS_EN: (string | undefined)[] = [
+	'<b>N0.1 keeps its SG90s and its four cells</b>: everything is measured on them, and its records are set at 4.8 V.',
+	'<b>Force first</b>: at the record, the hip, knee and ankle servos are at their maximum force a good share of the time, while their speed stays far from the limit. A stronger servo where it saturates, or an elastic that relieves it, is worth more than a faster servo.',
+	mg5 && mg6 && sgKgcm != null
+		? `<b>N0.8 and its MG92Bs call for 6 V</b>. By TowerPro’s datasheet, at 5 V, the bottom of its range, the MG92B is stronger than the SG90 (${nf(mg5.couple_kgcm, 1)} kg·cm against ${nf(sgKgcm, 1)}) but slower with no load (${nf(mg5.deg_s, 0)} °/s against ${sgvCourt}); at 6 V, it is both stronger and faster (${nf(mg6.couple_kgcm, 1)} kg·cm, ${nf(mg6.deg_s, 0)} °/s). It will need a different battery from our four cells, and a separate voltage for the SG90s, which TowerPro rates at 4.8 V.`
+		: undefined,
+	xl330 && xl5 && sgKgcm
+		? `<b>The Dynamixel XL330-M288 deserves a trial</b>: ${nf(xl330.masse_g, 0)} g, ${nf(xl5.couple_kgcm, 1)} kg·cm at 5 V (${nf(xl5.couple_kgcm / sgKgcm, 1)} times the SG90), ${nf(xl5.deg_s, 0)} °/s with no load, and it reports its position and its current. The most powerful per gram at 5 V, among those with a reliable datasheet (our cells give a little less under load).`
+		: undefined,
+	'<b>Springs before motors</b>: an elastic that carries part of the weight relieves a saturated servo, without one gram more of motor. That is N0.7, free to try in simulation.',
+	'<b>Voltage matters as much as the servo</b>: our cells sag under the record’s current, and a servo loses force and speed with its voltage. A battery that holds its voltage may be worth a stronger servo; we will measure it by putting the battery into the simulation.',
+	'<b>For the sizes above</b>, others have already decided: bus servos to know where you are (our N1), lightly geared brushless motors to run and jump (our N2).',
+];
+const FAMILLES_TXT_EN: (string | undefined)[] = [
+	'<b>Bus or integrated servos</b> (Dynamixel, Feetech, Kondo, those of myCobot): the small humanoids (OP3, Kondo, Poppy, ToddlerBot, Open Duck) and the learning arms (SO-100, Koch, WidowX, myCobot). Each servo reports its position, often its load, its voltage and its temperature: the robot knows where it is. That is the choice for our N1.',
+	'<b>Brushless motors with low gear ratios</b>: the robots that run and jump (the Mini Cheetah, geared 6:1; the Berkeley Humanoid Lite, 15:1, through a printed gearbox). A lightly geared motor lets itself be pushed: it absorbs shocks and gives its force back quickly. That is the path for our N2, at one metre.',
+	'<b>Brushless motors with their gearbox</b>: Unitree’s humanoids, whose gearbox is not published; knee torques of 90 to 360 N·m.',
+	'<b>In-house or industrial actuators</b>: the arms from UFACTORY (harmonic gearboxes), Universal Robots and Franka, the large humanoids (Optimus, Atlas). Precise, without backlash, expensive. And hobby servos, like our SG90s: light and cheap, but they do not report where they are; in this table, no other robot runs on them.',
+];
+const alcAmps = alc?.impossible ? (alc.impossible.v_oc - alc.impossible.v_servos) / alc.impossible.r_pack : null;
+const REGLES_EN: (string | undefined)[] = [
+	alc?.impossible && alc.p_max != null && alcAmps != null
+		? `<b>Never alkalines</b>: four new alkaline cells have about ${nf(alc.impossible.r_pack, 1)} Ω of internal resistance; to keep ${nf(alc.impossible.v_servos, 1)} V at the servos, they give only ${nf(alcAmps, 1)} A, that is ${nf(alc.p_max, 1)} W, when the record asks for ${nf(rec.watts, 1)}.`
+		: undefined,
+	'<b>Our NiMH cells hold, but sag</b>: 4.7 V at 4 A to begin with, under 4.5 V after some twenty minutes. Our simulation assumes 4.8 V: it is up to us to make it truer.',
+	'<b>Voltage makes force and speed</b>: at Hitec, the HS-5065MG goes from 4.8 to 6 V (×1.25) and gains ×1.27 in speed and ×1.22 in torque; roughly in proportion.',
+	'<b>Separate the board from the servos</b>: when the servos draw their peak, a board can reboot (an ESP32 under 2.4 to 2.8 V); a separate supply for the board.',
+	'<b>A capacitor near the servos</b>: a hobby servo drawing 0.3 A on average has been measured at 5 A peak; about 100 µF per servo to start with.',
+	'<b>Unprotected, high-discharge Li-ion cells</b>: protected cells cut out around 2 to 3 A. And a LiPo never goes below 3.0 V per cell: neither the regulator nor the servos will cut out on their own.',
+	'<b>The holder counts</b>: the EIA-540J000 standard tolerates up to 50 milliohms per contact of a battery holder; a soldered connection, almost nothing.',
+];
+const DOUTES_EN: (string | undefined)[] = [
+	'The SG90: TowerPro publishes two speeds, 0.12 s per 60° (its analog datasheet) and 0.10 s (its digital datasheet); sellers give 1.2 or 1.6 kg·cm instead of 1.8. Our model gives it 506 °/s, between the two datasheets.',
+	'The MG92B: TowerPro puts the bottom of its range at 5 V, Adafruit at 4.8 V; 13.8 g at one, 14 g at the other. And its two speeds do not go together: from 5 to 6 V (×1.2), its datasheet gains ×1.62 in speed for ×1.13 in torque, which a DC motor does not do; one of the two is probably wrong (Adafruit copies the same figures). Our N0.8 trial (R-266) takes the datasheet as it is, at both voltages.',
+	'The Pro-Tronik 9497 MG-D (marked with an asterisk): no maker’s datasheet; the sellers consulted give the same figures, probably from one source, and its mass is that of a neighbouring, weaker model (the 9495).',
+	'The 9imod DSC55MG (asterisk): no maker’s page; the figures come from a seller (the 180° version), and the 270° version would weigh closer to 110 g.',
+	'The Feetech STS3215: its page says 19.5 kg·cm at 6 V, its datasheet 16.5 at 6 V and 19.5 at 7.4 V; we follow the datasheet. The KST A15-1810: no “V8” version found, unlike our first list.',
+	'The robots: Poppy’s height (about 83 cm in its documentation, unreachable on November 29), Optimus’s height and actuator figures, the gearboxes of Unitree, Atlas, UR and Franka are not in the pages consulted. Stepper-motor arms (such as the AR4 from Annin Robotics) are missing from the table: their pages could not be opened.',
+	'What the robot does at the record: measured on the recording of its bench, one frame every 20 ms; a peak shorter than a frame can slip through. Saturation: the share of the time the servo pushes at 98% of its maximum torque or more.',
+	`Prices: those of ${dateEn(M.date)}, often out of stock; they change.`,
+	'The batteries: the NiMH sag is read off the discharge curves of the Panasonic datasheet (to within 1 or 2%). The resistance of small 2S LiPos is not in the datasheets consulted; that of an AA battery holder has not been measured in any reliable source (the 50 milliohms is a standard’s ceiling). The Samsung 25R datasheet is a copy published by a seller. The runtimes assume the record’s power held without pause, 90% of a lithium cell’s energy usable, and a regulator at 90%.',
+];
+const liste = (fr: string[] | undefined, enl: (string | undefined)[]) => (fr || []).map((t, i) => enl[i] ?? t);
+const robotsIntro = `${mot(M.robots.length).replace(/^./, (c) => c.toUpperCase())} robots and arms, each from its maker’s page, its documentation or its publication. Four families emerge.`;
+---
+
+<Base
+	title="Choosing the motors — Navitek Robolabs"
+	description="What running asks of N0.1, and what its servos really do at the record; stronger and faster servos compared, figures checked against the makers' datasheets; the battery and the voltage that sags; what other robots and arms use. A research draft for our next versions."
+	current="recherche"
+	langue="en"
+>
+	<header class="p-tete">
+		<p class="p-sur">Research · {dateEn(M.date)} · draft</p>
+		<h1 class="p-titre">Choosing the motors</h1>
+		<p class="p-chapeau">
+			N0.1 runs on seventeen SG90 servos, among the cheapest there are, and four AA cells. At {nf(rec.vitesse_cm_s)}&nbsp;cm/s, its leg
+			servos push at their maximum force up to {nf(100 * satMax, 0)}% of the time. This page is a research draft: what our simulations say
+			about the robot's needs, a comparison of faster and stronger servos, the battery that feeds them, and what other robots use. Every
+			maker's figure has been checked against its datasheet; the sources are at the bottom. <strong>Nothing has been bought or printed
+			yet</strong>: N0.1 keeps its SG90s and its cells, and its records are set at 4.8&nbsp;V.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Read aloud">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
+		<select id="lh-vit" aria-label="Speed"><option value="1">1 ×</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option></select>
+		<span id="lh-temps">about 7 min</span>
+		<audio id="lh-audio" src="/en/recherche/choix-des-moteurs-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<section class="p-section">
+		<p class="p-code">The short answer</p>
+		<ol class="cm-bref">
+			<li><b>The wall is not the servos' speed, it is their force.</b> At the record, no leg joint exceeds
+				{nf(picMax, 0)}&nbsp;°/s, far from the SG90's 506&nbsp;°/s no-load speed in our model; but the hip, knee and ankle servos push at
+				their maximum force up to {nf(100 * satMax, 0)}% of the time. Our reference run would ask {nf(g60, 0)}&nbsp;°/s of the knee at
+				60&nbsp;cm/s: the robot does not follow it, it takes shorter steps.</li>
+			<li><b>Comparing servos by their torque is not enough.</b> For running and jumping, <em>power</em> matters: torque multiplied by
+				speed. We bring it down to the gram, because every servo weighs at the end of a leg.</li>
+			<li><b>The battery matters as much as the motor.</b> At the record, the servos draw about {nf(rec.amperes, 1)}&nbsp;A. A cell gives
+				up voltage under current, and a servo loses force and speed with its voltage. Our simulation assumes a constant 4.8&nbsp;V: that is
+				a gap to measure.</li>
+			<li><b>Robots that really run do not use hobby servos.</b> They use brushless motors with low gear ratios. Small humanoids and
+				learning arms use bus servos, which report their position.</li>
+			<li><b>Everything will go through simulation first.</b> A servo, in our model, is three main numbers: its torque, its speed and its
+				mass. We change them, resume training, and judge on the same bench.</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">What running asks, and what the robot does</p>
+		<p>
+			Computed from our simulation: the reference run (what the robot is shown to imitate), the robot model and the record's bench. The
+			robot has seventeen joints: five per leg, three per arm, one at the neck.
+		</p>
+		<div class="cm-besoins">
+			{besoins.map((b) => (
+				<div class="cm-b">
+					<p class="cm-b-q">{en(b.q)}</p>
+					<p class="cm-b-v">{en(b.v)}</p>
+					<p class="cm-b-s">{en(b.s)}</p>
+				</div>
+			))}
+		</div>
+		<p class="cm-st">At the record, measured on its bench ({rec.debout} robots out of 30, one frame every 20&nbsp;ms)</p>
+		<div class="cm-tab">
+			<table>
+				<thead><tr><th>Front-back, except “sideways”</th><th class="cm-n">Peak speed<br />L · R</th><th class="cm-n">At max force<br />L · R, % of time</th></tr></thead>
+				<tbody>
+					{mesures.map((x) => (
+						<tr><td>{x.t}</td><td class="cm-n">{nf(x.g.pic, 0)} · {nf(x.d.pic, 0)}&nbsp;°/s</td><td class={'cm-n' + (Math.max(x.g.saturation, x.d.saturation) >= 0.4 ? ' cm-fort' : '')}>{nf(100 * x.g.saturation, 0)} · {nf(100 * x.d.saturation, 0)}%</td></tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+		<p>
+			<b>The reference run and the robot.</b> Our robot runs at a fixed cadence, four steps per second, like its reference run. To go
+			faster, the reference lengthens the stride, and its knee speed rises with the robot's speed: {nf(g60, 0)}&nbsp;°/s at 60&nbsp;cm/s,
+			{nf(g90, 0)}&nbsp;°/s at 90. The robot does not follow it: at the record, its knee does not exceed {nf(genouMax, 0)}&nbsp;°/s (each
+			robot's peak, the median of the {rec.debout}), far from our SG90's 506&nbsp;°/s no-load speed, and it swings through {nf(ampMin, 0)} to
+			{nf(ampMax, 0)}°. What holds it back is force: its leg servos push at their maximum {nf(100 * satMin, 0)} to {nf(100 * satMax, 0)}% of
+			the time. A servo pushing at its maximum cannot turn fast: on its torque–speed line, the harder it pushes, the slower it goes. Two
+			ways out: stronger servos where they saturate (N0.8), or elastics that relieve them (N0.7). Running everything at 6&nbsp;V, for its
+			part, gained only one centimetre per second (R-262).
+		</p>
+		<p>
+			<b>Why the ankle, sideways.</b> On one foot, the whole robot weighs beside the axis of its ankle: it already holds it at
+			{nf(100 * ch.part_sg90, 0)}% of its force. That is also why we are trying narrower hips (<a href="/en/recherche">R-264</a>): with the
+			feet closer together, the ankle strains less.
+		</p>
+		<p>
+			<b>Where the electricity goes.</b> At the record, {nf(rec.watts, 1)}&nbsp;W go into the servos; {nf(rec.watts_meca, 1)}&nbsp;W are
+			exchanged as mechanical power (the work delivered and the braking, counted together). The rest heats their windings: a small motor
+			straining slowly is mostly a heater. These figures are computed by our bench, with a simple model of the SG90 (a 7.4&nbsp;Ω coil, a
+			lossless gearbox).
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Comparing servos</p>
+		<p>
+			A servo datasheet gives three numbers: its <b>stall torque</b> (its greatest force, held still, in kg·cm), its <b>no-load speed</b>
+			(the time to turn 60° with nothing to move) and its <b>mass</b>. Between the two extremes, a DC motor trades one for the other along
+			a straight line: at half speed, it only gives half its torque. Its <b>peak power</b> is therefore a quarter of the product of the two:
+		</p>
+		<p class="cm-formule">peak power = stall torque × no-load speed ÷ 4<br /><small>(torque in N·m, speed in radians per second: watts)</small></p>
+		<p>
+			Brought down to the gram, it says what a servo brings to a leg that has to carry it. Torque per gram alone favours slow, strong
+			servos; but running demands speed. The last column of each card, and the power in watts beneath it, are computed by us from the
+			maker's figures.
+		</p>
+		{groupes.map((gr) => (
+			<>
+				<h2 class="cm-st">{en(gr.titre)}</h2>
+				<div class="cm-cartes">
+					{M.servos.filter((s) => s.groupe === gr.cle).map((s) => (
+						<article class={'cm-carte' + (s.modele.includes('SG90') ? ' cm-nous' : '')}>
+							<h3 class="cm-nom">{servoNom(s)}{s.doute ? ' *' : ''}<span class="cm-masse">{nf(s.masse_g, s.masse_g % 1 ? 1 : 0)}&nbsp;g</span></h3>
+							<p class="cm-detail">{servoLigne(s)}</p>
+							<table class="cm-pts">
+								<thead><tr><th>Voltage</th><th>Torque</th><th>No load</th><th>Per gram</th></tr></thead>
+								<tbody>
+									{s.points.map((p) => (
+										<tr>
+											<td>{nf(p.v, 1)}&nbsp;V{p.note && <span class="cm-petit">{noteEn(p.note)}</span>}</td>
+											<td>{nf(p.couple_kgcm, 1)}&nbsp;kg·cm</td>
+											<td class={p.deg_s >= (g75 ?? 1e9) ? 'cm-fort' : ''}>{nf(p.deg_s, 0)}&nbsp;°/s</td>
+											<td>{p.mW_par_g != null ? `${nf(p.mW_par_g, 0)} mW/g` : '—'}<span class="cm-petit">{nf(p.puissance_W, 2)}&nbsp;W</span></td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</article>
+					))}
+				</div>
+			</>
+		))}
+		<p class="cm-legende">
+			In bold: a no-load speed of at least {nf(g75, 0)}&nbsp;°/s, what our knee asks at 75&nbsp;cm/s. Under load, a servo turns slower
+			than its no-load speed: margin is needed. An asterisk: an uncertain datasheet (see the doubts, at the bottom). 1&nbsp;kg·cm =
+			0.098&nbsp;N·m; the prices are the day's, at one seller.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The battery, and the voltage that sags</p>
+		<p>
+			A battery is not a perfect source: it has an <b>internal resistance</b>. Under a current, its voltage drops accordingly:
+		</p>
+		<p class="cm-formule">voltage at the servos = battery voltage − current × internal resistance</p>
+		<p>
+			Now a servo's force and speed follow its voltage, roughly in proportion: a 15% drop costs it about 15% of torque and speed. At the
+			record, N0.1 draws about {nf(rec.amperes, 1)}&nbsp;A on average, more on the pushes. The holder counts too: each contact spring adds
+			its resistance. And every battery has a current it must not exceed.
+		</p>
+		{M.batteries.length > 0 && (
+			<div class="cm-cartes">
+				{M.batteries.map((b) => (
+					<article class={'cm-carte' + (b.nous ? ' cm-nous' : '')}>
+						{bt(b, 'note') && <p class="cm-fam">{bt(b, 'note')}</p>}
+						<h3 class="cm-nom">{bt(b, 'nom')}<span class="cm-masse">{en(bt(b, 'masse'))}</span></h3>
+						<p class="cm-detail">{en(bt(b, 'tension'))}</p>
+						<dl class="cm-dl">
+							<dt>At 4&nbsp;A, at the servos</dt><dd class="cm-fort">{en(bt(b, 'a4A'))}</dd>
+							<dt>Internal resistance</dt><dd>{en(bt(b, 'r_interne'))}</dd>
+							<dt>Allowed current</dt><dd>{en(bt(b, 'courant'))}</dd>
+							<dt>At the record's pace</dt><dd>{en(autonomie(b))}</dd>
+						</dl>
+					</article>
+				))}
+			</div>
+		)}
+		{M.batteries.length === 0 && (
+			<p class="cm-legende">
+				The batteries one by one (their internal resistance, the current they allow, their voltage drop at 4&nbsp;A, their mass) are being
+				checked against their datasheets; they will be added here.
+			</p>
+		)}
+		{(M.notes.regles_batterie || []).length > 0 && (
+			<ul class="cm-regles">
+				{liste(M.notes.regles_batterie, REGLES_EN).map((r) => <li set:html={en(r)} />)}
+			</ul>
+		)}
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">What other robots use</p>
+		<p>
+			{en(M.robots.length > 0 ? robotsIntro : M.notes.robots_intro || '')}
+		</p>
+		{M.robots.length > 0 && (
+			<div class="cm-cartes cm-robots">
+				{M.robots.map((r) => (
+					<article class="cm-carte">
+						<p class="cm-fam">{famille(r.famille)}</p>
+						<h3 class="cm-nom">{rt(r, 'robot')}</h3>
+						<p class="cm-detail">{en([rt(r, 'fabricant'), rt(r, 'taille') && rt(r, 'taille') !== '—' ? rt(r, 'taille') : ''].filter(Boolean).join(' · '))}</p>
+						<p class="cm-txt">{en(rt(r, 'actionneurs'))}</p>
+					</article>
+				))}
+			</div>
+		)}
+		<ul class="cm-regles">
+			{liste(M.notes.familles, FAMILLES_TXT_EN).map((r) => <li set:html={en(r)} />)}
+		</ul>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">What we take from this, for now</p>
+		<ol class="cm-bref">
+			{liste(M.notes.retenons, RETENONS_EN).map((r) => <li set:html={en(r)} />)}
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">How we will test them, before buying a single one</p>
+		<p>
+			In our simulation, each servo is a position motor with three main numbers: its greatest torque ({nf(M.sg90_Nm, 4)}&nbsp;N·m for
+			the SG90), a friction that sets its no-load speed (the torque divided by the friction: 506&nbsp;°/s for ours) and its mass, at the
+			end of the leg. To try another servo, we change those three numbers, resume training from our best runners (N0.1's weeks of
+			learning, as for the N0.3 to N0.6 shapes), and judge on the same bench. A first trial did this (R-262): servos 25% stronger and
+			faster everywhere, like an SG90 fed 6&nbsp;V, gained only one centimetre per second. Two more are running: elastics (R-265, N0.7)
+			and stronger servos at the hips and knees (R-266, N0.8: the MG92B at 6 and at 5&nbsp;V, the XL330 at 5&nbsp;V).
+		</p>
+		<p>
+			A next step to try: put the battery into the simulation (its voltage sagging with the current), so that our robots learn with the
+			cells they will carry.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Where the figures come from</p>
+		<p>
+			The starting point: a conversation between Yoan and an AI assistant (Gemini, November 29), kept among our brainstorms. Its lists of
+			servos and batteries were useful, but several figures changed from one answer to the next. Every figure on this page therefore comes
+			from the maker's datasheet, or from a seller that reproduces it, or from the robot's publication; our needs come from our code. The
+			doubts that remain:
+		</p>
+		<ul class="cm-regles">
+			{liste(M.doutes, DOUTES_EN).map((d) => <li set:html={en(d)} />)}
+		</ul>
+		<details class="cm-sources">
+			<summary>The sources, card by card</summary>
+			<ul>
+				{[...M.servos.map((s) => [servoNom(s), s.sources]), ...M.batteries.map((b) => [bt(b, 'nom'), b.sources]), ...M.robots.map((r) => [rt(r, 'robot'), r.sources])].map(
+					([n, us]) => (
+						<li>
+							<b>{n}</b>: {(us as string[]).map((u, k) => <>{k > 0 && ', '}<a href={u} rel="noopener">{hote(u)}</a></>)}
+						</li>
+					)
+				)}
+			</ul>
+		</details>
+		<p class="cm-liens">
+			<a href="/en/robots">Our robots, N0.1 to N0.6</a> · <a href="/en/recherche/le-palier">The 32&nbsp;cm/s plateau</a> · <a href="/these/" hreflang="fr">the thesis (in French)</a> · <a href="/en/recherche">the research notebooks</a>
+		</p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Tap again to play'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Resume';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' of ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.cm-bref,
+	.cm-regles {
+		display: grid;
+		gap: 0.6rem;
+		padding-left: 1.3em;
+		margin: 0.4rem 0 0;
+	}
+	.cm-bref li::marker {
+		color: var(--c-accent);
+		font-weight: 700;
+	}
+	.cm-tab {
+		overflow-x: auto;
+		margin: 0.7rem 0 0.6rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 12px;
+		background: var(--c-card);
+	}
+	.cm-tab table {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: 0.92rem;
+	}
+	.cm-tab th,
+	.cm-tab td {
+		text-align: left;
+		vertical-align: top;
+		padding: 8px 10px;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.cm-tab tbody tr:last-child td {
+		border-bottom: 0;
+	}
+	.cm-tab th {
+		font: 600 0.72rem var(--sans);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		vertical-align: bottom;
+	}
+	.cm-n {
+		text-align: right !important;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.cm-fort {
+		font-weight: 700;
+		color: var(--c-accent);
+	}
+	.cm-detail {
+		display: block;
+		font-size: 0.8rem;
+		color: var(--c-muted);
+		margin-top: 2px;
+		min-width: 9rem;
+	}
+	/* The needs: a grid of small cards (two per row on a phone) */
+	.cm-besoins {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+		gap: 10px;
+		margin: 0.7rem 0 0.9rem;
+	}
+	.cm-b {
+		border: 1px solid var(--c-card-border);
+		border-radius: 12px;
+		background: var(--c-card);
+		padding: 10px 12px;
+		display: grid;
+		gap: 3px;
+		align-content: start;
+	}
+	.cm-b p {
+		margin: 0;
+	}
+	.cm-b-q {
+		font-size: 0.86rem;
+		line-height: 1.35;
+	}
+	.cm-b-v {
+		font: 700 1.2rem/1.2 var(--sans);
+		color: var(--c-accent);
+		font-variant-numeric: tabular-nums;
+	}
+	.cm-b-s {
+		font-size: 0.8rem;
+		line-height: 1.35;
+		color: var(--c-muted);
+	}
+	/* The cards: one per servo, per battery, per robot; a single column on a phone */
+	.cm-cartes {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 12px;
+		margin: 0.6rem 0 0.8rem;
+	}
+	.cm-robots {
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	}
+	.cm-carte {
+		min-width: 0;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		padding: 12px 14px;
+		display: grid;
+		gap: 6px;
+		align-content: start;
+	}
+	.cm-nous {
+		border-color: var(--c-accent);
+	}
+	.cm-carte p {
+		margin: 0;
+	}
+	.cm-nom {
+		margin: 0;
+		font: 700 1rem/1.3 var(--sans);
+		display: flex;
+		justify-content: space-between;
+		gap: 10px;
+		align-items: baseline;
+	}
+	.cm-masse {
+		font-weight: 600;
+		color: var(--c-muted);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.cm-fam {
+		font: 600 0.7rem var(--sans);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--c-accent);
+	}
+	.cm-txt {
+		font-size: 0.9rem;
+		line-height: 1.45;
+	}
+	.cm-pts {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.84rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.cm-pts th {
+		font: 600 0.66rem var(--sans);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		text-align: right;
+		padding: 2px 4px 4px;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.cm-pts td {
+		text-align: right;
+		vertical-align: top;
+		padding: 5px 4px;
+		border-bottom: 1px solid var(--c-rule);
+		white-space: nowrap;
+	}
+	.cm-pts th:first-child,
+	.cm-pts td:first-child {
+		text-align: left;
+		padding-left: 0;
+	}
+	.cm-pts th:last-child,
+	.cm-pts td:last-child {
+		padding-right: 0;
+	}
+	.cm-pts tr:last-child td {
+		border-bottom: 0;
+	}
+	.cm-petit {
+		display: block;
+		font-size: 0.72rem;
+		color: var(--c-muted);
+		white-space: normal;
+	}
+	/* The batteries: each measure above its value (the values are short sentences) */
+	.cm-dl {
+		display: grid;
+		gap: 2px;
+		margin: 2px 0 0;
+		font-size: 0.88rem;
+		line-height: 1.4;
+	}
+	.cm-dl dt {
+		font: 600 0.66rem var(--sans);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		margin-top: 6px;
+	}
+	.cm-dl dd {
+		margin: 0;
+		font-variant-numeric: tabular-nums;
+	}
+	.cm-st {
+		margin: 1.1rem 0 0.2rem;
+		font-size: 1.02rem;
+		line-height: 1.3;
+		text-wrap: balance;
+	}
+	.cm-formule {
+		margin: 0.5rem 0;
+		padding: 0.6rem 0.9rem;
+		border-left: 3px solid var(--c-accent);
+		background: var(--c-card);
+		font-weight: 600;
+	}
+	.cm-legende {
+		font-size: 0.86rem;
+		color: var(--c-muted);
+	}
+	.cm-sources {
+		margin-top: 0.8rem;
+		font-size: 0.88rem;
+	}
+	.cm-sources summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+	.cm-sources ul {
+		display: grid;
+		gap: 0.35rem;
+		padding-left: 1.2em;
+		margin-top: 0.5rem;
+		overflow-wrap: anywhere;
+	}
+	.cm-liens {
+		margin-top: 0.9rem;
+		color: var(--c-muted);
+	}
+</style>

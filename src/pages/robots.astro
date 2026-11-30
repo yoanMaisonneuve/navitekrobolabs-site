@@ -104,7 +104,7 @@ const fr = (s: string) =>
 	<div class="lh" role="region" aria-label="Lecture à voix haute">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
 		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
-		<span id="lh-temps">environ 2 min 30</span>
+		<span id="lh-temps">environ 4 min</span>
 		<audio id="lh-audio" src="/robots/robots-lecture.mp3" preload="none"></audio>
 	</div>
 
@@ -331,5 +331,16 @@ const fr = (s: string) =>
 	}
 	.ro-lien {
 		font-weight: 600;
+	}
+	/* les liens des fiches, à la couleur du site (29.11.2026 : ils sortaient en bleu par défaut, presque illisibles sur le fond sombre) */
+	.ro-lien a,
+	.ro-liens a {
+		color: var(--c-accent);
+		text-decoration: none;
+		border-bottom: 1px solid currentColor;
+	}
+	.ro-lien a:hover,
+	.ro-liens a:hover {
+		color: var(--c-accent-bright);
 	}
 </style>

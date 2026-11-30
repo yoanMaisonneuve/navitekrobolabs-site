@@ -1,0 +1,75 @@
+---
+/**
+ * Code and data, in English (29.11.2026): the same packages and the same stack as src/pages/code.astro. What is open, where to get
+ * it, and how the work is done. The ymiaconseil.com pages the cards point to are in French, and the cards say so.
+ */
+import Base from '../../layouts/Base.astro';
+import '../../styles/pages.css';
+import labo from '../../data/labo.json';
+
+const YM = 'https://ymiaconseil.com/navitek/';
+const portes = [
+	{ code: 'The walking model · in French', titre: 'The weights, the network in ONNX, the robot for MuJoCo', texte: 'The latest model and its data: enough to make N0.1 walk in your own simulation, and to replay our 90 bench starts.', href: YM + 'telechargements/', fr: true },
+	{ code: 'The parts', titre: 'STL, 3MF, STEP', texte: 'Everything needed to print it, and the CAD to modify it.', href: '/en/build', fr: false },
+	{ code: 'The notebooks · in French', titre: `${labo.cahiers} lab notebooks`, texte: 'Each trial, its question, its predictions written beforehand, its verdict afterwards, its measurements.', href: YM + 'recherche/', fr: true },
+	{ code: 'The method · in French', titre: 'How we train a runner', texte: 'The tournament, the judge, how many steps it takes to judge a walk, and how to go faster without spending anything.', href: YM + 'entrainement/', fr: true },
+	{ code: 'The tests · in French', titre: 'The exercises and the ranking', texte: 'Every exercise tried, and how the benefit of each is scored.', href: YM + 'tests/', fr: true },
+	{ code: 'This site', titre: 'navitekrobolabs-site', texte: 'Astro, three.js, published with GitHub Pages; the home page’s 3D replay included. MIT licence.', href: 'https://github.com/yoanMaisonneuve/navitekrobolabs-site', fr: false },
+];
+const pile = [
+	['MuJoCo', 'The physics: the contacts, the friction, and the SG90’s real torques (0.18 N·m), taken from its datasheet.'],
+	['MuJoCo Warp', '4,096 robots simulated at once on a desktop graphics card (an RTX 3060 Ti): four minutes for one hunt, a batch of seeds trained together.'],
+	['PyTorch, PPO', 'Reinforcement learning, with a reference walk taken from a photograph of a human step, which the robot imitates.'],
+	['The bench', 'Thirty robots, ten seconds, at three speeds: the speed held by those still standing. The same judge for every walk.'],
+	['The studio', 'The rendering of the films and the figures: the same set for everything, a camera that follows without shaking.'],
+];
+---
+
+<Base
+	title="Code and data — Navitek Robolabs"
+	description="What Navitek publishes so its results can be reproduced: N0.1's walking model, the robot for MuJoCo, the parts, the lab notebooks, the method; and the stack, from MuJoCo Warp to PPO."
+	current="code"
+	langue="en"
+>
+	<header class="p-tete">
+		<p class="p-sur">Code and data</p>
+		<h1 class="p-titre">To reproduce our results</h1>
+		<p class="p-chapeau">
+			The walking model, the robot for MuJoCo, the parts, the notebooks and the method: published as versioned packages, under open
+			licences, the way a research paper is.
+		</p>
+	</header>
+
+	<section class="p-section p-large">
+		<div class="p-grille">
+			{
+				portes.map((p) => (
+					<a class="p-carte" href={p.href} hreflang={p.fr ? 'fr' : undefined}>
+						<span class="p-code">{p.code}</span>
+						<b>{p.titre}</b>
+						<span>{p.texte}</span>
+					</a>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The stack</p>
+		<h2>How the work is done</h2>
+		<ul class="p-liste">
+			{
+				pile.map(([a, b]) => (
+					<li>
+						<b>{a}</b>
+						<span>{b}</span>
+					</li>
+				))
+			}
+		</ul>
+		<p class="p-note">
+			Our tools live in a private working repository, which also holds our other projects. Everything needed to reproduce an N0.1
+			result is published in the packages above; if something is missing, write to us.
+		</p>
+	</section>
+</Base>
