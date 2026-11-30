@@ -1,13 +1,13 @@
 {
- "ecrit": "2026-11-29 15:37",
+ "ecrit": "2026-11-30 07:00",
  "record": {
-  "vitesse": 65.08,
-  "commande": 80.0,
-  "debout": 30,
-  "course": "R263-T-MK2J3-150261",
+  "vitesse": 65.35,
+  "commande": 90.0,
+  "debout": 27,
+  "course": "R267-T-150267",
   "date": "2026-11-29",
-  "froude": 0.198,
-  "kmh_humain": 4.76,
+  "froude": 0.1997,
+  "kmh_humain": 4.78,
   "tailles_par_s": 1.74
  },
  "objectif": {
@@ -195,51 +195,29 @@
    "vitesse": 65.08,
    "course": "R263-T-MK2J3-150261",
    "debout": 30
+  },
+  {
+   "date": "2026-11-29",
+   "vitesse": 65.35,
+   "course": "R267-T-150267",
+   "debout": 27
   }
  ],
- "cahiers": 213,
+ "cahiers": 216,
  "debut": "2026-10-06",
  "fin": "2026-11-29",
- "hypotheses": 1501,
+ "hypotheses": 1518,
  "verdicts": {
   "partielle": 114,
-  "réfutée": 758,
-  "confirmée": 509,
+  "réfutée": 773,
+  "confirmée": 521,
   "à revoir": 65,
-  "en attente": 55
+  "en attente": 45
  },
- "erreurs": 136,
- "apprentissages": 1579,
- "pas_simulation": 50132000000,
+ "erreurs": 140,
+ "apprentissages": 1640,
+ "pas_simulation": 56692000000,
  "en_cours": [
-  {
-   "id": "R-264",
-   "date": "2026-11-29",
-   "titre": "Quelle largeur de hanches fait courir le plus vite, et N0.4, N0.5 et N0.6 rattrapent-ils N0.1 quand on leur donne ses semaines d'entraînement ?",
-   "attente": [
-    {
-     "code": "H1380",
-     "enonce": "La largeur compte : sur les cinq largeurs (moyennes des deux mères), la meilleure n'est pas 4,0 cm et la dépasse d'au moins 1 cm/s de v★.",
-     "credence": 0.35
-    },
-    {
-     "code": "H1381",
-     "enonce": "Plus étroit court plus vite : 3,6 cm − 4,0 cm, au moins +1 cm/s (moyennes des deux mères).",
-     "credence": 0.3
-    },
-    {
-     "code": "H1382",
-     "enonce": "Trop étroit : à 3,2 cm, les pieds se gênent : la v★ à 3,2 cm sous celle de 3,6 cm (moyennes).",
-     "credence": 0.55
-    },
-    {
-     "code": "H1383",
-     "enonce": "Plus large n'aide pas : 4,8 cm − 4,0 cm, au plus 0 (moyennes).",
-     "credence": 0.55
-    }
-   ],
-   "n_attente": 10
-  },
   {
    "id": "R-247",
    "date": "2026-11-28",
@@ -285,9 +263,63 @@
     }
    ],
    "n_attente": 2
+  },
+  {
+   "id": "R-204",
+   "date": "2026-11-18",
+   "titre": "Des pieds moins larges aident-ils la marche et la course, et les vrais pieds tiennent-ils les marches apprises ?",
+   "attente": [
+    {
+     "code": "H796",
+     "enonce": "(écrite à 07:33 : l'entraîneur sauve désormais le critique avec la politique) L32a, la même étape que L31b (35 mm, 40 M depuis L31a), le critique de L31a repris et le gel ordinaire (10 itérations), tient autant que L31b : à 3 départs près sur 30, à 10 et à 20 cm/s.",
+     "credence": 0.6
+    },
+    {
+     "code": "H797",
+     "enonce": "Pendant l'apprentissage, la durée moyenne des épisodes de L32a ne creuse pas au départ : 4,5 s ou plus à 5 M (L29a, le critique neuf : 2,8 s ; L30a, le réchauffement : 4,9 s).",
+     "credence": 0.6
+    }
+   ],
+   "n_attente": 2
   }
  ],
  "derniers": [
+  {
+   "id": "R-267",
+   "date": "2026-11-29",
+   "titre": "Les hanches à 4,4 cm et l'épaule plus haute font-elles vraiment gagner ? Et N0.6, repris une deuxième fois, dépasse-t-il N0.1 ?",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-266",
+   "date": "2026-11-29",
+   "titre": "N0.8 : des servos plus forts aux hanches et aux genoux passent-ils le mur ? MG92B à 6 V, MG92B à 5 V, Dynamixel XL330 à 5 V, mesurés d'abord sur N0.1",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 2
+   }
+  },
+  {
+   "id": "R-265",
+   "date": "2026-11-29",
+   "titre": "N0.7 : des élastiques qui portent une part du poids font-ils passer le mur de 65 cm/s ? Mesurés d'abord sur N0.1",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-264",
+   "date": "2026-11-29",
+   "titre": "Quelle largeur de hanches fait courir le plus vite, et N0.4, N0.5 et N0.6 rattrapent-ils N0.1 quand on leur donne ses semaines d'entraînement ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 4
+   }
+  },
   {
    "id": "R-263",
    "date": "2026-11-29",
@@ -305,52 +337,44 @@
     "réfutée": 4,
     "confirmée": 1
    }
-  },
-  {
-   "id": "R-261",
-   "date": "2026-11-29",
-   "titre": "N0.5 perd-il par sa forme, ou parce qu'il imite des angles faits pour N0.1 ? L'imitation moitié moins forte",
-   "verdicts": {
-    "réfutée": 3,
-    "confirmée": 1
-   }
-  },
-  {
-   "id": "R-260",
-   "date": "2026-11-29",
-   "titre": "Le plafond de 62-63 cm/s tient-il à une lignée ou à la recette ? La seule lignée qui gagne encore, et six lignées neuves",
-   "verdicts": {
-    "confirmée": 3,
-    "réfutée": 2
-   }
-  },
-  {
-   "id": "R-259",
-   "date": "2026-11-29",
-   "titre": "Les huit robots : l'écart des hanches (N0.3), l'épaule couchée (N0.4), la cheville inversée (N0.5), et les trois ensemble (N0.6)",
-   "verdicts": {
-    "réfutée": 4,
-    "confirmée": 1
-   }
-  },
-  {
-   "id": "R-258",
-   "date": "2026-11-29",
-   "titre": "Payer d'imiter des pas impossibles freine-t-il ? La course de référence arrêtée à 60 cm/s, la commande jusqu'à 90 et 100",
-   "verdicts": {
-    "réfutée": 3,
-    "confirmée": 2
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
   {
+   "id": "R-267",
+   "date": "2026-11-29",
+   "titre": "Les hanches à 4,4 cm et l'épaule plus haute font-elles vraiment gagner ? Et N0.6, repris une deuxième fois, dépasse-t-il N0.1 ?",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-266",
+   "date": "2026-11-29",
+   "titre": "N0.8 : des servos plus forts aux hanches et aux genoux passent-ils le mur ? MG92B à 6 V, MG92B à 5 V, Dynamixel XL330 à 5 V, mesurés d'abord sur N0.1",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 2
+   }
+  },
+  {
+   "id": "R-265",
+   "date": "2026-11-29",
+   "titre": "N0.7 : des élastiques qui portent une part du poids font-ils passer le mur de 65 cm/s ? Mesurés d'abord sur N0.1",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
    "id": "R-264",
    "date": "2026-11-29",
    "titre": "Quelle largeur de hanches fait courir le plus vite, et N0.4, N0.5 et N0.6 rattrapent-ils N0.1 quand on leur donne ses semaines d'entraînement ?",
    "verdicts": {
-    "en attente": 10
+    "confirmée": 6,
+    "réfutée": 4
    }
   },
   {
