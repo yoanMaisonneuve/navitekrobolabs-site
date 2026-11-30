@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-30 07:00",
+ "ecrit": "2026-11-30 14:17",
  "record": {
   "vitesse": 65.35,
   "commande": 90.0,
@@ -203,21 +203,34 @@
    "debout": 27
   }
  ],
- "cahiers": 216,
+ "cahiers": 217,
  "debut": "2026-10-06",
- "fin": "2026-11-29",
- "hypotheses": 1518,
+ "fin": "2026-11-30",
+ "hypotheses": 1528,
  "verdicts": {
   "partielle": 114,
-  "réfutée": 773,
-  "confirmée": 521,
+  "réfutée": 777,
+  "confirmée": 526,
   "à revoir": 65,
-  "en attente": 45
+  "en attente": 46
  },
  "erreurs": 140,
- "apprentissages": 1640,
- "pas_simulation": 56692000000,
+ "apprentissages": 1650,
+ "pas_simulation": 59892000000,
  "en_cours": [
+  {
+   "id": "R-268",
+   "date": "2026-11-30",
+   "titre": "N0.8 cette nuit : des hanches à 4,4 cm, l'élastique au genou et des MG92B à 6 V aux hanches et aux genoux battent-ils le record ?",
+   "attente": [
+    {
+     "code": "H1421",
+     "enonce": "N8X − N8 sur la graine 150270 : au moins +1 cm/s (moyenne des deux mères).",
+     "credence": 0.3
+    }
+   ],
+   "n_attente": 1
+  },
   {
    "id": "R-247",
    "date": "2026-11-28",
@@ -263,27 +276,18 @@
     }
    ],
    "n_attente": 2
-  },
-  {
-   "id": "R-204",
-   "date": "2026-11-18",
-   "titre": "Des pieds moins larges aident-ils la marche et la course, et les vrais pieds tiennent-ils les marches apprises ?",
-   "attente": [
-    {
-     "code": "H796",
-     "enonce": "(écrite à 07:33 : l'entraîneur sauve désormais le critique avec la politique) L32a, la même étape que L31b (35 mm, 40 M depuis L31a), le critique de L31a repris et le gel ordinaire (10 itérations), tient autant que L31b : à 3 départs près sur 30, à 10 et à 20 cm/s.",
-     "credence": 0.6
-    },
-    {
-     "code": "H797",
-     "enonce": "Pendant l'apprentissage, la durée moyenne des épisodes de L32a ne creuse pas au départ : 4,5 s ou plus à 5 M (L29a, le critique neuf : 2,8 s ; L30a, le réchauffement : 4,9 s).",
-     "credence": 0.6
-    }
-   ],
-   "n_attente": 2
   }
  ],
  "derniers": [
+  {
+   "id": "R-268",
+   "date": "2026-11-30",
+   "titre": "N0.8 cette nuit : des hanches à 4,4 cm, l'élastique au genou et des MG92B à 6 V aux hanches et aux genoux battent-ils le record ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 4
+   }
+  },
   {
    "id": "R-267",
    "date": "2026-11-29",
@@ -328,19 +332,20 @@
     "réfutée": 2,
     "confirmée": 3
    }
-  },
-  {
-   "id": "R-262",
-   "date": "2026-11-29",
-   "titre": "Le mur de 63 cm/s : est-ce la vitesse des servos ? Et une vraie course (le vol payé) le passerait-elle ?",
-   "verdicts": {
-    "réfutée": 4,
-    "confirmée": 1
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-268",
+   "date": "2026-11-30",
+   "titre": "N0.8 cette nuit : des hanches à 4,4 cm, l'élastique au genou et des MG92B à 6 V aux hanches et aux genoux battent-ils le record ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 4,
+    "en attente": 1
+   }
+  },
   {
    "id": "R-267",
    "date": "2026-11-29",
