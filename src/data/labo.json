@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-11-30 14:17",
+ "ecrit": "2026-11-30 21:49",
  "record": {
   "vitesse": 65.35,
   "commande": 90.0,
@@ -203,89 +203,125 @@
    "debout": 27
   }
  ],
- "cahiers": 217,
+ "cahiers": 224,
  "debut": "2026-10-06",
  "fin": "2026-11-30",
- "hypotheses": 1528,
+ "hypotheses": 1552,
  "verdicts": {
   "partielle": 114,
-  "réfutée": 777,
-  "confirmée": 526,
+  "réfutée": 785,
+  "confirmée": 529,
   "à revoir": 65,
-  "en attente": 46
+  "en attente": 59
  },
- "erreurs": 140,
- "apprentissages": 1650,
- "pas_simulation": 59892000000,
+ "erreurs": 141,
+ "apprentissages": 1663,
+ "pas_simulation": 64052000000,
  "en_cours": [
   {
-   "id": "R-268",
+   "id": "R-275",
    "date": "2026-11-30",
-   "titre": "N0.8 cette nuit : des hanches à 4,4 cm, l'élastique au genou et des MG92B à 6 V aux hanches et aux genoux battent-ils le record ?",
+   "titre": "N0.8 : reprendre à la commande où la mère a fini empêche-t-il la divergence ?",
    "attente": [
     {
-     "code": "H1421",
-     "enonce": "N8X − N8 sur la graine 150270 : au moins +1 cm/s (moyenne des deux mères).",
+     "code": "H1438",
+     "enonce": "Les deux reprises tiennent (320 M de pas, sans arrêt précoce), où R-273 divergeait deux fois sur deux.",
+     "credence": 0.7
+    },
+    {
+     "code": "H1439",
+     "enonce": "Une des deux dépasse 70,43 cm/s avec 20 robots debout ou plus (un nouveau record de N0.8).",
+     "credence": 0.35
+    },
+    {
+     "code": "H1440",
+     "enonce": "Les quatre reprises tiennent (320 M de pas, sans arrêt précoce), où leurs sœurs à N0_VMAX 0,60 divergeaient.",
+     "credence": 0.7
+    }
+   ],
+   "n_attente": 3
+  },
+  {
+   "id": "R-274",
+   "date": "2026-11-30",
+   "titre": "N0.8 : les reprises d'une reprise divergent toutes ; reprendre de la première génération tient-il ?",
+   "attente": [
+    {
+     "code": "H1435",
+     "enonce": "Depuis la première génération, au moins trois des quatre reprises tiennent (320 M de pas, sans arrêt précoce).",
+     "credence": 0.65
+    },
+    {
+     "code": "H1436",
+     "enonce": "Une course de R-274 au-delà de 70,43 cm/s avec 20 robots debout ou plus.",
      "credence": 0.3
-    }
-   ],
-   "n_attente": 1
-  },
-  {
-   "id": "R-247",
-   "date": "2026-11-28",
-   "titre": "Le meilleur réseau dans la recette du record bat-il 39,11 cm/s, et un apprentissage plus long monte-t-il vers 60 cm/s ?",
-   "attente": [
-    {
-     "code": "H1296",
-     "enonce": "Dans la recette du record, 4 × 256 atteint le suivi 0,8 en au moins 20 % de pas de moins que 2 × 256 (médiane des graines 150207 à 150212).",
-     "credence": 0.5
     },
     {
-     "code": "H1297",
-     "enonce": "4 × 256 ne perd rien au banc dans la recette du record : à 36 cm/s commandés, au plus 0,5 cm/s sous 2 × 256 en médiane des paires (ou au-dessus).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1298",
-     "enonce": "512-256-128 va plus vite au banc que 2 × 256 dans la recette du record : au moins +1 cm/s à 36 cm/s commandés, en médiane des paires.",
-     "credence": 0.35
-    },
-    {
-     "code": "H1299",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) parmi les 18 courses de Z4 et Z5 : au-delà de 39,11 cm/s avec au moins 20 robots debout, à une commande jugée.",
-     "credence": 0.35
-    }
-   ],
-   "n_attente": 5
-  },
-  {
-   "id": "R-205",
-   "date": "2026-11-18",
-   "titre": "Tomber en avant, le pied près du sol, le tronc jamais vers l'arrière, les coudes libres : la marche y gagne-t-elle ?",
-   "attente": [
-    {
-     "code": "H798",
-     "enonce": "(écrite le 19.11 à 07:35, après R-204 § 7.5 : le critique neuf abîme une marche reprise) L24a2, L24a refait avec le critique réchauffé 60 itérations, garde la marche lente : 20 départs sur 30 ou plus à 5 cm/s (L24a : 7 ; L21d : 28).",
-     "credence": 0.45
-    },
-    {
-     "code": "H799",
-     "enonce": "L24a2 va toujours trop vite à 10 cm/s (1,15 fois ou plus ; L24a : 1,26) : l'excès de vitesse vient de la bascule payée, pas du critique.",
+     "code": "H1437",
+     "enonce": "Les reprises de T65 (la mère de 69,28) font mieux que celles de P64 (moyenne des v★ qui tiennent).",
      "credence": 0.6
     }
    ],
-   "n_attente": 2
+   "n_attente": 3
+  },
+  {
+   "id": "R-271",
+   "date": "2026-11-30",
+   "titre": "N0.8 repris une troisième fois : la lignée monte-t-elle encore ?",
+   "attente": [
+    {
+     "code": "H1426",
+     "enonce": "La troisième reprise monte : N0.8-R271-T65 au-delà de 68,72 cm/s avec 20 debout ou plus (au banc 90 à 120).",
+     "credence": 0.4
+    },
+    {
+     "code": "H1427",
+     "enonce": "Un nouveau record de N0.8 : une course de R-271 au-delà de 69,28 cm/s avec 20 debout ou plus.",
+     "credence": 0.35
+    },
+    {
+     "code": "H1428",
+     "enonce": "Aucune des deux ne diverge (E139 : 320 M de pas, la paie finale lue).",
+     "credence": 0.8
+    }
+   ],
+   "n_attente": 3
   }
  ],
  "derniers": [
+  {
+   "id": "R-273",
+   "date": "2026-11-30",
+   "titre": "N0.8 passe 70 cm/s : la reprise suivante monte-t-elle encore ?",
+   "verdicts": {
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-272",
+   "date": "2026-11-30",
+   "titre": "N0.8 : les reprises à la commande de 120 cm/s divergent-elles à cause de la commande ?",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-270",
+   "date": "2026-11-30",
+   "titre": "N0.8 : l'élastique du genou, plus souple ou plus raide ?",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 2
+   }
+  },
   {
    "id": "R-268",
    "date": "2026-11-30",
    "titre": "N0.8 cette nuit : des hanches à 4,4 cm, l'élastique au genou et des MG92B à 6 V aux hanches et aux genoux battent-ils le record ?",
    "verdicts": {
     "confirmée": 5,
-    "réfutée": 4
+    "réfutée": 5
    }
   },
   {
@@ -305,45 +341,75 @@
     "réfutée": 3,
     "confirmée": 2
    }
-  },
-  {
-   "id": "R-265",
-   "date": "2026-11-29",
-   "titre": "N0.7 : des élastiques qui portent une part du poids font-ils passer le mur de 65 cm/s ? Mesurés d'abord sur N0.1",
-   "verdicts": {
-    "confirmée": 3,
-    "réfutée": 3
-   }
-  },
-  {
-   "id": "R-264",
-   "date": "2026-11-29",
-   "titre": "Quelle largeur de hanches fait courir le plus vite, et N0.4, N0.5 et N0.6 rattrapent-ils N0.1 quand on leur donne ses semaines d'entraînement ?",
-   "verdicts": {
-    "confirmée": 6,
-    "réfutée": 4
-   }
-  },
-  {
-   "id": "R-263",
-   "date": "2026-11-29",
-   "titre": "La lignée du record gagne-t-elle encore ? Ses deux meilleures reprises une sixième fois, sur deux graines",
-   "verdicts": {
-    "réfutée": 2,
-    "confirmée": 3
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-275",
+   "date": "2026-11-30",
+   "titre": "N0.8 : reprendre à la commande où la mère a fini empêche-t-il la divergence ?",
+   "verdicts": {
+    "en attente": 3
+   }
+  },
+  {
+   "id": "R-274",
+   "date": "2026-11-30",
+   "titre": "N0.8 : les reprises d'une reprise divergent toutes ; reprendre de la première génération tient-il ?",
+   "verdicts": {
+    "en attente": 3
+   }
+  },
+  {
+   "id": "R-273",
+   "date": "2026-11-30",
+   "titre": "N0.8 passe 70 cm/s : la reprise suivante monte-t-elle encore ?",
+   "verdicts": {
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-272",
+   "date": "2026-11-30",
+   "titre": "N0.8 : les reprises à la commande de 120 cm/s divergent-elles à cause de la commande ?",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-271",
+   "date": "2026-11-30",
+   "titre": "N0.8 repris une troisième fois : la lignée monte-t-elle encore ?",
+   "verdicts": {
+    "en attente": 3
+   }
+  },
+  {
+   "id": "R-270",
+   "date": "2026-11-30",
+   "titre": "N0.8 : l'élastique du genou, plus souple ou plus raide ?",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 2
+   }
+  },
+  {
+   "id": "R-269",
+   "date": "2026-11-30",
+   "titre": "N0.8 repris une deuxième fois, la commande plus haute : jusqu'où monte-t-il ?",
+   "verdicts": {
+    "en attente": 5
+   }
+  },
   {
    "id": "R-268",
    "date": "2026-11-30",
    "titre": "N0.8 cette nuit : des hanches à 4,4 cm, l'élastique au genou et des MG92B à 6 V aux hanches et aux genoux battent-ils le record ?",
    "verdicts": {
     "confirmée": 5,
-    "réfutée": 4,
-    "en attente": 1
+    "réfutée": 5
    }
   },
   {
