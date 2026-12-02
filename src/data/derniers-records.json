@@ -1,0 +1,374 @@
+{
+ "ecrit": "2026-12-01 23:13",
+ "robots": [
+  "N0.1",
+  "N0.8"
+ ],
+ "seuil_debout": 20,
+ "jambe_m": 0.218,
+ "jambe_humain_m": 0.9,
+ "regle": "la vitesse tenue médiane des robots debout les 10 s, à une commande où au moins 20 sur 30 tiennent, au banc à la physique de référence ; un record bat toutes les v★ antérieures, de tout robot ; montré seulement quand son cahier a son verdict",
+ "records": [
+  {
+   "rang": 1,
+   "robot": "N0.8",
+   "course": "N0.8-R275-K16-P64-150281",
+   "cahier": "R-275",
+   "verdict_cahier": "jugé",
+   "vitesse": 70.94,
+   "debout": 28,
+   "commande": 90.0,
+   "date": "2026-11-30",
+   "fin": "2026-11-30 23:30",
+   "banc": "banc-course-80-110",
+   "froude": 0.2353,
+   "kmh_humain": 5.19,
+   "essai": "dernier-1",
+   "modele": "modele-n0-1-pied31.5c-hanches44",
+   "robot_rejoue": 51,
+   "vitesse_robot_cm_s": 71.1,
+   "rendu": "le modèle de rendu de N0.1, les hanches à 4,4 cm comme en simulation ; les boîtiers des servos gardent la taille d'un SG90 (la simulation ne change que le couple, la vitesse et la masse des MG92B)"
+  },
+  {
+   "rang": 2,
+   "robot": "N0.8",
+   "course": "N0.8-R272-T65",
+   "cahier": "R-272",
+   "verdict_cahier": "jugé",
+   "vitesse": 70.43,
+   "debout": 28,
+   "commande": 100.0,
+   "date": "2026-11-30",
+   "fin": "2026-11-30 17:54",
+   "banc": "banc-course-80-110",
+   "froude": 0.2319,
+   "kmh_humain": 5.15,
+   "essai": "dernier-2",
+   "modele": "modele-n0-1-pied31.5c-hanches44",
+   "robot_rejoue": 64,
+   "vitesse_robot_cm_s": 70.47,
+   "rendu": "le modèle de rendu de N0.1, les hanches à 4,4 cm comme en simulation ; les boîtiers des servos gardent la taille d'un SG90 (la simulation ne change que le couple, la vitesse et la masse des MG92B)"
+  },
+  {
+   "rang": 3,
+   "robot": "N0.8",
+   "course": "N0.8-R268-N8-T65-150270",
+   "cahier": "R-268",
+   "verdict_cahier": "jugé",
+   "vitesse": 69.28,
+   "debout": 29,
+   "commande": 90.0,
+   "date": "2026-11-30",
+   "fin": "2026-11-30 05:50",
+   "banc": "banc-course-80-110",
+   "froude": 0.2244,
+   "kmh_humain": 5.07,
+   "essai": "dernier-3",
+   "modele": "modele-n0-1-pied31.5c-hanches44",
+   "robot_rejoue": 31,
+   "vitesse_robot_cm_s": 69.11,
+   "rendu": "le modèle de rendu de N0.1, les hanches à 4,4 cm comme en simulation ; les boîtiers des servos gardent la taille d'un SG90 (la simulation ne change que le couple, la vitesse et la masse des MG92B)"
+  }
+ ],
+ "progression": [
+  {
+   "date": "2026-11-15 02:25",
+   "robot": "N0.1",
+   "course": "N0.1-sg90-marche-b",
+   "vitesse": 10.71,
+   "debout": 30,
+   "commande": 10.0
+  },
+  {
+   "date": "2026-11-15 10:07",
+   "robot": "N0.1",
+   "course": "N0.1-gp-plat",
+   "vitesse": 11.44,
+   "debout": 30,
+   "commande": 10.0
+  },
+  {
+   "date": "2026-11-15 16:55",
+   "robot": "N0.1",
+   "course": "N0.1-init-temoin",
+   "vitesse": 11.71,
+   "debout": 30,
+   "commande": 10.0
+  },
+  {
+   "date": "2026-11-15 19:55",
+   "robot": "N0.1",
+   "course": "N0.1-L2c-contraintes",
+   "vitesse": 13.91,
+   "debout": 30,
+   "commande": 10.0
+  },
+  {
+   "date": "2026-11-18 12:31",
+   "robot": "N0.1",
+   "course": "N0.1-L20c-elan",
+   "vitesse": 16.54,
+   "debout": 25,
+   "commande": 20.0
+  },
+  {
+   "date": "2026-11-18 17:06",
+   "robot": "N0.1",
+   "course": "N0.1-L21c-court-vite",
+   "vitesse": 21.86,
+   "debout": 23,
+   "commande": 25.0
+  },
+  {
+   "date": "2026-11-19 01:00",
+   "robot": "N0.1",
+   "course": "N0.1-L25b-pousser-moins-imiter",
+   "vitesse": 22.04,
+   "debout": 25,
+   "commande": 20.0
+  },
+  {
+   "date": "2026-11-19 07:09",
+   "robot": "N0.1",
+   "course": "N0.1-L30a-pied38-5c-critique",
+   "vitesse": 22.07,
+   "debout": 27,
+   "commande": 20.0
+  },
+  {
+   "date": "2026-11-19 08:10",
+   "robot": "N0.1",
+   "course": "N0.1-L31a-pied37c-rechauffe",
+   "vitesse": 22.14,
+   "debout": 28,
+   "commande": 20.0
+  },
+  {
+   "date": "2026-11-19 10:20",
+   "robot": "N0.1",
+   "course": "N0.1-L34w-temoin-sans-torse",
+   "vitesse": 24.1,
+   "debout": 20,
+   "commande": 20.0
+  },
+  {
+   "date": "2026-11-20 22:18",
+   "robot": "N0.1",
+   "course": "N0.1-L41i-bis-autre-graine",
+   "vitesse": 30.02,
+   "debout": 20,
+   "commande": 28.0
+  },
+  {
+   "date": "2026-11-21 08:44",
+   "robot": "N0.1",
+   "course": "N0.1-L42a-corrige-vecteur",
+   "vitesse": 31.63,
+   "debout": 25,
+   "commande": 28.0
+  },
+  {
+   "date": "2026-11-21 09:55",
+   "robot": "N0.1",
+   "course": "N0.1-L42b-corrige-pente-partout",
+   "vitesse": 32.7,
+   "debout": 25,
+   "commande": 28.0
+  },
+  {
+   "date": "2026-11-23 14:45",
+   "robot": "N0.1",
+   "course": "N0.1-L53-suite-150024",
+   "vitesse": 32.71,
+   "debout": 25,
+   "commande": 27.0
+  },
+  {
+   "date": "2026-11-24 21:54",
+   "robot": "N0.1",
+   "course": "N0.1-L64-chasse-150051",
+   "vitesse": 33.07,
+   "debout": 22,
+   "commande": 27.0
+  },
+  {
+   "date": "2026-11-25 05:35",
+   "robot": "N0.1",
+   "course": "N0.1-L73-avion-150109",
+   "vitesse": 33.25,
+   "debout": 26,
+   "commande": 28.0
+  },
+  {
+   "date": "2026-11-25 10:15",
+   "robot": "N0.1",
+   "course": "N0.1-L76-chasse-150150",
+   "vitesse": 34.19,
+   "debout": 26,
+   "commande": 27.0
+  },
+  {
+   "date": "2026-11-28 11:00",
+   "robot": "N0.1",
+   "course": "N0.1-R245-Z3-150202",
+   "vitesse": 48.9,
+   "debout": 30,
+   "commande": 56.0
+  },
+  {
+   "date": "2026-11-28 15:52",
+   "robot": "N0.1",
+   "course": "N0.1-R246-C2-150202",
+   "vitesse": 51.27,
+   "debout": 25,
+   "commande": 60.0
+  },
+  {
+   "date": "2026-11-28 16:48",
+   "robot": "N0.1",
+   "course": "N0.1-R246-C2-150204",
+   "vitesse": 52.2,
+   "debout": 27,
+   "commande": 50.0
+  },
+  {
+   "date": "2026-11-28 18:54",
+   "robot": "N0.1",
+   "course": "N0.1-R248-J2-256x4-150207",
+   "vitesse": 57.85,
+   "debout": 23,
+   "commande": 80.0
+  },
+  {
+   "date": "2026-11-29 00:35",
+   "robot": "N0.1",
+   "course": "N0.1-R249-K2-J3-512-256-128-150210",
+   "vitesse": 59.9,
+   "debout": 24,
+   "commande": 70.0
+  },
+  {
+   "date": "2026-11-29 02:10",
+   "robot": "N0.1",
+   "course": "N0.1-R250-M-K2J3",
+   "vitesse": 60.89,
+   "debout": 22,
+   "commande": 80.0
+  },
+  {
+   "date": "2026-11-29 03:33",
+   "robot": "N0.1",
+   "course": "N0.1-R250-D-K2J6",
+   "vitesse": 61.9,
+   "debout": 25,
+   "commande": 80.0
+  },
+  {
+   "date": "2026-11-29 05:20",
+   "robot": "N0.1",
+   "course": "N0.1-R254-D-J2",
+   "vitesse": 62.18,
+   "debout": 26,
+   "commande": 90.0
+  },
+  {
+   "date": "2026-11-29 05:21",
+   "robot": "N0.1",
+   "course": "N0.1-R254-D-K2J3",
+   "vitesse": 63.18,
+   "debout": 29,
+   "commande": 100.0
+  },
+  {
+   "date": "2026-11-29 11:49",
+   "robot": "N0.1",
+   "course": "N0.1-R260-A-R258-P-MK2J3",
+   "vitesse": 64.26,
+   "debout": 30,
+   "commande": 90.0
+  },
+  {
+   "date": "2026-11-29 11:54",
+   "robot": "N0.1",
+   "course": "N0.1-R260-A-R258-T-MK2J3",
+   "vitesse": 64.3,
+   "debout": 24,
+   "commande": 90.0
+  },
+  {
+   "date": "2026-11-29 13:20",
+   "robot": "N0.1",
+   "course": "N0.1-R262-V-P-MK2J3-258",
+   "vitesse": 64.64,
+   "debout": 27,
+   "commande": 100.0
+  },
+  {
+   "date": "2026-11-29 14:43",
+   "robot": "N0.1",
+   "course": "N0.1-R263-T-MK2J3-150261",
+   "vitesse": 65.08,
+   "debout": 30,
+   "commande": 80.0
+  },
+  {
+   "date": "2026-11-29 22:36",
+   "robot": "N0.1",
+   "course": "N0.1-R267-T-150267",
+   "vitesse": 65.35,
+   "debout": 27,
+   "commande": 90.0
+  },
+  {
+   "date": "2026-11-30 01:45",
+   "robot": "N0.8",
+   "course": "N0.8-R268-N8-T65",
+   "vitesse": 67.58,
+   "debout": 21,
+   "commande": 90.0
+  },
+  {
+   "date": "2026-11-30 03:06",
+   "robot": "N0.8",
+   "course": "N0.8-R268-N8-P64",
+   "vitesse": 68.59,
+   "debout": 27,
+   "commande": 100.0
+  },
+  {
+   "date": "2026-11-30 05:50",
+   "robot": "N0.8",
+   "course": "N0.8-R268-N8-T65-150270",
+   "vitesse": 69.28,
+   "debout": 29,
+   "commande": 90.0
+  },
+  {
+   "date": "2026-11-30 17:54",
+   "robot": "N0.8",
+   "course": "N0.8-R272-T65",
+   "vitesse": 70.43,
+   "debout": 28,
+   "commande": 100.0
+  },
+  {
+   "date": "2026-11-30 23:30",
+   "robot": "N0.8",
+   "course": "N0.8-R275-K16-P64-150281",
+   "vitesse": 70.94,
+   "debout": 28,
+   "commande": 90.0
+  }
+ ],
+ "en_attente": [
+  {
+   "date": "2026-12-01 22:54",
+   "robot": "N0.8",
+   "course": "N0.8-R276-K16a-150284",
+   "cahier": "R-276",
+   "vitesse": 71.25,
+   "debout": 27,
+   "commande": 100.0
+  }
+ ]
+}

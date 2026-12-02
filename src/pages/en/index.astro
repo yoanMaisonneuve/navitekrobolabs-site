@@ -8,6 +8,7 @@ import Base from '../../layouts/Base.astro';
 import Replay3D from '../../components/Replay3D.astro';
 import CourbeRecords from '../../components/CourbeRecords.astro';
 import labo from '../../data/labo.json';
+import derniers from '../../data/derniers-records.json';
 import chronologie from '../../../public/n01/chronologie.json';
 import '../../styles/pages.css';
 
@@ -23,11 +24,17 @@ const day = (iso: string) => {
 const r = labo.record;
 const o = labo.objectif;
 const v = labo.verdicts as { [k: string]: number };
-const runs = [
-	{ nom: 'record', titre: 'The record', detail: `${nf(r.vitesse, 1)} cm/s · ${nf(r.kmh_humain, 1)} km/h at human scale` },
-	{ nom: 'penche', titre: 'Leaning like a plane', detail: '33.3 cm/s · torso tilted forward' },
-	{ nom: 'marche', titre: 'The walk', detail: '10 cm/s · front leg landing straight' },
-];
+// The three most recent records, all robots combined (src/data/derniers-records.json, written by navitek-sim/exporter_derniers_records.py).
+const TITLES = ['The record', 'The previous one', 'The one before'];
+const runs = derniers.records.map((d, k) => ({
+	nom: d.essai,
+	titre: `${TITLES[k] ?? 'Before'}: ${d.robot} · ${day(d.date)}`,
+	detail:
+		k === 0
+			? `${nf(d.vitesse, 1)} cm/s · ${d.debout} of 30 robots standing · ${nf(d.kmh_humain, 1)} km/h at human scale`
+			: `${nf(d.vitesse, 1)} cm/s · ${d.debout} of 30 robots standing`,
+}));
+const withN08 = derniers.records.some((d) => d.robot === 'N0.8');
 const first = chronologie[0];
 const last = chronologie[chronologie.length - 1];
 ---
@@ -51,13 +58,15 @@ const last = chronologie[chronologie.length - 1];
 
 	<Replay3D essais={runs} langue="en" />
 	<p class="en-sous-scene">
-		Every step is the robot's own, from the simulation (MuJoCo, with the SG90's real torques): the median robot of thirty starts,
-		replayed as is. Nothing has been printed yet.
+		Every step is the robot's own, from the simulation (MuJoCo, with its servos' real torques): the median robot of thirty starts,
+		replayed as is.{' '}
+		{withN08 && 'N0.8 is N0.1 with hips 4.4 cm apart, a knee elastic and stronger servos (MG92B) at hips and knees. '}
+		Nothing has been printed yet.
 	</p>
 
 	<section class="p-chiffres" aria-label="The numbers">
-		<div><b>{nf(r.vitesse, 1)} cm/s</b><span>speed record, {r.debout} robots standing out of 30 ({day(r.date)})</span></div>
-		<div><b>{nf(o.vitesse)} cm/s</b><span>the goal: twice its height per second (the first one, 60 cm/s, passed on Nov. 29)</span></div>
+		<div><b>{nf(r.vitesse, 1)} cm/s</b><span>N0.1's speed record, {r.debout} robots standing out of 30 ({day(r.date)})</span></div>
+		<div><b>{nf(o.vitesse)} cm/s</b><span>the goal, raised on Dec. 1: about 2.4 times its height per second</span></div>
 		<div><b>{labo.cahiers}</b><span>lab notebooks since {day(labo.debut)}</span></div>
 		<div><b>{nf(labo.hypotheses)}</b><span>predictions written before the run, {nf(v['réfutée'] ?? 0)} of them refuted and published</span></div>
 		<div><b>{nf(labo.pas_simulation / 1e9, 1)} G</b><span>simulation steps, {nf(labo.apprentissages)} training runs</span></div>
@@ -68,10 +77,11 @@ const last = chronologie[chronologie.length - 1];
 		<p class="p-code">The race</p>
 		<h2>{r.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, and beyond` : `Toward ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
-			The goal: twice its height per second (set on November 19 at 60 cm/s; passed on the 29th, raised to 75). Each point is a record, measured on the same bench (thirty robots,
-			ten seconds, the speed held by those still standing). Scaled to its size with the Froude number, the {nf(r.vitesse, 1)}&nbsp;cm/s
-			record equals {nf(r.kmh_humain, 1)}&nbsp;km/h for a human with the same proportions; the goal, {nf(o.kmh_humain, 1)}&nbsp;km/h: a
-			walk, not yet a run.
+			The goal: 90&nbsp;cm/s, about 2.4 times its height per second (set on November 19 at 60&nbsp;cm/s; passed on the 29th and raised to
+			75; approached on November 30 by N0.8, at 70.9&nbsp;cm/s; raised to 90 on December 1). Each point is an N0.1 record, measured on the
+			same bench (thirty robots, ten seconds, the speed held by those still standing). Scaled to its size with the Froude number, N0.1's
+			{nf(r.vitesse, 1)}&nbsp;cm/s record equals {nf(r.kmh_humain, 1)}&nbsp;km/h for a human with the same proportions; the goal,
+			{nf(o.kmh_humain, 1)}&nbsp;km/h: a walk, not yet a run.
 		</p>
 		<p>
 			<strong>November 28, the plateau broken:</strong> after seven days between 28 and 34&nbsp;cm/s, 57.9&nbsp;cm/s in a single day,

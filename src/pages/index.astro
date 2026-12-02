@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import Replay3D from '../components/Replay3D.astro';
 import CourbeRecords from '../components/CourbeRecords.astro';
 import labo from '../data/labo.json';
+import derniers from '../data/derniers-records.json';
 import chronologie from '../../public/n01/chronologie.json';
 
 const nf = (x: number, d = 0) => {
@@ -25,11 +26,18 @@ const r = labo.record;
 const o = labo.objectif;
 const v = labo.verdicts as Record<string, number>;
 
-const essais = [
-	{ nom: 'record', titre: 'Le record', detail: `${nf(r.vitesse, 1)} cm/s · ${nf(r.kmh_humain, 1)} km/h à l'échelle humaine` },
-	{ nom: 'penche', titre: 'Penché comme un avion', detail: '33,3 cm/s · le tronc incliné vers l’avant' },
-	{ nom: 'marche', titre: 'La marche', detail: '10 cm/s · la jambe de devant posée tendue' },
-];
+// Les trois derniers records, tous robots confondus (Yoan, 1.12.2026 : « les trois derniers records à la place de "penché comme un
+// avion" et "la marche" »), lus de src/data/derniers-records.json (navitek-sim/exporter_derniers_records.py, jamais à la main).
+const TITRES = ['Le record', 'Le précédent', "Celui d'avant"];
+const essais = derniers.records.map((d, k) => ({
+	nom: d.essai,
+	titre: `${TITRES[k] ?? 'Avant'} : ${d.robot} · ${jour(d.date)}`,
+	detail:
+		k === 0
+			? `${nf(d.vitesse, 1)} cm/s · ${d.debout} robots sur 30 debout · ${nf(d.kmh_humain, 1)} km/h à l'échelle humaine`
+			: `${nf(d.vitesse, 1)} cm/s · ${d.debout} robots sur 30 debout`,
+}));
+const avecN08 = derniers.records.some((d) => d.robot === 'N0.8');
 ---
 
 <Base
@@ -50,13 +58,15 @@ const essais = [
 
 	<Replay3D essais={essais} />
 	<p class="a-sous-scene">
-		Chaque pas est celui du robot en simulation (MuJoCo, aux couples réels des SG90)&nbsp;: le robot du milieu de trente départs, rejoué
-		tel quel. Rien n'est encore imprimé.
+		Chaque pas est celui du robot en simulation (MuJoCo, aux couples réels de ses servos)&nbsp;: le robot du milieu de trente départs,
+		rejoué tel quel.{' '}
+		{avecN08 && 'N0.8, c’est N0.1 avec les hanches à 4,4 cm, un élastique au genou et des servos plus forts (MG92B) aux hanches et aux genoux. '}
+		Rien n'est encore imprimé.
 	</p>
 
 	<section class="a-chiffres" aria-label="Les chiffres">
-		<div><b>{nf(r.vitesse, 1)}<small> cm/s</small></b><span>le record de vitesse, {r.debout} robots debout sur 30 ({jour(r.date)})</span></div>
-		<div><b>{nf(o.vitesse)}<small> cm/s</small></b><span>l'objectif&nbsp;: deux fois sa taille par seconde (le premier, 60&nbsp;cm/s, dépassé le 29&nbsp;nov.)</span></div>
+		<div><b>{nf(r.vitesse, 1)}<small> cm/s</small></b><span>le record de N0.1, {r.debout} robots debout sur 30 ({jour(r.date)})</span></div>
+		<div><b>{nf(o.vitesse)}<small> cm/s</small></b><span>l'objectif, remonté le 1er&nbsp;déc.&nbsp;: environ 2,4 fois sa taille par seconde</span></div>
 		<div><b>{labo.cahiers}</b><span>cahiers de recherche depuis le {jour(labo.debut)}</span></div>
 		<div><b>{nf(labo.hypotheses)}</b><span>prédictions écrites avant l'essai, dont {nf(v['réfutée'] ?? 0)} réfutées et publiées</span></div>
 		<div><b>{nf(labo.pas_simulation / 1e9, 1)}<small> G</small></b><span>pas de simulation, {nf(labo.apprentissages)} apprentissages</span></div>
@@ -67,10 +77,11 @@ const essais = [
 		<p class="a-code">La course</p>
 		<h2>{r.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, et au-delà` : `Vers ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
-			Le but&nbsp;: deux fois sa taille par seconde (posé le 19 novembre à 60&nbsp;cm/s&nbsp;; dépassé le 29, remonté à 75). Chaque point est un record, mesuré au même banc (trente
-			robots, dix secondes, la vitesse tenue par ceux qui restent debout). Rapporté à sa taille par le nombre de Froude, le record de
-			{nf(r.vitesse, 1)}&nbsp;cm/s vaut {nf(r.kmh_humain, 1)}&nbsp;km/h pour un humain de mêmes proportions&nbsp;; l'objectif,
-			{nf(o.kmh_humain, 1)}&nbsp;km/h&nbsp;: une marche, pas encore une course.
+			Le but&nbsp;: 90&nbsp;cm/s, environ 2,4 fois sa taille par seconde (posé le 19 novembre à 60&nbsp;cm/s&nbsp;; dépassé le 29 et remonté
+			à 75&nbsp;; approché le 30 novembre par N0.8, à 70,9&nbsp;cm/s&nbsp;; remonté à 90 le 1er&nbsp;décembre). Chaque point est un record
+			de N0.1, mesuré au même banc (trente robots, dix secondes, la vitesse tenue par ceux qui restent debout). Rapporté à sa taille par le
+			nombre de Froude, le record de N0.1, {nf(r.vitesse, 1)}&nbsp;cm/s, vaut {nf(r.kmh_humain, 1)}&nbsp;km/h pour un humain de mêmes
+			proportions&nbsp;; l'objectif, {nf(o.kmh_humain, 1)}&nbsp;km/h&nbsp;: une marche, pas encore une course.
 		</p>
 		<p>
 			<strong>Le 28 novembre, le palier débloqué&nbsp;:</strong> après sept jours entre 28 et 34&nbsp;cm/s, 57,9&nbsp;cm/s en une
