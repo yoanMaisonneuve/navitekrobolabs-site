@@ -1,0 +1,478 @@
+---
+/**
+ * « Le bras » (le catalogue du bras du 2.12.2026 la prévoyait : « la page Bras du site, avec ses versions et ce catalogue »). Le bras de
+ * départ, B0 (le SO-ARM100 ouvert de LeRobot, simulé dans MuJoCo), ses versions, et ce qu'il a appris le 2.12.2026, exercice par exercice,
+ * échecs compris. Les faits : les verdicts des cahiers R-282 (atteindre), R-285 (suivre), R-287 (tenir), R-288 (tracer) et R-289 (le bras
+ * compilé), relus aux bancs de 30 essais (navitek-sim/resultats/rl-gpu/B0-*), et le catalogue (navitek-recherche/CATALOGUE-BRAS.md). Les
+ * films : le rendu du studio, ré-encodés pour le web (public/bras/). Le catalogue complet des exercices n'est pas ici : /exercices/#bras,
+ * dérivé du catalogue par exporter_catalogues_web.py. La lecture à voix haute : public/bras-lecture.mp3 (loops/outils/voix/lecture_haute.py).
+ */
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+
+const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
+// Un nombre reste collé à son unité (une espace insécable) : un téléphone ne coupe jamais « 0,13 » de « cm » (la règle de la page des robots).
+const fr = (s: string) =>
+	(s || '')
+		.replace(/ ([:;?!»])/g, '\u00a0$1')
+		.replace(/« /g, '«\u00a0')
+		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|%|\$|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1\u00a0');
+
+const versions = [
+	{ nom: 'B0', etat: 'simulé', cls: 'ok', titre: 'Le SO-ARM100 tel que publié', texte: 'La pince à deux doigts parallèles. C’est le bras de tout ce qui suit sur cette page.' },
+	{ nom: 'B0.1', etat: 'prévu', cls: 'attente', titre: 'Une main à trois doigts', texte: 'La main imaginée par Yoan : deux doigts face à face, le troisième à 45° de l’un d’eux.' },
+	{ nom: 'B0.2', etat: 'prévu', cls: 'attente', titre: 'L’angle du troisième doigt', texte: 'B0.1, avec l’angle du troisième doigt balayé : 30, 45, 60 et 90°.' },
+	{ nom: 'B0.3', etat: 'prévu', cls: 'attente', titre: 'Trois doigts à 120°', texte: 'Trois doigts symétriques, la prise de l’OpenHand de l’université Yale ou de la main Robotiq.' },
+	{ nom: 'B0.4', etat: 'prévu', cls: 'attente', titre: 'Des moteurs sans balais', texte: 'B0, avec des moteurs sans balais et un réducteur aux trois articulations qui portent : ce que ça change au couple, à la poussée et à l’inertie.' },
+];
+
+const exercices = [
+	{
+		n: 1,
+		nom: 'Atteindre un point',
+		etat: 'appris',
+		cls: 'ok',
+		cahier: 'R-282',
+		regle: 'Réussi : la pince arrive à moins de 1 cm de la cible en moins de 2 secondes, et y reste. Trente cibles tirées au hasard.',
+		chiffres: [
+			['30 sur 30', 'cibles atteintes à moins de 1 cm'],
+			['0,13 cm', 'erreur finale médiane à la répétition (0,21 cm au premier apprentissage)'],
+			['0,78 s', 'pour arriver à 1 cm ; la référence seule : 1 s'],
+			['23 sur 30', 'depuis des départs au hasard, jamais vus'],
+		],
+		texte: [
+			'Appris en 40 millions de pas, environ 6 minutes de carte graphique. Rejouée seule, sans regarder, la référence fait déjà 0,39 cm d’erreur ; l’apprentissage la rend deux fois plus précise et plus rapide. Répété à une autre graine : encore 30 sur 30.',
+			'Sa limite : depuis des départs tirés au hasard, et non la pose de repos qu’il connaît, il en réussit 23 sur 30. Nous avions prédit au moins 24. Sa répétition en réussit 29, comme la référence seule : le départ qui leur échappe est un point d’où le calcul de cinématique inverse lui-même finit à 2,9 cm.',
+		],
+		films: [
+			{ src: 'atteindre-pire', titre: 'Le pire des 30 essais', texte: 'La répétition à une autre graine, essai 20 : la pince finit à 0,32 cm de la cible ; le meilleur essai : 0,05 cm. Deux secondes de simulation.' },
+		],
+	},
+	{
+		n: 2,
+		nom: 'Suivre une cible qui bouge',
+		etat: 'appris',
+		cls: 'ok',
+		cahier: 'R-285',
+		regle: 'Réussi : l’écart moyen entre la pince et la cible, de 1,5 à 5 secondes, reste sous 1 cm. La cible parcourt un cercle ou un huit, un tour en 3 à 6 secondes.',
+		chiffres: [
+			['30 sur 30', 'cercles et huit, sous 1 cm d’écart moyen'],
+			['0,21 cm', 'écart moyen médian (cercles 0,23 ; huit 0,18)'],
+			['0,80 cm', 'la référence seule, qui en réussit 27 sur 30'],
+			['0,62 cm', 'la politique d’« atteindre », sans rien apprendre de plus'],
+		],
+		texte: [
+			'Appris en 60 millions de pas (environ 11 minutes de carte), en reprenant la politique d’« atteindre ». Le bras appris est près de quatre fois plus précis que la référence rejouée seule.',
+			'Mais l’exercice d’avant avait déjà presque tout fait : la politique d’« atteindre », sans rien apprendre de plus, réussissait déjà 30 sur 30, à 0,62 cm. L’apprentissage l’a affinée, il ne l’a pas inventée. Notre hypothèse de départ pour cet affinage : un servo de position suit sa consigne avec un retard de l’ordre de 0,1 seconde, que la politique peut compenser en avançant la consigne.',
+		],
+		films: [
+			{ src: 'suivre-pire', titre: 'Le pire des 30 essais', texte: 'La cible parcourt sa forme en 5 secondes ; au pire des 30 essais, l’écart moyen de la pince est de 0,35 cm.' },
+		],
+	},
+	{
+		n: 3,
+		nom: 'Tenir une pose malgré une poussée',
+		etat: 'pas encore appris',
+		cls: 'non',
+		cahier: 'R-287',
+		regle: 'Réussi : après une poussée de 20 à 50 newtons pendant 0,1 à 0,25 seconde (sur l’avant-bras, le poignet ou la mâchoire), la pince revient à moins de 1 cm de sa pose en moins d’une seconde.',
+		chiffres: [
+			['12 sur 30', 'la politique apprise (60 millions de pas)'],
+			['2 sur 30', 'sa reprise, avec une paie corrigée'],
+			['30 sur 30', 'les servos seuls, sans aucune politique'],
+			['0,33 s', 'retour médian des servos seuls ; la politique : 1,48 s'],
+		],
+		texte: [
+			'C’est le seul exercice raté du jour. Notre prédiction, écrite avant : la politique en réussit au moins 28 sur 30. Elle était fausse : 12, puis 2 à la reprise. Aux poussées plus dures encore, de 50 à 80 newtons, jamais vues : 4 sur 30 pour la politique, 28 pour les servos seuls.',
+			'La tenue existe déjà dans le matériel : les servos, sans rien apprendre, ramènent chaque articulation à sa valeur d’avant. La politique, elle, a appris à déplacer sa consigne, et finit dans une autre posture. Arrêté par notre règle des deux échecs : au deuxième, on s’arrête et on change d’approche. La suite : le bras apprendra des corrections autour de sa référence (une action nulle égale les servos seuls, qui tiennent), pas une commande qui remplace la leur.',
+		],
+		films: [
+			{ src: 'tenir-pire', titre: 'La politique apprise, au pire de ses 30 essais', texte: 'La poussée écarte la pince de 52,6 cm ; à la fin des 3,5 secondes, elle est encore à 18,96 cm de sa pose.' },
+			{ src: 'tenir-servos-seuls-pire', titre: 'Les servos seuls, au pire de leurs 30 essais', texte: 'Sans aucune politique : la référence rejouée sans regarder. Même ici, la pince revient à moins de 1 cm de sa pose, en moins d’une seconde.' },
+		],
+	},
+	{
+		n: 4,
+		nom: 'Tracer un carré, une lettre',
+		etat: 'appris',
+		cls: 'ok',
+		cahier: 'R-288',
+		regle: 'Réussi : un stylo virtuel, au bout de la pince, reste à moins de 5 mm du tracé (écart moyen sur 6 secondes) et ne passe jamais sous la table. Un carré de 6 à 12 cm ou l’une des lettres N, Z, M, W, V, L, d’un seul trait, sur une feuille à 5 mm au-dessus de la table.',
+		chiffres: [
+			['30 sur 30', 'tracés sous 5 mm, aucun sous la table'],
+			['3,3 mm', 'écart moyen médian (carrés 3,4 ; lettres 3,1)'],
+			['2,4 mm', 'la politique de « suivre », avant tout apprentissage du tracé'],
+			['2 sur 30', 'la référence seule (6,4 mm)'],
+		],
+		texte: [
+			'Appris en 80 millions de pas (environ 19 minutes). Le point le plus bas du stylo est resté à 4 mm de la table.',
+			'Pour être honnête : la politique de « suivre » faisait déjà 30 sur 30, à 2,4 mm, avant tout apprentissage du tracé, et l’apprentissage l’a rendue moins précise (3,3 mm). Le transfert valait mieux que l’apprentissage. La référence rejouée seule échoue : 2 sur 30, et le stylo plonge sous la table une fois sur trente. Leçon : mesurer d’abord ce que sait faire, sans rien apprendre, un modèle déjà appris.',
+		],
+		films: [
+			{ src: 'tracer-carre', titre: 'Un carré de 10 cm', texte: 'Une démonstration du banc, pas le pire essai : le carré de 10 cm, tracé en 6 secondes, à 0,33 cm d’écart moyen.' },
+			{ src: 'tracer-n', titre: 'La lettre N', texte: 'L’autre démonstration du banc : un N de 8 cm, d’un seul trait, à 0,27 cm d’écart moyen.' },
+		],
+	},
+	{
+		n: 0,
+		nom: 'Un seul réseau pour les quatre',
+		etat: 'échec, deux fois',
+		cls: 'non',
+		cahier: 'R-289',
+		regle: 'La question : un seul réseau, à qui l’on dit en entrée quel exercice faire, refait-il atteindre, suivre, tenir et tracer sans en oublier ?',
+		chiffres: [
+			['1, 0, 2, 0', 'sur 30 : atteindre, suivre, tenir, tracer'],
+			['2, 0, 0', 'sans « tenir » : atteindre, suivre, tracer'],
+			['15, 19, 4', 'la mère avant, aux trois premiers (leurs spécialistes : 30, 30, 12)'],
+		],
+		texte: [
+			'Le premier essai (100 millions de pas, les quatre exercices mélangés) est parti de la dernière spécialiste, celle du tracé. Elle avait déjà oublié les exercices d’avant. Le réseau compilé s’effondre ; refait sans « tenir », il s’effondre aussi.',
+			'Nous n’avons pas isolé toute la cause : les deux courses déclinent dès le début, et nous soupçonnons, sans preuve, le critique (le réseau qui juge les situations) adapté aux nouvelles entrées, et des avantages normalisés d’un exercice à l’autre. Arrêté par la règle des deux échecs. La suite : la distillation, un réseau qui apprend en imitant les actions de chaque spécialiste, puis un court apprentissage par renforcement qui répète tous les exercices. On ne repart plus d’une mère qui a déjà oublié.',
+		],
+		films: [],
+	},
+];
+---
+
+<Base
+	title="Le bras — Navitek Robolabs"
+	description="Le bras de Navitek, simulé : le SO-ARM100 ouvert de LeRobot apprend, un exercice à la fois, à atteindre un point, suivre une cible et tracer ; ce qu’il rate (tenir sa pose), ses versions prévues, les films."
+	current="bras"
+>
+	<header class="p-tete">
+		<p class="p-sur">Le bras · simulé seulement · 2 décembre 2026</p>
+		<h1 class="p-titre">Le bras, un exercice à la fois</h1>
+		<p class="p-chapeau">
+			Après les jambes, un bras. Il n’existe <strong>qu’en simulation</strong>&nbsp;: rien n’est monté, rien n’est acheté. Le 2&nbsp;décembre,
+			en une centaine de minutes de carte graphique, il a appris à atteindre un point, à suivre une cible qui bouge et à tracer un
+			carré. Il n’a pas appris à tenir sa pose quand on le pousse, et nous n’avons pas réussi à réunir ses gestes dans un seul
+			modèle. Voici ce qu’il est, ce qu’il sait, ce qu’il rate.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">environ 7 min</span>
+		<audio id="lh-audio" src="/bras-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<section class="p-section">
+		<p class="p-code">Le point de départ</p>
+		<h2>Un bras ouvert, qui n’existe qu’en simulation</h2>
+		<p>
+			Le bras de départ, que nous appelons <strong>B0</strong>, est le SO-ARM100&nbsp;: le bras ouvert du projet LeRobot, de Hugging Face,
+			décrit pour le simulateur MuJoCo. Six articulations, dont la pince, des servos à bus Feetech, des pièces qu’on imprime, des plans
+			publiés. Nous ne l’avons ni monté ni acheté&nbsp;: tout ce qui suit se passe en simulation.
+		</p>
+		<p>
+			Avant le 2&nbsp;décembre, nos bras simulés (ceux du sprint de mai) n’avaient réussi qu’une seule chose&nbsp;: atteindre un point, à
+			6,7&nbsp;cm près au mieux, aussi bien qu’un simple calcul de cinématique inverse. Aucune politique apprise, aucun jeu de données,
+			aucune prise.
+		</p>
+		<p>La méthode, tranchée par Yoan le 1<sup>er</sup>&nbsp;décembre, est celle du robot qui marche, en trois temps&nbsp;:</p>
+		<ol class="p-etapes">
+			<li>
+				<strong>Le mouvement de référence, dessiné d’abord.</strong> La trajectoire de la pince est tracée (des points clés, reliés en
+				douceur), et la cinématique inverse en tire l’angle de chaque articulation.
+			</li>
+			<li>
+				<strong>L’apprentissage ensuite.</strong> Des milliers de bras simulés à la fois, payés pour imiter la référence et pour réussir
+				la tâche. Chaque exercice repart de l’exercice d’avant, et il est jugé sur 30 essais tirés au hasard, comme le banc de la marche.
+			</li>
+			<li>
+				<strong>Les apprentissages compilés dans un seul modèle.</strong> Un seul réseau, à qui l’on dit en entrée quel exercice faire.
+				C’est l’étape qui a échoué le 2&nbsp;décembre (la dernière carte, plus bas).
+			</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Les versions du bras</p>
+		<h2>B0 et ses variantes</h2>
+		<p>
+			Comme pour le robot (N0.1 à N0.8), chaque version change une seule chose. <strong>Seul B0 existe, en simulation</strong>&nbsp;; les
+			autres sont prévues. Les mains (B0.1 à B0.3) se départageront sur la deuxième famille d’exercices, prendre et poser&nbsp;; les moteurs (B0.4),
+			sur la première (atteindre, suivre, tenir, tracer) et sur la troisième (agencer).
+		</p>
+		<div class="br-versions">
+			{
+				versions.map((v) => (
+					<article class="p-carte br-carte br-version">
+						<p class="br-tete">
+							<span class="br-nom">{v.nom}</span>
+							<span class={`puce ${v.cls}`}>{v.etat}</span>
+						</p>
+						<h3 class="br-titre">{v.titre}</h3>
+						<p>{fr(v.texte)}</p>
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Ce que B0 a appris le 2 décembre 2026</p>
+		<h2>Trois exercices appris, un raté, un modèle compilé qui s’effondre</h2>
+		<p>
+			Chaque exercice est jugé sur 30 essais tirés au hasard, selon une règle écrite avant l’apprentissage&nbsp;; nos prédictions aussi
+			sont écrites avant, le verdict après. Les quatre premiers exercices sont ceux de la première famille du catalogue (atteindre et
+			suivre, sans objet à prendre). Voici ce qui s’est passé, échecs compris.
+		</p>
+		<div class="br-exercices">
+			{
+				exercices.map((e) => (
+					<article class="p-carte br-carte br-ex" id={e.n ? `exercice-${e.n}` : 'compile'}>
+						<p class="br-tete">
+							<span class="br-nom">{e.n ? `Exercice ${e.n}` : 'Le bras compilé'}</span>
+							<span class={`puce ${e.cls}`}>{e.etat}</span>
+						</p>
+						<h3 class="br-titre">{e.nom}</h3>
+						<p class="br-regle">{fr(e.regle)}</p>
+						<div class="br-chiffres">
+							{e.chiffres.map(([a, b]) => (
+								<div>
+									<strong>{fr(a)}</strong>
+									<span>{fr(b)}</span>
+								</div>
+							))}
+						</div>
+						{e.texte.map((t) => (
+							<p>{fr(t)}</p>
+						))}
+						{e.films.length > 0 && (
+							<div class="br-films">
+								{e.films.map((f) => (
+									<figure class="p-film">
+										<video
+											src={`/bras/${f.src}.mp4`}
+											poster={`/bras/${f.src}.jpg`}
+											controls
+											playsinline
+											muted
+											loop
+											preload="none"
+											aria-label={`${f.titre} : ${e.nom}, le bras B0 en simulation`}
+										/>
+										<figcaption>
+											<b>{f.titre}</b>
+											<span>{fr(f.texte)}</span>
+										</figcaption>
+									</figure>
+								))}
+							</div>
+						)}
+						<p class="p-ref">
+							le cahier : <a href={RECHERCHE + e.cahier}>{e.cahier}</a>
+						</p>
+					</article>
+				))
+			}
+		</div>
+		<p class="p-note">
+			Les huit apprentissages du jour, de 40 à 100 millions de pas chacun, ont pris 104&nbsp;minutes d’une carte graphique de bureau (une
+			RTX&nbsp;3060&nbsp;Ti), de 5,6 à 19,5 minutes chacun. Les films sont rendus au studio à partir des positions enregistrées en simulation&nbsp;; ceux
+			marqués «&nbsp;le pire&nbsp;» montrent le plus mauvais des 30 essais du banc, jamais le meilleur seul.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">La suite</p>
+		<h2>Ce qui vient</h2>
+		<ol class="p-etapes">
+			<li><strong>Tenir sa pose, repris.</strong> Avec des corrections apprises autour de la référence, au lieu d’une commande qui remplace celle des servos.</li>
+			<li><strong>Le bras compilé, refait par distillation.</strong> Un seul réseau qui imite les spécialistes, puis un court apprentissage par renforcement.</li>
+			<li><strong>Prendre et poser.</strong> La deuxième famille du catalogue&nbsp;: un cube, un cylindre, une sphère, un objet plat, poser avec précision. C’est là que les mains B0.1 à B0.3 se départageront.</li>
+		</ol>
+		<p>
+			Les dix-neuf exercices du catalogue, en cinq familles, du plus simple au plus dur, avec la référence à dessiner et la réussite
+			mesurée de chacun, sont dans <a href="/exercices/#bras">la page des exercices</a>. À chaque étape réussie du modèle compilé, nous
+			publierons les poids, le réseau en ONNX, la scène MuJoCo, les références et les bancs.
+		</p>
+		<div class="p-boutons">
+			<a href="/exercices/#bras" class="p-bouton">Les exercices du bras</a>
+			<a href="/code" class="p-bouton second">Le code et les données</a>
+			<a href="/robots" class="p-bouton second">Nos robots</a>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Les cahiers de recherche</p>
+		<ul class="br-sources">
+			<li><a href={RECHERCHE + 'R-282'} rel="noopener">R-282</a> · atteindre un point, et sa répétition à une autre graine</li>
+			<li><a href={RECHERCHE + 'R-285'} rel="noopener">R-285</a> · suivre une cible qui bouge</li>
+			<li><a href={RECHERCHE + 'R-287'} rel="noopener">R-287</a> · tenir une pose malgré une poussée</li>
+			<li><a href={RECHERCHE + 'R-288'} rel="noopener">R-288</a> · tracer un carré et des lettres</li>
+			<li><a href={RECHERCHE + 'R-289'} rel="noopener">R-289</a> · un seul réseau pour les quatre exercices</li>
+		</ul>
+		<p class="p-note">
+			Cette page est écrite à la main, d’après les verdicts de ces cahiers et les bancs de 30 essais. La liste des exercices, elle, est
+			lue dans le catalogue du bras à chaque export&nbsp;: elle suit le travail.
+		</p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Reprendre la lecture';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.br-versions {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+		gap: 1rem;
+		margin-top: 1.2rem;
+	}
+	.br-exercices {
+		display: grid;
+		gap: 1.4rem;
+		margin-top: 1.4rem;
+	}
+	.br-carte {
+		gap: 0.7rem;
+	}
+	.br-carte p {
+		margin: 0;
+	}
+	.br-tete {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3rem 0.7rem;
+	}
+	.br-nom {
+		font: 700 1.3rem var(--serif);
+		color: var(--c-accent);
+	}
+	.br-tete .puce {
+		font-size: 0.72rem;
+	}
+	.br-titre {
+		margin: 0;
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.2rem;
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+	.br-regle {
+		font-size: 0.93rem;
+		color: var(--c-muted);
+	}
+	.br-chiffres {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(8.2rem, 1fr));
+		gap: 0.7rem 1rem;
+		margin: 0.2rem 0;
+	}
+	.br-chiffres div {
+		border-top: 2px solid var(--c-accent-bright);
+		padding-top: 0.45rem;
+		min-width: 0;
+	}
+	.br-chiffres strong {
+		display: block;
+		font-family: var(--serif);
+		font-size: 1.3rem;
+		font-weight: 600;
+		line-height: 1.15;
+		font-variant-numeric: tabular-nums;
+	}
+	.br-chiffres span {
+		display: block;
+		font-size: 0.82rem;
+		line-height: 1.4;
+		color: var(--c-muted);
+		margin-top: 0.2rem;
+	}
+	.br-films {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		gap: 1rem;
+		margin-top: 0.3rem;
+	}
+	.br-carte .p-ref a {
+		color: var(--c-accent);
+		text-decoration: none;
+		border-bottom: 1px solid currentColor;
+	}
+	.br-sources a {
+		color: var(--c-accent);
+		text-decoration: none;
+		border-bottom: 1px dotted currentColor;
+	}
+	.p-section > ol + p {
+		margin-top: 1.2rem;
+	}
+	.br-sources {
+		margin: 0 0 1rem;
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.35rem;
+		overflow-wrap: anywhere;
+	}
+</style>

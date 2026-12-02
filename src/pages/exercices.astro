@@ -1,0 +1,698 @@
+---
+/**
+ * « Les exercices » : un seul catalogue, en deux parties, le robot qui marche et le bras (le catalogue du bras du 2.12.2026 : « un seul
+ * catalogue en deux parties », comme la page ymiaconseil.com/navitek/tests/). Rien n'est tenu à la main ici : tout est lu dans
+ * src/data/catalogues.json, que écrit navitek-recherche/exporter_catalogues_web.py (à relancer après chaque verdict) à partir de
+ * EXERCICES.md (la liste complète des exercices essayés), de construire_annexes.py (les tests classés par catégorie et par bénéfice) et de
+ * CATALOGUE-BRAS.md (les versions et les exercices du bras, avec le statut de ceux qui sont essayés). La lecture à voix haute :
+ * public/exercices-lecture.mp3 (loops/outils/voix/lecture_haute.py), un résumé de la page.
+ */
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+import cat from '../data/catalogues.json';
+
+const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
+const T = cat.marche.tests;
+const E = cat.marche.exercices;
+const B = cat.bras;
+
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const [jE, mE, aE] = E.etabli.split('.').map(Number);
+const dateEtabli = `${jE === 1 ? '1er' : jE} ${MOIS[mE - 1]} ${aE}`;
+
+// Un nombre reste collé à son unité (une espace insécable) : un téléphone ne coupe jamais « 0,13 » de « cm » (la règle de la page des robots).
+const fr = (s: string) =>
+	(s || '')
+		.replace(/ ([:;?!»])/g, '\u00a0$1')
+		.replace(/« /g, '«\u00a0')
+		.replace(/([A-Za-zÀ-ÿ0-9])'(?=[A-Za-zÀ-ÿ])/g, '$1’')
+		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|%|\$|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1\u00a0');
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Le texte d'une source (un peu de markdown : le gras, le code) en HTML sûr, chaque numéro de cahier (R-163) devenu un lien.
+const riche = (s: string) =>
+	esc(fr(s))
+		.replace(/`([^`]+)`/g, '<code>$1</code>')
+		.replace(/\b(SO-(?:ARM)?\d+)\b/g, '<span class="nb">$1</span>')
+		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+		.replace(/\b(R-\d{3})\b/g, (_m, r) => `<a href="${RECHERCHE}${r}">${r}</a>`);
+
+// le statut d'un exercice du bras : la classe de sa pastille et son mot
+const statutBras = (s: string) => (s === 'appris' ? { cls: 'ok', mot: 'appris' } : s === 'pas appris' ? { cls: 'non', mot: 'pas encore appris' } : { cls: 'non', mot: s });
+const categories = Object.values(T.categories) as string[];
+const nomCat = (k: string) => (T.categories as Record<string, string>)[k];
+// un cahier (R-163) est un lien ; les autres références (E99 : une erreur du registre) restent du texte
+const estCahier = (c: string) => /^R-\d+$/.test(c);
+---
+
+<Base
+	title="Les exercices — Navitek Robolabs"
+	description={`Les deux catalogues d’exercices de Navitek : ${T.n} tests classés par bénéfice et ${E.n} exercices essayés par le robot qui marche, puis les ${B.n} exercices du bras, du plus simple au plus dur, dont ${B.n_essayes} déjà essayés.`}
+	current="exercices"
+>
+	<header class="p-tete">
+		<p class="p-sur">Les exercices · deux catalogues · 2 décembre 2026</p>
+		<h1 class="p-titre">Les exercices&nbsp;: ce qu’on apprend aux robots, et comment on le juge</h1>
+		<p class="p-chapeau">
+			Un exercice, chez nous, est un geste qu’un robot simulé doit apprendre, avec la façon de le juger. Voici les deux catalogues&nbsp;:
+			celui du <strong>robot qui marche</strong> ({T.n}&nbsp;tests classés par bénéfice, {E.n}&nbsp;exercices essayés) et celui du <strong>bras</strong>
+			({B.n}&nbsp;exercices en {B.familles.length}&nbsp;familles, dont {B.n_essayes}&nbsp;déjà essayés). Tout est simulé&nbsp;: rien n’est imprimé,
+			rien n’est monté. Classés pour qu’un autre chercheur, ou une IA, reprenne d’abord ce qui vaut le plus.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">environ 4 min</span>
+		<audio id="lh-audio" src="/exercices-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<div class="p-grille ex-parties">
+		<a class="p-carte" href="#marche">
+			<span class="p-code">Première partie</span>
+			<b>Le robot qui marche</b>
+			<span>{T.n} tests classés par bénéfice, {E.n} exercices essayés, de la marche à la danse.</span>
+		</a>
+		<a class="p-carte" href="#bras">
+			<span class="p-code">Deuxième partie</span>
+			<b>Le bras</b>
+			<span>{B.n} exercices en {B.familles.length} familles, du plus simple au plus dur&nbsp;; {B.n_essayes} déjà essayés. Une ébauche.</span>
+		</a>
+	</div>
+
+	<section class="p-section" id="marche">
+		<p class="p-code">Première partie</p>
+		<h2>Le robot qui marche</h2>
+		<p>
+			Deux listes. Le <strong>classement</strong> garde les {T.n}&nbsp;tests qui nous ont donné les données les plus utiles, chacun noté&nbsp;; la
+			<strong>liste complète</strong> recense les {E.n}&nbsp;exercices essayés sur nos cinq robots (N0, N0.1, N1, N2, N3), établie le {dateEtabli}.
+		</p>
+
+		<h3>Le classement&nbsp;: {T.n}&nbsp;tests, par bénéfice</h3>
+		<p>Le bénéfice est noté sur {T.bareme.total}, la somme de trois notes, chacune justifiée par ses cahiers&nbsp;:</p>
+		<ul class="ex-bareme">
+			<li><strong>Ce qu’il a changé dans la méthode</strong> (sur {T.bareme.methode})&nbsp;: une découverte, une erreur attrapée, une décision prise grâce à lui.</li>
+			<li><strong>Ce qu’il apprend à N0.1, pour la marche</strong> (sur {T.bareme.n01})&nbsp;: le geste ou la donnée sert-il le robot qu’on imprime&nbsp;?</li>
+			<li><strong>Ce qu’un autre peut en refaire</strong> (sur {T.bareme.refaire})&nbsp;: un protocole écrit, un chiffre net, une commande.</li>
+		</ul>
+		<p class="p-note">
+			Les notes sont notre jugement, pas une mesure&nbsp;: elles disent pourquoi, et les cahiers permettent de vérifier. Les catégories&nbsp;:
+			{categories.join(' · ')}.
+		</p>
+		<div class="ex-tests">
+			{
+				T.liste.map((t) => (
+					<details class="ex-test" id={`test-${t.rang}`}>
+						<summary>
+							<span class="ex-rang">{t.rang}</span>
+							<span class="ex-nom">{fr(t.nom)}</span>
+							<span class="ex-meta">
+								<span class="ex-note">
+									<span class="ex-barre" style={`width:${t.benefice * 7}px`} aria-hidden="true" />
+									bénéfice {t.benefice}/{T.bareme.total}
+								</span>
+								<span>{nomCat(t.categorie)}</span>
+								<span>{t.robots}</span>
+							</span>
+						</summary>
+						<div class="ex-corps">
+							<p>
+								<strong>Ce qu’il mesure.</strong> {fr(t.mesure)}
+							</p>
+							<p>
+								<strong>Ce qu’il a donné.</strong> {fr(t.donne)}
+							</p>
+							<p class="ex-notes">
+								méthode {t.methode}/{T.bareme.methode} · pour N0.1 {t.n01}/{T.bareme.n01} · à refaire {t.refaire}/{T.bareme.refaire}
+							</p>
+							<p class="ex-refs">
+								Cahiers&nbsp;:{' '}
+								{t.cahiers.map((c, i) => (
+									<>
+										{i > 0 && ', '}
+										{estCahier(c) ? <a href={RECHERCHE + c}>{c}</a> : c}
+									</>
+								))}
+								{t.commande && (
+									<>
+										{' '}
+										· refaire&nbsp;: <code>{t.commande}</code>
+									</>
+								)}
+								{t.film && (
+									<>
+										{' '}
+										· <a href={t.film}>le film</a>
+									</>
+								)}
+							</p>
+						</div>
+					</details>
+				))
+			}
+		</div>
+
+		<h3>Tous les exercices essayés&nbsp;: {E.n}</h3>
+		<p>
+			La liste complète, sur nos cinq robots, établie le {dateEtabli} à partir des cahiers&nbsp;: le meilleur résultat, ce qui a marché ou
+			raté, et l’état sur N0.1 <strong>à cette date</strong> («&nbsp;aujourd’hui&nbsp;», dans la dernière colonne, veut dire le {dateEtabli}). Ce
+			qui s’est fait depuis (l’escalier, la photo d’un pas humain, le drop box, le pivot, la référence refaite) est dans le classement
+			plus haut.
+		</p>
+		<p class="ex-legende ex-riche" set:html={riche(E.legende)} />
+		{
+			E.categories.map((c) => (
+				<details class="ex-cat">
+					<summary>
+						<span>{c.nom}</span>
+						<small>
+							{c.n} exercice{c.n > 1 ? 's' : ''}
+						</small>
+					</summary>
+					<div class="ex-tab ex-large">
+						<table>
+							<thead>
+								<tr>
+									{E.colonnes.map((h) => (
+										<th scope="col">{h}</th>
+									))}
+								</tr>
+							</thead>
+							<tbody>
+								{c.lignes.map((l) => (
+									<tr>
+										<th scope="row" class="ex-riche" set:html={riche(l.exercice)} />
+										<td class="ex-riche" data-label={E.colonnes[1]} set:html={riche(l.cahiers)} />
+										<td class="ex-riche" data-label={E.colonnes[2]} set:html={riche(l.meilleur)} />
+										<td class="ex-riche" data-label={E.colonnes[3]} set:html={riche(l.bilan)} />
+										<td data-label={E.colonnes[4]}>
+											<span class={`puce ${l.classe}`}>{l.statut}</span>
+											{l.detail && <span class="ex-riche ex-detail" set:html={' ' + riche(l.detail)} />}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				</details>
+			))
+		}
+		<div class="p-note">
+			<strong>À lire avec le tableau.</strong>
+			<ul class="ex-alire">
+				{E.a_lire.map((x) => <li class="ex-riche" set:html={riche(x)} />)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="p-section" id="bras">
+		<p class="p-code">Deuxième partie</p>
+		<h2>Le bras <span class="puce attente">ébauche</span></h2>
+		<p>
+			Le plan des exercices du bras, écrit avant tout apprentissage&nbsp;; {B.n_essayes}&nbsp;sont déjà essayés (le 2&nbsp;décembre), les autres sont le
+			plan. La même méthode que pour la marche&nbsp;: le mouvement de référence dessiné d’abord, l’apprentissage ensuite, les
+			apprentissages compilés dans un seul modèle. Le bras, ses versions, ses films et ses échecs&nbsp;: <a href="/bras/">la page Le bras</a>.
+		</p>
+
+		<h3>Ce qui existait, et le point de départ</h3>
+		{B.existant.map((p) => <p class="ex-riche" set:html={riche(p)} />)}
+
+		<h3>Les versions du bras</h3>
+		<div class="ex-tab ex-petit">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Version</th>
+						<th scope="col">Ce que c’est</th>
+						<th scope="col">Ce qui change</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						B.versions.map((v) => (
+							<tr>
+								<th scope="row">{v.nom}</th>
+								<td data-label="Ce que c’est">{fr(v.version)}</td>
+								<td data-label="Ce qui change">{fr(v.change)}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+
+		<h3>Les {B.n}&nbsp;exercices, par famille</h3>
+		{B.intro.map((p) => <p class="ex-riche" set:html={riche(p)} />)}
+		{
+			B.familles.map((f) => (
+				<div class="ex-famille">
+					<h4>
+						{f.numero}. {fr(f.titre)}
+					</h4>
+					{f.texte && <p class="ex-riche" set:html={riche(f.texte.charAt(0).toUpperCase() + f.texte.slice(1))} />}
+					{f.exercices.length > 0 && (
+						<ol class="ex-liste" start={f.exercices[0].n}>
+							{f.exercices.map((e) => (
+								<li>
+									<div class="ex-ligne">
+										<strong>{fr(e.nom)}</strong>
+										{e.etat && <span class={`puce ${statutBras(e.etat.statut).cls}`}>{statutBras(e.etat.statut).mot}</span>}
+									</div>
+									{e.detail && <p class="ex-detail">{fr(e.detail)}</p>}
+									{e.etat && (
+										<p class="ex-resultat">
+											<span class="ex-riche" set:html={riche(e.etat.resume)} /> · le cahier&nbsp;: <a href={RECHERCHE + e.etat.cahier}>{e.etat.cahier}</a>
+										</p>
+									)}
+								</li>
+							))}
+						</ol>
+					)}
+				</div>
+			))
+		}
+
+		<h3>L’ordre et la compilation</h3>
+		{B.ordre.map((p) => <p class="ex-riche" set:html={riche(p)} />)}
+
+		<div class="p-boutons">
+			<a href="/bras/" class="p-bouton">Le bras, ses films</a>
+			<a href="/code" class="p-bouton second">Le code et les données</a>
+			<a href="/robots" class="p-bouton second">Nos robots</a>
+			<a href="/journal" class="p-bouton second">Le journal</a>
+		</div>
+		<p class="p-note">
+			Cette page n’est pas écrite à la main&nbsp;: elle est lue, à chaque export, dans le classement des tests, dans la liste des exercices
+			du robot qui marche (établie le {dateEtabli}) et dans le catalogue du bras. Quand un exercice est refait ou qu’un verdict tombe,
+			la page suit.
+		</p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Reprendre la lecture';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.ex-parties {
+		margin: 0 0 1rem;
+	}
+	/* le saut vers une partie : le menu collant ne cache pas son titre */
+	.p-section[id] {
+		scroll-margin-top: 7rem;
+	}
+	.p-section h3 {
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+		line-height: 1.2;
+		margin: 2.4rem 0 0.8rem;
+		text-wrap: balance;
+	}
+	.p-section h4 {
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.12rem;
+		line-height: 1.25;
+		margin: 1.8rem 0 0.5rem;
+	}
+	.ex-bareme {
+		margin: 0 0 1rem;
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.4rem;
+	}
+	/* les liens et le code des textes lus dans les sources (set:html : hors de la portée de ces styles, d'où :global) */
+	.ex-riche :global(a),
+	.ex-refs a,
+	.ex-resultat a {
+		color: var(--c-accent);
+		text-decoration: none;
+		border-bottom: 1px dotted currentColor;
+	}
+	.ex-riche :global(code),
+	.ex-refs code,
+	.p-section > p :global(code) {
+		font-family: var(--mono);
+		font-size: 0.84em;
+		overflow-wrap: anywhere;
+	}
+	.ex-riche :global(strong) {
+		font-weight: 600;
+	}
+	.ex-riche :global(a),
+	.ex-riche :global(.nb),
+	.ex-refs a,
+	.ex-resultat a {
+		white-space: nowrap;
+	}
+	.ex-legende {
+		font-size: 0.93rem;
+		color: var(--c-muted);
+	}
+	/* le classement : un test par ligne repliée, ses détails dessous */
+	.ex-tests {
+		display: grid;
+		gap: 0.5rem;
+		margin: 1.1rem 0 0;
+	}
+	.ex-test {
+		border: 1px solid var(--c-card-border);
+		background: var(--c-card);
+		border-radius: 12px;
+		min-width: 0;
+	}
+	.ex-test > summary {
+		list-style: none;
+		cursor: pointer;
+		display: grid;
+		grid-template-columns: 1.7rem minmax(0, 1fr) 0.9rem;
+		gap: 0.15rem 0.6rem;
+		align-items: baseline;
+		padding: 0.7rem 0.9rem;
+	}
+	.ex-test > summary::-webkit-details-marker {
+		display: none;
+	}
+	.ex-test > summary::after {
+		content: '+';
+		grid-column: 3;
+		grid-row: 1;
+		font-family: var(--mono);
+		color: var(--c-accent);
+	}
+	.ex-test[open] > summary::after {
+		content: '−';
+	}
+	.ex-rang {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		color: var(--c-accent);
+	}
+	.ex-nom {
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.06rem;
+		line-height: 1.3;
+	}
+	.ex-meta {
+		grid-column: 2 / 4;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.2rem 0.9rem;
+		font-size: 0.8rem;
+		line-height: 1.4;
+		color: var(--c-muted);
+	}
+	.ex-note {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-family: var(--mono);
+		font-size: 0.76rem;
+		color: var(--c-ink);
+		white-space: nowrap;
+	}
+	.ex-barre {
+		display: inline-block;
+		height: 7px;
+		border-radius: 4px;
+		background: var(--c-accent-bright);
+	}
+	.ex-corps {
+		padding: 0 0.9rem 0.9rem 3.2rem;
+		display: grid;
+		gap: 0.5rem;
+	}
+	.ex-corps p {
+		margin: 0;
+		font-size: 0.95rem;
+	}
+	.ex-notes {
+		font-family: var(--mono);
+		font-size: 0.76rem !important;
+		color: var(--c-muted);
+	}
+	.ex-refs {
+		font-size: 0.88rem !important;
+		color: var(--c-muted);
+		overflow-wrap: anywhere;
+	}
+	/* la liste complète : une catégorie par bloc replié, un tableau (ou, sur un téléphone, une fiche par exercice) */
+	.ex-cat {
+		border-top: 1px solid var(--c-rule);
+	}
+	.ex-cat:last-of-type {
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.ex-cat > summary {
+		list-style: none;
+		cursor: pointer;
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		padding: 0.85rem 0;
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.15rem;
+	}
+	.ex-cat > summary::-webkit-details-marker {
+		display: none;
+	}
+	.ex-cat > summary small {
+		font-family: var(--mono);
+		font-size: 0.74rem;
+		font-weight: 400;
+		color: var(--c-muted);
+		white-space: nowrap;
+	}
+	.ex-cat > summary::after {
+		content: '+';
+		font-family: var(--mono);
+		color: var(--c-accent);
+		font-weight: 400;
+	}
+	.ex-cat[open] > summary::after {
+		content: '−';
+	}
+	.ex-tab {
+		position: relative;
+		overflow-x: auto;
+		margin: 0 0 1.2rem;
+	}
+	.ex-tab table {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: 0.86rem;
+		line-height: 1.5;
+	}
+	.ex-tab th,
+	.ex-tab td {
+		text-align: left;
+		vertical-align: top;
+		padding: 0.6rem 0.65rem;
+		border-bottom: 1px solid var(--c-rule);
+		overflow-wrap: anywhere;
+	}
+	.ex-tab thead th {
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		font-weight: 400;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.ex-tab tbody th {
+		font-weight: 600;
+	}
+	.ex-detail {
+		color: var(--c-muted);
+	}
+	.ex-tab td .puce {
+		display: inline-block;
+		margin-bottom: 0.2rem;
+	}
+	.ex-alire {
+		margin: 0.5rem 0 0;
+		padding-left: 1.1rem;
+		display: grid;
+		gap: 0.5rem;
+	}
+	/* le bras : les familles et leurs exercices */
+	.ex-famille p {
+		margin: 0 0 0.7rem;
+	}
+	.ex-liste {
+		margin: 0 0 0.5rem;
+		padding-left: 1.7rem;
+		display: grid;
+		gap: 0.85rem;
+	}
+	.ex-liste li::marker {
+		font-family: var(--serif);
+		font-weight: 600;
+		color: var(--c-accent);
+	}
+	.ex-ligne {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.7rem;
+	}
+	.ex-liste p {
+		margin: 0.15rem 0 0;
+		font-size: 0.92rem;
+		line-height: 1.5;
+	}
+	.ex-liste .ex-detail {
+		color: var(--c-muted);
+	}
+	.ex-resultat {
+		border-left: 2px solid var(--c-accent-bright);
+		padding-left: 0.7rem;
+	}
+	/* un tableau large : plus large que la colonne de texte, centré (jamais de défilement de la page) */
+	@media (min-width: 960px) {
+		.ex-large {
+			width: min(1100px, calc(100vw - 32px));
+			margin-left: calc(50% - min(550px, 50vw - 16px));
+		}
+		.ex-large table {
+			min-width: 860px;
+			table-layout: fixed;
+		}
+		.ex-large thead th:nth-child(1) {
+			width: 17%;
+		}
+		.ex-large thead th:nth-child(2) {
+			width: 15%;
+		}
+		.ex-large thead th:nth-child(3) {
+			width: 22%;
+		}
+		.ex-large thead th:nth-child(4) {
+			width: 28%;
+		}
+		.ex-large thead th:nth-child(5) {
+			width: 18%;
+		}
+		.ex-tab tbody th {
+			min-width: 9rem;
+		}
+	}
+	/* sous 960 px : chaque ligne du tableau devient une fiche (cinq colonnes de texte ne tiennent pas sur un téléphone) */
+	@media (max-width: 959px) {
+		.ex-tab table,
+		.ex-tab tbody,
+		.ex-tab tr,
+		.ex-tab th,
+		.ex-tab td {
+			display: block;
+		}
+		.ex-tab thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+		}
+		.ex-tab tr {
+			border: 1px solid var(--c-card-border);
+			background: var(--c-card);
+			border-radius: 12px;
+			padding: 0.75rem 0.9rem 0.8rem;
+			margin: 0 0 0.7rem;
+		}
+		.ex-tab th,
+		.ex-tab td {
+			border: 0;
+			padding: 0.4rem 0 0;
+		}
+		.ex-tab tbody th {
+			font-family: var(--serif);
+			font-size: 1.05rem;
+			font-weight: 600;
+			padding: 0 0 0.1rem;
+		}
+		.ex-tab td::before {
+			content: attr(data-label);
+			display: block;
+			font-family: var(--mono);
+			font-size: 0.72rem;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--c-muted);
+		}
+	}
+	@media (max-width: 560px) {
+		.ex-corps {
+			padding: 0 0.9rem 0.9rem;
+		}
+	}
+</style>

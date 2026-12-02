@@ -6,7 +6,7 @@ import { enFace } from '../lib/langue';
 interface Props {
 	title: string;
 	description: string;
-	current: 'home' | 'robots' | 'recherche' | 'build' | 'code' | 'films' | 'journal' | 'pourquoi' | 'en';
+	current: 'home' | 'these' | 'robots' | 'bras' | 'exercices' | 'recherche' | 'build' | 'achat' | 'code' | 'films' | 'journal' | 'pourquoi' | 'en';
 	pageClass?: string;
 	image?: string;
 	langue?: 'fr' | 'en';
@@ -650,6 +650,16 @@ const lastUpdated = en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j}
 					gap: 0.3rem 1rem;
 					width: 100%;
 				}
+			}
+			/* Le menu ne sort jamais de l'écran (2.12.2026 : avec « Bras » et « Exercices », onze liens ne tiennent plus sur une ligne sous
+			   environ 940 px, et « Pourquoi » et « EN » étaient coupés sur une tablette) : s'il manque de place, les liens passent sous le nom. */
+			.site-nav {
+				flex-wrap: wrap;
+				row-gap: 0.45rem;
+			}
+			.nav-links {
+				flex-wrap: wrap;
+				row-gap: 0.3rem;
 			}
 			body {
 				overflow-x: clip;

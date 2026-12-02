@@ -1,0 +1,1556 @@
+{
+ "marche": {
+  "tests": {
+   "categories": {
+    "mesure": "Mesurer (les outils)",
+    "marcher": "Marcher",
+    "tourner": "Tourner",
+    "equilibre": "Équilibre et rattrapage",
+    "terrain": "Le terrain",
+    "reception": "Recevoir, sauter",
+    "qualite": "La qualité du geste",
+    "corps": "Sentir son corps"
+   },
+   "bareme": {
+    "methode": 4,
+    "n01": 3,
+    "refaire": 3,
+    "total": 10
+   },
+   "n": 27,
+   "liste": [
+    {
+     "rang": 1,
+     "categorie": "mesure",
+     "nom": "Le banc de la marche",
+     "robots": "N0, N0.1",
+     "cahiers": [
+      "R-150",
+      "R-163",
+      "R-190",
+      "R-200"
+     ],
+     "mesure": "90 départs de 10 s, debout et immobiles : 30 à 2 cm/s, 30 à 5, 30 à 10 ; le même juge pour toute marche apprise.",
+     "donne": "Chaque verdict de marche depuis le 14.11 en vient ; c'est lui qui a dit qu'une marche « réussie » glissait sur ses deux pieds 92 % du temps.",
+     "commande": "python code/rl_n0.py banc politique.pt sortie/",
+     "film": "",
+     "methode": 4,
+     "n01": 3,
+     "refaire": 3,
+     "benefice": 10
+    },
+    {
+     "rang": 2,
+     "categorie": "marcher",
+     "nom": "Le départ lancé (l'élan)",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-201"
+     ],
+     "mesure": "Une partie des départs commence juste avant la pose du talon, le corps déjà à 10-20 cm/s, la jambe ouverte ; l'idée de Yoan.",
+     "donne": "La première marche qui atteint la cible (L20c-elan : 44° entre les jambes, le genou à 4,7° à la pose, 0,93 fois la vitesse, 29 sur 30), là où les récompenses de la pose pliaient le genou ; de zéro, il ne suffit pas.",
+     "commande": "N0_ELAN=0.10,0.20 N0_ELAN_P=0.5 N0_ELAN_POSE=0.04 N0_CADENCE_MIN=0.25",
+     "film": "",
+     "methode": 4,
+     "n01": 3,
+     "refaire": 3,
+     "benefice": 10
+    },
+    {
+     "rang": 3,
+     "categorie": "mesure",
+     "nom": "Le cas connu",
+     "robots": "tous",
+     "cahiers": [
+      "R-197",
+      "R-198",
+      "E99",
+      "E101"
+     ],
+     "mesure": "Toute mesure ou récompense nouvelle passe d'abord sur un cas dont on connaît la réponse (une référence rejouée, une marche connue).",
+     "donne": "Il a attrapé une récompense qui payait le piétinement, un escalier absent de la physique, un signe avant-arrière inversé, avant qu'ils ne coûtent des heures de carte.",
+     "commande": "",
+     "film": "",
+     "methode": 4,
+     "n01": 2,
+     "refaire": 3,
+     "benefice": 9
+    },
+    {
+     "rang": 4,
+     "categorie": "mesure",
+     "nom": "La photo d'un pas humain, mesurée",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-190"
+     ],
+     "mesure": "Les angles d'un vrai pas (MediaPipe) : le tronc, l'écart entre les jambes, les genoux, la pointe, le talon.",
+     "donne": "La marche de N0.1 est passée d'un tronc penché à -18° à une marche droite (+2°) en l'imitant ; elle a donné la cible de 33°.",
+     "commande": "",
+     "film": "",
+     "methode": 4,
+     "n01": 3,
+     "refaire": 2,
+     "benefice": 9
+    },
+    {
+     "rang": 5,
+     "categorie": "mesure",
+     "nom": "La référence rejouée, jugée à l'instant du talon",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-198"
+     ],
+     "mesure": "La marche à imiter rejouée sans réseau et mesurée comme une marche apprise, au moment précis où le talon touche.",
+     "donne": "Elle a montré que notre propre référence posait le talon le genou plié à 45° ; refaite, il est à 3°.",
+     "commande": "python -X utf8 cible_n01.py banc",
+     "film": "",
+     "methode": 4,
+     "n01": 3,
+     "refaire": 2,
+     "benefice": 9
+    },
+    {
+     "rang": 6,
+     "categorie": "mesure",
+     "nom": "Le temps sur les deux pieds",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-202"
+     ],
+     "mesure": "La part du temps où les deux pieds touchent (à 1,5 mm, le contact de l'entraîneur), la durée de chaque double appui, le temps en l'air ; au banc ordinaire et au banc rapide (10, 15, 20 cm/s).",
+     "donne": "Il range nos marches comme les films (18 à 35 % à 10 cm/s) et montre que le double appui raccourcit seul avec la vitesse (260, 160, 80 ms) : le chemin vers la course.",
+     "commande": "python contact_n01.py <run> ; python rapide_n01.py <run>",
+     "film": "",
+     "methode": 3,
+     "n01": 3,
+     "refaire": 3,
+     "benefice": 9
+    },
+    {
+     "rang": 7,
+     "categorie": "mesure",
+     "nom": "La dynamique inverse de la référence",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-190",
+      "R-198"
+     ],
+     "mesure": "Le couple et la vitesse que chaque servo devrait fournir pour suivre la marche, de 5 à 40 cm/s.",
+     "donne": "Le plafond des SG90 (13 puis 29 cm/s), les 133 % de couple à la cheville, la vitesse où l'élan suffirait (39 cm/s).",
+     "commande": "python -X utf8 cible_n01.py vitesses",
+     "film": "",
+     "methode": 3,
+     "n01": 2,
+     "refaire": 3,
+     "benefice": 8
+    },
+    {
+     "rang": 8,
+     "categorie": "marcher",
+     "nom": "Le pivot payé (du glisseur au marcheur)",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-197"
+     ],
+     "mesure": "Payer la bascule de la jambe d'appui par-dessus le pied, en appui simple.",
+     "donne": "Un robot qui glissait sur ses deux pieds 92 % du temps marche : un seul pied 58 % du temps, deux pas par seconde.",
+     "commande": "N0_PIVOT=1.5 N0_RIGIDE=1",
+     "film": "https://ymiaconseil.com/navitek/these/film/n3-r150-N0.1-pivot-zero-final-5cms.mp4",
+     "methode": 3,
+     "n01": 3,
+     "refaire": 2,
+     "benefice": 8
+    },
+    {
+     "rang": 9,
+     "categorie": "tourner",
+     "nom": "Le T-test",
+     "robots": "N3, N0, N0.1",
+     "cahiers": [
+      "R-080",
+      "R-129",
+      "R-141",
+      "R-163"
+     ],
+     "mesure": "Le test d'agilité des sportifs : en avant, à droite, à gauche, au centre, en arrière ; deux demi-tours.",
+     "donne": "N0.1 le réussit 30 fois sur 30 (27 s à 10 cm/s) ; N3 est passé de 35 s avec chute à 10,6 s en courant. Un cap payé en cloche ne se retourne jamais (0 sur 90).",
+     "commande": "python code/rl_n0.py ttest politique.pt sortie/",
+     "film": "https://ymiaconseil.com/navitek/recherche/film/n3-r163-N0.1-sg90-cap-final-ttest.mp4",
+     "methode": 3,
+     "n01": 2,
+     "refaire": 3,
+     "benefice": 8
+    },
+    {
+     "rang": 10,
+     "categorie": "equilibre",
+     "nom": "Le retard du Wi-Fi (0 à 60 ms)",
+     "robots": "N0, N0.1",
+     "cahiers": [
+      "R-150",
+      "R-163"
+     ],
+     "mesure": "Marcher quand les commandes arrivent en retard, comme par un réseau sans fil.",
+     "donne": "Appris avec un retard tiré au hasard il tient à 40 ms ; appris sans retard il tombe dès 40 ms. La leçon du passage au vrai robot.",
+     "commande": "N0_RETARD_MAX=3 (en pas de 20 ms)",
+     "film": "",
+     "methode": 3,
+     "n01": 3,
+     "refaire": 2,
+     "benefice": 8
+    },
+    {
+     "rang": 11,
+     "categorie": "terrain",
+     "nom": "L'escalier",
+     "robots": "N0, N0.1",
+     "cahiers": [
+      "R-159",
+      "R-166",
+      "R-186"
+     ],
+     "mesure": "Monter des marches de 0,5 à 3 cm, au juge des pieds.",
+     "donne": "En haut des cinq marches de 1 cm (23 sur 30) ; rien à 2 cm. Et la leçon E101 : un essai court vérifie que le monde est le bon.",
+     "commande": "N0_ESCALIER=1 N0_XML=n0-gpu-1-escalier-g8.xml",
+     "film": "",
+     "methode": 3,
+     "n01": 2,
+     "refaire": 2,
+     "benefice": 7
+    },
+    {
+     "rang": 12,
+     "categorie": "reception",
+     "nom": "Le drop box de 6 cm",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-193"
+     ],
+     "mesure": "Tomber d'une boîte de 6 cm, amortir en squat, se relever.",
+     "donne": "Il encaisse, amortit et se relève ; le pic de force arrive avant que les servos réagissent. L'idée du départ lancé en vient (R-201).",
+     "commande": "python -X utf8 drop_box_n01.py",
+     "film": "https://ymiaconseil.com/navitek/recherche/film/n01-r193-drop-box.mp4",
+     "methode": 3,
+     "n01": 2,
+     "refaire": 2,
+     "benefice": 7
+    },
+    {
+     "rang": 13,
+     "categorie": "equilibre",
+     "nom": "Tenir sur une jambe, le poids d'abord",
+     "robots": "N0, N1, N0.1",
+     "cahiers": [
+      "R-036",
+      "R-166",
+      "R-168"
+     ],
+     "mesure": "Lever une jambe et tenir 10 s.",
+     "donne": "Figé, N0.1 tombe ; en portant le poids sur la jambe d'appui d'abord, il tient le genou haut 10 s, 20 fois sur 20.",
+     "commande": "",
+     "film": "",
+     "methode": 3,
+     "n01": 2,
+     "refaire": 2,
+     "benefice": 7
+    },
+    {
+     "rang": 14,
+     "categorie": "equilibre",
+     "nom": "Les poussées (le point de capture)",
+     "robots": "N2, N3, N0.1",
+     "cahiers": [
+      "R-058",
+      "R-084",
+      "R-168"
+     ],
+     "mesure": "Encaisser une poussée debout, de chaque côté, sans faire de pas.",
+     "donne": "La théorie du point de capture prédit la limite à 1 à 28 % près ; l'arrière est le point faible.",
+     "commande": "N0_POUSSEES=... N0_POUSSEES_P=...",
+     "film": "",
+     "methode": 2,
+     "n01": 2,
+     "refaire": 3,
+     "benefice": 7
+    },
+    {
+     "rang": 15,
+     "categorie": "mesure",
+     "nom": "Le banc de variance",
+     "robots": "N3",
+     "cahiers": [
+      "R-111",
+      "R-116",
+      "R-118"
+     ],
+     "mesure": "La même marche sous des masses, des moteurs, des sols et des retards tirés au hasard.",
+     "donne": "Un généraliste bat cinq experts (78 % contre 67 %) ; toutes les difficultés ensemble, la marche abandonne.",
+     "commande": "",
+     "film": "",
+     "methode": 3,
+     "n01": 1,
+     "refaire": 3,
+     "benefice": 7
+    },
+    {
+     "rang": 16,
+     "categorie": "qualite",
+     "nom": "La fluidité (les à-coups, le SPARC)",
+     "robots": "N3, N0.1",
+     "cahiers": [
+      "R-070",
+      "R-170",
+      "R-200"
+     ],
+     "mesure": "La secousse des articulations et la régularité du mouvement du bassin (une mesure de la recherche sur le mouvement humain).",
+     "donne": "Payer les à-coups les divise par sept ; le bassin de nos marches reste moins lisse que la référence : c'est le saccadé.",
+     "commande": "python -X utf8 fluidite_cible_n01.py <run>",
+     "film": "",
+     "methode": 2,
+     "n01": 2,
+     "refaire": 3,
+     "benefice": 7
+    },
+    {
+     "rang": 17,
+     "categorie": "mesure",
+     "nom": "Le balancier en fente",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-191"
+     ],
+     "mesure": "Balancer le haut du corps d'avant en arrière, en fente talon-pointe.",
+     "donne": "La butée de la hanche (±60°) limite, pas l'équilibre ; et le monde d'apprentissage laissait ramper un pied chargé de biais.",
+     "commande": "python -X utf8 balancier_n01.py",
+     "film": "https://ymiaconseil.com/navitek/recherche/film/n01-r191-balancier-0.5Hz.mp4",
+     "methode": 3,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 6
+    },
+    {
+     "rang": 18,
+     "categorie": "mesure",
+     "nom": "Le cycle humain en 24 images",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-194"
+     ],
+     "mesure": "Une planche de Muybridge (1887) découpée en 24 squelettes, portée sur N0.1.",
+     "donne": "À 5 cm/s, N0.1 marche 150 fois plus lentement qu'un humain au même nombre de Froude : un ralenti, où rien ne porte le corps sauf ses servos.",
+     "commande": "python -X utf8 muybridge_n01.py",
+     "film": "https://ymiaconseil.com/navitek/recherche/film/n01-r194-cycle.mp4",
+     "methode": 2,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 5
+    },
+    {
+     "rang": 19,
+     "categorie": "reception",
+     "nom": "Les sauts (hauteur, longueur)",
+     "robots": "N0, N3",
+     "cahiers": [
+      "R-147",
+      "R-148",
+      "R-151",
+      "R-152"
+     ],
+     "mesure": "Sauter le plus haut ou le plus loin possible.",
+     "donne": "Au couple d'un SG90 rien ne vole 2 cm ; il faudrait 2 N·m à 80 rad/s. Une limite physique nette : pas de course ni de saut avec ces servos.",
+     "commande": "",
+     "film": "",
+     "methode": 2,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 5
+    },
+    {
+     "rang": 20,
+     "categorie": "equilibre",
+     "nom": "Le squat, la fente, le genou haut",
+     "robots": "N0, N3, N0.1",
+     "cahiers": [
+      "R-036",
+      "R-088",
+      "R-156",
+      "R-168"
+     ],
+     "mesure": "S'accroupir, se fendre, monter le genou, en gestes lents.",
+     "donne": "N0.1 tient le squat jusqu'à 80° et trois fentes sur trois en portant le poids d'abord ; chaque pose tenue seule ne s'enchaîne pas toute seule.",
+     "commande": "",
+     "film": "",
+     "methode": 2,
+     "n01": 2,
+     "refaire": 1,
+     "benefice": 5
+    },
+    {
+     "rang": 21,
+     "categorie": "corps",
+     "nom": "Les saisons du corps",
+     "robots": "N0, N0.1",
+     "cahiers": [
+      "R-061",
+      "R-164"
+     ],
+     "mesure": "Pendu, debout, jouer, danser : se sentir (« suis-je par terre ? », « où est mon poids ? », pressentir la chute).",
+     "donne": "« Suis-je par terre ? » à 99,3 %, le poids à 0,7 mm, la chute pressentie 85 fois sur 100.",
+     "commande": "",
+     "film": "",
+     "methode": 2,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 5
+    },
+    {
+     "rang": 22,
+     "categorie": "terrain",
+     "nom": "Le sol imparfait (bosses, pentes)",
+     "robots": "N3, N0.1",
+     "cahiers": [
+      "R-127",
+      "R-130",
+      "R-167",
+      "R-182"
+     ],
+     "mesure": "Marcher sur des bosses de quelques millimètres et des rampes de 3 à 12°.",
+     "donne": "Une marche apprise sur le plat ne passe pas les bosses (0 %) ; il faut les apprendre.",
+     "commande": "N0_BOSSES=... N0_PENTES=...",
+     "film": "",
+     "methode": 2,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 5
+    },
+    {
+     "rang": 23,
+     "categorie": "tourner",
+     "nom": "La vrille sur un pied",
+     "robots": "N3",
+     "cahiers": [
+      "R-128"
+     ],
+     "mesure": "Se retourner d'un seul geste : la tête, les bras, la jambe en avion, le pied d'appui qui pivote, un petit saut.",
+     "donne": "+141 à 154° d'un geste, tenu 6 fois sur 6 ; ce qui fait tourner, c'est le passage en avion sur une jambe. Hors de portée des SG90.",
+     "commande": "",
+     "film": "https://ymiaconseil.com/navitek/recherche/film/n3-vrille-complete.mp4",
+     "methode": 2,
+     "n01": 0,
+     "refaire": 2,
+     "benefice": 4
+    },
+    {
+     "rang": 24,
+     "categorie": "qualite",
+     "nom": "Le verre d'eau",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-184"
+     ],
+     "mesure": "Marcher en portant un verre : de combien l'eau déborde.",
+     "donne": "Une mesure de la stabilité du haut du corps lisible par tous ; l'eau déborde encore 71 % du temps.",
+     "commande": "N0_VERRE=...",
+     "film": "",
+     "methode": 1,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 4
+    },
+    {
+     "rang": 25,
+     "categorie": "qualite",
+     "nom": "Marcher économe (payer les watts)",
+     "robots": "N0, N0.1",
+     "cahiers": [
+      "R-161"
+     ],
+     "mesure": "Payer l'énergie électrique des servos.",
+     "donne": "Payer les watts tels quels paie l'immobilité : -34 % d'énergie, mais il n'avance plus. Un échec utile.",
+     "commande": "N0_ENERGIE=...",
+     "film": "",
+     "methode": 2,
+     "n01": 0,
+     "refaire": 1,
+     "benefice": 3
+    },
+    {
+     "rang": 26,
+     "categorie": "tourner",
+     "nom": "Le pentagone, le slalom, les zigzags",
+     "robots": "N3",
+     "cahiers": [
+      "R-075",
+      "R-078",
+      "R-080"
+     ],
+     "mesure": "Tourner autour de cônes.",
+     "donne": "Les zigzags passent avec un volant à balancement inégal ; un demi-tour serré demande une rotation de hanche.",
+     "commande": "",
+     "film": "",
+     "methode": 1,
+     "n01": 0,
+     "refaire": 2,
+     "benefice": 3
+    },
+    {
+     "rang": 27,
+     "categorie": "corps",
+     "nom": "Se relever (la chenille, la pompe)",
+     "robots": "N1, N3",
+     "cahiers": [
+      "R-057",
+      "R-099",
+      "R-104"
+     ],
+     "mesure": "Se relever du dos, du ventre, d'assis.",
+     "donne": "La chenille marche avec une hanche de 120 à 135° ; N0.1 plie à 60° : à recalculer pour lui.",
+     "commande": "",
+     "film": "",
+     "methode": 1,
+     "n01": 0,
+     "refaire": 1,
+     "benefice": 2
+    }
+   ]
+  },
+  "exercices": {
+   "etabli": "15.11.2026",
+   "legende": "Colonne « Sur N0.1 aujourd'hui », sens des étiquettes : **fait, réussi** et **fait, raté** (jugé sur N0.1 par R-161, R-163, R-164 ou R-166) ; **en cours** (dans la file de la carte graphique, R-166, R-167) ; **pas encore refait** (jamais lancé sur N0.1) ; **impossible aux SG90** (un cahier montre que le couple ou la puissance d'un SG90 ne suffit pas, ou que le geste n'existe pas) ; **sans objet** (l'exercice ne s'applique pas à N0.1, raison donnée).",
+   "colonnes": [
+    "Exercice",
+    "Robot(s) et cahiers",
+    "Le meilleur résultat (du cahier)",
+    "Ce qui a marché / raté",
+    "Sur N0.1 aujourd'hui"
+   ],
+   "n": 77,
+   "categories": [
+    {
+     "nom": "Marcher et tourner",
+     "lignes": [
+      {
+       "exercice": "Marcher droit (écrit à la main, puis appris)",
+       "cahiers": "N0 R-036, R-150, R-160 ; N1 R-050, R-053, R-055 ; N2 R-043 ; N3 R-056, R-139 ; N0.1 R-162, R-163",
+       "meilleur": "N0.1 : 30 sur 30 debout, 10,71 cm/s pour 10 demandés (R-163 H478)",
+       "bilan": "Écrite à la main elle reste lente (N1 : 15,6 cm en 12 s, R-055) ; apprise sur la carte graphique elle marche (N0 : 135 cm en 10 s, R-150), pas avec une paie en cloche",
+       "n01": "fait, réussi (R-163)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "Marcher avec le retard du Wi-Fi (0 à 60 ms)",
+       "cahiers": "N0 R-150 ; N0.1 R-163",
+       "meilleur": "N0.1 : 30 sur 30 debout à 40 ms, 5,83 cm/s pour 5 demandés (R-163)",
+       "bilan": "Appris avec un retard tiré au hasard il tient ; appris sans retard (N0b) il tombe dès 40 ms (R-150 H430)",
+       "n01": "fait, réussi (R-163)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "Marcher vite (marche rapide, bras qui balancent)",
+       "cahiers": "N3 R-093, R-107, R-127, R-138, R-140 ; N0 R-150 ; N0.1 R-163",
+       "meilleur": "N3 : 30 sur 30 debout à 0,8 m/s commandés (R-140 H329)",
+       "bilan": "Les bras n'aident pas en ligne droite (5 réfutées sur 5, R-138) ; placer le pied plus vite échoue (0,14 m/s au lieu de 0,25, R-093) ; N0.1 monte à 10,71 cm/s",
+       "n01": "fait, réussi (R-163)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "Marcher à grands pas",
+       "cahiers": "N0.1 R-167",
+       "meilleur": "Mesure de base : 3,1 cm par cycle (marche-b) et 0,8 cm (marche du T-test), pas encore de résultat (R-167)",
+       "bilan": "N0.1 trottine (jambe d'environ 18 cm) ; la paie des grands pas est écrite, H503 à H509 pas jugées",
+       "n01": "fait, réussi en partie (R-167 : à 10 cm/s, 3,3 pas/s de 5,6 cm, le pied à 8 mm ; rasants à 5 cm/s ; 4 fois moins d'énergie que la marche d'avant)",
+       "statut": "fait, réussi en partie",
+       "classe": "part",
+       "detail": "(R-167 : à 10 cm/s, 3,3 pas/s de 5,6 cm, le pied à 8 mm ; rasants à 5 cm/s ; 4 fois moins d'énergie que la marche d'avant)"
+      },
+      {
+       "exercice": "La marche du mannequin (les bras fixes, le tronc qui ne tourne pas, l'axe des épaules qui monte et descend ; plusieurs vitesses et grandeurs de pas)",
+       "cahiers": "N0.1 R-169",
+       "meilleur": "Nouveau (Yoan, 15.11 à 11:40) : pas encore de résultat",
+       "bilan": "Les bras et le cou fixés, la rotation du tronc qui coûte, une grandeur de pas demandée (2 à 8 cm) ; le banc croise 3 vitesses et 3 grandeurs",
+       "n01": "fait, raté (R-169 : resté planté au premier essai ; l'essai 2, parti du marcheur des grands pas, en file)",
+       "statut": "fait, raté",
+       "classe": "non",
+       "detail": "(R-169 : resté planté au premier essai ; l'essai 2, parti du marcheur des grands pas, en file)"
+      },
+      {
+       "exercice": "Marcher économe (payer les watts)",
+       "cahiers": "N0 R-161 (mesure) ; N0.1 R-161, R-163",
+       "meilleur": "N0.1-sg90-econ : 19,2 W contre 29,2 (−34 %), mais 1,21 cm/s pour 5 demandés (R-161 H468, H469)",
+       "bilan": "Payer les watts tels quels paie l'immobilité : à 0,08 il n'avance plus (0,49 cm/s), avec le cap il tombe au T-test (0 sur 90, R-163 H494)",
+       "n01": "fait, raté (R-161, R-163)",
+       "statut": "fait, raté",
+       "classe": "non",
+       "detail": "(R-161, R-163)"
+      },
+      {
+       "exercice": "Tourner en marchant (suivre un cap, demi-tour)",
+       "cahiers": "N3 R-075, R-128, R-133, R-140 ; N0 R-163 ; N0.1 R-163",
+       "meilleur": "N0.1 : demi-tour réussi 30 sur 30 aux trois vitesses, lacet de 0 à 170-180° (R-163 H480)",
+       "bilan": "Cap payé en cloche : N0d ne se retourne pas (0 sur 90) ; payé sur tout le cercle il tourne ; N3 se penche comme à vélo (15 à 21 °/s à ±2°, R-133)",
+       "n01": "fait, réussi (R-163)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "Se retourner sur place (arabesques, pivots)",
+       "cahiers": "N3 R-128",
+       "meilleur": "4 arabesques de suite : demi-tour de 180 à 192°, tenu 6 fois sur 6 en 32 s (R-128 H216)",
+       "bilan": "Le pivot vient du passage sur une jambe (le pied d'appui glisse), pas du coup de pied : le tir tourne en tombant (H224)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "La vrille de Yoan (tête, bras, avion, saut)",
+       "cahiers": "N3 R-128",
+       "meilleur": "+141° d'un seul geste, tenue 6 fois sur 6, finie par un saut reçu debout (R-128 H237, H240)",
+       "bilan": "Ce qui fait tourner est le passage en avion sur une jambe ; la tête d'abord et la torsion des bras ne changent rien sur 6 graines (H249, H250)",
+       "n01": "impossible aux SG90 (R-152 H423 : rien ne vole, la vrille finit par un saut)",
+       "statut": "impossible aux SG90",
+       "classe": "non",
+       "detail": "(R-152 H423 : rien ne vole, la vrille finit par un saut)"
+      },
+      {
+       "exercice": "Le T-test",
+       "cahiers": "N3 R-080, R-122, R-129, R-133, R-136, R-140, R-141, R-143 ; N0 R-163 ; N0.1 R-163",
+       "meilleur": "N0.1 : 30 sur 30, 27,3 s médiane à 10 cm/s, 25,3 s le plus rapide (R-163 H480, H482)",
+       "bilan": "N3 passe de 35 s avec chute (R-080) à 10,6 s à 1,2 m/s avec un réseau (R-141) ; N0d sans pente pour le cap : 0 sur 90",
+       "n01": "fait, réussi (R-163)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "Le pentagone (5 cônes, à droite et à gauche)",
+       "cahiers": "N3 R-078, R-128",
+       "meilleur": "Tour complet en 134 s à droite et 136 s à gauche, aucun cône touché (R-078 H45)",
+       "bilan": "Marché il passe dans les deux sens (rayon 2,8 m) puis tombe ; les petits pentagones (0,5 et 0,25 m) ne se font qu'en pivotant, vers la droite (R-128 H234, H235)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Les allers-retours entre deux lignes (navette)",
+       "cahiers": "N3 R-078",
+       "meilleur": "8,2 m sur 60,1 m de tracé, une ligne atteinte (R-078 H47)",
+       "bilan": "Il tombe dans le premier demi-tour (rayon de 1,6 m) : sans rotation de hanche, un demi-tour serré est hors de portée",
+       "n01": "pas encore refait (le T-test de N0.1 contient déjà deux demi-tours)",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": "(le T-test de N0.1 contient déjà deux demi-tours)"
+      },
+      {
+       "exercice": "Le slalom et les zigzags de cônes",
+       "cahiers": "N3 R-075, R-077, R-080",
+       "meilleur": "Zigzags de 4 cônes : 4 sur 4 du bon côté, arrivée à 10 m en 83,2 s (R-080 H52)",
+       "bilan": "Les zigzags passent avec un volant à balancement inégal ; le slalom de 3 cônes tombe vers 70 s (R-075 H37)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "La tête qui guide le virage",
+       "cahiers": "N3 R-070, R-076, R-077",
+       "meilleur": "Arrivée du slalom à 77,0 s, tête en avance de 10,7° (R-076)",
+       "bilan": "Verrouiller la tête sur la vitesse est nerveux (207 °/s) ; la tête vive calme le regard mais aucune marche ne finit proprement (R-077 H44)",
+       "n01": "sans objet (N0.1 reçoit un cap commandé, pas un regard, R-163)",
+       "statut": "sans objet",
+       "classe": "attente",
+       "detail": "(N0.1 reçoit un cap commandé, pas un regard, R-163)"
+      },
+      {
+       "exercice": "Marcher sur une ligne (un pied devant l'autre, la pointe d'abord)",
+       "cahiers": "N3 R-074 ; N0.1 R-176",
+       "meilleur": "N3 : centre de masse à 1,1 cm de la ligne, 10 % des pas à 4 cm ou moins (R-074 H33) ; N0.1 (Yoan, 15.11 à 16:38) : le 1er pas sur la ligne à 1,7 mm, puis la dérive et la chute au 3e ; 0 sur 20",
+       "bilan": "N3 suivait la ligne avec le corps, pas avec les pieds ; N0.1 : l'équilibre de côté sur 4 cm pendant que la jambe croise",
+       "n01": "fait, raté (R-176 H569 ; la suite : partir les pieds sur la ligne)",
+       "statut": "fait, raté",
+       "classe": "non",
+       "detail": "(R-176 H569 ; la suite : partir les pieds sur la ligne)"
+      },
+      {
+       "exercice": "Marcher longtemps (durer 120 s)",
+       "cahiers": "N3 R-076",
+       "meilleur": "14,8 m en 120 s sans tomber (R-076 H40)",
+       "bilan": "Il dure, mais le torse revient à −0,5° et le cap dérive de 13,4° ; les chutes vers 70 s venaient des virages, pas de l'usure",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Marcher à reculons",
+       "cahiers": "N3 R-079",
+       "meilleur": "2,9 et 3,7 m en 12 s sans chute (R-079 H48)",
+       "bilan": "Le sens de marche n'est écrit nulle part, le jeu l'a trouvé ; au T-test elle dérive de côté (3,64 m à la seconde ligne, R-128 H223)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Le pas de côté",
+       "cahiers": "N3 R-079",
+       "meilleur": "1,38 m vers la gauche en 12 s, 7 cm d'avant-arrière (R-079 H49)",
+       "bilan": "Vers la droite il tombe à 3,3 s : le pas de côté n'est pas symétrique (H50)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Marcher comme un marathonien (torse penché)",
+       "cahiers": "N3 R-072",
+       "meilleur": "Torse de −5,6° à +3,6°, 92 % de l'avance gardée (R-072 H25, H26)",
+       "bilan": "La bédaine part, mais chaque degré vers l'avant coûte de l'avance (77 à 92 % gardés) et l'économie ne vient pas",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "La marche genou haut (high knee)",
+       "cahiers": "N3 R-135, R-143, R-154 ; N0 R-156 ; N0.1 R-157",
+       "meilleur": "N3 : genou monté de 13,2 cm, hanche pliée de 85°, 30 sur 30 debout (R-143 H366, H367)",
+       "bilan": "K échoue par construction (correction de ±15°, H355), K2 par sa paie de ressemblance (H364) ; N0 : la pose à 60° tient sous 30 % du servo (R-156 H443)",
+       "n01": "fait, réussi en partie (R-168 H526 : le genou haut sur place, en alternant, 3 fois de chaque côté ; la marche genou haut en file sur la carte)",
+       "statut": "fait, réussi en partie",
+       "classe": "part",
+       "detail": "(R-168 H526 : le genou haut sur place, en alternant, 3 fois de chaque côté ; la marche genou haut en file sur la carte)"
+      },
+      {
+       "exercice": "La marche militaire (au pas, bras tendus)",
+       "cahiers": "N3 R-144",
+       "meilleur": "Torse à 0,0°, bras qui suivent la cuisse opposée (corrélation 0,98) (R-144 H358, H359)",
+       "bilan": "Le genou ne monte qu'à 13 % de la cuisse (45 % visés) et le pas est à 448 par minute (100 à 120 visés) : le rythme n'était payé nulle part",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Marcher comme une sprinteuse filmée",
+       "cahiers": "N3 R-131, R-135, R-137",
+       "meilleur": "30 sur 30 debout, 3,98 m en 10 s, hanche à 46° (R-137 H307, H309)",
+       "bilan": "La marche filmée seule tombe en 3 s ; un réseau qui la corrige la tient, mais le pied ne se lève que de 2,3 cm",
+       "n01": "sans objet (N0 n'a pas de marche de référence, R-150)",
+       "statut": "sans objet",
+       "classe": "attente",
+       "detail": "(N0 n'a pas de marche de référence, R-150)"
+      }
+     ],
+     "n": 22
+    },
+    {
+     "nom": "Courir et sauter",
+     "lignes": [
+      {
+       "exercice": "Courir (avec une phase de vol)",
+       "cahiers": "N3 R-141, R-146, R-149 ; N0 R-150",
+       "meilleur": "N3 : 30 sur 30 à 1,2 m/s, 11,4 m en 10 s, T-test en 10,6 s (R-141 H347)",
+       "bilan": "Il galope ou saute à cloche-pied (R-141 H336, R-146) ; aux vrais moteurs 0 sur 30, réappris il marche à 0,18-0,28 m/s (R-149)",
+       "n01": "impossible aux SG90 (R-152 H423 ; la « course » de N0 est sa marche rapide, R-150)",
+       "statut": "impossible aux SG90",
+       "classe": "non",
+       "detail": "(R-152 H423 ; la « course » de N0 est sa marche rapide, R-150)"
+      },
+      {
+       "exercice": "Le départ du sprint (debout, 3 et 4 appuis, sur 1,5 m)",
+       "cahiers": "N3 R-146 ; N0 R-148",
+       "meilleur": "N3 : 1,5 m en 0,88 s à 4 appuis, 28 sur 30 (R-146 H372)",
+       "bilan": "Tous les réseaux bondissent ou galopent (9 hypothèses réfutées, 11 à revoir) ; N0 : 4 appuis seulement « en table », 3 appuis impossibles",
+       "n01": "impossible aux SG90 (R-148 H409 : à 3 appuis la main n'atteint pas le sol)",
+       "statut": "impossible aux SG90",
+       "classe": "non",
+       "detail": "(R-148 H409 : à 3 appuis la main n'atteint pas le sol)"
+      },
+      {
+       "exercice": "Les postures du sprint (genou haut, penché, enjambée)",
+       "cahiers": "N3 R-153",
+       "meilleur": "Hanche pliée de 99 à 112° au départ, mesurée sur des photos de coureurs (R-153)",
+       "bilan": "La loi du penché (tan θ = a/g) est calculée ; le test de N3 aux vrais moteurs est écrit, pas jugé (H432, H433)",
+       "n01": "sans objet (mesure sur photos, aucun essai de robot ; N0.1 ne sprinte pas, R-148)",
+       "statut": "sans objet",
+       "classe": "attente",
+       "detail": "(mesure sur photos, aucun essai de robot ; N0.1 ne sprinte pas, R-148)"
+      },
+      {
+       "exercice": "Le saut en longueur",
+       "cahiers": "N3 R-147, R-149 ; N0 R-148, R-152",
+       "meilleur": "N3 : 30 réceptions tenues sur 30, 0,99 m (R-147 §10, moteurs provisoires)",
+       "bilan": "Aux vrais moteurs il tombe à 0 sur 30 (petit saut scripté de 31 cm, 18 sur 30, R-149 H416) ; N0 : le centre de masse ne monte pas d'un millimètre (R-148 H407)",
+       "n01": "impossible aux SG90 (R-152 H423)",
+       "statut": "impossible aux SG90",
+       "classe": "non",
+       "detail": "(R-152 H423)"
+      },
+      {
+       "exercice": "Le saut en hauteur (saut vertical)",
+       "cahiers": "N0 R-148, R-151, R-152",
+       "meilleur": "N0 avec un moteur de 2 N·m à 80 rad/s : 5,8 cm (R-152 H428)",
+       "bilan": "Au couple d'un SG90 rien ne vole 2 cm, même à 80 rad/s ; MG996R et DS3240 : +2,6 et +2,8 mm seulement (R-151)",
+       "n01": "impossible aux SG90 (R-152 H423)",
+       "statut": "impossible aux SG90",
+       "classe": "non",
+       "detail": "(R-152 H423)"
+      },
+      {
+       "exercice": "Sauter sur une jambe et se recevoir",
+       "cahiers": "N3 R-083",
+       "meilleur": "0,25 s de vol, 8,7 cm de montée, reçu debout (R-083 H66)",
+       "bilan": "Poussée de 64 ms que les moteurs réels du robot ne feraient pas (servos parfaits à 200 N·m)",
+       "n01": "impossible aux SG90 (R-152 H423)",
+       "statut": "impossible aux SG90",
+       "classe": "non",
+       "detail": "(R-152 H423)"
+      },
+      {
+       "exercice": "Sautiller sur place",
+       "cahiers": "N3 R-084",
+       "meilleur": "12 cycles sur 12 avec vol (0,10 à 0,36 s), aucune chute (R-084 H71)",
+       "bilan": "Petits sauts rebondissants mais réguliers ; 63 vols comptés à la lettre étaient trop pour une période de 0,57 s (contrôle ajouté après coup)",
+       "n01": "impossible aux SG90 (R-152 H423)",
+       "statut": "impossible aux SG90",
+       "classe": "non",
+       "detail": "(R-152 H423)"
+      }
+     ],
+     "n": 7
+    },
+    {
+     "nom": "Équilibre et gestes",
+     "lignes": [
+      {
+       "exercice": "Tenir debout (la posture de départ)",
+       "cahiers": "N0 R-036 ; N1 R-038 ; N3 R-149 ; N0.1 R-163, R-164",
+       "meilleur": "N0.1 : 2,5° de penché après 3 s, 6,66 N sous les pieds (R-164 §2)",
+       "bilan": "N0 tient à servos nuls (0,3°) ; N0.1 à zéro tombe (88° dans R-163 §2, 92° dans R-164 §2) : son neutre est sa posture, genoux à 32°",
+       "n01": "fait, réussi (R-163)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "Le squat (s'accroupir et se redresser)",
+       "cahiers": "N0 R-036 ; N1 R-060 ; N3 R-042, R-088 ; N0.1 R-168",
+       "meilleur": "N3 : 3 répétitions jusqu'à 120° de genou (R-088 H79)",
+       "bilan": "Le genou l'arrête, pas l'équilibre ; N0 à 70° : 25 % du servo en moyenne, 58 % au pic (R-036 T2) ; N1 manque de justesse (22,6 cm, R-060 K3)",
+       "n01": "fait, réussi (R-168 : tient jusqu'à 80°, trois fois à 70° sous 77 % du SG90)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-168 : tient jusqu'à 80°, trois fois à 70° sous 77 % du SG90)"
+      },
+      {
+       "exercice": "Tenir sur une jambe, poids d'abord",
+       "cahiers": "N0 R-036 ; N1 R-038, R-052 ; N0.1 R-163, R-166, R-168",
+       "meilleur": "N0 : tient de 10 à 60° de genou, tombe à 0° et à 70° (R-036 T2)",
+       "bilan": "N1 tombe à tous les angles sur le modèle corrigé (R-052 U1) ; N0.1 immobile sur une jambe tombe (hanche de côté à 86-100 %, R-166 §1)",
+       "n01": "fait, réussi (R-168 H518 : le genou haut tenu 10 s en portant le poids d'abord ; figé, sans retour d'équilibre, il tombait)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-168 H518 : le genou haut tenu 10 s en portant le poids d'abord ; figé, sans retour d'équilibre, il tombait)"
+      },
+      {
+       "exercice": "La pointe des pieds (tenir, puis marcher sur la pointe)",
+       "cahiers": "N0.1 R-171",
+       "meilleur": "Nouveau (Yoan, 15.11 à 13:29) : debout 10 s, mais les talons retombent (27 % du temps en l'air au mieux)",
+       "bilan": "La cheville du SG90 ne tient pas le corps sur la ligne des bouts de semelle ; la marche sur la pointe : un apprentissage en file",
+       "n01": "fait, raté (R-171 H539 ; la marche sur la pointe apprise, H541 : debout, sans un pas ; il manque des orteils)",
+       "statut": "fait, raté",
+       "classe": "non",
+       "detail": "(R-171 H539 ; la marche sur la pointe apprise, H541 : debout, sans un pas ; il manque des orteils)"
+      },
+      {
+       "exercice": "La pointe d'un seul pied (le genou descend jusqu'au contact)",
+       "cahiers": "N0.1 R-171",
+       "meilleur": "Nouveau (Yoan, 15.11 à 13:44) : le bout au sol, le talon à 27 mm, tenu 5 s, 17 sur 20 à ±2 %",
+       "bilan": "La jambe d'appui reste droite ; c'est la jambe levée qui plie (le pied pointé est plus long) ; s'arrêter au contact",
+       "n01": "fait, réussi (R-171 H543)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-171 H543)"
+      },
+      {
+       "exercice": "La marche talon-pointe au ralenti (le talon d'abord, la jambe tendue ; le talon arrière levé)",
+       "cahiers": "N0.1 R-172",
+       "meilleur": "Nouveau (Yoan, 15.11 à 13:47) : 3 pas sur 3, 20 sur 20 à ±2 %",
+       "bilan": "Le poids reste sur le pied à plat jusqu'à ce que le talon touche ; le talon arrière se lève une fois le poids passé devant ; le double appui de la photo, tenu immobile, roule de côté (c'est un instant de la marche dynamique)",
+       "n01": "fait, réussi (R-172 H546, en partie)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-172 H546, en partie)"
+      },
+      {
+       "exercice": "La marche en fente talon-pointe",
+       "cahiers": "N0.1 R-172",
+       "meilleur": "Nouveau (Yoan, 15.11 à 13:47) : 3 pas sur 3, 17 sur 20 à ±2 %",
+       "bilan": "La fente de R-168, avec l'attaque du talon et le talon arrière levé",
+       "n01": "fait, réussi (R-172 H544, H545)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-172 H544, H545)"
+      },
+      {
+       "exercice": "Le balancement talon-orteils",
+       "cahiers": "N0.1 R-174",
+       "meilleur": "Nouveau (Yoan, 15.11 à 16:36) : 8 cycles sur 10, debout ; les talons à 5-7 mm ; 0 sur 20 à ±2 %",
+       "bilan": "Un mouvement continu et doux passe là où une pose tenue échoue ; l'amplitude est la limite des rouleaux et des SG90 ; sans la vitesse dans la correction, 2,5 fois moins d'à-coups",
+       "n01": "fait, fragile (R-174 H559)",
+       "statut": "fait, fragile",
+       "classe": "part",
+       "detail": "(R-174 H559)"
+      },
+      {
+       "exercice": "Le yoga sur une jambe (flamant, arbre, avion, danseur, guerrier III)",
+       "cahiers": "N3 R-073",
+       "meilleur": "4 poses sur 5 tenues 10 s (R-073 H29)",
+       "bilan": "Le guerrier III tombe à 0,22 s ; l'équilibre de côté est le plus dur (637 chutes de côté contre 217 devant ou derrière)",
+       "n01": "fait, réussi en partie (R-168 : le flamant, c'est-à-dire le genou haut, tenu 10 s (solide, 20 sur 20) ; l'avion tenu mais fragile (5 sur 20) ; l'arbre, le danseur, le guerrier III pas encore)",
+       "statut": "fait, réussi en partie",
+       "classe": "part",
+       "detail": "(R-168 : le flamant, c'est-à-dire le genou haut, tenu 10 s (solide, 20 sur 20) ; l'avion tenu mais fragile (5 sur 20) ; l'arbre, le danseur, le guerrier III pas encore)"
+      },
+      {
+       "exercice": "L'avion qui balance",
+       "cahiers": "N3 R-083",
+       "meilleur": "10 s sur une jambe, torse à +10,5°, jambe libre qui balance de 20° (R-083 H64)",
+       "bilan": "Le contrepoids de la jambe derrière épargne la cheville ; il sent son centre de gravité à 1,7 cm près (H65)",
+       "n01": "fait, fragile (R-168 H519 : l'avion tenu 10 s, tronc à 30°, jambe à −45°, mais 5 fois sur 20 seulement avec les réglages bougés de ±2 %)",
+       "statut": "fait, fragile",
+       "classe": "part",
+       "detail": "(R-168 H519 : l'avion tenu 10 s, tronc à 30°, jambe à −45°, mais 5 fois sur 20 seulement avec les réglages bougés de ±2 %)"
+      },
+      {
+       "exercice": "L'arabesque",
+       "cahiers": "N3 R-123, R-124, R-125, R-128",
+       "meilleur": "Tenue 10 s dans 100 % des épisodes (R-124 §5)",
+       "bilan": "Elle rend possible le coup de pied de côté (R-124 H197) ; quatre arabesques de suite retournent N3 (R-128 H216)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Le répertoire sur une jambe (développé, attitude, coups de pied, montées de genou, balanciers, cercles de hanche, patineur)",
+       "cahiers": "N3 R-123, R-124, R-125",
+       "meilleur": "8 postures sur 13 tenues 10 s dans 100 % des épisodes (R-124 §5)",
+       "bilan": "Danseur, guerrier, coup de pied de côté, balancier et tir ne s'apprennent pas seuls ; la variété aide (37,1 % sur l'inconnu avec 11 activités, 25,4 % avec une, R-125)",
+       "n01": "fait, réussi en partie (R-168 H527 : l'attitude (fragile, 9 sur 20) et le genou haut (solide) tenus 10 s ; le développé et l'arabesque tombent, le bras de levier trop long pour un SG90)",
+       "statut": "fait, réussi en partie",
+       "classe": "part",
+       "detail": "(R-168 H527 : l'attitude (fragile, 9 sur 20) et le genou haut (solide) tenus 10 s ; le développé et l'arabesque tombent, le bras de levier trop long pour un SG90)"
+      },
+      {
+       "exercice": "La fente et l'exercice lent (genou haut, pied posé, fente, poids devant, autre jambe)",
+       "cahiers": "N3 R-081, R-082, R-154, R-155 ; N0 R-156 ; N0.1 R-163, R-168",
+       "meilleur": "N0 : 3 fentes sur 3, 12 poses sur 12, sans chute (R-156 H448)",
+       "bilan": "N0 scripté (cinématique inverse, CMA-ES) y arrive, N3 tombe de côté ; N0.1 : chaque pose tient seule 2 s mais l'enchaînement donne 0 fente sur 3 (R-163 H483)",
+       "n01": "fait, réussi (R-168 H517 : 3 fentes sur 3 en portant le poids d'abord, 15 sur 20 à ±2 % ; une fente peu profonde ; la fente du sprinteur, talon arrière levé, fragile : R-171)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-168 H517 : 3 fentes sur 3 en portant le poids d'abord, 15 sur 20 à ±2 % ; une fente peu profonde ; la fente du sprinteur, talon arrière levé, fragile : R-171)"
+      },
+      {
+       "exercice": "Marcher en fente",
+       "cahiers": "N3 R-081",
+       "meilleur": "1,75 m en 20 s sans chute (R-081 H54)",
+       "bilan": "La prime à la descente n'a pas suffi : le centre de masse ne descend que de 6 % au lieu de 12 %",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Marcher plus bas (trois hauteurs, penché vers l'avant)",
+       "cahiers": "N3 R-081, R-082, R-130",
+       "meilleur": "Genou à 47° pour une marche à 85 % de la hauteur (R-081 H56)",
+       "bilan": "Le glissement baisse de 6 à 12 fois mais le pied ne se lève que de 2 à 2,6 cm ; la marche basse penchée vers l'avant : 0 essai sur 1 680 tient 12 s",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Le pistol squat",
+       "cahiers": "N0 R-158 ; N0.1 R-163",
+       "meilleur": "N0 : se relève depuis 90°, à 100 % du SG90 (R-158 H452)",
+       "bilan": "N0 tient de 30 à 90° ; N0.1, plus lourd, ne tient que la pose à 90° (4 mm, 9°) et la remontée tombe, genou à 100 % (R-163 H484)",
+       "n01": "fait, raté (R-163 H484)",
+       "statut": "fait, raté",
+       "classe": "non",
+       "detail": "(R-163 H484)"
+      },
+      {
+       "exercice": "Encaisser une poussée debout (point de capture)",
+       "cahiers": "N2 R-058 ; N3 R-084, R-124, R-137",
+       "meilleur": "N3 : de 96 N (derrière) à 172 N (à 45°) encaissés sans tomber (R-084 H69)",
+       "bilan": "La théorie du point de capture prédit la limite à 1 à 28 % près ; l'arrière est le point faible (N2 : 30 N, R-058)",
+       "n01": "fait, réussi (R-168 H520 : debout sans pas, de 0,15 m/s derrière à 0,30 sur les côtés)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-168 H520 : debout sans pas, de 0,15 m/s derrière à 0,30 sur les côtés)"
+      },
+      {
+       "exercice": "Rattraper en marchant (pas de rattrapage, pas déclenché, pied sous le centre de gravité)",
+       "cahiers": "N2 R-059, R-062, R-064 ; N3 R-086, R-091, R-093, R-107",
+       "meilleur": "N3 : +67 % de poussées encaissées en plaçant le pied (+55 % refait à 8 moments, R-091 H89)",
+       "bilan": "Le placement aide une marche lente, pas une marche poussée à 0,25 m/s (+1 %, R-093 H96) ; N2 : le pas déclenché ne double pas le seuil vers l'arrière (R-062 D1)",
+       "n01": "pas encore refait (N0h, R-157 H450)",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": "(N0h, R-157 H450)"
+      },
+      {
+       "exercice": "Le réflexe de la tête (sentir la chute, rattraper avec les bras)",
+       "cahiers": "N3 R-113, R-114, R-115, R-117, R-134",
+       "meilleur": "Réflexe des bras déclenché par la tête : 93 % de courses finies contre 73 % sans (R-134 H291)",
+       "bilan": "L'alarme apprise annonce 88 % des chutes avec 0,97 s d'avance (R-114) ; l'accéléromètre seul ne sonne avant aucune chute (R-134 H287)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "La chute rattrapée",
+       "cahiers": "N3 R-082",
+       "meilleur": "Côté droit rattrapé au mieux, jamais les deux côtés, sur 480 répétitions (R-082 H62)",
+       "bilan": "Le jeu plie le genou d'appui de 31° comme Yoan le décrit (H68) mais le pas posé au point de capture arrive trop tard",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "L'équilibre sur une main et le pied opposé",
+       "cahiers": "N3 R-110",
+       "meilleur": "0 sur 2 côtés : le torse porte 46 % du poids pendant la tenue (R-110 H133)",
+       "bilan": "La main et le pied se lèvent bien mais le corps s'affaisse ; la version facile (main et genou opposés) était le prochain essai",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      }
+     ],
+     "n": 21
+    },
+    {
+     "nom": "Se relever et ramper",
+     "lignes": [
+      {
+       "exercice": "Se retourner du dos sur le ventre",
+       "cahiers": "N3 R-103",
+       "meilleur": "2 graines sur 2, en croisant la jambe (R-103 H121)",
+       "bilan": "Sans croiser la jambe (les bras seuls) il reste sur le dos (H122)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Se relever du dos",
+       "cahiers": "N1 R-038, R-057",
+       "meilleur": "N1 : à genoux, torse droit, centre de masse à 17,9 cm sur 33 debout (R-057 R1)",
+       "bilan": "Aucune graine ne finit debout (0 sur 11 recherches, R-038 T7 ; aucune sur le modèle corrigé, R-057 R2)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Se relever du ventre",
+       "cahiers": "N1 R-057, R-066 ; N3 R-089, R-092, R-094, R-096, R-097",
+       "meilleur": "0 relevé réussi avant la chenille (N1 : 0 sur 6 recherches, R-066 G1)",
+       "bilan": "Le poids reste devant les pieds (N3 : 44 cm) et N3 ne savait pas faire la pompe (R-094), d'où la chenille",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Se relever depuis les genoux, un pied devant l'autre",
+       "cahiers": "N1 R-063",
+       "meilleur": "0 sur 3 recherches debout, centre de masse à 19,4 cm (59 % de debout) (R-063 J1)",
+       "bilan": "Il finit posé sur ses bras tendus (les mains portent 76 à 86 % du poids)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Le chevalier servant (un genou à terre, un pied posé devant)",
+       "cahiers": "N1 R-065, R-066 ; N3 R-108",
+       "meilleur": "N1 : 0 sur 3 debout, centre de masse à 19,3 cm au mieux (R-065 H2)",
+       "bilan": "N1 : la force suffit de 14 cm à debout (1,6 N·m, R-065 H5), c'est l'appui qui manque ; N3 se retrouve assis sur ses cuisses (R-108 H129)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Se relever d'assis",
+       "cahiers": "N3 R-089, R-101, R-102, R-104, R-105",
+       "meilleur": "Debout par la chaîne s'allonger, se retourner, pompe, chenille, hanche de 135° (R-104 H123)",
+       "bilan": "Seul, d'assis, il ne se lève pas : le poids reste 22 à 36 cm derrière les pieds (R-102) ; la chaîne tient aussi à 80 N·m (R-105 H126)",
+       "n01": "pas encore refait (hanche de N0.1 : 60° au plus)",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": "(hanche de N0.1 : 60° au plus)"
+      },
+      {
+       "exercice": "L'ours et la pompe (de l'ours à debout)",
+       "cahiers": "N3 R-095, R-096, R-097",
+       "meilleur": "La pompe tient : 2 graines sur 2, torse à 0,51 et 0,56 m (R-095 H101)",
+       "bilan": "Il suffit de plier le coude d'abord ; de l'ours à debout il échoue (centre de masse 44 cm devant les pieds, R-096 H103)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "La chenille (pieds vers les mains jambes tendues, puis se dérouler)",
+       "cahiers": "N3 R-098, R-099, R-100, R-104",
+       "meilleur": "Debout et droit dans 2 graines sur 2 avec une hanche de 135° (R-099 H112)",
+       "bilan": "Elle marche à 120 et 125° de hanche, pas à 100 ni 110° (R-100 H115) ; la hanche de N3 (90°) ne suffit pas",
+       "n01": "pas encore refait (hanche de N0.1 : 60° au plus ; la chenille de N3 en demande 120°)",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": "(hanche de N0.1 : 60° au plus ; la chenille de N3 en demande 120°)"
+      },
+      {
+       "exercice": "Marcher à quatre pattes, le crabe",
+       "cahiers": "N3 R-109",
+       "meilleur": "À quatre pattes : 3,0 m en 10 s, deux fois plus vite que debout (R-109 H131)",
+       "bilan": "En crabe il avance de 2 à 2,4 m mais le torse traîne ou les pieds portent trop peu (19 % au lieu de 25 %)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      }
+     ],
+     "n": 9
+    },
+    {
+     "nom": "Obstacles et terrain",
+     "lignes": [
+      {
+       "exercice": "Les barres et les cônes (enjamber)",
+       "cahiers": "N3 R-132, R-135, R-142",
+       "meilleur": "28 sur 30 sur des barres de 6 cm (R-142 H340)",
+       "bilan": "Sans piste progressive il bute dès 3 cm (0 %, R-132) ; avec une piste de 2 à 13 cm : 17 sur 30 à 9 cm, 0 sur 30 à 12 cm",
+       "n01": "pas encore refait (aucune entrée dans la file)",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": "(aucune entrée dans la file)"
+      },
+      {
+       "exercice": "L'escalier",
+       "cahiers": "N0 R-159 ; N0.1 R-166",
+       "meilleur": "0 marche montée sur 30 départs, à 20 comme à 80 millions de pas (R-159 H457)",
+       "bilan": "N0 s'arrête debout devant la première marche ; N0.1 : un pied sur la marche tient, tout le poids sur la marche tombe ; esc-a et esc-b ont planté (NaN)",
+       "n01": "en cours (R-166 : esc-a2 lancé à 07:59, esc-b2 et esc-c en file)",
+       "statut": "en cours",
+       "classe": "attente",
+       "detail": "(R-166 : esc-a2 lancé à 07:59, esc-b2 et esc-c en file)"
+      },
+      {
+       "exercice": "Monter une pente (rampes de 3 à 12°)",
+       "cahiers": "N0.1 R-167",
+       "meilleur": "Pas de résultat : rampes de 3, 6, 9 et 12°, H507 et H508 écrites (R-167)",
+       "bilan": "Essai de fumée fait (la paie reste finie, la rampe monte comme calculé) ; quatre apprentissages en file",
+       "n01": "en cours (R-167 : N0.1-pente et N0.1-gp-pente en file, pas lancés)",
+       "statut": "en cours",
+       "classe": "attente",
+       "detail": "(R-167 : N0.1-pente et N0.1-gp-pente en file, pas lancés)"
+      },
+      {
+       "exercice": "Marcher sur des bosses de 2 cm",
+       "cahiers": "N3 R-127, R-130",
+       "meilleur": "50 % de réussite avec le pied d'origine (R-127 H206)",
+       "bilan": "Les marches apprises sur le plat ne passent pas les bosses (0 %, R-130 H260) ; un petit pied trébuche plus (0 %)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Marcher sur pente, sol mou, vent, avec retard (le banc de variance)",
+       "cahiers": "N3 R-111, R-116, R-117, R-118, R-120, R-121",
+       "meilleur": "Le généraliste réussit 79 % des épisodes sur 5 conditions (R-118 H172)",
+       "bilan": "Toutes ensemble, la marche abandonne (0 à 1,7 %, R-111) ; un généraliste bat cinq experts (78 % contre 67 %, R-116) ; la pente reste presque impossible (4 sur 20)",
+       "n01": "pas encore refait (seul le retard Wi-Fi est fait, R-163)",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": "(seul le retard Wi-Fi est fait, R-163)"
+      }
+     ],
+     "n": 5
+    },
+    {
+     "nom": "Le corps et la danse",
+     "lignes": [
+      {
+       "exercice": "Saison 1 : pendu (sentir sa gravité)",
+       "cahiers": "N0 R-061 ; N0.1 R-164",
+       "meilleur": "R² de 0,56 et 0,57 aux hanches, 0,9 attendu (R-061 H1)",
+       "bilan": "Pendu il lit mal sa gravité (5 à 50 g au pied sentis dans 2 à 3 % des poses) ; aucune autre saison ne la lit",
+       "n01": "sans objet (R-164 : passée)",
+       "statut": "sans objet",
+       "classe": "attente",
+       "detail": "(R-164 : passée)"
+      },
+      {
+       "exercice": "Saison 2 : debout (pressentir la chute, « suis-je par terre ? », « où est mon poids ? »)",
+       "cahiers": "N0 R-061 ; N0.1 R-164",
+       "meilleur": "N0.1 : « suis-je par terre ? » 99,3 %, poids à 0,7 mm, pressentiment 85,2 % (R-164 H486 à H488)",
+       "bilan": "N0 pressent la chute à 90,9 % ; N0.1 reste sous les 88 % prédits (17 servos, plus de façons de tomber) ; le robot « curieux » fait pire que le hasard (R-061 H5)",
+       "n01": "fait, réussi (R-164 : H487 et H488 confirmées, H486 réfutée)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-164 : H487 et H488 confirmées, H486 réfutée)"
+      },
+      {
+       "exercice": "Saison 3 : déplacer son poids où on le demande",
+       "cahiers": "N0 R-061",
+       "meilleur": "7 cibles sur 12 à 3 mm, l'oracle 12 sur 12 (R-061 H8a)",
+       "bilan": "Le sens du poids limite, pas les moteurs ; l'apprenant ne tombe jamais (0 sur 24 essais, le figé 3)",
+       "n01": "pas encore refait (R-164 : passée, à réécrire avant)",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": "(R-164 : passée, à réécrire avant)"
+      },
+      {
+       "exercice": "Saison 4 : jouer (faire semblant de tomber) et se balancer",
+       "cahiers": "N0 R-067 ; N0.1 R-164",
+       "meilleur": "N0.1 : 7,1 gestes tenus d'affilée contre 0,9 au hasard (R-164 H490)",
+       "bilan": "N0 : 3,4 fois plus de feintes que le hasard ; N0.1 seulement 2,6 fois (H489 réfutée : semelle arrondie, genoux fléchis)",
+       "n01": "fait, réussi (R-164 : H490 confirmée, H489 réfutée)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-164 : H490 confirmée, H489 réfutée)"
+      },
+      {
+       "exercice": "Saison 5 : la musique, trouver le tempo",
+       "cahiers": "N0 R-068 ; N0.1 R-164",
+       "meilleur": "Tempo exact dans 75 % des 60 morceaux, retrouvé en 4,0 s (R-164 H491)",
+       "bilan": "L'oreille ne dépend pas du corps (même chiffre que N0) ; le double sur les morceaux lents (16,7 %), la moitié sur les rapides (8,3 %)",
+       "n01": "fait, réussi (R-164)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-164)"
+      },
+      {
+       "exercice": "Saison 5 : danser debout en mesure",
+       "cahiers": "N0 R-068 ; N0.1 R-164",
+       "meilleur": "Écart au temps de 0,146 période (N0 : 0,141) (R-164 H492)",
+       "bilan": "Il danse en mesure mais tombe 7,25 fois par morceau (N0 : 2,5) : la semelle arrondie et les genoux fléchis le fragilisent quand il danse fort",
+       "n01": "fait, raté (R-164 H492)",
+       "statut": "fait, raté",
+       "classe": "non",
+       "detail": "(R-164 H492)"
+      },
+      {
+       "exercice": "Saison 6 : danser au sol (sur le dos, sur le ventre)",
+       "cahiers": "N0 R-069 ; N0.1 R-164",
+       "meilleur": "100 % des temps dansés, écart 0,086 sur le dos et 0,093 sur le ventre, 0 chute (R-164 H493)",
+       "bilan": "Couché il garde la mesure aussi bien que N0 ; c'est encore la musique qui guide (sourd : 0,238)",
+       "n01": "fait, réussi (R-164)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-164)"
+      },
+      {
+       "exercice": "La vague des bras",
+       "cahiers": "N3 R-070",
+       "meilleur": "4 vagues sur 4 dans l'ordre, aucune chute, torse à 6° (R-070 H21)",
+       "bilan": "Le lissage local (moyenne sur 0,4 s) est le plus doux ; le jerk minimal met 4 fois plus d'à-coups et demande 15 à 20 N·m (H22, H23 à revoir)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Le plié de la danseuse (suivre un humain filmé)",
+       "cahiers": "N3 R-131",
+       "meilleur": "Plié entier suivi (genou jusqu'à 71°), 3 fois sur 3 debout (R-131 H270)",
+       "bilan": "L'outil trouve les articulations dans 83 images sur 83 ; le centre de masse descend de 7,7 % contre 10,7 % pour la danseuse (H271 réfutée)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Le rebond (10 pliés à 1 et à 2 par seconde)",
+       "cahiers": "N3 R-131 ; N0.1 R-168",
+       "meilleur": "10 pliés à 1 et à 2 par seconde sans tomber, 3 fois sur 3 (R-131 H272)",
+       "bilan": "Il sait rebondir debout : c'est ce qui manque à sa marche",
+       "n01": "fait, réussi (R-168 : à 1 et 2 par seconde ; le genou sature à 2)",
+       "statut": "fait, réussi",
+       "classe": "ok",
+       "detail": "(R-168 : à 1 et 2 par seconde ; le genou sature à 2)"
+      }
+     ],
+     "n": 10
+    },
+    {
+     "nom": "Autres",
+     "lignes": [
+      {
+       "exercice": "La démo de N0 (accroupi en 0,9 s, salut, « non »)",
+       "cahiers": "N0 R-036",
+       "meilleur": "Inclinaison de 0,5° au plus, aucune chute (R-036 T3)",
+       "bilan": "Elle tient, mais les servos du haut saturent en dynamique (épaule droite et cou à 100 %, genou à 94-96 %)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Le soccer : but, dribble, tir (sans élan, avec transfert de poids)",
+       "cahiers": "N3 R-075, R-087, R-090",
+       "meilleur": "6 buts sur 10, tir sans élan, debout (R-087 H75, jugé après coup)",
+       "bilan": "Le premier but est un coup de pied, pas un dribble (ballon à moins de 1 m 9 % du temps) ; avec élan 0 but sur 10 ; bras ouverts, aucune chute (H77)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Atteindre une cible avec le bras",
+       "cahiers": "N1 R-046",
+       "meilleur": "20 cibles sur 20 à 1 cm près, 7 pas contre 4 pour l'oracle (R-046 C1)",
+       "bilan": "Le programme d'apprentissage écrit pour un bras se branche sur N1 (jacobienne apprise à 3,8 % d'erreur en médiane, C2)",
+       "n01": "pas encore refait",
+       "statut": "pas encore refait",
+       "classe": "attente",
+       "detail": ""
+      }
+     ],
+     "n": 3
+    }
+   ],
+   "a_lire": [
+    "**N3, moteurs provisoires.** Tous les résultats de N3 des cahiers R-070 à R-148 sont obtenus avec des moteurs de 200 N·m sans limite de vitesse ; seuls R-149 et R-154 sont aux vrais moteurs (40 et 22 N·m). R-149 : « Il faut tout réapprendre aux vrais moteurs » (course 0 sur 30, saut 0 sur 30).",
+    "**N0 contre N0.1.** Les verdicts de N0 (R-036 à R-160) viennent d'un modèle aux jambes de 13,4 g ; N0.1 a 17 SG90 de 9 g et une semelle arrondie attachée à 15° (R-163 §1 bis). Une recette de N0 est à rejuger sur N0.1, comme R-163 et R-164 l'ont fait."
+   ]
+  }
+ },
+ "bras": {
+  "existant": [
+   "Rien n'a été monté : tout était simulé. Le sprint « Print Your Own Optimus » (29.4 au 10.5.2026) a des bras en MuJoCo : le **SO-ARM100** et le **Koch**, un bras à 7 articulations dont la prise n'a jamais pris, le bras gauche de N1. Ce qui a été atteint : **atteindre un point**, rien d'autre (le meilleur : 6,7 cm d'erreur sur le SO-100, aussi bien que la cinématique inverse de référence ; 16 à 20 % de réussite à 3 cm). Aucune politique apprise, aucun jeu de données, aucune prise. Un plan de matériel (11 servos, un Raspberry Pi et une carte PCA9685) jamais commandé.",
+   "**Le point de départ proposé** : le SO-ARM100 (ou son successeur SO-101), le bras ouvert de LeRobot, déjà décrit pour MuJoCo : six articulations dont la pince, des servos à bus Feetech, des pièces à imprimer publiées. C'est le **B0**. Les versions suivantes changent une chose à la fois, comme N0.1 à N0.8 pour le robot."
+  ],
+  "versions": [
+   {
+    "nom": "B0",
+    "version": "le SO-ARM100 tel que publié",
+    "change": "la pince à deux doigts parallèles"
+   },
+   {
+    "nom": "B0.1",
+    "version": "la main de Yoan à trois doigts",
+    "change": "deux doigts face à face, le troisième à 45° de l'un d'eux"
+   },
+   {
+    "nom": "B0.2",
+    "version": "B0.1, l'angle du troisième doigt balayé",
+    "change": "30, 45, 60 et 90°"
+   },
+   {
+    "nom": "B0.3",
+    "version": "trois doigts symétriques à 120°",
+    "change": "la prise de l'OpenHand de Yale ou de la main Robotiq"
+   },
+   {
+    "nom": "B0.4",
+    "version": "B0, des moteurs sans balais avec réducteur aux trois articulations porteuses",
+    "change": "le couple, la poussée, l'inertie"
+   }
+  ],
+  "intro": [
+   "Chaque exercice : **la référence à dessiner** (le geste d'un humain ou une trajectoire calculée), **ce qui est payé** (imiter la référence, réussir la tâche), **la réussite mesurée** (sur 30 essais au hasard, comme le banc du robot)."
+  ],
+  "familles": [
+   {
+    "numero": 1,
+    "titre": "Atteindre et suivre (sans objet)",
+    "texte": "",
+    "exercices": [
+     {
+      "n": 1,
+      "nom": "Atteindre un point",
+      "detail": "la référence : une trajectoire en cloche ; réussi : à moins de 1 cm, en moins de 2 s",
+      "etat": {
+       "statut": "appris",
+       "cahier": "R-282",
+       "resume": "30 sur 30, 0,21 cm"
+      }
+     },
+     {
+      "n": 2,
+      "nom": "Suivre une cible qui bouge",
+      "detail": "un cercle, un huit, à vitesse donnée ; réussi : l'écart moyen sous 1 cm",
+      "etat": {
+       "statut": "appris",
+       "cahier": "R-285",
+       "resume": "30 sur 30, 0,21 cm d'écart moyen"
+      }
+     },
+     {
+      "n": 3,
+      "nom": "Tenir une pose malgré une poussée",
+      "detail": "réussi : revenir à moins de 1 cm en 1 s",
+      "etat": {
+       "statut": "pas appris",
+       "cahier": "R-287",
+       "resume": "12 puis 2 sur 30 ; les servos seuls en tiennent 30"
+      }
+     },
+     {
+      "n": 4,
+      "nom": "Tracer : écrire une lettre, dessiner un carré sur la table",
+      "detail": "réussi : l'écart au tracé sous 5 mm",
+      "etat": {
+       "statut": "appris",
+       "cahier": "R-288",
+       "resume": "30 sur 30, 3,3 mm"
+      }
+     }
+    ]
+   },
+   {
+    "numero": 2,
+    "titre": "Prendre et poser",
+    "texte": "",
+    "exercices": [
+     {
+      "n": 5,
+      "nom": "Prendre un cube et le soulever de 10 cm",
+      "detail": "réussi : tenu 3 s",
+      "etat": null
+     },
+     {
+      "n": 6,
+      "nom": "Prendre un cylindre couché, un cylindre debout, une sphère",
+      "detail": "la prise ronde : là où la main de Yoan doit faire mieux que la pince",
+      "etat": null
+     },
+     {
+      "n": 7,
+      "nom": "Prendre un objet plat contre la table",
+      "detail": "une carte, une pièce : le doigt qui glisse dessous",
+      "etat": null
+     },
+     {
+      "n": 8,
+      "nom": "Poser à un endroit précis",
+      "detail": "réussi : à moins de 1 cm, debout",
+      "etat": null
+     },
+     {
+      "n": 9,
+      "nom": "Ramasser et lancer dans une boîte",
+      "detail": "réussi : dans la boîte",
+      "etat": null
+     }
+    ]
+   },
+   {
+    "numero": 3,
+    "titre": "Agencer",
+    "texte": "",
+    "exercices": [
+     {
+      "n": 10,
+      "nom": "Empiler deux, puis trois cubes",
+      "detail": "réussi : la tour tient 3 s",
+      "etat": null
+     },
+     {
+      "n": 11,
+      "nom": "Trier par couleur dans deux bacs",
+      "detail": "",
+      "etat": null
+     },
+     {
+      "n": 12,
+      "nom": "Insérer une cheville dans un trou",
+      "detail": "le jeu : 2 mm, puis 1 mm",
+      "etat": null
+     },
+     {
+      "n": 13,
+      "nom": "Retourner un objet",
+      "detail": "le poser sur l'autre face",
+      "etat": null
+     },
+     {
+      "n": 14,
+      "nom": "Passer un objet d'une main à l'autre",
+      "detail": "deux bras ; plus tard",
+      "etat": null
+     }
+    ]
+   },
+   {
+    "numero": 4,
+    "titre": "Outils et mécanismes",
+    "texte": "",
+    "exercices": [
+     {
+      "n": 15,
+      "nom": "Pousser un objet jusqu'à une cible",
+      "detail": "sans le prendre",
+      "etat": null
+     },
+     {
+      "n": 16,
+      "nom": "Ouvrir et fermer un tiroir ; tourner une poignée ; appuyer sur un bouton",
+      "detail": "",
+      "etat": null
+     },
+     {
+      "n": 17,
+      "nom": "Verser : un gobelet de billes dans un autre",
+      "detail": "réussi : 90 % des billes versées",
+      "etat": null
+     },
+     {
+      "n": 18,
+      "nom": "Tourner un objet dans la main",
+      "detail": "la manipulation fine : l'exercice qui départage les mains",
+      "etat": null
+     },
+     {
+      "n": 19,
+      "nom": "Utiliser un outil : une spatule, un tournevis",
+      "detail": "plus tard",
+      "etat": null
+     }
+    ]
+   },
+   {
+    "numero": 5,
+    "titre": "Avec N0 (plus tard)",
+    "texte": "le bras de N0.1 (épaule en deux servos, coude) apprend les mêmes gestes à son échelle : saluer, pointer, prendre une balle légère, se relever en poussant sur les mains.",
+    "exercices": []
+   }
+  ],
+  "ordre": [
+   "Les familles dans l'ordre (1 → 4), chaque exercice repris du modèle d'avant (l'exercice demandé en entrée, les paies des exercices déjà appris gardées, l'oubli mesuré à chaque banc), sur B0 d'abord ; puis les mains (B0.1 à B0.3) sur la famille 2, où elles se départagent ; les moteurs (B0.4) sur les familles 1 et 3. Le modèle compilé du bras se publie à chaque étape (les poids, le réseau en ONNX, la scène MuJoCo, les références, les bancs), sur notre site et sur Hugging Face au format de LeRobot. Première compilation, celle de la famille 1 (R-289), par reprise d'une spécialiste : un échec, deux fois ; la suite est la distillation (un réseau qui imite les spécialistes), puis un court apprentissage par renforcement."
+  ],
+  "n": 19,
+  "n_essayes": 4
+ }
+}
