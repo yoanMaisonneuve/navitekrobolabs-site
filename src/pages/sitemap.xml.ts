@@ -4,7 +4,7 @@ import labo from '../data/labo.json';
 import { versAnglais } from '../lib/langue';
 
 const PAGES = ['/', '/en/', '/these/', '/robots/', '/recherche/', '/recherche/choix-des-moteurs/', '/recherche/le-palier/',
-	'/recherche/plusieurs-cartes/', '/recherche/reseau/', '/films/', '/build/', '/code/', '/journal/', '/pourquoi/'];
+	'/recherche/plusieurs-cartes/', '/recherche/reseau/', '/films/', '/build/', '/achat/', '/code/', '/journal/', '/pourquoi/'];
 const EN = PAGES.filter((p) => p !== '/' && p !== '/en/')
 	.map((p) => versAnglais(p))
 	.filter((p): p is string => Boolean(p));

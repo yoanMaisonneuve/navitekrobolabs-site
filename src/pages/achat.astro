@@ -1,0 +1,304 @@
+---
+/**
+ * « Achat » : ce qu'on peut acheter aujourd'hui (Yoan, 2.12.2026 15:29 : « ajoute une page Achat et explique ce qu'on peut acheter
+ * aujourd'hui si on veut acheter un modèle à l'unité : quelqu'un qui voudrait déballer le robot et lui dire : déplace-moi ces boîtes,
+ * amène-les là-bas ; l'état de la robotique humanoïde en ce moment ; quelqu'un qui veut acheter n'achète pas nécessairement de nous, on
+ * donne tout à imprimer gratuit »). Le point de départ : une conversation de Yoan avec un assistant IA ; chaque prix et chaque date
+ * revérifiés au web le 2.12.2026 (les sources en bas de page). La lecture à voix haute : public/achat-lecture.mp3
+ * (loops/outils/voix/lecture_haute.py, la voix Sylvie). Les prix changent vite : la page porte sa date.
+ */
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+
+const unite = [
+	{
+		nom: 'Unitree R1',
+		qui: 'Unitree, Chine',
+		taille: '1,23 m',
+		prix: '4 900 $ (R1 Air), 5 900 $ (R1), 10 500 $ (R1 EDU)',
+		recu: 'Batterie, chargeur, télécommande. Seule la version EDU se programme.',
+		boites: 'Non : il marche, garde son équilibre et fait des démonstrations ; porter vos boîtes, il faut le lui apprendre.',
+	},
+	{
+		nom: 'Unitree G1',
+		qui: 'Unitree, Chine',
+		taille: '1,32 m, 35 kg',
+		prix: '13 500 $ (la version de base, chez Unitree) ; environ 18 000 $ chez un revendeur américain ; la version EDU sur devis, de 40 000 à 80 000 $ chez les revendeurs',
+		recu: 'Batterie, chargeur. La version de base n’a pas de kit de développement : pour lui apprendre un geste, il faut l’EDU.',
+		boites: 'Non : une plateforme de recherche ; ses bras portent environ 2 à 3 kg chacun.',
+	},
+	{
+		nom: 'Booster K1',
+		qui: 'Booster Robotics, Chine',
+		taille: '0,95 m',
+		prix: 'environ 6 000 $, sur demande',
+		recu: 'Pour l’éducation et la recherche.',
+		boites: 'Non.',
+	},
+	{
+		nom: 'Noetix Bumi',
+		qui: 'Noetix, Chine',
+		taille: '0,94 m, 12 kg',
+		prix: 'lancé en Chine à 9 998 yuans (environ 1 400 $) ; ailleurs, chez des revendeurs, de 3 500 à 10 000 $',
+		recu: 'Un petit humanoïde pour apprendre et jouer.',
+		boites: 'Non.',
+	},
+	{
+		nom: '1X NEO',
+		qui: '1X, Norvège et États-Unis',
+		taille: 'taille adulte',
+		prix: '20 000 $, ou 499 $ par mois (aux États-Unis ; un dépôt remboursable de 200 $)',
+		recu: 'Le seul humanoïde pensé pour la maison et vendu au public. Il fait seul des tâches simples (prendre un objet, ouvrir une porte) ; pour le reste, un opérateur de 1X le pilote à distance, en voyant par ses caméras.',
+		boites: 'Peut-être, avec un humain à distance : 1X annonce qu’il porte environ 25 kg. Les livraisons sont promises pour la fin de 2026 aux États-Unis ; fin novembre, aucune n’était encore vérifiée publiquement. Ailleurs : 2027.',
+	},
+];
+
+const flotte = [
+	{ nom: 'Agility Digit', qui: 'Agility Robotics, États-Unis', etat: 'Le plus avancé pour déplacer des bacs en entrepôt. À l’achat, environ 200 000 $ et 36 000 $ par an de logiciel et d’entretien ; en location, environ 8 500 $ par mois et 25 000 $ d’installation (son prospectus boursier, 2026). Il travaille aujourd’hui dans une zone clôturée ; le Digit 5, en 2027.' },
+	{ nom: 'Apptronik Apollo', qui: 'Apptronik, États-Unis', etat: 'Des projets pilotes (Mercedes-Benz, GXO, Jabil), aucun prix public ; la version commerciale est attendue en 2027.' },
+	{ nom: 'Figure 03', qui: 'Figure AI, États-Unis', etat: 'Ne prend ni commande ni dépôt : il travaille chez des partenaires industriels (BMW). Son PDG a évoqué une location à la maison vers 600 $ par mois, sans date. Un site qui vous vend un Figure 03 n’est pas officiel.' },
+	{ nom: 'Atlas électrique', qui: 'Boston Dynamics, États-Unis', etat: 'En production depuis janvier 2026 ; toute la production de 2026 va à Hyundai et à Google DeepMind. D’autres clients, pas avant 2027.' },
+	{ nom: 'Tesla Optimus', qui: 'Tesla, États-Unis', etat: 'Pas en vente : Tesla annonce ses premières ventes à l’extérieur vers la fin de 2027. Aucune commande ni liste d’attente.' },
+];
+
+const sources = [
+	['La boutique d’Unitree (R1, G1)', 'https://shop.unitree.com/'],
+	['Les prix du G1 et de ses versions, relevés en novembre 2026 (botinfo.ai)', 'https://botinfo.ai/articles/unitree-g1'],
+	['Les prix du R1 (robozaps)', 'https://blog.robozaps.com/b/unitree-r1-review'],
+	['Booster K1 (robotpriceindex)', 'https://robotpriceindex.com/robots/booster-k1'],
+	['Noetix Bumi (robozaps)', 'https://blog.robozaps.com/b/noetix-bumi-review'],
+	['1X NEO, la page du fabricant', 'https://www.1x.tech/neo'],
+	['1X NEO, l’état des livraisons (technology.org, 21.11.2026)', 'https://www.technology.org/2026/11/21/1x-neo-home-robot-what-it-can-do-2026/'],
+	['Agility Robotics, le prospectus S-1/A (SEC, 2026)', 'https://www.sec.gov/Archives/edgar/data/0002074973/000121390026120832/ea0312345-s1a1_agility.htm'],
+	['Agility Digit à 8 500 $ par mois (The Conveyor)', 'https://www.theconveyor.co/p/agility-robotics-digit-humanoid-robot-cost'],
+	['Figure 03 : est-il à vendre ? (robozaps)', 'https://blog.robozaps.com/b/figure-03-review'],
+	['Apptronik Apollo (robozaps)', 'https://blog.robozaps.com/b/apptronik-apollo-review'],
+	['Atlas en production, CES 2026 (BigGo News)', 'https://biggo.com/news/202601070221_Boston-Dynamics-Atlas-Production-CES-2026'],
+	['Tesla : Optimus en vente en 2027 (Electrek, 20.08.2026)', 'https://electrek.co/2026/08/20/tesla-jpmorgan-fremont-fsd-v15-hw4-optimus-2027/'],
+];
+---
+
+<Base
+	title="Acheter un robot humanoïde aujourd’hui — Navitek Robolabs"
+	description="Peut-on commander un humanoïde, le déballer et lui dire de déplacer des boîtes ? Ce qui s’achète à l’unité, ce qui se loue aux entreprises, ce qui manque encore : l’état du marché au 2 décembre 2026."
+	current="achat"
+>
+	<header class="p-tete">
+		<p class="p-sur">Achat · l’état du marché au 2 décembre 2026</p>
+		<h1 class="p-titre">Acheter un humanoïde, le déballer, lui dire&nbsp;: «&nbsp;déplace ces boîtes&nbsp;»</h1>
+		<p class="p-chapeau">
+			Peut-on, aujourd’hui, commander un robot humanoïde en ligne, le recevoir avec sa batterie et son chargeur, et lui demander
+			de porter des boîtes d’une pièce à l’autre&nbsp;? <strong>Pas encore tout à fait.</strong> Voici ce qui s’achète à l’unité, ce
+			qui se loue seulement aux entreprises, et ce qui manque encore. Nous, nous ne vendons rien&nbsp;: nos robots, on les donne à
+			imprimer, gratuitement. Cette page dit ce qui existe ailleurs, pour que vous choisissiez en connaissance de cause.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">environ 5 min</span>
+		<audio id="lh-audio" src="/achat-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<section class="p-section">
+		<p class="p-code">La réponse en bref</p>
+		<ol class="ac-bref">
+			<li><strong>On peut acheter un humanoïde à l’unité</strong>, livré avec sa batterie et son chargeur&nbsp;: de 4&nbsp;900&nbsp;$ US (Unitree R1 Air, 1,23&nbsp;m) à 13&nbsp;500&nbsp;$ US (Unitree G1, 1,32&nbsp;m), plus le transport et les droits. Ce sont des plateformes&nbsp;: elles marchent et gardent leur équilibre, mais ne savent pas déplacer vos boîtes en sortant de la caisse. Il faut leur apprendre le geste, et pour les programmer, il faut leur version «&nbsp;EDU&nbsp;», bien plus chère.</li>
+			<li><strong>Un seul humanoïde est pensé pour la maison et vendu au public</strong>&nbsp;: le NEO de 1X (20&nbsp;000&nbsp;$ US, ou 499&nbsp;$ par mois, aux États-Unis). Il fait seul des tâches simples&nbsp;; pour les autres, un opérateur humain le pilote à distance. Ses premières livraisons sont promises pour la fin de 2026.</li>
+			<li><strong>Les robots qui savent vraiment porter des bacs toute la journée ne se vendent pas au panier</strong>&nbsp;: Agility Digit, Apptronik Apollo, Figure&nbsp;03, l’Atlas de Boston Dynamics passent par un projet pilote ou une location en flotte, avec la cartographie des lieux, pour des milliers de dollars par mois.</li>
+			<li><strong>«&nbsp;Prends ces boîtes et amène-les là-bas&nbsp;» marche aujourd’hui</strong> pour des bacs standard, sur un parcours balisé, après quelques jours d’installation&nbsp;; pas encore pour des boîtes de carton quelconques, dans une maison qu’il n’a jamais vue.</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<h2>Ce qu’on peut commander à l’unité</h2>
+		<p>Les prix sont en dollars américains, au fabricant, avant les taxes, le transport et les droits de douane. Ils ont changé plusieurs fois cette année&nbsp;: vérifiez-les avant de commander.</p>
+		<div class="ac-cartes">
+			{unite.map((r) => (
+				<article class="p-carte ac-carte">
+					<h3 class="ac-nom">{r.nom}<span class="ac-qui">{r.qui} · {r.taille}</span></h3>
+					<p class="ac-prix">{r.prix}</p>
+					<p>{r.recu}</p>
+					<p class="ac-boites"><span class="ac-q">Déplacer vos boîtes tout seul&nbsp;?</span> {r.boites}</p>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="p-section">
+		<h2>Ce qui se loue seulement aux entreprises</h2>
+		<p>Ceux-là savent faire le geste&nbsp;: prendre un bac sur une pile ou un convoyeur et le porter plus loin. Mais ils ne se commandent pas sur un site web&nbsp;: on passe par un projet pilote ou un contrat de location de flotte, qui comprend la recharge, l’entretien et le logiciel.</p>
+		<div class="ac-cartes">
+			{flotte.map((r) => (
+				<article class="p-carte ac-carte">
+					<h3 class="ac-nom">{r.nom}<span class="ac-qui">{r.qui}</span></h3>
+					<p>{r.etat}</p>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="p-section">
+		<h2>Pourquoi «&nbsp;déplace ces boîtes&nbsp;» n’est pas encore un réglage d’usine</h2>
+		<p><b>Ce qui marche.</b> Une tâche répétée et balisée&nbsp;: des bacs de la même taille, d’un point A à un point B, réglée dans le logiciel de flotte du fabricant, après la cartographie des lieux. Les nouveaux cerveaux «&nbsp;vision-langage-action&nbsp;» (Helix chez Figure, GR00T chez NVIDIA, π0 chez Physical Intelligence, LeRobot en code ouvert) comprennent une consigne en mots de tous les jours&nbsp;; ce qui leur manque encore, c’est la fiabilité quand tout change.</p>
+		<p><b>La prise.</b> Une boîte de déménagement n’a pas de poignée. Posée à plat au sol, une pince ou une main la saisit mal&nbsp;; il faut des poignées découpées, une table à hauteur de taille, ou des bras qui la plaquent contre le torse.</p>
+		<p><b>Le chemin.</b> Sur un plancher plat, d’une pièce à l’autre du même étage, ça va. Un seuil de porte haut, une rampe, un escalier, une boîte qui cache la vue des caméras&nbsp;: c’est là que les robots d’aujourd’hui butent encore.</p>
+		<p><b>La batterie.</b> Quelques heures par charge, selon le poids porté&nbsp;: il faut prévoir des pauses de recharge ou des batteries de rechange.</p>
+		<p><b>Le poids.</b> Une boîte de 4 à 5&nbsp;kg (une dizaine de livres) est dans les cordes des grands humanoïdes&nbsp;; pas toujours dans celles d’un petit robot de recherche, dont chaque bras porte deux ou trois kilos.</p>
+	</section>
+
+	<section class="p-section">
+		<h2>Avant d’acheter</h2>
+		<ol class="ac-bref">
+			<li>Demandez par écrit ce que le robot fait <strong>seul</strong>, sans opérateur à distance.</li>
+			<li>Pour lui apprendre un geste, il faut sa version de développement (l’«&nbsp;EDU&nbsp;»)&nbsp;: la version de base ne s’ouvre pas à votre code.</li>
+			<li>Comptez le transport, les droits et la garantie&nbsp;: acheter au fabricant coûte moins cher, un revendeur près de chez vous répare plus vite.</li>
+			<li>Méfiez-vous des sites qui vendent un robot qui n’est pas en vente (Figure&nbsp;03, Optimus) ou qui demandent un dépôt pour lui.</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<h2>Et nous&nbsp;?</h2>
+		<p>Navitek ne vend pas de robot. Nos humanoïdes, N0.1 et N0.8, mesurent 33&nbsp;cm, apprennent en simulation et s’impriment chez soi&nbsp;: les pièces, le code et les modèles appris sont gratuits et ouverts. Ce ne sont pas des déménageurs&nbsp;: ce sont des robots pour apprendre comment un robot apprend, et pour que n’importe qui puisse en construire un, l’ouvrir, le réparer et le transmettre.</p>
+		<div class="p-boutons">
+			<a href="/build" class="p-bouton">Imprimer le nôtre</a>
+			<a href="/robots" class="p-bouton">Nos robots</a>
+			<a href="/code" class="p-bouton">Le code</a>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Les sources, consultées le 2 décembre 2026</p>
+		<ul class="ac-sources">
+			{sources.map(([t, u]) => (
+				<li><a href={u} rel="noopener">{t}</a></li>
+			))}
+		</ul>
+		<p class="p-note">Cette page part d’une conversation de Yoan avec un assistant IA&nbsp;; chaque prix et chaque date ont été revérifiés aux sources ci-dessus. Les chiffres des revendeurs se contredisent souvent&nbsp;: quand ils divergent, la page donne celui du fabricant, ou une fourchette.</p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Reprendre la lecture';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.ac-bref {
+		margin: 0;
+		padding-left: 1.3rem;
+		display: grid;
+		gap: 0.8rem;
+	}
+	.ac-cartes {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+		gap: 1rem;
+		margin-top: 1.2rem;
+	}
+	.ac-carte {
+		display: block;
+	}
+	.ac-carte p {
+		margin: 0 0 0.7rem;
+	}
+	.ac-nom {
+		font-family: var(--serif);
+		font-size: 1.25rem;
+		margin: 0 0 0.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.ac-qui {
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		font-weight: 400;
+	}
+	.ac-prix {
+		font-weight: 600;
+		color: var(--c-accent);
+	}
+	.ac-boites {
+		border-top: 1px solid var(--c-rule);
+		padding-top: 0.6rem;
+		margin-bottom: 0 !important;
+	}
+	.ac-q {
+		font-weight: 600;
+	}
+	.ac-sources {
+		margin: 0 0 1rem;
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.35rem;
+		overflow-wrap: anywhere;
+	}
+</style>
