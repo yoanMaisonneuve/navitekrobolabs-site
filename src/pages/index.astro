@@ -37,7 +37,7 @@ const essais = derniers.records.map((d, k) => ({
 			? `${nf(d.vitesse, 1)} cm/s · ${d.debout} robots sur 30 debout · ${nf(d.kmh_humain, 1)} km/h à l'échelle humaine`
 			: `${nf(d.vitesse, 1)} cm/s · ${d.debout} robots sur 30 debout`,
 }));
-const avecN08 = derniers.records.some((d) => d.robot === 'N0.8');
+const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 ---
 
 <Base
@@ -60,7 +60,7 @@ const avecN08 = derniers.records.some((d) => d.robot === 'N0.8');
 	<p class="a-sous-scene">
 		Chaque pas est celui du robot en simulation (MuJoCo, aux couples réels de ses servos)&nbsp;: le robot du milieu de trente départs,
 		rejoué tel quel.{' '}
-		{avecN08 && 'N0.8, c’est N0.1 avec les hanches à 4,4 cm, un élastique au genou et des servos plus forts (MG92B) aux hanches et aux genoux. '}
+		{avecN08a && 'N0.8a, c’est N0.1 avec les hanches à 4,4 cm, un élastique au genou et des servos plus forts (MG92B) aux hanches et aux genoux. Le vrai N0.8 a aussi la cheville et le tibia inversés de N0.5 et l’épaule plus haute de N0.4 ; il commence son entraînement (R-278). '}
 		Rien n'est encore imprimé.
 	</p>
 
@@ -78,7 +78,7 @@ const avecN08 = derniers.records.some((d) => d.robot === 'N0.8');
 		<h2>{r.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, et au-delà` : `Vers ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
 			Le but&nbsp;: 90&nbsp;cm/s, environ 2,4 fois sa taille par seconde (posé le 19 novembre à 60&nbsp;cm/s&nbsp;; dépassé le 29 et remonté
-			à 75&nbsp;; approché le 30 novembre par N0.8, à 70,9&nbsp;cm/s&nbsp;; remonté à 90 le 1er&nbsp;décembre). Chaque point est un record
+			à 75&nbsp;; approché le 30 novembre par N0.8a, à 70,9&nbsp;cm/s&nbsp;; remonté à 90 le 1er&nbsp;décembre). Chaque point est un record
 			de N0.1, mesuré au même banc (trente robots, dix secondes, la vitesse tenue par ceux qui restent debout). Rapporté à sa taille par le
 			nombre de Froude, le record de N0.1, {nf(r.vitesse, 1)}&nbsp;cm/s, vaut {nf(r.kmh_humain, 1)}&nbsp;km/h pour un humain de mêmes
 			proportions&nbsp;; l'objectif, {nf(o.kmh_humain, 1)}&nbsp;km/h&nbsp;: une marche, pas encore une course.

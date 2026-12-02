@@ -34,7 +34,7 @@ const runs = derniers.records.map((d, k) => ({
 			? `${nf(d.vitesse, 1)} cm/s · ${d.debout} of 30 robots standing · ${nf(d.kmh_humain, 1)} km/h at human scale`
 			: `${nf(d.vitesse, 1)} cm/s · ${d.debout} of 30 robots standing`,
 }));
-const withN08 = derniers.records.some((d) => d.robot === 'N0.8');
+const withN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 const first = chronologie[0];
 const last = chronologie[chronologie.length - 1];
 ---
@@ -60,7 +60,7 @@ const last = chronologie[chronologie.length - 1];
 	<p class="en-sous-scene">
 		Every step is the robot's own, from the simulation (MuJoCo, with its servos' real torques): the median robot of thirty starts,
 		replayed as is.{' '}
-		{withN08 && 'N0.8 is N0.1 with hips 4.4 cm apart, a knee elastic and stronger servos (MG92B) at hips and knees. '}
+		{withN08a && 'N0.8a is N0.1 with hips 4.4 cm apart, a knee elastic and stronger servos (MG92B) at hips and knees. The true N0.8 also has N0.5’s inverted ankle and shin and N0.4’s higher shoulder; its training starts now (R-278). '}
 		Nothing has been printed yet.
 	</p>
 
@@ -78,7 +78,7 @@ const last = chronologie[chronologie.length - 1];
 		<h2>{r.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, and beyond` : `Toward ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
 			The goal: 90&nbsp;cm/s, about 2.4 times its height per second (set on November 19 at 60&nbsp;cm/s; passed on the 29th and raised to
-			75; approached on November 30 by N0.8, at 70.9&nbsp;cm/s; raised to 90 on December 1). Each point is an N0.1 record, measured on the
+			75; approached on November 30 by N0.8a, at 70.9&nbsp;cm/s; raised to 90 on December 1). Each point is an N0.1 record, measured on the
 			same bench (thirty robots, ten seconds, the speed held by those still standing). Scaled to its size with the Froude number, N0.1's
 			{nf(r.vitesse, 1)}&nbsp;cm/s record equals {nf(r.kmh_humain, 1)}&nbsp;km/h for a human with the same proportions; the goal,
 			{nf(o.kmh_humain, 1)}&nbsp;km/h: a walk, not yet a run.

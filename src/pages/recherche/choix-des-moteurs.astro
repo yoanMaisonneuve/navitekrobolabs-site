@@ -30,8 +30,8 @@ const rec = M.record;
 const ch = M.cheville;
 const besoins = [
 	{ q: 'La course de référence, au genou, à 60 cm/s', v: `${nf(g60, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
-	{ q: 'La course de référence, au genou, à 75 cm/s, notre objectif', v: `${nf(g75, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
-	{ q: 'La course de référence, au genou, à 90 cm/s', v: `${nf(g90, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
+	{ q: 'La course de référence, au genou, à 75 cm/s', v: `${nf(g75, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
+	{ q: 'La course de référence, au genou, à 90 cm/s, notre objectif depuis le 1er décembre', v: `${nf(g90, 0)} °/s`, s: `un SG90 : ${sgv} à vide` },
 	{ q: 'La cheville de côté, debout sur un pied', v: `${nf(ch.couple_Nm, 3)} N·m`, s: `un SG90 : ${nf(M.sg90_Nm, 3)} N·m, donc ${nf(100 * ch.part_sg90, 0)} % utilisé` },
 	{ q: `L’électricité, au record (${nf(rec.vitesse_cm_s, 2)} cm/s, les ${rec.debout} debout)`, v: `${nf(rec.watts, 1)} W, ${nf(rec.amperes, 1)} A`, s: `${nf(rec.watts_meca, 1)} W de puissance mécanique, ${nf(rec.watts_joule, 1)} W de chaleur, sous 4,8 V` },
 ];

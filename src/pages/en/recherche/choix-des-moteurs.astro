@@ -56,8 +56,8 @@ const rec = M.record;
 const ch = M.cheville;
 const besoins = [
 	{ q: 'The reference run, at the knee, at 60 cm/s', v: `${nf(g60, 0)} °/s`, s: `an SG90: ${sgv} with no load` },
-	{ q: 'The reference run, at the knee, at 75 cm/s, our goal', v: `${nf(g75, 0)} °/s`, s: `an SG90: ${sgv} with no load` },
-	{ q: 'The reference run, at the knee, at 90 cm/s', v: `${nf(g90, 0)} °/s`, s: `an SG90: ${sgv} with no load` },
+	{ q: 'The reference run, at the knee, at 75 cm/s', v: `${nf(g75, 0)} °/s`, s: `an SG90: ${sgv} with no load` },
+	{ q: 'The reference run, at the knee, at 90 cm/s, our goal since December 1', v: `${nf(g90, 0)} °/s`, s: `an SG90: ${sgv} with no load` },
 	{ q: 'The ankle, sideways, standing on one foot', v: `${nf(ch.couple_Nm, 3)} N·m`, s: `an SG90: ${nf(M.sg90_Nm, 3)} N·m, so ${nf(100 * ch.part_sg90, 0)}% used` },
 	{ q: `Electricity, at the record (${nf(rec.vitesse_cm_s, 2)} cm/s, all ${rec.debout} standing)`, v: `${nf(rec.watts, 1)} W, ${nf(rec.amperes, 1)} A`, s: `${nf(rec.watts_meca, 1)} W of mechanical power, ${nf(rec.watts_joule, 1)} W of heat, at 4.8 V` },
 ];
