@@ -1,74 +1,74 @@
 {
- "ecrit": "2026-12-02 00:31",
+ "ecrit": "2026-12-02 15:54",
  "robots": [
-  "N0.1",
   "N0.8a",
-  "N0.8"
+  "N0.8",
+  "N0.1"
  ],
  "seuil_debout": 20,
  "jambe_m": 0.218,
  "jambe_humain_m": 0.9,
- "regle": "la vitesse tenue médiane des robots debout les 10 s, à une commande où au moins 20 sur 30 tiennent, au banc à la physique de référence ; un record bat toutes les v★ antérieures, de tout robot ; montré seulement quand son cahier a son verdict",
+ "regle": "la vitesse tenue médiane des robots debout les 10 s, à une commande où au moins 20 sur 30 tiennent, au banc à la physique de référence ; un record par version du robot (N0.8a, N0.8, N0.1) : sa plus haute v★ ; montré seulement quand son cahier a son verdict (« progression » : les records de tous les robots confondus, pour la courbe)",
  "records": [
   {
    "rang": 1,
    "robot": "N0.8a",
-   "course": "N0.8-R275-K16-P64-150281",
-   "cahier": "R-275",
+   "course": "N0.8-R276-K16a-150284",
+   "cahier": "R-276",
    "verdict_cahier": "jugé",
-   "vitesse": 70.94,
-   "debout": 28,
-   "commande": 90.0,
-   "date": "2026-11-30",
-   "fin": "2026-11-30 23:30",
+   "vitesse": 71.25,
+   "debout": 27,
+   "commande": 100.0,
+   "date": "2026-12-01",
+   "fin": "2026-12-01 22:54",
    "banc": "banc-course-80-110",
-   "froude": 0.2353,
-   "kmh_humain": 5.19,
+   "froude": 0.2374,
+   "kmh_humain": 5.21,
    "essai": "dernier-1",
    "modele": "modele-n0-1-pied31.5c-hanches44",
-   "robot_rejoue": 51,
-   "vitesse_robot_cm_s": 71.1,
-   "rendu": "le modèle de rendu de N0.1, les hanches à 4,4 cm comme en simulation ; les boîtiers des servos gardent la taille d'un SG90 (la simulation ne change que le couple, la vitesse et la masse des MG92B)"
+   "robot_rejoue": 89,
+   "vitesse_robot_cm_s": 71.25,
+   "rendu": "le modèle de rendu de N0.1, les hanches à 4,4 cm comme en simulation ; les boîtiers des servos gardent la taille d'un SG90 (la simulation ne change que le couple, la vitesse et la masse des MG92B) ; l'élastique du genou ne se voit pas"
   },
   {
    "rang": 2,
-   "robot": "N0.8a",
-   "course": "N0.8-R272-T65",
-   "cahier": "R-272",
+   "robot": "N0.8",
+   "course": "N0.8-R281-B-150291",
+   "cahier": "R-281",
    "verdict_cahier": "jugé",
-   "vitesse": 70.43,
-   "debout": 28,
+   "vitesse": 65.42,
+   "debout": 27,
    "commande": 100.0,
-   "date": "2026-11-30",
-   "fin": "2026-11-30 17:54",
-   "banc": "banc-course-80-110",
-   "froude": 0.2319,
-   "kmh_humain": 5.15,
+   "date": "2026-12-02",
+   "fin": "2026-12-02 09:46",
+   "banc": "banc-course-70-100",
+   "froude": 0.2001,
+   "kmh_humain": 4.79,
    "essai": "dernier-2",
-   "modele": "modele-n0-1-pied31.5c-hanches44",
-   "robot_rejoue": 64,
-   "vitesse_robot_cm_s": 70.47,
-   "rendu": "le modèle de rendu de N0.1, les hanches à 4,4 cm comme en simulation ; les boîtiers des servos gardent la taille d'un SG90 (la simulation ne change que le couple, la vitesse et la masse des MG92B)"
+   "modele": "modele-n0-1-pied31.5c-hanches44-epaule2-cheville",
+   "robot_rejoue": 116,
+   "vitesse_robot_cm_s": 65.17,
+   "rendu": "le modèle de rendu de N0.1 avec les hanches à 4,4 cm, l'épaule plus haute (2 cm) et la cheville et le tibia inversés, comme en simulation (le corps de N0.6) ; les boîtiers des servos gardent la taille d'un SG90 (la simulation ne change que le couple, la vitesse et la masse des MG92B) ; l'élastique du genou ne se voit pas"
   },
   {
    "rang": 3,
-   "robot": "N0.8a",
-   "course": "N0.8-R268-N8-T65-150270",
-   "cahier": "R-268",
+   "robot": "N0.1",
+   "course": "N0.1-R267-T-150267",
+   "cahier": "R-267",
    "verdict_cahier": "jugé",
-   "vitesse": 69.28,
-   "debout": 29,
+   "vitesse": 65.35,
+   "debout": 27,
    "commande": 90.0,
-   "date": "2026-11-30",
-   "fin": "2026-11-30 05:50",
+   "date": "2026-11-29",
+   "fin": "2026-11-29 22:36",
    "banc": "banc-course-80-110",
-   "froude": 0.2244,
-   "kmh_humain": 5.07,
+   "froude": 0.1997,
+   "kmh_humain": 4.78,
    "essai": "dernier-3",
-   "modele": "modele-n0-1-pied31.5c-hanches44",
-   "robot_rejoue": 31,
-   "vitesse_robot_cm_s": 69.11,
-   "rendu": "le modèle de rendu de N0.1, les hanches à 4,4 cm comme en simulation ; les boîtiers des servos gardent la taille d'un SG90 (la simulation ne change que le couple, la vitesse et la masse des MG92B)"
+   "modele": "modele-n0-1-pied31.5c",
+   "robot_rejoue": 40,
+   "vitesse_robot_cm_s": 65.4,
+   "rendu": "le modèle de rendu de N0.1"
   }
  ],
  "progression": [
@@ -359,26 +359,34 @@
    "vitesse": 70.94,
    "debout": 28,
    "commande": 90.0
-  }
- ],
- "en_attente": [
+  },
   {
    "date": "2026-12-01 22:54",
    "robot": "N0.8a",
    "course": "N0.8-R276-K16a-150284",
-   "cahier": "R-276",
    "vitesse": 71.25,
    "debout": 27,
    "commande": 100.0
+  }
+ ],
+ "en_attente": [
+  {
+   "date": "2026-12-02 13:04",
+   "robot": "N0.8",
+   "course": "N0.8-R286-D-150292",
+   "cahier": "R-286",
+   "vitesse": 67.34,
+   "debout": 23,
+   "commande": 100.0
   },
   {
-   "date": "2026-12-02 00:17",
-   "robot": "N0.8a",
-   "course": "N0.8-R277-E-150285",
-   "cahier": "R-277",
-   "vitesse": 71.01,
-   "debout": 28,
-   "commande": 110.0
+   "date": "2026-12-02 15:01",
+   "robot": "N0.8",
+   "course": "N0.8-R286-D-150293",
+   "cahier": "R-286",
+   "vitesse": 66.09,
+   "debout": 24,
+   "commande": 100.0
   }
  ]
 }

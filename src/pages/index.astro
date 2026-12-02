@@ -26,12 +26,12 @@ const r = labo.record;
 const o = labo.objectif;
 const v = labo.verdicts as Record<string, number>;
 
-// Les trois derniers records, tous robots confondus (Yoan, 1.12.2026 : « les trois derniers records à la place de "penché comme un
-// avion" et "la marche" »), lus de src/data/derniers-records.json (navitek-sim/exporter_derniers_records.py, jamais à la main).
-const TITRES = ['Le record', 'Le précédent', "Celui d'avant"];
+// Un record par version du robot (Yoan, 2.12.2026 15:35 : « garde un record par version : le dernier record de N0.8a, le record de N0.8 et
+// le record de N0.1 » ; le 1.12 : les trois derniers records tous robots confondus, à la place de « penché comme un avion » et « la marche »),
+// lus de src/data/derniers-records.json (navitek-sim/exporter_derniers_records.py, jamais à la main) : N0.8a, N0.8, N0.1, dans cet ordre.
 const essais = derniers.records.map((d, k) => ({
 	nom: d.essai,
-	titre: `${TITRES[k] ?? 'Avant'} : ${d.robot} · ${jour(d.date)}`,
+	titre: `Le record de ${d.robot} · ${jour(d.date)}`,
 	detail:
 		k === 0
 			? `${nf(d.vitesse, 1)} cm/s · ${d.debout} robots sur 30 debout · ${nf(d.kmh_humain, 1)} km/h à l'échelle humaine`
@@ -60,7 +60,7 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 	<p class="a-sous-scene">
 		Chaque pas est celui du robot en simulation (MuJoCo, aux couples réels de ses servos)&nbsp;: le robot du milieu de trente départs,
 		rejoué tel quel.{' '}
-		{avecN08a && 'N0.8a, c’est N0.1 avec les hanches à 4,4 cm, un élastique au genou et des servos plus forts (MG92B) aux hanches et aux genoux. Le vrai N0.8 a aussi la cheville et le tibia inversés de N0.5 et l’épaule plus haute de N0.4 ; il commence son entraînement (R-278). '}
+		{avecN08a && 'N0.8a, c’est N0.1 avec les hanches à 4,4 cm, un élastique au genou et des servos plus forts (MG92B) aux hanches et aux genoux. Le vrai N0.8 a aussi la cheville et le tibia inversés de N0.5 et l’épaule plus haute de N0.4 ; il s’entraîne depuis la lignée de N0.6 et monte encore (R-278 à R-281). '}
 		Rien n'est encore imprimé.
 	</p>
 

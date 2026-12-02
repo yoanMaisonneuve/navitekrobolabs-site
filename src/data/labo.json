@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-01 23:02",
+ "ecrit": "2026-12-02 15:53",
  "record": {
   "vitesse": 65.35,
   "commande": 90.0,
@@ -203,20 +203,20 @@
    "debout": 27
   }
  ],
- "cahiers": 224,
+ "cahiers": 231,
  "debut": "2026-10-06",
- "fin": "2026-11-30",
- "hypotheses": 1552,
+ "fin": "2026-12-02",
+ "hypotheses": 1576,
  "verdicts": {
-  "partielle": 114,
-  "réfutée": 785,
-  "confirmée": 529,
-  "à revoir": 65,
+  "partielle": 115,
+  "réfutée": 793,
+  "confirmée": 542,
+  "à revoir": 67,
   "en attente": 59
  },
- "erreurs": 142,
- "apprentissages": 1675,
- "pas_simulation": 67892000000,
+ "erreurs": 147,
+ "apprentissages": 1696,
+ "pas_simulation": 73492000000,
  "en_cours": [
   {
    "id": "R-275",
@@ -290,61 +290,127 @@
  ],
  "derniers": [
   {
-   "id": "R-273",
-   "date": "2026-11-30",
-   "titre": "N0.8 passe 70 cm/s : la reprise suivante monte-t-elle encore ?",
+   "id": "R-283",
+   "date": "2026-12-02",
+   "titre": "Le modèle compilé de N0.8, étape 0 : l'exercice en entrée, à poids nuls, laisse-t-il la course telle quelle ?",
    "verdicts": {
-    "réfutée": 3
+    "confirmée": 2,
+    "réfutée": 2
    }
   },
   {
-   "id": "R-272",
-   "date": "2026-11-30",
-   "titre": "N0.8 : les reprises à la commande de 120 cm/s divergent-elles à cause de la commande ?",
+   "id": "R-282",
+   "date": "2026-12-02",
+   "titre": "Le bras B0 apprend-il à atteindre un point, et le refait-il à une autre graine ?",
    "verdicts": {
-    "réfutée": 2,
-    "confirmée": 1
+    "confirmée": 2,
+    "réfutée": 1
    }
   },
   {
-   "id": "R-270",
-   "date": "2026-11-30",
-   "titre": "N0.8 : l'élastique du genou, plus souple ou plus raide ?",
+   "id": "R-281",
+   "date": "2026-12-02",
+   "titre": "Le vrai N0.8, troisième génération : la lignée continue-t-elle de monter ?",
    "verdicts": {
-    "réfutée": 2,
-    "confirmée": 2
+    "confirmée": 3
    }
   },
   {
-   "id": "R-268",
-   "date": "2026-11-30",
-   "titre": "N0.8 cette nuit : des hanches à 4,4 cm, l'élastique au genou et des MG92B à 6 V aux hanches et aux genoux battent-ils le record ?",
+   "id": "R-279",
+   "date": "2026-12-02",
+   "titre": "Le vrai N0.8 repris une deuxième fois, et N0.8a depuis 71,25 cm/s : les deux lignées montent-elles encore ?",
    "verdicts": {
-    "confirmée": 5,
-    "réfutée": 5
+    "confirmée": 1,
+    "à revoir": 1,
+    "partielle": 1
    }
   },
   {
-   "id": "R-267",
-   "date": "2026-11-29",
-   "titre": "Les hanches à 4,4 cm et l'épaule plus haute font-elles vraiment gagner ? Et N0.6, repris une deuxième fois, dépasse-t-il N0.1 ?",
+   "id": "R-278",
+   "date": "2026-12-01",
+   "titre": "Le vrai N0.8 : la lignée de N0.6, avec l'élastique au genou et les MG92B, rattrape-t-elle N0.8a ?",
    "verdicts": {
-    "réfutée": 5,
-    "confirmée": 1
+    "confirmée": 1,
+    "à revoir": 1,
+    "réfutée": 1
    }
   },
   {
-   "id": "R-266",
-   "date": "2026-11-29",
-   "titre": "N0.8 : des servos plus forts aux hanches et aux genoux passent-ils le mur ? MG92B à 6 V, MG92B à 5 V, Dynamixel XL330 à 5 V, mesurés d'abord sur N0.1",
+   "id": "R-277",
+   "date": "2026-12-01",
+   "titre": "N0.8a avec l'épaule plus haute : le petit gain de N0.4 s'ajoute-t-il au record de N0.8a ?",
    "verdicts": {
-    "réfutée": 3,
-    "confirmée": 2
+    "confirmée": 2,
+    "réfutée": 1
    }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-283",
+   "date": "2026-12-02",
+   "titre": "Le modèle compilé de N0.8, étape 0 : l'exercice en entrée, à poids nuls, laisse-t-il la course telle quelle ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-282",
+   "date": "2026-12-02",
+   "titre": "Le bras B0 apprend-il à atteindre un point, et le refait-il à une autre graine ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-281",
+   "date": "2026-12-02",
+   "titre": "Le vrai N0.8, troisième génération : la lignée continue-t-elle de monter ?",
+   "verdicts": {
+    "confirmée": 3
+   }
+  },
+  {
+   "id": "R-279",
+   "date": "2026-12-02",
+   "titre": "Le vrai N0.8 repris une deuxième fois, et N0.8a depuis 71,25 cm/s : les deux lignées montent-elles encore ?",
+   "verdicts": {
+    "confirmée": 1,
+    "à revoir": 1,
+    "partielle": 1
+   }
+  },
+  {
+   "id": "R-278",
+   "date": "2026-12-01",
+   "titre": "Le vrai N0.8 : la lignée de N0.6, avec l'élastique au genou et les MG92B, rattrape-t-elle N0.8a ?",
+   "verdicts": {
+    "confirmée": 1,
+    "à revoir": 1,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-277",
+   "date": "2026-12-01",
+   "titre": "N0.8a avec l'épaule plus haute : le petit gain de N0.4 s'ajoute-t-il au record de N0.8a ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-276",
+   "date": "2026-12-01",
+   "titre": "N0.8a depuis 70,94 cm/s : la lignée, reprise à la commande où elle a fini, monte-t-elle encore ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 3
+   }
+  },
   {
    "id": "R-275",
    "date": "2026-11-30",
