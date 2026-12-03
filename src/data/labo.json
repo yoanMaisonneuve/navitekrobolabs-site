@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-02 18:45",
+ "ecrit": "2026-12-03 08:09",
  "record": {
   "vitesse": 65.35,
   "commande": 90.0,
@@ -203,92 +203,92 @@
    "debout": 27
   }
  ],
- "cahiers": 238,
+ "cahiers": 241,
  "debut": "2026-10-06",
- "fin": "2026-12-02",
- "hypotheses": 1612,
+ "fin": "2026-12-03",
+ "hypotheses": 1628,
  "verdicts": {
-  "partielle": 115,
-  "réfutée": 815,
-  "confirmée": 565,
+  "partielle": 116,
+  "réfutée": 823,
+  "confirmée": 566,
   "à revoir": 69,
-  "en attente": 48
+  "en attente": 54
  },
- "erreurs": 147,
- "apprentissages": 1698,
- "pas_simulation": 74132000000,
+ "erreurs": 148,
+ "apprentissages": 1714,
+ "pas_simulation": 77677000000,
  "en_cours": [
+  {
+   "id": "R-294",
+   "date": "2026-12-03",
+   "titre": "Les deux bras qui balancent et le pied qui se lève : deux paies réglées sur la mère droite de R-292",
+   "attente": [
+    {
+     "code": "H1520",
+     "enonce": "Le pied se lève : chez B, aux deux graines, le dégagement de chaque pied à 25 mm ou plus (la mère : 16 mm) ; chez A, sous 20 mm.",
+     "credence": 0.65
+    },
+    {
+     "code": "H1521",
+     "enonce": "Les deux bras balancent : chez C, aux deux graines, chaque épaule balance de 20° ou plus et aucune n'est à sa borne ; chez A, une épaule reste sous 5° de balancement.",
+     "credence": 0.55
+    },
+    {
+     "code": "H1522",
+     "enonce": "Sans perdre de vitesse : la v★ moyenne de B et celle de C à 2 cm/s ou moins sous celle de A.",
+     "credence": 0.6
+    },
+    {
+     "code": "H1523",
+     "enonce": "Les deux s'additionnent : D tient H1520 et H1521 aux deux graines, sa v★ moyenne à 2 cm/s ou moins sous celle de A.",
+     "credence": 0.35
+    }
+   ],
+   "n_attente": 6
+  },
+  {
+   "id": "R-291",
+   "date": "2026-12-02",
+   "titre": "Le vrai N0.8 court-il plus vite si on lui apprend des commandes au-delà de 1,0 m/s ?",
+   "attente": [
+    {
+     "code": "H1507",
+     "enonce": "La commande la plus haute de la fin de l'apprentissage dépasse 1,05 m/s dans au moins une des deux courses (le robot suit assez pour que la rampe monte).",
+     "credence": 0.5
+    },
+    {
+     "code": "H1508",
+     "enonce": "Une course de R-291 au-delà de 69 cm/s avec 20 robots debout ou plus.",
+     "credence": 0.25
+    },
+    {
+     "code": "H1509",
+     "enonce": "Rien n'est perdu : les deux v★ de R-291 à 1,5 cm/s ou moins de la meilleure de leurs témoins F, ou au-dessus.",
+     "credence": 0.6
+    }
+   ],
+   "n_attente": 3
+  }
+ ],
+ "derniers": [
+  {
+   "id": "R-292",
+   "date": "2026-12-02",
+   "titre": "La course belle : le vrai N0.8 peut-il courir droit, symétrique, les bras le long du corps, sans perdre plus de quelques cm/s ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 6
+   }
+  },
   {
    "id": "R-290",
    "date": "2026-12-02",
    "titre": "Le vrai N0.8, cinquième génération : la lignée passe-t-elle 69 cm/s ?",
-   "attente": [
-    {
-     "code": "H1504",
-     "enonce": "La lignée monte encore : la moyenne des quatre v★ (banc 80 à 110) au moins +1 cm/s au-dessus de celle des deux mères au même banc (leur banc 80 à 110, mesuré par juge.py le 2 décembre).",
-     "credence": 0.4
-    },
-    {
-     "code": "H1505",
-     "enonce": "Une course de R-290 au-delà de 69 cm/s avec 20 robots debout ou plus.",
-     "credence": 0.3
-    },
-    {
-     "code": "H1506",
-     "enonce": "Les quatre tiennent (320 M de pas, sans arrêt précoce).",
-     "credence": 0.85
-    }
-   ],
-   "n_attente": 3
+   "verdicts": {
+    "réfutée": 2,
+    "partielle": 1
+   }
   },
-  {
-   "id": "R-247",
-   "date": "2026-11-28",
-   "titre": "Le meilleur réseau dans la recette du record bat-il 39,11 cm/s, et un apprentissage plus long monte-t-il vers 60 cm/s ?",
-   "attente": [
-    {
-     "code": "H1296",
-     "enonce": "Dans la recette du record, 4 × 256 atteint le suivi 0,8 en au moins 20 % de pas de moins que 2 × 256 (médiane des graines 150207 à 150212).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1297",
-     "enonce": "4 × 256 ne perd rien au banc dans la recette du record : à 36 cm/s commandés, au plus 0,5 cm/s sous 2 × 256 en médiane des paires (ou au-dessus).",
-     "credence": 0.5
-    },
-    {
-     "code": "H1298",
-     "enonce": "512-256-128 va plus vite au banc que 2 × 256 dans la recette du record : au moins +1 cm/s à 36 cm/s commandés, en médiane des paires.",
-     "credence": 0.35
-    },
-    {
-     "code": "H1299",
-     "enonce": "Un nouveau record de N0.1 (4,8 V) parmi les 18 courses de Z4 et Z5 : au-delà de 39,11 cm/s avec au moins 20 robots debout, à une commande jugée.",
-     "credence": 0.35
-    }
-   ],
-   "n_attente": 5
-  },
-  {
-   "id": "R-205",
-   "date": "2026-11-18",
-   "titre": "Tomber en avant, le pied près du sol, le tronc jamais vers l'arrière, les coudes libres : la marche y gagne-t-elle ?",
-   "attente": [
-    {
-     "code": "H798",
-     "enonce": "(écrite le 19.11 à 07:35, après R-204 § 7.5 : le critique neuf abîme une marche reprise) L24a2, L24a refait avec le critique réchauffé 60 itérations, garde la marche lente : 20 départs sur 30 ou plus à 5 cm/s (L24a : 7 ; L21d : 28).",
-     "credence": 0.45
-    },
-    {
-     "code": "H799",
-     "enonce": "L24a2 va toujours trop vite à 10 cm/s (1,15 fois ou plus ; L24a : 1,26) : l'excès de vitesse vient de la bascule payée, pas du critique.",
-     "credence": 0.6
-    }
-   ],
-   "n_attente": 2
-  }
- ],
- "derniers": [
   {
    "id": "R-289",
    "date": "2026-12-02",
@@ -325,34 +325,42 @@
     "confirmée": 2,
     "réfutée": 1
    }
-  },
-  {
-   "id": "R-285",
-   "date": "2026-12-02",
-   "titre": "Le bras B0 suit-il une cible qui bouge (un cercle, un huit) à moins de 1 cm en moyenne ?",
-   "verdicts": {
-    "réfutée": 1,
-    "confirmée": 4
-   }
-  },
-  {
-   "id": "R-284",
-   "date": "2026-12-02",
-   "titre": "Le modèle compilé de N0.8, étape 1 : un seul réseau peut-il courir et se tenir debout sous les poussées ?",
-   "verdicts": {
-    "confirmée": 6,
-    "réfutée": 4
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
   {
+   "id": "R-294",
+   "date": "2026-12-03",
+   "titre": "Les deux bras qui balancent et le pied qui se lève : deux paies réglées sur la mère droite de R-292",
+   "verdicts": {
+    "en attente": 6
+   }
+  },
+  {
+   "id": "R-292",
+   "date": "2026-12-02",
+   "titre": "La course belle : le vrai N0.8 peut-il courir droit, symétrique, les bras le long du corps, sans perdre plus de quelques cm/s ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 6
+   }
+  },
+  {
+   "id": "R-291",
+   "date": "2026-12-02",
+   "titre": "Le vrai N0.8 court-il plus vite si on lui apprend des commandes au-delà de 1,0 m/s ?",
+   "verdicts": {
+    "en attente": 3
+   }
+  },
+  {
    "id": "R-290",
    "date": "2026-12-02",
    "titre": "Le vrai N0.8, cinquième génération : la lignée passe-t-elle 69 cm/s ?",
    "verdicts": {
-    "en attente": 3
+    "réfutée": 2,
+    "partielle": 1
    }
   },
   {
