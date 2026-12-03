@@ -1,0 +1,1556 @@
+{
+ "marche": {
+  "tests": {
+   "categories": {
+    "mesure": "Measuring (the tools)",
+    "marcher": "Walking",
+    "tourner": "Turning",
+    "equilibre": "Balance and recovery",
+    "terrain": "Terrain",
+    "reception": "Landing and jumping",
+    "qualite": "Quality of movement",
+    "corps": "Sensing the body"
+   },
+   "bareme": {
+    "methode": 4,
+    "n01": 3,
+    "refaire": 3,
+    "total": 10
+   },
+   "n": 27,
+   "liste": [
+    {
+     "rang": 1,
+     "categorie": "mesure",
+     "nom": "The walking bench",
+     "robots": "N0, N0.1",
+     "cahiers": [
+      "R-150",
+      "R-163",
+      "R-190",
+      "R-200"
+     ],
+     "mesure": "90 starts of 10 s, from standing still: 30 at 2 cm/s, 30 at 5, 30 at 10; the same judge for every learned walk.",
+     "donne": "Every walking verdict since November 14 comes from it; it is what showed that a “successful” walk slid on both feet 92% of the time.",
+     "commande": "python code/rl_n0.py banc politique.pt sortie/",
+     "film": "",
+     "methode": 4,
+     "n01": 3,
+     "refaire": 3,
+     "benefice": 10
+    },
+    {
+     "rang": 2,
+     "categorie": "marcher",
+     "nom": "The flying start (the run-up)",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-201"
+     ],
+     "mesure": "Some of the starts begin just before the heel lands, the body already moving at 10-20 cm/s, the legs apart; Yoan’s idea.",
+     "donne": "The first walk to reach the target (L20c-elan: 44° between the legs, the knee at 4.7° at touchdown, 0.93 times the speed, 29 of 30), where the foot-placement rewards bent the knee; from a standstill, it is not enough.",
+     "commande": "N0_ELAN=0.10,0.20 N0_ELAN_P=0.5 N0_ELAN_POSE=0.04 N0_CADENCE_MIN=0.25",
+     "film": "",
+     "methode": 4,
+     "n01": 3,
+     "refaire": 3,
+     "benefice": 10
+    },
+    {
+     "rang": 3,
+     "categorie": "mesure",
+     "nom": "The known case",
+     "robots": "all",
+     "cahiers": [
+      "R-197",
+      "R-198",
+      "E99",
+      "E101"
+     ],
+     "mesure": "Every new measure or reward is first tried on a case whose answer is known (a replayed reference, a known walk).",
+     "donne": "It caught a reward that paid the robot for shuffling in place, a staircase missing from the physics and a flipped forward-backward sign, before they cost hours of graphics-card time.",
+     "commande": "",
+     "film": "",
+     "methode": 4,
+     "n01": 2,
+     "refaire": 3,
+     "benefice": 9
+    },
+    {
+     "rang": 4,
+     "categorie": "mesure",
+     "nom": "The photo of a human step, measured",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-190"
+     ],
+     "mesure": "The angles of a real step (MediaPipe): the trunk, the gap between the legs, the knees, the toe, the heel.",
+     "donne": "By imitating it, N0.1’s walk went from a trunk leaning at -18° to an upright walk (+2°); it gave the 33° target.",
+     "commande": "",
+     "film": "",
+     "methode": 4,
+     "n01": 3,
+     "refaire": 2,
+     "benefice": 9
+    },
+    {
+     "rang": 5,
+     "categorie": "mesure",
+     "nom": "The replayed reference, judged at the instant of heel strike",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-198"
+     ],
+     "mesure": "The walk to imitate, replayed without a network and measured like a learned walk, at the exact moment the heel touches down.",
+     "donne": "It showed that our own reference put the heel down with the knee bent at 45°; redone, it is at 3°.",
+     "commande": "python -X utf8 cible_n01.py banc",
+     "film": "",
+     "methode": 4,
+     "n01": 3,
+     "refaire": 2,
+     "benefice": 9
+    },
+    {
+     "rang": 6,
+     "categorie": "mesure",
+     "nom": "Time on both feet",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-202"
+     ],
+     "mesure": "The share of time both feet touch (within 1.5 mm, the trainer’s contact criterion), the duration of each double support, the time in the air; on the ordinary bench and on the fast bench (10, 15, 20 cm/s).",
+     "donne": "It puts our walks in the same range as the films (18 to 35% at 10 cm/s) and shows that double support shortens on its own as speed rises (260, 160, 80 ms): the path to running.",
+     "commande": "python contact_n01.py <run> ; python rapide_n01.py <run>",
+     "film": "",
+     "methode": 3,
+     "n01": 3,
+     "refaire": 3,
+     "benefice": 9
+    },
+    {
+     "rang": 7,
+     "categorie": "mesure",
+     "nom": "The inverse dynamics of the reference",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-190",
+      "R-198"
+     ],
+     "mesure": "The torque and speed each servo would have to deliver to follow the walk, from 5 to 40 cm/s.",
+     "donne": "The SG90 ceiling (13, then 29 cm/s), the 133% torque demand at the ankle, the speed at which the run-up would be enough (39 cm/s).",
+     "commande": "python -X utf8 cible_n01.py vitesses",
+     "film": "",
+     "methode": 3,
+     "n01": 2,
+     "refaire": 3,
+     "benefice": 8
+    },
+    {
+     "rang": 8,
+     "categorie": "marcher",
+     "nom": "The rewarded pivot (from glider to walker)",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-197"
+     ],
+     "mesure": "Rewarding the rocking of the stance leg over the foot, in single support.",
+     "donne": "A robot that slid on both feet 92% of the time now walks: on a single foot 58% of the time, at two steps per second.",
+     "commande": "N0_PIVOT=1.5 N0_RIGIDE=1",
+     "film": "https://ymiaconseil.com/navitek/these/film/n3-r150-N0.1-pivot-zero-final-5cms.mp4",
+     "methode": 3,
+     "n01": 3,
+     "refaire": 2,
+     "benefice": 8
+    },
+    {
+     "rang": 9,
+     "categorie": "tourner",
+     "nom": "The T-test",
+     "robots": "N3, N0, N0.1",
+     "cahiers": [
+      "R-080",
+      "R-129",
+      "R-141",
+      "R-163"
+     ],
+     "mesure": "The athletes’ agility test: forward, right, left, to the centre, backward; two half-turns.",
+     "donne": "N0.1 passes it 30 times out of 30 (27 s at 10 cm/s); N3 went from 35 s with a fall to 10.6 s running. A bell-shaped heading reward never turns the robot around (0 of 90).",
+     "commande": "python code/rl_n0.py ttest politique.pt sortie/",
+     "film": "https://ymiaconseil.com/navitek/recherche/film/n3-r163-N0.1-sg90-cap-final-ttest.mp4",
+     "methode": 3,
+     "n01": 2,
+     "refaire": 3,
+     "benefice": 8
+    },
+    {
+     "rang": 10,
+     "categorie": "equilibre",
+     "nom": "The Wi-Fi delay (0 to 60 ms)",
+     "robots": "N0, N0.1",
+     "cahiers": [
+      "R-150",
+      "R-163"
+     ],
+     "mesure": "Walking when the commands arrive late, as they would over a wireless network.",
+     "donne": "Learned with a randomly drawn delay, it holds at 40 ms; learned without delay, it falls from 40 ms. The lesson for the move to the real robot.",
+     "commande": "N0_RETARD_MAX=3 (in steps of 20 ms)",
+     "film": "",
+     "methode": 3,
+     "n01": 3,
+     "refaire": 2,
+     "benefice": 8
+    },
+    {
+     "rang": 11,
+     "categorie": "terrain",
+     "nom": "The staircase",
+     "robots": "N0, N0.1",
+     "cahiers": [
+      "R-159",
+      "R-166",
+      "R-186"
+     ],
+     "mesure": "Climbing steps from 0.5 to 3 cm, judged by the feet.",
+     "donne": "At the top of the five 1 cm steps (23 of 30); nothing at 2 cm. And the lesson of E101: a short trial checks that the world is the right one.",
+     "commande": "N0_ESCALIER=1 N0_XML=n0-gpu-1-escalier-g8.xml",
+     "film": "",
+     "methode": 3,
+     "n01": 2,
+     "refaire": 2,
+     "benefice": 7
+    },
+    {
+     "rang": 12,
+     "categorie": "reception",
+     "nom": "The 6 cm drop box",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-193"
+     ],
+     "mesure": "Dropping from a 6 cm box, absorbing the landing in a squat, standing back up.",
+     "donne": "It takes the impact, absorbs it and gets back up; the force peak arrives before the servos react. The idea of the flying start comes from it (R-201).",
+     "commande": "python -X utf8 drop_box_n01.py",
+     "film": "https://ymiaconseil.com/navitek/recherche/film/n01-r193-drop-box.mp4",
+     "methode": 3,
+     "n01": 2,
+     "refaire": 2,
+     "benefice": 7
+    },
+    {
+     "rang": 13,
+     "categorie": "equilibre",
+     "nom": "Standing on one leg, weight first",
+     "robots": "N0, N1, N0.1",
+     "cahiers": [
+      "R-036",
+      "R-166",
+      "R-168"
+     ],
+     "mesure": "Lifting one leg and holding it for 10 s.",
+     "donne": "Frozen in place, N0.1 falls; by moving the weight onto the stance leg first, it holds the knee up for 10 s, 20 times out of 20.",
+     "commande": "",
+     "film": "",
+     "methode": 3,
+     "n01": 2,
+     "refaire": 2,
+     "benefice": 7
+    },
+    {
+     "rang": 14,
+     "categorie": "equilibre",
+     "nom": "The pushes (the capture point)",
+     "robots": "N2, N3, N0.1",
+     "cahiers": [
+      "R-058",
+      "R-084",
+      "R-168"
+     ],
+     "mesure": "Taking a push while standing, from each side, without taking a step.",
+     "donne": "Capture-point theory predicts the limit to within 1 to 28%; pushes from behind are the weak point.",
+     "commande": "N0_POUSSEES=... N0_POUSSEES_P=...",
+     "film": "",
+     "methode": 2,
+     "n01": 2,
+     "refaire": 3,
+     "benefice": 7
+    },
+    {
+     "rang": 15,
+     "categorie": "mesure",
+     "nom": "The variance bench",
+     "robots": "N3",
+     "cahiers": [
+      "R-111",
+      "R-116",
+      "R-118"
+     ],
+     "mesure": "The same walk under randomly drawn masses, motors, floors and delays.",
+     "donne": "One generalist beats five experts (78% against 67%); with every difficulty at once, the walk gives up.",
+     "commande": "",
+     "film": "",
+     "methode": 3,
+     "n01": 1,
+     "refaire": 3,
+     "benefice": 7
+    },
+    {
+     "rang": 16,
+     "categorie": "qualite",
+     "nom": "Smoothness (jerks, SPARC)",
+     "robots": "N3, N0.1",
+     "cahiers": [
+      "R-070",
+      "R-170",
+      "R-200"
+     ],
+     "mesure": "The jerk of the joints and the regularity of the pelvis’s motion (a measure from human movement research).",
+     "donne": "Putting a cost on jerks divides them by seven; the pelvis of our walks stays less smooth than the reference: that is the jerkiness.",
+     "commande": "python -X utf8 fluidite_cible_n01.py <run>",
+     "film": "",
+     "methode": 2,
+     "n01": 2,
+     "refaire": 3,
+     "benefice": 7
+    },
+    {
+     "rang": 17,
+     "categorie": "mesure",
+     "nom": "The lunge swing",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-191"
+     ],
+     "mesure": "Swinging the upper body back and forth, in a heel-to-toe lunge.",
+     "donne": "The hip’s end stop (±60°) is what limits it, not balance; and the training world let a loaded foot creep along at an angle.",
+     "commande": "python -X utf8 balancier_n01.py",
+     "film": "https://ymiaconseil.com/navitek/recherche/film/n01-r191-balancier-0.5Hz.mp4",
+     "methode": 3,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 6
+    },
+    {
+     "rang": 18,
+     "categorie": "mesure",
+     "nom": "The human gait cycle in 24 frames",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-194"
+     ],
+     "mesure": "A Muybridge plate (1887) cut into 24 skeletons, mapped onto N0.1.",
+     "donne": "At 5 cm/s, N0.1 walks 150 times more slowly than a human at the same Froude number: a slow motion, where nothing carries the body but its servos.",
+     "commande": "python -X utf8 muybridge_n01.py",
+     "film": "https://ymiaconseil.com/navitek/recherche/film/n01-r194-cycle.mp4",
+     "methode": 2,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 5
+    },
+    {
+     "rang": 19,
+     "categorie": "reception",
+     "nom": "Jumps (height, length)",
+     "robots": "N0, N3",
+     "cahiers": [
+      "R-147",
+      "R-148",
+      "R-151",
+      "R-152"
+     ],
+     "mesure": "Jumping as high or as far as possible.",
+     "donne": "At the torque of an SG90, nothing gets 2 cm off the ground; it would take 2 N·m at 80 rad/s. A clean physical limit: no running and no jumping with these servos.",
+     "commande": "",
+     "film": "",
+     "methode": 2,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 5
+    },
+    {
+     "rang": 20,
+     "categorie": "equilibre",
+     "nom": "The squat, the lunge, the high knee",
+     "robots": "N0, N3, N0.1",
+     "cahiers": [
+      "R-036",
+      "R-088",
+      "R-156",
+      "R-168"
+     ],
+     "mesure": "Squatting, lunging, raising the knee, in slow movements.",
+     "donne": "N0.1 holds the squat down to 80° and three lunges out of three by moving its weight first; each pose held on its own does not chain into the next by itself.",
+     "commande": "",
+     "film": "",
+     "methode": 2,
+     "n01": 2,
+     "refaire": 1,
+     "benefice": 5
+    },
+    {
+     "rang": 21,
+     "categorie": "corps",
+     "nom": "The seasons of the body",
+     "robots": "N0, N0.1",
+     "cahiers": [
+      "R-061",
+      "R-164"
+     ],
+     "mesure": "Hanging, standing, playing, dancing: sensing itself (“am I on the ground?”, “where is my weight?”, sensing the fall coming).",
+     "donne": "“Am I on the ground?” at 99.3%, the weight to within 0.7 mm, the fall sensed in advance 85 times out of 100.",
+     "commande": "",
+     "film": "",
+     "methode": 2,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 5
+    },
+    {
+     "rang": 22,
+     "categorie": "terrain",
+     "nom": "The imperfect floor (bumps, slopes)",
+     "robots": "N3, N0.1",
+     "cahiers": [
+      "R-127",
+      "R-130",
+      "R-167",
+      "R-182"
+     ],
+     "mesure": "Walking over bumps a few millimetres high and over ramps from 3 to 12°.",
+     "donne": "A walk learned on the flat does not get over the bumps (0%); they have to be learned.",
+     "commande": "N0_BOSSES=... N0_PENTES=...",
+     "film": "",
+     "methode": 2,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 5
+    },
+    {
+     "rang": 23,
+     "categorie": "tourner",
+     "nom": "The twist on one foot",
+     "robots": "N3",
+     "cahiers": [
+      "R-128"
+     ],
+     "mesure": "Turning around in a single movement: the head, the arms, the leg out like an airplane, the stance foot pivoting, a small jump.",
+     "donne": "+141 to 154° in one movement, held 6 times out of 6; what makes it turn is the shift into the airplane position on one leg. Out of reach of the SG90s.",
+     "commande": "",
+     "film": "https://ymiaconseil.com/navitek/recherche/film/n3-vrille-complete.mp4",
+     "methode": 2,
+     "n01": 0,
+     "refaire": 2,
+     "benefice": 4
+    },
+    {
+     "rang": 24,
+     "categorie": "qualite",
+     "nom": "The glass of water",
+     "robots": "N0.1",
+     "cahiers": [
+      "R-184"
+     ],
+     "mesure": "Walking while carrying a glass: how much the water spills.",
+     "donne": "A measure of upper-body stability that anyone can read; the water still spills 71% of the time.",
+     "commande": "N0_VERRE=...",
+     "film": "",
+     "methode": 1,
+     "n01": 1,
+     "refaire": 2,
+     "benefice": 4
+    },
+    {
+     "rang": 25,
+     "categorie": "qualite",
+     "nom": "Walking economically (a cost on the watts)",
+     "robots": "N0, N0.1",
+     "cahiers": [
+      "R-161"
+     ],
+     "mesure": "Putting a cost on the servos’ electrical energy.",
+     "donne": "Putting a cost on raw watts rewards standing still: -34% energy, but it no longer moves forward. A useful failure.",
+     "commande": "N0_ENERGIE=...",
+     "film": "",
+     "methode": 2,
+     "n01": 0,
+     "refaire": 1,
+     "benefice": 3
+    },
+    {
+     "rang": 26,
+     "categorie": "tourner",
+     "nom": "The pentagon, the slalom, the zigzags",
+     "robots": "N3",
+     "cahiers": [
+      "R-075",
+      "R-078",
+      "R-080"
+     ],
+     "mesure": "Turning around cones.",
+     "donne": "The zigzags work with steering by uneven swing; a tight half-turn needs a hip rotation.",
+     "commande": "",
+     "film": "",
+     "methode": 1,
+     "n01": 0,
+     "refaire": 2,
+     "benefice": 3
+    },
+    {
+     "rang": 27,
+     "categorie": "corps",
+     "nom": "Getting up (the caterpillar, the push-up)",
+     "robots": "N1, N3",
+     "cahiers": [
+      "R-057",
+      "R-099",
+      "R-104"
+     ],
+     "mesure": "Getting up from the back, from the belly, from sitting.",
+     "donne": "The caterpillar works with a hip bent 120 to 135°; N0.1 bends to 60°: to be recalculated for it.",
+     "commande": "",
+     "film": "",
+     "methode": 1,
+     "n01": 0,
+     "refaire": 1,
+     "benefice": 2
+    }
+   ]
+  },
+  "exercices": {
+   "etabli": "15.11.2026",
+   "legende": "Column “On N0.1 today”, the meaning of the labels: **done, succeeded** and **done, failed** (judged on N0.1 by R-161, R-163, R-164 or R-166); **in progress** (in the graphics-card queue, R-166, R-167); **not redone yet** (never run on N0.1); **impossible for SG90s** (a notebook shows that an SG90’s torque or power is not enough, or that the movement cannot be done at all); **not applicable** (the exercise does not apply to N0.1, reason given).",
+   "colonnes": [
+    "Exercise",
+    "Robot(s) and notebooks",
+    "Best result (from the notebook)",
+    "What worked / failed",
+    "On N0.1 today"
+   ],
+   "n": 77,
+   "categories": [
+    {
+     "nom": "Walking and turning",
+     "lignes": [
+      {
+       "exercice": "Walking straight (hand-coded, then learned)",
+       "cahiers": "N0 R-036, R-150, R-160 ; N1 R-050, R-053, R-055 ; N2 R-043 ; N3 R-056, R-139 ; N0.1 R-162, R-163",
+       "meilleur": "N0.1: 30 of 30 still standing, 10.71 cm/s for 10 requested (R-163 H478)",
+       "bilan": "Hand-coded, it stays slow (N1: 15.6 cm in 12 s, R-055); learned on the graphics card, it walks (N0: 135 cm in 10 s, R-150), but not with a bell-shaped reward",
+       "n01": "done, succeeded (R-163)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "Walking with the Wi-Fi delay (0 to 60 ms)",
+       "cahiers": "N0 R-150 ; N0.1 R-163",
+       "meilleur": "N0.1: 30 of 30 still standing at 40 ms, 5.83 cm/s for 5 requested (R-163)",
+       "bilan": "Learned with a randomly drawn delay it holds; learned without delay (N0b) it falls from 40 ms (R-150 H430)",
+       "n01": "done, succeeded (R-163)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "Walking fast (a quick walk, arms swinging)",
+       "cahiers": "N3 R-093, R-107, R-127, R-138, R-140 ; N0 R-150 ; N0.1 R-163",
+       "meilleur": "N3: 30 of 30 still standing at a commanded 0.8 m/s (R-140 H329)",
+       "bilan": "The arms do not help in a straight line (5 hypotheses refuted out of 5, R-138); placing the foot faster fails (0.14 m/s instead of 0.25, R-093); N0.1 reaches 10.71 cm/s",
+       "n01": "done, succeeded (R-163)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "Walking with long strides",
+       "cahiers": "N0.1 R-167",
+       "meilleur": "Baseline measurement: 3.1 cm per cycle (walk-b) and 0.8 cm (the T-test walk), no result yet (R-167)",
+       "bilan": "N0.1 takes short, quick steps (leg about 18 cm long); the long-stride reward is written, H503 to H509 not judged yet",
+       "n01": "done, partly succeeded (R-167: at 10 cm/s, 3.3 steps/s of 5.6 cm, the foot at 8 mm; skimming the floor at 5 cm/s; 4 times less energy than the earlier walk)",
+       "statut": "done, partly succeeded",
+       "classe": "part",
+       "detail": "(R-167: at 10 cm/s, 3.3 steps/s of 5.6 cm, the foot at 8 mm; skimming the floor at 5 cm/s; 4 times less energy than the earlier walk)"
+      },
+      {
+       "exercice": "The mannequin walk (arms fixed, trunk not rotating, the shoulder axis rising and falling; several speeds and step lengths)",
+       "cahiers": "N0.1 R-169",
+       "meilleur": "New (Yoan, November 15 at 11:40 am): no result yet",
+       "bilan": "Arms and neck fixed, trunk rotation made costly, a requested step length (2 to 8 cm); the bench crosses 3 speeds with 3 step lengths",
+       "n01": "done, failed (R-169: stuck in place on the first attempt; attempt 2, started from the long-stride walker, queued)",
+       "statut": "done, failed",
+       "classe": "non",
+       "detail": "(R-169: stuck in place on the first attempt; attempt 2, started from the long-stride walker, queued)"
+      },
+      {
+       "exercice": "Walking economically (a cost on the watts)",
+       "cahiers": "N0 R-161 (measurement); N0.1 R-161, R-163",
+       "meilleur": "N0.1-sg90-econ: 19.2 W against 29.2 (−34%), but 1.21 cm/s for 5 requested (R-161 H468, H469)",
+       "bilan": "Putting a cost on raw watts rewards standing still: at 0.08 it no longer moves forward (0.49 cm/s), with the heading it falls in the T-test (0 of 90, R-163 H494)",
+       "n01": "done, failed (R-161, R-163)",
+       "statut": "done, failed",
+       "classe": "non",
+       "detail": "(R-161, R-163)"
+      },
+      {
+       "exercice": "Turning while walking (following a heading, half-turn)",
+       "cahiers": "N3 R-075, R-128, R-133, R-140 ; N0 R-163 ; N0.1 R-163",
+       "meilleur": "N0.1: half-turn succeeded 30 of 30 at all three speeds, yaw from 0 to 170-180° (R-163 H480)",
+       "bilan": "Bell-shaped heading reward: N0d does not turn around (0 of 90); rewarded over the whole circle, it turns; N3 leans like a cyclist (15 to 21 °/s at ±2°, R-133)",
+       "n01": "done, succeeded (R-163)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "Turning around on the spot (arabesques, pivots)",
+       "cahiers": "N3 R-128",
+       "meilleur": "4 arabesques in a row: half-turn of 180 to 192°, held 6 times out of 6 in 32 s (R-128 H216)",
+       "bilan": "The pivot comes from the shift onto one leg (the stance foot slides), not from the kick: the shot turns as it falls (H224)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Yoan’s twist (head, arms, airplane, jump)",
+       "cahiers": "N3 R-128",
+       "meilleur": "+141° in a single movement, held 6 times out of 6, finished with a jump landed standing (R-128 H237, H240)",
+       "bilan": "What makes it turn is the shift into the airplane position on one leg; leading with the head and twisting the arms change nothing over 6 seeds (H249, H250)",
+       "n01": "impossible for SG90s (R-152 H423: nothing leaves the ground, the twist ends with a jump)",
+       "statut": "impossible for SG90s",
+       "classe": "non",
+       "detail": "(R-152 H423: nothing leaves the ground, the twist ends with a jump)"
+      },
+      {
+       "exercice": "The T-test",
+       "cahiers": "N3 R-080, R-122, R-129, R-133, R-136, R-140, R-141, R-143 ; N0 R-163 ; N0.1 R-163",
+       "meilleur": "N0.1: 30 of 30, 27.3 s median at 10 cm/s, 25.3 s the fastest (R-163 H480, H482)",
+       "bilan": "N3 goes from 35 s with a fall (R-080) to 10.6 s at 1.2 m/s with a network (R-141); N0d with no slope in the heading reward: 0 of 90",
+       "n01": "done, succeeded (R-163)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "The pentagon (5 cones, to the right and to the left)",
+       "cahiers": "N3 R-078, R-128",
+       "meilleur": "Full lap in 134 s to the right and 136 s to the left, no cone touched (R-078 H45)",
+       "bilan": "Walking, it gets round in both directions (radius 2.8 m) and then falls; the small pentagons (0.5 and 0.25 m) can only be done by pivoting, to the right (R-128 H234, H235)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Back-and-forth between two lines (shuttle run)",
+       "cahiers": "N3 R-078",
+       "meilleur": "8.2 m out of a 60.1 m course, one line reached (R-078 H47)",
+       "bilan": "It falls in the first half-turn (radius 1.6 m): without hip rotation, a tight half-turn is out of reach",
+       "n01": "not redone yet (N0.1’s T-test already contains two half-turns)",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": "(N0.1’s T-test already contains two half-turns)"
+      },
+      {
+       "exercice": "The slalom and the cone zigzags",
+       "cahiers": "N3 R-075, R-077, R-080",
+       "meilleur": "Zigzags through 4 cones: 4 of 4 on the right side, finishing at 10 m in 83.2 s (R-080 H52)",
+       "bilan": "The zigzags work with steering by uneven swing; the 3-cone slalom falls at about 70 s (R-075 H37)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "The head that guides the turn",
+       "cahiers": "N3 R-070, R-076, R-077",
+       "meilleur": "Slalom finished at 77.0 s, head 10.7° ahead (R-076)",
+       "bilan": "Locking the head onto the velocity is jittery (207 °/s); the quick head calms the gaze, but no walk finishes cleanly (R-077 H44)",
+       "n01": "not applicable (N0.1 receives a commanded heading, not a gaze, R-163)",
+       "statut": "not applicable",
+       "classe": "attente",
+       "detail": "(N0.1 receives a commanded heading, not a gaze, R-163)"
+      },
+      {
+       "exercice": "Walking on a line (one foot in front of the other, toe first)",
+       "cahiers": "N3 R-074 ; N0.1 R-176",
+       "meilleur": "N3: centre of mass 1.1 cm from the line, 10% of the steps at 4 cm or less (R-074 H33); N0.1 (Yoan, November 15 at 4:38 pm): the 1st step 1.7 mm from the line, then drift and a fall at the 3rd; 0 of 20",
+       "bilan": "N3 followed the line with its body, not with its feet; N0.1: sideways balance over 4 cm while the leg crosses over",
+       "n01": "done, failed (R-176 H569; next: start with the feet on the line)",
+       "statut": "done, failed",
+       "classe": "non",
+       "detail": "(R-176 H569; next: start with the feet on the line)"
+      },
+      {
+       "exercice": "Walking for a long time (lasting 120 s)",
+       "cahiers": "N3 R-076",
+       "meilleur": "14.8 m in 120 s without falling (R-076 H40)",
+       "bilan": "It lasts, but the torso comes back to −0.5° and the heading drifts by 13.4°; the falls around 70 s came from the turns, not from wear",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Walking backward",
+       "cahiers": "N3 R-079",
+       "meilleur": "2.9 and 3.7 m in 12 s without a fall (R-079 H48)",
+       "bilan": "The direction of travel is written nowhere, the training found it; in the T-test it drifts sideways (3.64 m at the second line, R-128 H223)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "The side step",
+       "cahiers": "N3 R-079",
+       "meilleur": "1.38 m to the left in 12 s, 7 cm of forward-backward movement (R-079 H49)",
+       "bilan": "To the right it falls at 3.3 s: the side step is not symmetric (H50)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Walking like a marathon runner (leaning torso)",
+       "cahiers": "N3 R-072",
+       "meilleur": "Torso from −5.6° to +3.6°, 92% of the forward progress kept (R-072 H25, H26)",
+       "bilan": "The paunch goes away, but every degree forward costs some forward progress (77 to 92% kept) and the savings do not come",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "The high-knee walk",
+       "cahiers": "N3 R-135, R-143, R-154 ; N0 R-156 ; N0.1 R-157",
+       "meilleur": "N3: knee raised 13.2 cm, hip bent 85°, 30 of 30 still standing (R-143 H366, H367)",
+       "bilan": "K fails by construction (a ±15° correction, H355), K2 through its similarity reward (H364); N0: the 60° pose holds under 30% of the servo (R-156 H443)",
+       "n01": "done, partly succeeded (R-168 H526: the high knee on the spot, alternating, 3 times on each side; the high-knee walk queued on the graphics card)",
+       "statut": "done, partly succeeded",
+       "classe": "part",
+       "detail": "(R-168 H526: the high knee on the spot, alternating, 3 times on each side; the high-knee walk queued on the graphics card)"
+      },
+      {
+       "exercice": "The military walk (marching, arms straight)",
+       "cahiers": "N3 R-144",
+       "meilleur": "Torso at 0.0°, arms following the opposite thigh (correlation 0.98) (R-144 H358, H359)",
+       "bilan": "The knee rises to only 13% of the thigh (45% targeted) and the step rate is 448 per minute (100 to 120 targeted): the rhythm was rewarded nowhere",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Walking like a filmed sprinter",
+       "cahiers": "N3 R-131, R-135, R-137",
+       "meilleur": "30 of 30 still standing, 3.98 m in 10 s, hip at 46° (R-137 H307, H309)",
+       "bilan": "The filmed walk alone falls within 3 s; a network that corrects it keeps it up, but the foot lifts only 2.3 cm",
+       "n01": "not applicable (N0 has no reference walk, R-150)",
+       "statut": "not applicable",
+       "classe": "attente",
+       "detail": "(N0 has no reference walk, R-150)"
+      }
+     ],
+     "n": 22
+    },
+    {
+     "nom": "Running and jumping",
+     "lignes": [
+      {
+       "exercice": "Running (with a flight phase)",
+       "cahiers": "N3 R-141, R-146, R-149 ; N0 R-150",
+       "meilleur": "N3: 30 of 30 at 1.2 m/s, 11.4 m in 10 s, T-test in 10.6 s (R-141 H347)",
+       "bilan": "It gallops or hops on one foot (R-141 H336, R-146); with the real motors 0 of 30, relearned it walks at 0.18-0.28 m/s (R-149)",
+       "n01": "impossible for SG90s (R-152 H423; N0’s “running” is its fast walk, R-150)",
+       "statut": "impossible for SG90s",
+       "classe": "non",
+       "detail": "(R-152 H423; N0’s “running” is its fast walk, R-150)"
+      },
+      {
+       "exercice": "The sprint start (standing, 3-point and 4-point, over 1.5 m)",
+       "cahiers": "N3 R-146 ; N0 R-148",
+       "meilleur": "N3: 1.5 m in 0.88 s from a 4-point start, 28 of 30 (R-146 H372)",
+       "bilan": "Every network bounds or gallops (9 hypotheses refuted, 11 to revisit); N0: only the 4-point “tabletop” start, 3-point impossible",
+       "n01": "impossible for SG90s (R-148 H409: in a 3-point start the hand does not reach the ground)",
+       "statut": "impossible for SG90s",
+       "classe": "non",
+       "detail": "(R-148 H409: in a 3-point start the hand does not reach the ground)"
+      },
+      {
+       "exercice": "The sprint postures (high knee, leaning, stride)",
+       "cahiers": "N3 R-153",
+       "meilleur": "Hip bent 99 to 112° at the start, measured on photos of runners (R-153)",
+       "bilan": "The lean law (tan θ = a/g) is calculated; N3’s test with the real motors is written, not judged (H432, H433)",
+       "n01": "not applicable (measured on photos, no robot trial; N0.1 does not sprint, R-148)",
+       "statut": "not applicable",
+       "classe": "attente",
+       "detail": "(measured on photos, no robot trial; N0.1 does not sprint, R-148)"
+      },
+      {
+       "exercice": "The long jump",
+       "cahiers": "N3 R-147, R-149 ; N0 R-148, R-152",
+       "meilleur": "N3: 30 landings held out of 30, 0.99 m (R-147 §10, provisional motors)",
+       "bilan": "With the real motors it drops to 0 of 30 (a small scripted jump of 31 cm, 18 of 30, R-149 H416); N0: the centre of mass does not rise by a single millimetre (R-148 H407)",
+       "n01": "impossible for SG90s (R-152 H423)",
+       "statut": "impossible for SG90s",
+       "classe": "non",
+       "detail": "(R-152 H423)"
+      },
+      {
+       "exercice": "The high jump (vertical jump)",
+       "cahiers": "N0 R-148, R-151, R-152",
+       "meilleur": "N0 with a 2 N·m motor at 80 rad/s: 5.8 cm (R-152 H428)",
+       "bilan": "At the torque of an SG90 nothing gets 2 cm off the ground, even at 80 rad/s; MG996R and DS3240: only +2.6 and +2.8 mm (R-151)",
+       "n01": "impossible for SG90s (R-152 H423)",
+       "statut": "impossible for SG90s",
+       "classe": "non",
+       "detail": "(R-152 H423)"
+      },
+      {
+       "exercice": "Hopping on one leg and landing",
+       "cahiers": "N3 R-083",
+       "meilleur": "0.25 s of flight, 8.7 cm of rise, landed standing (R-083 H66)",
+       "bilan": "A 64 ms thrust that the robot’s real motors could not deliver (perfect servos at 200 N·m)",
+       "n01": "impossible for SG90s (R-152 H423)",
+       "statut": "impossible for SG90s",
+       "classe": "non",
+       "detail": "(R-152 H423)"
+      },
+      {
+       "exercice": "Hopping on the spot",
+       "cahiers": "N3 R-084",
+       "meilleur": "12 cycles out of 12 with a flight phase (0.10 to 0.36 s), no fall (R-084 H71)",
+       "bilan": "Small bouncing but regular jumps; 63 flight phases counted to the letter were too many for a period of 0.57 s (a check added afterwards)",
+       "n01": "impossible for SG90s (R-152 H423)",
+       "statut": "impossible for SG90s",
+       "classe": "non",
+       "detail": "(R-152 H423)"
+      }
+     ],
+     "n": 7
+    },
+    {
+     "nom": "Balance and movements",
+     "lignes": [
+      {
+       "exercice": "Standing (the starting posture)",
+       "cahiers": "N0 R-036 ; N1 R-038 ; N3 R-149 ; N0.1 R-163, R-164",
+       "meilleur": "N0.1: 2.5° of lean after 3 s, 6.66 N under the feet (R-164 §2)",
+       "bilan": "N0 holds with zeroed servos (0.3°); N0.1 at zero falls (88° in R-163 §2, 92° in R-164 §2): its neutral is its posture, knees at 32°",
+       "n01": "done, succeeded (R-163)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-163)"
+      },
+      {
+       "exercice": "The squat (crouching down and standing back up)",
+       "cahiers": "N0 R-036 ; N1 R-060 ; N3 R-042, R-088 ; N0.1 R-168",
+       "meilleur": "N3: 3 repetitions down to 120° of knee bend (R-088 H79)",
+       "bilan": "The knee stops it, not balance; N0 at 70°: 25% of the servo on average, 58% at the peak (R-036 T2); N1 lacks accuracy (22.6 cm, R-060 K3)",
+       "n01": "done, succeeded (R-168: holds down to 80°, three times at 70° under 77% of the SG90)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-168: holds down to 80°, three times at 70° under 77% of the SG90)"
+      },
+      {
+       "exercice": "Standing on one leg, weight first",
+       "cahiers": "N0 R-036 ; N1 R-038, R-052 ; N0.1 R-163, R-166, R-168",
+       "meilleur": "N0: holds from 10 to 60° of knee bend, falls at 0° and at 70° (R-036 T2)",
+       "bilan": "N1 falls at every angle on the corrected model (R-052 U1); N0.1 motionless on one leg falls (sideways hip at 86-100%, R-166 §1)",
+       "n01": "done, succeeded (R-168 H518: the high knee held for 10 s by moving the weight first; frozen, with no balance feedback, it fell)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-168 H518: the high knee held for 10 s by moving the weight first; frozen, with no balance feedback, it fell)"
+      },
+      {
+       "exercice": "Tiptoes (holding, then walking on the toes)",
+       "cahiers": "N0.1 R-171",
+       "meilleur": "New (Yoan, November 15 at 1:29 pm): standing 10 s, but the heels drop back down (27% of the time in the air at best)",
+       "bilan": "The SG90’s ankle cannot hold the body over the line of the sole tips; the walk on tiptoe: a training run in the queue",
+       "n01": "done, failed (R-171 H539; the tiptoe walk learned, H541: standing, without a single step; toes are missing)",
+       "statut": "done, failed",
+       "classe": "non",
+       "detail": "(R-171 H539; the tiptoe walk learned, H541: standing, without a single step; toes are missing)"
+      },
+      {
+       "exercice": "Tiptoe on one foot only (the knee lowers until contact)",
+       "cahiers": "N0.1 R-171",
+       "meilleur": "New (Yoan, November 15 at 1:44 pm): the tip on the ground, the heel at 27 mm, held for 5 s, 17 of 20 at ±2%",
+       "bilan": "The stance leg stays straight; it is the raised leg that bends (the pointed foot is longer); stop at contact",
+       "n01": "done, succeeded (R-171 H543)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-171 H543)"
+      },
+      {
+       "exercice": "The heel-to-toe walk in slow motion (heel first, leg straight; rear heel raised)",
+       "cahiers": "N0.1 R-172",
+       "meilleur": "New (Yoan, November 15 at 1:47 pm): 3 steps out of 3, 20 of 20 at ±2%",
+       "bilan": "The weight stays on the flat foot until the heel touches; the rear heel lifts once the weight has moved forward; the double support of the photo, held motionless, rolls sideways (it is an instant of the dynamic walk)",
+       "n01": "done, succeeded (R-172 H546, in part)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-172 H546, in part)"
+      },
+      {
+       "exercice": "The heel-to-toe lunge walk",
+       "cahiers": "N0.1 R-172",
+       "meilleur": "New (Yoan, November 15 at 1:47 pm): 3 steps out of 3, 17 of 20 at ±2%",
+       "bilan": "The lunge of R-168, with the heel strike and the rear heel raised",
+       "n01": "done, succeeded (R-172 H544, H545)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-172 H544, H545)"
+      },
+      {
+       "exercice": "The heel-to-toes rocking",
+       "cahiers": "N0.1 R-174",
+       "meilleur": "New (Yoan, November 15 at 4:36 pm): 8 cycles out of 10, standing; heels at 5-7 mm; 0 of 20 at ±2%",
+       "bilan": "A smooth, continuous movement succeeds where a held pose fails; the range is limited by the rollers and the SG90s; with no velocity in the correction, 2.5 times fewer jerks",
+       "n01": "done, fragile (R-174 H559)",
+       "statut": "done, fragile",
+       "classe": "part",
+       "detail": "(R-174 H559)"
+      },
+      {
+       "exercice": "One-leg yoga (flamingo, tree, airplane, dancer, Warrior III)",
+       "cahiers": "N3 R-073",
+       "meilleur": "4 poses out of 5 held for 10 s (R-073 H29)",
+       "bilan": "Warrior III falls at 0.22 s; sideways balance is the hardest (637 sideways falls against 217 forward or backward)",
+       "n01": "done, partly succeeded (R-168: the flamingo, that is the high knee, held for 10 s (solid, 20 of 20); the airplane held but fragile (5 of 20); the tree, the dancer and Warrior III not yet)",
+       "statut": "done, partly succeeded",
+       "classe": "part",
+       "detail": "(R-168: the flamingo, that is the high knee, held for 10 s (solid, 20 of 20); the airplane held but fragile (5 of 20); the tree, the dancer and Warrior III not yet)"
+      },
+      {
+       "exercice": "The swinging airplane",
+       "cahiers": "N3 R-083",
+       "meilleur": "10 s on one leg, torso at +10.5°, the free leg swinging by 20° (R-083 H64)",
+       "bilan": "The counterweight of the rear leg spares the ankle; it senses its centre of gravity to within 1.7 cm (H65)",
+       "n01": "done, fragile (R-168 H519: the airplane held for 10 s, trunk at 30°, leg at −45°, but only 5 times out of 20 with the settings shifted by ±2%)",
+       "statut": "done, fragile",
+       "classe": "part",
+       "detail": "(R-168 H519: the airplane held for 10 s, trunk at 30°, leg at −45°, but only 5 times out of 20 with the settings shifted by ±2%)"
+      },
+      {
+       "exercice": "The arabesque",
+       "cahiers": "N3 R-123, R-124, R-125, R-128",
+       "meilleur": "Held for 10 s in 100% of the episodes (R-124 §5)",
+       "bilan": "It makes the side kick possible (R-124 H197); four arabesques in a row turn N3 around (R-128 H216)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "The one-leg repertoire (leg extension, attitude, kicks, knee raises, swings, hip circles, skater)",
+       "cahiers": "N3 R-123, R-124, R-125",
+       "meilleur": "8 postures out of 13 held for 10 s in 100% of the episodes (R-124 §5)",
+       "bilan": "Dancer, warrior, side kick, swing and shot cannot be learned on their own; variety helps (37.1% on the unseen with 11 activities, 25.4% with one, R-125)",
+       "n01": "done, partly succeeded (R-168 H527: the attitude (fragile, 9 of 20) and the high knee (solid) held for 10 s; the leg extension and the arabesque fall, the lever arm too long for an SG90)",
+       "statut": "done, partly succeeded",
+       "classe": "part",
+       "detail": "(R-168 H527: the attitude (fragile, 9 of 20) and the high knee (solid) held for 10 s; the leg extension and the arabesque fall, the lever arm too long for an SG90)"
+      },
+      {
+       "exercice": "The lunge and the slow exercise (high knee, foot placed, lunge, weight forward, other leg)",
+       "cahiers": "N3 R-081, R-082, R-154, R-155 ; N0 R-156 ; N0.1 R-163, R-168",
+       "meilleur": "N0: 3 lunges out of 3, 12 poses out of 12, no fall (R-156 H448)",
+       "bilan": "Scripted N0 (inverse kinematics, CMA-ES) manages it, N3 falls sideways; N0.1: each pose holds on its own for 2 s but the sequence gives 0 lunges out of 3 (R-163 H483)",
+       "n01": "done, succeeded (R-168 H517: 3 lunges out of 3 by moving the weight first, 15 of 20 at ±2%; a shallow lunge; the sprinter’s lunge, rear heel raised, fragile: R-171)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-168 H517: 3 lunges out of 3 by moving the weight first, 15 of 20 at ±2%; a shallow lunge; the sprinter’s lunge, rear heel raised, fragile: R-171)"
+      },
+      {
+       "exercice": "Walking in a lunge",
+       "cahiers": "N3 R-081",
+       "meilleur": "1.75 m in 20 s without a fall (R-081 H54)",
+       "bilan": "The bonus for going low was not enough: the centre of mass drops by only 6% instead of 12%",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Walking lower (three heights, leaning forward)",
+       "cahiers": "N3 R-081, R-082, R-130",
+       "meilleur": "Knee at 47° for a walk at 85% of the height (R-081 H56)",
+       "bilan": "Sliding drops by a factor of 6 to 12 but the foot lifts only 2 to 2.6 cm; the low walk leaning forward: not one of 1,680 trials lasts 12 s",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "The pistol squat",
+       "cahiers": "N0 R-158 ; N0.1 R-163",
+       "meilleur": "N0: stands back up from 90°, at 100% of the SG90 (R-158 H452)",
+       "bilan": "N0 holds from 30 to 90°; N0.1, heavier, holds only the pose at 90° (4 mm, 9°) and the rise falls, knee at 100% (R-163 H484)",
+       "n01": "done, failed (R-163 H484)",
+       "statut": "done, failed",
+       "classe": "non",
+       "detail": "(R-163 H484)"
+      },
+      {
+       "exercice": "Taking a push while standing (capture point)",
+       "cahiers": "N2 R-058 ; N3 R-084, R-124, R-137",
+       "meilleur": "N3: from 96 N (from behind) to 172 N (at 45°) absorbed without falling (R-084 H69)",
+       "bilan": "Capture-point theory predicts the limit to within 1 to 28%; pushes from behind are the weak point (N2: 30 N, R-058)",
+       "n01": "done, succeeded (R-168 H520: standing without a step, from 0.15 m/s from behind to 0.30 from the sides)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-168 H520: standing without a step, from 0.15 m/s from behind to 0.30 from the sides)"
+      },
+      {
+       "exercice": "Recovering while walking (a recovery step, a triggered step, the foot under the centre of gravity)",
+       "cahiers": "N2 R-059, R-062, R-064 ; N3 R-086, R-091, R-093, R-107",
+       "meilleur": "N3: +67% of pushes absorbed by placing the foot (+55% when redone at 8 different moments, R-091 H89)",
+       "bilan": "Foot placement helps a slow walk, not a walk driven up to 0.25 m/s (+1%, R-093 H96); N2: the triggered step does not double the threshold toward the rear (R-062 D1)",
+       "n01": "not redone yet (N0h, R-157 H450)",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": "(N0h, R-157 H450)"
+      },
+      {
+       "exercice": "The head reflex (sensing the fall, catching oneself with the arms)",
+       "cahiers": "N3 R-113, R-114, R-115, R-117, R-134",
+       "meilleur": "Arm reflex triggered by the head: 93% of runs finished against 73% without (R-134 H291)",
+       "bilan": "The learned alarm announces 88% of the falls with 0.97 s of warning (R-114); the accelerometer alone never sounds before a fall (R-134 H287)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "The caught fall",
+       "cahiers": "N3 R-082",
+       "meilleur": "Right side caught at best, never both sides, over 480 repetitions (R-082 H62)",
+       "bilan": "The training bends the stance knee by 31° as Yoan describes it (H68), but the step placed at the capture point arrives too late",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Balance on one hand and the opposite foot",
+       "cahiers": "N3 R-110",
+       "meilleur": "0 of 2 sides: the torso carries 46% of the weight during the hold (R-110 H133)",
+       "bilan": "The hand and the foot lift fine but the body sags; the easy version (opposite hand and knee) was the next trial",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      }
+     ],
+     "n": 21
+    },
+    {
+     "nom": "Getting up and crawling",
+     "lignes": [
+      {
+       "exercice": "Rolling over from the back onto the belly",
+       "cahiers": "N3 R-103",
+       "meilleur": "2 seeds out of 2, crossing the leg over (R-103 H121)",
+       "bilan": "Without crossing the leg (arms alone) it stays on its back (H122)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Getting up from the back",
+       "cahiers": "N1 R-038, R-057",
+       "meilleur": "N1: on its knees, torso upright, centre of mass at 17.9 cm against 33 standing (R-057 R1)",
+       "bilan": "No seed finishes standing (0 of 11 searches, R-038 T7; none on the corrected model, R-057 R2)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Getting up from the belly",
+       "cahiers": "N1 R-057, R-066 ; N3 R-089, R-092, R-094, R-096, R-097",
+       "meilleur": "0 successful get-ups before the caterpillar (N1: 0 of 6 searches, R-066 G1)",
+       "bilan": "The weight stays in front of the feet (N3: 44 cm) and N3 could not do the push-up (R-094), hence the caterpillar",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Getting up from the knees, one foot in front of the other",
+       "cahiers": "N1 R-063",
+       "meilleur": "0 of 3 searches standing, centre of mass at 19.4 cm (59% of its standing height) (R-063 J1)",
+       "bilan": "It ends up resting on its straight arms (the hands carry 76 to 86% of the weight)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "The kneeling knight (one knee on the ground, one foot placed in front)",
+       "cahiers": "N1 R-065, R-066 ; N3 R-108",
+       "meilleur": "N1: 0 of 3 standing, centre of mass at 19.3 cm at best (R-065 H2)",
+       "bilan": "N1: the force is enough from 14 cm up to standing (1.6 N·m, R-065 H5), it is the support that is missing; N3 ends up sitting on its thighs (R-108 H129)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Getting up from sitting",
+       "cahiers": "N3 R-089, R-101, R-102, R-104, R-105",
+       "meilleur": "Standing up through the chain (lying down, rolling over, push-up, caterpillar), 135° hip (R-104 H123)",
+       "bilan": "On its own, from sitting, it does not get up: the weight stays 22 to 36 cm behind the feet (R-102); the chain also works at 80 N·m (R-105 H126)",
+       "n01": "not redone yet (N0.1’s hip: 60° at most)",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": "(N0.1’s hip: 60° at most)"
+      },
+      {
+       "exercice": "The bear and the push-up (from the bear to standing)",
+       "cahiers": "N3 R-095, R-096, R-097",
+       "meilleur": "The push-up holds: 2 seeds out of 2, torso at 0.51 and 0.56 m (R-095 H101)",
+       "bilan": "It is enough to bend the elbow first; from the bear to standing it fails (centre of mass 44 cm in front of the feet, R-096 H103)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "The caterpillar (feet toward the hands with straight legs, then unrolling)",
+       "cahiers": "N3 R-098, R-099, R-100, R-104",
+       "meilleur": "Standing and upright in 2 seeds out of 2 with a 135° hip (R-099 H112)",
+       "bilan": "It works at hip angles of 120 and 125°, not at 100 or 110° (R-100 H115); N3’s hip (90°) is not enough",
+       "n01": "not redone yet (N0.1’s hip: 60° at most; N3’s caterpillar needs 120°)",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": "(N0.1’s hip: 60° at most; N3’s caterpillar needs 120°)"
+      },
+      {
+       "exercice": "Walking on all fours, the crab",
+       "cahiers": "N3 R-109",
+       "meilleur": "On all fours: 3.0 m in 10 s, twice as fast as standing (R-109 H131)",
+       "bilan": "As a crab it advances 2 to 2.4 m but the torso drags or the feet carry too little (19% instead of 25%)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      }
+     ],
+     "n": 9
+    },
+    {
+     "nom": "Obstacles and terrain",
+     "lignes": [
+      {
+       "exercice": "The bars and the cones (stepping over)",
+       "cahiers": "N3 R-132, R-135, R-142",
+       "meilleur": "28 of 30 over 6 cm bars (R-142 H340)",
+       "bilan": "Without a progressive course it trips from 3 cm (0%, R-132); with a course from 2 to 13 cm: 17 of 30 at 9 cm, 0 of 30 at 12 cm",
+       "n01": "not redone yet (no entry in the queue)",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": "(no entry in the queue)"
+      },
+      {
+       "exercice": "The staircase",
+       "cahiers": "N0 R-159 ; N0.1 R-166",
+       "meilleur": "0 stair steps climbed out of 30 starts, at 20 as at 80 million training steps (R-159 H457)",
+       "bilan": "N0 stops standing in front of the first step; N0.1: one foot on the step holds, all the weight on the step falls; esc-a and esc-b crashed (NaN)",
+       "n01": "in progress (R-166: esc-a2 started at 7:59 am, esc-b2 and esc-c queued)",
+       "statut": "in progress",
+       "classe": "attente",
+       "detail": "(R-166: esc-a2 started at 7:59 am, esc-b2 and esc-c queued)"
+      },
+      {
+       "exercice": "Climbing a slope (ramps from 3 to 12°)",
+       "cahiers": "N0.1 R-167",
+       "meilleur": "No result: ramps of 3, 6, 9 and 12°, H507 and H508 written (R-167)",
+       "bilan": "Smoke test done (the reward stays finite, the ramp rises as calculated); four training runs queued",
+       "n01": "in progress (R-167: N0.1-pente and N0.1-gp-pente queued, not started)",
+       "statut": "in progress",
+       "classe": "attente",
+       "detail": "(R-167: N0.1-pente and N0.1-gp-pente queued, not started)"
+      },
+      {
+       "exercice": "Walking over 2 cm bumps",
+       "cahiers": "N3 R-127, R-130",
+       "meilleur": "50% success with the original foot (R-127 H206)",
+       "bilan": "Walks learned on the flat do not get over the bumps (0%, R-130 H260); a small foot trips more (0%)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Walking on a slope, soft ground, wind, with delay (the variance bench)",
+       "cahiers": "N3 R-111, R-116, R-117, R-118, R-120, R-121",
+       "meilleur": "The generalist succeeds in 79% of the episodes across 5 conditions (R-118 H172)",
+       "bilan": "All together, the walk gives up (0 to 1.7%, R-111); one generalist beats five experts (78% against 67%, R-116); the slope remains almost impossible (4 of 20)",
+       "n01": "not redone yet (only the Wi-Fi delay is done, R-163)",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": "(only the Wi-Fi delay is done, R-163)"
+      }
+     ],
+     "n": 5
+    },
+    {
+     "nom": "The body and dance",
+     "lignes": [
+      {
+       "exercice": "Season 1: hanging (sensing its own gravity)",
+       "cahiers": "N0 R-061 ; N0.1 R-164",
+       "meilleur": "R² of 0.56 and 0.57 at the hips, 0.9 expected (R-061 H1)",
+       "bilan": "Hanging, it reads its gravity poorly (5 to 50 g at the foot sensed in 2 to 3% of the poses); no other season reads it",
+       "n01": "not applicable (R-164: stage passed)",
+       "statut": "not applicable",
+       "classe": "attente",
+       "detail": "(R-164: stage passed)"
+      },
+      {
+       "exercice": "Season 2: standing (sensing the fall coming, “am I on the ground?”, “where is my weight?”)",
+       "cahiers": "N0 R-061 ; N0.1 R-164",
+       "meilleur": "N0.1: “am I on the ground?” 99.3%, weight to within 0.7 mm, fall anticipation 85.2% (R-164 H486 to H488)",
+       "bilan": "N0 anticipates the fall at 90.9%; N0.1 stays under the 88% predicted (17 servos, more ways to fall); the “curious” robot does worse than chance (R-061 H5)",
+       "n01": "done, succeeded (R-164: H487 and H488 confirmed, H486 refuted)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-164: H487 and H488 confirmed, H486 refuted)"
+      },
+      {
+       "exercice": "Season 3: moving its weight where asked",
+       "cahiers": "N0 R-061",
+       "meilleur": "7 targets out of 12 within 3 mm, the oracle 12 of 12 (R-061 H8a)",
+       "bilan": "The sense of weight is the limit, not the motors; the learner never falls (0 of 24 trials; the frozen baseline, 3)",
+       "n01": "not redone yet (R-164: stage passed, to be rewritten first)",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": "(R-164: stage passed, to be rewritten first)"
+      },
+      {
+       "exercice": "Season 4: playing (pretending to fall) and swaying",
+       "cahiers": "N0 R-067 ; N0.1 R-164",
+       "meilleur": "N0.1: 7.1 movements held in a row against 0.9 by chance (R-164 H490)",
+       "bilan": "N0: 3.4 times more feints than chance; N0.1 only 2.6 times (H489 refuted: rounded sole, bent knees)",
+       "n01": "done, succeeded (R-164: H490 confirmed, H489 refuted)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-164: H490 confirmed, H489 refuted)"
+      },
+      {
+       "exercice": "Season 5: music, finding the tempo",
+       "cahiers": "N0 R-068 ; N0.1 R-164",
+       "meilleur": "Exact tempo in 75% of the 60 pieces, found in 4.0 s (R-164 H491)",
+       "bilan": "The ear does not depend on the body (same figure as N0); double the tempo on the slow pieces (16.7%), half on the fast ones (8.3%)",
+       "n01": "done, succeeded (R-164)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-164)"
+      },
+      {
+       "exercice": "Season 5: dancing in time while standing",
+       "cahiers": "N0 R-068 ; N0.1 R-164",
+       "meilleur": "Offset from the beat of 0.146 of a period (N0: 0.141) (R-164 H492)",
+       "bilan": "It dances in time but falls 7.25 times per piece (N0: 2.5): the rounded sole and the bent knees make it fragile when it dances hard",
+       "n01": "done, failed (R-164 H492)",
+       "statut": "done, failed",
+       "classe": "non",
+       "detail": "(R-164 H492)"
+      },
+      {
+       "exercice": "Season 6: dancing on the floor (on the back, on the belly)",
+       "cahiers": "N0 R-069 ; N0.1 R-164",
+       "meilleur": "100% of the beats danced, offset 0.086 on the back and 0.093 on the belly, 0 falls (R-164 H493)",
+       "bilan": "Lying down it keeps time as well as N0; it is still the music that guides it (deaf: 0.238)",
+       "n01": "done, succeeded (R-164)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-164)"
+      },
+      {
+       "exercice": "The arm wave",
+       "cahiers": "N3 R-070",
+       "meilleur": "4 waves out of 4 in order, no fall, torso at 6° (R-070 H21)",
+       "bilan": "Local smoothing (averaging over 0.4 s) is the gentlest; minimum jerk produces 4 times more jerks and demands 15 to 20 N·m (H22, H23 to revisit)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "The dancer’s knee bend (following a filmed human)",
+       "cahiers": "N3 R-131",
+       "meilleur": "Full knee bend followed (knee down to 71°), 3 times out of 3 still standing (R-131 H270)",
+       "bilan": "The tool finds the joints in 83 frames out of 83; the centre of mass drops by 7.7% against 10.7% for the dancer (H271 refuted)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "The bounce (10 knee bends at 1 and at 2 per second)",
+       "cahiers": "N3 R-131 ; N0.1 R-168",
+       "meilleur": "10 knee bends at 1 and 2 per second without falling, 3 times out of 3 (R-131 H272)",
+       "bilan": "It knows how to bounce while standing: it is what its walk lacks",
+       "n01": "done, succeeded (R-168: at 1 and 2 per second; the knee saturates at 2)",
+       "statut": "done, succeeded",
+       "classe": "ok",
+       "detail": "(R-168: at 1 and 2 per second; the knee saturates at 2)"
+      }
+     ],
+     "n": 10
+    },
+    {
+     "nom": "Other",
+     "lignes": [
+      {
+       "exercice": "N0’s demo (crouching in 0.9 s, a greeting, “no”)",
+       "cahiers": "N0 R-036",
+       "meilleur": "Tilt of 0.5° at most, no fall (R-036 T3)",
+       "bilan": "It holds, but the upper servos saturate dynamically (right shoulder and neck at 100%, knee at 94-96%)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Soccer: goal, dribble, shot (without a run-up, with weight transfer)",
+       "cahiers": "N3 R-075, R-087, R-090",
+       "meilleur": "6 goals out of 10, shot without a run-up, standing (R-087 H75, judged after the fact)",
+       "bilan": "The first goal is a kick, not a dribble (ball within 1 m 9% of the time); with a run-up 0 goals out of 10; arms open, no fall (H77)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      },
+      {
+       "exercice": "Reaching a target with the arm",
+       "cahiers": "N1 R-046",
+       "meilleur": "20 targets out of 20 to within 1 cm, 7 steps against 4 for the oracle (R-046 C1)",
+       "bilan": "The learning program written for an arm plugs into N1 (Jacobian learned to a 3.8% median error, C2)",
+       "n01": "not redone yet",
+       "statut": "not redone yet",
+       "classe": "attente",
+       "detail": ""
+      }
+     ],
+     "n": 3
+    }
+   ],
+   "a_lire": [
+    "**N3, provisional motors.** All of N3’s results in notebooks R-070 to R-148 were obtained with 200 N·m motors with no speed limit; only R-149 and R-154 use the real motors (40 and 22 N·m). R-149: “Everything has to be relearned on the real motors” (running 0 of 30, jumping 0 of 30).",
+    "**N0 versus N0.1.** N0’s verdicts (R-036 to R-160) come from a model with 13.4 g legs; N0.1 has 17 SG90s of 9 g and a rounded sole attached at 15° (R-163 §1 bis). A recipe from N0 has to be rejudged on N0.1, as R-163 and R-164 did."
+   ]
+  }
+ },
+ "bras": {
+  "existant": [
+   "Nothing was assembled: everything was simulated. The “Print Your Own Optimus” sprint (April 29 to May 10, 2026) has arms in MuJoCo: the **SO-ARM100** and the **Koch**, a 7-joint arm whose grasp never worked, and N1’s left arm. What was achieved: **reaching a point**, nothing else (the best: 6.7 cm of error on the SO-100, as good as the reference inverse kinematics; 16 to 20% success at 3 cm). No learned policy, no dataset, no grasp. A hardware plan (11 servos, a Raspberry Pi and a PCA9685 board) never ordered.",
+   "**The proposed starting point**: the SO-ARM100 (or its successor, the SO-101), LeRobot’s open arm, already described for MuJoCo: six joints including the gripper, Feetech bus servos, published parts to print. This is **B0**. The following versions change one thing at a time, like N0.1 to N0.8 for the robot."
+  ],
+  "versions": [
+   {
+    "nom": "B0",
+    "version": "the SO-ARM100 as published",
+    "change": "the two-finger parallel gripper"
+   },
+   {
+    "nom": "B0.1",
+    "version": "Yoan’s three-finger hand",
+    "change": "two fingers facing each other, the third at 45° from one of them"
+   },
+   {
+    "nom": "B0.2",
+    "version": "B0.1, with the third finger’s angle swept",
+    "change": "30, 45, 60 and 90°"
+   },
+   {
+    "nom": "B0.3",
+    "version": "three symmetric fingers at 120°",
+    "change": "the grasp of Yale’s OpenHand or of the Robotiq hand"
+   },
+   {
+    "nom": "B0.4",
+    "version": "B0, with brushless motors and a reducer at the three load-bearing joints",
+    "change": "torque, push force, inertia"
+   }
+  ],
+  "intro": [
+   "Each exercise: **the reference to draw** (a human’s movement or a calculated trajectory), **what is rewarded** (imitating the reference, succeeding at the task), **the measured success** (over 30 random trials, like the robot’s bench)."
+  ],
+  "familles": [
+   {
+    "numero": 1,
+    "titre": "Reaching and following (no object)",
+    "texte": "",
+    "exercices": [
+     {
+      "n": 1,
+      "nom": "Reaching a point",
+      "detail": "the reference: a bell-shaped trajectory; success: within 1 cm, in under 2 s",
+      "etat": {
+       "statut": "learned",
+       "cahier": "R-282",
+       "resume": "30 of 30, 0.21 cm"
+      }
+     },
+     {
+      "n": 2,
+      "nom": "Following a moving target",
+      "detail": "a circle, a figure eight, at a given speed; success: the average gap under 1 cm",
+      "etat": {
+       "statut": "learned",
+       "cahier": "R-285",
+       "resume": "30 of 30, 0.21 cm average gap"
+      }
+     },
+     {
+      "n": 3,
+      "nom": "Holding a pose despite a push",
+      "detail": "success: coming back to within 1 cm in 1 s",
+      "etat": {
+       "statut": "not learned yet",
+       "cahier": "R-287",
+       "resume": "12, then 2 of 30; the servos alone hold 30"
+      }
+     },
+     {
+      "n": 4,
+      "nom": "Tracing: writing a letter, drawing a square on the table",
+      "detail": "success: the gap from the trace under 5 mm",
+      "etat": {
+       "statut": "learned",
+       "cahier": "R-288",
+       "resume": "30 of 30, 3.3 mm"
+      }
+     }
+    ]
+   },
+   {
+    "numero": 2,
+    "titre": "Picking up and placing",
+    "texte": "",
+    "exercices": [
+     {
+      "n": 5,
+      "nom": "Picking up a cube and lifting it 10 cm",
+      "detail": "success: held for 3 s",
+      "etat": null
+     },
+     {
+      "n": 6,
+      "nom": "Picking up a cylinder lying down, a cylinder standing up, a sphere",
+      "detail": "the round grasp: where Yoan’s hand has to do better than the gripper",
+      "etat": null
+     },
+     {
+      "n": 7,
+      "nom": "Picking up a flat object lying on the table",
+      "detail": "a card, a coin: the finger that slides underneath",
+      "etat": null
+     },
+     {
+      "n": 8,
+      "nom": "Placing at a precise spot",
+      "detail": "success: within 1 cm, upright",
+      "etat": null
+     },
+     {
+      "n": 9,
+      "nom": "Picking up and throwing into a box",
+      "detail": "success: in the box",
+      "etat": null
+     }
+    ]
+   },
+   {
+    "numero": 3,
+    "titre": "Arranging",
+    "texte": "",
+    "exercices": [
+     {
+      "n": 10,
+      "nom": "Stacking two, then three cubes",
+      "detail": "success: the tower stands for 3 s",
+      "etat": null
+     },
+     {
+      "n": 11,
+      "nom": "Sorting by colour into two bins",
+      "detail": "",
+      "etat": null
+     },
+     {
+      "n": 12,
+      "nom": "Inserting a peg into a hole",
+      "detail": "the clearance: 2 mm, then 1 mm",
+      "etat": null
+     },
+     {
+      "n": 13,
+      "nom": "Flipping an object over",
+      "detail": "placing it down on its other face",
+      "etat": null
+     },
+     {
+      "n": 14,
+      "nom": "Passing an object from one hand to the other",
+      "detail": "two arms; later",
+      "etat": null
+     }
+    ]
+   },
+   {
+    "numero": 4,
+    "titre": "Tools and mechanisms",
+    "texte": "",
+    "exercices": [
+     {
+      "n": 15,
+      "nom": "Pushing an object to a target",
+      "detail": "without picking it up",
+      "etat": null
+     },
+     {
+      "n": 16,
+      "nom": "Opening and closing a drawer; turning a handle; pressing a button",
+      "detail": "",
+      "etat": null
+     },
+     {
+      "n": 17,
+      "nom": "Pouring: one cup of marbles into another",
+      "detail": "success: 90% of the marbles poured",
+      "etat": null
+     },
+     {
+      "n": 18,
+      "nom": "Turning an object in the hand",
+      "detail": "fine manipulation: the exercise that tells the hands apart",
+      "etat": null
+     },
+     {
+      "n": 19,
+      "nom": "Using a tool: a spatula, a screwdriver",
+      "detail": "later",
+      "etat": null
+     }
+    ]
+   },
+   {
+    "numero": 5,
+    "titre": "With N0 (later)",
+    "texte": "N0.1’s arm (a shoulder with two servos, an elbow) learns the same movements at its own scale: waving, pointing, picking up a light ball, getting up by pushing on the hands.",
+    "exercices": []
+   }
+  ],
+  "ordre": [
+   "The families in order (1 → 4), each exercise picked up from the previous model (the requested exercise as an input, the rewards of the exercises already learned kept, the forgetting measured at each bench), on B0 first; then the hands (B0.1 to B0.3) on family 2, where they can be told apart; the motors (B0.4) on families 1 and 3. The arm’s compiled model is published at each stage (the weights, the network in ONNX, the MuJoCo scene, the references, the benches), on our site and on Hugging Face in LeRobot’s format. First compilation, that of family 1 (R-289), by resuming from a specialist: a failure, twice; what follows is distillation (a network that imitates the specialists), then a short reinforcement-learning phase."
+  ],
+  "n": 19,
+  "n_essayes": 4
+ }
+}

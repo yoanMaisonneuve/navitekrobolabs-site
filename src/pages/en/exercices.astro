@@ -2,16 +2,17 @@
 /**
  * "The exercises", in English (3.12.2026): the English version of src/pages/exercices.astro. One catalogue, in two parts, the walking
  * robot and the arm (the arm catalogue of December 2, 2026: "a single catalogue in two parts", like the ymiaconseil.com/navitek/tests/
- * page). Nothing is kept by hand here: everything is read from src/data/catalogues.json, which navitek-recherche/exporter_catalogues_web.py
- * writes (to be rerun after each verdict) from EXERCICES.md (the full list of exercises tried), construire_annexes.py (the tests ranked
- * by category and by benefit) and CATALOGUE-BRAS.md (the arm's versions and exercises, with the status of those tried). The scaffolding
- * of this page (headings, labels, notes) is in English; the catalogue entries themselves come from that file and are still in French,
- * until the catalogue has an English export. Read aloud: public/en/exercices-lecture.mp3, to be made by
- * loops/outils/voix/lecture_haute.py from the English narration, a summary of the page.
+ * page). Nothing is kept by hand here: everything is read from src/data/catalogues-en.json, which navitek-recherche/exporter_catalogues_web.py
+ * writes (to be rerun after each verdict) next to the French src/data/catalogues.json, from EXERCICES.md (the full list of exercises tried),
+ * construire_annexes.py (the tests ranked by category and by benefit) and CATALOGUE-BRAS.md (the arm's versions and exercises, with the
+ * status of those tried). The English export has the same structure and keys as the French one; every text in it is looked up in
+ * navitek-recherche/catalogues-traduction-en.json (French string -> English string), and the export stops, listing them, if one is missing:
+ * this page never shows French by oversight. The scaffolding of this page (headings, labels, notes) is written here, in English. Read aloud:
+ * public/en/exercices-lecture.mp3, to be made by loops/outils/voix/lecture_haute.py from the English narration, a summary of the page.
  */
 import Base from '../../layouts/Base.astro';
 import '../../styles/pages.css';
-import cat from '../../data/catalogues.json';
+import cat from '../../data/catalogues-en.json';
 
 const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
 const T = cat.marche.tests;
@@ -22,25 +23,23 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const [jE, mE, aE] = E.etabli.split('.').map(Number);
 const dateEtabli = `${MONTHS[mE - 1]} ${jE}, ${aE}`;
 
-// The catalogue's own strings are French (src/data/catalogues.json), so they keep the French typography: a number stays glued to its unit
-// (a non-breaking space), a colon keeps its space (the rule of the robots page).
-const fr = (s: string) =>
+// The catalogue's own strings (src/data/catalogues-en.json) are English: a number stays glued to its unit (a non-breaking space: a phone
+// never splits "0.13" from "cm", the rule of the robots page), and a straight apostrophe between two letters becomes a typographic one.
+const en = (s: string) =>
 	(s || '')
-		.replace(/ ([:;?!»])/g, '\u00a0$1')
-		.replace(/« /g, '«\u00a0')
-		.replace(/([A-Za-zÀ-ÿ0-9])'(?=[A-Za-zÀ-ÿ])/g, '$1’')
-		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|%|\$|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1\u00a0');
+		.replace(/([A-Za-z0-9])'(?=[A-Za-z])/g, '$1’')
+		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|min|s|h)(?![A-Za-z]))/g, '$1\u00a0');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // The text of a source (a little markdown: bold, code) as safe HTML, each notebook number (R-163) turned into a link.
 const riche = (s: string) =>
-	esc(fr(s))
+	esc(en(s))
 		.replace(/`([^`]+)`/g, '<code>$1</code>')
 		.replace(/\b(SO-(?:ARM)?\d+)\b/g, '<span class="nb">$1</span>')
 		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 		.replace(/\b(R-\d{3})\b/g, (_m, r) => `<a href="${RECHERCHE}${r}">${r}</a>`);
 
-// the status of an arm exercise: the class of its chip and its word (the values in the data are French; only the words shown are English)
-const statutBras = (s: string) => (s === 'appris' ? { cls: 'ok', mot: 'learned' } : s === 'pas appris' ? { cls: 'non', mot: 'not learned yet' } : { cls: 'non', mot: s });
+// the status of an arm exercise: the class of its chip (the words shown are already English in the data: learned, not learned yet, failed)
+const statutBras = (s: string) => ({ cls: s === 'learned' ? 'ok' : 'non', mot: s });
 const categories = Object.values(T.categories) as string[];
 const nomCat = (k: string) => (T.categories as Record<string, string>)[k];
 // a notebook (R-163) is a link; the other references (E99: an entry of the error log) stay text
@@ -63,8 +62,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 			nothing is assembled. Ranked so that another researcher, or an AI, takes up first whatever is worth the most.
 		</p>
 		<p class="p-note">
-			The catalogue entries themselves (test names, results, table cells) are read from our research files, which are written in French,
-			like the notebooks they cite; your browser can translate them.
+			The notebooks cited on this page (R-163 and the like) are written in French; your browser can translate them.
 		</p>
 	</header>
 
@@ -113,7 +111,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 					<details class="ex-test" id={`test-${t.rang}`}>
 						<summary>
 							<span class="ex-rang">{t.rang}</span>
-							<span class="ex-nom">{fr(t.nom)}</span>
+							<span class="ex-nom">{en(t.nom)}</span>
 							<span class="ex-meta">
 								<span class="ex-note">
 									<span class="ex-barre" style={`width:${t.benefice * 7}px`} aria-hidden="true" />
@@ -125,10 +123,10 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 						</summary>
 						<div class="ex-corps">
 							<p>
-								<strong>What it measures.</strong> {fr(t.mesure)}
+								<strong>What it measures.</strong> {en(t.mesure)}
 							</p>
 							<p>
-								<strong>What it yielded.</strong> {fr(t.donne)}
+								<strong>What it yielded.</strong> {en(t.donne)}
 							</p>
 							<p class="ex-notes">
 								method {t.methode}/{T.bareme.methode} · for N0.1 {t.n01}/{T.bareme.n01} · to redo {t.refaire}/{T.bareme.refaire}
@@ -163,7 +161,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 		<h3>Every exercise tried: {E.n}</h3>
 		<p>
 			The full list, across our five robots, compiled on {dateEtabli} from the notebooks: the best result, what worked or failed, and the
-			state on N0.1 <strong>at that date</strong> (the “today” of the last column, “aujourd’hui”, means {dateEtabli}). What has been done since
+			state on N0.1 <strong>at that date</strong> (the “today” of the last column means {dateEtabli}). What has been done since
 			(the staircase, the photo of a human step, the drop box, the pivot, the redone reference) is in the ranking above.
 		</p>
 		<p class="ex-legende ex-riche" set:html={riche(E.legende)} />
@@ -239,8 +237,8 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 						B.versions.map((v) => (
 							<tr>
 								<th scope="row">{v.nom}</th>
-								<td data-label="What it is">{fr(v.version)}</td>
-								<td data-label="What changes">{fr(v.change)}</td>
+								<td data-label="What it is">{en(v.version)}</td>
+								<td data-label="What changes">{en(v.change)}</td>
 							</tr>
 						))
 					}
@@ -254,7 +252,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 			B.familles.map((f) => (
 				<div class="ex-famille">
 					<h4>
-						{f.numero}. {fr(f.titre)}
+						{f.numero}. {en(f.titre)}
 					</h4>
 					{f.texte && <p class="ex-riche" set:html={riche(f.texte.charAt(0).toUpperCase() + f.texte.slice(1))} />}
 					{f.exercices.length > 0 && (
@@ -262,10 +260,10 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 							{f.exercices.map((e) => (
 								<li>
 									<div class="ex-ligne">
-										<strong>{fr(e.nom)}</strong>
+										<strong>{en(e.nom)}</strong>
 										{e.etat && <span class={`puce ${statutBras(e.etat.statut).cls}`}>{statutBras(e.etat.statut).mot}</span>}
 									</div>
-									{e.detail && <p class="ex-detail">{fr(e.detail)}</p>}
+									{e.detail && <p class="ex-detail">{en(e.detail)}</p>}
 									{e.etat && (
 										<p class="ex-resultat">
 											<span class="ex-riche" set:html={riche(e.etat.resume)} /> · the notebook: <a href={RECHERCHE + e.etat.cahier}>{e.etat.cahier}</a>
