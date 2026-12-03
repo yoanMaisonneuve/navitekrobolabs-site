@@ -243,6 +243,24 @@ const exos = donnees.exercices.map((f) => {
 								</figcaption>
 							</figure>
 						)}
+						{v.film2 && (
+							<figure class="p-film">
+								<video
+									src={`/mains/${v.film2}.mp4`}
+									poster={`/mains/${v.film2}.jpg`}
+									controls
+									playsinline
+									muted
+									loop
+									preload="none"
+									aria-label={`${v.nom} : ${v.film2_texte_fr}`}
+								/>
+								<figcaption>
+									<b>{v.film2_titre_fr}</b>
+									<span>{fr(v.film2_texte_fr)}</span>
+								</figcaption>
+							</figure>
+						)}
 					</article>
 				))
 			}
@@ -254,8 +272,7 @@ const exos = donnees.exercices.map((f) => {
 		<h2>Dix-huit exercices, en cinq familles</h2>
 		<p>
 			La méthode du robot et du bras&nbsp;: pour chaque exercice, le geste de référence dessiné d’abord, l’apprentissage ensuite, puis tout
-			compilé dans un seul modèle. Chaque exercice est jugé sur 30 essais tirés au hasard, selon une règle écrite avant. Aucun n’est encore
-			appris.
+			compilé dans un seul modèle. Chaque exercice est jugé sur 30 essais tirés au hasard, selon une règle écrite avant. Le premier est appris (son film est plus haut, avec la LEAP Hand) ; les autres ne le sont pas encore.
 		</p>
 		<div class="mn-ex">
 			{

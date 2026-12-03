@@ -236,6 +236,24 @@ const exos = donnees.exercices.map((f) => {
 								</figcaption>
 							</figure>
 						)}
+						{v.film2 && (
+							<figure class="p-film">
+								<video
+									src={`/mains/${v.film2}.mp4`}
+									poster={`/mains/${v.film2}.jpg`}
+									controls
+									playsinline
+									muted
+									loop
+									preload="none"
+									aria-label={`${v.nom}: ${v.film2_texte_en}`}
+								/>
+								<figcaption>
+									<b>{v.film2_titre_en}</b>
+									<span>{en(v.film2_texte_en)}</span>
+								</figcaption>
+							</figure>
+						)}
 					</article>
 				))
 			}
@@ -247,7 +265,7 @@ const exos = donnees.exercices.map((f) => {
 		<h2>Eighteen exercises, in five families</h2>
 		<p>
 			The method of the robot and the arm: for each exercise, the reference movement drawn first, learning next, then everything compiled
-			into a single model. Each exercise is judged on 30 random trials, by a rule written beforehand. None is learned yet.
+			into a single model. Each exercise is judged on 30 random trials, by a rule written beforehand. The first one is learned (its film is above, with the LEAP Hand); the others are not yet.
 		</p>
 		<div class="mn-ex">
 			{
