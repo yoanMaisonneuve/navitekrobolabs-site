@@ -8,6 +8,7 @@
  * dérivé du catalogue par exporter_catalogues_web.py. La lecture à voix haute : public/bras-lecture.mp3 (loops/outils/voix/lecture_haute.py).
  */
 import Base from '../layouts/Base.astro';
+import DessinBras from '../components/DessinBras.astro';
 import '../styles/pages.css';
 
 const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
@@ -18,12 +19,32 @@ const fr = (s: string) =>
 		.replace(/« /g, '«\u00a0')
 		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|%|\$|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1\u00a0');
 
+// Une image par version (2.12.2026, Yoan 20:14 : « une photo de chaque version… même chose pour les bras ») : B0 existe en simulation, son image est un
+// rendu (public/bras/b0-repos.jpg : la scène des films du bras, la posture « home ») ; B0.1 à B0.4 n'existent pas en modèle, leur image est un dessin de
+// principe (src/components/DessinBras.astro), dit tel quel dans l'image et sous elle : jamais une fausse photo.
 const versions = [
-	{ nom: 'B0', etat: 'simulé', cls: 'ok', titre: 'Le SO-ARM100 tel que publié', texte: 'La pince à deux doigts parallèles. C’est le bras de tout ce qui suit sur cette page.' },
-	{ nom: 'B0.1', etat: 'prévu', cls: 'attente', titre: 'Une main à trois doigts', texte: 'La main imaginée par Yoan : deux doigts face à face, le troisième à 45° de l’un d’eux.' },
-	{ nom: 'B0.2', etat: 'prévu', cls: 'attente', titre: 'L’angle du troisième doigt', texte: 'B0.1, avec l’angle du troisième doigt balayé : 30, 45, 60 et 90°.' },
-	{ nom: 'B0.3', etat: 'prévu', cls: 'attente', titre: 'Trois doigts à 120°', texte: 'Trois doigts symétriques, la prise de l’OpenHand de l’université Yale ou de la main Robotiq.' },
-	{ nom: 'B0.4', etat: 'prévu', cls: 'attente', titre: 'Des moteurs sans balais', texte: 'B0, avec des moteurs sans balais et un réducteur aux trois articulations qui portent : ce que ça change au couple, à la poussée et à l’inertie.' },
+	{
+		nom: 'B0', etat: 'simulé', cls: 'ok', titre: 'Le SO-ARM100 tel que publié', texte: 'La pince à deux doigts parallèles. C’est le bras de tout ce qui suit sur cette page.',
+		img: '/bras/b0-repos.jpg',
+		alt: 'B0, le SO-ARM100 de LeRobot simulé, au repos : un bras blanc aux servos noirs, replié en arche au-dessus d’un sol clair, la pince à deux doigts ouverte vers le bas',
+		legende: 'Rendu de la simulation : B0 au repos (la posture « home »), dans le rendu clair des films.',
+	},
+	{
+		nom: 'B0.1', etat: 'prévu', cls: 'attente', titre: 'Une main à trois doigts', texte: 'La main imaginée par Yoan : deux doigts face à face, le troisième à 45° de l’un d’eux.',
+		dessin: 'b01', legende: 'Dessin de principe, pas un modèle : la paume vue de dessus, la base de chaque doigt et son sens de fermeture (la flèche).',
+	},
+	{
+		nom: 'B0.2', etat: 'prévu', cls: 'attente', titre: 'L’angle du troisième doigt', texte: 'B0.1, avec l’angle du troisième doigt balayé : 30, 45, 60 et 90°.',
+		dessin: 'b02', legende: 'Dessin de principe, pas un modèle : les quatre positions essayées pour le troisième doigt, comptées depuis l’un des deux autres.',
+	},
+	{
+		nom: 'B0.3', etat: 'prévu', cls: 'attente', titre: 'Trois doigts à 120°', texte: 'Trois doigts symétriques, la prise de l’OpenHand de l’université Yale ou de la main Robotiq.',
+		dessin: 'b03', legende: 'Dessin de principe, pas un modèle : trois doigts identiques, à 120° l’un de l’autre.',
+	},
+	{
+		nom: 'B0.4', etat: 'prévu', cls: 'attente', titre: 'Des moteurs sans balais', texte: 'B0, avec des moteurs sans balais et un réducteur aux trois articulations qui portent : ce que ça change au couple, à la poussée et à l’inertie.',
+		dessin: 'b04', legende: 'Dessin de principe, pas un modèle : le contour de B0 vu de côté, avec un moteur sans balais et son réducteur à l’épaule, au coude et au poignet.',
+	},
 ];
 
 const exercices = [
@@ -199,6 +220,12 @@ const exercices = [
 			{
 				versions.map((v) => (
 					<article class="p-carte br-carte br-version">
+						<figure class="br-fig">
+							<div class="br-vis">
+								{v.img ? <img src={v.img} alt={v.alt} width="960" height="720" loading="lazy" /> : <DessinBras quoi={v.dessin as 'b01' | 'b02' | 'b03' | 'b04'} />}
+							</div>
+							<figcaption>{fr(v.legende)}</figcaption>
+						</figure>
 						<p class="br-tete">
 							<span class="br-nom">{v.nom}</span>
 							<span class={`puce ${v.cls}`}>{v.etat}</span>
@@ -209,6 +236,10 @@ const exercices = [
 				))
 			}
 		</div>
+		<p class="p-note">
+			Seul B0 a une image rendue : c’est le modèle de la simulation. Les dessins de B0.1 à B0.4 sont des dessins de principe, faits pour montrer ce qui
+			change ; aucune de ces versions n’existe encore dans le modèle.
+		</p>
 	</section>
 
 	<section class="p-section">
@@ -391,6 +422,31 @@ const exercices = [
 		display: grid;
 		gap: 1.4rem;
 		margin-top: 1.4rem;
+	}
+	/* l'image de chaque version : le rendu de B0, ou un dessin de principe ; la même case de 4 : 3, au cadre fin */
+	.br-fig {
+		margin: 0 0 0.35rem;
+		display: grid;
+		gap: 0.45rem;
+		min-width: 0;
+	}
+	.br-vis {
+		aspect-ratio: 4 / 3;
+		border: 1px solid var(--c-rule);
+		border-radius: 10px;
+		background: var(--c-paper);
+		overflow: hidden;
+	}
+	.br-vis img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.br-fig figcaption {
+		font-size: 0.8rem;
+		line-height: 1.4;
+		color: var(--c-muted);
 	}
 	.br-carte {
 		gap: 0.7rem;

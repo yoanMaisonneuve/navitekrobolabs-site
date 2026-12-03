@@ -1,0 +1,249 @@
+---
+/**
+ * Les dessins de principe des versions du bras B0.1 à B0.4 (page « Le bras », 2.12.2026, Yoan 20:14 : « une photo de chaque version… même chose
+ * pour les bras »). Aucune de ces versions n'existe en modèle : pas de photo, pas de rendu truqué ; des schémas, dits « dessin de principe »
+ * dans l'image même. En SVG en ligne, aux jetons de couleur du site (--c-ink, --c-muted, --c-accent, --c-rule, --c-paper, --c-card : le clair
+ * et le sombre sans rien redéfinir). Toile de 280 x 210 (4 : 3) ; le texte à 13 unités, donc au moins 12,5 px à la largeur d'une carte.
+ *
+ * Les trois mains sont vues de dessus, le long de l'axe d'approche : la paume est le disque, chaque doigt part d'une base sur son bord et
+ * ferme vers l'objet au centre (la flèche). Les angles se lisent entre les directions de fermeture, en partant d'un des deux doigts face à face.
+ *   b01 : la main de Yoan (I-031) : deux doigts face à face (180°), le troisième à 45° de l'un d'eux ;
+ *   b02 : B0.1 avec l'angle du troisième doigt balayé : 30, 45, 60 et 90° ;
+ *   b03 : trois doigts symétriques, à 120° ;
+ *   b04 : B0 vu de côté, ses trois articulations porteuses (l'épaule, le coude, le poignet : les trois qui lèvent le bras) avec un moteur sans
+ *         balais à rotor extérieur et son réducteur (I-033). Le contour est schématique, pas celui du SO-ARM100.
+ */
+interface Props {
+	quoi: 'b01' | 'b02' | 'b03' | 'b04';
+}
+const { quoi } = Astro.props;
+
+const CX = 140;
+const CY = 110;
+const R_PALME = 62;
+const R_BASE = 50;
+const R_BARRE_FIN = 37;
+const R_POINTE_DOS = 33;
+const R_POINTE = 19;
+const R_OBJET = 10.5;
+const R_ARC = 72;
+const R_TIC_DEDANS = 65;
+const R_TIC_DEHORS = 79;
+const R_ETIQUETTE = 88;
+
+const rad = (d: number) => (d * Math.PI) / 180;
+const f = (n: number) => n.toFixed(1);
+// un point à la distance r du centre de la paume, dans la direction d (degrés, dans le sens inverse des aiguilles d'une montre depuis la droite)
+const P = (r: number, d: number): [number, number] => [CX + r * Math.cos(rad(d)), CY - r * Math.sin(rad(d))];
+const pt = (p: [number, number]) => `${f(p[0])},${f(p[1])}`;
+const arc = (r: number, a0: number, a1: number) => `M${pt(P(r, a0))} A${r},${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} 0 ${pt(P(r, a1))}`;
+// la pointe de la flèche d'un doigt, qui va vers le centre le long de la direction d : un triangle plein au bout de la barre (le sens de fermeture)
+const pointe = (d: number) => {
+	const bout = P(R_POINTE, d);
+	const dos = P(R_POINTE_DOS, d);
+	const n: [number, number] = [-Math.sin(rad(d)), -Math.cos(rad(d))];                         // perpendiculaire à la direction
+	const a: [number, number] = [dos[0] + 7 * n[0], dos[1] + 7 * n[1]];
+	const b: [number, number] = [dos[0] - 7 * n[0], dos[1] - 7 * n[1]];
+	return `${pt(bout)} ${pt(a)} ${pt(b)}`;
+};
+// l'étiquette d'un angle, hors de la paume, ancrée du côté qui l'éloigne du disque
+const etiquette = (d: number) => {
+	const [x, y] = P(R_ETIQUETTE, d);
+	const ancre = Math.cos(rad(d)) > 0.25 ? 'start' : Math.cos(rad(d)) < -0.25 ? 'end' : 'middle';
+	const dx = ancre === 'start' ? -9 : ancre === 'end' ? 9 : 0;                                // l'ancre au bord du texte, pas à son centre
+	return { x: x + dx, y: y + 4.5, ancre };
+};
+
+// les doigts : la direction de la base, et si le doigt est mis en valeur (le troisième)
+type Doigt = { d: number; accent?: boolean; fantome?: boolean };
+let doigts: Doigt[] = [];
+let angles: number[] = [];                 // les angles marqués d'un tic et d'une étiquette, depuis la base du doigt à 0°
+let titre = '';
+let desc = '';
+if (quoi === 'b01') {
+	doigts = [{ d: 180 }, { d: 0 }, { d: 45, accent: true }];
+	angles = [45];
+	titre = 'B0.1 : la main à trois doigts de Yoan';
+	desc = 'Dessin de principe, vue de dessus de la paume : deux doigts face à face, à 180 degrés, et un troisième à 45 degrés de l’un d’eux ; une flèche par doigt montre son sens de fermeture vers l’objet au centre.';
+} else if (quoi === 'b02') {
+	doigts = [{ d: 180 }, { d: 0 }, { d: 30, accent: true, fantome: true }, { d: 45, accent: true, fantome: true }, { d: 60, accent: true, fantome: true }, { d: 90, accent: true, fantome: true }];
+	angles = [30, 45, 60, 90];
+	titre = 'B0.2 : l’angle du troisième doigt, balayé';
+	desc = 'Dessin de principe, vue de dessus de la paume : deux doigts face à face, et les quatre positions essayées pour le troisième doigt, à 30, 45, 60 et 90 degrés de l’un d’eux.';
+} else if (quoi === 'b03') {
+	doigts = [{ d: 90 }, { d: 210 }, { d: 330 }];
+	titre = 'B0.3 : trois doigts à 120 degrés';
+	desc = 'Dessin de principe, vue de dessus de la paume : trois doigts identiques espacés de 120 degrés, qui ferment tous vers l’objet au centre.';
+} else {
+	titre = 'B0.4 : B0 avec des moteurs sans balais et des réducteurs';
+	desc = 'Dessin de principe, B0 vu de côté : le contour du bras, avec un moteur sans balais et son réducteur à chacune des trois articulations qui portent : l’épaule, le coude et le poignet.';
+}
+const main = quoi !== 'b04';
+---
+
+<svg class="dessin" viewBox="0 0 280 210" role="img" aria-label={desc} xmlns="http://www.w3.org/2000/svg">
+	<title>{titre}</title>
+	<text class="d-tag" x="9" y="18">dessin de principe</text>
+	{
+		main && (
+			<g>
+				<circle class="d-palme" cx={CX} cy={CY} r={R_PALME} />
+				<circle class="d-objet" cx={CX} cy={CY} r={R_OBJET} />
+				{doigts.filter((x) => !x.fantome).map((x) => (
+					<g>
+						<line class={`d-doigt${x.accent ? ' d-accent' : ''}`} x1={f(P(R_BASE, x.d)[0])} y1={f(P(R_BASE, x.d)[1])} x2={f(P(R_BARRE_FIN, x.d)[0])} y2={f(P(R_BARRE_FIN, x.d)[1])} />
+						<polygon class={`d-pointe${x.accent ? ' d-accent-plein' : ''}`} points={pointe(x.d)} />
+						<circle class={`d-base${x.accent ? ' d-accent' : ''}`} cx={f(P(R_BASE, x.d)[0])} cy={f(P(R_BASE, x.d)[1])} r="5.2" />
+					</g>
+				))}
+				{doigts.filter((x) => x.fantome).map((x) => (
+					<g>
+						<line class="d-doigt d-doigt-fin d-accent" x1={f(P(R_BASE, x.d)[0])} y1={f(P(R_BASE, x.d)[1])} x2={f(P(R_BASE - 15, x.d)[0])} y2={f(P(R_BASE - 15, x.d)[1])} />
+						<circle class="d-base d-accent" cx={f(P(R_BASE, x.d)[0])} cy={f(P(R_BASE, x.d)[1])} r="3.6" />
+					</g>
+				))}
+				{quoi === 'b02' && <path class="d-arc d-arc-fin" d={arc(R_ARC, 0, 90)} />}
+				{quoi === 'b01' && <path class="d-arc" d={arc(R_ARC, 0, 45)} />}
+				{quoi === 'b03' && [90, 210, 330].map((d) => <path class="d-arc" d={arc(R_ARC, d + 6, d + 114)} />)}
+				{(quoi === 'b03' ? [90, 210, 330] : [0, ...angles]).map((d) => <line class="d-tic" x1={f(P(R_TIC_DEDANS, d)[0])} y1={f(P(R_TIC_DEDANS, d)[1])} x2={f(P(R_TIC_DEHORS, d)[0])} y2={f(P(R_TIC_DEHORS, d)[1])} />)}
+				{angles.map((d) => {
+					const e = etiquette(d);
+					return <text class="d-angle" x={f(e.x)} y={f(e.y)} text-anchor={e.ancre}>{d}°</text>;
+				})}
+				{quoi === 'b03' && [30, 150, 270].map((d) => {
+					const e = etiquette(d);
+					return <text class="d-angle" x={f(e.x)} y={f(e.y)} text-anchor={e.ancre}>120°</text>;
+				})}
+			</g>
+		)
+	}
+	{
+		!main && (
+			<g>
+				<line class="d-sol" x1="8" y1="198" x2="272" y2="198" />
+				<rect class="d-corps" x="186" y="172" width="52" height="26" rx="5" />
+				<rect class="d-corps" x="196" y="130" width="32" height="42" rx="6" />
+				<rect class="d-corps" x="205" y="58" width="14" height="76" rx="7" />
+				<rect class="d-corps" x="84" y="53" width="135" height="14" rx="7" />
+				<rect class="d-corps" x="68" y="60" width="32" height="42" rx="6" />
+				<polygon class="d-corps" points="72,102 96,102 85,154" />
+				<polygon class="d-corps" points="97,106 106,106 101,146" />
+				{/* les trois articulations porteuses : un moteur sans balais à rotor extérieur (l'anneau) et son réducteur (le cercle pointillé), vus selon l'axe de l'articulation */}
+				<g>
+					<circle class="d-rotor" cx="212" cy="132" r="15" />
+					<circle class="d-reducteur" cx="212" cy="132" r="8" />
+					<circle class="d-rotor" cx="212" cy="60" r="15" />
+					<circle class="d-reducteur" cx="212" cy="60" r="8" />
+					<circle class="d-rotor" cx="84" cy="60" r="15" />
+					<circle class="d-reducteur" cx="84" cy="60" r="8" />
+				</g>
+				<circle class="d-axe" cx="212" cy="132" r="2.4" />
+				<circle class="d-axe" cx="212" cy="60" r="2.4" />
+				<circle class="d-axe" cx="84" cy="60" r="2.4" />
+				<circle class="d-rotor d-rotor-legende" cx="22" cy="165" r="6.5" />
+				<text class="d-texte" x="40" y="170">moteur sans balais</text>
+				<circle class="d-reducteur d-reducteur-legende" cx="22" cy="185" r="6" />
+				<text class="d-texte" x="40" y="190">réducteur</text>
+			</g>
+		)
+	}
+</svg>
+
+<style>
+	.dessin {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.d-palme {
+		fill: var(--c-card);
+		stroke: var(--c-muted);
+		stroke-width: 1.4;
+	}
+	.d-objet {
+		fill: none;
+		stroke: var(--c-muted);
+		stroke-width: 1.4;
+		stroke-dasharray: 3 3;
+	}
+	.d-doigt {
+		stroke: var(--c-ink);
+		stroke-width: 9;
+		stroke-linecap: round;
+		fill: none;
+	}
+	.d-doigt-fin {
+		stroke-width: 5;
+		opacity: 0.6;
+	}
+	.d-pointe {
+		fill: var(--c-ink);
+	}
+	.d-base {
+		fill: var(--c-paper);
+		stroke: var(--c-ink);
+		stroke-width: 1.8;
+	}
+	.d-doigt.d-accent,
+	.d-base.d-accent {
+		stroke: var(--c-accent);
+	}
+	.d-pointe.d-accent-plein {
+		fill: var(--c-accent);
+	}
+	.d-arc {
+		fill: none;
+		stroke: var(--c-accent);
+		stroke-width: 1.6;
+	}
+	.d-arc-fin {
+		stroke-dasharray: 4 3;
+	}
+	.d-tic {
+		stroke: var(--c-accent);
+		stroke-width: 1.6;
+	}
+	.d-angle {
+		font: 600 13px var(--sans);
+		fill: var(--c-accent);
+	}
+	.d-tag {
+		font: italic 12.5px var(--sans);
+		fill: var(--c-muted);
+	}
+	.d-texte {
+		font: 600 13px var(--sans);
+		fill: var(--c-ink);
+	}
+	.d-sol {
+		stroke: var(--c-rule);
+		stroke-width: 2;
+	}
+	.d-corps {
+		fill: var(--c-card);
+		stroke: var(--c-ink);
+		stroke-width: 1.8;
+		stroke-linejoin: round;
+	}
+	/* le moteur sans balais à rotor extérieur : un anneau épais, vu selon l'axe ; le réducteur : le cercle pointillé (les dents) au milieu */
+	.d-rotor {
+		fill: var(--c-paper);
+		stroke: var(--c-accent);
+		stroke-width: 5;
+	}
+	.d-rotor-legende {
+		stroke-width: 3.4;
+	}
+	.d-reducteur {
+		fill: var(--c-paper);
+		stroke: var(--c-accent);
+		stroke-width: 2;
+		stroke-dasharray: 2.4 2;
+	}
+	.d-reducteur-legende {
+		stroke-width: 1.8;
+	}
+	.d-axe {
+		fill: var(--c-ink);
+	}
+</style>
