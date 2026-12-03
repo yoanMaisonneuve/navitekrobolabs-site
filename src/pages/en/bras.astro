@@ -1,0 +1,534 @@
+---
+/**
+ * "The arm", in English (3.12.2026): the English version of src/pages/bras.astro. The starting arm, B0 (LeRobot's open SO-ARM100,
+ * simulated in MuJoCo), its versions, and what it learned on December 2, 2026, exercise by exercise, failures included. The facts: the
+ * verdicts of notebooks R-282 (reaching), R-285 (following), R-287 (holding), R-288 (tracing) and R-289 (the compiled arm), reread against
+ * the 30-trial benches (navitek-sim/resultats/rl-gpu/B0-*), and the catalogue (navitek-recherche/CATALOGUE-BRAS.md). The films and the
+ * images are shared with the French page (public/bras/). The full catalogue of exercises is not here: /en/exercices/#bras, derived from
+ * the catalogue by exporter_catalogues_web.py. Read aloud: public/en/bras-lecture.mp3, to be made by loops/outils/voix/lecture_haute.py
+ * from the English narration.
+ */
+import Base from '../../layouts/Base.astro';
+import DessinBras from '../../components/DessinBras.astro';
+import '../../styles/pages.css';
+
+const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
+// A number stays glued to its unit (a non-breaking space): a phone never splits "0.13" from "cm" (the rule of the robots page).
+const en = (s: string) =>
+	(s || '').replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|min|s|h)(?![A-Za-z]))/g, '$1\u00a0');
+
+// One image per version (December 2, 2026, Yoan 8:14 pm: "a photo of each version… same for the arms"): B0 exists in simulation, its image is a
+// render (public/bras/b0-repos.jpg: the scene of the arm's films, the "home" posture); B0.1 to B0.4 do not exist as models, their image is a
+// schematic drawing (src/components/DessinBras.astro), said so in the image and under it: never a fake photo.
+const versions = [
+	{
+		nom: 'B0', etat: 'simulated', cls: 'ok', titre: 'The SO-ARM100 as published', texte: 'The two-finger parallel gripper. This is the arm behind everything that follows on this page.',
+		img: '/bras/b0-repos.jpg',
+		alt: 'B0, LeRobot’s SO-ARM100 in simulation, at rest: a white arm with black servos, folded into an arch above a light floor, the two-finger gripper open, pointing down',
+		legende: 'Render from the simulation: B0 at rest (the “home” posture), in the light render of the films.',
+	},
+	{
+		nom: 'B0.1', etat: 'planned', cls: 'attente', titre: 'A three-finger hand', texte: 'The hand Yoan imagined: two fingers facing each other, the third at 45° from one of them.',
+		dessin: 'b01', legende: 'Schematic drawing, not a model: the palm seen from above, the base of each finger and the direction in which it closes (the arrow).',
+	},
+	{
+		nom: 'B0.2', etat: 'planned', cls: 'attente', titre: 'The third finger’s angle', texte: 'B0.1, with the third finger’s angle swept: 30, 45, 60 and 90°.',
+		dessin: 'b02', legende: 'Schematic drawing, not a model: the four positions tried for the third finger, measured from one of the other two.',
+	},
+	{
+		nom: 'B0.3', etat: 'planned', cls: 'attente', titre: 'Three fingers at 120°', texte: 'Three symmetric fingers, the grasp of Yale University’s OpenHand or of the Robotiq hand.',
+		dessin: 'b03', legende: 'Schematic drawing, not a model: three identical fingers, 120° apart.',
+	},
+	{
+		nom: 'B0.4', etat: 'planned', cls: 'attente', titre: 'Brushless motors', texte: 'B0, with brushless motors and a reducer at the three load-bearing joints: what this changes in torque, push force and inertia.',
+		dessin: 'b04', legende: 'Schematic drawing, not a model: B0’s outline seen from the side, with a brushless motor and its reducer at the shoulder, the elbow and the wrist.',
+	},
+];
+
+const exercices = [
+	{
+		n: 1,
+		nom: 'Reaching a point',
+		etat: 'learned',
+		cls: 'ok',
+		cahier: 'R-282',
+		regle: 'Success: the gripper gets within 1 cm of the target in under 2 seconds, and stays there. Thirty targets drawn at random.',
+		chiffres: [
+			['30 of 30', 'targets reached within 1 cm'],
+			['0.13 cm', 'median final error on the repeat (0.21 cm in the first training run)'],
+			['0.78 s', 'to get within 1 cm; the reference alone: 1 s'],
+			['23 of 30', 'from random starting positions, never seen before'],
+		],
+		texte: [
+			'Learned in 40 million steps, about 6 minutes of graphics-card time. Replayed on its own, without looking, the reference already misses by 0.39 cm; learning makes it twice as precise, and faster. Repeated with another seed: 30 of 30 again.',
+			'Its limit: from randomly drawn starting positions, rather than the rest pose it knows, it succeeds 23 times out of 30. We had predicted at least 24. Its repeat succeeds 29 times, like the reference alone: the start that eludes them is a point from which the inverse-kinematics calculation itself ends up 2.9 cm away.',
+		],
+		films: [
+			{ src: 'atteindre-pire', titre: 'The worst of the 30 trials', texte: 'The repeat with another seed, trial 20: the gripper ends 0.32 cm from the target; the best trial: 0.05 cm. Two seconds of simulation.' },
+		],
+	},
+	{
+		n: 2,
+		nom: 'Following a moving target',
+		etat: 'learned',
+		cls: 'ok',
+		cahier: 'R-285',
+		regle: 'Success: the average gap between the gripper and the target, from 1.5 to 5 seconds, stays under 1 cm. The target travels a circle or a figure eight, one lap in 3 to 6 seconds.',
+		chiffres: [
+			['30 of 30', 'circles and figure eights, under 1 cm average gap'],
+			['0.21 cm', 'median average gap (circles 0.23; figure eights 0.18)'],
+			['0.80 cm', 'the reference alone, which gets 27 of 30'],
+			['0.62 cm', 'the “reaching” policy, with nothing more learned'],
+		],
+		texte: [
+			'Learned in 60 million steps (about 11 minutes of graphics-card time), picking up from the “reaching” policy. The learned arm is nearly four times as precise as the reference replayed on its own.',
+			'But the previous exercise had already done almost everything: the “reaching” policy, with nothing more learned, already succeeded 30 times out of 30, at 0.62 cm. Learning refined it; it did not invent it. Our starting hypothesis for this refinement: a position servo follows its command with a lag of about 0.1 seconds, which the policy can compensate for by moving the command ahead.',
+		],
+		films: [
+			{ src: 'suivre-pire', titre: 'The worst of the 30 trials', texte: 'The target travels its shape in 5 seconds; in the worst of the 30 trials, the gripper’s average gap is 0.35 cm.' },
+		],
+	},
+	{
+		n: 3,
+		nom: 'Holding a pose despite a push',
+		etat: 'not learned yet',
+		cls: 'non',
+		cahier: 'R-287',
+		regle: 'Success: after a push of 20 to 50 newtons for 0.1 to 0.25 seconds (on the forearm, the wrist or the jaw), the gripper returns to within 1 cm of its pose in under a second.',
+		chiffres: [
+			['12 of 30', 'the learned policy (60 million steps)'],
+			['2 of 30', 'its resumed run, with a corrected reward'],
+			['30 of 30', 'the servos alone, with no policy at all'],
+			['0.33 s', 'median return time of the servos alone; the policy: 1.48 s'],
+		],
+		texte: [
+			'This is the only exercise we failed that day. Our prediction, written beforehand: the policy gets at least 28 out of 30. It was wrong: 12, then 2 on the resumed run. At even harder pushes, from 50 to 80 newtons, never seen in training: 4 of 30 for the policy, 28 for the servos alone.',
+			'Holding already exists in the hardware: the servos, with nothing learned, bring each joint back to its earlier value. The policy, for its part, learned to move its command, and ends up in a different posture. Stopped by our rule of two failures: at the second, we stop and change approach. What comes next: the arm will learn corrections around its reference (a zero action equals the servos alone, which hold), not a command that replaces theirs.',
+		],
+		films: [
+			{ src: 'tenir-pire', titre: 'The learned policy, at the worst of its 30 trials', texte: 'The push moves the gripper 52.6 cm away; at the end of the 3.5 seconds, it is still 18.96 cm from its pose.' },
+			{ src: 'tenir-servos-seuls-pire', titre: 'The servos alone, at the worst of their 30 trials', texte: 'With no policy at all: the reference replayed without looking. Even here, the gripper returns to within 1 cm of its pose, in under a second.' },
+		],
+	},
+	{
+		n: 4,
+		nom: 'Tracing a square, a letter',
+		etat: 'learned',
+		cls: 'ok',
+		cahier: 'R-288',
+		regle: 'Success: a virtual pen, at the tip of the gripper, stays within 5 mm of the outline (average gap over 6 seconds) and never goes below the table. A square of 6 to 12 cm or one of the letters N, Z, M, W, V, L, in a single stroke, on a sheet 5 mm above the table.',
+		chiffres: [
+			['30 of 30', 'outlines under 5 mm, none below the table'],
+			['3.3 mm', 'median average gap (squares 3.4; letters 3.1)'],
+			['2.4 mm', 'the “following” policy, before any learning of the tracing'],
+			['2 of 30', 'the reference alone (6.4 mm)'],
+		],
+		texte: [
+			'Learned in 80 million steps (about 19 minutes). The pen’s lowest point stayed 4 mm above the table.',
+			'To be honest: the “following” policy already got 30 of 30, at 2.4 mm, before any learning of the tracing, and the learning made it less precise (3.3 mm). The transfer was worth more than the learning. The reference replayed on its own fails: 2 of 30, and the pen dives below the table once in thirty. Lesson: first measure what an already-trained model can do, with nothing more learned.',
+		],
+		films: [
+			{ src: 'tracer-carre', titre: 'A 10 cm square', texte: 'A demonstration from the bench, not the worst trial: the 10 cm square, traced in 6 seconds, at a 0.33 cm average gap.' },
+			{ src: 'tracer-n', titre: 'The letter N', texte: 'The other demonstration from the bench: an 8 cm N, in a single stroke, at a 0.27 cm average gap.' },
+		],
+	},
+	{
+		n: 0,
+		nom: 'A single network for all four',
+		etat: 'failed, twice',
+		cls: 'non',
+		cahier: 'R-289',
+		regle: 'The question: can a single network, told as an input which exercise to do, redo reaching, following, holding and tracing without forgetting any?',
+		chiffres: [
+			['1, 0, 2, 0', 'out of 30: reaching, following, holding, tracing'],
+			['2, 0, 0', 'without “holding”: reaching, following, tracing'],
+			['15, 19, 4', 'the mother, before training, on the first three (their specialists: 30, 30, 12)'],
+		],
+		texte: [
+			'The first attempt (100 million steps, the four exercises mixed) started from the last specialist, the tracing one. It had already forgotten the earlier exercises. The compiled network collapses; redone without “holding”, it collapses too.',
+			'We have not isolated the whole cause: both runs decline from the start, and we suspect, without proof, the critic (the network that judges situations) adapted to the new inputs, and advantages normalized from one exercise to the next. Stopped by the rule of two failures. What comes next: distillation, a network that learns by imitating the actions of each specialist, then a short reinforcement-learning phase that rehearses all the exercises. We no longer start again from a mother that has already forgotten.',
+		],
+		films: [],
+	},
+];
+---
+
+<Base
+	title="The arm — Navitek Robolabs"
+	description="Navitek’s arm, simulated: LeRobot’s open SO-ARM100 learns, one exercise at a time, to reach a point, follow a target and trace; what it fails (holding its pose), its planned versions, the films."
+	current="bras"
+	langue="en"
+>
+	<header class="p-tete">
+		<p class="p-sur">The arm · simulated only · December 2, 2026</p>
+		<h1 class="p-titre">The arm, one exercise at a time</h1>
+		<p class="p-chapeau">
+			After the legs, an arm. It exists <strong>only in simulation</strong>: nothing is assembled, nothing is bought. On December&nbsp;2,
+			in about a hundred minutes of graphics-card time, it learned to reach a point, to follow a moving target and to trace a
+			square. It did not learn to hold its pose when pushed, and we did not manage to gather its movements into a single
+			model. Here is what it is, what it knows, what it fails.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Read aloud">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
+		<select id="lh-vit" aria-label="Speed"><option value="1">1 ×</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option></select>
+		<span id="lh-temps">about 6 min</span>
+		<audio id="lh-audio" src="/en/bras-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<section class="p-section">
+		<p class="p-code">The starting point</p>
+		<h2>An open arm that exists only in simulation</h2>
+		<p>
+			The starting arm, which we call <strong>B0</strong>, is the SO-ARM100: the open arm of the LeRobot project, from Hugging Face,
+			described for the MuJoCo simulator. Six joints, the gripper included, Feetech bus servos, parts you print, published plans.
+			We have neither assembled nor bought it: everything that follows happens in simulation.
+		</p>
+		<p>
+			Before December&nbsp;2, our simulated arms (those of the May sprint) had managed only one thing: reaching a point, to within
+			6.7&nbsp;cm at best, as well as a plain inverse-kinematics calculation. No learned policy, no dataset, no grasp.
+		</p>
+		<p>The method, settled by Yoan on December&nbsp;1, is the one used for the walking robot, in three steps:</p>
+		<ol class="p-etapes">
+			<li>
+				<strong>The reference motion, drawn first.</strong> The gripper’s path is drawn (key points, joined smoothly), and inverse
+				kinematics derives the angle of each joint from it.
+			</li>
+			<li>
+				<strong>The learning next.</strong> Thousands of simulated arms at once, rewarded for imitating the reference and for
+				succeeding at the task. Each exercise starts again from the previous exercise, and is judged on 30 trials drawn at random,
+				like the walking bench.
+			</li>
+			<li>
+				<strong>The learnings compiled into a single model.</strong> One network, told as an input which exercise to do.
+				This is the step that failed on December&nbsp;2 (the last card, below).
+			</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The versions of the arm</p>
+		<h2>B0 and its variants</h2>
+		<p>
+			As with the robot (N0.1 to N0.8), each version changes one thing only. <strong>Only B0 exists, in simulation</strong>; the
+			others are planned. The hands (B0.1 to B0.3) will be ranked against each other on the second family of exercises, picking and
+			placing; the motors (B0.4) will be judged on the first (reaching, following, holding, tracing) and on the third (arranging).
+		</p>
+		<div class="br-versions">
+			{
+				versions.map((v) => (
+					<article class="p-carte br-carte br-version">
+						<figure class="br-fig">
+							<div class="br-vis">
+								{v.img ? <img src={v.img} alt={v.alt} width="960" height="720" loading="lazy" /> : <DessinBras quoi={v.dessin as 'b01' | 'b02' | 'b03' | 'b04'} langue="en" />}
+							</div>
+							<figcaption>{en(v.legende)}</figcaption>
+						</figure>
+						<p class="br-tete">
+							<span class="br-nom">{v.nom}</span>
+							<span class={`puce ${v.cls}`}>{v.etat}</span>
+						</p>
+						<h3 class="br-titre">{v.titre}</h3>
+						<p>{en(v.texte)}</p>
+					</article>
+				))
+			}
+		</div>
+		<p class="p-note">
+			Only B0 has a rendered image: it is the simulation model. The drawings of B0.1 to B0.4 are schematic drawings, made to show what
+			changes; none of these versions exists in the model yet.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">What B0 learned on December 2, 2026</p>
+		<h2>Three exercises learned, one failed, a compiled model that collapses</h2>
+		<p>
+			Each exercise is judged on 30 trials drawn at random, by a rule written before the learning; our predictions are also
+			written beforehand, the verdict afterwards. The first four exercises are those of the first family in the catalogue (reaching and
+			following, with no object to pick up). Here is what happened, failures included.
+		</p>
+		<div class="br-exercices">
+			{
+				exercices.map((e) => (
+					<article class="p-carte br-carte br-ex" id={e.n ? `exercice-${e.n}` : 'compile'}>
+						<p class="br-tete">
+							<span class="br-nom">{e.n ? `Exercise ${e.n}` : 'The compiled arm'}</span>
+							<span class={`puce ${e.cls}`}>{e.etat}</span>
+						</p>
+						<h3 class="br-titre">{e.nom}</h3>
+						<p class="br-regle">{en(e.regle)}</p>
+						<div class="br-chiffres">
+							{e.chiffres.map(([a, b]) => (
+								<div>
+									<strong>{en(a)}</strong>
+									<span>{en(b)}</span>
+								</div>
+							))}
+						</div>
+						{e.texte.map((t) => (
+							<p>{en(t)}</p>
+						))}
+						{e.films.length > 0 && (
+							<div class="br-films">
+								{e.films.map((f) => (
+									<figure class="p-film">
+										<video
+											src={`/bras/${f.src}.mp4`}
+											poster={`/bras/${f.src}.jpg`}
+											controls
+											playsinline
+											muted
+											loop
+											preload="none"
+											aria-label={`${f.titre}: ${e.nom}, the B0 arm in simulation`}
+										/>
+										<figcaption>
+											<b>{f.titre}</b>
+											<span>{en(f.texte)}</span>
+										</figcaption>
+									</figure>
+								))}
+							</div>
+						)}
+						<p class="p-ref">
+							the notebook (in French): <a href={RECHERCHE + e.cahier}>{e.cahier}</a>
+						</p>
+					</article>
+				))
+			}
+		</div>
+		<p class="p-note">
+			The day’s eight training runs, from 40 to 100 million steps each, took 104&nbsp;minutes of a desktop graphics card (an
+			RTX&nbsp;3060&nbsp;Ti), from 5.6 to 19.5 minutes each. The films are rendered in the studio from the positions recorded in simulation; those
+			marked “the worst” show the worst of the bench’s 30 trials, never the best alone.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Next steps</p>
+		<h2>What is coming</h2>
+		<ol class="p-etapes">
+			<li><strong>Holding its pose, retried.</strong> With corrections learned around the reference, instead of a command that replaces the servos’.</li>
+			<li><strong>The compiled arm, redone by distillation.</strong> One network that imitates the specialists, then a short reinforcement-learning phase.</li>
+			<li><strong>Picking and placing.</strong> The second family of the catalogue: a cube, a cylinder, a sphere, a flat object, placing with precision. This is where hands B0.1 to B0.3 will be ranked against each other.</li>
+		</ol>
+		<p>
+			The nineteen exercises of the catalogue, in five families, from the simplest to the hardest, with the reference to draw and the measured success
+			of each, are on <a href="/en/exercices/#bras">the exercises page</a>. At each successful step of the compiled model, we
+			will publish the weights, the network in ONNX, the MuJoCo scene, the references and the benches.
+		</p>
+		<div class="p-boutons">
+			<a href="/en/exercices/#bras" class="p-bouton">The arm’s exercises</a>
+			<a href="/en/code" class="p-bouton second">Code and data</a>
+			<a href="/en/robots" class="p-bouton second">Our robots</a>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">The research notebooks</p>
+		<ul class="br-sources">
+			<li><a href={RECHERCHE + 'R-282'} rel="noopener">R-282</a> · reaching a point, and its repeat with another seed</li>
+			<li><a href={RECHERCHE + 'R-285'} rel="noopener">R-285</a> · following a moving target</li>
+			<li><a href={RECHERCHE + 'R-287'} rel="noopener">R-287</a> · holding a pose despite a push</li>
+			<li><a href={RECHERCHE + 'R-288'} rel="noopener">R-288</a> · tracing a square and letters</li>
+			<li><a href={RECHERCHE + 'R-289'} rel="noopener">R-289</a> · a single network for the four exercises</li>
+		</ul>
+		<p class="p-note">
+			This page is written by hand, from the verdicts of these notebooks and the 30-trial benches. The list of exercises, for its part, is
+			read from the arm’s catalogue at each export: it follows the work. The notebooks are written in French; your browser can
+			translate them.
+		</p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Tap again to play'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Resume';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' of ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.br-versions {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+		gap: 1rem;
+		margin-top: 1.2rem;
+	}
+	.br-exercices {
+		display: grid;
+		gap: 1.4rem;
+		margin-top: 1.4rem;
+	}
+	/* the image of each version: the render of B0, or a schematic drawing; the same 4:3 box, thin frame */
+	.br-fig {
+		margin: 0 0 0.35rem;
+		display: grid;
+		gap: 0.45rem;
+		min-width: 0;
+	}
+	.br-vis {
+		aspect-ratio: 4 / 3;
+		border: 1px solid var(--c-rule);
+		border-radius: 10px;
+		background: var(--c-paper);
+		overflow: hidden;
+	}
+	.br-vis img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.br-fig figcaption {
+		font-size: 0.8rem;
+		line-height: 1.4;
+		color: var(--c-muted);
+	}
+	.br-carte {
+		gap: 0.7rem;
+	}
+	.br-carte p {
+		margin: 0;
+	}
+	.br-tete {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3rem 0.7rem;
+	}
+	.br-nom {
+		font: 700 1.3rem var(--serif);
+		color: var(--c-accent);
+	}
+	.br-tete .puce {
+		font-size: 0.72rem;
+	}
+	.br-titre {
+		margin: 0;
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.2rem;
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+	.br-regle {
+		font-size: 0.93rem;
+		color: var(--c-muted);
+	}
+	.br-chiffres {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(8.2rem, 1fr));
+		gap: 0.7rem 1rem;
+		margin: 0.2rem 0;
+	}
+	.br-chiffres div {
+		border-top: 2px solid var(--c-accent-bright);
+		padding-top: 0.45rem;
+		min-width: 0;
+	}
+	.br-chiffres strong {
+		display: block;
+		font-family: var(--serif);
+		font-size: 1.3rem;
+		font-weight: 600;
+		line-height: 1.15;
+		font-variant-numeric: tabular-nums;
+	}
+	.br-chiffres span {
+		display: block;
+		font-size: 0.82rem;
+		line-height: 1.4;
+		color: var(--c-muted);
+		margin-top: 0.2rem;
+	}
+	.br-films {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		gap: 1rem;
+		margin-top: 0.3rem;
+	}
+	.br-carte .p-ref a {
+		color: var(--c-accent);
+		text-decoration: none;
+		border-bottom: 1px solid currentColor;
+	}
+	.br-sources a {
+		color: var(--c-accent);
+		text-decoration: none;
+		border-bottom: 1px dotted currentColor;
+	}
+	.p-section > ol + p {
+		margin-top: 1.2rem;
+	}
+	.br-sources {
+		margin: 0 0 1rem;
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.35rem;
+		overflow-wrap: anywhere;
+	}
+</style>

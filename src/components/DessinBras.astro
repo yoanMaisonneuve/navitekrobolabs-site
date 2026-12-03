@@ -15,8 +15,10 @@
  */
 interface Props {
 	quoi: 'b01' | 'b02' | 'b03' | 'b04';
+	langue?: 'fr' | 'en'; // 3.12.2026 : la page anglaise du bras (src/pages/en/bras.astro)
 }
-const { quoi } = Astro.props;
+const { quoi, langue = 'fr' } = Astro.props;
+const en = langue === 'en';
 
 const CX = 140;
 const CY = 110;
@@ -78,12 +80,24 @@ if (quoi === 'b01') {
 	titre = 'B0.4 : B0 avec des moteurs sans balais et des réducteurs';
 	desc = 'Dessin de principe, B0 vu de côté : le contour du bras, avec un moteur sans balais et son réducteur à chacune des trois articulations qui portent : l’épaule, le coude et le poignet.';
 }
+if (en) {
+	const EN = {
+		b01: ['B0.1: Yoan’s three-finger hand', 'Schematic drawing, top view of the palm: two fingers facing each other, 180 degrees apart, and a third one 45 degrees from one of them; an arrow on each finger shows the way it closes toward the object in the middle.'],
+		b02: ['B0.2: the third finger’s angle, swept', 'Schematic drawing, top view of the palm: two fingers facing each other, and the four positions tried for the third finger, at 30, 45, 60 and 90 degrees from one of them.'],
+		b03: ['B0.3: three fingers 120 degrees apart', 'Schematic drawing, top view of the palm: three identical fingers spaced 120 degrees apart, all closing toward the object in the middle.'],
+		b04: ['B0.4: B0 with brushless motors and gearboxes', 'Schematic drawing, B0 seen from the side: the outline of the arm, with a brushless motor and its gearbox at each of the three load-bearing joints: the shoulder, the elbow and the wrist.'],
+	} as const;
+	[titre, desc] = EN[quoi];
+}
+const T = en
+	? { tag: 'schematic drawing', moteur: 'brushless motor', reducteur: 'gearbox' }
+	: { tag: 'dessin de principe', moteur: 'moteur sans balais', reducteur: 'réducteur' };
 const main = quoi !== 'b04';
 ---
 
 <svg class="dessin" viewBox="0 0 280 210" role="img" aria-label={desc} xmlns="http://www.w3.org/2000/svg">
 	<title>{titre}</title>
-	<text class="d-tag" x="9" y="18">dessin de principe</text>
+	<text class="d-tag" x="9" y="18">{T.tag}</text>
 	{
 		main && (
 			<g>
@@ -141,9 +155,9 @@ const main = quoi !== 'b04';
 				<circle class="d-axe" cx="212" cy="60" r="2.4" />
 				<circle class="d-axe" cx="84" cy="60" r="2.4" />
 				<circle class="d-rotor d-rotor-legende" cx="22" cy="165" r="6.5" />
-				<text class="d-texte" x="40" y="170">moteur sans balais</text>
+				<text class="d-texte" x="40" y="170">{T.moteur}</text>
 				<circle class="d-reducteur d-reducteur-legende" cx="22" cy="185" r="6" />
-				<text class="d-texte" x="40" y="190">réducteur</text>
+				<text class="d-texte" x="40" y="190">{T.reducteur}</text>
 			</g>
 		)
 	}
