@@ -1,0 +1,569 @@
+---
+/**
+ * « Les mains » (Yoan, 3.12.2026 à 16:08 : « Ajoute une page pour les mains sur le site Navitek, et publie-la directement »), devant six
+ * captures de la vidéo « 20 Open-Source Robotic Hands You Can Build Yourself | From $12 to $2,000+ » (la chaîne TechniaHQ Robot). Les vingt
+ * mains de la vidéo, chacune vérifiée à sa source le 3.12.2026 (son dépôt, sa page, son article), les écarts avec la vidéo dits ; puis ce
+ * qu'il faut à N0.8, calculé sur son modèle (le scratchpad de la session : mains/budget_main_n08.py, le corps de juge_style.modele) ; et le
+ * lien avec les mains prévues du bras (B0.1 à B0.3, /bras). Les fiches : src/data/mains.json (les deux langues). La lecture à voix haute :
+ * public/mains-lecture.mp3 (loops/outils/voix/lecture_haute.py, un texte écrit pour l'oreille).
+ */
+import Base from '../layouts/Base.astro';
+import DessinBras from '../components/DessinBras.astro';
+import donnees from '../data/mains.json';
+import '../styles/pages.css';
+
+// Un nombre reste collé à son unité (une espace insécable) : un téléphone ne coupe jamais « 7,2 » de « g » (la règle de la page des robots).
+const fr = (s: string) =>
+	(s || '')
+		.replace(/ ([:;?!»])/g, ' $1')
+		.replace(/« /g, '« ')
+		.replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ') // les milliers restent ensemble : « 2 000 € » ne se coupe jamais en « 2 / 000 € »
+		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|%|\$|€|£|CHF|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1 ');
+
+type Main = (typeof donnees.mains)[number];
+const familles = donnees.familles.map((f) => ({ ...f, mains: donnees.mains.filter((m: Main) => m.famille === f.id) }));
+const coupDOeil = [...donnees.mains];
+// le cahier d'exercices : les numéros suivent d'une famille à l'autre (1 à 18), comme dans navitek-recherche/CATALOGUE-MAIN.md
+let n0 = 0;
+const exos = donnees.exercices.map((f) => {
+	const debut = n0 + 1;
+	n0 += f.items_fr.length;
+	return { ...f, debut };
+});
+---
+
+<Base
+	title="Les mains — Navitek Robolabs"
+	description="Vingt mains robotiques ouvertes qu’on peut construire soi-même, de 12 $ à plus de 2 000 $, vérifiées à leur source : degrés de liberté, moteurs, coût publié, licence. Puis ce qu’il faut à notre robot N0.8, calculé sur son modèle."
+	current="mains"
+>
+	<header class="p-tete">
+		<p class="p-sur">Les mains · veille et plan · 3 décembre 2026</p>
+		<h1 class="p-titre">Vingt mains qu’on peut construire, et celle qu’il faut à N0.8</h1>
+		<p class="p-chapeau">
+			Nos robots n’ont pas encore de mains. Au bout du bras, N0.8 porte un bloc imprimé de 7&nbsp;grammes, sans doigts&nbsp;; le bras B0,
+			en simulation, une pince à deux doigts. Avant de dessiner les nôtres, nous avons vérifié à leur source vingt mains robotiques
+			ouvertes qu’on peut construire soi-même, de 12&nbsp;$ à plus de 2&nbsp;000&nbsp;$&nbsp;: leurs articulations, leurs moteurs, leur coût,
+			leur licence. Puis nous avons calculé, sur le modèle de N0.8, ce que ses mains peuvent peser et ce qu’elles doivent être, mis nos
+			premières mains au studio de la simulation, et écrit le cahier de leurs exercices.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">{donnees.lecture.fr}</span>
+		<audio id="lh-audio" src="/mains-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<section class="p-section">
+		<p class="p-code">Comment lire une main</p>
+		<h2>Quatre choses à regarder</h2>
+		<ol class="p-etapes">
+			<li>
+				<strong>Les articulations et les moteurs.</strong> Un degré de liberté est une articulation qui bouge. Une main qui a moins de
+				moteurs que d’articulations est dite <em>sous-actionnée</em>&nbsp;: un seul moteur ferme plusieurs phalanges, et le doigt
+				s’enroule de lui-même autour de l’objet. Moins de moteurs, c’est moins de poids, moins de coût, moins de commandes à apprendre.
+			</li>
+			<li>
+				<strong>Où sont les moteurs.</strong> Dans le doigt (un servo par articulation), ou plus loin, dans la paume ou l’avant-bras,
+				qui tirent les doigts par des tendons, comme les muscles de notre avant-bras tirent les nôtres.
+			</li>
+			<li>
+				<strong>Le coût tel que publié.</strong> Dans la devise de ses auteurs, sans conversion, et ce qu’il couvre&nbsp;: tout, la
+				structure seule, ou sans les moteurs. Deux prix ne se comparent qu’à couverture égale.
+			</li>
+			<li>
+				<strong>La licence.</strong> Nous publions tout ce que nous faisons, ouvert. Une main dont nous reprendrions une idée doit nous
+				le permettre, et nous la citerons.
+			</li>
+		</ol>
+	</section>
+
+	{
+		familles.map((f) => (
+			<section class="p-section" id={f.id}>
+				<p class="p-code">{f.code_fr}</p>
+				<h2>{fr(f.titre_fr)}</h2>
+				<p>{fr(f.texte_fr)}</p>
+				<div class="mn-grille">
+					{f.mains.map((m: Main) => (
+						<article class="p-carte mn-carte" id={`main-${m.n}`}>
+							<p class="mn-tete">
+								<span class="mn-num">{m.n}</span>
+								<span class="mn-nom">{m.nom}</span>
+							</p>
+							<p class="mn-equipe">{fr(m.equipe_fr)}</p>
+							<dl class="mn-faits">
+								<div>
+									<dt>Articulations</dt>
+									<dd>{fr(m.ddl_fr)}</dd>
+								</div>
+								<div>
+									<dt>Moteurs</dt>
+									<dd>{fr(m.moteurs_fr)}</dd>
+								</div>
+								<div>
+									<dt>Coût publié</dt>
+									<dd>{fr(m.cout_fr)}</dd>
+								</div>
+								<div>
+									<dt>Masse</dt>
+									<dd>{fr(m.masse_fr)}</dd>
+								</div>
+							</dl>
+							<p>{fr(m.particularite_fr)}</p>
+							{m.ecart_fr && (
+								<p class="mn-ecart">
+									<b>Écart avec la vidéo&nbsp;:</b> {fr(m.ecart_fr)}
+								</p>
+							)}
+							<p class="mn-pied">
+								<span>{fr(m.licence_fr)}</span>
+								<span>{fr(m.imprimable_fr)}</span>
+								<a href={m.url} rel="noopener">{m.lien_fr}</a>
+								{m.article && (
+									<a href={m.article.url} rel="noopener">
+										l’article ({m.article.annee})
+									</a>
+								)}
+							</p>
+						</article>
+					))}
+				</div>
+			</section>
+		))
+	}
+
+	<section class="p-section">
+		<p class="p-code">En un coup d’œil</p>
+		<h2>Les vingt, côte à côte</h2>
+		<div class="mn-tab" role="region" aria-label="Les vingt mains, côte à côte" tabindex="0">
+			<table>
+				<thead>
+					<tr><th>n°</th><th>La main</th><th>Articulations</th><th>Moteurs</th><th>Coût publié</th></tr>
+				</thead>
+				<tbody>
+					{
+						coupDOeil.map((m) => (
+							<tr>
+								<td class="mn-n">{m.n}</td>
+								<td>
+									<a href={`#main-${m.n}`}>{m.nom}</a>
+								</td>
+								<td>{fr(m.ddl_court_fr ?? m.ddl_fr)}</td>
+								<td>{fr(m.moteurs_court_fr ?? m.moteurs_fr)}</td>
+								<td>{fr(m.cout_court_fr ?? m.cout_fr)}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+		<p class="p-note">{fr(donnees.note_tableau_fr)}</p>
+	</section>
+
+	<section class="p-section" id="n08">
+		<p class="p-code">Ce qu’il faut à N0.8</p>
+		<h2>Une main de quelques grammes, un seul moteur</h2>
+		<p>
+			N0.8, notre robot qui court, mesure 36&nbsp;cm et pèse 654&nbsp;g. Sa main d’aujourd’hui est un bloc imprimé de 7,2&nbsp;g, long de
+			4,8&nbsp;cm, au bout d’un bras de 10,7&nbsp;cm (de l’axe de l’épaule au bout de la main). Nous avons calculé sur son modèle ce qu’une
+			vraie main lui coûterait.
+		</p>
+		<div class="p-chiffres mn-chiffres">
+			<div><b>0,45&nbsp;%</b><span>du couple de l’épaule pour chaque gramme de main, le bras tendu à l’horizontale</span></div>
+			<div><b>101&nbsp;g</b><span>de main tiendraient encore sous la moitié de ce couple&nbsp;: le couple n’est pas la limite</span></div>
+			<div><b>+3,9&nbsp;%</b><span>de masse pour le robot avec deux mains de 20&nbsp;g, que ses jambes portent en courant</span></div>
+			<div><b>4,8 × 1,2 × 2,5&nbsp;cm</b><span>la place de la main d’aujourd’hui, celle qu’une main doit garder</span></div>
+		</div>
+		<p>
+			Ce n’est donc pas la force de l’épaule (un servo SG90, 1,8&nbsp;kg·cm) qui limite, c’est le poids et la place. Chaque gramme au bout
+			des bras est porté par les jambes à chaque foulée, et alourdit le balancement des bras, qui aide le robot à garder son
+			équilibre. Et une main doit tenir dans environ 5&nbsp;cm.
+		</p>
+		<p>
+			{fr(donnees.conclusion_n08_fr)}
+		</p>
+		<p class="p-note">
+			Le calcul est fait sur le modèle de simulation du vrai N0.8, à l’arrêt, le bras tendu&nbsp;: la masse et la position de chaque pièce
+			viennent du modèle, le couple du servo est celui de la simulation (0,1766&nbsp;N·m). En courant, le bras accélère, et une main pèse
+			un peu plus que son poids&nbsp;: c’est la simulation qui le dira.
+		</p>
+	</section>
+
+	<section class="p-section" id="versions">
+		<p class="p-code">Nos mains, en simulation</p>
+		<h2>Les versions de la main</h2>
+		<p>
+			Comme pour le robot (N0.1 à N0.8) et pour le bras (B0 à B0.4), chaque version a sa photo et ses films. Les deux premières sont des
+			mains ouvertes déjà décrites pour notre simulateur&nbsp;: nous les avons mises au studio telles quelles. Les autres sont à
+			modéliser&nbsp;; aucune fausse photo.
+		</p>
+		<div class="mn-versions">
+			{
+				donnees.versions.map((v) => (
+					<article class="p-carte mn-carte mn-version" id={`version-${v.id}`}>
+						{v.img && (
+							<figure class="mn-fig">
+								<div class="mn-vis">
+									<img src={v.img} alt={v.alt_fr} width="960" height="720" loading="lazy" />
+								</div>
+							</figure>
+						)}
+						{v.dessin && (
+							<figure class="mn-fig">
+								<div class="mn-vis">
+									<DessinBras quoi="b01" />
+								</div>
+								<figcaption>Dessin de principe de B0.1, pas un modèle.</figcaption>
+							</figure>
+						)}
+						<p class="mn-tete">
+							<span class="mn-nom">{v.nom}</span>
+							<span class={`puce ${v.cls}`}>{v.etat_fr}</span>
+						</p>
+						<h3 class="mn-titre">{fr(v.titre_fr)}</h3>
+						<p>{fr(v.texte_fr)}</p>
+						{v.film && (
+							<figure class="p-film">
+								<video
+									src={`/mains/${v.film}.mp4`}
+									poster={`/mains/${v.film}.jpg`}
+									controls
+									playsinline
+									muted
+									loop
+									preload="none"
+									aria-label={`${v.nom} : ${v.film_texte_fr}`}
+								/>
+								<figcaption>
+									<b>Le film</b>
+									<span>{fr(v.film_texte_fr)}</span>
+								</figcaption>
+							</figure>
+						)}
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section" id="exercices">
+		<p class="p-code">Le cahier d’exercices de la main</p>
+		<h2>Dix-huit exercices, en cinq familles</h2>
+		<p>
+			La méthode du robot et du bras&nbsp;: pour chaque exercice, le geste de référence dessiné d’abord, l’apprentissage ensuite, puis tout
+			compilé dans un seul modèle. Chaque exercice est jugé sur 30 essais tirés au hasard, selon une règle écrite avant. Aucun n’est encore
+			appris.
+		</p>
+		<div class="mn-ex">
+			{
+				exos.map((f) => (
+					<div class="mn-ex-famille">
+						<h3>{fr(f.famille_fr)}</h3>
+						<ol start={f.debut}>
+							{f.items_fr.map((x) => (
+								<li>{fr(x)}</li>
+							))}
+						</ol>
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">La suite</p>
+		<h2>Ce qui vient</h2>
+		<ol class="p-etapes">
+			<li>
+				<strong>Les mains du bras, en simulation.</strong> Les trois mains prévues pour le bras B0 (à deux, trois doigts, et trois doigts à
+				120°) seront départagées sur les exercices où l’on prend et pose un objet. <a href="/bras">La page du bras</a> les décrit.
+			</li>
+			<li>
+				<strong>Une main à l’échelle de N0.8.</strong> Un seul petit moteur, des doigts fermés par un tendon, essayée d’abord en
+				simulation, puis imprimée. Rien n’est encore dessiné.
+			</li>
+			<li>
+				<strong>Les premiers exercices, chaque jour.</strong> Ouvrir, fermer, les poses, sur la LEAP Hand et l’Aero Hand Open, en rotation
+				avec le robot et le bras&nbsp;: les cartes graphiques servent les trois, tous les jours.
+			</li>
+			<li>
+				<strong>Cette liste, tenue à jour.</strong> Chaque main ouverte que nous trouvons, vérifiée à sa source avant d’être ajoutée.
+			</li>
+		</ol>
+		<div class="p-boutons">
+			<a href="/bras" class="p-bouton">Le bras et ses mains prévues</a>
+			<a href="/robots" class="p-bouton second">Nos robots</a>
+			<a href="/build" class="p-bouton second">Imprimer N0.8</a>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Les sources</p>
+		<p>{fr(donnees.source_fr)}</p>
+		<p class="p-note">{fr(donnees.methode_fr)}</p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Reprendre la lecture';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.mn-grille {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+		gap: 1rem;
+		margin-top: 1.2rem;
+	}
+	.mn-carte {
+		gap: 0.6rem;
+		min-width: 0;
+	}
+	.mn-carte p {
+		margin: 0;
+	}
+	.mn-tete {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+	}
+	.mn-num {
+		font: 600 0.8rem var(--sans);
+		color: var(--c-muted);
+		font-variant-numeric: tabular-nums;
+		min-width: 1.4rem;
+	}
+	.mn-nom {
+		font: 700 1.2rem/1.2 var(--serif);
+		color: var(--c-accent);
+		text-wrap: balance;
+	}
+	.mn-equipe {
+		font-size: 0.9rem;
+		color: var(--c-muted);
+	}
+	.mn-faits {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.55rem 0.9rem;
+		margin: 0.1rem 0 0.2rem;
+	}
+	.mn-faits div {
+		border-top: 2px solid var(--c-accent-bright);
+		padding-top: 0.35rem;
+		min-width: 0;
+	}
+	.mn-faits dt {
+		font-size: 0.74rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.mn-faits dd {
+		margin: 0.15rem 0 0;
+		font-size: 0.92rem;
+		line-height: 1.35;
+		font-variant-numeric: tabular-nums;
+	}
+	.mn-ecart {
+		font-size: 0.88rem;
+		color: var(--c-muted);
+		border-left: 3px solid var(--c-rule);
+		padding-left: 0.6rem;
+	}
+	.mn-pied {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 0.9rem;
+		font-size: 0.84rem;
+		color: var(--c-muted);
+		margin-top: auto;
+		padding-top: 0.3rem;
+		overflow-wrap: anywhere;
+	}
+	.mn-pied a,
+	.mn-tab a,
+	.p-section > ol a {
+		color: var(--c-accent);
+		text-decoration: none;
+		border-bottom: 1px solid currentColor;
+	}
+	.mn-tab {
+		overflow-x: auto;
+		margin-top: 1rem;
+		border: 1px solid var(--c-rule);
+		border-radius: 10px;
+	}
+	.mn-tab table {
+		border-collapse: collapse;
+		width: 100%;
+		min-width: 560px;
+		font-size: 0.9rem;
+	}
+	.mn-tab th,
+	.mn-tab td {
+		text-align: left;
+		vertical-align: top;
+		padding: 7px 10px;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.mn-tab th {
+		font-size: 0.74rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		font-weight: 600;
+	}
+	.mn-tab tbody tr:last-child td {
+		border-bottom: 0;
+	}
+	.mn-tab td.mn-n {
+		color: var(--c-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	.mn-versions {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+		gap: 1rem;
+		margin-top: 1.2rem;
+	}
+	.mn-fig {
+		margin: 0 0 0.2rem;
+		display: grid;
+		gap: 0.45rem;
+		min-width: 0;
+	}
+	.mn-vis {
+		aspect-ratio: 4 / 3;
+		border: 1px solid var(--c-rule);
+		border-radius: 10px;
+		background: var(--c-paper);
+		overflow: hidden;
+	}
+	.mn-vis img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.mn-fig figcaption {
+		font-size: 0.8rem;
+		line-height: 1.4;
+		color: var(--c-muted);
+	}
+	.mn-version .mn-tete {
+		flex-wrap: wrap;
+		align-items: center;
+	}
+	.mn-version .puce {
+		font-size: 0.72rem;
+	}
+	.mn-titre {
+		margin: 0;
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.1rem;
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+	.mn-version .p-film {
+		margin: 0.3rem 0 0;
+	}
+	.mn-ex {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+		gap: 1rem 1.4rem;
+		margin-top: 1.2rem;
+	}
+	.mn-ex-famille {
+		border-top: 2px solid var(--c-accent-bright);
+		padding-top: 0.5rem;
+		min-width: 0;
+	}
+	.mn-ex-famille h3 {
+		margin: 0 0 0.4rem;
+		font-family: var(--serif);
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+	.mn-ex-famille ol {
+		margin: 0;
+		padding-left: 1.6rem;
+		display: grid;
+		gap: 0.3rem;
+		font-size: 0.92rem;
+		line-height: 1.4;
+	}
+	/* quatre chiffres : deux par ligne à toutes les largeurs (jamais trois et un seul en dessous) */
+	.mn-chiffres {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin: 1.4rem 0;
+	}
+</style>
