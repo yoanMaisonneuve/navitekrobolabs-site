@@ -2,14 +2,17 @@
 /**
  * La recherche (26.11.2026 ; Yoan, 06:24 : « ajoute l'état de l'art sur le site de Navitek, pour en faire une page avec toute notre
  * recherche, avec les sources »). Notre recherche (la thèse, les cahiers, les données, les films), puis l'état de l'art de la robotique
- * humanoïde du 25.11.2026, converti du document d'origine par navitek-recherche/exporter_etat_de_l_art.py (src/content/etat-de-l-art.html :
- * ses 16 tableaux et ses 113 liens vers les sources ; la matrice refaite en grille).
+ * humanoïde du 25.11.2026, mis à jour chaque semaine (2.12.2026 : « Ce qui a changé cette semaine »), converti du document d'origine par
+ * navitek-recherche/exporter_etat_de_l_art.py (src/content/etat-de-l-art.html : ses tableaux et ses liens vers les sources, comptés ci-dessous
+ * à chaque build ; la matrice refaite en grille). La date de la dernière mise à jour est écrite à la main dans le chapeau et dans la ligne
+ * « Établi le… » plus bas : à changer avec chaque nouvelle copie du document.
  */
 import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
 import labo from '../data/labo.json';
 import etat from '../content/etat-de-l-art.html?raw';
 
+const nbLiens = (etat.match(/<a href="http/g) ?? []).length; // les sources du rapport : le compte de l'exporteur, refait à chaque build
 const v = labo.verdicts as { [k: string]: number };
 const nf = (x: number) => x.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const portes = [
@@ -22,15 +25,15 @@ const portes = [
 
 <Base
 	title="La recherche — Navitek Robolabs"
-	description="L'état de l'art de la robotique humanoïde en 2025-2026, avec ses 113 sources, et toute la recherche de Navitek : la thèse, les cahiers, les données, les films."
+	description={`L'état de l'art de la robotique humanoïde en 2025-2026, avec ses ${nbLiens} sources, et toute la recherche de Navitek : la thèse, les cahiers, les données, les films.`}
 	current="recherche"
 >
 	<header class="p-tete">
 		<p class="p-sur">La recherche</p>
 		<h1 class="p-titre">Ce que le domaine sait, ce que nous cherchons</h1>
 		<p class="p-chapeau">
-			L'état de l'art de la robotique humanoïde en 2025 et 2026, établi le 25 novembre 2026 à partir de sources publiques, chaque fait relié
-			à sa source&nbsp;; et notre propre recherche, ouverte du premier cahier au dernier.
+			L'état de l'art de la robotique humanoïde en 2025 et 2026, établi le 25 novembre 2026 et mis à jour le 2 décembre 2026 à partir de sources
+			publiques, chaque fait relié à sa source&nbsp;; et notre propre recherche, ouverte du premier cahier au dernier.
 		</p>
 	</header>
 
@@ -64,7 +67,8 @@ const portes = [
 		<p class="p-code">L'état de l'art</p>
 		<h2 class="etat-titre">Robotique humanoïde 2025-2026&nbsp;: l'état de l'art, les acteurs, l'argent</h2>
 		<p class="etat-ligne">
-			Établi le 25 novembre 2026 par Claude, pour Navitek Robolabs, en trois recherches parallèles. Chaque fait porte sa fiabilité&nbsp;:
+			Établi le 25 novembre 2026 par Claude, pour Navitek Robolabs, en trois recherches parallèles, puis mis à jour le 2 décembre 2026 (la
+			première section dit ce qui a changé). Chaque fait porte sa fiabilité&nbsp;:
 			<b>[L]</b> lu dans la source même, <b>[E]</b> lu par une extraction automatique de la page, <b>[R]</b> vu seulement dans un résumé, une
 			piste et non un fait. Les montants et les postes changent vite&nbsp;: chacun porte sa date.
 		</p>
@@ -188,6 +192,10 @@ const portes = [
 		text-decoration-color: var(--c-accent-bright);
 		text-underline-offset: 3px;
 		overflow-wrap: anywhere;
+	}
+	/* dans un tableau, un nom de source ne se coupe plus au milieu d'un mot (« Amazo-n », « EU-Startup-s » au téléphone) : la colonne s'élargit, le tableau défile dans son conteneur */
+	.etat-corps :global(td a) {
+		overflow-wrap: break-word;
 	}
 	.etat-corps :global(.etat-toc) {
 		margin: 1.4rem 0 0.4rem;

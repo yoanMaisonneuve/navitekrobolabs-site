@@ -1,15 +1,19 @@
 ---
 /**
  * Research, in English (29.11.2026): the English version of src/pages/recherche.astro. Our research (the thesis, the notebooks, the data,
- * the films), then the state of the art of humanoid robotics of 25.11.2026, imported as is from src/content/etat-de-l-art.html (its 16
- * tables and 113 links to sources). That article stays in French, and this page says so. The numbers come from src/data/labo.json, never
- * written by hand. The audio block reads this page's own English prose (/en/recherche-lecture.mp3).
+ * the films), then the state of the art of humanoid robotics of 25.11.2026, updated weekly (2.12.2026: "what changed this week"), imported as
+ * is from src/content/etat-de-l-art.html (its tables and links to sources, counted below at each build). That article stays in French, and
+ * this page says so. The numbers come from src/data/labo.json, never written by hand. The date of the last update is written by hand in the
+ * lead and in the "Compiled on…" line below: change it with each new copy of the document. The audio block reads this page's own English
+ * prose (/en/recherche-lecture.mp3).
  */
 import Base from '../../layouts/Base.astro';
 import '../../styles/pages.css';
 import labo from '../../data/labo.json';
 import etat from '../../content/etat-de-l-art.html?raw';
 
+const nbLiens = (etat.match(/<a href="http/g) ?? []).length; // the report's sources: the exporter's count, redone at each build
+const nbTableaux = (etat.match(/<table/g) ?? []).length;
 const v = labo.verdicts as { [k: string]: number };
 const nf = (x: number) => x.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const portes: { code: string; titre: string; texte: string; href: string; fr?: boolean }[] = [
@@ -22,7 +26,7 @@ const portes: { code: string; titre: string; texte: string; href: string; fr?: b
 
 <Base
 	title="Research — Navitek Robolabs"
-	description="The state of the art of humanoid robotics in 2025-2026, with its 113 sources (in French), and all of Navitek's research: the thesis, the notebooks, the data, the films."
+	description={`The state of the art of humanoid robotics in 2025-2026, with its ${nbLiens} sources (in French), and all of Navitek's research: the thesis, the notebooks, the data, the films.`}
 	current="recherche"
 	langue="en"
 >
@@ -30,8 +34,8 @@ const portes: { code: string; titre: string; texte: string; href: string; fr?: b
 		<p class="p-sur">Research</p>
 		<h1 class="p-titre">What the field knows, what we are looking for</h1>
 		<p class="p-chapeau">
-			The state of the art of humanoid robotics in 2025 and 2026, compiled on November 25, 2026 from public sources, every fact tied
-			to its source; and our own research, open from the first notebook to the latest.
+			The state of the art of humanoid robotics in 2025 and 2026, compiled on November 25, 2026 and updated on December 2, 2026 from public
+			sources, every fact tied to its source; and our own research, open from the first notebook to the latest.
 		</p>
 	</header>
 
@@ -65,11 +69,12 @@ const portes: { code: string; titre: string; texte: string; href: string; fr?: b
 		<p class="p-code">The state of the art</p>
 		<h2 class="etat-titre">Humanoid robotics 2025–2026: the state of the art, the players, the money</h2>
 		<p class="etat-ligne">
-			Compiled on November 25, 2026 by Claude, for Navitek Robolabs, in three parallel searches. Each fact carries its reliability:
+			Compiled on November 25, 2026 by Claude, for Navitek Robolabs, in three parallel searches, then updated on December 2, 2026 (the first
+			section says what changed). Each fact carries its reliability:
 			<b>[L]</b> read in the source itself, <b>[E]</b> read through an automatic extraction of the page, <b>[R]</b> seen only in a
 			summary, a lead rather than a fact. Amounts and job titles change fast: each carries its date.
 		</p>
-		<p class="etat-langue">The article below is in French (16 tables, 113 links to its sources); your browser can translate it.</p>
+		<p class="etat-langue">The article below is in French ({nbTableaux} tables, {nbLiens} links to its sources); your browser can translate it.</p>
 		<div class="etat-corps" set:html={etat} lang="fr" />
 	</section>
 </Base>
@@ -195,6 +200,10 @@ const portes: { code: string; titre: string; texte: string; href: string; fr?: b
 		text-decoration-color: var(--c-accent-bright);
 		text-underline-offset: 3px;
 		overflow-wrap: anywhere;
+	}
+	/* in a table, a source name is no longer cut in the middle of a word ("Amazo-n", "EU-Startup-s" on a phone): the column widens, the table scrolls in its container */
+	.etat-corps :global(td a) {
+		overflow-wrap: break-word;
 	}
 	.etat-corps :global(.etat-toc) {
 		margin: 1.4rem 0 0.4rem;
