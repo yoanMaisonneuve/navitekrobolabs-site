@@ -31,8 +31,8 @@ const runs = derniers.records.map((d, k) => ({
 	titre: `${d.robot} record · ${day(d.date)}`,
 	detail:
 		k === 0
-			? `${nf(d.vitesse, 1)} cm/s · ${d.debout} of 30 robots standing · ${nf(d.kmh_humain, 1)} km/h at human scale`
-			: `${nf(d.vitesse, 1)} cm/s · ${d.debout} of 30 robots standing`,
+			? `${nf(d.vitesse, 2)} cm/s · ${d.debout} of 30 robots standing · ${nf(d.kmh_humain, 1)} km/h at human scale`
+			: `${nf(d.vitesse, 2)} cm/s · ${d.debout} of 30 robots standing`,
 }));
 const withN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 const first = chronologie[0];

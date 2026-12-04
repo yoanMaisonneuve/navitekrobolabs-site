@@ -34,8 +34,8 @@ const essais = derniers.records.map((d, k) => ({
 	titre: `Le record de ${d.robot} · ${jour(d.date)}`,
 	detail:
 		k === 0
-			? `${nf(d.vitesse, 1)} cm/s · ${d.debout} robots sur 30 debout · ${nf(d.kmh_humain, 1)} km/h à l'échelle humaine`
-			: `${nf(d.vitesse, 1)} cm/s · ${d.debout} robots sur 30 debout`,
+			? `${nf(d.vitesse, 2)} cm/s · ${d.debout} robots sur 30 debout · ${nf(d.kmh_humain, 1)} km/h à l'échelle humaine`
+			: `${nf(d.vitesse, 2)} cm/s · ${d.debout} robots sur 30 debout`,
 }));
 const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 ---
