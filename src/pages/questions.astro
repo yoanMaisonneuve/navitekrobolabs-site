@@ -1,0 +1,78 @@
+---
+/**
+ * La page /questions (Yoan, 4.12.2026 06:23 : « on va faire de cette page Questions une thèse de recherche sur l'intelligence du
+ * progrès »). Écrite par navitek-recherche/construire_questions.py (dépôt dyad), jamais à la main : le texte est
+ * fondation/meditation/INTELLIGENCE-DU-PROGRES.md, ses équations en MathML ; la voix, public/questions-lecture.mp3.
+ */
+import Base from '../layouts/Base.astro';
+import texte from '../data/questions.html?raw';
+import '../styles/pages.css';
+---
+
+<Base
+	title="L&#x27;intelligence du progrès : mesurer la vitesse d&#x27;apprentissage plutôt que l&#x27;état, et chercher d&#x27;abord le problème qui ralentit le plus — Navitek Robolabs"
+	description="Une thèse de Navitek Robolabs : mesurer la vitesse et l&#x27;accélération de l&#x27;apprentissage plutôt que l&#x27;état, trouver le problème qui ralentit le plus, juger chaque idée à budget égal ; huit équations appliquées à nos propres données."
+	current="questions"
+>
+	<header class="p-tete">
+		<p class="p-sur">Questions · thèse de recherche · 4 décembre 2026</p>
+		<h1 class="p-titre">L&#x27;intelligence du progrès : mesurer la vitesse d&#x27;apprentissage plutôt que l&#x27;état, et chercher d&#x27;abord le problème qui ralentit le plus</h1>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">environ 58 min</span>
+		<audio id="lh-audio" src="/questions-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<article class="q-these" set:html={texte} />
+</Base>
+
+<style is:global>
+	.q-these { max-width: 72ch; margin: 0 auto; padding-inline: 16px; padding-block: 8px 56px; line-height: 1.65; }
+	.lh { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 14px; margin: 0 auto 1rem; max-width: 72ch;
+		border: 1px solid var(--c-card-border); border-radius: 14px; background: var(--c-card); font: 600 15px/1.2 var(--sans); }
+	.lh button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px;
+		background: var(--c-ink); color: var(--c-paper); font: inherit; cursor: pointer; }
+	.lh select { min-height: 38px; border-radius: 8px; border: 1px solid var(--c-rule); background: var(--c-paper); color: var(--c-ink);
+		font: inherit; padding: 0 8px; }
+	.lh span#lh-temps { color: var(--c-muted); font-weight: 400; font-size: 14px; }
+	.q-these h2 { margin: 2.2em 0 0.6em; font-family: var(--serif); font-weight: 600; font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.2;
+		text-wrap: balance; }
+	.q-these h3 { margin: 1.6em 0 0.5em; font-family: var(--serif); font-weight: 600; font-size: 1.12rem; line-height: 1.3; }
+	.q-these p, .q-these li { overflow-wrap: anywhere; }
+	.q-these blockquote { margin: 1.2em 0; padding: 0.2em 0 0.2em 1em; border-left: 3px solid currentColor; opacity: 0.85; }
+	.q-these .q-eq { overflow-x: auto; margin: 1em 0; padding: 0.4em 0; }
+	.q-these math { font-size: 1.08em; }
+	.q-these math[display="block"] { margin: 0 auto; }
+	.q-these .q-tab { overflow-x: auto; margin: 1em 0; }
+	.q-these table { border-collapse: collapse; font-size: 0.92em; min-width: 100%; }
+	.q-these th, .q-these td { padding: 6px 10px; border-bottom: 1px solid rgba(127, 127, 127, 0.3); text-align: left; vertical-align: top; }
+	.q-these code { font-size: 0.9em; }
+	@media (max-width: 480px) { .q-these .q-eq math { font-size: 0.94em; } }
+</style>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => { l.textContent = 'Pause'; i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z'); });
+	a.addEventListener('pause', () => { l.textContent = 'Reprendre la lecture'; i.setAttribute('d', 'M4 2l12 7-12 7z'); });
+	a.addEventListener('ended', () => { l.textContent = 'Lecture à voix haute'; i.setAttribute('d', 'M4 2l12 7-12 7z'); });
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>

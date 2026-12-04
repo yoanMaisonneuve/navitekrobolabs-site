@@ -2,7 +2,7 @@
 import { versAnglais } from '../lib/langue';
 
 const { current, langue = 'fr', autre } = Astro.props as {
-	current: 'home' | 'these' | 'robots' | 'bras' | 'mains' | 'exercices' | 'recherche' | 'build' | 'achat' | 'code' | 'films' | 'journal' | 'pourquoi' | 'en';
+	current: 'home' | 'these' | 'robots' | 'bras' | 'mains' | 'exercices' | 'recherche' | 'build' | 'achat' | 'code' | 'films' | 'journal' | 'pourquoi' | 'questions' | 'en';
 	langue?: 'fr' | 'en';
 	autre?: string; // la même page dans l'autre langue, quand elle existe (Base.astro, src/lib/langue.ts)
 };
@@ -11,6 +11,7 @@ const en = langue === 'en';
 // français (la thèse) le dit d'un « FR » discret, pour qu'un lecteur anglais n'y tombe pas sans être prévenu.
 const links = [
 	{ id: 'these', label: en ? 'Thesis' : 'La thèse', href: '/these/' },
+	{ id: 'questions', label: 'Questions', href: '/questions' },
 	{ id: 'robots', label: 'Robots', href: '/robots' },
 	{ id: 'bras', label: en ? 'Arm' : 'Bras', href: '/bras' },
 	{ id: 'mains', label: en ? 'Hands' : 'Mains', href: '/mains' },

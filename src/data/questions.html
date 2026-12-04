@@ -1,0 +1,453 @@
+<!-- description: Une thèse de Navitek Robolabs : mesurer la vitesse et l'accélération de l'apprentissage plutôt que l'état, trouver le problème qui ralentit le plus, juger chaque idée à budget égal ; huit équations appliquées à nos propres données. -->
+
+<blockquote>
+<p><strong>Yoan, 4 décembre 2026</strong> (dictée ; les coupes sont marquées) : « […] Je crois que la recherche va beaucoup avancer si on se concentre
+plus sur la méthode : le problème de poser le problème. La métacognition : penser sur notre façon de faire progresser notre pensée.
+Autant l'IA que l'humain, on bloque à la même place. Comment poser un problème, comment trouver le problème ? Comment trouver le
+problème qui ralentit le plus le progrès ? Et comme pour l'entraînement : si un robot va déjà vite, est-ce que le problème est qu'aucun
+test ne peut être meilleur s'il est essayé sans entraînement ? Le problème est qu'on mesure des résultats, des états statiques, au lieu
+de la vitesse dynamique d'apprentissage ; et même si le problème était de trouver comment mesurer l'accélération de l'apprentissage.
+Peux-tu poser des équations sur les problèmes, l'apprentissage, l'entraînement au lieu des résultats ? On va faire de cette page
+Questions une thèse de recherche sur l'intelligence du progrès. […] »</p>
+<p>Cette thèse prolonge « Poser la bonne question » (3 décembre 2026) et la réorganise autour de la question de Yoan : la méthode d'abord,
+la dynamique plutôt que l'état, des équations sur l'apprentissage plutôt que sur les résultats. Ce qui vient de la recherche porte un
+renvoi [n] vers une source dont l'état (vérifié, contesté, non vérifié) est donné en bas ; ce qui vient de nos cahiers porte son numéro
+R-NNN ; chaque nombre tiré de nos données se recalcule depuis nos fichiers (un fichier compagnon, <code>INTELLIGENCE-DU-PROGRES-nombres.json</code>,
+donne pour chacun la source, le script et le résultat ; les comptes qui bougent chaque jour sont ceux du 4 décembre 2026 à 12 h 22). Ce
+qui est notre synthèse, notre modèle ou notre hypothèse est dit comme tel. Écrit par Claude avec Yoan, le 4 décembre 2026 ; chaque
+version est relue par un juge isolé avant d'être publiée.</p>
+</blockquote>
+<h2 id="lessentiel-en-sept-phrases">L'essentiel, en sept phrases</h2>
+<ol>
+<li><strong>Le progrès se mesure par une pente, pas par un état.</strong> Le record du vrai N0.8, 71,89 cm/s, est un état ; sa pente des trois
+   derniers jours, +0,21 cm/s par jour, et son rendement récent, 0,006 cm/s par heure de carte (0,009 pour la courbe de tous les robots
+   depuis le 19 novembre), disent où nous en sommes : au fond de la courbe, selon notre propre règle de Pareto (§ 2, § 4.2).</li>
+<li><strong>La bonne question vise le mécanisme avant le levier.</strong> Sept courses de leviers de récompense (14,9 h de carte) n'ont pas bougé
+   l'épaule droite du robot ; une mesure d'environ une minute a montré pourquoi (sa commande dépassait sa borne), et le levier qu'elle a
+   désigné l'a fait balancer (R-297) (§ 1.1).</li>
+<li><strong>Le goulot gouverne le débit</strong> [B7, B8]. Dans la méditation, 55 % du temps du niveau N3 était de l'attente devant l'antivirus ; la
+   cause mesurée puis retirée, le niveau a fini 1,69 fois plus vite la nuit suivante, pour la même recherche écrite ; c'est mesuré sur une
+   nuit où tout le monde a moins payé, et la part du levier et celle de la nuit ne sont pas séparées (R-303) (§ 1.2).</li>
+<li><strong>La métacognition se mesure.</strong> Nos 512 hypothèses écrites avant leur verdict ont un score de Brier de 0,213, contre 0,250 pour un
+   devin qui dirait toujours 0,5 : en gros calibrées, un peu trop sûres entre 0,3 et 0,7, justes au-dessus ; et ce score ne s'améliore
+   pas d'une centaine d'hypothèses à la suivante, là où un compte antérieur du carnet le voyait en progrès (§ 1.3, § 4.5).</li>
+<li><strong>L'humain et l'IA bloquent au même endroit : c'est notre hypothèse</strong>, pas un résultat. Nous la situons entre la mesure et
+   l'affirmation, là où produire coûte moins que juger. La recherche montre la fixation sur une méthode chez l'humain [B12] et une
+   calibration possible chez les grands modèles de langue [B11] ; notre registre des erreurs, qui ne contient que celles de l'IA, montre
+   des familles qui reviennent ; nous n'avons pas l'équivalent pour l'humain : l'hypothèse est, à ce jour, sans donnée humaine (§ 1.3).</li>
+<li><strong>Une idée neuve se juge à budget égal ou à sa pente, jamais à son record contre un champion entraîné.</strong> Une marche née de zéro en
+   16 minutes de carte a battu dix jours de lignée (39,11 contre 34,19 cm/s au même banc, et 48,9 à un banc plus haut que l'ancien record
+   n'avait jamais passé) ; les reprises de la lignée, elles, ne gagnent plus (−2,2 ; −0,63 ; +0,17 ; +0,09 cm/s par génération) (§ 3).</li>
+<li><strong>Ce que cela change</strong> : deux mesures quotidiennes de plus (l'accélération du progrès par objectif, le rendement du juge), des cahiers
+   qui notent la pente et le budget et pas seulement la v★, et une méditation qui tient ces mesures chaque nuit (§ 5).</li>
+</ol>
+<h2 id="1-la-méthode-dabord">1. La méthode d'abord</h2>
+<h3 id="11-poser-le-problème-trouver-le-problème">1.1 Poser le problème, trouver le problème</h3>
+<p><strong>Ce que la recherche montre.</strong> Poser le problème est une étape à part, avec sa méthode : Pólya en fait la première de ses quatre
+phases, avec ses questions-guides (« Quelle est l'inconnue ? », « Connais-tu un problème voisin ? ») [2] ; Hamming raconte qu'il
+demandait à ses collègues « quels sont les problèmes importants de votre domaine ? » et conclut que, sans problème important, il est peu
+probable qu'on fasse un travail important ; il précise qu'un problème n'est important que si l'on a une attaque raisonnable [1] ; Alon,
+dans un essai de trois pages, propose de placer chaque projet sur un graphique faisabilité-intérêt avant de s'y engager [29]. Ce sont des
+témoignages et des conseils de chercheurs, pas des résultats empiriques. Les résultats, eux, sont minces et vont dans le même sens : chez
+31 étudiants en art, une conduite plus exploratoire au moment de trouver le problème allait avec des œuvres jugées plus originales [3] ;
+les experts en physique tendent à classer les problèmes par leurs principes, les novices par leur surface, sur de très petits groupes
+[4] ; en tutorat, c'est la qualité des questions des élèves, non leur fréquence, qui est liée à la réussite [26a].</p>
+<p><strong>Ce que nos cahiers montrent.</strong> « Poser la bonne question » proposait une échelle des questions (notre synthèse) : quoi, comment,
+pourquoi, et si, qu'est-ce qui me ferait changer d'avis, quelle est la bonne question, qu'est-ce qui produit nos questions. La leçon du 3
+décembre en donne le prix. L'épaule droite du robot restait figée contre sa borne. Trois leviers de récompense ont été essayés (R-294,
+R-295) : sept courses de 320 millions de pas chacune, soit <strong>14,9 heures de carte</strong> (15,0 avec leurs cinq fumées) par la méthode de <code>pareto.py</code> (le temps de chaque
+carte partagé entre les courses qui tournaient ensemble ; deux de ces courses, ralenties par la carte prêtée qui en faisait deux à la
+fois, ont coûté 4,05 et 4,14 h ; la recette d'une étude écrit « environ 8 heures », le compte des 80 minutes nominales par course) : zéro
+degré de balancement gagné. La question « quelle récompense la fera bouger ? » était une question de levier. La question « pourquoi ne
+bouge-t-elle pas ? » était une question de mécanisme ; sa mesure (1 million de pas sur 1 024 robots, soit quelque 15 secondes de calcul au
+rythme des courses, plus le démarrage d'environ 0,6 minute : « une minute », dit la recette) a montré que la commande de l'épaule
+dépassait sa borne de 6,3 à 7,3° en moyenne, si bien que seuls 8 % des tirages la faisaient bouger (R-297 § 0). Le levier que cette
+mesure a désigné, un coût sur l'excès de la commande, a fait balancer l'épaule de 9,7 à 16,9° (R-297 § 6), puis de 22,0° avec le pas au
+dégel triplé (R-297 § 7), pour 13,6 h de carte. La règle de la recette d'une étude en est née : mesurer le mécanisme avant tout levier.</p>
+<p><strong>Trouver le problème</strong>, c'est donc d'abord savoir lequel des trois on tient : un levier (que faire ?), un mécanisme (pourquoi ?), ou un
+goulot (qu'est-ce qui ralentit tout le reste ?). Le troisième est l'objet du paragraphe suivant.</p>
+<h3 id="12-trouver-le-problème-qui-ralentit-le-plus-le-goulot">1.2 Trouver le problème qui ralentit le plus : le goulot</h3>
+<p><strong>Ce que la recherche et l'ingénierie montrent.</strong> Dans une chaîne d'étapes, le débit de l'ensemble est celui de l'étape la plus lente ;
+améliorer une autre étape ne change rien au débit : c'est la thèse de la théorie des contraintes, popularisée par le roman d'entreprise de
+Goldratt [B7]. La lecture usuelle de l'article d'Amdahl donne la borne du gain qu'on peut attendre en accélérant une partie seulement d'un
+travail : si une part <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> du temps est accélérée d'un facteur <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math>, le gain total ne dépasse pas <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, même pour <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> infini [B8]
+(§ 4.4). Ce sont des résultats d'organisation et de calcul, établis ; leur application à une méthode de recherche est notre lecture.</p>
+<p><strong>Ce que nos cahiers montrent.</strong> Yoan, le 28 novembre à 15 h 05 : « Quand quelque chose est un goulot, je veux que tu l'enregistres et que
+tu cibles une façon de le résoudre. On doit identifier nos goulots pour être conscients de ce qui limite notre performance, pour
+s'améliorer. » Le registre des goulots compte, le 4 décembre, <strong>10 goulots ouverts, en cours ou contournés, 5 levés, et 9
+choses mesurées qui n'étaient pas des goulots</strong>. Les levés ont fait les sauts de la courbe : la récompense qui payait la tenue (levée par
+l'idée de Yoan de payer l'avance : le record passe de 34,19 à 39,11 cm/s en 60 millions de pas, R-245) ; le tempo de la marche imitée
+(+6,9 cm/s à 42 cm/s demandés, R-246) ; la commande plafonnée à 30 cm/s et le banc arrêté à 36 (39,1 au banc de toujours, 48,9 au banc
+haut) ; le seuil de la commande qui suit (+1,55 puis +1,35 cm/s, le record à 63,18). Et les neuf « pas un goulot » ont évité de chercher
+au mauvais endroit : la puissance des servos n'était pas le mur sous 56 cm/s (la même puissance électrique, 11,9 W contre 12,0, pour 65 %
+de vitesse en plus), le nombre de cœurs du processeur non plus. Le mur de 63 à 65 cm/s, lui, a été mal nommé une première fois (« la
+vitesse du genou », lue sur la course de référence) avant d'être mesuré sur l'enregistrement du robot : les servos des jambes à leur
+force maximale de 11 à 66 % du temps, aucune articulation au-delà de 349 °/s ; le mur était la force, pas la vitesse (E141).</p>
+<p><strong>Le goulot n'est pas toujours l'étape la plus longue.</strong> Notre modèle (§ 4.3) écrit le progrès du programme comme le produit du nombre de
+cycles par jour et du gain par cycle : quand la question est mauvaise, l'étape la plus longue, l'entraînement, tourne à plein et ne
+rapporte rien (le 3 décembre : 14,9 h de carte pour zéro degré) ; le goulot est alors dans la question, pas dans la machine. Quand la
+question est bonne, le goulot redevient la machine : la file qui se vide (E135), la chaîne de petits calculs qui laisse la carte à 100 W
+sur 250, le démarrage d'une course (10 % du temps). La méditation en donne l'exemple le plus net : sur deux nuits, le niveau N3 a passé
+998 puis 940 secondes à attendre devant l'antivirus, soit environ la moitié de sa durée (34 min 32 s puis 28 min 30 s, R-303 § 4.5) ;
+l'hypothèse « sans naissance de shell, pas de bloc » a été testée par N3 lui-même, tenue, et la consigne changée le soir même : la nuit
+suivante, 95 secondes d'attente (−90 %), un niveau fini en 16 min 51 s, la même recherche écrite, 5,3 % de jetons lus en plus (R-303 §
+4.4 à 4.6 ; les sommes d'attente recalculées depuis la table de N4, qui compte 998, 940 et 95 s là où le cahier écrit 991, 940 et 85 :
+l'écart tient aux gestes à attente négative). Le gain mesuré, 1,69 fois plus vite, est sous la borne d'Amdahl (2,2 fois, § 4.4) ; et N5
+a eu raison d'ajouter que la nuit entière a moins payé, si bien que la part du levier et la part de la nuit ne sont pas encore séparées.</p>
+<h3 id="13-la-métacognition-penser-sur-la-façon-de-faire-progresser-">1.3 La métacognition : penser sur la façon de faire progresser la pensée</h3>
+<p><strong>Ce que la recherche montre.</strong> La métacognition, penser sur sa pensée, a son modèle fondateur chez Flavell (connaissances, expériences,
+buts, stratégies), un modèle théorique sans résultat chiffré [23]. Ce qui se mesure, c'est la calibration : Brier a proposé en 1950, pour
+les prévisions météorologiques, de noter une prévision probabiliste par le carré de l'écart entre la probabilité annoncée et ce qui est
+arrivé [B9] ; dans un tournoi de prévision géopolitique, une formation au raisonnement probabiliste, le travail en équipe et le placement
+des meilleurs prévisionnistes dans des équipes d'élite ont amélioré, ensemble, la calibration et la résolution des prévisions [B10] ; et
+les grands modèles de langue, correctement interrogés, sont calibrés sur la
+probabilité que leur propre réponse soit vraie, mieux quand ils sont grands, moins bien sur une tâche nouvelle [B11]. La fixation est
+l'autre face : après une suite de problèmes résolus par une même méthode, les sujets de Luchins continuaient de l'appliquer là où une voie
+plus simple existait, l'effet d'Einstellung [B12] (la référence est vérifiée ; le contenu est celui des comptes rendus classiques de
+l'expérience, le texte n'a pas été relu).</p>
+<p><strong>Ce que nos cahiers montrent.</strong> Nos cahiers écrivent chaque hypothèse avant l'essai, avec une crédence, et son verdict après. Un script
+qui relit les fichiers R-NNN du journal (<code>hypotheses2.py</code>) retrouve <strong>1 110 hypothèses avec une crédence, 718 avec un verdict, et 512 qui ont les deux</strong>, dans
+106 cahiers (R-111 à R-304 ; le format varie d'un cahier à l'autre, le compte est donc une borne basse, dite comme telle). Sur ces 512 :
+40,6 % confirmées, pour une crédence moyenne de 0,461 ; <strong>un score de Brier de 0,213</strong>, contre 0,250 pour un devin qui dirait toujours
+0,5 et 0,241 pour un devin qui dirait toujours la fréquence de base. Par tranche de crédence annoncée, la part confirmée vaut 26 % pour
+0,3 à 0,4, 35 % pour 0,4 à 0,5, 47 % pour 0,5 à 0,6, 54 % pour 0,6 à 0,7, puis 88 % pour 0,7 à 0,8 et 79 % pour 0,8 à 0,9 : en gros
+calibrés ; un peu trop sûrs entre 0,3 et 0,7 (156 confirmées sur 406, soit 38,4 %, pour une crédence moyenne de 0,450) ; justes à 0,7 et
+plus (44 sur 54, soit 81,5 %, pour une crédence moyenne de 0,788 : l'écart de 2,7 points est dans le bruit de 54 hypothèses). Les
+surprises, au sens de l'équation É5 (une hypothèse à 0,7 ou
+plus réfutée, ou à 0,3 ou moins confirmée) : 27 sur 512, soit 5,3 % ; dix hypothèses sûres sont tombées (dont deux à 0,9 dans R-283),
+dix-sept improbables ont tenu (dont H1279 à 0,15 dans R-245 : une graine née de zéro a marché à 28 cm/s commandés). Et le fait qui
+compte pour la thèse de Yoan : <strong>par tranche de cent hypothèses, le score de Brier vaut 0,215, 0,207, 0,221, 0,219, 0,217</strong> (la
+sixième tranche, 12 hypothèses de R-300 à R-304, vaut 0,122 : trop petite pour compter) : la calibration ne s'améliore pas d'une
+centaine à la suivante. Notre connaissance du robot avance (la vitesse a sextuplé) ; notre connaissance de ce que nous savons, non. Un
+compte antérieur disait autre chose : le carnet du 23 novembre (16 h 05) mesurait 868 hypothèses à un Brier de 0,254, « pas mieux que
+0,5 », et le voyait « en progrès, 0,16 depuis le 21 ». Ce compte a été fait par un autre script, non retrouvé, sur un autre ensemble
+(868 hypothèses contre 512) ; le nôtre ne retrouve pas ce progrès : par date de cahier, 0,214 jusqu'au 20 novembre (223 hypothèses),
+0,217 du 24 au 30 (214), 0,202 du 1er au 4 décembre (75). Les deux comptes diffèrent par l'ensemble retenu et par la façon de dater (un
+cahier comme R-217 s'écrit sur plusieurs jours, et nos cahiers n'ont que la date de leur ouverture) ; lequel est juste n'est pas tranché
+ici, et la mesure hebdomadaire proposée au § 5.1 le tranchera. Dans les deux cas, c'est une mesure d'état sur quelques semaines, pas une
+preuve que la calibration ne peut pas s'apprendre : le tournoi de [B10] montre qu'une formation au raisonnement probabiliste et le travail
+en équipe l'améliorent ; nous n'avions, avant ce texte, ni cette formation ni cette mesure.</p>
+<p>La méditation en a donné un cas précis : quatre nuits de suite (R-276, R-280, R-293, R-303), le niveau N3 a prédit « tenue » l'hypothèse
+qui donnait le levier le moins cher, et elle est tombée ; N5 l'a nommé sans y voir de malhonnêteté (« une prédiction retournée pour avoir
+raison n'est plus une prédiction ») et en a tiré un ordre : quand la variable d'une hypothèse se calcule sur une table qui existe déjà,
+la table avant la prédiction (R-303 § 7). C'est de la métacognition au travail : une prédiction, son verdict, le biais nommé, la
+correction écrite dans la méthode.</p>
+<p><strong>Pourquoi l'humain et l'IA bloqueraient-ils au même endroit ?</strong> La recherche ne le dit pas ainsi ; elle montre, séparément, la fixation
+chez l'humain [B12], la surface prise pour la structure chez les novices [4], et la calibration imparfaite mais réelle des grands modèles
+[B11]. Notre hypothèse, écrite ici pour être contredite : <strong>le point commun est le passage de la mesure à l'affirmation, et il tient à la
+structure des coûts, non à la nature de celui qui pense : produire une affirmation coûte moins que la juger, et rien, dans un flux
+continu, n'oblige à payer le second prix.</strong> Nos preuves sont celles d'un registre, pas d'une expérience, et ce registre ne contient que
+les erreurs de l'IA : 155 erreurs inscrites en 26 jours, au 4 décembre à 12 h 22 (6,0 par jour, pour 56 commits par jour dans le dépôt),
+dont les mêmes familles reviennent : une thèse construite sur la référence
+au lieu du robot (E141), une mesure statique donnée pour une preuve dynamique (E152), des corrections de sources produites puis non
+reportées (E151), une heure écrite de tête trois fois le même jour (E19). Et 91 de ces 155 erreurs (59 %) ont été trouvées par la même
+session qui les avait faites, après coup ; 28 par un réveil de la boucle ; 13 par Yoan ; 3 par un juge isolé (E151, E152, E156), toutes
+du 4 décembre, le premier jour où il existe. Yoan, le 3 décembre à 23 h 02 : « […] Je trouve qu'on produit beaucoup plus qu'on ne prend du recul. […] » Le remède
+proposé par son harnais est structurel : un contrat écrit avant, un juge isolé qui ne reçoit que les preuves, un veto (« Juger ce qu'on
+fait », 3 décembre). Le § 5.4 écrit le test de la moitié structurelle de notre hypothèse (un juge isolé attrape-t-il ce que celui qui
+produit n'attrape pas ?) ; l'autre moitié, que l'humain bloque au même endroit, demanderait un registre des erreurs humaines que nous
+n'avons pas.</p>
+<h2 id="2-mesurer-la-dynamique-pas-létat">2. Mesurer la dynamique, pas l'état</h2>
+<p><strong>Ce que la recherche montre.</strong> La courbe d'apprentissage a des rendements décroissants : la forme précise est débattue (loi de puissance
+contre loi exponentielle de la pratique, Heathcote, Brown et Mewhort plaidant pour l'exponentielle sur des données individuelles [B1]),
+pas le fait. Sur 1,3 million d'observations d'élèves dans 27 jeux de données, la performance de départ varie beaucoup (environ 55 % à 75 %
+de bonnes réponses selon la moitié de classe) alors que la vitesse d'apprentissage est étonnamment semblable, environ 0,1 unité de
+log-odds par occasion de pratique [B2] : l'état mesure d'où l'on vient, la pente mesure ce que la méthode fait, et les deux ne se
+confondent pas (établi dans ce domaine, les tutoriels en ligne ; la transposition à un robot est notre lecture). En apprentissage
+automatique, la perte des modèles de langue suit une loi de puissance de la taille, des données et du calcul sur plus de sept ordres de
+grandeur, et l'entraînement le plus efficace s'arrête bien avant la convergence [B3] ; à budget de calcul fixé, la répartition entre
+taille et données décide du résultat, et un modèle quatre fois mieux nourri bat un modèle quatre fois plus gros au même budget [B4]. Enfin,
+la vitesse d'apprentissage est elle-même un signal qui choisit quoi pratiquer : chez les machines curieuses d'Oudeyer, qui vont là où leur
+progrès est le plus grand [6a] ; chez Graves et ses collègues, un bandit nourri par le progrès d'apprentissage choisit le programme et
+divise parfois par deux le temps pour atteindre un niveau donné [B5] ; chez l'humain, les choix de tâches libres s'ajustent le mieux par
+des modèles qui incluent le progrès d'apprentissage [B6].</p>
+<p><strong>Ce que nos données montrent.</strong> La liste des records (<code>derniers-records.json</code> du site, la liste « progression » ; le fichier porte une
+modification locale non publiée, le record de N0.8 passé à I-150309, 71,89 cm/s, le 4.12 à 03:22) compte <strong>40 records en 19,04 jours</strong>,
+du 15 novembre à 02:25 (N0.1, 10,71 cm/s) au 4 décembre à 03:22 (N0.8, 71,89) : <strong>+61,18 cm/s, soit 3,21 cm/s par jour en moyenne</strong>. La
+pente des trois derniers jours (le meilleur record de chaque jour, tous robots confondus) vaut +12,25 cm/s par jour au soir du 30
+novembre, +0,37 au soir du 27 (le palier de 32,70 à 34,19), et <strong>+0,21 au soir du 4 décembre</strong>. L'accélération (la différence de deux
+pentes à trois jours d'écart, divisée par trois jours) vaut +3,96 cm/s par jour² le 30 novembre et −3,99 le 3 décembre : nous avons
+freiné aussi fort que nous avions accéléré. Trois corps se succèdent dans cette courbe (N0.1, N0.8a, N0.8) : la pente mêle ce que
+l'apprentissage gagne et ce qu'un corps neuf apporte ; par robot, N0.1 a fait 31 records en 14,84 jours (+3,68 cm/s par jour), N0.8a 6 en
+1,88 jour (+1,95), N0.8 3 en 0,92 jour (+0,28).</p>
+<p>Rapportée à l'effort plutôt qu'au calendrier (<code>pareto.py</code>, ses fonctions relancées le 4.12 sans rien écrire dans le dépôt), la courbe
+du record contre les heures de carte depuis le premier objectif de vitesse (19.11, 18:55) va de 24,10 à 71,89 cm/s en <strong>358,8 heures de
+carte</strong> : un rendement moyen de 0,133 cm/s par heure ; le dernier cinquième de l'effort (71,8 h) a rapporté 0,64 cm/s, soit 0,009 cm/s par
+heure : <strong>le ratio 0,067 est sous le cinquième, et la règle sonne</strong> : l'objectif de la course est au fond, au sens de notre règle. Le vrai
+N0.8 seul : de 58,92 à 71,89 en 73,4 h, rendement récent 0,006 (ratio 0,035). Entre 39,7 et 109,7 heures de carte (du 21 au 25 novembre),
+la lignée avait déjà plafonné : 1,49 cm/s pour 70,0 heures, 0,021 cm/s par heure ; la règle, appliquée rétrospectivement, a sonné trois
+fois (le 21 novembre au matin ; du 21 au soir au 24 ; du 26 novembre 13:46 au 28 novembre 11:15 : la rétrospective de <code>pareto.py</code>), la
+dernière fois juste avant le saut à 48,9 (§ 3). Chaque fois, l'approche d'alors était au fond, et c'est un levier neuf, pas plus
+d'entraînement, qui a relevé la courbe ; c'est ce que la règle 5 du tableau des tâches prévoit (au fond n'est pas abandonné : un dixième
+des cartes pour un levier neuf).</p>
+<p><strong>Ce que cela change pour juger une idée.</strong> Un état (71,89 cm/s) ressemble à un succès ; la pente (+0,21 cm/s par jour, 0,009 par heure)
+dit que l'approche courante ne rapporte presque plus. Une idée se juge donc par la pente qu'elle produit par heure de carte, comparée à
+la pente courante, et non par son record comparé au record. Le § 3 en tire la règle pour l'entraînement ; le § 5.4, deux mesures
+quotidiennes.</p>
+<h2 id="3-lentraînement-une-idée-essayée-sans-entraînement-contre-un">3. L'entraînement : une idée essayée sans entraînement contre un champion entraîné</h2>
+<p>La question de Yoan : « si un robot va déjà vite, est-ce que le problème est qu'aucun test ne peut être meilleur s'il est essayé sans
+entraînement ? » Oui, si l'on compare des états : le programme a dépensé 85 milliards de pas en 19 jours (la somme des journaux de nos
+1 771 courses : 85,14 milliards de pas, 661,9 heures-course ; 501,1 heures de carte partagées depuis le 15 novembre), et le champion du
+jour, I-150309, est au bout d'une lignée de 9 générations qui a reçu 2,12 milliards de pas (<code>lignee.py</code>, de mère en mère dans la file) :
+une avance qu'aucun essai court ne rattrape. La comparaison juste est l'une de ces trois (la première est établie en apprentissage
+automatique [B3, B4] ; les deux autres sont nos propositions) :</p>
+<ol>
+<li><strong>À budget égal</strong> : la même quantité d'effort (pas, heures), deux recettes, l'état atteint. C'est la comparaison de [B4] : au même
+   calcul, répartir autrement bat un modèle plus gros.</li>
+<li><strong>Par la pente</strong> : ce que chaque recette gagne par unité d'effort, au même point de sa courbe ; une idée qui monte plus vite qu'un
+   champion qui n'avance plus mérite le budget suivant.</li>
+<li><strong>Par la génération</strong> : une reprise d'une politique déjà entraînée se juge sur fille moins mère, par heure de carte ; une reprise prouve
+   la mère, pas l'idée, sauf si l'idée change la récompense ou le corps.</li>
+</ol>
+<p><strong>Ce que nos données montrent.</strong></p>
+<ul>
+<li><strong>Depuis zéro contre la lignée.</strong> Le 28 novembre, l'idée de Yoan (payer l'avance plutôt que la tenue, la première chute libre) a été
+  essayée depuis zéro : les six graines de Z1 marchent en 20 millions de pas (5,5 minutes de carte chacune) là où le témoin et les 200
+  millions de pas de R-242 restaient immobiles (0,1 cm/s) ; Z3, la même recette avec la commande qui suit, atteint 8 dixièmes de la
+  commande en 10,8 millions de pas (la graine 150203) et 12,3 (150202), et donne en 60 millions de pas, soit 15 à 16 minutes de carte,
+  <strong>39,11 cm/s au banc de toujours</strong> (la physique fine, 36 cm/s commandés), là où le record de la lignée d'avant, 34,19 (27 cm/s
+  commandés), avait demandé dix jours (du 15 au 25 novembre) et 109,7 heures de carte depuis le début de l'objectif de vitesse ; au banc
+  haut (56 cm/s commandés), que l'ancien record n'avait jamais passé, la même recette tient 48,9 cm/s avec les 30 robots debout (R-245).
+  L'étude entière, 30 courses, a coûté 4,45 heures de carte : 25 fois moins que la lignée depuis le 19 novembre ; la course du record
+  seule, 16 minutes. L'idée n'a pas battu le champion parce qu'elle était plus entraînée ; elle l'a battu parce que le problème était dans
+  la récompense, pas dans le budget.</li>
+<li><strong>La tenue n'était pas la bonne mesure.</strong> Le témoin Z0 atteignait 8 secondes debout sur 10 entre 8,4 et 10,8 millions de pas selon la
+  graine, et n'avançait pas ; Z1 n'y arrivait qu'une graine sur six (à 18,7 millions) et marchait à 25,5 cm/s au banc ; Z2 n'y arrivait
+  jamais en 20 millions et marchait à 27,6 (R-245 § 4 ; les six journaux de chaque variante relus). La mesure dynamique qui compte, portée
+  au journal depuis (R-245 § 5), est le nombre de pas pour suivre 8 dixièmes de la commande : 10,3 à 17,2 millions selon les douze
+  journaux de Z3 (le cahier écrit 10,2 à 16,8), médiane 12,5.</li>
+<li><strong>Les reprises ne gagnent plus.</strong> À la sixième reprise de la lignée du record de N0.1, fille moins mère vaut −2,20 cm/s en médiane de
+  quatre courses (R-263) ; les six reprises de N0.8a perdent 0,63 cm/s en moyenne sur leurs mères (R-276) ; les reprises du vrai N0.8
+  avec le même levier gagnent +0,17 (H-150308, 79,1 min de carte : +0,13 cm/s par heure) puis +0,09 (I-150309, 79,3 min : +0,07 par
+  heure). Une reprise qui change la récompense, elle, peut sauter : D-150300, reprise d'une mère symétrique à 61,66 avec les leviers de
+  style, fait 71,63 en 80,2 minutes (R-292), +7,46 cm/s par heure.</li>
+<li><strong>Ce que l'intérieur d'une course dit.</strong> Dans chacune des trois reprises de 320 millions de pas (D-150300, H-150308, I-150309), le
+  retour moyen par épisode gagne 91 à 95 % de son total dans le premier quart de l'effort (80 millions de pas, 20 minutes) ; les trois
+  derniers quarts, soit une heure de carte, apportent 5,2 à 9,2 % (le retour lu à la deuxième ligne du journal, vers 1 million de pas,
+  puis à la première ligne au-delà de 80 millions, puis à la dernière ; la remontée du début est pour une part l'échauffement d'une
+  politique dégelée, pas un apprentissage neuf). Au banc, la différence entre mère et fille tient dans quelques dixièmes. La règle de R-145 va dans
+  le même sens : au vrai banc, 90 % de la réussite finale des quatre réseaux de N3 est atteinte à 10, 30, 30 et 20 millions de pas (le
+  coude), alors que la finesse (le temps du parcours, le glissement) continue de s'améliorer entre le coude et la fin : −15 % pour C (de
+  30 à 150 millions ; −48 % si l'on part du premier point mesuré, à 20 millions), −87 % pour F, −88 % pour B (R-145, recalculé) ; le
+  « juste assez », où chaque tranche de 10 millions rapporte moins de 2 %, tombe à 80 millions pour C et 180 pour F, ce dernier fragile :
+  il ne tient qu'aux deux dernières tranches d'une courbe qui s'arrête à 200 millions, avec 3 à 4 % de bruit par tranche. Le contrôle à
+  20 ou 30 millions dit si la récompense mord ; il ne juge pas la finesse, ni un geste qui vient tard (R-167 : les premiers pas entre 35 et
+  50 millions).</li>
+<li><strong>Le pas, pas le nombre de pas.</strong> Ce que le coût seul n'a pas fait en deux reprises (ramener l'excès de la commande sous 2°), un pas
+  d'apprentissage triplé au dégel l'a fait en une (I-150309 : l'excès de 2,84 à 1,55°, l'épaule qui balance de 22,0°, R-297 § 7). Les
+  reprises avancent à petits pas (1 à 3 × 10⁻⁵) : ce qui manquait n'était pas du temps de carte, c'était de la liberté de bouger.</li>
+</ul>
+<p><strong>Notre règle, proposée.</strong> Une idée neuve a droit à un essai court jugé sur sa dynamique : le nombre de pas pour suivre 8 dixièmes de la
+commande, la pente du journal à 20 et 30 millions de pas, puis le banc à budget égal avec le témoin ; une reprise se juge sur fille moins
+mère par heure, et une lignée s'arrête quand deux générations ensemble font moins de 1 cm/s (la règle 3 du tableau des tâches) ; le
+champion se juge comme l'idée, à sa pente. Et avant tout essai, la question : le problème est-il dans le budget, dans la récompense, dans
+le corps, ou dans le pas ?</p>
+<h2 id="4-les-équations-sur-les-problèmes-lapprentissage-et-lentraîn">4. Les équations : sur les problèmes, l'apprentissage et l'entraînement, pas sur les résultats</h2>
+<p>Les symboles communs. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> est la performance (pour la course : la vitesse tenue <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>v</mi><mo>&#x022C6;</mo></msup></mrow></math>, en cm/s ; pour un réseau de N3 : la part de
+parcours réussis, sans unité, ou le temps médian, en s ; pour la méditation : la durée d'un niveau, en s). <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math> est l'effort, dans l'une de
+trois unités : les pas d'apprentissage (en millions, M), les heures de carte graphique (h), les jours calendaires (j). <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math> est l'effort
+total dépensé. Les formules É1, É4 et É5 sont établies (le calcul différentiel, la loi d'Amdahl, le score de Brier) ; É2, É3, É6, É7 et
+É8 sont nos modèles ou nos règles, et le disent.</p>
+<h3 id="41-é1-la-vitesse-et-laccélération-de-lapprentissage">4.1 É1 : la vitesse et l'accélération de l'apprentissage</h3>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>e</mi></mrow></mfrac></mrow></math></div>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>a</mi><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>P</mi></mrow><mrow><mi>d</mi><msup><mi>e</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mi>a</mi></msub></mrow></math> est la vitesse d'apprentissage, en unités de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> par unité d'effort : (cm/s)/h, (cm/s)/j ou (cm/s)/M ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>a</mi></msub></mrow></math> est son
+accélération, en unités de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> par unité d'effort au carré : (cm/s)/j², par exemple. Nos données sont discrètes ; on estime</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mi>v</mi><mo>&#x0005E;</mo></mover><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>&#x00394;</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>&#x00394;</mi></mrow></mfrac></mrow></math></div>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mi>a</mi><mo>&#x0005E;</mo></mover><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mover accent="true"><mi>v</mi><mo>&#x0005E;</mo></mover><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mover accent="true"><mi>v</mi><mo>&#x0005E;</mo></mover><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>&#x00394;</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>&#x00394;</mi></mrow></mfrac></mrow></math></div>
+<p>avec <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi></mrow></math> = 3 jours et <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> le meilleur record au soir du jour <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> (tous robots confondus). Les dimensions se tiennent : cm/s
+divisés par des jours, puis encore par des jours. <strong>Application</strong> (<code>records.py</code>) : <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mi>v</mi><mo>&#x0005E;</mo></mover><mi>a</mi></msub></mrow></math> = +12,25 cm/s/j le 30 novembre, +0,21 le 4
+décembre ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mi>a</mi><mo>&#x0005E;</mo></mover><mi>a</mi></msub></mrow></math> = +3,96 cm/s/j² le 30 novembre, −3,99 le 3 décembre ; la pente moyenne des 19,04 jours, 3,21 cm/s/j. En heures de
+carte, la vitesse moyenne depuis le 19 novembre est 0,133 (cm/s)/h et la récente 0,009.</p>
+<h3 id="42-é2-le-rendement-et-la-règle-de-pareto-notre-règle-dans-pa">4.2 É2 : le rendement et la règle de Pareto (notre règle, dans <code>pareto.py</code>)</h3>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">y</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>E</mi></mrow></mfrac></mrow></math></div>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>0,8</mn><mspace width="0.167em" /><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>0,2</mn><mspace width="0.167em" /><mi>E</mi></mrow></mfrac></mrow></math></div>
+<p>et l'objectif passe au fond quand</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi></mrow></mrow></msub><mo>&#x0003C;</mo><mfrac><mrow><msub><mi>r</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">y</mi></mrow></mrow></msub></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">y</mi></mrow></mrow></msub></mrow></math> est le rendement moyen depuis le début de l'objectif, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi></mrow></mrow></msub></mrow></math> le rendement récent (le dernier cinquième de
+l'effort) ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math> en heures de carte ; les deux rendements en (cm/s)/h, de même dimension, leur rapport sans unité. <strong>Application</strong> :
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math> = 24,10, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></math> = 71,89, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math> = 358,8 h ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">y</mi></mrow></mrow></msub></mrow></math> = 0,133 ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>0,8</mn><mspace width="0.167em" /><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></math> = 71,25 (le record en vigueur à 287,0 h),
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi></mrow></mrow></msub></mrow></math> = 0,64/71,8 = 0,009 ;
+ratio 0,067 &lt; 0,2 : au fond. Pour N0.1 depuis le 19 novembre (223,7 h), le ratio vaut 0,909 : la lignée de N0.1 n'était pas au fond quand
+on l'a quittée pour N0.8a ; pour N0.8a (59,0 h), 0,422 ; pour le vrai N0.8 (73,4 h), 0,035. La règle est à nous ; le cinquième est un
+choix, pas une loi.</p>
+<h3 id="43-é3-le-progrès-dun-programme-de-recherche-notre-modèle">4.3 É3 : le progrès d'un programme de recherche (notre modèle)</h3>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mi>P</mi></mrow><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mi>D</mi><mo>&#x000B7;</mo><mi>g</mi></mrow></math></div>
+<p>quand les étapes se font l'une après l'autre,</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>D</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>T</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>T</mi><mn>3</mn></msub><mo>&#x0002B;</mo><msub><mi>T</mi><mn>4</mn></msub></mrow></mfrac></mrow></math></div>
+<p>et quand elles se recouvrent (la carte entraîne pendant qu'on pose la question suivante),</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>D</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mo>max</mo><mi>i</mi></msub><msub><mi>T</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>P</mi></mrow><mo>&#x002D9;</mo></mover></mrow></math> est le progrès par jour, en unités de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> par jour ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> le nombre de cycles « poser, construire, entraîner, juger » par jour,
+en j⁻¹ ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math> le gain par cycle, en unités de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mn>1</mn></msub></mrow></math> à <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mn>4</mn></msub></mrow></math> les durées des quatre étapes d'un cycle, en jours. Deux leviers, donc :
+lever un goulot de temps (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math>) ou poser une meilleure question (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math>). <strong>Application</strong>, en prenant pour cycle une étude (un levier, deux
+graines) et pour <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> le balancement de l'épaule droite, en degrés : le 3 décembre, quatre leviers de récompense en sept courses (14,9 h de
+carte) : <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> = 4/14,9 h, soit 6,4 cycles par jour de carte, et <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math> = 0° ; puis, après une mesure d'environ une minute, quatre cycles en
+huit courses (13,6 h) : <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> = 7,1 cycles par jour de carte, et l'épaule passe de 0,6 à 22,0° en trois d'entre eux (la quatrième reprise,
+J, n'ajoute rien, R-297 § 8), soit <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math> = 5,4° par cycle et <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>P</mi></mrow><mo>&#x002D9;</mo></mover></mrow></math> ≈ 38° par jour de carte, contre zéro : à <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> presque égal, c'est
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math> qui a changé. La vitesse, elle, n'a gagné que +0,26 cm/s de D-150300 à I-150309 : le gain est dans le style. À l'inverse, la deuxième
+carte graphique (le 28.11 : 6,7 milliards de pas dans la journée contre 4,9 la veille, selon le registre des goulots ; par la date de fin
+des journaux, 8,17 contre 4,85) a augmenté <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> sans changer <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math> : « elle a raccourci le temps entre une idée et sa preuve ».</p>
+<h3 id="44-é4-la-borne-du-goulot-la-loi-damdahl-b8">4.4 É4 : la borne du goulot (la loi d'Amdahl [B8])</h3>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>p</mi><mo>&#x0002F;</mo><mi>f</mi></mrow></mfrac></mrow></math></div>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x02264;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> est le gain de vitesse total (sans unité) quand une part <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> du temps (sans unité, de 0 à 1) est accélérée d'un facteur <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> (sans
+unité). <strong>Application</strong> : le N3 du 3 décembre durait 28 min 30 s dont 940 s d'attente, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> = 940/1 710 = 0,55 ; la borne vaut
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>0,55</mn><mo stretchy="false">&#x00029;</mo></mrow></math> = 2,2 ; le gain mesuré la nuit suivante, 28 min 30 s sur 16 min 51 s = 1,69, est sous la borne, comme il se doit ; l'écart
+dit ce que les 95 s d'attente restantes et le reste du travail coûtent encore. Pour la carte graphique : la course ne tient qu'un cœur
+à 90-99 % et la carte à 100 W sur 250 ; tant qu'on ne mesure pas <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> (la part du temps où la carte attend le processeur), on ne sait pas
+ce que vaut d'enregistrer les paies en graphe CUDA ; c'est l'étude en file.</p>
+<h3 id="45-é5-la-surprise-dune-hypothèse-et-la-calibration-le-score-">4.5 É5 : la surprise d'une hypothèse et la calibration (le score de Brier [B9])</h3>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mi>k</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>k</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>B</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>s</mi><mi>k</mi></msub></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>k</mi></msub></mrow></math> est la crédence écrite avant l'essai (de 0 à 1), <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>k</mi></msub></mrow></math> le verdict (1 confirmée, 0 réfutée), <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>k</mi></msub></mrow></math> la surprise de l'hypothèse <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math>
+(de 0 à 1), <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> le score de Brier (de 0, parfait, à 1), sans unité. Un devin qui dit toujours 0,5 a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> = 0,25. <strong>Application</strong>
+(<code>hypotheses2.py</code>) : <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> = 512, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> = 0,213 ; crédence moyenne 0,461, part confirmée 0,406, d'où le Brier de la fréquence de base
+0,406 × 0,594 = 0,241 ; par tranche de cent hypothèses, 0,215, 0,207, 0,221, 0,219, 0,217. <strong>Le registre des surprises</strong>, proposé par « Poser
+la bonne question » (une hypothèse à 0,7 ou plus et réfutée), devient : <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>k</mi></msub><mo>&#x02265;</mo><mn>0,49</mn></mrow></math>, ce qui attrape aussi l'improbable qui tient ;
+27 des 512 hypothèses y entrent. La surprise du jour est <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>max</mo><mi>k</mi></msub><msub><mi>s</mi><mi>k</mi></msub></mrow></math> sur les hypothèses jugées dans la journée : c'est la question que
+la méditation prend en premier (§ 5.1).</p>
+<h3 id="46-é6-la-valeur-dune-question-notre-modèle">4.6 É6 : la valeur d'une question (notre modèle)</h3>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x1D53C;</mi><mo stretchy="false">[</mo><mi>&#x00394;</mi><mi>P</mi><mo>&#x02223;</mo><mi>q</mi><mo stretchy="false">]</mo></mrow><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow></math> est la valeur de la question <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math>, en unités de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> par heure de carte, (cm/s)/h ou degrés/h ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x1D53C;</mi><mo stretchy="false">[</mo><mi>&#x00394;</mi><mi>P</mi><mo>&#x02223;</mo><mi>q</mi><mo stretchy="false">]</mo></mrow></math> le
+gain de performance attendu si l'on répond à <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math> et qu'on agit sur la réponse ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow></math> le coût de répondre, mesure et essais compris, en
+heures. Une question de mécanisme a un petit <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> et un grand gain attendu parce qu'elle désigne le levier ; une question de levier porte
+tout le coût de l'essai et, si le mécanisme est ailleurs, un gain nul. <strong>Application</strong>, en degrés de balancement de l'épaule : la question
+« quelle récompense ? », <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> = 14,9 h, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>P</mi></mrow></math> = 0°, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math> = 0 ; la question « pourquoi ne bouge-t-elle pas ? », <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> ≈ 1 min + 13,6 h,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>P</mi></mrow></math> = 22,0° − 0,6° = 21,4°, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math> ≈ 1,6 °/h. En cm/s : la question de Yoan du 28 novembre (« […] C'est l'apprentissage qui est
+récompensé, pas tenir debout qu'on récompense. »), coûtée aux heures de carte de la file (18 courses de 20 millions de pas puis 12 de 60
+millions : 4,45 heures de carte en tout pour les 30 courses, <code>complements.py</code>), a donné +4,92 cm/s au même banc (34,19 à 39,11), soit
+1,1 (cm/s)/h ; la lignée d'avant rapportait 0,021 (cm/s)/h sur son palier, cinquante fois moins ; et au banc haut, que l'ancien record
+n'atteignait pas, la même étude tient 48,9. Les crédences de É5 donnent
+l'espérance : la question dont on ne sait pas la réponse (crédence vers 0,5) vaut plus que celle dont on est sûr, si leurs gains
+possibles sont pareils ; c'est la curiosité de Loewenstein, l'écart entre ce qu'on sait et ce qu'on voudrait savoir [5], et sa mesure
+chez Kang et ses collègues, la curiosité maximale à confiance intermédiaire [A2].</p>
+<h3 id="47-é7-le-coude-le-juste-assez-et-le-moment-de-reposer-le-pro">4.7 É7 : le coude, le juste assez, et le moment de reposer le problème (notre règle)</h3>
+<p>Le coude <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mrow><mn>90</mn></mrow></msub></mrow></math> est le plus petit effort <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math> où la performance atteint 90 % de sa valeur finale :</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>0,9</mn><mspace width="0.167em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>Le gain d'une tranche de 10 millions de pas, pour une mesure qui doit baisser (un temps de parcours, un glissement) :</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo>&#x0002B;</mo><mn>10</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<p>(pour une mesure qui doit monter, le signe s'inverse). Le « juste assez » <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mrow><mrow><mi mathvariant="normal">j</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></math> est le plus petit effort à partir duquel
+toute tranche de 10 millions rapporte moins de 2 %, c'est-à-dire que pour tout <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mi>&#x02032;</mi></msup><mo>&#x02265;</mo><msub><mi>e</mi><mrow><mrow><mi mathvariant="normal">j</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></math> :</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003C;</mo><mn>2</mn><mspace width="0.167em" /><mi>&#x00025;</mi></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math> en millions de pas ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> dans son unité (des secondes, ou sans unité) ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math> et le seuil sans unité. <strong>Application</strong> (R-145, recalculé
+depuis <code>n3-r145-courbes.json</code>) : <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mrow><mn>90</mn></mrow></msub></mrow></math> de la réussite vaut 10, 30, 30 et 20 M pour B, C, E et F ; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mrow><mrow><mi mathvariant="normal">j</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></math> du temps de
+parcours vaut 80 M pour C et 180 M pour F ; le 180 M de F ne tient qu'aux deux dernières tranches d'une courbe qui s'arrête à 200 M, avec
+3 à 4 % de bruit par tranche (sa tranche de 190 à 200 remonte de 2,9 %) : fragile ; B, trop bruité, n'en a pas. Le modèle le plus simple
+d'une telle courbe, la loi exponentielle de la pratique [B1],</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>P</mi><mo>&#x0221E;</mo></msub><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mo>&#x0221E;</mo></msub><mo>&#x02212;</mo><msub><mi>P</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>e</mi><mo>&#x0002F;</mo><mi>&#x003C4;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>P</mi><mo>&#x0221E;</mo></msub><mo>&#x02212;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>&#x003C4;</mi></mrow></mfrac></mrow></math></div>
+<p>où <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></math> est la performance au départ (à effort nul), <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mo>&#x0221E;</mo></msub></mrow></math> celle vers laquelle la courbe tend si l'effort devenait infini
+(l'asymptote) et <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math> la constante de temps (en millions de pas), dit que la vitesse d'apprentissage est proportionnelle à ce qui reste
+à gagner. Sur nos courbes, ce modèle ne tient qu'à moitié (<code>complements.py</code> : moindres carrés sur le logarithme de l'écart à
+l'asymptote) : <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math> dépend de l'asymptote qu'on lui donne (pour F, 34,1 ; 38,3 ; 45,2 ou 59,1 millions de pas selon qu'on prend 0,99 ;
+0,98 ; 0,95 ou 0,90 fois le dernier temps mesuré ; pour C, de 34,5 à 79,0), et il rate le début de la courbe : à 20 millions de pas, il
+prédit 20 à 23 s pour F là où le journal mesure 80,9. Ce que les données tiennent sans modèle, c'est la pente mesurée : pour F, −4,9 s par
+million de pas entre 20 et 30 millions, −0,04 entre 50 et 100, −0,004 entre 100 et 200 : une vitesse d'apprentissage environ cent fois,
+puis mille fois plus faible qu'au départ. Quand <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mi>a</mi></msub></mrow></math> tombe sous ce que coûte l'effort, la règle dit de ne plus entraîner cette recette ;
+c'est le moment de reposer le problème (É6), pas de l'abandonner.</p>
+<h3 id="48-é8-la-comparaison-juste-de-deux-idées-notre-règle-daprès-">4.8 É8 : la comparaison juste de deux idées (notre règle, d'après [B4])</h3>
+<p>À budget égal :</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mspace width="1em" /><mtext>contre</mtext><mspace width="1em" /><msub><mi>P</mi><mi>B</mi></msub><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>Par la pente, entre deux points <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mn>1</mn></msub></mrow></math> et <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mn>2</mn></msub></mrow></math> de la courbe de chaque idée :</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>v</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>A</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>P</mi><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>P</mi><mi>A</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>e</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>e</mi><mn>1</mn></msub></mrow></mfrac></mrow></math></div>
+<p>contre <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>v</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>B</mi></msub></mrow></math>, calculée de même. Par la génération, pour une reprise :</p>
+<div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>g</mi><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi>&#x00066;</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>P</mi><mrow><mi>&#x0006D;</mi></mrow></msub></mrow><mrow><msub><mi>E</mi><mrow><mi>&#x00066;</mi></mrow></msub></mrow></mfrac></mrow></math></div>
+<p>où <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mrow><mi>&#x00066;</mi></mrow></msub></mrow></math> est la performance de la fille, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mrow><mi>&#x0006D;</mi></mrow></msub></mrow></math> celle de sa mère, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mrow><mi>&#x00066;</mi></mrow></msub></mrow></math> l'effort de la reprise ; tout en
+unités de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math>, ou de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> par heure. <strong>Application</strong> : à budget égal de 60 millions de pas depuis zéro, la recette Z3 donne 39,11 cm/s au
+banc de toujours (et 48,9 au banc haut), alors que les pilotes de R-242, nés de zéro avec l'ancienne récompense et le même budget,
+restaient immobiles, et que 200 millions n'y changeaient rien (R-242 § 8) ; par la génération, H-150308 vaut +0,13 (cm/s)/h et I-150309
++0,07, D-150300 +7,46 : les deux premières sont des reprises de la même idée, la troisième une reprise qui change la récompense. La comparaison des états (71,89 contre 48,9) dirait que la lignée est 47 % meilleure ; la comparaison des pentes dit qu'elle
+n'avance plus et que la recette née de zéro avançait à 3 cm/s par minute de carte, en moyenne sur ses 16 minutes.</p>
+<h2 id="5-ce-que-cela-change-concrètement">5. Ce que cela change, concrètement</h2>
+<h3 id="51-la-méditation">5.1 La méditation</h3>
+<ol>
+<li><strong>Chaque nuit, N5 calcule et écrit trois nombres</strong> : l'accélération du progrès de chaque objectif ouvert (É1, en (cm/s)/j² pour la
+   course, en points par jour² pour un objectif en pourcentage), le rendement récent contre le rendement moyen (É2, déjà dans
+   <code>pareto.py</code>), et la surprise du jour (É5, la plus grande <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>k</mi></msub></mrow></math> des hypothèses jugées dans la journée, avec sa cause quand on la
+   connaît). La question 4 de Yoan dans la mission de la méditation (« où le temps, les jetons et les heures de carte se sont-ils
+   perdus ? ») reçoit ainsi une réponse chiffrée chaque nuit, pas seulement quand une panne la force.</li>
+<li><strong>La table avant la prédiction</strong> (R-303 § 7) : quand une hypothèse se calcule sur une table qui existe, N4 la calcule la veille ;
+   sinon la crédence est « à calculer », pas un nombre.</li>
+<li><strong>Le score de Brier par semaine</strong>, affiché à la méditation, pour que la calibration devienne une chose qu'on mesure et non une chose
+   qu'on suppose ; [B10] a montré qu'une formation au raisonnement probabiliste l'améliore chez des prévisionnistes : la nôtre sera cette
+   mesure, relue chaque semaine.</li>
+</ol>
+<h3 id="52-les-études">5.2 Les études</h3>
+<ol>
+<li><strong>Le cahier note le budget et la pente, pas seulement la v★</strong> : à l'ouverture, le budget prévu (pas, heures) et la pente attendue ; au
+   verdict, le gain par heure de carte (É8) et, pour une reprise, fille moins mère par heure.</li>
+<li><strong>Le mécanisme avant le levier</strong> (RECETTE-ETUDE, étape 2) : une mesure d'une minute avant toute course ; la valeur d'une question (É6)
+   se juge d'abord à son coût.</li>
+<li><strong>Le juste assez</strong> (É7) : le contrôle à 20 ou 30 millions de pas pour la récompense qui mord, 80 millions pour la finesse, au-delà
+   seulement pour un record ou un geste qui vient tard (R-145, R-167).</li>
+</ol>
+<h3 id="53-juger-une-idée-neuve">5.3 Juger une idée neuve</h3>
+<p>Un essai court, à budget égal avec un témoin, jugé sur la dynamique (le nombre de pas pour suivre 8 dixièmes de la commande ; la pente du
+journal à 20 et 30 millions) ; puis le banc. Une idée qui bat le témoin à budget égal a droit à la génération suivante ; une lignée qui ne
+fait plus 1 cm/s en deux générations passe au fond ; au fond n'est pas abandonné : un dixième des cartes reste aux leviers neufs (la
+règle 5 du tableau des tâches), parce que c'est de là que sont venus les sauts de notre courbe (le 28 novembre : la règle sonnait
+depuis deux jours quand l'idée de Yoan a relevé le record de 34,19 à 39,11 au même banc, puis 48,9 au banc haut).</p>
+<h3 id="54-deux-mesures-nouvelles-à-tenir-chaque-jour">5.4 Deux mesures nouvelles, à tenir chaque jour</h3>
+<ol>
+<li><strong>L'accélération du progrès</strong>, par objectif : <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mi>a</mi><mo>&#x0005E;</mo></mover><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> de É1, avec <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi></mrow></math> = 3 jours et <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> le meilleur record du jour,
+   calculée par <code>records.py</code> depuis <code>derniers-records.json</code> (le script lit la liste « progression », prend le meilleur de chaque jour,
+   fait la série du record courant, puis les deux différences). Aujourd'hui : −1,42 cm/s/j² (la pente est passée de +4,47 le 1er décembre à
+   +0,21). Le signe suffit à la méditation : positif, l'approche accélère ; négatif trois jours de suite, on repose le problème (É6) avant
+   d'ajouter des heures de carte.</li>
+<li><strong>Le rendement du juge</strong> : la part des erreurs du registre trouvées <strong>avant</strong> la sortie (par un juge isolé, une fumée, un garde) sur
+   toutes les erreurs inscrites dans la journée, calculée par <code>erreurs.py</code> depuis la colonne « Trouvée par » du registre. Avant le 4
+   décembre : 0 sur 148 par un juge ; le 4 décembre, à 12 h 22 : 3 sur 7 (E151, E152, E156 ; E154, un contrat écrit après la page, a été
+   notée par l'exécutant lui-même). C'est le test de la moitié structurelle de l'hypothèse du § 1.3 : si cette part monte et reste haute
+   une semaine, ce qui manquait était bien la structure, et le harnais la donne ; si elle retombe, le juge n'a vu que ce que nous aurions
+   vu nous-mêmes avec une heure de plus. L'autre moitié (l'humain bloque au même endroit) reste sans test tant qu'il n'existe pas de
+   registre des erreurs humaines.</li>
+</ol>
+<p>La troisième, déjà en place, reste : le rendement récent de <code>pareto.py</code>, lu chaque matin (É2).</p>
+<h2 id="6-les-limites-et-ce-qui-na-pas-été-vérifié">6. Les limites, et ce qui n'a pas été vérifié</h2>
+<ul>
+<li>Le compte des hypothèses (512) est une borne basse : les formats des cahiers varient, le script n'attrape que les lignes où une
+  hypothèse porte sa crédence ou son verdict seule ; le compte antérieur du carnet (23 novembre : 868 hypothèses, Brier 0,254, « en
+  progrès ») vient d'un autre script, non retrouvé, et d'un autre ensemble ; les deux ne sont pas rapprochés (§ 1.3). La conclusion « la
+  calibration ne s'améliore pas » porte sur cinq tranches de cent hypothèses de trois semaines ; elle est un état, pas une loi.</li>
+<li>Les comptes du registre des erreurs (155), des commits (1 455) et des goulots sont ceux du 4 décembre 2026 à 12 h 22 ; ils bougent
+  chaque jour.</li>
+<li>La courbe des records mêle trois corps ; une pente par robot est donnée, mais le corps neuf et l'apprentissage ne sont pas séparés.</li>
+<li>Les heures de carte viennent de la file (début, fin, carte ; partagées entre courses simultanées) ; la somme des minutes des journaux
+  (661,9 h) compte deux fois les courses qui tournaient ensemble ; les deux chiffres sont donnés avec leur définition.</li>
+<li>Le gain de la méditation (1,69 fois) est mesuré sur une nuit, où tout le monde a moins payé (R-303 § 7) ; la part du levier n'est pas
+  séparée de la part de la nuit.</li>
+<li>Les sources neuves ont été vérifiées dans les registres bibliographiques (Crossref, arXiv, PMLR, Open Library) et sur leurs résumés,
+  pas relues en entier ; le livre de Goldratt n'a été vérifié que par le catalogue (éditions depuis 1986 recensées ; la première édition
+  de 1984 n'a pas été confirmée) ; le chapitre de Newell et Rosenbloom (1981) sur la loi de puissance n'a pas été vérifié (les sources
+  divergent sur ses pages) et n'est cité qu'à travers [B1] ; la phrase de Luchins est celle des comptes rendus classiques.</li>
+<li>Les deux mesures quotidiennes du § 5.4 n'ont pas encore tourné un jour ; les scripts qui les calculent sont ceux de ce dossier.</li>
+</ul>
+<h2 id="les-sources-citées">Les sources citées</h2>
+<p>L'état de chaque source : <em>vérifié</em> (la référence et son résumé relus à la source ou dans un registre bibliographique), <em>contesté</em> (une
+réplication ratée, une méta-analyse contraire ou une portée plus étroite que ce qu'on en dit), <em>non vérifié</em>. Les sources [1] à [A5]
+viennent de « Poser la bonne question » avec leur état et leurs corrections ; les sources [B1] à [B12] sont neuves, vérifiées le 4.12.2026
+par Claude (ce qui a été vérifié est dit dans <code>INTELLIGENCE-DU-PROGRES-sources.json</code>).</p>
+<ul>
+<li><strong>[1]</strong> Hamming, R. W. (1986). You and Your Research. Conférence au Bell Communications Research Colloquium Seminar, Morristown (New Jersey), 7 mars 1986 ; transcription de J. F. Kaiser (texte de conférence, pas un article de revue). « If you do not work on an important problem, it's unlikely you'll do important work » ; et un problème n'est important que si l'on a une attaque raisonnable. <em>Vérifié</em> (le témoignage d'un seul chercheur). https://www.cs.virginia.edu/~robins/YouAndYourResearch.html</li>
+<li><strong>[2]</strong> Pólya, G. (1945). How to Solve It: A New Aspect of Mathematical Method. Princeton University Press (réimpression 2014, ISBN 978-0-691-16407-6). Quatre phases (comprendre, concevoir un plan, l'exécuter, revenir en arrière) et des questions-guides. <em>Vérifié</em> (un manuel de méthode, pas un résultat expérimental). https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it</li>
+<li><strong>[3]</strong> Csikszentmihalyi, M., &amp; Getzels, J. W. (1971). Discovery-oriented behavior and the originality of creative products: A study with artists. Journal of Personality and Social Psychology, 19(1), 47–52 ; et Getzels &amp; Csikszentmihalyi (1976), The Creative Vision, Wiley. Chez 31 étudiants avancés en art, la conduite exploratoire au moment de formuler le problème était liée à l'originalité des dessins, pas à leur qualité technique. <em>Vérifié</em> (petit échantillon, aucune réplication directe ; ne pas citer de durée de suivi). https://doi.org/10.1037/h0031106</li>
+<li><strong>[4]</strong> Chi, M. T. H., Feltovich, P. J., &amp; Glaser, R. (1981). Categorization and representation of physics problems by experts and novices. Cognitive Science, 5(2), 121–152. Les experts regroupent les problèmes par leurs principes, les novices par leurs traits de surface : une tendance observée sur de très petits groupes (huit et huit), plus floue dans des échantillons plus grands. <em>Vérifié</em>. https://doi.org/10.1207/s15516709cog0502_2</li>
+<li><strong>[5]</strong> Loewenstein, G. (1994). The psychology of curiosity: A review and reinterpretation. Psychological Bulletin, 116(1), 75–98. La curiosité comme écart perçu entre ce qu'on sait et ce qu'on voudrait savoir. <em>Vérifié</em> (une revue théorique). https://doi.org/10.1037/0033-2909.116.1.75</li>
+<li><strong>[6a]</strong> Oudeyer, P.-Y., Kaplan, F., &amp; Hafner, V. V. (2007). Intrinsic motivation systems for autonomous mental development. IEEE Transactions on Evolutionary Computation, 11(2), 265–286. Un robot poussé vers les situations où son progrès d'apprentissage est le plus grand passe du facile au difficile. <em>Vérifié</em> (résultats chez des machines). https://doi.org/10.1109/TEVC.2006.890271</li>
+<li><strong>[23]</strong> Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive–developmental inquiry. American Psychologist, 34(10), 906–911. Le modèle à quatre composantes de la surveillance cognitive. <em>Vérifié</em> (un article théorique, sans résultat expérimental à citer). https://doi.org/10.1037/0003-066X.34.10.906</li>
+<li><strong>[26a]</strong> Graesser, A. C., &amp; Person, N. K. (1994). Question asking during tutoring. American Educational Research Journal, 31(1), 104–137. La qualité des questions des élèves, non leur fréquence, est liée à la réussite (une corrélation ; la définition exacte des questions profondes n'a pas été vérifiée). <em>Vérifié</em>. https://doi.org/10.3102/00028312031001104</li>
+<li><strong>[29]</strong> Alon, U. (2009). How to choose a good scientific problem. Molecular Cell, 35(6), 726–728. Un essai d'opinion : situer les projets sur un graphique faisabilité-intérêt avant de s'engager. <em>Vérifié</em> (pas une étude). https://doi.org/10.1016/j.molcel.2009.09.013</li>
+<li><strong>[A2]</strong> Kang, M. J., et al. (2009). The wick in the candle of learning: Epistemic curiosity activates reward circuitry and enhances memory. Psychological Science, 20(8), 963–973. La curiosité est maximale à confiance intermédiaire et prédit la mémoire des réponses surprenantes (19 participants en IRMf ; le U inversé vient d'un résumé secondaire). <em>Vérifié</em>. https://doi.org/10.1111/j.1467-9280.2009.02402.x</li>
+<li><strong>[B1]</strong> Heathcote, A., Brown, S., &amp; Mewhort, D. J. K. (2000). The power law repealed: The case for an exponential law of practice. Psychonomic Bulletin &amp; Review, 7(2), 185–207. Les auteurs soutiennent que les courbes de pratique individuelles suivent une exponentielle plutôt que la loi de puissance de Newell et Rosenbloom (1981). <em>Vérifié</em> (la référence seulement ; le résumé n'a pas été relu ; la forme de la loi reste débattue ; le chapitre de 1981 n'a pas été vérifié). https://doi.org/10.3758/BF03212979</li>
+<li><strong>[B2]</strong> Koedinger, K. R., Carvalho, P. F., Liu, R., &amp; McLaughlin, E. A. (2023). An astonishing regularity in student learning rate. Proceedings of the National Academy of Sciences, 120(13), e2221311120. Sur environ 1,3 million d'observations dans 27 jeux de données, la performance initiale varie (environ 55 à 75 %) alors que la vitesse d'apprentissage est très semblable (environ 0,1 log-odds, soit 2,5 points, par occasion de pratique). <em>Vérifié</em> (la référence et le résumé). https://doi.org/10.1073/pnas.2221311120</li>
+<li><strong>[B3]</strong> Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., &amp; Amodei, D. (2020). Scaling laws for neural language models. arXiv:2001.08361. La perte suit une loi de puissance de la taille, des données et du calcul sur plus de sept ordres de grandeur ; l'entraînement le plus efficace en calcul s'arrête bien avant la convergence. <em>Vérifié</em> (le résumé arXiv ; un prépublié, pas une revue à comité). https://arxiv.org/abs/2001.08361</li>
+<li><strong>[B4]</strong> Hoffmann, J., Borgeaud, S., Mensch, A., et al. (2022). Training compute-optimal large language models. arXiv:2203.15556 (22 auteurs). Plus de 400 modèles : à budget de calcul fixé, la taille et les données doivent croître ensemble ; Chinchilla (70 milliards de paramètres, quatre fois plus de données) bat Gopher (280 milliards) au même calcul. <em>Vérifié</em> (le résumé arXiv). https://arxiv.org/abs/2203.15556</li>
+<li><strong>[B5]</strong> Graves, A., Bellemare, M. G., Menick, J., Munos, R., &amp; Kavukcuoglu, K. (2017). Automated curriculum learning for neural networks. Proceedings of the 34th International Conference on Machine Learning, PMLR 70, 1311–1320. Un bandit nourri par le progrès d'apprentissage (le gain de prédiction, la croissance de complexité) choisit le programme et peut diviser par environ deux le temps pour atteindre un niveau donné. <em>Vérifié</em> (la page et le résumé). https://proceedings.mlr.press/v70/graves17a.html</li>
+<li><strong>[B6]</strong> Ten, A., Kaushik, P., Oudeyer, P.-Y., &amp; Gottlieb, J. (2021). Humans monitor learning progress in curiosity-driven exploration. Nature Communications, 12, 5972. Libres de choisir entre plusieurs tâches, les participants évitent les trop faciles et leurs choix s'ajustent le mieux par des modèles qui incluent le progrès d'apprentissage. <em>Vérifié</em> (la référence et le résumé). https://doi.org/10.1038/s41467-021-26196-w</li>
+<li><strong>[B7]</strong> Goldratt, E. M., &amp; Cox, J. The Goal: A Process of Ongoing Improvement. North River Press (éditions revues ; Open Library recense des éditions depuis 1986). Un roman d'entreprise qui expose la théorie des contraintes : le débit d'une chaîne est celui de son goulot. <em>Vérifié en partie</em> (le catalogue seulement ; la première édition de 1984 et le texte n'ont pas été vérifiés). https://openlibrary.org/search?title=the+goal&amp;author=goldratt</li>
+<li><strong>[B8]</strong> Amdahl, G. M. (1967). Validity of the single processor approach to achieving large scale computing capabilities. AFIPS Spring Joint Computer Conference, 483–485. La borne du gain quand une part seulement d'un calcul est accélérée (la formule est la lecture usuelle de l'article, pas une citation). <em>Vérifié</em> (la référence ; Crossref ne donne que la première page ; le texte non relu). https://doi.org/10.1145/1465482.1465560</li>
+<li><strong>[B9]</strong> Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. Monthly Weather Review, 78(1), 1–3. Le score qui note une prévision probabiliste par le carré de l'écart entre la probabilité annoncée et l'événement. <em>Vérifié</em> (la référence). https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2</li>
+<li><strong>[B10]</strong> Mellers, B., Ungar, L., Baron, J., et al. (2014). Psychological strategies for winning a geopolitical forecasting tournament. Psychological Science, 25(5), 1106–1115. Trois interventions ont amélioré, ensemble, la calibration et la résolution des prévisions : une formation au raisonnement probabiliste (corriger les biais, raisonner par classes de référence), le travail en équipe (partager l'information et les raisons), et le « tracking », c'est-à-dire le placement des meilleurs prévisionnistes de la première année (les 2 % du haut) dans des équipes d'élite ; le résumé ne sépare pas l'effet de chacune. <em>Vérifié</em> (la référence et le résumé). https://doi.org/10.1177/0956797614524255</li>
+<li><strong>[B11]</strong> Kadavath, S., Conerly, T., Askell, A., et al. (2022). Language models (mostly) know what they know. arXiv:2207.05221 (36 auteurs). Les grands modèles de langue sont calibrés sur les questions à choix et sur la probabilité que leur propre réponse soit vraie ; la calibration est plus faible sur une tâche nouvelle. <em>Vérifié</em> (le résumé arXiv ; un prépublié). https://arxiv.org/abs/2207.05221</li>
+<li><strong>[B12]</strong> Luchins, A. S. (1942). Mechanization in problem solving: The effect of Einstellung. Psychological Monographs, 54(6), i–95. L'effet d'Einstellung : une méthode qui a réussi continue d'être appliquée là où une voie plus simple existe. <em>Vérifié</em> (la référence ; le contenu d'après les comptes rendus classiques, le texte n'a pas été relu). https://doi.org/10.1037/h0093502</li>
+</ul>
