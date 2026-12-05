@@ -1,10 +1,14 @@
 ---
 /**
  * « Le bras » (le catalogue du bras du 2.12.2026 la prévoyait : « la page Bras du site, avec ses versions et ce catalogue »). Le bras de
- * départ, B0 (le SO-ARM100 ouvert de LeRobot, simulé dans MuJoCo), ses versions, et ce qu'il a appris le 2.12.2026, exercice par exercice,
- * échecs compris. Les faits : les verdicts des cahiers R-282 (atteindre), R-285 (suivre), R-287 (tenir), R-288 (tracer) et R-289 (le bras
- * compilé), relus aux bancs de 30 essais (navitek-sim/resultats/rl-gpu/B0-*), et le catalogue (navitek-recherche/CATALOGUE-BRAS.md). Les
- * films : le rendu du studio, ré-encodés pour le web (public/bras/). Le catalogue complet des exercices n'est pas ici : /exercices/#bras,
+ * départ, B0 (le SO-ARM100 ouvert de LeRobot, simulé dans MuJoCo), ses versions, et ce qu'il a appris les 2 et 3.12.2026, exercice par
+ * exercice, échecs compris. Les faits : les verdicts des cahiers R-282 (atteindre), R-285 (suivre), R-287 puis R-300 (tenir : raté le 2.12,
+ * appris le 3.12 en corrections autour de la référence), R-288 (tracer) et R-289 (le bras compilé), relus aux bancs de 30 essais
+ * (navitek-sim/resultats/rl-gpu/B0-*), et le catalogue (navitek-recherche/CATALOGUE-BRAS.md). Les films : le rendu du studio, le meilleur
+ * des 30 essais depuis le 5.12.2026 (bras_film_studio.py --meilleur ; Yoan : « on peut montrer les meilleures » ; les films du pire restent
+ * dans public/bras/, plus montrés) ; pour « tenir », l'essai où la poussée écarte le plus la pince (l'essai 26, le bras appris de R-300 et
+ * les servos seuls sous la même poussée : c'est lui qui montre le geste), ré-encodés pour le web (public/bras/). Le catalogue complet des
+ * exercices n'est pas ici : /exercices/#bras,
  * dérivé du catalogue par exporter_catalogues_web.py. La lecture à voix haute : public/bras-lecture.mp3 (loops/outils/voix/lecture_haute.py).
  */
 import Base from '../layouts/Base.astro';
@@ -66,7 +70,7 @@ const exercices = [
 			'Sa limite : depuis des départs tirés au hasard, et non la pose de repos qu’il connaît, il en réussit 23 sur 30. Nous avions prédit au moins 24. Sa répétition en réussit 29, comme la référence seule : le départ qui leur échappe est un point d’où le calcul de cinématique inverse lui-même finit à 2,9 cm.',
 		],
 		films: [
-			{ src: 'atteindre-pire', titre: 'Le pire des 30 essais', texte: 'La répétition à une autre graine, essai 20 : la pince finit à 0,32 cm de la cible ; le meilleur essai : 0,05 cm. Deux secondes de simulation.' },
+			{ src: 'atteindre-meilleur', titre: 'Le meilleur des 30 essais', texte: 'La répétition à une autre graine, essai 24 : la pince finit à 0,05 cm de la cible ; le pire essai : 0,32 cm. Deux secondes de simulation.' },
 		],
 	},
 	{
@@ -87,29 +91,30 @@ const exercices = [
 			'Mais l’exercice d’avant avait déjà presque tout fait : la politique d’« atteindre », sans rien apprendre de plus, réussissait déjà 30 sur 30, à 0,62 cm. L’apprentissage l’a affinée, il ne l’a pas inventée. Notre hypothèse de départ pour cet affinage : un servo de position suit sa consigne avec un retard de l’ordre de 0,1 seconde, que la politique peut compenser en avançant la consigne.',
 		],
 		films: [
-			{ src: 'suivre-pire', titre: 'Le pire des 30 essais', texte: 'La cible parcourt sa forme en 5 secondes ; au pire des 30 essais, l’écart moyen de la pince est de 0,35 cm.' },
+			{ src: 'suivre-meilleur', titre: 'Le meilleur des 30 essais', texte: 'La cible parcourt un huit ; de 1,5 à 5 secondes, l’écart moyen de la pince est de 0,15 cm. Au pire des 30 essais, sur un cercle : 0,35 cm.' },
 		],
 	},
 	{
 		n: 3,
 		nom: 'Tenir une pose malgré une poussée',
-		etat: 'pas encore appris',
-		cls: 'non',
+		etat: 'appris le 3 décembre',
+		cls: 'ok',
 		cahier: 'R-287',
+		suite: 'R-300',
 		regle: 'Réussi : après une poussée de 20 à 50 newtons pendant 0,1 à 0,25 seconde (sur l’avant-bras, le poignet ou la mâchoire), la pince revient à moins de 1 cm de sa pose en moins d’une seconde.',
 		chiffres: [
-			['12 sur 30', 'la politique apprise (60 millions de pas)'],
-			['2 sur 30', 'sa reprise, avec une paie corrigée'],
-			['30 sur 30', 'les servos seuls, sans aucune politique'],
-			['0,33 s', 'retour médian des servos seuls ; la politique : 1,48 s'],
+			['30 et 30 sur 30', 'les corrections apprises, aux deux graines'],
+			['0,28 et 0,26 s', 'leur retour médian ; les servos seuls : 0,33 s'],
+			['28 et 29 sur 30', 'aux poussées dures, de 50 à 80 newtons, jamais vues ; les servos seuls : 28'],
+			['12 sur 30', 'la première politique, le 2 décembre ; aux poussées dures : 4'],
 		],
 		texte: [
-			'C’est le seul exercice raté du jour. Notre prédiction, écrite avant : la politique en réussit au moins 28 sur 30. Elle était fausse : 12, puis 2 à la reprise. Aux poussées plus dures encore, de 50 à 80 newtons, jamais vues : 4 sur 30 pour la politique, 28 pour les servos seuls.',
-			'La tenue existe déjà dans le matériel : les servos, sans rien apprendre, ramènent chaque articulation à sa valeur d’avant. La politique, elle, a appris à déplacer sa consigne, et finit dans une autre posture. Arrêté par notre règle des deux échecs : au deuxième, on s’arrête et on change d’approche. La suite : le bras apprendra des corrections autour de sa référence (une action nulle égale les servos seuls, qui tiennent), pas une commande qui remplace la leur.',
+			'Le 2 décembre, c’était le seul exercice raté. Notre prédiction, écrite avant : la politique en réussit au moins 28 sur 30. Elle était fausse : 12, puis 2 à la reprise, quand les servos seuls, sans aucune politique, en tiennent 30. La tenue existe déjà dans le matériel : les servos ramènent chaque articulation à sa valeur d’avant. La politique, elle, avait appris à déplacer sa consigne, et finissait dans une autre posture. Arrêté par notre règle des deux échecs : au deuxième, on s’arrête et on change d’approche.',
+			'Le 3 décembre, le bras a appris des corrections autour de sa référence : une action nulle égale les servos seuls, qui tiennent. Deux courses de 60 millions de pas, environ 7 minutes chacune : 30 sur 30 aux deux graines, avec un retour médian en 0,28 et 0,26 seconde, plus vite que les servos seuls (0,33 s). Aux poussées dures, jamais vues : 28 et 29 sur 30, là où la première politique en tenait 4 et les servos seuls 28. Nos prédictions, écrites avant, tenaient, sauf une : au moins 29 sur 30 aux poussées dures à chaque graine, fausse pour l’une.',
 		],
 		films: [
-			{ src: 'tenir-pire', titre: 'La politique apprise, au pire de ses 30 essais', texte: 'La poussée écarte la pince de 52,6 cm ; à la fin des 3,5 secondes, elle est encore à 18,96 cm de sa pose.' },
-			{ src: 'tenir-servos-seuls-pire', titre: 'Les servos seuls, au pire de leurs 30 essais', texte: 'Sans aucune politique : la référence rejouée sans regarder. Même ici, la pince revient à moins de 1 cm de sa pose, en moins d’une seconde.' },
+			{ src: 'tenir-plus-grand-ecart', titre: 'Le bras appris, sous la poussée qui l’écarte le plus', texte: 'L’essai 26, celui des 30 où la pince est écartée le plus loin : une poussée de 47,1 newtons sur la mâchoire, pendant 0,16 s, l’écarte jusqu’à 47,7 cm de sa pose. Elle y revient à moins de 1 cm 0,78 s après la fin de la poussée, et finit à 0,18 cm.' },
+			{ src: 'tenir-servos-seuls-plus-grand-ecart', titre: 'Les servos seuls, sous la même poussée', texte: 'Sans aucune politique : la référence rejouée sans regarder. La même poussée, 47,1 newtons sur la mâchoire pendant 0,16 s, écarte la pince jusqu’à 46,7 cm ; elle revient à moins de 1 cm 0,82 s après la fin de la poussée, et finit à 0,56 cm.' },
 		],
 	},
 	{
@@ -157,24 +162,25 @@ const exercices = [
 
 <Base
 	title="Le bras — Navitek Robolabs"
-	description="Le bras de Navitek, simulé : le SO-ARM100 ouvert de LeRobot apprend, un exercice à la fois, à atteindre un point, suivre une cible et tracer ; ce qu’il rate (tenir sa pose), ses versions prévues, les films."
+	description="Le bras de Navitek, simulé : le SO-ARM100 ouvert de LeRobot apprend, un exercice à la fois, à atteindre un point, suivre une cible, tenir sa pose malgré une poussée et tracer ; ce qu’il rate (un seul modèle pour les quatre), ses versions prévues, les films."
 	current="bras"
 >
 	<header class="p-tete">
-		<p class="p-sur">Le bras · simulé seulement · 2 décembre 2026</p>
+		<p class="p-sur">Le bras · simulé seulement · 2 et 3 décembre 2026</p>
 		<h1 class="p-titre">Le bras, un exercice à la fois</h1>
 		<p class="p-chapeau">
 			Après les jambes, un bras. Il n’existe <strong>qu’en simulation</strong>&nbsp;: rien n’est monté, rien n’est acheté. Le 2&nbsp;décembre,
 			en une centaine de minutes de carte graphique, il a appris à atteindre un point, à suivre une cible qui bouge et à tracer un
-			carré. Il n’a pas appris à tenir sa pose quand on le pousse, et nous n’avons pas réussi à réunir ses gestes dans un seul
-			modèle. Voici ce qu’il est, ce qu’il sait, ce qu’il rate.
+			carré. Il n’a pas réussi à tenir sa pose quand on le pousse&nbsp;; le lendemain, en apprenant des corrections autour de sa
+			référence, il y est arrivé. Nous n’avons pas encore réussi à réunir ses gestes dans un seul modèle. Voici ce qu’il est, ce
+			qu’il sait, ce qu’il rate.
 		</p>
 	</header>
 
 	<div class="lh" role="region" aria-label="Lecture à voix haute">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
 		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
-		<span id="lh-temps">environ 6 min</span>
+		<span id="lh-temps">environ 7 min</span>
 		<audio id="lh-audio" src="/bras-lecture.mp3" preload="none"></audio>
 	</div>
 
@@ -244,8 +250,8 @@ const exercices = [
 	</section>
 
 	<section class="p-section">
-		<p class="p-code">Ce que B0 a appris le 2 décembre 2026</p>
-		<h2>Trois exercices appris, un raté, un modèle compilé qui s’effondre</h2>
+		<p class="p-code">Ce que B0 a appris les 2 et 3 décembre 2026</p>
+		<h2>Quatre exercices appris, dont un après deux échecs&nbsp;; un modèle compilé qui s’effondre</h2>
 		<p>
 			Chaque exercice est jugé sur 30 essais tirés au hasard, selon une règle écrite avant l’apprentissage&nbsp;; nos prédictions aussi
 			sont écrites avant, le verdict après. Les quatre premiers exercices sont ceux de la première famille du catalogue (atteindre et
@@ -295,16 +301,18 @@ const exercices = [
 							</div>
 						)}
 						<p class="p-ref">
-							le cahier : <a href={RECHERCHE + e.cahier}>{e.cahier}</a>
+							{e.suite ? 'les cahiers : ' : 'le cahier : '}<a href={RECHERCHE + e.cahier}>{e.cahier}</a>{e.suite && ` ; ${e.suite} (pas encore en ligne)`}
 						</p>
 					</article>
 				))
 			}
 		</div>
 		<p class="p-note">
-			Les huit apprentissages du jour, de 40 à 100 millions de pas chacun, ont pris 104&nbsp;minutes d’une carte graphique de bureau (une
-			RTX&nbsp;3060&nbsp;Ti), de 5,6 à 19,5 minutes chacun. Les films sont rendus au studio à partir des positions enregistrées en simulation&nbsp;; ceux
-			marqués «&nbsp;le pire&nbsp;» montrent le plus mauvais des 30 essais du banc, jamais le meilleur seul.
+			Les huit apprentissages du 2&nbsp;décembre, de 40 à 100 millions de pas chacun, ont pris 104&nbsp;minutes d’une carte graphique de bureau (une
+			RTX&nbsp;3060&nbsp;Ti), de 5,6 à 19,5 minutes chacun&nbsp;; les deux du 3&nbsp;décembre, environ 7&nbsp;minutes chacun. Les films sont rendus au
+			studio à partir des positions enregistrées en simulation&nbsp;; ceux d’«&nbsp;atteindre&nbsp;» et de «&nbsp;suivre&nbsp;» montrent le meilleur
+			des 30 essais du banc, et leur légende dit aussi le pire&nbsp;; ceux de «&nbsp;tenir&nbsp;», l’essai où la poussée écarte le plus la pince,
+			le bras appris puis les servos seuls sous la même poussée.
 		</p>
 	</section>
 
@@ -312,7 +320,7 @@ const exercices = [
 		<p class="p-code">La suite</p>
 		<h2>Ce qui vient</h2>
 		<ol class="p-etapes">
-			<li><strong>Tenir sa pose, repris.</strong> Avec des corrections apprises autour de la référence, au lieu d’une commande qui remplace celle des servos.</li>
+			<li><strong>Les corrections autour de la référence, partout où le bras doit tenir.</strong> La façon qui a appris «&nbsp;tenir&nbsp;» le 3&nbsp;décembre servira aux exercices où le bras tient un objet.</li>
 			<li><strong>Le bras compilé, refait par distillation.</strong> Un seul réseau qui imite les spécialistes, puis un court apprentissage par renforcement.</li>
 			<li><strong>Prendre et poser.</strong> La deuxième famille du catalogue&nbsp;: un cube, un cylindre, une sphère, un objet plat, poser avec précision. C’est là que les mains B0.1 à B0.3 se départageront.</li>
 		</ol>
@@ -334,6 +342,7 @@ const exercices = [
 			<li><a href={RECHERCHE + 'R-282'} rel="noopener">R-282</a> · atteindre un point, et sa répétition à une autre graine</li>
 			<li><a href={RECHERCHE + 'R-285'} rel="noopener">R-285</a> · suivre une cible qui bouge</li>
 			<li><a href={RECHERCHE + 'R-287'} rel="noopener">R-287</a> · tenir une pose malgré une poussée</li>
+			<li>R-300 · tenir une pose, appris en corrections autour de la référence (pas encore en ligne)</li>
 			<li><a href={RECHERCHE + 'R-288'} rel="noopener">R-288</a> · tracer un carré et des lettres</li>
 			<li><a href={RECHERCHE + 'R-289'} rel="noopener">R-289</a> · un seul réseau pour les quatre exercices</li>
 		</ul>

@@ -1,10 +1,14 @@
 ---
 /**
  * "The arm", in English (3.12.2026): the English version of src/pages/bras.astro. The starting arm, B0 (LeRobot's open SO-ARM100,
- * simulated in MuJoCo), its versions, and what it learned on December 2, 2026, exercise by exercise, failures included. The facts: the
- * verdicts of notebooks R-282 (reaching), R-285 (following), R-287 (holding), R-288 (tracing) and R-289 (the compiled arm), reread against
- * the 30-trial benches (navitek-sim/resultats/rl-gpu/B0-*), and the catalogue (navitek-recherche/CATALOGUE-BRAS.md). The films and the
- * images are shared with the French page (public/bras/). The full catalogue of exercises is not here: /en/exercices/#bras, derived from
+ * simulated in MuJoCo), its versions, and what it learned on December 2 and 3, 2026, exercise by exercise, failures included. The facts:
+ * the verdicts of notebooks R-282 (reaching), R-285 (following), R-287 then R-300 (holding: failed on 2.12, learned on 3.12 as corrections
+ * around the reference), R-288 (tracing) and R-289 (the compiled arm), reread against the 30-trial benches (navitek-sim/resultats/rl-gpu/B0-*),
+ * and the catalogue (navitek-recherche/CATALOGUE-BRAS.md). The films and the images are shared with the French page (public/bras/): the best
+ * of the 30 trials since 5.12.2026 (bras_film_studio.py --meilleur; the worst-trial films stay in public/bras/, no longer shown); for
+ * "holding", the trial where the push moves the gripper farthest (trial 26: the learned arm of R-300 and the servos alone under the same
+ * push, the one that shows the movement). The full
+ * catalogue of exercises is not here: /en/exercices/#bras, derived from
  * the catalogue by exporter_catalogues_web.py. Read aloud: public/en/bras-lecture.mp3, to be made by loops/outils/voix/lecture_haute.py
  * from the English narration.
  */
@@ -64,7 +68,7 @@ const exercices = [
 			'Its limit: from randomly drawn starting positions, rather than the rest pose it knows, it succeeds 23 times out of 30. We had predicted at least 24. Its repeat succeeds 29 times, like the reference alone: the start that eludes them is a point from which the inverse-kinematics calculation itself ends up 2.9 cm away.',
 		],
 		films: [
-			{ src: 'atteindre-pire', titre: 'The worst of the 30 trials', texte: 'The repeat with another seed, trial 20: the gripper ends 0.32 cm from the target; the best trial: 0.05 cm. Two seconds of simulation.' },
+			{ src: 'atteindre-meilleur', titre: 'The best of the 30 trials', texte: 'The repeat with another seed, trial 24: the gripper ends 0.05 cm from the target; the worst trial: 0.32 cm. Two seconds of simulation.' },
 		],
 	},
 	{
@@ -85,29 +89,30 @@ const exercices = [
 			'But the previous exercise had already done almost everything: the “reaching” policy, with nothing more learned, already succeeded 30 times out of 30, at 0.62 cm. Learning refined it; it did not invent it. Our starting hypothesis for this refinement: a position servo follows its command with a lag of about 0.1 seconds, which the policy can compensate for by moving the command ahead.',
 		],
 		films: [
-			{ src: 'suivre-pire', titre: 'The worst of the 30 trials', texte: 'The target travels its shape in 5 seconds; in the worst of the 30 trials, the gripper’s average gap is 0.35 cm.' },
+			{ src: 'suivre-meilleur', titre: 'The best of the 30 trials', texte: 'The target travels a figure eight; from 1.5 to 5 seconds, the gripper’s average gap is 0.15 cm. In the worst of the 30 trials, on a circle: 0.35 cm.' },
 		],
 	},
 	{
 		n: 3,
 		nom: 'Holding a pose despite a push',
-		etat: 'not learned yet',
-		cls: 'non',
+		etat: 'learned on December 3',
+		cls: 'ok',
 		cahier: 'R-287',
+		suite: 'R-300',
 		regle: 'Success: after a push of 20 to 50 newtons for 0.1 to 0.25 seconds (on the forearm, the wrist or the jaw), the gripper returns to within 1 cm of its pose in under a second.',
 		chiffres: [
-			['12 of 30', 'the learned policy (60 million steps)'],
-			['2 of 30', 'its resumed run, with a corrected reward'],
-			['30 of 30', 'the servos alone, with no policy at all'],
-			['0.33 s', 'median return time of the servos alone; the policy: 1.48 s'],
+			['30 and 30 of 30', 'the learned corrections, with both seeds'],
+			['0.28 and 0.26 s', 'their median return time; the servos alone: 0.33 s'],
+			['28 and 29 of 30', 'at hard pushes, from 50 to 80 newtons, never seen; the servos alone: 28'],
+			['12 of 30', 'the first policy, on December 2; at hard pushes: 4'],
 		],
 		texte: [
-			'This is the only exercise we failed that day. Our prediction, written beforehand: the policy gets at least 28 out of 30. It was wrong: 12, then 2 on the resumed run. At even harder pushes, from 50 to 80 newtons, never seen in training: 4 of 30 for the policy, 28 for the servos alone.',
-			'Holding already exists in the hardware: the servos, with nothing learned, bring each joint back to its earlier value. The policy, for its part, learned to move its command, and ends up in a different posture. Stopped by our rule of two failures: at the second, we stop and change approach. What comes next: the arm will learn corrections around its reference (a zero action equals the servos alone, which hold), not a command that replaces theirs.',
+			'On December 2, this was the only exercise we failed. Our prediction, written beforehand: the policy gets at least 28 out of 30. It was wrong: 12, then 2 on the resumed run, while the servos alone, with no policy at all, hold 30. Holding already exists in the hardware: the servos bring each joint back to its earlier value. The policy, for its part, had learned to move its command, and ended up in a different posture. Stopped by our rule of two failures: at the second, we stop and change approach.',
+			'On December 3, the arm learned corrections around its reference: a zero action equals the servos alone, which hold. Two runs of 60 million steps, about 7 minutes each: 30 of 30 with both seeds, with a median return time of 0.28 and 0.26 seconds, faster than the servos alone (0.33 s). At hard pushes, never seen: 28 and 29 of 30, where the first policy held 4 and the servos alone 28. Our predictions, written beforehand, held, except one: at least 29 of 30 at hard pushes with each seed, wrong for one of them.',
 		],
 		films: [
-			{ src: 'tenir-pire', titre: 'The learned policy, at the worst of its 30 trials', texte: 'The push moves the gripper 52.6 cm away; at the end of the 3.5 seconds, it is still 18.96 cm from its pose.' },
-			{ src: 'tenir-servos-seuls-pire', titre: 'The servos alone, at the worst of their 30 trials', texte: 'With no policy at all: the reference replayed without looking. Even here, the gripper returns to within 1 cm of its pose, in under a second.' },
+			{ src: 'tenir-plus-grand-ecart', titre: 'The learned arm, under the push that moves it most', texte: 'Trial 26, the one of the 30 where the gripper is pushed farthest: a 47.1-newton push on the jaw, for 0.16 s, moves it up to 47.7 cm from its pose. It is back within 1 cm 0.78 s after the push ends, and ends 0.18 cm away.' },
+			{ src: 'tenir-servos-seuls-plus-grand-ecart', titre: 'The servos alone, under the same push', texte: 'With no policy at all: the reference replayed without looking. The same push, 47.1 newtons on the jaw for 0.16 s, moves the gripper up to 46.7 cm away; it is back within 1 cm 0.82 s after the push ends, and ends 0.56 cm away.' },
 		],
 	},
 	{
@@ -155,25 +160,25 @@ const exercices = [
 
 <Base
 	title="The arm — Navitek Robolabs"
-	description="Navitek’s arm, simulated: LeRobot’s open SO-ARM100 learns, one exercise at a time, to reach a point, follow a target and trace; what it fails (holding its pose), its planned versions, the films."
+	description="Navitek’s arm, simulated: LeRobot’s open SO-ARM100 learns, one exercise at a time, to reach a point, follow a target, hold its pose despite a push and trace; what it fails (a single model for all four), its planned versions, the films."
 	current="bras"
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">The arm · simulated only · December 2, 2026</p>
+		<p class="p-sur">The arm · simulated only · December 2 and 3, 2026</p>
 		<h1 class="p-titre">The arm, one exercise at a time</h1>
 		<p class="p-chapeau">
 			After the legs, an arm. It exists <strong>only in simulation</strong>: nothing is assembled, nothing is bought. On December&nbsp;2,
 			in about a hundred minutes of graphics-card time, it learned to reach a point, to follow a moving target and to trace a
-			square. It did not learn to hold its pose when pushed, and we did not manage to gather its movements into a single
-			model. Here is what it is, what it knows, what it fails.
+			square. It failed to hold its pose when pushed; the next day, by learning corrections around its reference, it succeeded.
+			We have not yet managed to gather its movements into a single model. Here is what it is, what it knows, what it fails.
 		</p>
 	</header>
 
 	<div class="lh" role="region" aria-label="Read aloud">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
 		<select id="lh-vit" aria-label="Speed"><option value="1">1 ×</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option></select>
-		<span id="lh-temps">about 6 min</span>
+		<span id="lh-temps">about 7 min</span>
 		<audio id="lh-audio" src="/en/bras-lecture.mp3" preload="none"></audio>
 	</div>
 
@@ -243,8 +248,8 @@ const exercices = [
 	</section>
 
 	<section class="p-section">
-		<p class="p-code">What B0 learned on December 2, 2026</p>
-		<h2>Three exercises learned, one failed, a compiled model that collapses</h2>
+		<p class="p-code">What B0 learned on December 2 and 3, 2026</p>
+		<h2>Four exercises learned, one after two failures; a compiled model that collapses</h2>
 		<p>
 			Each exercise is judged on 30 trials drawn at random, by a rule written before the learning; our predictions are also
 			written beforehand, the verdict afterwards. The first four exercises are those of the first family in the catalogue (reaching and
@@ -294,16 +299,18 @@ const exercices = [
 							</div>
 						)}
 						<p class="p-ref">
-							the notebook (in French): <a href={RECHERCHE + e.cahier}>{e.cahier}</a>
+							{e.suite ? 'the notebooks (in French): ' : 'the notebook (in French): '}<a href={RECHERCHE + e.cahier}>{e.cahier}</a>{e.suite && `; ${e.suite} (not online yet)`}
 						</p>
 					</article>
 				))
 			}
 		</div>
 		<p class="p-note">
-			The day’s eight training runs, from 40 to 100 million steps each, took 104&nbsp;minutes of a desktop graphics card (an
-			RTX&nbsp;3060&nbsp;Ti), from 5.6 to 19.5 minutes each. The films are rendered in the studio from the positions recorded in simulation; those
-			marked “the worst” show the worst of the bench’s 30 trials, never the best alone.
+			The eight training runs of December&nbsp;2, from 40 to 100 million steps each, took 104&nbsp;minutes of a desktop graphics card (an
+			RTX&nbsp;3060&nbsp;Ti), from 5.6 to 19.5 minutes each; the two of December&nbsp;3, about 7&nbsp;minutes each. The films are rendered in the
+			studio from the positions recorded in simulation; those of “reaching” and “following” show the best of the bench’s 30 trials, and
+			their caption also gives the worst; those of “holding”, the trial where the push moves the gripper farthest, the learned arm then
+			the servos alone under the same push.
 		</p>
 	</section>
 
@@ -311,7 +318,7 @@ const exercices = [
 		<p class="p-code">Next steps</p>
 		<h2>What is coming</h2>
 		<ol class="p-etapes">
-			<li><strong>Holding its pose, retried.</strong> With corrections learned around the reference, instead of a command that replaces the servos’.</li>
+			<li><strong>Corrections around the reference, wherever the arm must hold.</strong> The approach that learned “holding” on December&nbsp;3 will serve the exercises where the arm holds an object.</li>
 			<li><strong>The compiled arm, redone by distillation.</strong> One network that imitates the specialists, then a short reinforcement-learning phase.</li>
 			<li><strong>Picking and placing.</strong> The second family of the catalogue: a cube, a cylinder, a sphere, a flat object, placing with precision. This is where hands B0.1 to B0.3 will be ranked against each other.</li>
 		</ol>
@@ -333,6 +340,7 @@ const exercices = [
 			<li><a href={RECHERCHE + 'R-282'} rel="noopener">R-282</a> · reaching a point, and its repeat with another seed</li>
 			<li><a href={RECHERCHE + 'R-285'} rel="noopener">R-285</a> · following a moving target</li>
 			<li><a href={RECHERCHE + 'R-287'} rel="noopener">R-287</a> · holding a pose despite a push</li>
+			<li>R-300 · holding a pose, learned as corrections around the reference (not online yet)</li>
 			<li><a href={RECHERCHE + 'R-288'} rel="noopener">R-288</a> · tracing a square and letters</li>
 			<li><a href={RECHERCHE + 'R-289'} rel="noopener">R-289</a> · a single network for the four exercises</li>
 		</ul>
