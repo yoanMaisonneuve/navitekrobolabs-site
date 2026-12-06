@@ -24,7 +24,9 @@ type Main = (typeof donnees.mains)[number];
 const familles = donnees.familles.map((f) => ({ ...f, mains: donnees.mains.filter((m: Main) => m.famille === f.id) }));
 const coupDOeil = [...donnees.mains];
 // le cahier d'exercices : les numéros suivent d'une famille à l'autre (1 à 19), comme dans navitek-recherche/CATALOGUE-MAIN.md
-// (5.12.2026 : la famille 6, se porter soi-même ; la fiche de la main qui marche, R-306 : donnees.marche)
+// (5.12.2026 : la famille 6, se porter soi-même ; la fiche de la main qui marche, R-306 : donnees.marche ; 6.12.2026 : R-306 §§ 12 à 19,
+// la main bornée à la force de ses vrais moteurs, puis presque sans glisser (§ 20 : la part des pas qui tiennent n'est pas établie) ;
+// le film neuf, donnees.marche.film ; celui du 5.12, donnees.marche.film2)
 let n0 = 0;
 const exos = donnees.exercices.map((f) => {
 	const debut = n0 + 1;
@@ -39,7 +41,7 @@ const exos = donnees.exercices.map((f) => {
 	current="mains"
 >
 	<header class="p-tete">
-		<p class="p-sur">Les mains · veille et plan · 3 et 5 décembre 2026</p>
+		<p class="p-sur">Les mains · veille et plan · 3, 5 et 6 décembre 2026</p>
 		<h1 class="p-titre">Vingt mains qu’on peut construire, et celle qu’il faut à N0.8</h1>
 		<p class="p-chapeau">
 			Nos robots n’ont pas encore de mains. Au bout du bras, N0.8 porte un bloc imprimé de 7&nbsp;grammes, sans doigts&nbsp;; le bras B0,
@@ -47,7 +49,8 @@ const exos = donnees.exercices.map((f) => {
 			ouvertes qu’on peut construire soi-même, de 12&nbsp;$ à plus de 2&nbsp;000&nbsp;$&nbsp;: leurs articulations, leurs moteurs, leur coût,
 			leur licence. Puis nous avons calculé, sur le modèle de N0.8, ce que ses mains peuvent peser et ce qu’elles doivent être, mis nos
 			premières mains au studio de la simulation, et écrit le cahier de leurs exercices. Le 5&nbsp;décembre, la LEAP Hand, libre et la
-			paume vers le bas, a appris en simulation à avancer sur ses bouts de doigts, à petits pas qui glissent encore.
+			paume vers le bas, a appris en simulation à avancer sur ses bouts de doigts, à petits pas qui glissaient&nbsp;; le 6, à la force de
+			ses vrais moteurs, à avancer presque sans glisser.
 		</p>
 	</header>
 
@@ -306,6 +309,24 @@ const exos = donnees.exercices.map((f) => {
 					<span>{fr(donnees.marche.film_texte_fr)}</span>
 				</figcaption>
 			</figure>
+			{donnees.marche.film2 && (
+				<figure class="p-film">
+					<video
+						src={`/mains/${donnees.marche.film2}.mp4`}
+						poster={`/mains/${donnees.marche.film2}.jpg`}
+						controls
+						playsinline
+						muted
+						loop
+						preload="none"
+						aria-label={`${donnees.marche.film2_titre_fr} : ${donnees.marche.film2_alt_fr}`}
+					/>
+					<figcaption>
+						<b>{fr(donnees.marche.film2_titre_fr)}</b>
+						<span>{fr(donnees.marche.film2_texte_fr)}</span>
+					</figcaption>
+				</figure>
+			)}
 			<p class="p-ref">le cahier&nbsp;: {donnees.marche.cahier} (pas encore en ligne)</p>
 		</article>
 	</section>
@@ -347,8 +368,9 @@ const exos = donnees.exercices.map((f) => {
 			</li>
 			<li>
 				<strong>Les exercices suivants, chaque jour.</strong> L’opposition (le pouce touche chaque doigt), sur la LEAP Hand puis l’Aero Hand
-				Open&nbsp;; la main qui marche, aux limites de couple des vrais moteurs et sur des appuis qui tiennent leur place&nbsp;; en rotation
-				avec le robot et le bras&nbsp;: les cartes graphiques servent les trois, tous les jours.
+				Open&nbsp;; la main qui marche, presque sans glisser avec le plus faible de ses deux moteurs (le XL330), une mesure des pas posés
+				qui ne dépende pas de la version du simulateur, puis en tournant&nbsp;; en rotation avec le robot et le bras&nbsp;: les cartes
+				graphiques servent les trois, tous les jours.
 			</li>
 			<li>
 				<strong>Cette liste, tenue à jour.</strong> Chaque main ouverte que nous trouvons, vérifiée à sa source avant d’être ajoutée.

@@ -18,7 +18,9 @@ const en = (s: string) =>
 type Main = (typeof donnees.mains)[number];
 const familles = donnees.familles.map((f) => ({ ...f, mains: donnees.mains.filter((m: Main) => m.famille === f.id) }));
 // the exercise book: numbers run on from one family to the next (1 to 19), as in navitek-recherche/CATALOGUE-MAIN.md
-// (December 5, 2026: family 6, carrying itself; the walking hand's card, R-306: donnees.marche)
+// (December 5, 2026: family 6, carrying itself; the walking hand's card, R-306: donnees.marche; December 6, 2026: R-306 §§ 12 to 19, the
+// hand capped at its real motors' force, then almost without sliding (§ 20: the share of steps that hold is not established); the new
+// film, donnees.marche.film; the one of December 5, donnees.marche.film2)
 let n0 = 0;
 const exos = donnees.exercices.map((f) => {
 	const debut = n0 + 1;
@@ -34,15 +36,15 @@ const exos = donnees.exercices.map((f) => {
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">The hands · survey and plan · December 3 and 5, 2026</p>
+		<p class="p-sur">The hands · survey and plan · December 3, 5 and 6, 2026</p>
 		<h1 class="p-titre">Twenty hands you can build, and the one N0.8 needs</h1>
 		<p class="p-chapeau">
 			Our robots have no hands yet. At the end of its arm, N0.8 carries a printed block of 7&nbsp;grams, with no fingers; the B0 arm, in
 			simulation, a two-finger gripper. Before drawing our own, we checked twenty open robotic hands you can build yourself, from $12 to
 			over $2,000, at their source: their joints, their motors, their cost, their licence. Then we computed, on N0.8’s model, what its
 			hands may weigh and what they must be, put our first hands in the simulation studio, and wrote the book of their exercises. On
-			December&nbsp;5, the LEAP Hand, free and palm down, learned in simulation to move forward on its fingertips, in small steps that still
-			slide.
+			December&nbsp;5, the LEAP Hand, free and palm down, learned in simulation to move forward on its fingertips, in small steps that slid;
+			on December&nbsp;6, at its real motors’ force, to move forward almost without sliding.
 		</p>
 	</header>
 
@@ -300,6 +302,24 @@ const exos = donnees.exercices.map((f) => {
 					<span>{en(donnees.marche.film_texte_en)}</span>
 				</figcaption>
 			</figure>
+			{donnees.marche.film2 && (
+				<figure class="p-film">
+					<video
+						src={`/mains/${donnees.marche.film2}.mp4`}
+						poster={`/mains/${donnees.marche.film2}.jpg`}
+						controls
+						playsinline
+						muted
+						loop
+						preload="none"
+						aria-label={`${donnees.marche.film2_titre_en}: ${donnees.marche.film2_alt_en}`}
+					/>
+					<figcaption>
+						<b>{en(donnees.marche.film2_titre_en)}</b>
+						<span>{en(donnees.marche.film2_texte_en)}</span>
+					</figcaption>
+				</figure>
+			)}
 			<p class="p-ref">the notebook (in French): {donnees.marche.cahier} (not online yet)</p>
 		</article>
 	</section>
@@ -342,8 +362,9 @@ const exos = donnees.exercices.map((f) => {
 			</li>
 			<li>
 				<strong>The next exercises, every day.</strong> Opposition (the thumb touches each finger), on the LEAP Hand then the Aero Hand
-				Open; the walking hand, within the real motors’ torque limits and on footholds that hold their place; in rotation with the robot
-				and the arm: the graphics cards serve all three, every day.
+				Open; the walking hand, almost without sliding on the weaker of its two motors (the XL330), a measure of planted steps that does
+				not depend on the simulator’s version, then turning; in rotation with the robot and the arm: the graphics cards serve all three,
+				every day.
 			</li>
 			<li>
 				<strong>This list, kept up to date.</strong> Each open hand we find, checked at its source before it is added.
