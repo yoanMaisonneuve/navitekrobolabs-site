@@ -16,7 +16,7 @@
    se laissent pousser.</li>
 <li><strong>Parmi les actionneurs complets, le newton-mètre ne coûte presque plus rien chez les sans balais.</strong> Lus le 5 décembre 2026, par N·m de pointe :
    de 2,8 à 22 $ US pour les actionneurs « quasi direct drive » du commerce (un RobStride RS-04, 120 N·m pour 330 $ US chez un
-   revendeur ; un CubeMars AK80-9, 22 N·m pour 479,90 $ US), de 6 à 35 $ US pour des servos de modélisme, de 46 à 66 $ US pour des
+   revendeur ; un CubeMars AK80-9, 22 N·m pour 479,90 $ US), de 6 à 35 $ pour des servos de modélisme, de 46 à 66 $ US pour des
    Dynamixel. Mais un N·m de pointe n’est pas un N·m tenu, et un prix de revendeur n’est pas un prix de fabricant.</li>
 <li><strong>Les fabricants publient peu.</strong> Unitree, Fourier et UBTech publient des couples ; Boston Dynamics et Figure donnent la taille, la
    masse et la charge, rien de leurs actionneurs ; Agility et 1X en nomment le principe (le cycloïdal, les tendons), sans les couples de leurs jambes ; ce
@@ -837,7 +837,7 @@ d’un réducteur vendu seul, à ne pas confondre.</p>
 <td>oui</td>
 <td>bon</td>
 <td>de 38 à 85 N·m/kg pour les actionneurs « quasi direct drive » du § 5, complets (des rapports de 6,33 à 10 ; le nombre d’étages n’est pas toujours dit)</td>
-<td>de 85,00 à 698,90 $ US, et 179,90 €, l’actionneur complet ; 45,54 $ un réducteur 10:1 seul pour moteur NEMA 17 (5 N·m de « couple maximal admissible », 10 N·m de « moment admissible », 296 g ; le nombre d’étages n’est pas dit) <span class="m-ref">[<a href="#s-57">57</a>]</span></td>
+<td>de 85,00 à 698,90 $ US, et 179,90 €, l’actionneur complet ; 45,54 $ un réducteur 10:1 seul pour moteur NEMA 17 (5 N·m, le « Max. Permissible Torque » de sa page ; 10 N·m : le « Moment Permissible Torque » de la page, que la page ne définit pas, non compté ; 296 g ; le nombre d’étages n’est pas dit) <span class="m-ref">[<a href="#s-57">57</a>]</span></td>
 <td>la base des actionneurs « quasi direct drive » : 5,8:1 au MIT Cheetah <span class="m-ref">[<a href="#s-1">1</a>]</span>, 6:1 au Mini Cheetah <span class="m-ref">[<a href="#s-32">32</a>]</span></td>
 </tr>
 <tr>
@@ -1067,25 +1067,25 @@ la masse que la page publie.</p>
 </tr>
 <tr>
 <td>TowerPro MG92B <span class="m-ref">[<a href="#s-22">22</a>]</span></td>
-<td>11,95 $ US</td>
-<td>34,8 $ US</td>
+<td>11,95 $, lu le 6 décembre 2026</td>
+<td>34,8 $</td>
 <td>0,343 N·m</td>
 <td>14 g</td>
 <td>24,5 N·m/kg</td>
 <td>servo de modélisme</td>
 <td>—</td>
-<td>3,5 kg·cm à 6 V</td>
+<td>3,5 kg·cm à 6 V ; la monnaie n’est pas écrite</td>
 </tr>
 <tr>
 <td>TowerPro MG-995 <span class="m-ref">[<a href="#s-67">67</a>]</span></td>
-<td>19,95 $ US, lu le 6 décembre 2026</td>
-<td>20,3 $ US</td>
+<td>19,95 $, lu le 6 décembre 2026</td>
+<td>20,3 $</td>
 <td>0,981 N·m</td>
 <td>62,4 g</td>
 <td>15,7 N·m/kg</td>
 <td>servo de modélisme</td>
 <td>—</td>
-<td>10 kg·cm à 6 V ; nommé dans la description de la page</td>
+<td>10 kg·cm à 6 V ; nommé dans la description de la page ; la monnaie n’est pas écrite</td>
 </tr>
 <tr>
 <td>MG996R (marque Waveshare) <span class="m-ref">[<a href="#s-68">68</a>]</span></td>
@@ -1343,13 +1343,13 @@ la masse que la page publie.</p>
 <tr>
 <td>Réducteur planétaire 10:1 pour moteur NEMA 17 (le réducteur seul) <span class="m-ref">[<a href="#s-57">57</a>]</span></td>
 <td>45,54 $, lu le 6 décembre 2026</td>
-<td>4,6 $</td>
-<td>10 N·m (5)</td>
+<td>9,1 $</td>
+<td>5 N·m</td>
 <td>296 g</td>
-<td>33,8 N·m/kg</td>
+<td>16,9 N·m/kg</td>
 <td>planétaire</td>
 <td>10:1</td>
-<td>10 N·m : son « moment admissible » ; 5 N·m : son « couple maximal admissible » ; la monnaie n’est pas écrite</td>
+<td>10 N·m : le « Moment Permissible Torque » de la page, que la page ne définit pas, non compté ; la monnaie n’est pas écrite</td>
 </tr>
 <tr>
 <td>Moteur pas-à-pas NEMA 17 (17HS19-2004S1) <span class="m-ref">[<a href="#s-50">50</a>]</span></td>
@@ -1393,7 +1393,7 @@ la masse que la page publie.</p>
   annonce 3,9 $ le N·m, en commande différée (un prix à vérifier ; la page ne dit pas si son variateur est compris). Viennent ensuite un
   MG996R (de marque Waveshare), 5,8 $ US ; le servo à bus Feetech STS3215, 7,5 $ chez un revendeur et 10,8 chez un autre ; l’AK80-64
   (64:1), de 7,4 à 8,2 $ ; les autres « quasi direct drive », de 10,6 à 21,8 $ US (15,0 € pour le CyberGear, en fin de vie) ; le TowerPro
-  MG-995, 20,3 $ US, et le MG92B, 34,8 ; les Dynamixel, de 46 à 66 $ US sur la boutique mondiale de ROBOTIS (plus sur sa boutique
+  MG-995, 20,3 $, et le MG92B, 34,8 $ ; les Dynamixel, de 46 à 66 $ US sur la boutique mondiale de ROBOTIS (plus sur sa boutique
   américaine). Les servos à bus et les Dynamixel vendent autre chose que des N·m : un bus, un codeur, une petite taille. Un réducteur
   seul, sans moteur ni variateur, fait moins encore : le cycloïdal RV HRD-20E, 1,3 $ US le N·m de sa pointe momentanée (833 N·m pour
   1 068 $ US) <span class="m-ref">[<a href="#s-64">64</a>]</span>.</li>
@@ -1622,7 +1622,7 @@ sourcée ailleurs.</p>
 <li id="s-19" value="19"><b>About GR-2</b>, Fourier (documentation du fabricant). <a href="https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/" rel="noopener">support-old.fftai.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,75 m, environ 63 kg, jusqu’à 53 degrés de liberté ; couple de pointe maximal 436 N·m (jusqu’à 366 N·m au tangage de la hanche et au genou).</span> <span class="m-statut">fabricant</span></li>
 <li id="s-20" value="20"><b>DYNAMIXEL XM430-W350-T (boutique)</b>, ROBOTIS (fabricant). <a href="https://www.robotis.us/dynamixel-xm430-w350-t/" rel="noopener">robotis.us</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 310,39 $ US ; couple de blocage 4,1 N·m (à 12 V), couple nominal « estimé » 0,82 N·m ; 82 g ; jeu 15 arcmin.</span> <span class="m-statut">fabricant</span></li>
 <li id="s-21" value="21"><b>Design of a Highly Dynamic Humanoid Robot (thèse de doctorat, UCLA, 2023)</b>, T. Zhu (dir. D. W. Hong). <a href="https://escholarship.org/content/qt0qz3p57g/qt0qz3p57g.pdf" rel="noopener">escholarship.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Rétro-entraîné par une charge, un Dynamixel MX-106 (rapport 225:1) monte vite à la limite de son réducteur, dont les engrenages se déforment pour de bon ; le contrôle du couple par le courant ne marche pas à fort rapport ; un actionneur proprioceptif ne tient pas son couple de pointe longtemps (la chaleur) : son couple continu par kilogramme mesuré, de 9,7 à 10,1 N·m/kg à l’air calme, 18,2 à l’air forcé, 27,3 refroidi par liquide ; le moteur du genou : 45 N·m, 890 g, K_m = 1,08 N·m/√W.</span> <span class="m-statut">thèse de doctorat</span></li>
-<li id="s-22" value="22"><b>Micro Servo, High Powered, High Torque Metal Gear, TowerPro MG92B</b>, Adafruit (revendeur). <a href="https://www.adafruit.com/products/2307" rel="noopener">adafruit.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 11,95 $ US la pièce (de 1 à 9), 10,76 $ de 10 à 99 ; 3,5 kg·cm à 6 V ; 14 g.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-22" value="22"><b>Micro Servo, High Powered, High Torque Metal Gear, TowerPro MG92B</b>, Adafruit (revendeur). <a href="https://www.adafruit.com/products/2307" rel="noopener">adafruit.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 11,95 $ la pièce (de 1 à 9), 10,76 $ de 10 à 99 (la monnaie n’est pas écrite) ; 3,5 kg·cm à 6 V ; 14 g.</span> <span class="m-statut">revendeur</span></li>
 <li id="s-23" value="23"><b>DS3240 6V 40kg.cm 180deg 1/342 RC Digital Servo Motor Waterproof IP66</b>, Evelta (revendeur, Inde). <a href="https://evelta.com/ds3240-6v-40kg-cm-180deg-1-342-rc-digital-servo-motor-waterproof-ip66/" rel="noopener">evelta.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1 315,70 roupies, taxe comprise (1 115,00 hors taxe) ; 45 kg·cm au blocage à 6,8 V, 36 à 5 V ; 0,17 s pour 60° à 6,8 V ; 60 g ; rapport 1/342 ; 3,9 A au blocage à 6,8 V ; la page dit à la fois « épuisé » et « expédié sous 24 heures », et son titre dit 40 kg·cm à 6 V.</span> <span class="m-statut">revendeur</span></li>
 <li id="s-24" value="24"><b>DS51150 - 12V 150kg.cm 180deg 1/357 RC Digital Servo Motor Waterproof IP67</b>, Evelta (revendeur, Inde). <a href="https://evelta.com/ds51150-12v-150kg-cm-180deg-1-357-rc-digital-servo-motor-waterproof-ip67/" rel="noopener">evelta.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 2 500,68 roupies, taxe comprise (2 119,22 hors taxe) ; au blocage, 150 kg·cm à 10 V, 165 à 12 V, « jusqu’à 173 » à 12,6 V dans le texte, mais 150 à 12,6 V dans le tableau des caractéristiques ; 0,19 s pour 60° à 12,6 V (le tableau), 0,21 s à 12 V (le texte) ; environ 175 g ; rapport 357:1 ; 8,3 A au blocage à 12,6 V ; la page le dit à la fois en stock et épuisé.</span> <span class="m-statut">revendeur</span></li>
 <li id="s-25" value="25"><b>TowerPro Servo Motor SG90 Digital</b>, The Pi Hut (revendeur). <a href="https://thepihut.com/products/towerpro-servo-motor-sg90-digital" rel="noopener">thepihut.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 4 £ (livres sterling) la pièce, TVA comprise (« incl. VAT »), en stock ; 1,8 kg·cm à 4,8 V ; 9 g ; engrenages en nylon.</span> <span class="m-statut">revendeur</span></li>
@@ -1657,7 +1657,7 @@ sourcée ailleurs.</p>
 <li id="s-54" value="54"><b>Real-time Optimal Landing Control of the MIT Mini Cheetah (arXiv:2110.02799, 2021)</b>, S. H. Jeon, S. Kim, D. Kim. <a href="https://arxiv.org/pdf/2110.02799" rel="noopener">arxiv.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Le Mini Cheetah : environ 9 kg, 12 actionneurs modulaires ; chacun donne 17 N·m au plus et 6,9 N·m en continu.</span> <span class="m-statut">article scientifique</span></li>
 <li id="s-55" value="55"><b>Atlas : evolution from research robot to industrial humanoid</b>, Boston Dynamics. <a href="https://bostondynamics.com/blog/atlas-evolution-from-research-robot-to-industrial-humanoid/" rel="noopener">bostondynamics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: L’électrique « pour réduire la complexité, travailler plus silencieusement et améliorer le rendement énergétique ».</span> <span class="m-statut">fabricant</span></li>
 <li id="s-56" value="56"><b>PLN Precision Line, données techniques (catalogue 05/2026)</b>, Neugart. <a href="https://cdn.neugart.com/fileadmin/user_upload/Downloads/Catalog_Chapters/05_2026/PLN/PLN_2026_05_EN.pdf" rel="noopener">cdn.neugart.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Planétaire de précision : rendement 98 % à un étage, 95 % à deux ; jeu standard sous 3 arcmin à un étage, sous 5 à deux.</span> <span class="m-statut">fabricant</span></li>
-<li id="s-57" value="57"><b>Réducteur planétaire 10:1, jeu 15 arcmin, pour NEMA 17</b>, OYO Stepper (revendeur). <a href="https://oyostepper.com/goods-950-PLE-Series-Planetary-Gearbox-Gear-Ratio-10-1-Backlash-15-Arcmin-for-Nema-17-Stepper-Motor.html" rel="noopener">oyostepper.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 45,54 $ (la monnaie n’est pas écrite) ; « Max.Permissible Torque: 5 Nm » (le couple maximal admissible) et « Moment Permissible Torque: 10 Nm » (le moment admissible) ; rendement 96 % ; jeu de 15 arcmin au plus ; 296 g ; le nombre d’étages n’est pas dit.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-57" value="57"><b>Réducteur planétaire 10:1, jeu 15 arcmin, pour NEMA 17</b>, OYO Stepper (revendeur). <a href="https://oyostepper.com/goods-950-PLE-Series-Planetary-Gearbox-Gear-Ratio-10-1-Backlash-15-Arcmin-for-Nema-17-Stepper-Motor.html" rel="noopener">oyostepper.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 45,54 $ (la monnaie n’est pas écrite) ; « Max.Permissible Torque: 5 Nm » (le couple maximal admissible) et « Moment Permissible Torque: 10 Nm » (le moment admissible), et aucun couple nominal ; rendement 96 % ; jeu de 15 arcmin au plus ; 296 g ; le nombre d’étages n’est pas dit.</span> <span class="m-statut">revendeur</span></li>
 <li id="s-58" value="58"><b>Influences of different parameters on selected properties of gears for robot-like systems (Frontiers in Robotics and AI 11, 2024)</b>, F. Oberneder, S. Landler, M. Otto, B. Vogel-Heuser, M. Zimmermann, K. Stahl. <a href="https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1414238/full" rel="noopener">frontiersin.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Sur les données de fabricants d’environ 1 000 réducteurs de précision : le rendement des planétaires chute au-delà d’un rapport d’environ 10 (un étage de plus), celui des harmoniques vers 100 ; à rapport comparable, planétaires et cycloïdaux ont un meilleur rendement que les harmoniques.</span> <span class="m-statut">article scientifique</span></li>
 <li id="s-59" value="59"><b>Robot dog motor (page de la gamme)</b>, CubeMars (T-Motor). <a href="https://www.cubemars.com/categorys/robot-dog-motor" rel="noopener">cubemars.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: AK45-10 : de 119,9 à 155,9 $, 7 N·m, 260 g ; AK60-6 V3.0 : de 229,9 à 298,9 $, 9 N·m, 380 g ; AK80-64 : de 889,9 à 989,9 $, 120 N·m, 850 g, 75 tr/min (les fourchettes de prix ne sont pas expliquées ; la page n’écrit que « $ », sans code de monnaie ; le rapport se lit dans le nom).</span> <span class="m-statut">fabricant</span></li>
 <li id="s-60" value="60"><b>Unitree G1 teardown reveals actuator and cooling tradeoffs</b>, humanoid.guide (septembre 2026), d’après un démontage filmé de Munro Live. <a href="https://humanoid.guide/unitree-g1-teardown-reveals-actuator-and-cooling-tradeoffs/" rel="noopener">humanoid.guide</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Chaque actionneur de hanche, de genou, d’épaule et de coude : un moteur et un réducteur planétaire à deux étages, d’un rapport d’environ 15:1 ; aux genoux, un caloduc en cuivre contre le stator.</span> <span class="m-statut">analyse tierce (démontage)</span></li>
@@ -1667,7 +1667,7 @@ sourcée ailleurs.</p>
 <li id="s-64" value="64"><b>Réducteur cycloïdal de précision RV, série E (HRD-20E)</b>, Oz Robotics (place de marché). <a href="https://ozrobotics.com/shop/industrial-robot-precision-rv-e-series-cycloidal-high-rigidity-gearbox/" rel="noopener">ozrobotics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1 068,00 $ US ; 167 N·m nominal, 833 N·m de pointe momentanée ; rapports de 57 à 153 ; jeu 1 arcmin ; rendement annoncé de 85 à 95 %.</span> <span class="m-statut">place de marché</span></li>
 <li id="s-65" value="65"><b>Ball Screw or Roller Screw: Which Linear Actuator Is Best? (juin 2026)</b>, Tolomatic (fabricant d’actionneurs). <a href="https://www.tolomatic.com/blog/linear-actuator-screw-technologies-ball-and-roller/" rel="noopener">tolomatic.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: La vis à billes autour de 90 % de rendement, la vis à rouleaux de 80 à 85 % ; la vis à rouleaux peut durer jusqu’à 10 fois plus longtemps et tient mieux la vitesse, mais coûte plus cher.</span> <span class="m-statut">fabricant</span></li>
 <li id="s-66" value="66"><b>Recirculating Planetary Roller Screw, série RSC (KGG)</b>, Made-in-China (place de marché). <a href="https://qssh2021.en.made-in-china.com/product/ldHTFPAOfCfI/China-Kgg-Smooth-Motion-Recirculating-Planetary-Roller-Screw-for-Medical-Imaging-Systems-RSC-Series-.html" rel="noopener">qssh2021.en.made-in-china.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: De 850 à 3 200 $ US la pièce (sans dire quelle configuration à quel prix) ; pas de 2 mm ; charge dynamique 30 kN, statique 63,8 kN.</span> <span class="m-statut">place de marché</span></li>
-<li id="s-67" value="67"><b>Standard Size, High Torque, Metal Gear Servo</b>, Adafruit (revendeur). <a href="https://www.adafruit.com/products/1142" rel="noopener">adafruit.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 19,95 $ US la pièce ; « We now carry the Tower-Pro MG-995 » : un TowerPro MG-995 ; 10 kg·cm à 6 V, 8,5 à 4,8 V ; 62,41 g ; 40,7 × 19,7 × 42,9 mm.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-67" value="67"><b>Standard Size, High Torque, Metal Gear Servo</b>, Adafruit (revendeur). <a href="https://www.adafruit.com/products/1142" rel="noopener">adafruit.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 19,95 $ la pièce (la monnaie n’est pas écrite) ; « We now carry the Tower-Pro MG-995 » : un TowerPro MG-995 ; 10 kg·cm à 6 V, 8,5 à 4,8 V ; 62,41 g ; 40,7 × 19,7 × 42,9 mm.</span> <span class="m-statut">revendeur</span></li>
 <li id="s-68" value="68"><b>Waveshare MG996R Servo, Metal Gear, High Torque</b>, RobotShop (revendeur). <a href="https://www.robotshop.com/products/waveshare-mg996r-servo-metal-gear-high-torque" rel="noopener">robotshop.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 6,26 USD, en stock ; « jusqu’à 11 kg·cm » (la tension n’est pas dite) ; un MG996R de marque Waveshare, pas TowerPro ; ni masse ni vitesse.</span> <span class="m-statut">revendeur</span></li>
 <li id="s-69" value="69"><b>STS3215 30 kg Serial Servo (Feetech ST3215-C047, 12 V)</b>, Seeed Studio (revendeur). <a href="https://www.seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html" rel="noopener">seeedstudio.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 22,00 $ US ; 30 kg·cm au blocage, 10 kg·cm nominal ; réducteur de métal 1:345 ; codeur magnétique de 12 bits ; la masse n’est pas donnée.</span> <span class="m-statut">revendeur</span></li>
 <li id="s-70" value="70"><b>FeeTech 12V 30 kg·cm Magnetic Encoding Servo STS3215</b>, RobotShop (revendeur). <a href="https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215" rel="noopener">robotshop.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 31,71 USD, en commande différée ; « jusqu’à 30 kg·cm au blocage ».</span> <span class="m-statut">revendeur</span></li>

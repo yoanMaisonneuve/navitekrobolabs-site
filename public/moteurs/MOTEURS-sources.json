@@ -323,8 +323,8 @@
    "titre": "Micro Servo, High Powered, High Torque Metal Gear, TowerPro MG92B",
    "editeur": "Adafruit (revendeur)",
    "url": "https://www.adafruit.com/products/2307",
-   "lu_le": "2026-12-05",
-   "lu": "11,95 $ US la pièce (de 1 à 9), 10,76 $ de 10 à 99 ; 3,5 kg·cm à 6 V ; 14 g.",
+   "lu_le": "2026-12-06",
+   "lu": "11,95 $ la pièce (de 1 à 9), 10,76 $ de 10 à 99 (la monnaie n'est pas écrite) ; 3,5 kg·cm à 6 V ; 14 g.",
    "statut": "revendeur"
   },
   {
@@ -333,7 +333,7 @@
    "editeur": "Adafruit (revendeur)",
    "url": "https://www.adafruit.com/products/1142",
    "lu_le": "2026-12-06",
-   "lu": "19,95 $ US la pièce ; « We now carry the Tower-Pro MG-995 » : un TowerPro MG-995 ; 10 kg·cm à 6 V, 8,5 à 4,8 V ; 62,41 g ; 40,7 × 19,7 × 42,9 mm.",
+   "lu": "19,95 $ la pièce (la monnaie n'est pas écrite) ; « We now carry the Tower-Pro MG-995 » : un TowerPro MG-995 ; 10 kg·cm à 6 V, 8,5 à 4,8 V ; 62,41 g ; 40,7 × 19,7 × 42,9 mm.",
    "statut": "revendeur"
   },
   {
@@ -594,7 +594,7 @@
    "editeur": "OYO Stepper (revendeur)",
    "url": "https://oyostepper.com/goods-950-PLE-Series-Planetary-Gearbox-Gear-Ratio-10-1-Backlash-15-Arcmin-for-Nema-17-Stepper-Motor.html",
    "lu_le": "2026-12-06",
-   "lu": "45,54 $ (la monnaie n'est pas écrite) ; « Max.Permissible Torque: 5 Nm » (le couple maximal admissible) et « Moment Permissible Torque: 10 Nm » (le moment admissible) ; rendement 96 % ; jeu de 15 arcmin au plus ; 296 g ; le nombre d'étages n'est pas dit.",
+   "lu": "45,54 $ (la monnaie n'est pas écrite) ; « Max.Permissible Torque: 5 Nm » (le couple maximal admissible) et « Moment Permissible Torque: 10 Nm » (le moment admissible), et aucun couple nominal ; rendement 96 % ; jeu de 15 arcmin au plus ; 296 g ; le nombre d'étages n'est pas dit.",
    "statut": "revendeur"
   },
   {
@@ -1078,11 +1078,11 @@
    "nominal_Nm": null,
    "masse_g": 14,
    "rapport": "",
-   "prix": "11,95 $ US",
+   "prix": "11,95 $",
    "prix_num": 11.95,
-   "monnaie": "$ US",
+   "monnaie": "$",
    "source": "adafruit-mg92b",
-   "note": "3,5 kg·cm à 6 V"
+   "note": "3,5 kg·cm à 6 V ; la monnaie n'est pas écrite"
   },
   {
    "produit": "TowerPro MG-995",
@@ -1091,11 +1091,11 @@
    "nominal_Nm": null,
    "masse_g": 62.41,
    "rapport": "",
-   "prix": "19,95 $ US",
+   "prix": "19,95 $",
    "prix_num": 19.95,
-   "monnaie": "$ US",
+   "monnaie": "$",
    "source": "adafruit-1142",
-   "note": "10 kg·cm à 6 V ; nommé dans la description de la page"
+   "note": "10 kg·cm à 6 V ; nommé dans la description de la page ; la monnaie n'est pas écrite"
   },
   {
    "produit": "MG996R (marque Waveshare)",
@@ -1402,15 +1402,15 @@
   {
    "produit": "Réducteur planétaire 10:1 pour moteur NEMA 17 (le réducteur seul)",
    "famille": "planétaire",
-   "crete_Nm": 10.0,
-   "nominal_Nm": 5.0,
+   "crete_Nm": 5.0,
+   "nominal_Nm": null,
    "masse_g": 296,
    "rapport": "10:1",
    "prix": "45,54 $",
    "prix_num": 45.54,
    "monnaie": "$",
    "source": "oyo-planetaire",
-   "note": "10 N·m : son « moment admissible » ; 5 N·m : son « couple maximal admissible » ; la monnaie n'est pas écrite"
+   "note": "10 N·m : le « Moment Permissible Torque » de la page, que la page ne définit pas, non compté ; la monnaie n'est pas écrite"
   },
   {
    "produit": "Moteur pas-à-pas NEMA 17 (17HS19-2004S1)",
