@@ -1,0 +1,3569 @@
+{
+ "date": "2026-12-05",
+ "script": "navitek-recherche/couples_manutention.py",
+ "G": 9.81,
+ "winter": {
+  "longueurs_fraction_H": {
+   "bras": 0.186,
+   "avant_bras": 0.146,
+   "main": 0.108,
+   "cuisse": 0.245,
+   "jambe": 0.246,
+   "tronc": 0.288,
+   "cheville": 0.039,
+   "pied": 0.152
+  },
+  "masses_fraction_M": {
+   "main": 0.006,
+   "avant_bras": 0.016,
+   "bras": 0.028,
+   "cuisse": 0.1,
+   "jambe": 0.0465,
+   "pied": 0.0145,
+   "tronc_tete": 0.578
+  },
+  "centres_de_masse": {
+   "main": 0.506,
+   "avant_bras": 0.43,
+   "bras": 0.436,
+   "cuisse": 0.433,
+   "jambe": 0.433,
+   "tronc_tete": 0.66
+  }
+ },
+ "hypotheses": {
+  "cheville_dans_pied": 0.25,
+  "tete_metatarse": 0.75,
+  "marge_pied": 0.25,
+  "largeur_hanches": 0.1,
+  "caisse_cote_m": 0.3,
+  "pousser_h_m": 1.0,
+  "pousser_F_N": [
+   100.0,
+   200.0
+  ],
+  "marche_genou_deg": [
+   15.0,
+   20.0
+  ],
+  "marche_genou_monter_deg": [
+   55.0,
+   65.0
+  ],
+  "accroupi_genou_deg": [
+   60.0,
+   135.0
+  ],
+  "penche_genou_deg": [
+   0.0,
+   15.0
+  ],
+  "portee_utile": 0.98,
+  "cheville_avant_deg": [
+   -10.0,
+   35.0
+  ],
+  "flexion_hanche_deg": [
+   -10.0,
+   135.0
+  ],
+  "tronc_deg": [
+   -10.0,
+   120.0
+  ],
+  "hanche_haute_min": 0.15,
+  "grille_deg": 1.0
+ },
+ "reference": {
+  "H_m": 1.75,
+  "M_kg": 70.0,
+  "charges_kg": [
+   0.0,
+   5.0,
+   10.0,
+   20.0
+  ]
+ },
+ "taches": [
+  {
+   "cle": "pres",
+   "nom": "Tenir la caisse près du corps (debout ; le bras pend, l'avant-bras à l'horizontale)"
+  },
+  {
+   "cle": "tendus",
+   "nom": "Tenir la caisse bras tendus (debout ; les bras à l'horizontale)"
+  },
+  {
+   "cle": "accroupi",
+   "nom": "La soulever du sol, accroupi (le genou plié de 60° au moins)"
+  },
+  {
+   "cle": "penche",
+   "nom": "La soulever du sol, penché (les jambes presque tendues)"
+  },
+  {
+   "cle": "marche",
+   "nom": "La porter en marchant (l'appui sur une jambe ; la caisse près du corps)"
+  },
+  {
+   "cle": "marche_roulis",
+   "nom": "La porter en marchant : la hanche de côté (l'appui sur une jambe)"
+  },
+  {
+   "cle": "monter",
+   "nom": "Monter une marche avec la caisse (le genou d'appui plié de 55 à 65°)"
+  }
+ ],
+ "corps": [],
+ "reference_resultats": {
+  "pres": {
+   "0.0": {
+    "epaule": 2.64918,
+    "coude": 2.64918,
+    "hanche": 7.46997,
+    "genou": 14.21074,
+    "cheville": 22.17062,
+    "xg": 0.0665,
+    "xp": 0.0665,
+    "controle": 0.0,
+    "angles_deg": {
+     "penche": 3.32
+    },
+    "pos_mains": [
+     0.42888,
+     1.10372
+    ],
+    "pos_epaule": [
+     0.07888,
+     1.42922
+    ]
+   },
+   "5.0": {
+    "epaule": 11.23293,
+    "coude": 11.23293,
+    "hanche": 14.47583,
+    "genou": 18.78089,
+    "cheville": 23.80154,
+    "xg": 0.0665,
+    "xp": 0.0665,
+    "controle": 0.0,
+    "angles_deg": {
+     "penche": 1.94
+    },
+    "pos_mains": [
+     0.3962,
+     1.10522
+    ],
+    "pos_epaule": [
+     0.0462,
+     1.43072
+    ]
+   },
+   "10.0": {
+    "epaule": 19.81668,
+    "coude": 19.81668,
+    "hanche": 21.31751,
+    "genou": 23.22804,
+    "cheville": 25.43245,
+    "xg": 0.0665,
+    "xp": 0.0665,
+    "controle": 0.0,
+    "angles_deg": {
+     "penche": 0.8
+    },
+    "pos_mains": [
+     0.36894,
+     1.10587
+    ],
+    "pos_epaule": [
+     0.01894,
+     1.43137
+    ]
+   },
+   "20.0": {
+    "epaule": 36.98418,
+    "coude": 36.98418,
+    "hanche": 34.64813,
+    "genou": 31.85809,
+    "cheville": 28.69427,
+    "xg": 0.0665,
+    "xp": 0.0665,
+    "controle": 0.0,
+    "angles_deg": {
+     "penche": -1.01
+    },
+    "pos_mains": [
+     0.32601,
+     1.10579
+    ],
+    "pos_epaule": [
+     -0.02399,
+     1.43129
+    ]
+   }
+  },
+  "tendus": {
+   "0.0": {
+    "epaule": 10.29538,
+    "coude": 2.64918,
+    "hanche": 13.22795,
+    "genou": 17.32848,
+    "cheville": 22.17062,
+    "xg": 0.0665,
+    "xp": 0.0665,
+    "controle": 0.0,
+    "angles_deg": {
+     "penche": 2.02
+    },
+    "pos_mains": [
+     0.72348,
+     1.43066
+    ],
+    "pos_epaule": [
+     0.04798,
+     1.43066
+    ]
+   },
+   "5.0": {
+    "epaule": 26.86202,
+    "coude": 11.23293,
+    "hanche": 26.07236,
+    "genou": 25.02408,
+    "cheville": 23.80154,
+    "xg": 0.0665,
+    "xp": 0.0665,
+    "controle": 0.0,
+    "angles_deg": {
+     "penche": -0.47
+    },
+    "pos_mains": [
+     0.66425,
+     1.43145
+    ],
+    "pos_epaule": [
+     -0.01125,
+     1.43145
+    ]
+   },
+   "10.0": {
+    "epaule": 43.42865,
+    "coude": 19.81668,
+    "hanche": 38.61912,
+    "genou": 32.49668,
+    "cheville": 25.43245,
+    "xg": 0.0665,
+    "xp": 0.0665,
+    "controle": 0.0,
+    "angles_deg": {
+     "penche": -2.55
+    },
+    "pos_mains": [
+     0.61481,
+     1.43015
+    ],
+    "pos_epaule": [
+     -0.06069,
+     1.43015
+    ]
+   },
+   "20.0": {
+    "epaule": 76.56193,
+    "coude": 36.98418,
+    "hanche": 63.07311,
+    "genou": 46.96281,
+    "cheville": 28.69427,
+    "xg": 0.0665,
+    "xp": 0.0665,
+    "controle": 0.0,
+    "angles_deg": {
+     "penche": -5.83
+    },
+    "pos_mains": [
+     0.53699,
+     1.42445
+    ],
+    "pos_epaule": [
+     -0.13851,
+     1.42445
+    ]
+   }
+  },
+  "accroupi": {
+   "0.0": {
+    "epaule": 4.44023,
+    "coude": 0.18658,
+    "hanche": 57.99687,
+    "genou": 58.06283,
+    "cheville": 20.84602,
+    "xg": 0.06264,
+    "xp": 0.06264,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 35.0,
+     "genou_flexion": 130.0,
+     "hanche_flexion": 135.0,
+     "tronc": 40.0
+    },
+    "hanche_z": 0.38353,
+    "pos_epaule": [
+     0.14377,
+     0.76961
+    ],
+    "pos_mains": [
+     0.3495,
+     0.15
+    ]
+   },
+   "5.0": {
+    "epaule": 8.77345,
+    "coude": 6.29958,
+    "hanche": 62.27699,
+    "genou": 62.40745,
+    "cheville": 20.42657,
+    "xg": 0.05733,
+    "xp": 0.05733,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 34.0,
+     "genou_flexion": 135.0,
+     "hanche_flexion": 135.0,
+     "tronc": 34.0
+    },
+    "hanche_z": 0.34334,
+    "pos_epaule": [
+     0.10169,
+     0.76118
+    ],
+    "pos_mains": [
+     0.3495,
+     0.15
+    ]
+   },
+   "10.0": {
+    "epaule": 14.57397,
+    "coude": 10.85275,
+    "hanche": 74.98947,
+    "genou": 60.45431,
+    "cheville": 30.56619,
+    "xg": 0.07958,
+    "xp": 0.07958,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 35.0,
+     "genou_flexion": 135.0,
+     "hanche_flexion": 134.0,
+     "tronc": 34.0
+    },
+    "hanche_z": 0.34644,
+    "pos_epaule": [
+     0.10652,
+     0.76428
+    ],
+    "pos_mains": [
+     0.3495,
+     0.15
+    ]
+   },
+   "20.0": {
+    "epaule": 26.49206,
+    "coude": 20.25466,
+    "hanche": 100.73148,
+    "genou": 55.42299,
+    "cheville": 47.70916,
+    "xg": 0.10957,
+    "xp": 0.10957,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 35.0,
+     "genou_flexion": 135.0,
+     "hanche_flexion": 134.0,
+     "tronc": 34.0
+    },
+    "hanche_z": 0.34644,
+    "pos_epaule": [
+     0.10652,
+     0.76428
+    ],
+    "pos_mains": [
+     0.3495,
+     0.15
+    ]
+   }
+  },
+  "penche": {
+   "0.0": {
+    "epaule": 3.45158,
+    "coude": 1.66274,
+    "hanche": 68.70509,
+    "genou": 42.49761,
+    "cheville": 44.8986,
+    "xg": 0.13269,
+    "xp": 0.13269,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 1.0,
+     "genou_flexion": 14.0,
+     "hanche_flexion": 133.0,
+     "tronc": 120.0
+    },
+    "hanche_z": 0.91645,
+    "pos_epaule": [
+     0.34754,
+     0.66445
+    ],
+    "pos_mains": [
+     0.3495,
+     0.15
+    ]
+   },
+   "5.0": {
+    "epaule": 2.76515,
+    "coude": 7.25444,
+    "hanche": 80.09611,
+    "genou": 55.85991,
+    "cheville": 48.10731,
+    "xg": 0.13257,
+    "xp": 0.13257,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": -3.0,
+     "genou_flexion": 8.0,
+     "hanche_flexion": 131.0,
+     "tronc": 120.0
+    },
+    "hanche_z": 0.91903,
+    "pos_epaule": [
+     0.33214,
+     0.66703
+    ],
+    "pos_mains": [
+     0.3495,
+     0.15
+    ]
+   },
+   "10.0": {
+    "epaule": 1.35378,
+    "coude": 13.21332,
+    "hanche": 92.21208,
+    "genou": 70.69714,
+    "cheville": 51.35777,
+    "xg": 0.13257,
+    "xp": 0.13257,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": -7.0,
+     "genou_flexion": 2.0,
+     "hanche_flexion": 129.0,
+     "tronc": 120.0
+    },
+    "hanche_z": 0.91901,
+    "pos_epaule": [
+     0.31694,
+     0.66701
+    ],
+    "pos_mains": [
+     0.3495,
+     0.15
+    ]
+   },
+   "20.0": {
+    "epaule": 4.43613,
+    "coude": 26.71424,
+    "hanche": 119.41117,
+    "genou": 89.15585,
+    "cheville": 57.93296,
+    "xg": 0.13273,
+    "xp": 0.13273,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": -10.0,
+     "genou_flexion": 1.0,
+     "hanche_flexion": 131.0,
+     "tronc": 120.0
+    },
+    "hanche_z": 0.91308,
+    "pos_epaule": [
+     0.27991,
+     0.66108
+    ],
+    "pos_mains": [
+     0.3495,
+     0.15
+    ]
+   }
+  },
+  "marche": {
+   "0.0": {
+    "epaule": 2.64918,
+    "coude": 2.64918,
+    "hanche": 16.92248,
+    "genou": 19.77946,
+    "cheville": 15.00029,
+    "xg": 0.02281,
+    "xp": 0.02281,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 7.0,
+     "genou_flexion": 15.0,
+     "hanche_flexion": 12.0,
+     "tronc": 4.0
+    },
+    "hanche_z": 0.92012,
+    "pos_epaule": [
+     0.02795,
+     1.42289
+    ],
+    "pos_mains": [
+     0.37795,
+     1.09739
+    ]
+   },
+   "5.0": {
+    "epaule": 11.23293,
+    "coude": 11.23293,
+    "hanche": 19.12617,
+    "genou": 20.50261,
+    "cheville": 16.85053,
+    "xg": 0.0238,
+    "xp": 0.0238,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 7.0,
+     "genou_flexion": 15.0,
+     "hanche_flexion": 7.0,
+     "tronc": -1.0
+    },
+    "hanche_z": 0.92012,
+    "pos_epaule": [
+     -0.016,
+     1.42404
+    ],
+    "pos_mains": [
+     0.334,
+     1.09854
+    ]
+   },
+   "10.0": {
+    "epaule": 19.81668,
+    "coude": 19.81668,
+    "hanche": 20.80065,
+    "genou": 21.75497,
+    "cheville": 18.17158,
+    "xg": 0.024,
+    "xp": 0.024,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 7.0,
+     "genou_flexion": 15.0,
+     "hanche_flexion": 3.0,
+     "tronc": -5.0
+    },
+    "hanche_z": 0.92012,
+    "pos_epaule": [
+     -0.05113,
+     1.4222
+    ],
+    "pos_mains": [
+     0.29887,
+     1.0967
+    ]
+   },
+   "20.0": {
+    "epaule": 36.98418,
+    "coude": 36.98418,
+    "hanche": 27.86069,
+    "genou": 26.55271,
+    "cheville": 12.10711,
+    "xg": 0.01446,
+    "xp": 0.01446,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 6.0,
+     "genou_flexion": 15.0,
+     "hanche_flexion": -1.0,
+     "tronc": -10.0
+    },
+    "hanche_z": 0.91986,
+    "pos_epaule": [
+     -0.10959,
+     1.41621
+    ],
+    "pos_mains": [
+     0.24041,
+     1.09071
+    ]
+   }
+  },
+  "marche_roulis": {
+   "0.0": {
+    "hanche_roulis": 60.08625
+   },
+   "5.0": {
+    "hanche_roulis": 64.37812
+   },
+   "10.0": {
+    "hanche_roulis": 68.67
+   },
+   "20.0": {
+    "hanche_roulis": 77.25375
+   }
+  },
+  "monter": {
+   "0.0": {
+    "epaule": 2.64918,
+    "coude": 2.64918,
+    "hanche": 65.01632,
+    "genou": 62.83493,
+    "cheville": 62.26986,
+    "xg": 0.09164,
+    "xp": 0.09164,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 26.0,
+     "genou_flexion": 55.0,
+     "hanche_flexion": 50.0,
+     "tronc": 21.0
+    },
+    "hanche_z": 0.83017,
+    "pos_epaule": [
+     0.16147,
+     1.3007
+    ],
+    "pos_mains": [
+     0.51147,
+     0.9752
+    ]
+   },
+   "5.0": {
+    "epaule": 11.23293,
+    "coude": 11.23293,
+    "hanche": 68.76,
+    "genou": 69.28688,
+    "cheville": 65.07456,
+    "xg": 0.08935,
+    "xp": 0.08935,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 26.0,
+     "genou_flexion": 55.0,
+     "hanche_flexion": 43.0,
+     "tronc": 14.0
+    },
+    "hanche_z": 0.83017,
+    "pos_epaule": [
+     0.10279,
+     1.3192
+    ],
+    "pos_mains": [
+     0.45279,
+     0.9937
+    ]
+   },
+   "10.0": {
+    "epaule": 19.81668,
+    "coude": 19.81668,
+    "hanche": 73.43589,
+    "genou": 74.80664,
+    "cheville": 68.81146,
+    "xg": 0.08852,
+    "xp": 0.08852,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 26.0,
+     "genou_flexion": 55.0,
+     "hanche_flexion": 38.0,
+     "tronc": 9.0
+    },
+    "hanche_z": 0.83017,
+    "pos_epaule": [
+     0.0597,
+     1.32797
+    ],
+    "pos_mains": [
+     0.4097,
+     1.00247
+    ]
+   },
+   "20.0": {
+    "epaule": 36.98418,
+    "coude": 36.98418,
+    "hanche": 78.60238,
+    "genou": 84.6963,
+    "cheville": 83.21192,
+    "xg": 0.095,
+    "xp": 0.095,
+    "controle": 0.0,
+    "angles_deg": {
+     "jambe_avant": 27.0,
+     "genou_flexion": 55.0,
+     "hanche_flexion": 29.0,
+     "tronc": 1.0
+    },
+    "hanche_z": 0.83039,
+    "pos_epaule": [
+     0.00295,
+     1.33432
+    ],
+    "pos_mains": [
+     0.35295,
+     1.00882
+    ]
+   }
+  }
+ },
+ "pousser": {
+  "100.0": {
+   "epaule": 28.55862,
+   "coude": 12.65349,
+   "hanche": 19.60813,
+   "genou": 20.6417,
+   "cheville": 25.58312,
+   "xg": 0.21212,
+   "xp": 0.0665,
+   "controle": 0.0,
+   "angles_deg": {
+    "penche": 10.93
+   },
+   "pos_mains": [
+    0.79768,
+    1.0
+   ],
+   "pos_epaule": [
+    0.2584,
+    1.40679
+   ],
+   "mu_min": 0.14562
+  },
+  "200.0": {
+   "epaule": 44.00647,
+   "coude": 20.50997,
+   "hanche": 24.5381,
+   "genou": 23.30881,
+   "cheville": 28.99562,
+   "xg": 0.35775,
+   "xp": 0.0665,
+   "controle": 0.0,
+   "angles_deg": {
+    "penche": 19.64
+   },
+   "pos_mains": [
+    1.03454,
+    1.0
+   ],
+   "pos_epaule": [
+    0.45814,
+    1.35221
+   ],
+   "mu_min": 0.29125
+  }
+ },
+ "pires_reference": {
+  "epaule": {
+   "0.0": [
+    10.29538,
+    "tendus"
+   ],
+   "5.0": [
+    26.86202,
+    "tendus"
+   ],
+   "10.0": [
+    43.42865,
+    "tendus"
+   ],
+   "20.0": [
+    76.56193,
+    "tendus"
+   ]
+  },
+  "coude": {
+   "0.0": [
+    2.64918,
+    "pres"
+   ],
+   "5.0": [
+    11.23293,
+    "pres"
+   ],
+   "10.0": [
+    19.81668,
+    "tendus"
+   ],
+   "20.0": [
+    36.98418,
+    "tendus"
+   ]
+  },
+  "hanche": {
+   "0.0": [
+    68.70509,
+    "penche"
+   ],
+   "5.0": [
+    80.09611,
+    "penche"
+   ],
+   "10.0": [
+    92.21208,
+    "penche"
+   ],
+   "20.0": [
+    119.41117,
+    "penche"
+   ]
+  },
+  "genou": {
+   "0.0": [
+    62.83493,
+    "monter"
+   ],
+   "5.0": [
+    69.28688,
+    "monter"
+   ],
+   "10.0": [
+    74.80664,
+    "monter"
+   ],
+   "20.0": [
+    89.15585,
+    "penche"
+   ]
+  },
+  "cheville": {
+   "0.0": [
+    62.26986,
+    "monter"
+   ],
+   "5.0": [
+    65.07456,
+    "monter"
+   ],
+   "10.0": [
+    68.81146,
+    "monter"
+   ],
+   "20.0": [
+    83.21192,
+    "monter"
+   ]
+  },
+  "hanche_roulis": {
+   "0.0": [
+    60.08625,
+    "marche_roulis"
+   ],
+   "5.0": [
+    64.37812,
+    "marche_roulis"
+   ],
+   "10.0": [
+    68.67,
+    "marche_roulis"
+   ],
+   "20.0": [
+    77.25375,
+    "marche_roulis"
+   ]
+  }
+ },
+ "tailles": [
+  {
+   "nom": "humanoïde de référence (1,75 m, 70 kg)",
+   "H_m": 1.75,
+   "M_kg": 70.0,
+   "s": 1.0,
+   "charges_kg": [
+    0.0,
+    5.0,
+    10.0,
+    20.0
+   ],
+   "lignes": [
+    {
+     "articulation": "epaule",
+     "couples_Nm": [
+      10.29538,
+      26.86202,
+      43.42865,
+      76.56193
+     ],
+     "gestes": [
+      "tendus",
+      "tendus",
+      "tendus",
+      "tendus"
+     ],
+     "servo_sans_marge": null,
+     "servo_marge_2": null
+    },
+    {
+     "articulation": "coude",
+     "couples_Nm": [
+      2.64918,
+      11.23293,
+      19.81668,
+      36.98418
+     ],
+     "gestes": [
+      "pres",
+      "pres",
+      "tendus",
+      "tendus"
+     ],
+     "servo_sans_marge": null,
+     "servo_marge_2": null
+    },
+    {
+     "articulation": "hanche",
+     "couples_Nm": [
+      68.70509,
+      80.09611,
+      92.21208,
+      119.41117
+     ],
+     "gestes": [
+      "penche",
+      "penche",
+      "penche",
+      "penche"
+     ],
+     "servo_sans_marge": null,
+     "servo_marge_2": null
+    },
+    {
+     "articulation": "genou",
+     "couples_Nm": [
+      62.83493,
+      69.28688,
+      74.80664,
+      89.15585
+     ],
+     "gestes": [
+      "monter",
+      "monter",
+      "monter",
+      "penche"
+     ],
+     "servo_sans_marge": null,
+     "servo_marge_2": null
+    },
+    {
+     "articulation": "cheville",
+     "couples_Nm": [
+      62.26986,
+      65.07456,
+      68.81146,
+      83.21192
+     ],
+     "gestes": [
+      "monter",
+      "monter",
+      "monter",
+      "monter"
+     ],
+     "servo_sans_marge": null,
+     "servo_marge_2": null
+    },
+    {
+     "articulation": "hanche_roulis",
+     "couples_Nm": [
+      60.08625,
+      64.37812,
+      68.67,
+      77.25375
+     ],
+     "gestes": [
+      "marche_roulis",
+      "marche_roulis",
+      "marche_roulis",
+      "marche_roulis"
+     ],
+     "servo_sans_marge": null,
+     "servo_marge_2": null
+    }
+   ],
+   "detail": {
+    "pres": {
+     "0.0": {
+      "epaule": 2.64918,
+      "coude": 2.64918,
+      "hanche": 7.46997,
+      "genou": 14.21074,
+      "cheville": 22.17062,
+      "xg": 0.0665,
+      "xp": 0.0665,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 3.32
+      },
+      "pos_mains": [
+       0.42888,
+       1.10372
+      ],
+      "pos_epaule": [
+       0.07888,
+       1.42922
+      ]
+     },
+     "5.0": {
+      "epaule": 11.23293,
+      "coude": 11.23293,
+      "hanche": 14.47583,
+      "genou": 18.78089,
+      "cheville": 23.80154,
+      "xg": 0.0665,
+      "xp": 0.0665,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 1.94
+      },
+      "pos_mains": [
+       0.3962,
+       1.10522
+      ],
+      "pos_epaule": [
+       0.0462,
+       1.43072
+      ]
+     },
+     "10.0": {
+      "epaule": 19.81668,
+      "coude": 19.81668,
+      "hanche": 21.31751,
+      "genou": 23.22804,
+      "cheville": 25.43245,
+      "xg": 0.0665,
+      "xp": 0.0665,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 0.8
+      },
+      "pos_mains": [
+       0.36894,
+       1.10587
+      ],
+      "pos_epaule": [
+       0.01894,
+       1.43137
+      ]
+     },
+     "20.0": {
+      "epaule": 36.98418,
+      "coude": 36.98418,
+      "hanche": 34.64813,
+      "genou": 31.85809,
+      "cheville": 28.69427,
+      "xg": 0.0665,
+      "xp": 0.0665,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -1.01
+      },
+      "pos_mains": [
+       0.32601,
+       1.10579
+      ],
+      "pos_epaule": [
+       -0.02399,
+       1.43129
+      ]
+     }
+    },
+    "tendus": {
+     "0.0": {
+      "epaule": 10.29538,
+      "coude": 2.64918,
+      "hanche": 13.22795,
+      "genou": 17.32848,
+      "cheville": 22.17062,
+      "xg": 0.0665,
+      "xp": 0.0665,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 2.02
+      },
+      "pos_mains": [
+       0.72348,
+       1.43066
+      ],
+      "pos_epaule": [
+       0.04798,
+       1.43066
+      ]
+     },
+     "5.0": {
+      "epaule": 26.86202,
+      "coude": 11.23293,
+      "hanche": 26.07236,
+      "genou": 25.02408,
+      "cheville": 23.80154,
+      "xg": 0.0665,
+      "xp": 0.0665,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -0.47
+      },
+      "pos_mains": [
+       0.66425,
+       1.43145
+      ],
+      "pos_epaule": [
+       -0.01125,
+       1.43145
+      ]
+     },
+     "10.0": {
+      "epaule": 43.42865,
+      "coude": 19.81668,
+      "hanche": 38.61912,
+      "genou": 32.49668,
+      "cheville": 25.43245,
+      "xg": 0.0665,
+      "xp": 0.0665,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -2.55
+      },
+      "pos_mains": [
+       0.61481,
+       1.43015
+      ],
+      "pos_epaule": [
+       -0.06069,
+       1.43015
+      ]
+     },
+     "20.0": {
+      "epaule": 76.56193,
+      "coude": 36.98418,
+      "hanche": 63.07311,
+      "genou": 46.96281,
+      "cheville": 28.69427,
+      "xg": 0.0665,
+      "xp": 0.0665,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -5.83
+      },
+      "pos_mains": [
+       0.53699,
+       1.42445
+      ],
+      "pos_epaule": [
+       -0.13851,
+       1.42445
+      ]
+     }
+    },
+    "accroupi": {
+     "0.0": {
+      "epaule": 4.44023,
+      "coude": 0.18658,
+      "hanche": 57.99687,
+      "genou": 58.06283,
+      "cheville": 20.84602,
+      "xg": 0.06264,
+      "xp": 0.06264,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 35.0,
+       "genou_flexion": 130.0,
+       "hanche_flexion": 135.0,
+       "tronc": 40.0
+      },
+      "hanche_z": 0.38353,
+      "pos_epaule": [
+       0.14377,
+       0.76961
+      ],
+      "pos_mains": [
+       0.3495,
+       0.15
+      ]
+     },
+     "5.0": {
+      "epaule": 8.77345,
+      "coude": 6.29958,
+      "hanche": 62.27699,
+      "genou": 62.40745,
+      "cheville": 20.42657,
+      "xg": 0.05733,
+      "xp": 0.05733,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 34.0,
+       "genou_flexion": 135.0,
+       "hanche_flexion": 135.0,
+       "tronc": 34.0
+      },
+      "hanche_z": 0.34334,
+      "pos_epaule": [
+       0.10169,
+       0.76118
+      ],
+      "pos_mains": [
+       0.3495,
+       0.15
+      ]
+     },
+     "10.0": {
+      "epaule": 14.57397,
+      "coude": 10.85275,
+      "hanche": 74.98947,
+      "genou": 60.45431,
+      "cheville": 30.56619,
+      "xg": 0.07958,
+      "xp": 0.07958,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 35.0,
+       "genou_flexion": 135.0,
+       "hanche_flexion": 134.0,
+       "tronc": 34.0
+      },
+      "hanche_z": 0.34644,
+      "pos_epaule": [
+       0.10652,
+       0.76428
+      ],
+      "pos_mains": [
+       0.3495,
+       0.15
+      ]
+     },
+     "20.0": {
+      "epaule": 26.49206,
+      "coude": 20.25466,
+      "hanche": 100.73148,
+      "genou": 55.42299,
+      "cheville": 47.70916,
+      "xg": 0.10957,
+      "xp": 0.10957,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 35.0,
+       "genou_flexion": 135.0,
+       "hanche_flexion": 134.0,
+       "tronc": 34.0
+      },
+      "hanche_z": 0.34644,
+      "pos_epaule": [
+       0.10652,
+       0.76428
+      ],
+      "pos_mains": [
+       0.3495,
+       0.15
+      ]
+     }
+    },
+    "penche": {
+     "0.0": {
+      "epaule": 3.45158,
+      "coude": 1.66274,
+      "hanche": 68.70509,
+      "genou": 42.49761,
+      "cheville": 44.8986,
+      "xg": 0.13269,
+      "xp": 0.13269,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 1.0,
+       "genou_flexion": 14.0,
+       "hanche_flexion": 133.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.91645,
+      "pos_epaule": [
+       0.34754,
+       0.66445
+      ],
+      "pos_mains": [
+       0.3495,
+       0.15
+      ]
+     },
+     "5.0": {
+      "epaule": 2.76515,
+      "coude": 7.25444,
+      "hanche": 80.09611,
+      "genou": 55.85991,
+      "cheville": 48.10731,
+      "xg": 0.13257,
+      "xp": 0.13257,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": -3.0,
+       "genou_flexion": 8.0,
+       "hanche_flexion": 131.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.91903,
+      "pos_epaule": [
+       0.33214,
+       0.66703
+      ],
+      "pos_mains": [
+       0.3495,
+       0.15
+      ]
+     },
+     "10.0": {
+      "epaule": 1.35378,
+      "coude": 13.21332,
+      "hanche": 92.21208,
+      "genou": 70.69714,
+      "cheville": 51.35777,
+      "xg": 0.13257,
+      "xp": 0.13257,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": -7.0,
+       "genou_flexion": 2.0,
+       "hanche_flexion": 129.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.91901,
+      "pos_epaule": [
+       0.31694,
+       0.66701
+      ],
+      "pos_mains": [
+       0.3495,
+       0.15
+      ]
+     },
+     "20.0": {
+      "epaule": 4.43613,
+      "coude": 26.71424,
+      "hanche": 119.41117,
+      "genou": 89.15585,
+      "cheville": 57.93296,
+      "xg": 0.13273,
+      "xp": 0.13273,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": -10.0,
+       "genou_flexion": 1.0,
+       "hanche_flexion": 131.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.91308,
+      "pos_epaule": [
+       0.27991,
+       0.66108
+      ],
+      "pos_mains": [
+       0.3495,
+       0.15
+      ]
+     }
+    },
+    "marche": {
+     "0.0": {
+      "epaule": 2.64918,
+      "coude": 2.64918,
+      "hanche": 16.92248,
+      "genou": 19.77946,
+      "cheville": 15.00029,
+      "xg": 0.02281,
+      "xp": 0.02281,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 7.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": 12.0,
+       "tronc": 4.0
+      },
+      "hanche_z": 0.92012,
+      "pos_epaule": [
+       0.02795,
+       1.42289
+      ],
+      "pos_mains": [
+       0.37795,
+       1.09739
+      ]
+     },
+     "5.0": {
+      "epaule": 11.23293,
+      "coude": 11.23293,
+      "hanche": 19.12617,
+      "genou": 20.50261,
+      "cheville": 16.85053,
+      "xg": 0.0238,
+      "xp": 0.0238,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 7.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": 7.0,
+       "tronc": -1.0
+      },
+      "hanche_z": 0.92012,
+      "pos_epaule": [
+       -0.016,
+       1.42404
+      ],
+      "pos_mains": [
+       0.334,
+       1.09854
+      ]
+     },
+     "10.0": {
+      "epaule": 19.81668,
+      "coude": 19.81668,
+      "hanche": 20.80065,
+      "genou": 21.75497,
+      "cheville": 18.17158,
+      "xg": 0.024,
+      "xp": 0.024,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 7.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": 3.0,
+       "tronc": -5.0
+      },
+      "hanche_z": 0.92012,
+      "pos_epaule": [
+       -0.05113,
+       1.4222
+      ],
+      "pos_mains": [
+       0.29887,
+       1.0967
+      ]
+     },
+     "20.0": {
+      "epaule": 36.98418,
+      "coude": 36.98418,
+      "hanche": 27.86069,
+      "genou": 26.55271,
+      "cheville": 12.10711,
+      "xg": 0.01446,
+      "xp": 0.01446,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 6.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": -1.0,
+       "tronc": -10.0
+      },
+      "hanche_z": 0.91986,
+      "pos_epaule": [
+       -0.10959,
+       1.41621
+      ],
+      "pos_mains": [
+       0.24041,
+       1.09071
+      ]
+     }
+    },
+    "marche_roulis": {
+     "0.0": {
+      "hanche_roulis": 60.08625
+     },
+     "5.0": {
+      "hanche_roulis": 64.37812
+     },
+     "10.0": {
+      "hanche_roulis": 68.67
+     },
+     "20.0": {
+      "hanche_roulis": 77.25375
+     }
+    },
+    "monter": {
+     "0.0": {
+      "epaule": 2.64918,
+      "coude": 2.64918,
+      "hanche": 65.01632,
+      "genou": 62.83493,
+      "cheville": 62.26986,
+      "xg": 0.09164,
+      "xp": 0.09164,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 26.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 50.0,
+       "tronc": 21.0
+      },
+      "hanche_z": 0.83017,
+      "pos_epaule": [
+       0.16147,
+       1.3007
+      ],
+      "pos_mains": [
+       0.51147,
+       0.9752
+      ]
+     },
+     "5.0": {
+      "epaule": 11.23293,
+      "coude": 11.23293,
+      "hanche": 68.76,
+      "genou": 69.28688,
+      "cheville": 65.07456,
+      "xg": 0.08935,
+      "xp": 0.08935,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 26.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 43.0,
+       "tronc": 14.0
+      },
+      "hanche_z": 0.83017,
+      "pos_epaule": [
+       0.10279,
+       1.3192
+      ],
+      "pos_mains": [
+       0.45279,
+       0.9937
+      ]
+     },
+     "10.0": {
+      "epaule": 19.81668,
+      "coude": 19.81668,
+      "hanche": 73.43589,
+      "genou": 74.80664,
+      "cheville": 68.81146,
+      "xg": 0.08852,
+      "xp": 0.08852,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 26.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 38.0,
+       "tronc": 9.0
+      },
+      "hanche_z": 0.83017,
+      "pos_epaule": [
+       0.0597,
+       1.32797
+      ],
+      "pos_mains": [
+       0.4097,
+       1.00247
+      ]
+     },
+     "20.0": {
+      "epaule": 36.98418,
+      "coude": 36.98418,
+      "hanche": 78.60238,
+      "genou": 84.6963,
+      "cheville": 83.21192,
+      "xg": 0.095,
+      "xp": 0.095,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 27.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 29.0,
+       "tronc": 1.0
+      },
+      "hanche_z": 0.83039,
+      "pos_epaule": [
+       0.00295,
+       1.33432
+      ],
+      "pos_mains": [
+       0.35295,
+       1.00882
+      ]
+     }
+    }
+   },
+   "pousser": {
+    "100.0": {
+     "epaule": 28.55862,
+     "coude": 12.65349,
+     "hanche": 19.60813,
+     "genou": 20.6417,
+     "cheville": 25.58312,
+     "xg": 0.21212,
+     "xp": 0.0665,
+     "controle": 0.0,
+     "angles_deg": {
+      "penche": 10.93
+     },
+     "pos_mains": [
+      0.79768,
+      1.0
+     ],
+     "pos_epaule": [
+      0.2584,
+      1.40679
+     ],
+     "mu_min": 0.14562
+    },
+    "200.0": {
+     "epaule": 44.00647,
+     "coude": 20.50997,
+     "hanche": 24.5381,
+     "genou": 23.30881,
+     "cheville": 28.99562,
+     "xg": 0.35775,
+     "xp": 0.0665,
+     "controle": 0.0,
+     "angles_deg": {
+      "penche": 19.64
+     },
+     "pos_mains": [
+      1.03454,
+      1.0
+     ],
+     "pos_epaule": [
+      0.45814,
+      1.35221
+     ],
+     "mu_min": 0.29125
+    }
+   }
+  },
+  {
+   "nom": "le grand robot (80 cm, 5,652 kg ; R-309)",
+   "H_m": 0.8,
+   "M_kg": 5.652,
+   "s": 0.45714,
+   "charges_kg": [
+    0.0,
+    0.4037,
+    0.8074,
+    1.6149
+   ],
+   "lignes": [
+    {
+     "articulation": "epaule",
+     "couples_Nm": [
+      0.38001,
+      0.9915,
+      1.603,
+      2.82598
+     ],
+     "gestes": [
+      "tendus",
+      "tendus",
+      "tendus",
+      "tendus"
+     ],
+     "servo_sans_marge": "KST A15-1810 (8,4 V)",
+     "servo_marge_2": "DSServo DS3240 (6,8 V)"
+    },
+    {
+     "articulation": "coude",
+     "couples_Nm": [
+      0.09778,
+      0.41462,
+      0.73145,
+      1.36512
+     ],
+     "gestes": [
+      "monter",
+      "tendus",
+      "tendus",
+      "tendus"
+     ],
+     "servo_sans_marge": "KST A15-1810 (8,4 V)",
+     "servo_marge_2": "KST A15-1810 (8,4 V)"
+    },
+    {
+     "articulation": "hanche",
+     "couples_Nm": [
+      2.53598,
+      2.95643,
+      3.40364,
+      4.40759
+     ],
+     "gestes": [
+      "penche",
+      "penche",
+      "penche",
+      "penche"
+     ],
+     "servo_sans_marge": "DSServo DS3240 (6,8 V)",
+     "servo_marge_2": null
+    },
+    {
+     "articulation": "genou",
+     "couples_Nm": [
+      2.3193,
+      2.55745,
+      2.76119,
+      3.29083
+     ],
+     "gestes": [
+      "monter",
+      "monter",
+      "monter",
+      "penche"
+     ],
+     "servo_sans_marge": "DSServo DS3240 (6,8 V)",
+     "servo_marge_2": null
+    },
+    {
+     "articulation": "cheville",
+     "couples_Nm": [
+      2.29844,
+      2.40197,
+      2.5399,
+      3.07144
+     ],
+     "gestes": [
+      "monter",
+      "monter",
+      "monter",
+      "monter"
+     ],
+     "servo_sans_marge": "DSServo DS3240 (6,8 V)",
+     "servo_marge_2": null
+    },
+    {
+     "articulation": "hanche_roulis",
+     "couples_Nm": [
+      2.21784,
+      2.37626,
+      2.53468,
+      2.85151
+     ],
+     "gestes": [
+      "marche_roulis",
+      "marche_roulis",
+      "marche_roulis",
+      "marche_roulis"
+     ],
+     "servo_sans_marge": "DSServo DS3240 (6,8 V)",
+     "servo_marge_2": null
+    }
+   ],
+   "detail": {
+    "pres": {
+     "0.0": {
+      "epaule": 0.09778,
+      "coude": 0.09778,
+      "hanche": 0.27572,
+      "genou": 0.52453,
+      "cheville": 0.81834,
+      "xg": 0.0304,
+      "xp": 0.0304,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 3.32
+      },
+      "pos_mains": [
+       0.19606,
+       0.50456
+      ],
+      "pos_epaule": [
+       0.03606,
+       0.65336
+      ]
+     },
+     "0.4037": {
+      "epaule": 0.41462,
+      "coude": 0.41462,
+      "hanche": 0.53432,
+      "genou": 0.69322,
+      "cheville": 0.87854,
+      "xg": 0.0304,
+      "xp": 0.0304,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 1.94
+      },
+      "pos_mains": [
+       0.18112,
+       0.50524
+      ],
+      "pos_epaule": [
+       0.02112,
+       0.65404
+      ]
+     },
+     "0.8074": {
+      "epaule": 0.73145,
+      "coude": 0.73145,
+      "hanche": 0.78685,
+      "genou": 0.85737,
+      "cheville": 0.93874,
+      "xg": 0.0304,
+      "xp": 0.0304,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 0.8
+      },
+      "pos_mains": [
+       0.16866,
+       0.50554
+      ],
+      "pos_epaule": [
+       0.00866,
+       0.65434
+      ]
+     },
+     "1.6149": {
+      "epaule": 1.36512,
+      "coude": 1.36512,
+      "hanche": 1.2789,
+      "genou": 1.17591,
+      "cheville": 1.05913,
+      "xg": 0.0304,
+      "xp": 0.0304,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -1.01
+      },
+      "pos_mains": [
+       0.14903,
+       0.5055
+      ],
+      "pos_epaule": [
+       -0.01097,
+       0.6543
+      ]
+     }
+    },
+    "tendus": {
+     "0.0": {
+      "epaule": 0.38001,
+      "coude": 0.09778,
+      "hanche": 0.48826,
+      "genou": 0.63961,
+      "cheville": 0.81834,
+      "xg": 0.0304,
+      "xp": 0.0304,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 2.02
+      },
+      "pos_mains": [
+       0.33073,
+       0.65401
+      ],
+      "pos_epaule": [
+       0.02193,
+       0.65401
+      ]
+     },
+     "0.4037": {
+      "epaule": 0.9915,
+      "coude": 0.41462,
+      "hanche": 0.96236,
+      "genou": 0.92366,
+      "cheville": 0.87854,
+      "xg": 0.0304,
+      "xp": 0.0304,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -0.47
+      },
+      "pos_mains": [
+       0.30366,
+       0.65438
+      ],
+      "pos_epaule": [
+       -0.00514,
+       0.65438
+      ]
+     },
+     "0.8074": {
+      "epaule": 1.603,
+      "coude": 0.73145,
+      "hanche": 1.42547,
+      "genou": 1.19949,
+      "cheville": 0.93874,
+      "xg": 0.0304,
+      "xp": 0.0304,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -2.55
+      },
+      "pos_mains": [
+       0.28106,
+       0.65378
+      ],
+      "pos_epaule": [
+       -0.02774,
+       0.65378
+      ]
+     },
+     "1.6149": {
+      "epaule": 2.82598,
+      "coude": 1.36512,
+      "hanche": 2.32809,
+      "genou": 1.73345,
+      "cheville": 1.05913,
+      "xg": 0.0304,
+      "xp": 0.0304,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -5.83
+      },
+      "pos_mains": [
+       0.24548,
+       0.65118
+      ],
+      "pos_epaule": [
+       -0.06332,
+       0.65118
+      ]
+     }
+    },
+    "accroupi": {
+     "0.0": {
+      "epaule": 0.16389,
+      "coude": 0.00689,
+      "hanche": 2.14072,
+      "genou": 2.14316,
+      "cheville": 0.76945,
+      "xg": 0.02864,
+      "xp": 0.02864,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 35.0,
+       "genou_flexion": 130.0,
+       "hanche_flexion": 135.0,
+       "tronc": 40.0
+      },
+      "hanche_z": 0.17533,
+      "pos_epaule": [
+       0.06572,
+       0.35182
+      ],
+      "pos_mains": [
+       0.15977,
+       0.06857
+      ]
+     },
+     "0.4037": {
+      "epaule": 0.32384,
+      "coude": 0.23252,
+      "hanche": 2.29871,
+      "genou": 2.30352,
+      "cheville": 0.75397,
+      "xg": 0.02621,
+      "xp": 0.02621,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 34.0,
+       "genou_flexion": 135.0,
+       "hanche_flexion": 135.0,
+       "tronc": 34.0
+      },
+      "hanche_z": 0.15696,
+      "pos_epaule": [
+       0.04649,
+       0.34797
+      ],
+      "pos_mains": [
+       0.15977,
+       0.06857
+      ]
+     },
+     "0.8074": {
+      "epaule": 0.53794,
+      "coude": 0.40059,
+      "hanche": 2.76794,
+      "genou": 2.23143,
+      "cheville": 1.12823,
+      "xg": 0.03638,
+      "xp": 0.03638,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 35.0,
+       "genou_flexion": 135.0,
+       "hanche_flexion": 134.0,
+       "tronc": 34.0
+      },
+      "hanche_z": 0.15837,
+      "pos_epaule": [
+       0.0487,
+       0.34938
+      ],
+      "pos_mains": [
+       0.15977,
+       0.06857
+      ]
+     },
+     "1.6149": {
+      "epaule": 0.97785,
+      "coude": 0.74762,
+      "hanche": 3.7181,
+      "genou": 2.04572,
+      "cheville": 1.76099,
+      "xg": 0.05009,
+      "xp": 0.05009,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 35.0,
+       "genou_flexion": 135.0,
+       "hanche_flexion": 134.0,
+       "tronc": 34.0
+      },
+      "hanche_z": 0.15837,
+      "pos_epaule": [
+       0.0487,
+       0.34938
+      ],
+      "pos_mains": [
+       0.15977,
+       0.06857
+      ]
+     }
+    },
+    "penche": {
+     "0.0": {
+      "epaule": 0.1274,
+      "coude": 0.06137,
+      "hanche": 2.53598,
+      "genou": 1.56863,
+      "cheville": 1.65725,
+      "xg": 0.06066,
+      "xp": 0.06066,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 1.0,
+       "genou_flexion": 14.0,
+       "hanche_flexion": 133.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.41895,
+      "pos_epaule": [
+       0.15888,
+       0.30375
+      ],
+      "pos_mains": [
+       0.15977,
+       0.06857
+      ]
+     },
+     "0.4037": {
+      "epaule": 0.10206,
+      "coude": 0.26777,
+      "hanche": 2.95643,
+      "genou": 2.06185,
+      "cheville": 1.77569,
+      "xg": 0.0606,
+      "xp": 0.0606,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": -3.0,
+       "genou_flexion": 8.0,
+       "hanche_flexion": 131.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.42013,
+      "pos_epaule": [
+       0.15183,
+       0.30493
+      ],
+      "pos_mains": [
+       0.15977,
+       0.06857
+      ]
+     },
+     "0.8074": {
+      "epaule": 0.04997,
+      "coude": 0.48772,
+      "hanche": 3.40364,
+      "genou": 2.6095,
+      "cheville": 1.89567,
+      "xg": 0.0606,
+      "xp": 0.0606,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": -7.0,
+       "genou_flexion": 2.0,
+       "hanche_flexion": 129.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.42012,
+      "pos_epaule": [
+       0.14489,
+       0.30492
+      ],
+      "pos_mains": [
+       0.15977,
+       0.06857
+      ]
+     },
+     "1.6149": {
+      "epaule": 0.16374,
+      "coude": 0.98605,
+      "hanche": 4.40759,
+      "genou": 3.29083,
+      "cheville": 2.13836,
+      "xg": 0.06068,
+      "xp": 0.06068,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": -10.0,
+       "genou_flexion": 1.0,
+       "hanche_flexion": 131.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.41741,
+      "pos_epaule": [
+       0.12796,
+       0.30221
+      ],
+      "pos_mains": [
+       0.15977,
+       0.06857
+      ]
+     }
+    },
+    "marche": {
+     "0.0": {
+      "epaule": 0.09778,
+      "coude": 0.09778,
+      "hanche": 0.62463,
+      "genou": 0.73008,
+      "cheville": 0.55368,
+      "xg": 0.01043,
+      "xp": 0.01043,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 7.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": 12.0,
+       "tronc": 4.0
+      },
+      "hanche_z": 0.42063,
+      "pos_epaule": [
+       0.01278,
+       0.65046
+      ],
+      "pos_mains": [
+       0.17278,
+       0.50166
+      ]
+     },
+     "0.4037": {
+      "epaule": 0.41462,
+      "coude": 0.41462,
+      "hanche": 0.70597,
+      "genou": 0.75677,
+      "cheville": 0.62197,
+      "xg": 0.01088,
+      "xp": 0.01088,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 7.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": 7.0,
+       "tronc": -1.0
+      },
+      "hanche_z": 0.42063,
+      "pos_epaule": [
+       -0.00732,
+       0.65099
+      ],
+      "pos_mains": [
+       0.15268,
+       0.50219
+      ]
+     },
+     "0.8074": {
+      "epaule": 0.73145,
+      "coude": 0.73145,
+      "hanche": 0.76777,
+      "genou": 0.803,
+      "cheville": 0.67073,
+      "xg": 0.01097,
+      "xp": 0.01097,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 7.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": 3.0,
+       "tronc": -5.0
+      },
+      "hanche_z": 0.42063,
+      "pos_epaule": [
+       -0.02337,
+       0.65015
+      ],
+      "pos_mains": [
+       0.13663,
+       0.50135
+      ]
+     },
+     "1.6149": {
+      "epaule": 1.36512,
+      "coude": 1.36512,
+      "hanche": 1.02837,
+      "genou": 0.98009,
+      "cheville": 0.44689,
+      "xg": 0.00661,
+      "xp": 0.00661,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 6.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": -1.0,
+       "tronc": -10.0
+      },
+      "hanche_z": 0.42051,
+      "pos_epaule": [
+       -0.0501,
+       0.64741
+      ],
+      "pos_mains": [
+       0.1099,
+       0.49861
+      ]
+     }
+    },
+    "marche_roulis": {
+     "0.0": {
+      "hanche_roulis": 2.21784
+     },
+     "0.4037": {
+      "hanche_roulis": 2.37626
+     },
+     "0.8074": {
+      "hanche_roulis": 2.53468
+     },
+     "1.6149": {
+      "hanche_roulis": 2.85151
+     }
+    },
+    "monter": {
+     "0.0": {
+      "epaule": 0.09778,
+      "coude": 0.09778,
+      "hanche": 2.39982,
+      "genou": 2.3193,
+      "cheville": 2.29844,
+      "xg": 0.04189,
+      "xp": 0.04189,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 26.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 50.0,
+       "tronc": 21.0
+      },
+      "hanche_z": 0.37951,
+      "pos_epaule": [
+       0.07382,
+       0.59461
+      ],
+      "pos_mains": [
+       0.23382,
+       0.44581
+      ]
+     },
+     "0.4037": {
+      "epaule": 0.41462,
+      "coude": 0.41462,
+      "hanche": 2.538,
+      "genou": 2.55745,
+      "cheville": 2.40197,
+      "xg": 0.04084,
+      "xp": 0.04084,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 26.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 43.0,
+       "tronc": 14.0
+      },
+      "hanche_z": 0.37951,
+      "pos_epaule": [
+       0.04699,
+       0.60306
+      ],
+      "pos_mains": [
+       0.20699,
+       0.45426
+      ]
+     },
+     "0.8074": {
+      "epaule": 0.73145,
+      "coude": 0.73145,
+      "hanche": 2.71059,
+      "genou": 2.76119,
+      "cheville": 2.5399,
+      "xg": 0.04047,
+      "xp": 0.04047,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 26.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 38.0,
+       "tronc": 9.0
+      },
+      "hanche_z": 0.37951,
+      "pos_epaule": [
+       0.02729,
+       0.60707
+      ],
+      "pos_mains": [
+       0.18729,
+       0.45827
+      ]
+     },
+     "1.6149": {
+      "epaule": 1.36512,
+      "coude": 1.36512,
+      "hanche": 2.90129,
+      "genou": 3.12623,
+      "cheville": 3.07144,
+      "xg": 0.04343,
+      "xp": 0.04343,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 27.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 29.0,
+       "tronc": 1.0
+      },
+      "hanche_z": 0.37961,
+      "pos_epaule": [
+       0.00135,
+       0.60997
+      ],
+      "pos_mains": [
+       0.16135,
+       0.46117
+      ]
+     }
+    }
+   },
+   "pousser": {
+    "8.0743": {
+     "epaule": 1.05413,
+     "coude": 0.46705,
+     "hanche": 0.72376,
+     "genou": 0.76191,
+     "cheville": 0.9443,
+     "xg": 0.09697,
+     "xp": 0.0304,
+     "controle": 0.0,
+     "angles_deg": {
+      "penche": 10.93
+     },
+     "pos_mains": [
+      0.36465,
+      0.45714
+     ],
+     "pos_epaule": [
+      0.11812,
+      0.6431
+     ],
+     "mu_min": 0.14562
+    },
+    "16.1486": {
+     "epaule": 1.62432,
+     "coude": 0.75704,
+     "hanche": 0.90573,
+     "genou": 0.86035,
+     "cheville": 1.07026,
+     "xg": 0.16354,
+     "xp": 0.0304,
+     "controle": 0.0,
+     "angles_deg": {
+      "penche": 19.64
+     },
+     "pos_mains": [
+      0.47293,
+      0.45714
+     ],
+     "pos_epaule": [
+      0.20943,
+      0.61815
+     ],
+     "mu_min": 0.29125
+    }
+   }
+  },
+  {
+   "nom": "N0.8 (36,8 cm, 0,665 kg ; R-307)",
+   "H_m": 0.36801,
+   "M_kg": 0.66467,
+   "s": 0.21029,
+   "charges_kg": [
+    0.0,
+    0.0475,
+    0.095,
+    0.1899
+   ],
+   "lignes": [
+    {
+     "articulation": "epaule",
+     "couples_Nm": [
+      0.02056,
+      0.05364,
+      0.08672,
+      0.15288
+     ],
+     "gestes": [
+      "tendus",
+      "tendus",
+      "tendus",
+      "tendus"
+     ],
+     "servo_sans_marge": "TowerPro SG90 (4,8 V)",
+     "servo_marge_2": "TowerPro SG90 (4,8 V)"
+    },
+    {
+     "articulation": "coude",
+     "couples_Nm": [
+      0.00529,
+      0.02243,
+      0.03957,
+      0.07385
+     ],
+     "gestes": [
+      "tendus",
+      "tendus",
+      "pres",
+      "tendus"
+     ],
+     "servo_sans_marge": "TowerPro SG90 (4,8 V)",
+     "servo_marge_2": "TowerPro SG90 (4,8 V)"
+    },
+    {
+     "articulation": "hanche",
+     "couples_Nm": [
+      0.13719,
+      0.15993,
+      0.18413,
+      0.23844
+     ],
+     "gestes": [
+      "penche",
+      "penche",
+      "penche",
+      "penche"
+     ],
+     "servo_sans_marge": "TowerPro MG92B (6 V)",
+     "servo_marge_2": "Dynamixel XL330-M288 (6 V)"
+    },
+    {
+     "articulation": "genou",
+     "couples_Nm": [
+      0.12547,
+      0.13835,
+      0.14937,
+      0.17802
+     ],
+     "gestes": [
+      "monter",
+      "monter",
+      "monter",
+      "penche"
+     ],
+     "servo_sans_marge": "TowerPro SG90 (4,8 V)",
+     "servo_marge_2": "TowerPro MG92B (6 V)"
+    },
+    {
+     "articulation": "cheville",
+     "couples_Nm": [
+      0.12434,
+      0.12994,
+      0.1374,
+      0.16616
+     ],
+     "gestes": [
+      "monter",
+      "monter",
+      "monter",
+      "monter"
+     ],
+     "servo_sans_marge": "TowerPro SG90 (4,8 V)",
+     "servo_marge_2": "TowerPro MG92B (6 V)"
+    },
+    {
+     "articulation": "hanche_roulis",
+     "couples_Nm": [
+      0.11998,
+      0.12855,
+      0.13712,
+      0.15426
+     ],
+     "gestes": [
+      "marche_roulis",
+      "marche_roulis",
+      "marche_roulis",
+      "marche_roulis"
+     ],
+     "servo_sans_marge": "TowerPro SG90 (4,8 V)",
+     "servo_marge_2": "TowerPro MG92B (6 V)"
+    }
+   ],
+   "detail": {
+    "pres": {
+     "0.0": {
+      "epaule": 0.00529,
+      "coude": 0.00529,
+      "hanche": 0.01492,
+      "genou": 0.02838,
+      "cheville": 0.04427,
+      "xg": 0.01398,
+      "xp": 0.01398,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 3.32
+      },
+      "pos_mains": [
+       0.09019,
+       0.2321
+      ],
+      "pos_epaule": [
+       0.01659,
+       0.30055
+      ]
+     },
+     "0.0475": {
+      "epaule": 0.02243,
+      "coude": 0.02243,
+      "hanche": 0.02891,
+      "genou": 0.0375,
+      "cheville": 0.04753,
+      "xg": 0.01398,
+      "xp": 0.01398,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 1.94
+      },
+      "pos_mains": [
+       0.08332,
+       0.23242
+      ],
+      "pos_epaule": [
+       0.00972,
+       0.30087
+      ]
+     },
+     "0.095": {
+      "epaule": 0.03957,
+      "coude": 0.03957,
+      "hanche": 0.04257,
+      "genou": 0.04638,
+      "cheville": 0.05078,
+      "xg": 0.01398,
+      "xp": 0.01398,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 0.8
+      },
+      "pos_mains": [
+       0.07758,
+       0.23256
+      ],
+      "pos_epaule": [
+       0.00398,
+       0.30101
+      ]
+     },
+     "0.1899": {
+      "epaule": 0.07385,
+      "coude": 0.07385,
+      "hanche": 0.06918,
+      "genou": 0.06361,
+      "cheville": 0.0573,
+      "xg": 0.01398,
+      "xp": 0.01398,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -1.01
+      },
+      "pos_mains": [
+       0.06856,
+       0.23254
+      ],
+      "pos_epaule": [
+       -0.00504,
+       0.30099
+      ]
+     }
+    },
+    "tendus": {
+     "0.0": {
+      "epaule": 0.02056,
+      "coude": 0.00529,
+      "hanche": 0.02641,
+      "genou": 0.0346,
+      "cheville": 0.04427,
+      "xg": 0.01398,
+      "xp": 0.01398,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": 2.02
+      },
+      "pos_mains": [
+       0.15214,
+       0.30086
+      ],
+      "pos_epaule": [
+       0.01009,
+       0.30086
+      ]
+     },
+     "0.0475": {
+      "epaule": 0.05364,
+      "coude": 0.02243,
+      "hanche": 0.05206,
+      "genou": 0.04997,
+      "cheville": 0.04753,
+      "xg": 0.01398,
+      "xp": 0.01398,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -0.47
+      },
+      "pos_mains": [
+       0.13969,
+       0.30102
+      ],
+      "pos_epaule": [
+       -0.00237,
+       0.30102
+      ]
+     },
+     "0.095": {
+      "epaule": 0.08672,
+      "coude": 0.03957,
+      "hanche": 0.07711,
+      "genou": 0.06489,
+      "cheville": 0.05078,
+      "xg": 0.01398,
+      "xp": 0.01398,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -2.55
+      },
+      "pos_mains": [
+       0.12929,
+       0.30075
+      ],
+      "pos_epaule": [
+       -0.01276,
+       0.30075
+      ]
+     },
+     "0.1899": {
+      "epaule": 0.15288,
+      "coude": 0.07385,
+      "hanche": 0.12594,
+      "genou": 0.09377,
+      "cheville": 0.0573,
+      "xg": 0.01398,
+      "xp": 0.01398,
+      "controle": 0.0,
+      "angles_deg": {
+       "penche": -5.83
+      },
+      "pos_mains": [
+       0.11292,
+       0.29955
+      ],
+      "pos_epaule": [
+       -0.02913,
+       0.29955
+      ]
+     }
+    },
+    "accroupi": {
+     "0.0": {
+      "epaule": 0.00887,
+      "coude": 0.00037,
+      "hanche": 0.11581,
+      "genou": 0.11594,
+      "cheville": 0.04162,
+      "xg": 0.01317,
+      "xp": 0.01317,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 35.0,
+       "genou_flexion": 130.0,
+       "hanche_flexion": 135.0,
+       "tronc": 40.0
+      },
+      "hanche_z": 0.08065,
+      "pos_epaule": [
+       0.03023,
+       0.16184
+      ],
+      "pos_mains": [
+       0.0735,
+       0.03154
+      ]
+     },
+     "0.0475": {
+      "epaule": 0.01752,
+      "coude": 0.01258,
+      "hanche": 0.12435,
+      "genou": 0.12461,
+      "cheville": 0.04079,
+      "xg": 0.01206,
+      "xp": 0.01206,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 34.0,
+       "genou_flexion": 135.0,
+       "hanche_flexion": 135.0,
+       "tronc": 34.0
+      },
+      "hanche_z": 0.0722,
+      "pos_epaule": [
+       0.02139,
+       0.16007
+      ],
+      "pos_mains": [
+       0.0735,
+       0.03154
+      ]
+     },
+     "0.095": {
+      "epaule": 0.0291,
+      "coude": 0.02167,
+      "hanche": 0.14974,
+      "genou": 0.12071,
+      "cheville": 0.06103,
+      "xg": 0.01674,
+      "xp": 0.01674,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 35.0,
+       "genou_flexion": 135.0,
+       "hanche_flexion": 134.0,
+       "tronc": 34.0
+      },
+      "hanche_z": 0.07285,
+      "pos_epaule": [
+       0.0224,
+       0.16072
+      ],
+      "pos_mains": [
+       0.0735,
+       0.03154
+      ]
+     },
+     "0.1899": {
+      "epaule": 0.0529,
+      "coude": 0.04044,
+      "hanche": 0.20114,
+      "genou": 0.11067,
+      "cheville": 0.09526,
+      "xg": 0.02304,
+      "xp": 0.02304,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 35.0,
+       "genou_flexion": 135.0,
+       "hanche_flexion": 134.0,
+       "tronc": 34.0
+      },
+      "hanche_z": 0.07285,
+      "pos_epaule": [
+       0.0224,
+       0.16072
+      ],
+      "pos_mains": [
+       0.0735,
+       0.03154
+      ]
+     }
+    },
+    "penche": {
+     "0.0": {
+      "epaule": 0.00689,
+      "coude": 0.00332,
+      "hanche": 0.13719,
+      "genou": 0.08486,
+      "cheville": 0.08965,
+      "xg": 0.0279,
+      "xp": 0.0279,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 1.0,
+       "genou_flexion": 14.0,
+       "hanche_flexion": 133.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.19272,
+      "pos_epaule": [
+       0.07309,
+       0.13973
+      ],
+      "pos_mains": [
+       0.0735,
+       0.03154
+      ]
+     },
+     "0.0475": {
+      "epaule": 0.00552,
+      "coude": 0.01449,
+      "hanche": 0.15993,
+      "genou": 0.11154,
+      "cheville": 0.09606,
+      "xg": 0.02788,
+      "xp": 0.02788,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": -3.0,
+       "genou_flexion": 8.0,
+       "hanche_flexion": 131.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.19327,
+      "pos_epaule": [
+       0.06985,
+       0.14027
+      ],
+      "pos_mains": [
+       0.0735,
+       0.03154
+      ]
+     },
+     "0.095": {
+      "epaule": 0.0027,
+      "coude": 0.02638,
+      "hanche": 0.18413,
+      "genou": 0.14117,
+      "cheville": 0.10255,
+      "xg": 0.02788,
+      "xp": 0.02788,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": -7.0,
+       "genou_flexion": 2.0,
+       "hanche_flexion": 129.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.19326,
+      "pos_epaule": [
+       0.06665,
+       0.14027
+      ],
+      "pos_mains": [
+       0.0735,
+       0.03154
+      ]
+     },
+     "0.1899": {
+      "epaule": 0.00886,
+      "coude": 0.05334,
+      "hanche": 0.23844,
+      "genou": 0.17802,
+      "cheville": 0.11568,
+      "xg": 0.02791,
+      "xp": 0.02791,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": -10.0,
+       "genou_flexion": 1.0,
+       "hanche_flexion": 131.0,
+       "tronc": 120.0
+      },
+      "hanche_z": 0.19201,
+      "pos_epaule": [
+       0.05886,
+       0.13902
+      ],
+      "pos_mains": [
+       0.0735,
+       0.03154
+      ]
+     }
+    },
+    "marche": {
+     "0.0": {
+      "epaule": 0.00529,
+      "coude": 0.00529,
+      "hanche": 0.03379,
+      "genou": 0.0395,
+      "cheville": 0.02995,
+      "xg": 0.0048,
+      "xp": 0.0048,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 7.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": 12.0,
+       "tronc": 4.0
+      },
+      "hanche_z": 0.19349,
+      "pos_epaule": [
+       0.00588,
+       0.29922
+      ],
+      "pos_mains": [
+       0.07948,
+       0.23077
+      ]
+     },
+     "0.0475": {
+      "epaule": 0.02243,
+      "coude": 0.02243,
+      "hanche": 0.03819,
+      "genou": 0.04094,
+      "cheville": 0.03365,
+      "xg": 0.00501,
+      "xp": 0.00501,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 7.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": 7.0,
+       "tronc": -1.0
+      },
+      "hanche_z": 0.19349,
+      "pos_epaule": [
+       -0.00337,
+       0.29946
+      ],
+      "pos_mains": [
+       0.07024,
+       0.23101
+      ]
+     },
+     "0.095": {
+      "epaule": 0.03957,
+      "coude": 0.03957,
+      "hanche": 0.04153,
+      "genou": 0.04344,
+      "cheville": 0.03628,
+      "xg": 0.00505,
+      "xp": 0.00505,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 7.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": 3.0,
+       "tronc": -5.0
+      },
+      "hanche_z": 0.19349,
+      "pos_epaule": [
+       -0.01075,
+       0.29908
+      ],
+      "pos_mains": [
+       0.06285,
+       0.23063
+      ]
+     },
+     "0.1899": {
+      "epaule": 0.07385,
+      "coude": 0.07385,
+      "hanche": 0.05563,
+      "genou": 0.05302,
+      "cheville": 0.02418,
+      "xg": 0.00304,
+      "xp": 0.00304,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 6.0,
+       "genou_flexion": 15.0,
+       "hanche_flexion": -1.0,
+       "tronc": -10.0
+      },
+      "hanche_z": 0.19344,
+      "pos_epaule": [
+       -0.02305,
+       0.29782
+      ],
+      "pos_mains": [
+       0.05056,
+       0.22937
+      ]
+     }
+    },
+    "marche_roulis": {
+     "0.0": {
+      "hanche_roulis": 0.11998
+     },
+     "0.0475": {
+      "hanche_roulis": 0.12855
+     },
+     "0.095": {
+      "hanche_roulis": 0.13712
+     },
+     "0.1899": {
+      "hanche_roulis": 0.15426
+     }
+    },
+    "monter": {
+     "0.0": {
+      "epaule": 0.00529,
+      "coude": 0.00529,
+      "hanche": 0.12982,
+      "genou": 0.12547,
+      "cheville": 0.12434,
+      "xg": 0.01927,
+      "xp": 0.01927,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 26.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 50.0,
+       "tronc": 21.0
+      },
+      "hanche_z": 0.17458,
+      "pos_epaule": [
+       0.03396,
+       0.27353
+      ],
+      "pos_mains": [
+       0.10756,
+       0.20508
+      ]
+     },
+     "0.0475": {
+      "epaule": 0.02243,
+      "coude": 0.02243,
+      "hanche": 0.1373,
+      "genou": 0.13835,
+      "cheville": 0.12994,
+      "xg": 0.01879,
+      "xp": 0.01879,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 26.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 43.0,
+       "tronc": 14.0
+      },
+      "hanche_z": 0.17458,
+      "pos_epaule": [
+       0.02161,
+       0.27742
+      ],
+      "pos_mains": [
+       0.09522,
+       0.20897
+      ]
+     },
+     "0.095": {
+      "epaule": 0.03957,
+      "coude": 0.03957,
+      "hanche": 0.14664,
+      "genou": 0.14937,
+      "cheville": 0.1374,
+      "xg": 0.01862,
+      "xp": 0.01862,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 26.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 38.0,
+       "tronc": 9.0
+      },
+      "hanche_z": 0.17458,
+      "pos_epaule": [
+       0.01255,
+       0.27926
+      ],
+      "pos_mains": [
+       0.08616,
+       0.21081
+      ]
+     },
+     "0.1899": {
+      "epaule": 0.07385,
+      "coude": 0.07385,
+      "hanche": 0.15695,
+      "genou": 0.16912,
+      "cheville": 0.16616,
+      "xg": 0.01998,
+      "xp": 0.01998,
+      "controle": 0.0,
+      "angles_deg": {
+       "jambe_avant": 27.0,
+       "genou_flexion": 55.0,
+       "hanche_flexion": 29.0,
+       "tronc": 1.0
+      },
+      "hanche_z": 0.17462,
+      "pos_epaule": [
+       0.00062,
+       0.2806
+      ],
+      "pos_mains": [
+       0.07422,
+       0.21215
+      ]
+     }
+    }
+   },
+   "pousser": {
+    "0.9495": {
+     "epaule": 0.05703,
+     "coude": 0.02527,
+     "hanche": 0.03915,
+     "genou": 0.04122,
+     "cheville": 0.05108,
+     "xg": 0.04461,
+     "xp": 0.01398,
+     "controle": 0.0,
+     "angles_deg": {
+      "penche": 10.93
+     },
+     "pos_mains": [
+      0.16775,
+      0.21029
+     ],
+     "pos_epaule": [
+      0.05434,
+      0.29584
+     ],
+     "mu_min": 0.14562
+    },
+    "1.8991": {
+     "epaule": 0.08787,
+     "coude": 0.04095,
+     "hanche": 0.049,
+     "genou": 0.04654,
+     "cheville": 0.0579,
+     "xg": 0.07523,
+     "xp": 0.01398,
+     "controle": 0.0,
+     "angles_deg": {
+      "penche": 19.64
+     },
+     "pos_mains": [
+      0.21756,
+      0.21029
+     ],
+     "pos_epaule": [
+      0.09634,
+      0.28436
+     ],
+     "mu_min": 0.29125
+    }
+   }
+  }
+ ],
+ "loi_echelle": [
+  {
+   "nom": "humanoïde de référence (1,75 m, 70 kg)",
+   "MH": 1.0,
+   "H4": 1.0,
+   "genou_accroupi": 1.0,
+   "hanche_roulis": 1.0
+  },
+  {
+   "nom": "le grand robot (80 cm, 5,652 kg ; R-309)",
+   "MH": 0.03691,
+   "H4": 0.04367,
+   "genou_accroupi": 0.03691,
+   "hanche_roulis": 0.03691
+  },
+  {
+   "nom": "N0.8 (36,8 cm, 0,665 kg ; R-307)",
+   "MH": 0.002,
+   "H4": 0.00196,
+   "genou_accroupi": 0.002,
+   "hanche_roulis": 0.002
+  }
+ ],
+ "reduction_exemple": {
+  "tau_Nm": 84.6963,
+  "w_rad_s": 1.5708,
+  "lignes": [
+   {
+    "N": 1,
+    "eta": 1.0,
+    "type": "aucune (entraînement direct)",
+    "couple_moteur_Nm": 84.6963,
+    "tr_min": 15.0,
+    "inertie_x": 1
+   },
+   {
+    "N": 6,
+    "eta": 0.95,
+    "type": "un étage planétaire (quasi direct drive)",
+    "couple_moteur_Nm": 14.859,
+    "tr_min": 90.0,
+    "inertie_x": 36
+   },
+   {
+    "N": 9,
+    "eta": 0.95,
+    "type": "un étage planétaire (quasi direct drive)",
+    "couple_moteur_Nm": 9.906,
+    "tr_min": 135.0,
+    "inertie_x": 81
+   },
+   {
+    "N": 50,
+    "eta": 0.8,
+    "type": "harmonique",
+    "couple_moteur_Nm": 2.11741,
+    "tr_min": 750.0,
+    "inertie_x": 2500
+   },
+   {
+    "N": 100,
+    "eta": 0.75,
+    "type": "harmonique",
+    "couple_moteur_Nm": 1.12928,
+    "tr_min": 1500.0,
+    "inertie_x": 10000
+   }
+  ]
+ },
+ "servos": [
+  {
+   "nom": "TowerPro SG90 (4,8 V)",
+   "couple_Nm": 0.1766,
+   "masse_kg": 0.009,
+   "cle": "SG90@4.8"
+  },
+  {
+   "nom": "TowerPro MG92B (6 V)",
+   "couple_Nm": 0.34323,
+   "masse_kg": 0.0138,
+   "cle": "MG92B@6"
+  },
+  {
+   "nom": "Dynamixel XL330-M288 (6 V)",
+   "couple_Nm": 0.60017,
+   "masse_kg": 0.018,
+   "cle": "XL330@6"
+  },
+  {
+   "nom": "KST A15-1810 (8,4 V)",
+   "couple_Nm": 1.96133,
+   "masse_kg": 0.042,
+   "cle": "A15-1810@8.4"
+  },
+  {
+   "nom": "DSServo DS3240 (6,8 V)",
+   "couple_Nm": 4.41299,
+   "masse_kg": 0.06,
+   "cle": "DS3240@6.8"
+  }
+ ],
+ "masse_moteurs": [
+  {
+   "nom": "humanoïde de référence (1,75 m, 70 kg)",
+   "M_kg": 70.0,
+   "somme_couples_jambes_Nm": 746.34036,
+   "techniques": [
+    {
+     "technique": "servo de modélisme, SG90",
+     "densite_Nm_kg": 19.62222,
+     "part": 0.54336,
+     "part_marge2": 1.08673,
+     "source": "moteurs_n0.py"
+    },
+    {
+     "technique": "servo à bus, XL330-M288 (6 V)",
+     "densite_Nm_kg": 33.34261,
+     "part": 0.31977,
+     "part_marge2": 0.63954,
+     "source": "moteurs_n0.py"
+    },
+    {
+     "technique": "servo de modélisme, DS3240 (6,8 V)",
+     "densite_Nm_kg": 73.54988,
+     "part": 0.14496,
+     "part_marge2": 0.28993,
+     "source": "moteurs_n0.py"
+    },
+    {
+     "technique": "quasi direct drive, AK80-9 V3.0 (sa pointe)",
+     "densite_Nm_kg": 44.89796,
+     "part": 0.23747,
+     "part_marge2": 0.47494,
+     "source": "CubeMars, fiche du 5.12.2026"
+    },
+    {
+     "technique": "quasi direct drive, AK80-9 V3.0 (son nominal)",
+     "densite_Nm_kg": 18.36735,
+     "part": 0.58049,
+     "part_marge2": 1.16097,
+     "source": "CubeMars, fiche du 5.12.2026"
+    },
+    {
+     "technique": "quasi direct drive, RobStride RS-04 (sa pointe)",
+     "densite_Nm_kg": 84.50704,
+     "part": 0.12617,
+     "part_marge2": 0.25233,
+     "source": "Robotics Center (revendeur), lu le 5.12.2026"
+    },
+    {
+     "technique": "quasi direct drive, RobStride RS-04 (son nominal)",
+     "densite_Nm_kg": 28.16901,
+     "part": 0.3785,
+     "part_marge2": 0.757,
+     "source": "Robotics Center (revendeur), lu le 5.12.2026"
+    }
+   ]
+  },
+  {
+   "nom": "le grand robot (80 cm, 5,652 kg ; R-309)",
+   "M_kg": 5.652,
+   "somme_couples_jambes_Nm": 27.54818,
+   "techniques": [
+    {
+     "technique": "servo de modélisme, SG90",
+     "densite_Nm_kg": 19.62222,
+     "part": 0.24839,
+     "part_marge2": 0.49679,
+     "source": "moteurs_n0.py"
+    },
+    {
+     "technique": "servo à bus, XL330-M288 (6 V)",
+     "densite_Nm_kg": 33.34261,
+     "part": 0.14618,
+     "part_marge2": 0.29236,
+     "source": "moteurs_n0.py"
+    },
+    {
+     "technique": "servo de modélisme, DS3240 (6,8 V)",
+     "densite_Nm_kg": 73.54988,
+     "part": 0.06627,
+     "part_marge2": 0.13254,
+     "source": "moteurs_n0.py"
+    },
+    {
+     "technique": "quasi direct drive, AK80-9 V3.0 (sa pointe)",
+     "densite_Nm_kg": 44.89796,
+     "part": 0.10856,
+     "part_marge2": 0.21712,
+     "source": "CubeMars, fiche du 5.12.2026"
+    },
+    {
+     "technique": "quasi direct drive, AK80-9 V3.0 (son nominal)",
+     "densite_Nm_kg": 18.36735,
+     "part": 0.26537,
+     "part_marge2": 0.53073,
+     "source": "CubeMars, fiche du 5.12.2026"
+    },
+    {
+     "technique": "quasi direct drive, RobStride RS-04 (sa pointe)",
+     "densite_Nm_kg": 84.50704,
+     "part": 0.05768,
+     "part_marge2": 0.11535,
+     "source": "Robotics Center (revendeur), lu le 5.12.2026"
+    },
+    {
+     "technique": "quasi direct drive, RobStride RS-04 (son nominal)",
+     "densite_Nm_kg": 28.16901,
+     "part": 0.17303,
+     "part_marge2": 0.34606,
+     "source": "Robotics Center (revendeur), lu le 5.12.2026"
+    }
+   ]
+  },
+  {
+   "nom": "N0.8 (36,8 cm, 0,665 kg ; R-307)",
+   "M_kg": 0.66467,
+   "somme_couples_jambes_Nm": 1.49028,
+   "techniques": [
+    {
+     "technique": "servo de modélisme, SG90",
+     "densite_Nm_kg": 19.62222,
+     "part": 0.11426,
+     "part_marge2": 0.22853,
+     "source": "moteurs_n0.py"
+    },
+    {
+     "technique": "servo à bus, XL330-M288 (6 V)",
+     "densite_Nm_kg": 33.34261,
+     "part": 0.06725,
+     "part_marge2": 0.13449,
+     "source": "moteurs_n0.py"
+    },
+    {
+     "technique": "servo de modélisme, DS3240 (6,8 V)",
+     "densite_Nm_kg": 73.54988,
+     "part": 0.03048,
+     "part_marge2": 0.06097,
+     "source": "moteurs_n0.py"
+    },
+    {
+     "technique": "quasi direct drive, AK80-9 V3.0 (sa pointe)",
+     "densite_Nm_kg": 44.89796,
+     "part": 0.04994,
+     "part_marge2": 0.09988,
+     "source": "CubeMars, fiche du 5.12.2026"
+    },
+    {
+     "technique": "quasi direct drive, AK80-9 V3.0 (son nominal)",
+     "densite_Nm_kg": 18.36735,
+     "part": 0.12207,
+     "part_marge2": 0.24414,
+     "source": "CubeMars, fiche du 5.12.2026"
+    },
+    {
+     "technique": "quasi direct drive, RobStride RS-04 (sa pointe)",
+     "densite_Nm_kg": 84.50704,
+     "part": 0.02653,
+     "part_marge2": 0.05306,
+     "source": "Robotics Center (revendeur), lu le 5.12.2026"
+    },
+    {
+     "technique": "quasi direct drive, RobStride RS-04 (son nominal)",
+     "densite_Nm_kg": 28.16901,
+     "part": 0.0796,
+     "part_marge2": 0.15919,
+     "source": "Robotics Center (revendeur), lu le 5.12.2026"
+    }
+   ]
+  }
+ ],
+ "sensibilite_hanches": {
+  "w_hyp_m": 0.175,
+  "w_winter_m": 0.33425,
+  "roulis_hyp_Nm": {
+   "0.0": 60.08625,
+   "5.0": 64.37812,
+   "10.0": 68.67,
+   "20.0": 77.25375
+  },
+  "roulis_winter_Nm": {
+   "0.0": 114.76474,
+   "5.0": 122.96222,
+   "10.0": 131.1597,
+   "20.0": 147.55466
+  }
+ },
+ "bornes_touchees": {
+  "accroupi": {
+   "0.0": [
+    "hanche à 135° (sa borne haute)",
+    "jambe à 35° (sa borne haute)"
+   ],
+   "5.0": [
+    "genou à 135° (sa borne haute)",
+    "hanche à 135° (sa borne haute)"
+   ],
+   "10.0": [
+    "genou à 135° (sa borne haute)",
+    "jambe à 35° (sa borne haute)"
+   ],
+   "20.0": [
+    "genou à 135° (sa borne haute)",
+    "jambe à 35° (sa borne haute)"
+   ]
+  },
+  "penche": {
+   "0.0": [
+    "tronc à 120° (sa borne haute)",
+    "centre de pression au bord avant permis"
+   ],
+   "5.0": [
+    "tronc à 120° (sa borne haute)",
+    "centre de pression au bord avant permis"
+   ],
+   "10.0": [
+    "tronc à 120° (sa borne haute)",
+    "centre de pression au bord avant permis"
+   ],
+   "20.0": [
+    "tronc à 120° (sa borne haute)",
+    "jambe à -10° (sa borne basse)",
+    "centre de pression au bord avant permis"
+   ]
+  },
+  "marche": {
+   "0.0": [
+    "genou à 15° (sa borne basse)"
+   ],
+   "5.0": [
+    "genou à 15° (sa borne basse)"
+   ],
+   "10.0": [
+    "genou à 15° (sa borne basse)"
+   ],
+   "20.0": [
+    "genou à 15° (sa borne basse)",
+    "tronc à -10° (sa borne basse)"
+   ]
+  },
+  "monter": {
+   "0.0": [
+    "genou à 55° (sa borne basse)"
+   ],
+   "5.0": [
+    "genou à 55° (sa borne basse)"
+   ],
+   "10.0": [
+    "genou à 55° (sa borne basse)"
+   ],
+   "20.0": [
+    "genou à 55° (sa borne basse)"
+   ]
+  }
+ },
+ "chaleur_tenir": {
+  "Km_Nm_racineW": 1.08,
+  "tau_Nm": 10.0,
+  "lignes": [
+   {
+    "N": 1,
+    "eta": 1.0,
+    "type": "aucune (entraînement direct)",
+    "P_W": 85.73388
+   },
+   {
+    "N": 6,
+    "eta": 0.95,
+    "type": "un étage planétaire (quasi direct drive)",
+    "P_W": 2.63878
+   },
+   {
+    "N": 9,
+    "eta": 0.95,
+    "type": "un étage planétaire (quasi direct drive)",
+    "P_W": 1.17279
+   },
+   {
+    "N": 50,
+    "eta": 0.8,
+    "type": "harmonique",
+    "P_W": 0.05358
+   },
+   {
+    "N": 100,
+    "eta": 0.75,
+    "type": "harmonique",
+    "P_W": 0.01524
+   }
+  ]
+ },
+ "n2": {
+  "H_m": 1.0,
+  "M_kg": 15.0,
+  "caisse_kg": 2.14286,
+  "pires": {
+   "epaule": [
+    5.31779,
+    "tendus"
+   ],
+   "coude": [
+    2.42653,
+    "tendus"
+   ],
+   "hanche": [
+    11.29127,
+    "penche"
+   ],
+   "genou": [
+    9.16,
+    "monter"
+   ],
+   "cheville": [
+    8.42589,
+    "monter"
+   ],
+   "hanche_roulis": [
+    8.40857,
+    "marche_roulis"
+   ]
+  }
+ },
+ "controle_max_Nm": 0.0
+}

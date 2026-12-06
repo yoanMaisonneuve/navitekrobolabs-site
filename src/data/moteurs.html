@@ -1,0 +1,1721 @@
+<h2 id="en-bref">En bref</h2>
+<ol>
+<li><strong>Le couple d’un geste, c’est d’abord le poids du robot.</strong> Pour un humanoïde de 1,75 m et 70 kg, monter une marche demande 63 N·m
+   au genou sans rien porter, 85 avec une caisse de 20 kg ; soulever cette caisse du sol jambes tendues, 119 N·m à chaque hanche ; la
+   tenir bras tendus, 77 N·m à chaque épaule. Ce sont des couples statiques : un geste réel en demande davantage.</li>
+<li><strong>La taille décide de tout.</strong> Aux mêmes proportions, le couple d’un geste va comme la masse fois la taille, donc comme la taille à
+   la puissance quatre. À 37 cm, les mêmes gestes demandent cinq cents fois moins : la classe d’un servo de quelques dollars. À 80 cm,
+   celle du DS3240, le plus fort servo de nos fiches, sans marge. À 1,75 m, des SG90 pèseraient plus de la moitié du robot ; des DS3240,
+   14 % seulement (29 % avec une marge de deux) : ce n’est pas la masse qui chasse les servos de modélisme des grands robots, c’est
+   qu’ils ne se laissent pas pousser, ne tiennent pas leur couple longtemps, et que leurs engrenages peuvent céder quand une charge les
+   force.</li>
+<li><strong>Deux voies se partagent les humanoïdes, et chacune paie un défaut.</strong> Les moteurs sans balais à faible réduction (de 6 à 15) se
+   laissent pousser, encaissent les chocs et lisent leur effort dans leur courant, mais chauffent pour tenir un poids. Les réducteurs
+   harmoniques (des rapports de 30 à 160) sont compacts et précis, mais se laissent mal pousser, et leur couple de pointe momentané est
+   réservé aux chocs et aux arrêts d’urgence. Les vis à billes et à rouleaux, elles, poussent en ligne droite avec une grande force, et
+   se laissent pousser.</li>
+<li><strong>Parmi les actionneurs complets, le newton-mètre ne coûte presque plus rien chez les sans balais.</strong> Lus le 5 décembre 2026, par N·m de pointe :
+   de 2,8 à 22 $ US pour les actionneurs « quasi direct drive » du commerce (un RobStride RS-04, 120 N·m pour 330 $ US chez un
+   revendeur ; un CubeMars AK80-9, 22 N·m pour 479,90 $ US), de 6 à 35 $ US pour des servos de modélisme, de 46 à 66 $ US pour des
+   Dynamixel. Mais un N·m de pointe n’est pas un N·m tenu, et un prix de revendeur n’est pas un prix de fabricant.</li>
+<li><strong>Les fabricants publient peu.</strong> Unitree, Fourier et UBTech publient des couples ; Boston Dynamics et Figure donnent la taille, la
+   masse et la charge, rien de leurs actionneurs ; Agility et 1X en nomment le principe (le cycloïdal, les tendons), sans les couples de leurs jambes ; ce
+   qu’on lit d’Optimus vient d’une présentation de 2022 et de pages tierces.</li>
+<li><strong>Pour nous</strong> : des servos de modélisme jusqu’au grand robot de 80 cm, la dernière taille où le DS3240, le plus fort de nos fiches,
+   tient, et au plafond : dans notre simulation, ses hanches de côté sont à leur couple maximal de la moitié aux trois quarts du temps.
+   Un servo plus fort de la même famille existe (le DS51150, 150 kg·cm à 10 V, environ 175 g) : nous ne l’avons pas essayé. Au-dessus,
+   des moteurs sans balais peu réduits, essayés d’abord en simulation.</li>
+</ol>
+<h2 id="1-les-grandeurs-et-leurs-équations">1. Les grandeurs, et leurs équations</h2>
+<p>Un moteur de robot se juge sur trois nombres et un comportement : le <strong>couple</strong> qu’il donne (la force qui fait tourner, en
+newton-mètres, N·m), la <strong>vitesse</strong> à laquelle il le donne, sa <strong>masse</strong> ; et la façon dont il réagit quand le monde le pousse (un
+choc, un pied qui touche le sol plus tôt que prévu). Les fiches des servos de modélisme parlent en kg·cm (1 kg·cm = 0,0981 N·m) ; nous
+écrivons tout en N·m.</p>
+<p>Le couple qu’il faut pour tenir une masse immobile, c’est son poids multiplié par la distance horizontale qui le sépare de l’axe :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mi>m</mi><mspace width="0.167em" /><mi>g</mi><mspace width="0.167em" /><mi>d</mi></mrow></math></div>
+<p>Pour la mettre en mouvement, il faut en plus de quoi l’accélérer ; et la puissance, c’est le couple multiplié par la vitesse de
+rotation :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mi>m</mi><mspace width="0.167em" /><mi>g</mi><mspace width="0.167em" /><mi>d</mi><mo>&#x0002B;</mo><mi>J</mi><mspace width="0.167em" /><mover><mrow><mi>&#x003B8;</mi></mrow><mo>&#x000A8;</mo></mover><mspace width="2em" /><mi>P</mi><mo>&#x0003D;</mo><mi>&#x003C4;</mi><mspace width="0.167em" /><mi>&#x003C9;</mi></mrow></math></div>
+<p>Presque aucun moteur électrique ne donne son couple à la vitesse d’une articulation : il tourne vite et force peu. Une <strong>réduction</strong> de
+rapport N (des engrenages, une vis) multiplie son couple par N, divise sa vitesse par N, perd une part de l’énergie (η est son
+rendement), et multiplie par N² l’inertie de son rotor vue de l’articulation <span class="m-ref">[<a href="#s-1">1</a>]</span> :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C4;</mi><mi>m</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C4;</mi></mrow><mrow><mi>N</mi><mspace width="0.167em" /><mi>&#x003B7;</mi></mrow></mfrac><mspace width="2em" /><msub><mi>&#x003C9;</mi><mi>m</mi></msub><mo>&#x0003D;</mo><mi>N</mi><mspace width="0.167em" /><mi>&#x003C9;</mi><mspace width="2em" /><msub><mi>J</mi><mrow><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msup><mi>N</mi><mn>2</mn></msup><mspace width="0.167em" /><msub><mi>J</mi><mi>m</mi></msub></mrow></math></div>
+<p>Le moteur, lui, transforme le courant en couple, et chauffe comme le carré du courant. Tenir un couple sans bouger ne fournit aucun
+travail, mais coûte de la chaleur ; la constante de moteur K_m la résume <span class="m-ref">[<a href="#s-1">1</a>]</span> :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C4;</mi><mi>m</mi></msub><mo>&#x0003D;</mo><msub><mi>K</mi><mi>t</mi></msub><mspace width="0.167em" /><mi>I</mi><mspace width="2em" /><msub><mi>P</mi><mi>J</mi></msub><mo>&#x0003D;</mo><mi>R</mi><mspace width="0.167em" /><msup><mi>I</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow><mrow><msub><mi>K</mi><mi>m</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup><mspace width="2em" /><msub><mi>K</mi><mi>m</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>K</mi><mi>t</mi></msub></mrow><mrow><msqrt><mrow><mi>R</mi></mrow></msqrt></mrow></mfrac></mrow></math></div>
+<p>Un piège : pour un moteur à courant continu à balais, K_t (en N·m/A) égale la constante de force contre-électromotrice (en volts par
+radian par seconde) <span class="m-ref">[<a href="#s-2">2</a>]</span>, d’où la règle K_t = 60/(2π·K_V) ≈ 9,55/K_V, K_V étant la vitesse à vide en tours par minute par volt.
+Pour un moteur sans balais, l’égalité dépend du bobinage et de la façon de compter le courant, et les fabricants ne comptent pas tous de
+la même façon <span class="m-ref">[<a href="#s-3">3</a>]</span>. La règle « K_t ≈ 8,27/K_V » qu’on lit chez un fabricant de variateurs <span class="m-ref">[<a href="#s-4">4</a>]</span> en est une version : 8,27,
+c’est (√3/2)·(60/2π), le facteur d’une convention de courant donnée <span class="m-ref">[<a href="#s-3">3</a>]</span>.</p>
+<p>Enfin, la loi d’échelle : à forme égale, la masse va comme le cube de la taille, les bras de levier comme la taille ; le couple d’un
+geste va donc comme M·H, soit, à densité égale, comme la puissance quatrième de la taille :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0221D;</mo><mi>M</mi><mspace width="0.167em" /><mi>H</mi><mo>&#x0221D;</mo><msup><mi>H</mi><mn>4</mn></msup></mrow></math></div>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 1"><table class="m-etroit">
+<thead>
+<tr>
+<th>Symbole</th>
+<th>Ce que c’est</th>
+<th>Unité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math></td>
+<td>le couple à l’articulation</td>
+<td>N·m</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></td>
+<td>la masse portée ou soulevée</td>
+<td>kg</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></td>
+<td>l’accélération de la pesanteur, 9,81</td>
+<td>m/s²</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></td>
+<td>la distance horizontale entre l’axe et le centre de masse de ce qui est porté</td>
+<td>m</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>&#x003B8;</mi></mrow><mo>&#x000A8;</mo></mover></mrow></math></td>
+<td>l’inertie autour de l’axe ; l’accélération angulaire</td>
+<td>kg·m² ; rad/s²</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C9;</mi></mrow></math></td>
+<td>la puissance ; la vitesse de rotation</td>
+<td>W ; rad/s</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math></td>
+<td>le rapport de réduction ; son rendement (de 0 à 1)</td>
+<td>sans unité</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C9;</mi><mi>m</mi></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>J</mi><mi>m</mi></msub></mrow></math></td>
+<td>le couple, la vitesse et l’inertie du rotor, côté moteur</td>
+<td>N·m ; rad/s ; kg·m²</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mi>t</mi></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mi>V</mi></msub></mrow></math></td>
+<td>la constante de couple ; la vitesse à vide par volt</td>
+<td>N·m/A ; tr/min par volt</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></td>
+<td>le courant ; la résistance du bobinage</td>
+<td>A ; Ω</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>J</mi></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mi>m</mi></msub></mrow></math></td>
+<td>la chaleur dégagée ; la constante de moteur</td>
+<td>W ; N·m/√W</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></td>
+<td>la masse et la taille du robot</td>
+<td>kg ; m</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-ce-que-demandent-des-gestes-de-manutention">2. Ce que demandent des gestes de manutention</h2>
+<h3 id="le-modèle">Le modèle</h3>
+<p>Pour chiffrer un geste, il faut un corps. Nous prenons un humanoïde de <strong>1,75 m et 70 kg</strong> aux proportions d’un adulte, celles du
+tableau de Winter <span class="m-ref">[<a href="#s-5">5</a>]</span> : chaque segment y a sa longueur (une fraction de la taille), sa masse (une fraction de la masse) et la place
+de son centre de masse. Chaque articulation du robot est placée au centre de l’articulation humaine ; le tronc est rigide de la hanche à
+l’épaule (un robot sans colonne vertébrale : sa hanche fait tout le travail du dos).</p>
+<p>Puis la statique, geste par geste et charge par charge. Le script <code>couples_manutention.py</code> pose le corps, garde le centre de masse du
+corps et de la caisse au-dessus de la moitié centrale du pied (une posture au bord de l’équilibre tombe : notre cahier R-309 l’a vu), et
+calcule le couple de chaque articulation par l’équation du § 1, la somme sur tout ce qu’elle porte. Debout, le corps se penche autour des
+chevilles jusqu’à l’équilibre ; au sol et sur une jambe, le script essaie toutes les postures permises au degré près et garde celle dont
+le plus grand couple de jambe est le plus petit (la méthode de notre cahier R-307). Les deux côtés du corps sont égaux : sur deux pieds,
+chaque jambe porte la moitié ; chaque bras porte la moitié de la caisse. <strong>Tous les couples sont par articulation</strong> (un genou, une
+épaule), en N·m. Le script vérifie l’équilibre de chaque posture : les moments au-dessus et au-dessous de la cheville se compensent, à
+10⁻¹² N·m près.</p>
+<p>La caisse : un cube de 30 cm, tenu par ses côtés à mi-hauteur ; au sol, posée contre la pointe des pieds. « Près du corps » : le bras
+pend, l’avant-bras à l’horizontale, la caisse à 35 cm devant l’épaule. « Bras tendus » : les bras à l’horizontale, la caisse à 68 cm.
+C’est la distance qui fait le couple, et les règles du travail le savent : l’équation de levage du NIOSH, l’institut américain de santé
+au travail, part de 23 kg pour un humain, les mains à 25 cm des chevilles, et réduit la charge en proportion quand les mains s’éloignent
+(0,40 fois à 63 cm, rien au-delà) <span class="m-ref">[<a href="#s-6">6</a>]</span> ; son critère : la compression du bas du dos, qui va comme la charge fois sa distance <span class="m-ref">[<a href="#s-7">7</a>]</span>.</p>
+<p><strong>Les bornes de la recherche.</strong> Au sol et sur une jambe, le script n’essaie que des postures permises, dans des bornes que nous avons
+choisies proches de celles d’un humain ; quand une posture trouvée touche une borne, son couple dépend de cette borne (une borne plus
+large donnerait un autre couple). Le tableau dit les bornes, et celles que touchent les postures trouvées. Le plus important : accroupi,
+le genou touche sa borne de 135° dès 5 kg, la hanche la sienne (135°) sans caisse et à 5 kg, et la jambe sa borne de 35° en avant aux
+autres charges ; penché, le tronc touche sa borne de 120° à toutes les charges, et le centre de pression le bord avant permis. Les 101 et
+119 N·m de la hanche avec 20 kg en dépendent. En marchant et sur la marche, le genou d’appui est à la borne basse de la plage que nous
+lui donnons (15° et 55°) : ces plages sont nos choix (le § 8).</p>
+<p>Les bornes communes : la jambe penchée de −10 à 35° en avant ; la hanche pliée de −10 à 135° ; le tronc penché de −10 à 120° ; la hanche à 0,15 H du sol au moins ; le centre de pression dans la moitié centrale du pied.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 2 (il défile de côté)"><table style="min-width: 900px">
+<thead>
+<tr>
+<th>Geste</th>
+<th>Le genou plié de</th>
+<th>Sans caisse</th>
+<th>5 kg</th>
+<th>10 kg</th>
+<th>20 kg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La soulever du sol, accroupi</td>
+<td>de 60 à 135°</td>
+<td>hanche à 135° (sa borne haute) ; jambe à 35° (sa borne haute)</td>
+<td>genou à 135° (sa borne haute) ; hanche à 135° (sa borne haute)</td>
+<td>genou à 135° (sa borne haute) ; jambe à 35° (sa borne haute)</td>
+<td>genou à 135° (sa borne haute) ; jambe à 35° (sa borne haute)</td>
+</tr>
+<tr>
+<td>La soulever du sol, penché</td>
+<td>de 0 à 15°</td>
+<td>tronc à 120° (sa borne haute) ; centre de pression au bord avant permis</td>
+<td>tronc à 120° (sa borne haute) ; centre de pression au bord avant permis</td>
+<td>tronc à 120° (sa borne haute) ; centre de pression au bord avant permis</td>
+<td>tronc à 120° (sa borne haute) ; jambe à −10° (sa borne basse) ; centre de pression au bord avant permis</td>
+</tr>
+<tr>
+<td>La porter en marchant</td>
+<td>de 15 à 20°</td>
+<td>genou à 15° (sa borne basse)</td>
+<td>genou à 15° (sa borne basse)</td>
+<td>genou à 15° (sa borne basse)</td>
+<td>genou à 15° (sa borne basse) ; tronc à −10° (sa borne basse)</td>
+</tr>
+<tr>
+<td>Monter une marche avec elle</td>
+<td>de 55 à 65°</td>
+<td>genou à 55° (sa borne basse)</td>
+<td>genou à 55° (sa borne basse)</td>
+<td>genou à 55° (sa borne basse)</td>
+<td>genou à 55° (sa borne basse)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Refaire le calcul.</strong> Notre dépôt de travail est privé ; le script, ses résultats et le registre des sources de cette page se
+téléchargent ici : <a href="/moteurs/couples_manutention.py">couples_manutention.py</a> (Python 3 et NumPy ; il tourne seul et réécrit
+<a href="/moteurs/couples-manutention.json">couples-manutention.json</a> à l’identique), et <a href="/moteurs/MOTEURS-sources.json">MOTEURS-sources.json</a>
+(chaque source, son lien, ce qui y a été lu, la date).</p>
+<h3 id="le-couple-geste-par-geste">Le couple, geste par geste</h3>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 3 (il défile de côté)"><table style="min-width: 1050px">
+<thead>
+<tr>
+<th>Geste</th>
+<th>Articulation</th>
+<th>Sans caisse</th>
+<th>5 kg</th>
+<th>10 kg</th>
+<th>20 kg</th>
+<th>La posture trouvée, avec 20 kg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tenir la caisse près du corps</strong></td>
+<td>Épaule</td>
+<td>2,6</td>
+<td>11,2</td>
+<td>19,8</td>
+<td>37,0</td>
+<td>debout, penché de 1,0° en arrière</td>
+</tr>
+<tr>
+<td></td>
+<td>Hanche (tangage)</td>
+<td>7,5</td>
+<td>14,5</td>
+<td>21,3</td>
+<td>34,6</td>
+<td>″</td>
+</tr>
+<tr>
+<td></td>
+<td>Cheville</td>
+<td>22,2</td>
+<td>23,8</td>
+<td>25,4</td>
+<td>28,7</td>
+<td>″</td>
+</tr>
+<tr>
+<td><strong>La tenir bras tendus</strong></td>
+<td>Épaule</td>
+<td>10,3</td>
+<td>26,9</td>
+<td>43,4</td>
+<td>76,6</td>
+<td>debout, penché de 5,8° en arrière</td>
+</tr>
+<tr>
+<td></td>
+<td>Coude</td>
+<td>2,6</td>
+<td>11,2</td>
+<td>19,8</td>
+<td>37,0</td>
+<td>″</td>
+</tr>
+<tr>
+<td></td>
+<td>Hanche (tangage)</td>
+<td>13,2</td>
+<td>26,1</td>
+<td>38,6</td>
+<td>63,1</td>
+<td>″</td>
+</tr>
+<tr>
+<td><strong>La soulever du sol, accroupi</strong></td>
+<td>Hanche (tangage)</td>
+<td>58,0</td>
+<td>62,3</td>
+<td>75,0</td>
+<td>100,7</td>
+<td>genou plié de 135°, hanche pliée de 134°, tronc penché de 34° en avant</td>
+</tr>
+<tr>
+<td></td>
+<td>Genou</td>
+<td>58,1</td>
+<td>62,4</td>
+<td>60,5</td>
+<td>55,4</td>
+<td>″</td>
+</tr>
+<tr>
+<td></td>
+<td>Cheville</td>
+<td>20,8</td>
+<td>20,4</td>
+<td>30,6</td>
+<td>47,7</td>
+<td>″</td>
+</tr>
+<tr>
+<td></td>
+<td>Épaule</td>
+<td>4,4</td>
+<td>8,8</td>
+<td>14,6</td>
+<td>26,5</td>
+<td>″</td>
+</tr>
+<tr>
+<td><strong>La soulever du sol, penché</strong></td>
+<td>Hanche (tangage)</td>
+<td>68,7</td>
+<td>80,1</td>
+<td>92,2</td>
+<td>119,4</td>
+<td>genou plié de 1°, hanche pliée de 131°, tronc penché de 120° en avant</td>
+</tr>
+<tr>
+<td></td>
+<td>Genou</td>
+<td>42,5</td>
+<td>55,9</td>
+<td>70,7</td>
+<td>89,2</td>
+<td>″</td>
+</tr>
+<tr>
+<td><strong>La porter en marchant</strong></td>
+<td>Genou</td>
+<td>19,8</td>
+<td>20,5</td>
+<td>21,8</td>
+<td>26,6</td>
+<td>genou plié de 15°, hanche tendue de 1° en arrière, tronc penché de 10° en arrière</td>
+</tr>
+<tr>
+<td></td>
+<td>Hanche, de côté (roulis)</td>
+<td>60,1</td>
+<td>64,4</td>
+<td>68,7</td>
+<td>77,3</td>
+<td>la convention de R-307 (plus bas)</td>
+</tr>
+<tr>
+<td><strong>Monter une marche avec elle</strong></td>
+<td>Hanche (tangage)</td>
+<td>65,0</td>
+<td>68,8</td>
+<td>73,4</td>
+<td>78,6</td>
+<td>genou plié de 55°, hanche pliée de 29°, tronc penché de 1° en avant</td>
+</tr>
+<tr>
+<td></td>
+<td>Genou</td>
+<td>62,8</td>
+<td>69,3</td>
+<td>74,8</td>
+<td>84,7</td>
+<td>″</td>
+</tr>
+<tr>
+<td></td>
+<td>Cheville</td>
+<td>62,3</td>
+<td>65,1</td>
+<td>68,8</td>
+<td>83,2</td>
+<td>″</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce qu’on y lit :</p>
+<ul>
+<li><strong>La distance fait le couple.</strong> Avec 20 kg, l’épaule demande 77 N·m bras tendus et 37 près du corps : rapprocher la caisse de 68 à
+  35 cm divise le couple par deux. Plier le coude ne soulage l’épaule que parce que la caisse se rapproche : tant que le coude reste
+  sous l’épaule, l’épaule porte le même couple que lui.</li>
+<li><strong>Le corps pèse plus que la caisse.</strong> Monter une marche demande 63 N·m au genou sans rien porter ; 20 kg n’en ajoutent que 22. Pour
+  les jambes, la caisse n’est qu’une part du poids à porter : 20 kg, c’est 29 % de la masse du robot.</li>
+<li><strong>Se pencher jambes tendues coûte le plus à la hanche</strong> : 119 N·m avec 20 kg, contre 101 accroupi (notre tronc rigide doit alors
+  pencher de 120°, sous l’horizontale ; un humain plie aussi sa colonne). Et jambes tendues, le genou porte encore 89 N·m : un humain
+  verrouille son genou en extension et ses ligaments portent ; un robot sans butée doit le tenir au moteur.</li>
+<li><strong>La hanche de côté travaille à chaque pas.</strong> En marchant, sur une jambe, la hanche d’appui porte tout le haut du corps à côté
+  d’elle : 60 N·m sans caisse. Nous suivons la convention de R-307 (le centre de masse sur la ligne du milieu, la hanche d’appui à
+  8,75 cm de lui) ; R-309 a mesuré, sur un appui immobile, 126 % de cette valeur, parce que la jambe doit pencher pour mettre le corps
+  au-dessus du pied.</li>
+<li><strong>Une posture qui s’adapte.</strong> Le genou de l’accroupi baisse quand la caisse s’alourdit (58 N·m sans caisse, 55 avec 20 kg) : la
+  posture choisie protège la hanche, devenue la plus chargée, et le genou en reprend moins. C’est la règle du plus grand couple le plus
+  petit, pas une erreur ; elle dit aussi qu’un robot qui ne choisit pas sa posture paiera plus.</li>
+</ul>
+<h3 id="le-plus-grand-couple-de-chaque-articulation">Le plus grand couple de chaque articulation</h3>
+<p>C’est le tableau d’un cahier des charges : un humanoïde de 70 kg qui doit faire tous ces gestes avec 20 kg demande au moins ces couples,
+en statique, avant toute marge.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 4 (il défile de côté)"><table style="min-width: 720px">
+<thead>
+<tr>
+<th>Articulation</th>
+<th>Sans caisse</th>
+<th>5 kg</th>
+<th>10 kg</th>
+<th>20 kg</th>
+<th>Le geste qui le demande, avec 20 kg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Épaule</td>
+<td>10,3</td>
+<td>26,9</td>
+<td>43,4</td>
+<td>76,6</td>
+<td>la tenir bras tendus</td>
+</tr>
+<tr>
+<td>Coude</td>
+<td>2,6</td>
+<td>11,2</td>
+<td>19,8</td>
+<td>37,0</td>
+<td>la tenir bras tendus</td>
+</tr>
+<tr>
+<td>Hanche (tangage)</td>
+<td>68,7</td>
+<td>80,1</td>
+<td>92,2</td>
+<td>119,4</td>
+<td>la soulever du sol, penché</td>
+</tr>
+<tr>
+<td>Genou</td>
+<td>62,8</td>
+<td>69,3</td>
+<td>74,8</td>
+<td>89,2</td>
+<td>la soulever du sol, penché</td>
+</tr>
+<tr>
+<td>Cheville</td>
+<td>62,3</td>
+<td>65,1</td>
+<td>68,8</td>
+<td>83,2</td>
+<td>monter une marche avec elle</td>
+</tr>
+<tr>
+<td>Hanche, de côté (roulis)</td>
+<td>60,1</td>
+<td>64,4</td>
+<td>68,7</td>
+<td>77,3</td>
+<td>la porter en marchant</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pousser-un-chariot">Pousser un chariot</h3>
+<p>Pousser est d’abord une affaire de posture et de frottement. Le chariot repousse les mains vers l’arrière ; pour ne pas basculer, le
+robot porte son centre de masse devant ses pieds, d’autant plus loin que la poussée est forte et la poignée haute (le centre de pression
+x_p = x_G − F·h/W, que nous gardons au milieu du pied), et ses pieds doivent accrocher le sol : le frottement minimal est μ = F/W. La
+poignée est à 1 m, les bras tendus vers elle. Les deux poussées essayées sont celles des guides : environ 100 N pour garder un chariot en
+mouvement, 200 N pour le démarrer (les forces-guides d’un homme, au Royaume-Uni) <span class="m-ref">[<a href="#s-8">8</a>]</span> ; sur le terrain, 60 % des poussées
+demandent plus de 155 N au départ, 28 % plus de 311 <span class="m-ref">[<a href="#s-9">9</a>]</span> ; un guide de l’Université d’État de l’Ohio fixe à 240 N la poussée à
+deux mains qui protège 80 % de la population, les mains à 1 m du sol <span class="m-ref">[<a href="#s-10">10</a>]</span>.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 5 (il défile de côté)"><table style="min-width: 960px">
+<thead>
+<tr>
+<th>Poussée</th>
+<th>Le corps penché de</th>
+<th>Frottement minimal μ</th>
+<th>Épaule</th>
+<th>Coude</th>
+<th>Hanche</th>
+<th>Genou</th>
+<th>Cheville</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 N</td>
+<td>10,9°</td>
+<td>0,15</td>
+<td>28,6</td>
+<td>12,7</td>
+<td>19,6</td>
+<td>20,6</td>
+<td>25,6</td>
+</tr>
+<tr>
+<td>200 N</td>
+<td>19,6°</td>
+<td>0,29</td>
+<td>44,0</td>
+<td>20,5</td>
+<td>24,5</td>
+<td>23,3</td>
+<td>29,0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour pousser 200 N, le robot se penche de 20° et ses pieds doivent tenir un frottement de 0,29 ; ses jambes ne forcent pas plus que pour
+tenir la caisse. L’épaule, elle, travaille : la poignée est 35 cm sous elle, et la poussée fait levier sur cette hauteur.</p>
+<h3 id="ce-que-la-statique-ne-dit-pas">Ce que la statique ne dit pas</h3>
+<p>Notre modèle dit ce qu’il faut pour tenir une posture, pas pour la traverser vite. Les mesures faites sur des humains (et, pour la
+chaise, un calcul fondé sur elles) donnent l’écart :</p>
+<ul>
+<li><strong>Soulever une caisse de 20 kg du sol</strong> : chez des hommes de 69 kg, le moment de pointe au bas du dos va de 189 à 290 N·m selon la
+  caisse et la façon de la prendre <span class="m-ref">[<a href="#s-11">11</a>]</span> ; nos deux hanches ensemble, qui font ce travail chez un robot sans colonne : de 201
+  (accroupi) à 239 N·m (penché). La statique tombe dans la plage mesurée.</li>
+<li><strong>Monter un escalier</strong> de 17,8 cm : moments de pointe mesurés de 0,72 N·m/kg à la hanche, 0,94 au genou, 1,20 à la cheville
+  <span class="m-ref">[<a href="#s-12">12</a>]</span> ; notre statique, sans caisse : 0,93, 0,90 et 0,89. Le genou concorde ; la cheville mesurée est plus forte, parce qu’elle
+  pousse le corps vers le haut, ce que la statique ne voit pas.</li>
+<li><strong>Marcher</strong> : 0,65 N·m/kg au genou à 1,34 m/s <span class="m-ref">[<a href="#s-13">13</a>]</span>, 1,5 à la cheville qui pousse <span class="m-ref">[<a href="#s-14">14</a>]</span> ; notre statique, le genou d’appui
+  plié de 15° : 0,28 et 0,21. Le pas réel en demande plus du double. À la hanche de côté, c’est l’inverse : 0,57 à 0,59 N·m/kg mesurés
+  <span class="m-ref">[<a href="#s-15">15</a>]</span>, contre 0,86 dans notre convention, parce qu’en marchant le corps se balance au-dessus du pied d’appui (l’appui
+  immobile de R-309, lui, en demandait 126 %). Notre convention est prudente pour la marche, pas pour l’équilibre sur un pied.</li>
+<li><strong>Se lever d’une chaise</strong> : de 0,51 à 1,97 N·m/kg au genou selon la façon de se lever, un calcul fait sur 160 086 mouvements
+  simulés à partir de 85 essais mesurés <span class="m-ref">[<a href="#s-16">16</a>]</span> ; notre accroupi : 0,83. La façon compte autant que la force.</li>
+<li><strong>Notre grand robot qui marche</strong> (80 cm, en simulation, avec son bras et un cube ; notre cahier R-309) : le 95e centile du couple de
+  son genou monte à 1,34 fois le couple statique calculé par R-307, et celui de sa hanche de côté touche le plafond de son servo, 1,86
+  fois. La marche demande au moins ce surplus, et le servo le coupe.</li>
+</ul>
+<p>Un robot réel le confirme. Le Walker S2 d’UBTech pèse 70 kg, comme notre humanoïde de référence, et c’est le seul de nos sources dont
+le fabricant publie, articulation par articulation, le couple nominal et le couple de pointe : 75 N·m nominaux et 225 de pointe à la
+hanche et au genou
+<span class="m-ref">[<a href="#s-17">17</a>]</span>. À la hanche et au genou, son nominal couvre nos gestes sans caisse (au plus 63 N·m au genou, 69 à la hanche) ; sa
+pointe, tous nos gestes avec 20 kg (au plus 89 au genou, 119 à la hanche). À la cheville, il publie deux moteurs de 22 N·m nominaux et
+65 de pointe ; notre statique y demande jusqu’à 83 N·m avec 20 kg : ce serait son articulation la plus serrée, à moins que ses deux
+moteurs travaillent ensemble, ce que le document ne dit pas (notre déduction). Les fabricants qui veulent courir et sauter vont plus
+loin : rapportés à la masse
+du robot, 7,7 N·m/kg au genou d’Unitree H1 (360 N·m pour 47 kg) <span class="m-ref">[<a href="#s-18">18</a>]</span>, 5,8 à la hanche du Fourier GR-2 (366 N·m pour 63 kg)
+<span class="m-ref">[<a href="#s-19">19</a>]</span>, 3,2 au genou du Walker S2, contre 1,3 N·m/kg pour notre plus grand couple de genou statique avec 20 kg.</p>
+<h3 id="nos-tailles-la-loi-déchelle">Nos tailles : la loi d’échelle</h3>
+<p>Les mêmes gestes, à la taille de nos robots, aux mêmes proportions, la caisse gardant la même part de la masse du corps (10 kg pour
+70 kg, soit 14 %) : 0,81 kg pour le grand robot de 80 cm (la masse de son bras B0 et du cube qu’il porte, à 2 % près), 95 g pour N0.8.
+Les masses de nos robots sont celles de nos modèles (R-307, R-309) ; leurs servos, nos fiches.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 6 (il défile de côté)"><table style="min-width: 720px">
+<thead>
+<tr>
+<th>Articulation</th>
+<th>1,75 m, 70 kg : caisse de 10 kg</th>
+<th>80 cm, 5,65 kg : 0,81 kg</th>
+<th>Le servo qui tient (sans marge ; marge ×2)</th>
+<th>36,8 cm, 0,665 kg : 95 g</th>
+<th>Le servo qui tient (sans marge ; marge ×2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Épaule</td>
+<td>43,4 N·m</td>
+<td>1,60 N·m</td>
+<td>KST A15-1810 (8,4 V) ; DSServo DS3240 (6,8 V)</td>
+<td>0,0867 N·m</td>
+<td>TowerPro SG90 (4,8 V) ; TowerPro SG90 (4,8 V)</td>
+</tr>
+<tr>
+<td>Coude</td>
+<td>19,8 N·m</td>
+<td>0,731 N·m</td>
+<td>KST A15-1810 (8,4 V) ; KST A15-1810 (8,4 V)</td>
+<td>0,0396 N·m</td>
+<td>TowerPro SG90 (4,8 V) ; TowerPro SG90 (4,8 V)</td>
+</tr>
+<tr>
+<td>Hanche (tangage)</td>
+<td>92,2 N·m</td>
+<td>3,40 N·m</td>
+<td>DSServo DS3240 (6,8 V) ; aucun des nôtres</td>
+<td>0,184 N·m</td>
+<td>TowerPro MG92B (6 V) ; Dynamixel XL330-M288 (6 V)</td>
+</tr>
+<tr>
+<td>Genou</td>
+<td>74,8 N·m</td>
+<td>2,76 N·m</td>
+<td>DSServo DS3240 (6,8 V) ; aucun des nôtres</td>
+<td>0,149 N·m</td>
+<td>TowerPro SG90 (4,8 V) ; TowerPro MG92B (6 V)</td>
+</tr>
+<tr>
+<td>Cheville</td>
+<td>68,8 N·m</td>
+<td>2,54 N·m</td>
+<td>DSServo DS3240 (6,8 V) ; aucun des nôtres</td>
+<td>0,137 N·m</td>
+<td>TowerPro SG90 (4,8 V) ; TowerPro MG92B (6 V)</td>
+</tr>
+<tr>
+<td>Hanche, de côté (roulis)</td>
+<td>68,7 N·m</td>
+<td>2,53 N·m</td>
+<td>DSServo DS3240 (6,8 V) ; aucun des nôtres</td>
+<td>0,137 N·m</td>
+<td>TowerPro SG90 (4,8 V) ; TowerPro MG92B (6 V)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le script retrouve la loi : aux mêmes proportions, le couple du corps seul est exactement proportionnel à M·H (0,0369 fois celui de
+l’humanoïde à 80 cm, 0,0020 fois à 36,8 cm). C’est une cohérence du modèle (la même posture à toute taille), pas une mesure. N0.8 a
+presque la densité d’un humain (0,665 kg pour 36,8 cm ; un humain de 70 kg ramené à sa taille en pèserait 0,651) : chez lui, M·H vaut
+H⁴ à 2 % près. Le grand robot est plus léger que ses proportions (5,65 kg au lieu de 6,69). Deux comparaisons avec nos cahiers, des
+ordres de grandeur seulement, car les postures diffèrent : à 36,8 cm, le modèle demande un MG92B à la hanche, et c’est là que N0.8
+porte les siens ; à 80 cm, avec une charge à l’échelle, il trouve 2,2 N·m par genou accroupi (le genou plié de 135°) et 2,8 sur une
+jambe (la marche montée, le genou plié de 55°), quand R-309 a mesuré en simulation, sur le vrai modèle du grand robot qui porte B0 et
+son cube, 2,6 à 2,7 N·m par genou accroupi (le genou plié de 87,5°) et 2,8 sur un pied (le genou plié de 32°).</p>
+<p><strong>La part du robot qui serait du moteur.</strong> Le couple d’un geste grandit comme H⁴, la masse du robot comme H³ : à densité de couple
+égale (le couple d’un moteur par kilogramme de moteur), la part de la masse qu’il faut en moteurs grandit comme la taille. Le tableau
+additionne les couples des deux jambes (les dix articulations, la caisse à 14 %) et les divise par la densité de couple de chaque
+technique, sans marge puis avec la marge ×2.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 7 (il défile de côté)"><table style="min-width: 480px">
+<thead>
+<tr>
+<th>Technique (sa densité de couple)</th>
+<th>humanoïde de référence, 70 kg : sans marge ; marge ×2</th>
+<th>le grand robot, 5,65 kg : sans marge ; marge ×2</th>
+<th>N0.8, 0,665 kg : sans marge ; marge ×2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>servo de modélisme, SG90 (19,6 N·m/kg)</td>
+<td>54 % ; 109 %</td>
+<td>25 % ; 50 %</td>
+<td>11 % ; 23 %</td>
+</tr>
+<tr>
+<td>servo à bus, XL330-M288 (6 V) (33,3 N·m/kg)</td>
+<td>32 % ; 64 %</td>
+<td>15 % ; 29 %</td>
+<td>7 % ; 13 %</td>
+</tr>
+<tr>
+<td>servo de modélisme, DS3240 (6,8 V) (73,5 N·m/kg)</td>
+<td>14 % ; 29 %</td>
+<td>7 % ; 13 %</td>
+<td>3 % ; 6 %</td>
+</tr>
+<tr>
+<td>quasi direct drive, AK80-9 V3.0 (sa pointe) (44,9 N·m/kg)</td>
+<td>24 % ; 47 %</td>
+<td>11 % ; 22 %</td>
+<td>5 % ; 10 %</td>
+</tr>
+<tr>
+<td>quasi direct drive, AK80-9 V3.0 (son nominal) (18,4 N·m/kg)</td>
+<td>58 % ; 116 %</td>
+<td>27 % ; 53 %</td>
+<td>12 % ; 24 %</td>
+</tr>
+<tr>
+<td>quasi direct drive, RobStride RS-04 (sa pointe) (84,5 N·m/kg)</td>
+<td>13 % ; 25 %</td>
+<td>6 % ; 12 %</td>
+<td>3 % ; 5 %</td>
+</tr>
+<tr>
+<td>quasi direct drive, RobStride RS-04 (son nominal) (28,2 N·m/kg)</td>
+<td>38 % ; 76 %</td>
+<td>17 % ; 35 %</td>
+<td>8 % ; 16 %</td>
+</tr>
+<tr>
+<td>La somme des couples des deux jambes</td>
+<td>746 N·m</td>
+<td>27,5 N·m</td>
+<td>1,49 N·m</td>
+</tr>
+</tbody>
+</table></div>
+<p>À 1,75 m, des SG90 (19,6 N·m/kg) pèseraient plus de la moitié du robot, plus que le robot entier avec la marge ; des DS3240, 14 % (29 %
+avec la marge ×2), à peu près autant qu’un actionneur sans balais du commerce à sa pointe (13 % pour le RS-04, 24 % pour l’AK80-9 ; de 38 à 58 %
+s’il doit tenir le couple en continu). À 37 cm, un dixième avec des SG90. Ce n’est donc pas la masse des moteurs qui chasse les servos de
+modélisme des grands robots : le plus fort de nos fiches, le DS3240, est aussi dense qu’un actionneur sans balais. C’est tout le reste : ils ne se
+laissent pas pousser, ne tiennent pas leur couple longtemps (leur couple de blocage n’est qu’une pointe : ROBOTIS estime le couple
+nominal de son XM430 à 20 % de son blocage <span class="m-ref">[<a href="#s-20">20</a>]</span>), leurs engrenages peuvent céder quand une charge les force (ceux d’un
+Dynamixel MX-106 se sont déformés pour de bon <span class="m-ref">[<a href="#s-21">21</a>]</span>), et ils ne disent pas leur effort (le § 3). La masse, elle, dit pourquoi un grand humanoïde ne peut pas être un petit
+robot agrandi avec les mêmes moteurs.</p>
+<h2 id="3-les-familles-de-moteurs">3. Les familles de moteurs</h2>
+<p>Huit familles électriques, et l’hydraulique. Les exemples viennent des fiches du § 5 ; « se laisse pousser » veut dire qu’on fait tourner
+l’articulation en poussant sur sa sortie (on dit « rétro-entraîner ») ; la densité de couple est le couple de pointe divisé par la masse.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 8 (il défile de côté)"><table style="min-width: 1520px">
+<thead>
+<tr>
+<th>Famille</th>
+<th>Ce que c’est</th>
+<th>Un exemple</th>
+<th>Densité de couple</th>
+<th>Se laisse pousser ?</th>
+<th>Jeu</th>
+<th>Aux chocs</th>
+<th>Où on la trouve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servo de modélisme</td>
+<td>un petit moteur à balais, des engrenages droits, un potentiomètre et sa boucle de position, dans un boîtier</td>
+<td>MG92B : 0,343 N·m à 6 V, 14 g <span class="m-ref">[<a href="#s-22">22</a>]</span></td>
+<td>de 16 à 25 N·m/kg ; 74 pour le DS3240 <span class="m-ref">[<a href="#s-23">23</a>]</span>, 84 pour le DS51150 <span class="m-ref">[<a href="#s-24">24</a>]</span></td>
+<td>non : une forte réduction</td>
+<td>visible</td>
+<td>des engrenages de nylon pour le SG90 <span class="m-ref">[<a href="#s-25">25</a>]</span></td>
+<td>nos robots N0, les petits humanoïdes de loisir</td>
+</tr>
+<tr>
+<td>Servo à bus, dit « intelligent »</td>
+<td>la même architecture, des moteurs souvent sans fer, un codeur, un bus qui rend la position, le courant, la température</td>
+<td>XM430-W350 : 4,1 N·m au blocage, 82 g, rapport 353,5:1 <span class="m-ref">[<a href="#s-26">26</a>]</span></td>
+<td>de 29 à 60 N·m/kg (XL330, XM430, XH540) <span class="m-ref">[<a href="#s-27">27</a>, <a href="#s-26">26</a>, <a href="#s-28">28</a>]</span></td>
+<td>non : poussé, un MX-106 (rapport 225:1) a déformé ses engrenages <span class="m-ref">[<a href="#s-21">21</a>]</span></td>
+<td>15 arcmin (XM430)</td>
+<td>moyen</td>
+<td>les petits humanoïdes de recherche, les bras d’apprentissage</td>
+</tr>
+<tr>
+<td>Moteur sans balais et un étage planétaire, dit « quasi direct drive »</td>
+<td>un moteur plat de grand diamètre, un planétaire de rapport 6 à 10, un codeur, un variateur</td>
+<td>AK80-9 V3.0 : 22 N·m de pointe, 9 nominal, 490 g, rapport 9:1 <span class="m-ref">[<a href="#s-29">29</a>]</span></td>
+<td>de 38 à 85 N·m/kg (le RS-04 <span class="m-ref">[<a href="#s-30">30</a>]</span> en haut)</td>
+<td>oui : son effort se lit dans son courant <span class="m-ref">[<a href="#s-31">31</a>]</span></td>
+<td>15 arcmin (AK80-9)</td>
+<td>il encaisse <span class="m-ref">[<a href="#s-1">1</a>]</span></td>
+<td>les robots qui courent et sautent, comme le Mini Cheetah <span class="m-ref">[<a href="#s-32">32</a>]</span></td>
+</tr>
+<tr>
+<td>Moteur sans balais de drone ou de modélisme et réducteur, assemblés soi-même</td>
+<td>un moteur vendu pour les drones et les multicoptères, un planétaire à un étage logé dans son stator ou monté dehors <span class="m-ref">[<a href="#s-33">33</a>]</span>, ou un réducteur imprimé ; il faut y ajouter un variateur qui commute ses phases <span class="m-ref">[<a href="#s-34">34</a>]</span></td>
+<td>le T-Motor U12, un « outrunner » (le rotor à l’extérieur), étudié avec un planétaire : logé dans le stator, le plus léger de 5:1 à 7:1, impossible au-delà ; monté dehors, le meilleur de 7:1 à 11:1 <span class="m-ref">[<a href="#s-33">33</a>]</span> ; le Berkeley Humanoid Lite : des moteurs MAD M6C12 (150 KV, vendu comme moteur de multicoptère <span class="m-ref">[<a href="#s-35">35</a>]</span>) et 5010 (110 KV), un réducteur cycloïdal imprimé ; le calcul d’inertie de leur page prend un rapport de 15 <span class="m-ref">[<a href="#s-36">36</a>, <a href="#s-37">37</a>]</span></td>
+<td>non publiée dans les pages lues</td>
+<td>non mesuré dans nos sources</td>
+<td>—</td>
+<td>—</td>
+<td>les robots de recherche à petit budget : le Berkeley Humanoid Lite entier coûte moins de 5 000 $ aux prix du marché américain <span class="m-ref">[<a href="#s-36">36</a>]</span> ; le moteur M6C12 seul, 109 $ US (§ 5)</td>
+</tr>
+<tr>
+<td>Moteur sans balais et réducteur harmonique</td>
+<td>un moteur rapide, un réducteur à onde de déformation de rapport 30 à 160</td>
+<td>une CSF-25-100 : 67 N·m nominal, 157 en pointe répétée <span class="m-ref">[<a href="#s-38">38</a>]</span></td>
+<td>élevée : compact et léger <span class="m-ref">[<a href="#s-39">39</a>]</span></td>
+<td>mal : il faut 8,4 N·m à la sortie pour faire tourner une CSF-25-100 <span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+<td>quelques secondes d’arc ; hystérésis de 1 à 3 arcmin <span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+<td>sa pointe momentanée est réservée aux chocs et aux arrêts d’urgence <span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+<td>les bras industriels, les rotatifs d’Optimus <span class="m-ref">[<a href="#s-41">41</a>]</span></td>
+</tr>
+<tr>
+<td>Moteur sans balais et réducteur cycloïdal</td>
+<td>des disques à cames qui roulent sur des galets</td>
+<td>un cycloïdal 10:1 de recherche : 89,9 N·m, 1,40 kg <span class="m-ref">[<a href="#s-42">42</a>]</span></td>
+<td>64 N·m/kg (celui-là)</td>
+<td>à faible rapport, oui <span class="m-ref">[<a href="#s-42">42</a>]</span> ; à fort rapport, non</td>
+<td>0,1 à 0,2 arcmin (RV) <span class="m-ref">[<a href="#s-43">43</a>]</span></td>
+<td>5 fois le couple nominal <span class="m-ref">[<a href="#s-44">44</a>]</span></td>
+<td>les robots industriels ; les jambes de Digit 5 d’Agility <span class="m-ref">[<a href="#s-45">45</a>]</span></td>
+</tr>
+<tr>
+<td>Moteur sans balais et vis, l’actionneur linéaire</td>
+<td>une vis à billes ou à rouleaux planétaires change la rotation en poussée</td>
+<td>une vis à billes de 12 mm : 5,8 kN <span class="m-ref">[<a href="#s-46">46</a>]</span> ; à rouleaux de 25 mm : de 68 à 78 kN <span class="m-ref">[<a href="#s-47">47</a>]</span></td>
+<td>une force très haute pour sa taille</td>
+<td>billes, oui <span class="m-ref">[<a href="#s-48">48</a>]</span> ; rouleaux, oui <span class="m-ref">[<a href="#s-47">47</a>]</span> ; une vis trapézoïdale, non <span class="m-ref">[<a href="#s-48">48</a>]</span></td>
+<td>faible</td>
+<td>les rouleaux portent plus <span class="m-ref">[<a href="#s-47">47</a>]</span></td>
+<td>les linéaires d’Optimus <span class="m-ref">[<a href="#s-41">41</a>]</span>, Apollo <span class="m-ref">[<a href="#s-49">49</a>]</span></td>
+</tr>
+<tr>
+<td>Moteur pas-à-pas</td>
+<td>un moteur à 200 pas par tour, commandé sans capteur</td>
+<td>NEMA 17 : 0,59 N·m de maintien, 390 g <span class="m-ref">[<a href="#s-50">50</a>]</span></td>
+<td>1,5 N·m/kg sans réducteur</td>
+<td>oui, mais il perd sa position</td>
+<td>—</td>
+<td>il saute des pas <span class="m-ref">[<a href="#s-51">51</a>]</span></td>
+<td>les imprimantes, les bras de loisir</td>
+</tr>
+<tr>
+<td>Hydraulique</td>
+<td>une pompe, des vannes, des vérins</td>
+<td>l’Atlas d’avant 2024 : des flexibles de 3 000 psi, environ 207 bars <span class="m-ref">[<a href="#s-52">52</a>]</span></td>
+<td>« un haut rapport puissance/poids comparé aux moteurs électriques » <span class="m-ref">[<a href="#s-31">31</a>]</span></td>
+<td>selon ses vannes</td>
+<td>—</td>
+<td>il encaisse</td>
+<td>l’Atlas hydraulique <span class="m-ref">[<a href="#s-32">32</a>]</span>, la recherche</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce que le tableau dit, et ce qu’il ne dit pas :</p>
+<ul>
+<li><strong>La densité de couple ne départage pas les familles.</strong> À la pointe, les familles se recouvrent : un servo de modélisme fait de 16 à
+  25 N·m/kg, mais le DS3240 que R-307 choisit pour le grand robot affiche 74 N·m/kg (45 kg·cm pour 60 g) <span class="m-ref">[<a href="#s-23">23</a>]</span>, et le
+  DS51150, que nous n’avons pas essayé, 84 (150 kg·cm à 10 V pour environ 175 g) <span class="m-ref">[<a href="#s-24">24</a>]</span> : dans la plage des actionneurs sans
+  balais du commerce (de 38 à 85), près des meilleurs. Ce qui les sépare est ailleurs : se laisser pousser, mesurer son effort, encaisser
+  un choc, chauffer ou non, tourner vite.</li>
+<li><strong>La pointe n’est pas le continu.</strong> Un actionneur sans balais tient en continu de 2,4 à 3 fois moins que sa pointe : 9 N·m sur 22
+  pour l’AK80-9 V3.0 <span class="m-ref">[<a href="#s-29">29</a>]</span>, 18 sur 53 pour l’AK10-9 V3.0 <span class="m-ref">[<a href="#s-53">53</a>]</span>, 37,5 sur 89,9 pour le cycloïdal de
+  recherche <span class="m-ref">[<a href="#s-42">42</a>]</span>, 6,9 sur 17 pour ceux du Mini Cheetah <span class="m-ref">[<a href="#s-54">54</a>]</span>, 75 sur 225 aux hanches et aux genoux du Walker S2
+  <span class="m-ref">[<a href="#s-17">17</a>]</span>. La chaleur décide : mesuré sur un actionneur de genou, de 9,7 à 10,1 N·m/kg tenus en continu à l’air calme,
+  18,2 avec un ventilateur, 27,3 refroidi par liquide <span class="m-ref">[<a href="#s-21">21</a>]</span>. Tenir une caisse est une affaire de couple continu.</li>
+<li><strong>L’hydraulique a été le choix de Boston Dynamics jusqu’en 2024</strong> (un haut rapport puissance/poids, une pompe, des fuites et du
+  bruit) <span class="m-ref">[<a href="#s-32">32</a>, <a href="#s-31">31</a>]</span> ; son Atlas électrique l’a remplacé, « pour moins de complexité, moins de bruit et plus de rendement »
+  <span class="m-ref">[<a href="#s-55">55</a>]</span>.</li>
+</ul>
+<h2 id="4-les-réductions">4. Les réductions</h2>
+<p>Le moteur électrique tourne vite et force peu ; la réduction échange l’un contre l’autre. Le choix du rapport est le cœur de la
+conception, parce qu’il règle d’un coup la force, la vitesse, la chaleur et la façon dont l’articulation encaisse un choc.</p>
+<p>La densité de couple et le prix viennent des tableaux du § 3 et du § 5 : ceux d’un actionneur complet (le moteur et sa réduction), ou
+d’un réducteur vendu seul, à ne pas confondre.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 9 (il défile de côté)"><table style="min-width: 1710px">
+<thead>
+<tr>
+<th>Réduction</th>
+<th>Rapport courant</th>
+<th>Rendement</th>
+<th>Jeu</th>
+<th>Se laisse pousser</th>
+<th>Aux chocs</th>
+<th>Densité de couple (§ 3, § 5)</th>
+<th>Prix lu (§ 5)</th>
+<th>À savoir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aucune (entraînement direct)</td>
+<td>1</td>
+<td>celui du moteur</td>
+<td>nul</td>
+<td>oui</td>
+<td>il encaisse</td>
+<td>celle du moteur seul : environ 27 N·m/kg (son couple de saturation) pour le moteur fait sur mesure du MIT Cheetah, pris sans son réducteur ; 9 pour un moteur du commerce (Emoteq HT-5001) <span class="m-ref">[<a href="#s-1">1</a>]</span></td>
+<td>—</td>
+<td>le moteur doit donner tout le couple seul : lourd</td>
+</tr>
+<tr>
+<td>Planétaire, un étage</td>
+<td>de 3 à 10 ; pour le moteur étudié (un T-Motor U12) : logé dans le stator, pas au-delà de 7 ; monté dehors, le meilleur de 7 à 11 <span class="m-ref">[<a href="#s-33">33</a>]</span></td>
+<td>98 % <span class="m-ref">[<a href="#s-56">56</a>]</span></td>
+<td>moins de 3 arcmin (précision) ; jusqu’à 7 (standard) <span class="m-ref">[<a href="#s-56">56</a>, <a href="#s-39">39</a>]</span></td>
+<td>oui</td>
+<td>bon</td>
+<td>de 38 à 85 N·m/kg pour les actionneurs « quasi direct drive » du § 5, complets (des rapports de 6,33 à 10 ; le nombre d’étages n’est pas toujours dit)</td>
+<td>de 85,00 à 698,90 $ US, et 179,90 €, l’actionneur complet ; 45,54 $ un réducteur 10:1 seul pour moteur NEMA 17 (5 N·m de « couple maximal admissible », 10 N·m de « moment admissible », 296 g ; le nombre d’étages n’est pas dit) <span class="m-ref">[<a href="#s-57">57</a>]</span></td>
+<td>la base des actionneurs « quasi direct drive » : 5,8:1 au MIT Cheetah <span class="m-ref">[<a href="#s-1">1</a>]</span>, 6:1 au Mini Cheetah <span class="m-ref">[<a href="#s-32">32</a>]</span></td>
+</tr>
+<tr>
+<td>Planétaire, deux étages</td>
+<td>de 10 à 100</td>
+<td>95 % <span class="m-ref">[<a href="#s-56">56</a>]</span> ; le rendement chute au-delà d’un rapport d’environ 10, avec l’étage de plus <span class="m-ref">[<a href="#s-58">58</a>]</span></td>
+<td>moins de 5 arcmin <span class="m-ref">[<a href="#s-56">56</a>]</span></td>
+<td>de moins en moins</td>
+<td>bon</td>
+<td>141 N·m/kg pour l’AK80-64, un actionneur à 64:1 (120 N·m, 850 g ; ses étages ne sont pas dits) <span class="m-ref">[<a href="#s-59">59</a>]</span></td>
+<td>de 889,90 à 989,90 $ (l’AK80-64 ; la page n’écrit pas la monnaie)</td>
+<td>environ 15:1 dans les articulations du G1 d’Unitree, selon un démontage <span class="m-ref">[<a href="#s-60">60</a>]</span></td>
+</tr>
+<tr>
+<td>Harmonique</td>
+<td>de 30 à 160 <span class="m-ref">[<a href="#s-38">38</a>]</span></td>
+<td>de 70 à 83 % environ au couple nominal, bien moins à charge partielle et à froid <span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+<td>quelques secondes d’arc, mais 1 à 3 arcmin d’hystérésis <span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+<td>mal <span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+<td>sa pointe est réservée aux chocs <span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+<td>83 N·m/kg pour un réducteur seul de taille 14 (26 N·m au démarrage, 312 g) <span class="m-ref">[<a href="#s-61">61</a>]</span></td>
+<td>625 et 1 325 $ US deux réducteurs seuls de taille 14 <span class="m-ref">[<a href="#s-62">62</a>, <a href="#s-61">61</a>]</span> ; aucun prix chez Harmonic Drive <span class="m-ref">[<a href="#s-63">63</a>]</span></td>
+<td>compact et léger, précis <span class="m-ref">[<a href="#s-39">39</a>]</span></td>
+</tr>
+<tr>
+<td>Cycloïdal</td>
+<td>de 30 à plus de 300 (RV) <span class="m-ref">[<a href="#s-43">43</a>]</span> ; 10 dans un actionneur de jambe <span class="m-ref">[<a href="#s-42">42</a>]</span></td>
+<td>jusqu’à 85 % <span class="m-ref">[<a href="#s-44">44</a>]</span> ; 82 % de pointe pour celui de jambe <span class="m-ref">[<a href="#s-42">42</a>]</span></td>
+<td>0,1 à 0,2 arcmin <span class="m-ref">[<a href="#s-43">43</a>]</span></td>
+<td>à faible rapport</td>
+<td>5 fois le nominal <span class="m-ref">[<a href="#s-44">44</a>]</span></td>
+<td>64 N·m/kg pour l’actionneur de jambe de recherche (10:1) <span class="m-ref">[<a href="#s-42">42</a>]</span></td>
+<td>1 068 $ US un réducteur RV industriel seul (167 N·m nominal) <span class="m-ref">[<a href="#s-64">64</a>]</span></td>
+<td>rigide, plus gros et plus lourd que l’harmonique <span class="m-ref">[<a href="#s-39">39</a>]</span></td>
+</tr>
+<tr>
+<td>Engrenages droits d’un servo</td>
+<td>de 225 à 354 (MX-106, XM430) <span class="m-ref">[<a href="#s-21">21</a>, <a href="#s-26">26</a>]</span></td>
+<td>non publié par ces fiches</td>
+<td>15 arcmin (XM430) <span class="m-ref">[<a href="#s-26">26</a>]</span></td>
+<td>non <span class="m-ref">[<a href="#s-21">21</a>]</span></td>
+<td>ceux d’un MX-106 se sont déformés sous une charge qui les forçait <span class="m-ref">[<a href="#s-21">21</a>]</span></td>
+<td>de 16 à 84 N·m/kg, le servo complet</td>
+<td>de 4 £ à 539,90 $ US, le servo complet (et 1 315,70 et 2 500,68 ₹ en Inde)</td>
+<td>léger, bon marché</td>
+</tr>
+<tr>
+<td>Vis à billes</td>
+<td>un pas de quelques millimètres par tour</td>
+<td>90 % ; 80 % quand la charge fait tourner la vis <span class="m-ref">[<a href="#s-48">48</a>]</span></td>
+<td>faible</td>
+<td>oui : sous une charge, elle redescend sans frein</td>
+<td>moyen</td>
+<td>une force, pas un couple : 5,8 kN pour une vis de 12 mm <span class="m-ref">[<a href="#s-46">46</a>]</span></td>
+<td>37,00 $ US la vis de 300 mm et son écrou <span class="m-ref">[<a href="#s-46">46</a>]</span></td>
+<td>standard et bon marché <span class="m-ref">[<a href="#s-65">65</a>]</span></td>
+</tr>
+<tr>
+<td>Vis à rouleaux planétaires</td>
+<td>un pas de quelques millimètres par tour</td>
+<td>« généralement supérieur à 80 % » <span class="m-ref">[<a href="#s-47">47</a>]</span> ; de 80 à 85 % <span class="m-ref">[<a href="#s-65">65</a>]</span></td>
+<td>faible</td>
+<td>oui</td>
+<td>une charge et une vie jusqu’à 10 fois celles d’une vis à billes <span class="m-ref">[<a href="#s-47">47</a>, <a href="#s-65">65</a>]</span></td>
+<td>une force : 30 kN pour la vis du tableau des prix <span class="m-ref">[<a href="#s-66">66</a>]</span></td>
+<td>de 850 à 3 200 $ US, une place de marché <span class="m-ref">[<a href="#s-66">66</a>]</span></td>
+<td>plus chère <span class="m-ref">[<a href="#s-65">65</a>]</span> ; celle des linéaires d’Optimus <span class="m-ref">[<a href="#s-41">41</a>]</span></td>
+</tr>
+<tr>
+<td>Vis trapézoïdale</td>
+<td>un pas de quelques millimètres par tour</td>
+<td>45 % (l’équivalent Acme, à 8° d’hélice) <span class="m-ref">[<a href="#s-48">48</a>]</span></td>
+<td>—</td>
+<td>non : auto-bloquante <span class="m-ref">[<a href="#s-48">48</a>]</span></td>
+<td>—</td>
+<td>—</td>
+<td>non lu</td>
+<td>elle tient une charge sans courant, mais perd plus de la moitié de l’énergie</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pourquoi les robots qui courent choisissent un faible rapport : l’inertie du rotor vue de la sortie croît comme N². Le MIT Cheetah, à
+5,8:1, ne voit que 0,0102 kg·m² de son rotor ; le robot HUBO, tel que les auteurs le modélisent, à 160:1, en voit 0,0852, huit fois plus,
+alors que l’inertie de son rotor est 91 fois plus petite <span class="m-ref">[<a href="#s-1">1</a>]</span>. Une patte lourde à faire tourner ne se laisse pas surprendre par le sol : le choc passe dans les engrenages.
+Et à fort rapport, le frottement du réducteur empêche de lire l’effort dans le courant <span class="m-ref">[<a href="#s-21">21</a>, <a href="#s-31">31</a>]</span>.</p>
+<p>Le prix du faible rapport, c’est la chaleur : à couple de sortie égal, un rapport N divise le couple du moteur par N, donc la chaleur par
+N². Le genou qui monte une marche avec 20 kg demande 84,7 N·m ; voici ce que voit le moteur selon le rapport (le rendement est supposé,
+dans les plages du tableau ; le genou se tend de 90° en une seconde) :</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 10 (il défile de côté)"><table style="min-width: 720px">
+<thead>
+<tr>
+<th>Rapport N</th>
+<th>La réduction</th>
+<th>Rendement η (supposé)</th>
+<th>Couple au moteur τ/(N·η)</th>
+<th>Vitesse du moteur</th>
+<th>L’inertie du rotor vue du genou (en fois celle du rotor, N²)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>aucune (entraînement direct)</td>
+<td>1,00</td>
+<td>84,7 N·m</td>
+<td>15 tr/min</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>un étage planétaire (quasi direct drive)</td>
+<td>0,95</td>
+<td>14,9 N·m</td>
+<td>90 tr/min</td>
+<td>36</td>
+</tr>
+<tr>
+<td>9</td>
+<td>un étage planétaire (quasi direct drive)</td>
+<td>0,95</td>
+<td>9,91 N·m</td>
+<td>135 tr/min</td>
+<td>81</td>
+</tr>
+<tr>
+<td>50</td>
+<td>harmonique</td>
+<td>0,80</td>
+<td>2,12 N·m</td>
+<td>750 tr/min</td>
+<td>2 500</td>
+</tr>
+<tr>
+<td>100</td>
+<td>harmonique</td>
+<td>0,75</td>
+<td>1,13 N·m</td>
+<td>1 500 tr/min</td>
+<td>10 000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Et la chaleur pour tenir, sans bouger, 10 N·m à la sortie, avec le même moteur derrière chaque rapport : celui du genou d’un humanoïde
+de recherche de l’UCLA, dont la constante de moteur est K_m = 1,08 N·m/√W (45 N·m au blocage, 890 g) <span class="m-ref">[<a href="#s-21">21</a>]</span> :</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 11 (il défile de côté)"><table style="min-width: 480px">
+<thead>
+<tr>
+<th>Rapport N</th>
+<th>Rendement η (supposé)</th>
+<th>Le couple du moteur, τ/(N·η)</th>
+<th>La chaleur pour tenir, (τ/(N·η·K_m))²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1,00</td>
+<td>10,0 N·m</td>
+<td>85,7 W</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0,95</td>
+<td>1,75 N·m</td>
+<td>2,64 W</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0,95</td>
+<td>1,17 N·m</td>
+<td>1,17 W</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0,80</td>
+<td>0,250 N·m</td>
+<td>0,0536 W</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0,75</td>
+<td>0,133 N·m</td>
+<td>0,0152 W</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les actionneurs « quasi direct drive » vivent entre les deux : un rapport de 6 à 10, un moteur assez gros pour que la chaleur reste
+supportable, une inertie assez faible pour encaisser. Un rapport plus bas encore demande un moteur plus large : un moteur classique à
+128:1 et un moteur au rayon d’entrefer quatre fois plus grand à 8:1 donnent le même couple de pointe et la même inertie vue de la sortie,
+avec un bien meilleur rendement <span class="m-ref">[<a href="#s-21">21</a>]</span>.</p>
+<h2 id="4-bis-pourquoi-les-moteurs-pas-à-pas-et-le-courant-continu-r">4 bis. Pourquoi les moteurs pas-à-pas et le courant continu restent hors des jambes</h2>
+<p>Le moteur pas-à-pas tient bien un couple à l’arrêt et se commande sans capteur, mais son couple baisse avec la vitesse et il perd sa
+position s’il est trop chargé <span class="m-ref">[<a href="#s-51">51</a>]</span> : bon pour une imprimante, risqué pour une jambe qui reçoit des chocs. Le moteur à courant
+continu à balais est simple et bon marché (c’est celui de nos servos) et se nourrit d’une simple tension, mais ses balais limitent sa vie
+à environ 1 000 à 3 000 heures, quand un sans balais en tient des dizaines de milliers <span class="m-ref">[<a href="#s-34">34</a>]</span> ; les moteurs sans balais à aimants
+permanents (dits BLDC ou PMSM) équipent les humanoïdes du § 6 qui nomment leur moteur <span class="m-ref">[<a href="#s-18">18</a>, <a href="#s-41">41</a>]</span>.</p>
+<h2 id="5-ce-qui-existe-et-à-quel-prix">5. Ce qui existe, et à quel prix</h2>
+<p>Des prix lus le 5 décembre 2026 (le 6 pour quelques-uns : leur case le dit), tels quels, dans leur monnaie, sans conversion ; quand la
+page n’écrit que « $ », nous l’écrivons ainsi ; plusieurs produits étaient épuisés ou en commande différée ; un revendeur n’est pas le
+fabricant. Le prix par N·m est calculé sur le couple de pointe, celui que l’actionneur ne tient qu’un moment ; la densité de couple, sur
+la masse que la page publie.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 12 (il défile de côté)"><table style="min-width: 1350px">
+<thead>
+<tr>
+<th>Produit</th>
+<th>Prix lu le 5 décembre 2026, sauf mention</th>
+<th>Prix par N·m de pointe</th>
+<th>Couple de pointe (nominal)</th>
+<th>Masse</th>
+<th>Densité de couple, à la pointe</th>
+<th>Famille</th>
+<th>Rapport</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TowerPro SG90 <span class="m-ref">[<a href="#s-25">25</a>]</span></td>
+<td>4 £ (TVA comprise), lu le 6 décembre 2026</td>
+<td>22,7 £</td>
+<td>0,177 N·m</td>
+<td>9 g</td>
+<td>19,6 N·m/kg</td>
+<td>servo de modélisme</td>
+<td>—</td>
+<td>1,8 kg·cm à 4,8 V</td>
+</tr>
+<tr>
+<td>TowerPro MG92B <span class="m-ref">[<a href="#s-22">22</a>]</span></td>
+<td>11,95 $ US</td>
+<td>34,8 $ US</td>
+<td>0,343 N·m</td>
+<td>14 g</td>
+<td>24,5 N·m/kg</td>
+<td>servo de modélisme</td>
+<td>—</td>
+<td>3,5 kg·cm à 6 V</td>
+</tr>
+<tr>
+<td>TowerPro MG-995 <span class="m-ref">[<a href="#s-67">67</a>]</span></td>
+<td>19,95 $ US, lu le 6 décembre 2026</td>
+<td>20,3 $ US</td>
+<td>0,981 N·m</td>
+<td>62,4 g</td>
+<td>15,7 N·m/kg</td>
+<td>servo de modélisme</td>
+<td>—</td>
+<td>10 kg·cm à 6 V ; nommé dans la description de la page</td>
+</tr>
+<tr>
+<td>MG996R (marque Waveshare) <span class="m-ref">[<a href="#s-68">68</a>]</span></td>
+<td>6,26 $ US</td>
+<td>5,8 $ US</td>
+<td>1,079 N·m</td>
+<td>—</td>
+<td>—</td>
+<td>servo de modélisme</td>
+<td>—</td>
+<td>« jusqu’à 11 kg·cm », la tension n’est pas dite</td>
+</tr>
+<tr>
+<td>DSServo DS3240 <span class="m-ref">[<a href="#s-23">23</a>]</span></td>
+<td>1 315,70 ₹ (taxe comprise)</td>
+<td>298,1 ₹</td>
+<td>4,413 N·m</td>
+<td>60 g</td>
+<td>73,6 N·m/kg</td>
+<td>servo de modélisme</td>
+<td>342:1</td>
+<td>45 kg·cm à 6,8 V ; en Inde ; disponibilité ambiguë</td>
+</tr>
+<tr>
+<td>DSServo DS51150 <span class="m-ref">[<a href="#s-24">24</a>]</span></td>
+<td>2 500,68 ₹ (taxe comprise), lu le 6 décembre 2026</td>
+<td>170,0 ₹</td>
+<td>14,71 N·m</td>
+<td>175 g</td>
+<td>84,1 N·m/kg</td>
+<td>servo de modélisme</td>
+<td>357:1</td>
+<td>150 kg·cm à 10 V ; environ 175 g ; la page se contredit à 12,6 V et sur le stock ; non essayé par nous</td>
+</tr>
+<tr>
+<td>Feetech STS3215, 12 V (ST3215-C047) <span class="m-ref">[<a href="#s-69">69</a>]</span></td>
+<td>22,00 $ US</td>
+<td>7,5 $ US</td>
+<td>2,942 N·m (0,981)</td>
+<td>—</td>
+<td>—</td>
+<td>servo à bus</td>
+<td>345:1</td>
+<td>30 kg·cm au blocage ; 31,71 $ US chez un autre revendeur <span class="m-ref">[<a href="#s-70">70</a>]</span></td>
+</tr>
+<tr>
+<td>Dynamixel XL330-M288-T <span class="m-ref">[<a href="#s-71">71</a>]</span></td>
+<td>23,90 $ US</td>
+<td>46,0 $ US</td>
+<td>0,52 N·m</td>
+<td>18 g</td>
+<td>28,9 N·m/kg</td>
+<td>servo à bus</td>
+<td>288,4:1</td>
+<td>au blocage, à 5 V</td>
+</tr>
+<tr>
+<td>Dynamixel XM430-W350-T <span class="m-ref">[<a href="#s-72">72</a>]</span></td>
+<td>269,90 $ US</td>
+<td>65,8 $ US</td>
+<td>4,1 N·m (0,82)</td>
+<td>82 g</td>
+<td>50,0 N·m/kg</td>
+<td>servo à bus</td>
+<td>353,5:1</td>
+<td>au blocage, à 12 V ; le nominal est « estimé » par ROBOTIS ; 310,39 $ US sur sa boutique américaine <span class="m-ref">[<a href="#s-20">20</a>]</span></td>
+</tr>
+<tr>
+<td>Dynamixel XH540-W270-T <span class="m-ref">[<a href="#s-73">73</a>]</span></td>
+<td>539,90 $ US</td>
+<td>54,5 $ US</td>
+<td>9,9 N·m</td>
+<td>165 g</td>
+<td>60,0 N·m/kg</td>
+<td>servo à bus</td>
+<td>272,5:1</td>
+<td>au blocage, à 12 V ; 620,89 $ US chez un revendeur <span class="m-ref">[<a href="#s-28">28</a>]</span></td>
+</tr>
+<tr>
+<td>Xiaomi CyberGear <span class="m-ref">[<a href="#s-74">74</a>]</span></td>
+<td>179,90 €</td>
+<td>15,0 €</td>
+<td>12 N·m (4)</td>
+<td>317 g</td>
+<td>37,9 N·m/kg</td>
+<td>quasi direct drive</td>
+<td>7,75:1</td>
+<td>fin de vie, épuisé</td>
+</tr>
+<tr>
+<td>SteadyWin GIM8108-8 <span class="m-ref">[<a href="#s-75">75</a>]</span></td>
+<td>85,00 $ US, lu le 6 décembre 2026</td>
+<td>3,9 $ US</td>
+<td>22 N·m (7,5)</td>
+<td>396 g</td>
+<td>55,6 N·m/kg</td>
+<td>quasi direct drive</td>
+<td>8:1</td>
+<td>au blocage ; 396 g avec son variateur (378 sans), sans dire s’il est compris dans le prix ; en commande différée, un prix bas à vérifier</td>
+</tr>
+<tr>
+<td>RobStride RS-01 <span class="m-ref">[<a href="#s-76">76</a>]</span></td>
+<td>180,00 $ US</td>
+<td>10,6 $ US</td>
+<td>17 N·m (6)</td>
+<td>380 g</td>
+<td>44,7 N·m/kg</td>
+<td>quasi direct drive</td>
+<td>7,75:1</td>
+<td></td>
+</tr>
+<tr>
+<td>RobStride RS-02 <span class="m-ref">[<a href="#s-77">77</a>]</span></td>
+<td>228,00 $ US</td>
+<td>13,4 $ US</td>
+<td>17 N·m (6)</td>
+<td>405 g</td>
+<td>42,0 N·m/kg</td>
+<td>quasi direct drive</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>RobStride RS-03 <span class="m-ref">[<a href="#s-78">78</a>]</span></td>
+<td>306,00 $ US</td>
+<td>5,1 $ US</td>
+<td>60 N·m (20)</td>
+<td>880 g</td>
+<td>68,2 N·m/kg</td>
+<td>quasi direct drive</td>
+<td>9:1</td>
+<td></td>
+</tr>
+<tr>
+<td>RobStride RS-04 <span class="m-ref">[<a href="#s-30">30</a>]</span></td>
+<td>330,00 $ US</td>
+<td>2,8 $ US</td>
+<td>120 N·m (40)</td>
+<td>1420 g</td>
+<td>84,5 N·m/kg</td>
+<td>quasi direct drive</td>
+<td>—</td>
+<td>1,5 kg « net » aussi affiché</td>
+</tr>
+<tr>
+<td>Unitree GO-M8010-6 <span class="m-ref">[<a href="#s-79">79</a>]</span></td>
+<td>369,00 $ US</td>
+<td>15,6 $ US</td>
+<td>23,7 N·m</td>
+<td>530 g</td>
+<td>44,7 N·m/kg</td>
+<td>quasi direct drive</td>
+<td>6,33:1</td>
+<td>les caractéristiques : la page du moteur <span class="m-ref">[<a href="#s-80">80</a>]</span></td>
+</tr>
+<tr>
+<td>MyActuator RMD-X8 Pro (9:1, CAN) <span class="m-ref">[<a href="#s-81">81</a>]</span></td>
+<td>376,50 $ US</td>
+<td>15,1 $ US</td>
+<td>25 N·m</td>
+<td>—</td>
+<td>—</td>
+<td>quasi direct drive</td>
+<td>9:1</td>
+<td>en commande différée</td>
+</tr>
+<tr>
+<td>CubeMars AK70-10 <span class="m-ref">[<a href="#s-82">82</a>]</span></td>
+<td>398,90 $ US, lu le 6 décembre 2026</td>
+<td>16,1 $ US</td>
+<td>24,8 N·m (8,3)</td>
+<td>621 g</td>
+<td>39,9 N·m/kg</td>
+<td>quasi direct drive</td>
+<td>10:1</td>
+<td></td>
+</tr>
+<tr>
+<td>CubeMars AK80-9 V3.0 <span class="m-ref">[<a href="#s-29">29</a>]</span></td>
+<td>479,90 $ US, lu le 6 décembre 2026</td>
+<td>21,8 $ US</td>
+<td>22 N·m (9)</td>
+<td>490 g</td>
+<td>44,9 N·m/kg</td>
+<td>quasi direct drive</td>
+<td>9:1</td>
+<td></td>
+</tr>
+<tr>
+<td>CubeMars AK10-9 V3.0 <span class="m-ref">[<a href="#s-53">53</a>]</span></td>
+<td>698,90 $ US, lu le 6 décembre 2026</td>
+<td>13,2 $ US</td>
+<td>53 N·m (18)</td>
+<td>940 g</td>
+<td>56,4 N·m/kg</td>
+<td>quasi direct drive</td>
+<td>9:1</td>
+<td></td>
+</tr>
+<tr>
+<td>CubeMars AK80-64 <span class="m-ref">[<a href="#s-59">59</a>]</span></td>
+<td>de 889,90 à 989,90 $</td>
+<td>de 7,4 à 8,2 $</td>
+<td>120 N·m</td>
+<td>850 g</td>
+<td>141,2 N·m/kg</td>
+<td>moteur et planétaire à fort rapport</td>
+<td>64:1 (son nom)</td>
+<td>la fourchette n’est pas expliquée ; la page n’écrit pas la monnaie</td>
+</tr>
+<tr>
+<td>MAD M6C12 EEE KV150 (le moteur seul) <span class="m-ref">[<a href="#s-35">35</a>]</span></td>
+<td>109,00 $ US, lu le 6 décembre 2026</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>moteur sans balais de drone, sans réducteur</td>
+<td>—</td>
+<td>sans réducteur ni variateur ; ni couple ni masse sur la page ; un moteur du Berkeley Humanoid Lite</td>
+</tr>
+<tr>
+<td>Réducteur harmonique Honpine FHG-II-14 (le réducteur seul) <span class="m-ref">[<a href="#s-62">62</a>]</span></td>
+<td>625,00 $ US</td>
+<td>17,4 $ US</td>
+<td>36 N·m (10)</td>
+<td>—</td>
+<td>—</td>
+<td>harmonique</td>
+<td>50 à 120</td>
+<td>aux rapports 100 et 120 ; vendeur en cours de vérification</td>
+</tr>
+<tr>
+<td>Réducteur harmonique SHD-14 (le réducteur seul) <span class="m-ref">[<a href="#s-61">61</a>]</span></td>
+<td>1 325,00 $ US</td>
+<td>51,0 $ US</td>
+<td>26 N·m (7,4)</td>
+<td>312 g</td>
+<td>83,3 N·m/kg</td>
+<td>harmonique</td>
+<td>30 à 100</td>
+<td>au rapport 100 ; vendeur en cours de vérification</td>
+</tr>
+<tr>
+<td>Réducteur cycloïdal RV Honpine HRD-20E (le réducteur seul) <span class="m-ref">[<a href="#s-64">64</a>]</span></td>
+<td>1 068,00 $ US</td>
+<td>1,3 $ US</td>
+<td>833 N·m (167)</td>
+<td>—</td>
+<td>—</td>
+<td>cycloïdal</td>
+<td>57 à 153</td>
+<td>un réducteur industriel</td>
+</tr>
+<tr>
+<td>Réducteur planétaire 10:1 pour moteur NEMA 17 (le réducteur seul) <span class="m-ref">[<a href="#s-57">57</a>]</span></td>
+<td>45,54 $, lu le 6 décembre 2026</td>
+<td>4,6 $</td>
+<td>10 N·m (5)</td>
+<td>296 g</td>
+<td>33,8 N·m/kg</td>
+<td>planétaire</td>
+<td>10:1</td>
+<td>10 N·m : son « moment admissible » ; 5 N·m : son « couple maximal admissible » ; la monnaie n’est pas écrite</td>
+</tr>
+<tr>
+<td>Moteur pas-à-pas NEMA 17 (17HS19-2004S1) <span class="m-ref">[<a href="#s-50">50</a>]</span></td>
+<td>14,30 $</td>
+<td>24,2 $</td>
+<td>0,59 N·m</td>
+<td>390 g</td>
+<td>1,5 N·m/kg</td>
+<td>pas-à-pas</td>
+<td>—</td>
+<td>couple de maintien ; la monnaie n’est pas écrite</td>
+</tr>
+<tr>
+<td>Vis à billes SFU1204, 300 mm, avec écrou <span class="m-ref">[<a href="#s-46">46</a>]</span></td>
+<td>37,00 $ US</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>vis à billes</td>
+<td>pas de 4 mm</td>
+<td>charge dynamique 5,8 kN</td>
+</tr>
+<tr>
+<td>Vis à rouleaux planétaires KGG, série RSC <span class="m-ref">[<a href="#s-66">66</a>]</span></td>
+<td>de 850 à 3 200 $ US</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>vis à rouleaux planétaires</td>
+<td>pas de 2 mm</td>
+<td>charge dynamique 30 kN ; place de marché</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce qu’on en tire :</p>
+<ul>
+<li><strong>Parmi les actionneurs complets, le N·m de pointe le moins cher est sans balais.</strong> Chez un même revendeur, le RobStride
+  RS-04 donne 120 N·m de pointe pour 330 $ US, soit 2,8 $ le N·m, et le RS-03, 60 N·m pour 306 $ (5,1 $) ; un SteadyWin GIM8108-8
+  annonce 3,9 $ le N·m, en commande différée (un prix à vérifier ; la page ne dit pas si son variateur est compris). Viennent ensuite un
+  MG996R (de marque Waveshare), 5,8 $ US ; le servo à bus Feetech STS3215, 7,5 $ chez un revendeur et 10,8 chez un autre ; l’AK80-64
+  (64:1), de 7,4 à 8,2 $ ; les autres « quasi direct drive », de 10,6 à 21,8 $ US (15,0 € pour le CyberGear, en fin de vie) ; le TowerPro
+  MG-995, 20,3 $ US, et le MG92B, 34,8 ; les Dynamixel, de 46 à 66 $ US sur la boutique mondiale de ROBOTIS (plus sur sa boutique
+  américaine). Les servos à bus et les Dynamixel vendent autre chose que des N·m : un bus, un codeur, une petite taille. Un réducteur
+  seul, sans moteur ni variateur, fait moins encore : le cycloïdal RV HRD-20E, 1,3 $ US le N·m de sa pointe momentanée (833 N·m pour
+  1 068 $ US) <span class="m-ref">[<a href="#s-64">64</a>]</span>.</li>
+<li><strong>Un N·m de pointe n’est pas un N·m tenu</strong> : au couple nominal, le RS-04 coûte 8,3 $ le N·m (40 N·m) et l’AK80-9, 53 $ (9 N·m).</li>
+<li><strong>Les réducteurs de précision se vendent cher et peu en ligne</strong> : Harmonic Drive ne publie aucun prix, seulement des demandes de devis
+  <span class="m-ref">[<a href="#s-63">63</a>]</span> ; deux réducteurs harmoniques de taille 14 se vendent 625 et 1 325 $ US sur une place de marché, plus qu’un actionneur
+  sans balais complet de 120 N·m ; le revendeur RobotDigg ne vend les siens qu’avec un moteur <span class="m-ref">[<a href="#s-83">83</a>]</span> ; nous n’avons
+  trouvé aucun prix public pour une vis à rouleaux d’un grand fabricant. Une vis à rouleaux d’Optimus est
+  estimée, par la presse et des banques, entre 2 000 yuans et 2 700 $ (des estimations, pas des prix) <span class="m-ref">[<a href="#s-84">84</a>]</span>.</li>
+<li><strong>L’actionneur est le robot</strong> : selon Hyundai Mobis, qui les fournira à Boston Dynamics, les actionneurs font plus de 60 % du coût
+  matière d’un humanoïde <span class="m-ref">[<a href="#s-85">85</a>]</span> ; Apptronik disait la même part pour ses moteurs, ses variateurs et ses actionneurs <span class="m-ref">[<a href="#s-86">86</a>]</span>.</li>
+<li><strong>Les robots entiers</strong> : Unitree affiche le G1 à 13 500 $ US, le H2 à 29 900 $ et le R1 dès 4 900 $ (ces deux pages n’écrivent que
+  « $ »), hors taxes et livraison <span class="m-ref">[<a href="#s-87">87</a>, <a href="#s-88">88</a>, <a href="#s-89">89</a>]</span> ; 1X prend un dépôt de 200 $ pour NEO <span class="m-ref">[<a href="#s-90">90</a>]</span>, annoncé à 20 000 $ ou 499 $ par mois selon
+  la presse <span class="m-ref">[<a href="#s-91">91</a>]</span> ; Tesla vise « moins de 20 000 $ » pour Optimus, une estimation d’Elon Musk en 2022 <span class="m-ref">[<a href="#s-92">92</a>]</span>.</li>
+</ul>
+<h2 id="6-ce-que-choisissent-les-fabricants-dhumanoïdes">6. Ce que choisissent les fabricants d’humanoïdes</h2>
+<p>Ce qui suit sépare trois choses : ce que le fabricant publie (sa page, sa fiche, sa présentation, son brevet), ce que la presse ou un
+démontage rapporte, et ce qui n’est qu’une rumeur. Aucun ne publie tout ; plusieurs ne publient rien de leurs actionneurs.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 13 (il défile de côté)"><table style="min-width: 1140px">
+<thead>
+<tr>
+<th>Robot</th>
+<th>Taille, masse, charge</th>
+<th>Les actionneurs</th>
+<th>Les couples</th>
+<th>Le prix</th>
+<th>D’où viennent les faits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tesla Optimus</strong> (2022 à 2026)</td>
+<td>non lus sur une page de Tesla</td>
+<td>28 en 2022, de six modèles : trois rotatifs à réducteur harmonique (avec un embrayage et un roulement à rouleaux croisés) et trois linéaires à vis à rouleaux planétaires <span class="m-ref">[<a href="#s-41">41</a>]</span> ; depuis 2023, tous conçus par Tesla, moteur et électronique intégrés <span class="m-ref">[<a href="#s-93">93</a>, <a href="#s-94">94</a>]</span> ; la main : l’actionnement dans l’avant-bras <span class="m-ref">[<a href="#s-95">95</a>]</span> ; pour la prochaine, 50 actionneurs en tout, 25 par main et avant-bras, selon la correction d’Elon Musk à sa première annonce <span class="m-ref">[<a href="#s-96">96</a>]</span></td>
+<td>20, 110 et 180 N·m ; 500, 3 900 et 8 000 N, selon des pages tierces <span class="m-ref">[<a href="#s-84">84</a>]</span></td>
+<td>« moins de 20 000 $ », l’estimation de Musk <span class="m-ref">[<a href="#s-92">92</a>]</span></td>
+<td>la présentation de 2022 : publié ; les couples : tiers ; 14 rotatifs et 14 linéaires, le fournisseur des vis : rumeurs de fournisseurs <span class="m-ref">[<a href="#s-84">84</a>]</span></td>
+</tr>
+<tr>
+<td><strong>Figure 03 et 02</strong></td>
+<td>Figure 03 : 1,73 m, 61 kg, 20 kg de charge <span class="m-ref">[<a href="#s-97">97</a>]</span></td>
+<td>des moteurs faits sur mesure <span class="m-ref">[<a href="#s-98">98</a>]</span> ; Figure 03 : « deux fois plus rapides, une meilleure densité de couple » <span class="m-ref">[<a href="#s-99">99</a>]</span></td>
+<td>Figure 02 : épaule 50, genou 150, hanche 150 N·m <span class="m-ref">[<a href="#s-100">100</a>]</span> ; Figure 01 : « plus de 200 N·m » au genou et à la hanche <span class="m-ref">[<a href="#s-101">101</a>]</span></td>
+<td>non publié</td>
+<td>taille et masse : publiées ; couples : tirés d’une vidéo et d’une entrevue, rapportés par la presse</td>
+</tr>
+<tr>
+<td><strong>Unitree H1, G1, H2, R1</strong></td>
+<td>H1 : 1,80 m, 47 kg <span class="m-ref">[<a href="#s-18">18</a>]</span> ; G1 : 35 kg <span class="m-ref">[<a href="#s-87">87</a>]</span> ; H2 : 70 kg <span class="m-ref">[<a href="#s-88">88</a>]</span></td>
+<td>des moteurs synchrones à aimants, à rotor interne ; le réducteur des humanoïdes n’est pas nommé (celui du moteur A1, pour les quadrupèdes : « planétaire » <span class="m-ref">[<a href="#s-102">102</a>]</span>) ; au G1, un planétaire à deux étages d’environ 15:1, selon un démontage <span class="m-ref">[<a href="#s-60">60</a>]</span></td>
+<td>H1 : genou 360, hanche 220, cheville 59, bras 75 N·m ; G1 : genou 90 (120 en EDU) ; H2 : 360 aux jambes, 120 aux bras</td>
+<td>G1 : 13 500 $ US ; H2 : 29 900 $ ; R1 : dès 4 900 $ (ces deux pages n’écrivent que « $ »)</td>
+<td>publié ; le réducteur : tiers</td>
+</tr>
+<tr>
+<td><strong>Boston Dynamics Atlas</strong> (électrique)</td>
+<td>1,9 m, 90 kg ; 50 kg un instant, 30 kg soutenus, 20 kg d’une main <span class="m-ref">[<a href="#s-103">103</a>]</span></td>
+<td>des actionneurs sur mesure, « puissants et très souples » <span class="m-ref">[<a href="#s-104">104</a>]</span> ; « des articulations entièrement rotatives » <span class="m-ref">[<a href="#s-105">105</a>]</span> ; Hyundai Mobis les fournira <span class="m-ref">[<a href="#s-85">85</a>]</span></td>
+<td>non publiés</td>
+<td>non publié</td>
+<td>publié ; tiers</td>
+</tr>
+<tr>
+<td><strong>Agility Digit 5</strong> (en développement)</td>
+<td>1,81 m, 129 kg ; soulève de façon répétée jusqu’à 22,7 kg <span class="m-ref">[<a href="#s-45">45</a>]</span> ; 2,2 m de portée <span class="m-ref">[<a href="#s-106">106</a>]</span></td>
+<td>aux jambes, « une technologie d’actionneur cycloïdal propriétaire » <span class="m-ref">[<a href="#s-45">45</a>, <a href="#s-107">107</a>]</span></td>
+<td>non publiés</td>
+<td>non publié</td>
+<td>publié (un communiqué) ; la presse le confirme</td>
+</tr>
+<tr>
+<td><strong>1X NEO</strong></td>
+<td>1,68 m, 30 kg ; soulève 70 kg, porte 25 kg <span class="m-ref">[<a href="#s-90">90</a>]</span></td>
+<td>des tendons à faible inertie, rétro-entraînables à 95 % <span class="m-ref">[<a href="#s-90">90</a>]</span> ; aux mains, des rapports de 5:1 à 15:1, les moteurs dans l’avant-bras <span class="m-ref">[<a href="#s-108">108</a>]</span></td>
+<td>3,5 N·m au pouce <span class="m-ref">[<a href="#s-108">108</a>]</span></td>
+<td>un dépôt de 200 $ ; 20 000 $ ou 499 $ par mois selon la presse <span class="m-ref">[<a href="#s-91">91</a>]</span></td>
+<td>publié ; le prix : tiers</td>
+</tr>
+<tr>
+<td><strong>Apptronik Apollo</strong></td>
+<td>1,72 m, 72,5 kg, 25 kg soulevés <span class="m-ref">[<a href="#s-49">49</a>]</span></td>
+<td>des linéaires et des rotatifs <span class="m-ref">[<a href="#s-86">86</a>]</span> ; Apollo 2 : « une technologie d’actionneur brevetée », conçue pour plus de 90 % de rendement <span class="m-ref">[<a href="#s-109">109</a>]</span></td>
+<td>non publiés</td>
+<td>non publié</td>
+<td>presse (2023) ; Apollo 2 : publié</td>
+</tr>
+<tr>
+<td><strong>Fourier GR-1, GR-2, GR-3</strong></td>
+<td>GR-2 : 1,75 m, 63 kg <span class="m-ref">[<a href="#s-19">19</a>]</span> ; GR-3 : 1,65 m, 71 kg <span class="m-ref">[<a href="#s-110">110</a>]</span></td>
+<td>ses actionneurs FSA ; son logiciel liste des rapports de 7 à 120 <span class="m-ref">[<a href="#s-111">111</a>]</span></td>
+<td>au plus 230 (GR-1), 436 (GR-2), 440 N·m (GR-3), sans dire à quelle articulation ; 366 au tangage de la hanche et au genou (GR-2, GR-3) <span class="m-ref">[<a href="#s-112">112</a>, <a href="#s-19">19</a>, <a href="#s-110">110</a>]</span> ; la presse dit 300 (GR-1) et 380 (GR-2) <span class="m-ref">[<a href="#s-113">113</a>, <a href="#s-114">114</a>]</span></td>
+<td>non publié</td>
+<td>publié ; la presse diverge</td>
+</tr>
+<tr>
+<td><strong>UBTech Walker S2</strong></td>
+<td>1,76 m, 70 kg ; 15 kg pour les deux bras <span class="m-ref">[<a href="#s-17">17</a>]</span></td>
+<td>42 moteurs d’articulation intégrés ; aux mains, des actionneurs linéaires (100 N de pointe) ; ni le type de moteur ni le réducteur <span class="m-ref">[<a href="#s-17">17</a>]</span></td>
+<td>hanche et genou : 75 N·m nominal, 225 de pointe ; cheville : 22 et 65 ; taille : 79 et 265 ; épaule : 27 et 80 <span class="m-ref">[<a href="#s-17">17</a>]</span></td>
+<td>non lu</td>
+<td>publié (un document du fabricant, copie hébergée par un tiers)</td>
+</tr>
+<tr>
+<td><strong>Xiaomi CyberOne</strong> (2022)</td>
+<td>1,77 m, 52 kg <span class="m-ref">[<a href="#s-115">115</a>]</span></td>
+<td>non publiés</td>
+<td>un moteur de bras de 500 g, jusqu’à 30 N·m nominal ; la hanche, jusqu’à 300 N·m de pointe <span class="m-ref">[<a href="#s-115">115</a>]</span></td>
+<td>de 600 000 à 700 000 yuans par robot, avancés par le dirigeant de Xiaomi (coût ou prix : non dit) <span class="m-ref">[<a href="#s-115">115</a>]</span></td>
+<td>presse ; aucune page de Xiaomi n’a pu être ouverte</td>
+</tr>
+<tr>
+<td><strong>Sanctuary AI Phoenix</strong></td>
+<td>1,70 m, 70 kg, 25 kg de charge <span class="m-ref">[<a href="#s-116">116</a>]</span></td>
+<td>des mains hydrauliques, « au-delà des limites de l’actionnement électrique et à tendons » <span class="m-ref">[<a href="#s-117">117</a>]</span></td>
+<td>aucune force chiffrée</td>
+<td>non publié</td>
+<td>publié</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce qui se dessine :</p>
+<ul>
+<li><strong>La voie électrique rotative, peu ou moyennement réduite</strong> : Unitree et Fourier publient des pointes de 220 à 366 N·m aux hanches
+  et aux genoux (Fourier : 436 et 440 N·m au plus, sans dire où), pour des robots de 47 à 71 kg ; UBTech, 225 N·m de pointe et 75 nominaux pour 70 kg. C’est la lignée des actionneurs
+  « quasi direct drive », avec un peu plus de réduction (environ 15:1 au G1, selon un démontage).</li>
+<li><strong>La voie des composants de précision</strong> : en 2022, Tesla a montré des rotatifs à réducteur harmonique et des linéaires à vis à
+  rouleaux planétaires ; Apptronik met aussi des linéaires dans ses articulations ; Agility a choisi le cycloïdal pour les jambes de
+  Digit 5, un robot de 129 kg fait pour lever des bacs toute la journée. Plus de force pour la masse, moins de réversibilité.</li>
+<li><strong>La voie des tendons</strong> : 1X garde des rapports faibles et des moteurs loin des articulations, et publie une réversibilité de 95 %,
+  pour un robot de 30 kg qui vit dans une maison.</li>
+<li><strong>L’hydraulique survit dans les mains</strong> : Sanctuary AI la garde pour les doigts de Phoenix, pour sa densité de puissance, à basse
+  pression <span class="m-ref">[<a href="#s-117">117</a>]</span>, quand Boston Dynamics l’a quittée pour le corps d’Atlas.</li>
+<li><strong>Presque tous dessinent leurs propres actionneurs</strong> (Tesla, Figure, Apptronik, 1X, Fourier, Agility ; Boston Dynamics les a faits sur
+  mesure, Hyundai Mobis les fournira) : ce qui compte le plus dans un humanoïde est aussi ce qu’on en publie le moins.</li>
+</ul>
+<h2 id="7-ce-que-nous-en-tirons-pour-navitek">7. Ce que nous en tirons pour Navitek</h2>
+<h3 id="maintenant-des-servos-de-modélisme-et-ils-suffisent-à-37-cm">Maintenant : des servos de modélisme, et ils suffisent à 37 cm</h3>
+<p>N0.8, notre robot qui court (36,8 cm, 0,665 kg), porte treize servos SG90 (9 g, 0,177 N·m au blocage, à 4,8 V) et quatre MG92B (13,8 g,
+0,343 N·m à 6 V) aux hanches et aux genoux ; dans notre simulation, il court à 74,20 cm/s (son record, le 6 décembre ; 29 robots sur 30 debout à 90 cm/s demandés). Le tableau des
+tailles dit pourquoi cela marche : ramenés à 36,8 cm, les gestes d’un humanoïde demandent cinq cents fois moins de couple (M·H : 0,0020),
+de 0,14 à 0,18 N·m aux jambes avec une caisse à l’échelle : la classe du SG90 et du MG92B. La loi en H⁴ travaille pour les petits
+robots.</p>
+<p>Leurs défauts restent ceux de leur famille : ils ne disent ni leur position ni leur effort ; leur forte réduction ne se laisse pas
+pousser ; leurs engrenages (de nylon pour le SG90 <span class="m-ref">[<a href="#s-25">25</a>]</span>) peuvent céder quand une charge les force (ceux d’un Dynamixel MX-106
+l’ont fait <span class="m-ref">[<a href="#s-21">21</a>]</span>) ; et ils plafonnent.
+Dans sa course de 65,08 cm/s du 29 novembre (son record alors ; 65,35 cm/s depuis), au banc de simulation, N0.1 avait les
+servos des jambes à leur force maximale de 11 à 66 % du temps : le mur est la force, pas la vitesse
+(<a href="/recherche/choix-des-moteurs">le choix des moteurs</a>). Nous les gardons parce
+que tout est mesuré sur eux et qu’ils coûtent quelques dollars ; chaque autre servo s’essaie d’abord en simulation, par trois nombres :
+son couple, sa vitesse, sa masse.</p>
+<h3 id="le-grand-robot-de-80-cm-la-dernière-taille-du-ds3240">Le grand robot de 80 cm : la dernière taille du DS3240</h3>
+<p>Notre cahier R-307 (5 décembre) a cherché la taille minimale d’un robot de la forme de N0.8 qui porte son bras B0 et un cube, le ramasse
+au sol et le pose sur une table : de 76 à 84 cm, avec des DS3240 (45 kg·cm à 6,8 V, soit 4,41 N·m ; 60 g <span class="m-ref">[<a href="#s-23">23</a>]</span>) à la hanche de
+côté, au genou et aux chevilles, et un KST A15-1810 (1,96 N·m, 42 g) au tangage de la hanche, <strong>mais sans marge</strong>. Avec une marge (le
+servo jamais au-delà de la moitié de son blocage, ×1,5 en marchant), aucune taille ne tient. R-309 l’a construit en simulation (80 cm,
+6,47 kg avec B0 et le cube) : la méthode est juste ; les servos tiennent l’accroupi et, avec plus de pied sous le robot, la pose sur la
+table, sans dépasser 68 % de leur force (pour la table, le bras sorti de ses bornes : vissé à l’épaule, B0 ne peut pas à la fois pendre
+et poser sur une table de 75 cm). Puis il a appris à marcher lentement en portant B0 et le cube : 30 robots sur 30 encore debout après
+10 s, à 9,6 cm/s ; poussé jusqu’à 45 cm/s demandés, il tient debout et marche à 22 cm/s, sans suivre la commande. Mais ses servos vivent
+à leur borne : ses hanches de côté (des DS3240) sont à leur couple maximal de 46 à 77 % du temps selon la course et le côté, et le 95e
+centile de leur couple touche le plafond du servo (4,41 N·m, 1,86 fois le couple statique de R-307) ; celui du genou monte à 1,34 fois.
+C’est notre mesure, en simulation : le choix des servos de R-307 est trop juste pour cette marche, et la hanche de côté est le premier
+suspect ; la suite y essaie une courroie de rapport 1,5.</p>
+<p>Le tableau des tailles le dit par un autre chemin : à 80 cm, une caisse à l’échelle demande de 2,5 à 3,4 N·m aux articulations des
+jambes ; le DS3240 suffit sans marge, aucun de nos servos avec la marge ×2. <strong>Le grand robot est la dernière taille où le DS3240, le
+plus fort de nos fiches, tient, et il y tient au plafond</strong> ; au-dessus, la loi en H⁴ le dépasse. Un servo plus fort de la même famille
+existe : chez le même revendeur, le DS51150 annonce 150 kg·cm à 10 V (14,7 N·m) et 165 à 12 V, pour environ 175 g <span class="m-ref">[<a href="#s-24">24</a>]</span>.
+Nous ne l’avons pas essayé, et sa page se contredit à 12,6 V (173 kg·cm dans son texte, 150 dans son tableau).</p>
+<h3 id="la-suite-à-un-mètre-des-moteurs-sans-balais-peu-réduits">La suite : à un mètre, des moteurs sans balais peu réduits</h3>
+<p>Pour N2, notre robot d’un mètre (15 kg dans nos estimations), le même calcul, la caisse à 14 % (2,1 kg), donne de 8 à 11 N·m statiques
+aux articulations des jambes, de 17 à 23 avec la marge ×2 : la classe des actionneurs du tableau du § 5 qui donnent de 17 à 24 N·m de
+pointe, de 85 à 480 $ US chez les vendeurs lus (le GIM8108-8, 22 N·m au blocage, 85 $ US en commande différée ; le RS-01 et le RS-02,
+17 N·m, 180 et 228 $ US ; l’AK80-9 V3.0, 22 N·m, 479,90 $ US ; le GO-M8010-6, 23,7 N·m, 369 $ US). Avant d’en
+acheter un seul, nous les mettrons dans la simulation, comme les servos, avec ce que nos servos n’ont pas : la réversibilité, et
+l’inertie du rotor vue de la sortie (N²·J_m). Rien n’est acheté.</p>
+<h2 id="8-ce-qui-nest-pas-établi">8. Ce qui n’est pas établi</h2>
+<ul>
+<li><strong>Optimus</strong> : la diapositive des actionneurs de 2022 n’a pas été ouverte ; ses couples (20, 110, 180 N·m) et ses forces (500, 3 900,
+  8 000 N) viennent de deux pages tierces ; le compte de 14 rotatifs et 14 linéaires, le fournisseur des vis et leur coût sont des
+  rumeurs de fournisseurs. Aucune page de Tesla n’a pu être lue.</li>
+<li><strong>Figure 02</strong> : ses couples viennent d’une vidéo promotionnelle, rapportée par la presse ; Figure ne publie ni couple ni réducteur.</li>
+<li><strong>Unitree</strong> ne nomme ses réducteurs nulle part ; le planétaire du G1 vient d’un démontage. <strong>Boston Dynamics</strong> ne publie rien de ses
+  actionneurs. <strong>Fourier</strong> : sa documentation et la presse divergent (230 ou 300 N·m pour le GR-1 ; 436 ou 380 pour le GR-2), et sa
+  documentation ne dit pas à quelle articulation vont ses 436 et 440 N·m.</li>
+<li><strong>Les prix</strong> : plusieurs viennent de revendeurs et de places de marché (MyActuator, RobStride, SteadyWin, CyberGear, le moteur M6C12,
+  les réducteurs) ; certaines fourchettes ne sont pas expliquées (CubeMars) ; la monnaie n’est pas toujours écrite (OYO Stepper, la gamme
+  de CubeMars dont l’AK80-64, les pages du H2 et du R1 d’Unitree) ; ils changent. Le MG996R lu est de marque Waveshare,
+  pas TowerPro ; le GIM8108-8 : sa page donne 378 g sans variateur, 396 g avec, et 1 kg « net », sans dire si le variateur est compris
+  dans le prix ; le DS3240 : un revendeur publie 45 kg·cm à 6,8 V et 60 g, mais son titre dit 40 kg·cm à 6 V (les vendeurs vont de 35 à
+  45, notre cahier R-151) ; le DS51150 : la même page le dit en stock et épuisé, et se contredit sur son couple à 12,6 V ; le rendement
+  des vis vient de pages de fabricants de vis, sans mesure indépendante.</li>
+<li><strong>Le moteur de drone et son réducteur</strong> : les pages lues ne donnent ni le couple ni la masse du M6C12, ni la densité de couple des
+  actionneurs du Berkeley Humanoid Lite ; cette famille n’a donc pas de densité au § 3.</li>
+<li><strong>Notre modèle</strong> est statique, aux proportions humaines (nos robots ont les leurs : le bras de N0.8 est plus court) ; l’écart des
+  hanches est notre hypothèse (0,10 H : la largeur des hanches de Winter, 0,191 H, presque doublerait le couple de la hanche de côté,
+  115 N·m au lieu de 60) ; le genou d’appui à 15° en marchant et à 55° sur la marche sont nos choix ; le tronc est rigide ; la caisse est
+  au milieu des mains.</li>
+</ul>
+<h2 id="les-sources">Les sources</h2>
+<p>Chaque source a été ouverte le 5 décembre 2026, quelques-unes le 6 (la date est donnée pour chacune) ; après son lien, ce qui y a été
+lu, et d’où vient le fait (le fabricant, un article, une agence, un revendeur, la presse, une analyse tierce). Notre dépôt de travail est
+privé : le script des couples, ses résultats et ce registre se téléchargent au § 2. Le point de départ de cette page fut une conversation
+avec un autre assistant (Gemini, de Google) : une matière à vérifier, pas une source. Ses formules sont au § 1, vérifiées ; ses exemples
+de produits (des moteurs sans balais de modélisme, des réducteurs pour moteurs NEMA 23, des moteurs-réducteurs de 36 mm) n’ont pas été
+pris, faute d’en avoir lu les pages ; la famille qu’ils dessinent, le moteur de drone et son réducteur, a sa ligne au § 3 et au § 5,
+sourcée ailleurs.</p>
+<ol class="m-sources">
+<li id="s-1" value="1"><b>Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots (IEEE Transactions on Robotics 33(3), 2017 ; manuscrit d’auteur)</b>, P. M. Wensing, A. Wang, S. Seok, D. Otten, J. Lang, S. Kim. <a href="https://fab.cba.mit.edu/classes/865.18/motion/papers/mit-cheetah-actuator.pdf" rel="noopener">fab.cba.mit.edu</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Un seul étage planétaire, rapport 5,8:1 ; l’inertie du rotor vue de la sortie croît comme le carré du rapport : 0,0102 kg·m² pour le Cheetah, 0,0852 kg·m² pour le robot HUBO à 160:1 (un modèle des auteurs, tiré d’une description du HUBO Plus, avec des moteurs supposés), dont l’inertie du rotor est pourtant 91 fois plus petite (3,33 × 10⁻⁶ kg·m²) ; le moteur fait sur mesure : environ 27 N·m/kg de couple de saturation, pris seul, sans module ni réducteur (9 pour un Emoteq HT-5001 du commerce) ; la bande passante en force mesurée au pied : environ 104 Hz ; « un rapport bas réduit l’inertie ramenée mais coûte plus de chaleur Joule » ; K_M² = K_t²/R, le couple au carré par watt de chaleur.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-2" value="2"><b>Servo Motor Parameters and their Proper Conversions (livre blanc, révision D)</b>, Kollmorgen. <a href="https://kollmorgen.com/sites/default/files/2024-11/Kollmorgen_Servo%20Motor%20Parameters%20and%20their%20Proper%20Conversions%20WP_RevD_en.pdf" rel="noopener">kollmorgen.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Moteur à courant continu à balais et aimants : K_e (V par rad/s) et K_t (N·m/A) sont numériquement égaux en SI ; 9,55 = 60/2π pour passer aux tours par minute.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-3" value="3"><b>How to Model Brushless Electric Motors for the Design of Lightweight Robotic Systems (arXiv:2310.00080, 2023)</b>, U. H. Lee, T. Shepherd, S. Kim, A. De, H. Su, R. Gregg, L. Mooney, E. Rouse. <a href="https://arxiv.org/html/2310.00080v1" rel="noopener">arxiv.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: La constante de couple égale la constante de force contre-électromotrice seulement en unités SI ; pour un moteur sans balais, l’égalité dépend du bobinage et de la convention du courant (leur équation 54 : τ = (√3/2)·K_b·I) ; les fabricants ne définissent pas le courant de K_t de la même façon ; une résistance et un courant mal appariés faussent la chaleur calculée jusqu’à 100 %.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-4" value="4"><b>Controller, Torque Control (documentation)</b>, ODrive Robotics (fabricant de variateurs). <a href="https://docs.odriverobotics.com/v/latest/manual/control.html" rel="noopener">docs.odriverobotics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: La constante de couple, « environ 8,27 / Kv », Kv en tours par minute par volt (l’exemple : 8,27/150 pour un moteur de 150 KV) ; la page n’explique pas le 8,27.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-5" value="5"><b>Biomechanics and Motor Control of Human Movement, figure 4.1 et tableau 4.1, reproduits dans un cours de l’Université de l’Illinois (ME 481, 2021)</b>, D. A. Winter, 4e éd., Wiley, 2009 ; proportions de Drillis et Contini (1966), masses de Dempster. <a href="https://courses.grainger.illinois.edu/me481/sp2021/Anthro-Winter.pdf" rel="noopener">courses.grainger.illinois.edu</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Les longueurs en fraction de la taille H : bras 0,186 H, avant-bras 0,146 H, main 0,108 H ; l’épaule à 0,818 H du sol, la hanche à 0,530 H, le genou à 0,285 H, la cheville à 0,039 H (la cuisse, 0,245 H, et la jambe, 0,246 H, s’en déduisent) ; pied 0,152 H ; largeur des hanches 0,191 H. Les masses en fraction de M : main 0,006, avant-bras 0,016, bras 0,028, cuisse 0,100, jambe 0,0465, pied 0,0145, tronc-tête-cou 0,578. Les centres de masse depuis le bout proximal : main 0,506, avant-bras 0,430, bras 0,436, cuisse et jambe 0,433, jambe entière 0,447, tronc-tête-cou 0,66 (de la hanche à l’épaule).</span> <span class="m-statut">manuel, reproduit dans un cours</span></li>
+<li id="s-6" value="6"><b>Applications Manual for the Revised NIOSH Lifting Equation (publication 94-110, révisée en septembre 2021)</b>, T. R. Waters, V. Putz-Anderson, A. Garg ; NIOSH, CDC. <a href="https://www.cdc.gov/niosh/media/pdfs/2026/06/94-110_2021-revision.pdf" rel="noopener">cdc.gov</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: La limite recommandée RWL = LC × HM × VM × DM × AM × FM × CM ; la constante de charge LC = 23 kg ; HM = 25/H, où H est la distance horizontale du milieu des chevilles au milieu des mains (cm) : 1 jusqu’à 25 cm, 0,40 à 63 cm, 0 au-delà ; VM = 0,78 au sol.</span> <span class="m-statut">agence publique</span></li>
+<li id="s-7" value="7"><b>Revised NIOSH equation for the design and evaluation of manual lifting tasks (Ergonomics 36(7), 1993)</b>, T. R. Waters, V. Putz-Anderson, A. Garg, L. J. Fine. <a href="https://stacks.cdc.gov/view/cdc/205542/cdc_205542_DS1.pdf" rel="noopener">stacks.cdc.gov</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Le critère biomécanique : 3,4 kN de compression au disque L5/S1 ; 23 kg acceptables, dans les conditions idéales, pour 75 % des travailleuses et 90 % des travailleurs ; la compression de la colonne va à peu près comme le moment de la charge (sa masse fois sa distance horizontale à la colonne).</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-8" value="8"><b>Doing a push/pull risk assessment</b>, Health and Safety Executive (Royaume-Uni). <a href="https://hse.gov.uk/MSd/pushpull/assessment.htm" rel="noopener">hse.gov.uk</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Forces-guides : pour démarrer ou arrêter une charge, environ 200 N (hommes) et 150 N (femmes) ; pour la garder en mouvement, environ 100 N et 70 N ; « pas des limites approuvées ».</span> <span class="m-statut">agence publique</span></li>
+<li id="s-9" value="9"><b>Psychophysical basis for maximum pushing and pulling forces: a review and recommendations (Int. J. Ind. Ergon. 44(2), 2014)</b>, A. Garg, T. Waters, J. Kapellusch, W. Karwowski. <a href="https://stacks.cdc.gov/view/cdc/194194/cdc_194194_DS1.pdf" rel="noopener">stacks.cdc.gov</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Sur 1 879 tâches de poussée relevées sur le terrain (Ciriello et coll., 1999), 60 % demandaient une force initiale de plus de 155 N et 28 % de plus de 311 N ; 60 % des poignées étaient entre 76 et 114 cm.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-10" value="10"><b>An objective set of guidelines for pushing and pulling</b>, E. B. Weston, W. S. Marras et coll., Spine Research Institute, Ohio State University (diffusé par l’Ohio BWC). <a href="https://dam.assets.ohio.gov/image/upload/info.bwc.ohio.gov/forms/PushPullGuidelines.pdf" rel="noopener">dam.assets.ohio.gov</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Pousser à deux mains, la limite « verte » (qui protège 80 % de la population ou plus) : 54 lb (240 N) les mains à 40 po (102 cm), 68 lb (302 N) à 48 po (122 cm) ; ces limites sont jusqu’à 30 % plus basses que celles de Snook et Ciriello.</span> <span class="m-statut">université (guide)</span></li>
+<li id="s-11" value="11"><b>Can low back loading during lifting be reduced by placing one leg beside the object to be lifted? (Physical Therapy 86(8), 2006)</b>, I. Kingma, G. S. Faber, A. J. M. Bakker, J. H. van Dieën. <a href="https://research.vu.nl/ws/files/43522568/Kingma_PhysTher_2006.pdf" rel="noopener">research.vu.nl</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 12 hommes de 68,7 kg soulèvent une caisse de 20 kg, les mains à 50 ou 290 mm du sol, de quatre façons (penché, accroupi, en enjambant, à genoux) : le moment net de pointe au bas du dos (L5-S1) va de 189 à 290 N·m selon la caisse et la façon.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-12" value="12"><b>Effects of body mass and sex on kinematics and kinetics of the lower extremity during stair ascent and descent in older adults (Sports Medicine and Health Science 3(3), 2021)</b>, N.-H. Law, J. X. Li, N.-Y. Law, D. Varin, M. Lamontagne. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9219291/" rel="noopener">pmc.ncbi.nlm.nih.gov</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Monter un escalier (marches de 17,8 cm), adultes de 50 à 75 ans de poids normal, moments de pointe : extension de la hanche 0,72 N·m/kg, du genou 0,94, flexion plantaire de la cheville 1,20, abduction de la hanche 0,44.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-13" value="13"><b>The effect of walking speed on the foot inter-segment kinematics, ground reaction forces and lower limb joint moments (PeerJ 6:e5517, 2018)</b>, D. Sun, G. Fekete, Q. Mei, Y. Gu. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6109584/" rel="noopener">pmc.ncbi.nlm.nih.gov</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Marche (10 hommes) : moment de pointe d’extension du genou 0,62 N·m/kg à 1,01 m/s, 0,65 à 1,34 m/s, 0,76 à 1,68 m/s.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-14" value="14"><b>Estimation of Actuation System Parameters for Lower Limb Prostheses (MECATRONICS-REM 2016)</b>, M. I. Awad, A. Abouhossein, A. A. Dehghani-Sanij, R. Richardson, O. M. Querin, D. Moser, S. Zahedi. <a href="https://eprints.whiterose.ac.uk/102334/1/Estimation%20of%20Actuation%20System%20Parameters%20for%20Lower%20Limb%20Prostheses.pdf" rel="noopener">eprints.whiterose.ac.uk</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Marche à plat, vitesse normale : à la cheville, un moment de pointe de flexion plantaire de 1,5 N·m/kg ; au genou, 0,50 N·m/kg en flexion et 0,49 en extension.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-15" value="15"><b>Gender differences in joint torque focused on hip internal and external rotation during a change in direction while walking (J. Phys. Ther. Sci. 29(12), 2017)</b>, W. Yamazaki, Y. Tanino. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5890221/" rel="noopener">pmc.ncbi.nlm.nih.gov</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Marche droite à allure spontanée, 10 hommes de 65,5 kg, moments de pointe : abduction de la hanche 0,57 et 0,58 N·m/kg (jambe gauche), 0,59 (jambe droite) ; extension du genou 0,54 ; flexion plantaire de la cheville 0,99.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-16" value="16"><b>Computation of the kinematics and the minimum peak joint moments of sit-to-stand movements (BioMedical Engineering OnLine 6:26, 2007)</b>, S. Yoshioka, A. Nagano, R. Himeno, S. Fukashiro. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1929086/" rel="noopener">pmc.ncbi.nlm.nih.gov</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Un calcul, pas une mesure : 85 essais mesurés (5 sujets, 17 chacun), recombinés en 5 527 125 mouvements simulés, dont 160 086 gardent le centre de pression sous le pied. Se lever d’une chaise de 40 cm (des hommes de 1,74 m) : le moment de pointe calculé au genou va de 0,51 à 1,97 N·m/kg selon la façon de se lever, à la hanche de 0,24 à 1,92 ; la somme hanche + genou vaut au moins 1,53 N·m/kg.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-17" value="17"><b>Walker S2, document du kit de développement (version 1.0, 31 octobre 2025)</b>, UBTech (copie hébergée par un tiers). <a href="https://a.storyblok.com/f/298593/x/1329253096/ubtech-walker-s2-sdk-secondary-development-document-external.pdf" rel="noopener">a.storyblok.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 42 degrés de liberté, « 42 moteurs d’articulation intégrés » ; 1,76 m, 70 kg ; 15 kg pour les deux bras ; tangage et roulis de la hanche, genou : 75 N·m nominal, 225 N·m de pointe ; cheville : 22 et 65 ; tangage de la taille : 79 et 265 ; épaule : 27 et 80 ; la main : des actionneurs linéaires, 100 N de pointe ; ni le type de moteur ni le réducteur.</span> <span class="m-statut">fabricant (copie de tiers)</span></li>
+<li id="s-18" value="18"><b>Unitree H1 / H1-2</b>, Unitree (fabricant). <a href="https://www.unitree.com/h1" rel="noopener">unitree.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: H1 : environ 1,80 m et 47 kg ; genou « environ 360 N·m », hanche 220, cheville 59, bras 75 ; densité de couple de pointe 189 N·m/kg ; « PMSM à rotor interne, faible inertie, haute vitesse » ; aucun réducteur nommé ; aucun prix. H1-2 : environ 70 kg, 360 N·m aux jambes, 120 aux bras.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-19" value="19"><b>About GR-2</b>, Fourier (documentation du fabricant). <a href="https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/" rel="noopener">support-old.fftai.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,75 m, environ 63 kg, jusqu’à 53 degrés de liberté ; couple de pointe maximal 436 N·m (jusqu’à 366 N·m au tangage de la hanche et au genou).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-20" value="20"><b>DYNAMIXEL XM430-W350-T (boutique)</b>, ROBOTIS (fabricant). <a href="https://www.robotis.us/dynamixel-xm430-w350-t/" rel="noopener">robotis.us</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 310,39 $ US ; couple de blocage 4,1 N·m (à 12 V), couple nominal « estimé » 0,82 N·m ; 82 g ; jeu 15 arcmin.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-21" value="21"><b>Design of a Highly Dynamic Humanoid Robot (thèse de doctorat, UCLA, 2023)</b>, T. Zhu (dir. D. W. Hong). <a href="https://escholarship.org/content/qt0qz3p57g/qt0qz3p57g.pdf" rel="noopener">escholarship.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Rétro-entraîné par une charge, un Dynamixel MX-106 (rapport 225:1) monte vite à la limite de son réducteur, dont les engrenages se déforment pour de bon ; le contrôle du couple par le courant ne marche pas à fort rapport ; un actionneur proprioceptif ne tient pas son couple de pointe longtemps (la chaleur) : son couple continu par kilogramme mesuré, de 9,7 à 10,1 N·m/kg à l’air calme, 18,2 à l’air forcé, 27,3 refroidi par liquide ; le moteur du genou : 45 N·m, 890 g, K_m = 1,08 N·m/√W.</span> <span class="m-statut">thèse de doctorat</span></li>
+<li id="s-22" value="22"><b>Micro Servo, High Powered, High Torque Metal Gear, TowerPro MG92B</b>, Adafruit (revendeur). <a href="https://www.adafruit.com/products/2307" rel="noopener">adafruit.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 11,95 $ US la pièce (de 1 à 9), 10,76 $ de 10 à 99 ; 3,5 kg·cm à 6 V ; 14 g.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-23" value="23"><b>DS3240 6V 40kg.cm 180deg 1/342 RC Digital Servo Motor Waterproof IP66</b>, Evelta (revendeur, Inde). <a href="https://evelta.com/ds3240-6v-40kg-cm-180deg-1-342-rc-digital-servo-motor-waterproof-ip66/" rel="noopener">evelta.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1 315,70 roupies, taxe comprise (1 115,00 hors taxe) ; 45 kg·cm au blocage à 6,8 V, 36 à 5 V ; 0,17 s pour 60° à 6,8 V ; 60 g ; rapport 1/342 ; 3,9 A au blocage à 6,8 V ; la page dit à la fois « épuisé » et « expédié sous 24 heures », et son titre dit 40 kg·cm à 6 V.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-24" value="24"><b>DS51150 - 12V 150kg.cm 180deg 1/357 RC Digital Servo Motor Waterproof IP67</b>, Evelta (revendeur, Inde). <a href="https://evelta.com/ds51150-12v-150kg-cm-180deg-1-357-rc-digital-servo-motor-waterproof-ip67/" rel="noopener">evelta.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 2 500,68 roupies, taxe comprise (2 119,22 hors taxe) ; au blocage, 150 kg·cm à 10 V, 165 à 12 V, « jusqu’à 173 » à 12,6 V dans le texte, mais 150 à 12,6 V dans le tableau des caractéristiques ; 0,19 s pour 60° à 12,6 V (le tableau), 0,21 s à 12 V (le texte) ; environ 175 g ; rapport 357:1 ; 8,3 A au blocage à 12,6 V ; la page le dit à la fois en stock et épuisé.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-25" value="25"><b>TowerPro Servo Motor SG90 Digital</b>, The Pi Hut (revendeur). <a href="https://thepihut.com/products/towerpro-servo-motor-sg90-digital" rel="noopener">thepihut.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 4 £ (livres sterling) la pièce, TVA comprise (« incl. VAT »), en stock ; 1,8 kg·cm à 4,8 V ; 9 g ; engrenages en nylon.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-26" value="26"><b>XM430-W350, e-Manual</b>, ROBOTIS. <a href="https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/" rel="noopener">emanual.robotis.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Rapport 353,5:1 ; 4,1 N·m au blocage à 12 V (2,3 A) ; 46 tr/min à vide ; 82 g ; moteur sans fer.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-27" value="27"><b>XL330-M288, e-Manual</b>, ROBOTIS. <a href="https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/" rel="noopener">emanual.robotis.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Rapport 288,4:1 ; 0,52 N·m au blocage à 5 V (1,47 A), 0,60 à 6 V ; 103 tr/min à vide à 5 V ; 18 g.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-28" value="28"><b>ROBOTIS DYNAMIXEL XH540-W270-T</b>, RobotShop (revendeur). <a href="https://www.robotshop.com/products/robotis-dynamixel-xh540-w270-t-smart-servo-actuator" rel="noopener">robotshop.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 620,89 $ US, en commande différée ; 9,9 N·m au blocage à 12 V (la fiche ROBOTIS : rapport 272,5:1, 165 g).</span> <span class="m-statut">revendeur</span></li>
+<li id="s-29" value="29"><b>AK80-9 V3.0 KV100</b>, CubeMars (T-Motor), boutique du fabricant. <a href="https://www.cubemars.com/goods-1195-AK80-9+V30.html" rel="noopener">cubemars.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 479,90 $ US (la page écrit « $479.90 », et « USD » dans son avis de livraison : « USD200 Consumption Free Shipping by International Express ») ; 9 N·m nominal, 22 N·m de pointe ; 490 g ; rapport 9:1 ; K_t 0,095 N·m/A ; 160 mΩ entre phases ; jeu 15 arcmin ; « densité de couple maximale » 44,9 N·m/kg.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-30" value="30"><b>Robstride RS-04 Actuator</b>, Robotics Center (revendeur). <a href="https://www.roboticscenter.ai/store/product/robstride-04" rel="noopener">roboticscenter.ai</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 330,00 $ US, en stock (livraison estimée à 67,48 $ de plus) ; 40 N·m nominal, 120 N·m de pointe ; 1 420 g (1,5 kg « net » aussi affiché) ; le rapport n’est pas donné.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-31" value="31"><b>Advances, challenges, and opportunities for legged robots (prépublication pour Science Robotics, arXiv:2607.28952, 2026)</b>, J. Frey, M. Mattamala, H.-W. Park, M. Mittal, G. Martius, M. Osborne, R. Sparrow, M. Hutter. <a href="https://arxiv.org/pdf/2607.28952" rel="noopener">arxiv.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Les forts rapports de réduction introduisent frottement, grande inertie ramenée et impédance mécanique : l’actionneur ne se laisse plus pousser et son couple ne se commande plus sans capteur ; la voie récente : des moteurs à grand rayon d’entrefer et un faible rapport, le couple lu par le courant. L’hydraulique : « un haut rapport puissance/poids comparé aux moteurs électriques », mais complexité, coût, faible rendement, bruit, fuites.</span> <span class="m-statut">article scientifique (revue)</span></li>
+<li id="s-32" value="32"><b>Bipedal Humanoid Hardware Design: A Technology Review (Current Robotics Reports, 2021 ; arXiv:2103.04675)</b>, G. Ficht, S. Behnke. <a href="https://arxiv.org/pdf/2103.04675" rel="noopener">arxiv.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Depuis le milieu des années 1980, les moteurs électriques à réducteur de fort rapport sont le choix par défaut ; le Mini Cheetah associe un moteur plat sans balais et un planétaire de rapport 6 logé dans le stator (les modules « quasi direct drive » de Katz) ; l’Atlas hydraulique, de taille humaine (1,5 m, 80 kg), mais bruit et fuites : très peu d’humanoïdes hydrauliques construits.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-33" value="33"><b>Comparison between External and Internal Single Stage Planetary gearbox actuators for legged robots (arXiv:2506.16356, 2025)</b>, A. Singh, D. Kapa, P. Chedda, S. N. Y. Kolathaya. <a href="https://arxiv.org/pdf/2506.16356" rel="noopener">arxiv.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Pour le moteur étudié, un T-Motor U12 (« un moteur sans balais outrunner », le rotor à l’extérieur, à grand rayon d’entrefer) : un planétaire à un étage logé dans son stator est le plus léger de 5:1 à 7:1 et devient impossible au-delà de 7:1 ; monté dehors, il est le meilleur choix de 7:1 à 11:1 (les rapports étudiés : de 5:1 à 15:1) ; la méthode se dit transposable à d’autres moteurs ; ces actionneurs offrent faible inertie, haut rendement et transparence.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-34" value="34"><b>Brushed vs. brushless DC motors</b>, maxon (blog drive.tech). <a href="https://drive.tech/en/stream-content/brushed-vs-brushless-dc-motors" rel="noopener">drive.tech</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Un moteur à balais vit environ 1 000 à 3 000 heures, limité par ses balais ; un sans balais, des dizaines de milliers d’heures ; le sans balais demande un contrôleur qui commute ses phases.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-35" value="35"><b>QuadroCopter Motor M6C12 EEE KV150</b>, Oz Robotics (place de marché). <a href="https://ozrobotics.com/shop/mad-components-m6c12-eee-quadrocopter-motor/" rel="noopener">ozrobotics.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 109,00 $ US (« We sell in USD. ») ; un moteur de MAD Components, vendu comme moteur de multicoptère et rangé parmi les « Brushless Motors » ; ni masse, ni couple, ni courant maximal ; la page ne dit pas « outrunner ».</span> <span class="m-statut">place de marché</span></li>
+<li id="s-36" value="36"><b>Demonstrating Berkeley Humanoid Lite: An Open-source, Accessible, and Customizable 3D-printed Humanoid Robot (arXiv:2504.17249, 2025)</b>, Y. Chi, Q. Liao, J. Long, X. Huang, S. Shao, B. Nikolic, Z. Li, K. Sreenath. <a href="https://arxiv.org/abs/2504.17249" rel="noopener">arxiv.org</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: « Au cœur de ce design, un réducteur modulaire imprimé en 3D pour les actionneurs et le corps du robot » ; un réducteur cycloïdal ; le matériel coûte « moins de 5 000 $ (aux prix du marché américain) » ; le résumé ne nomme pas les moteurs.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-37" value="37"><b>Motor Characterization (documentation du Berkeley Humanoid Lite)</b>, Berkeley Humanoid Lite (documentation du projet). <a href="https://berkeley-humanoid-lite.gitbook.io/docs/in-depth-contents/motor-characterization" rel="noopener">berkeley-humanoid-lite.gitbook.io</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: Les actionneurs du robot utilisent « les moteurs MAD Components M6C12 et 5010 » ; la page mesure 127,19 tr/min/V (M6C12) et 99,44 (5010), « à peu près » les 150 et 110 KV de leurs étiquettes ; constantes de couple 0,0919 et 0,1176 N·m/A ; le calcul de l’inertie vue de la sortie multiplie par « le carré du rapport », 15² ; ni couple de pointe ni prix ; la page dit « BLDC » (sans balais), pas « outrunner ».</span> <span class="m-statut">université (documentation)</span></li>
+<li id="s-38" value="38"><b>Harmonic Drive General Catalog</b>, Harmonic Drive LLC. <a href="https://www.harmonicdrive.net/_hd/content/catalogs/pdf/harmonic-drive-general-catalog.pdf" rel="noopener">harmonicdrive.net</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Trois pièces : le générateur d’onde (côté moteur), le flexspline (une coupe mince déformable, la sortie), la couronne rigide (deux dents de plus) ; « jeu nul » ; environ 30 % des dents en prise à la fois ; rapports de 30:1 à 160:1 ; CSF taille 25, rapport 100 : 67 N·m nominal, 157 N·m de pointe répétée, 284 N·m de pointe momentanée.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-39" value="39"><b>Cycloidal gears or strain wave gears: when is which the better choice? (juillet 2026)</b>, Nabtesco Precision Europe. <a href="https://www.nabtesco.de/en/the-company/news-detail/cycloidal-gears-or-strain-wave-gears-when-is-which-the-better-choice" rel="noopener">nabtesco.de</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Ses harmoniques de 4,5 à 382 N·m, plus compacts et plus légers ; ses cycloïdaux jusqu’à 70 000 N·m, plus rigides, plus gros ; le jeu d’un planétaire à jeu réduit, environ 3 arcmin, d’un planétaire standard, jusqu’à 7 ; le couple d’arrêt d’urgence jusqu’à 500 % du nominal.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-40" value="40"><b>Component Sets CSG/CSF, données techniques (catalogue des réducteurs)</b>, Harmonic Drive LLC. <a href="https://www.harmonicdrive.net/_hd/content/documents/CSG-CSF_Component.pdf" rel="noopener">harmonicdrive.net</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Jeu de quelques secondes d’arc (taille 25 : 28″ à 30:1, 9″ à 100:1), mais hystérésis de 1 à 3 arcmin ; rétro-entraîner une CSF-25-100 demande 8,4 N·m à la sortie ; rendement au couple nominal d’environ 70 à 83 % à 20 °C (lu sur les courbes), bien moins à charge partielle (environ ×0,43 à 10 % du nominal) et à froid ; le couple de pointe momentané réservé aux chocs et aux arrêts d’urgence.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-41" value="41"><b>Tesla AI Day 2022, la section des actionneurs (transcription automatique de la vidéo)</b>, Tesla ; transcription Whisper publiée sur GitHub par un tiers. <a href="https://gist.github.com/L0rdCha0s/de22ae0c7e7a7a70b37ac9c1262e27e1" rel="noopener">gist.github.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 28 actionneurs, ramenés à six modèles : trois rotatifs (un embrayage mécanique, un roulement à rouleaux croisés, un réducteur à onde de déformation, « strain wave », un moteur à aimants permanents sur mesure) et trois linéaires (des rouleaux planétaires et une vis planétaire inversée) ; un linéaire soulève un piano à queue d’une demi-tonne ; la main : six actionneurs, 11 degrés de liberté.</span> <span class="m-statut">présentation du fabricant (transcription tierce)</span></li>
+<li id="s-42" value="42"><b>Cycloidal Quasi-Direct Drive Actuator Designs with Learning-based Torque Estimation for Legged Robotics (arXiv:2410.16591v2, 2024-2025)</b>, A. Zhu, Y. Tanaka, F. Rafeedi, D. Hong. <a href="https://arxiv.org/html/2410.16591v2" rel="noopener">arxiv.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Un actionneur à réducteur cycloïdal 10:1 : 37,5 N·m en continu et 89,9 N·m de pointe mesurés, 1,40 kg, jeu de 7 arcmin, rendement de pointe 82,3 % ; leur tableau compare des actionneurs de jambe de 47,7 à 83,7 N·m/kg, au couple de pointe (26,8 N·m/kg pour le leur au couple continu).</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-43" value="43"><b>Cycloidal gears: precision gearbox in cycloidal design</b>, Nabtesco Precision Europe. <a href="https://www.nabtesco.de/en/technology/cycloidal-gears" rel="noopener">nabtesco.de</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: En arrêt d’urgence, le réducteur absorbe jusqu’à 500 % de son couple nominal ; rapports de 30:1 à plus de 300:1 ; jeu de 0,1 à 0,2 arcmin, hystérésis sous 1 arcmin ; près de la moitié des cames de chaque disque en contact.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-44" value="44"><b>RV-N series</b>, Nabtesco Precision Europe. <a href="https://www.nabtesco.de/en/products/series/rv-n" rel="noopener">nabtesco.de</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Rendement jusqu’à 85 % ; une capacité de choc de 5 fois le couple nominal ; couples nominaux de 245 à 28 000 N·m.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-45" value="45"><b>Agility Unveils Digit 5 Humanoid Robot Built for Cooperatively Safe Work at Scale (15 septembre 2026)</b>, Agility Robotics, communiqué (PR Newswire), copie sur Finviz. <a href="https://finviz.com/news/391950/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale" rel="noopener">finviz.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Digit 5 : 1,81 m (5 pi 11 po), 129 kg (284 lb) ; il soulève de façon répétée jusqu’à 22,7 kg (50 lb) ; « de nouvelles jambes conçues pour des levages répétés, mues par une technologie d’actionneur cycloïdal propriétaire » ; aucun couple, aucun rapport.</span> <span class="m-statut">fabricant (communiqué, copie de tiers)</span></li>
+<li id="s-46" value="46"><b>Ball Screw SFU01204 × 300 mm w/Nut</b>, Phidgets (revendeur). <a href="https://www.phidgets.com/?prodid=654" rel="noopener">phidgets.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 37,00 $ US ; vis de 12 mm, pas de 4 mm, course de 187 mm ; charge dynamique 5,8 kN, statique 11,1 kN.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-47" value="47"><b>Roller screws (catalogue)</b>, Ewellix (copie du catalogue hébergée par un revendeur). <a href="https://irp.cdn-website.com/619b2fde/files/uploaded/EWELLIX+Roller+Screws+Catalogue+%28%E6%BB%BE%E6%9F%B1%E8%9E%BA%E6%A1%BF%29.pdf" rel="noopener">irp.cdn-website.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: « Un rendement mécanique généralement supérieur à 80 % » ; une durée de vie jusqu’à 10 fois celle d’une vis à billes ; vis de 25 mm au pas de 5 mm : charge dynamique de 68,4 à 78,2 kN ; sauf une taille (SV 50x1) et quelques vis inversées, « roller screws are reversible or can be back-driven under most circumstances » (un frein ou un réducteur est nécessaire si l’on ne veut pas qu’elle se laisse pousser).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-48" value="48"><b>Efficiency and Backdriving (Screw University)</b>, Roton Products (fabricant de vis). <a href="https://roton.com/screw-university/screw-actions/screw-backdriving-efficiency" rel="noopener">roton.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Vis à billes : 90 % de rendement quand le moteur pousse, 80 % quand la charge fait tourner la vis ; vis Acme (la cousine en pouces de la trapézoïdale) à 8° d’hélice : 45 % et −13 %, un rendement négatif qui veut dire auto-bloquante ; à 20° : 65 % et 52 %.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-49" value="49"><b>Apptronik unveils Apollo humanoid robot</b>, The Robot Report (août 2023). <a href="https://www.therobotreport.com/apptronik-unveils-apollo-humanoid-robot/" rel="noopener">therobotreport.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,72 m, 72,5 kg, 25 kg soulevés ; « plus de 13 générations d’actionneurs électriques » ; un actionneur linéaire de conception nouvelle dans les articulations.</span> <span class="m-statut">presse</span></li>
+<li id="s-50" value="50"><b>Nema 17 Stepper Motor Bipolar 59 N·cm 2 A (17HS19-2004S1)</b>, OYO Stepper (revendeur). <a href="https://www.oyostepper.com/goods-50-Nema-17-Stepper-Motor-Bipolar-59Ncm-84ozin-2A-42x48mm-4-Wires-w-1m-Cable-Connector.html" rel="noopener">oyostepper.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 14,30 $ (la monnaie n’est pas écrite) ; couple de maintien 0,59 N·m ; 2 A ; 390 g.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-51" value="51"><b>Stepper Motors, Technical Reference (catalogue 2017-2018)</b>, Oriental Motor. <a href="https://www.orientalmotor.com/products/pdfs/2018-2019/technical-reference/Technical_Reference_Stepper_Motors.pdf" rel="noopener">orientalmotor.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Le couple maximal d’un moteur pas-à-pas baisse avec la vitesse (la courbe de décrochage du modèle montré : environ 1,0 N·m jusqu’à 1 500 tr/min, 0,28 N·m vers 4 500) ; en boucle ouverte, sans capteur, il saute des pas s’il est trop chargé.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-52" value="52"><b>Build It. Break It. Fix It.</b>, Boston Dynamics. <a href="https://bostondynamics.com/blog/build-it-break-it-fix-it/" rel="noopener">bostondynamics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: L’Atlas hydraulique (environ 86 kg) : des flexibles notés 3 000 psi (environ 207 bars) ; la plupart des pannes viennent de pressions qui dépassent de loin les paramètres de conception.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-53" value="53"><b>AK10-9 V3.0 KV60</b>, CubeMars (T-Motor), boutique du fabricant. <a href="https://www.cubemars.com/goods-1175-AK10-9+V30.html" rel="noopener">cubemars.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 698,90 $ US (la page écrit « $698.90 », et « USD » dans son avis de livraison : « USD200 Consumption Free Shipping by International Express ») ; 18 N·m nominal, 53 N·m de pointe ; 940 g ; rapport 9:1 ; K_t 0,16 N·m/A ; « densité de couple maximale » 56,4 N·m/kg.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-54" value="54"><b>Real-time Optimal Landing Control of the MIT Mini Cheetah (arXiv:2110.02799, 2021)</b>, S. H. Jeon, S. Kim, D. Kim. <a href="https://arxiv.org/pdf/2110.02799" rel="noopener">arxiv.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Le Mini Cheetah : environ 9 kg, 12 actionneurs modulaires ; chacun donne 17 N·m au plus et 6,9 N·m en continu.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-55" value="55"><b>Atlas : evolution from research robot to industrial humanoid</b>, Boston Dynamics. <a href="https://bostondynamics.com/blog/atlas-evolution-from-research-robot-to-industrial-humanoid/" rel="noopener">bostondynamics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: L’électrique « pour réduire la complexité, travailler plus silencieusement et améliorer le rendement énergétique ».</span> <span class="m-statut">fabricant</span></li>
+<li id="s-56" value="56"><b>PLN Precision Line, données techniques (catalogue 05/2026)</b>, Neugart. <a href="https://cdn.neugart.com/fileadmin/user_upload/Downloads/Catalog_Chapters/05_2026/PLN/PLN_2026_05_EN.pdf" rel="noopener">cdn.neugart.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Planétaire de précision : rendement 98 % à un étage, 95 % à deux ; jeu standard sous 3 arcmin à un étage, sous 5 à deux.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-57" value="57"><b>Réducteur planétaire 10:1, jeu 15 arcmin, pour NEMA 17</b>, OYO Stepper (revendeur). <a href="https://oyostepper.com/goods-950-PLE-Series-Planetary-Gearbox-Gear-Ratio-10-1-Backlash-15-Arcmin-for-Nema-17-Stepper-Motor.html" rel="noopener">oyostepper.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 45,54 $ (la monnaie n’est pas écrite) ; « Max.Permissible Torque: 5 Nm » (le couple maximal admissible) et « Moment Permissible Torque: 10 Nm » (le moment admissible) ; rendement 96 % ; jeu de 15 arcmin au plus ; 296 g ; le nombre d’étages n’est pas dit.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-58" value="58"><b>Influences of different parameters on selected properties of gears for robot-like systems (Frontiers in Robotics and AI 11, 2024)</b>, F. Oberneder, S. Landler, M. Otto, B. Vogel-Heuser, M. Zimmermann, K. Stahl. <a href="https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1414238/full" rel="noopener">frontiersin.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Sur les données de fabricants d’environ 1 000 réducteurs de précision : le rendement des planétaires chute au-delà d’un rapport d’environ 10 (un étage de plus), celui des harmoniques vers 100 ; à rapport comparable, planétaires et cycloïdaux ont un meilleur rendement que les harmoniques.</span> <span class="m-statut">article scientifique</span></li>
+<li id="s-59" value="59"><b>Robot dog motor (page de la gamme)</b>, CubeMars (T-Motor). <a href="https://www.cubemars.com/categorys/robot-dog-motor" rel="noopener">cubemars.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: AK45-10 : de 119,9 à 155,9 $, 7 N·m, 260 g ; AK60-6 V3.0 : de 229,9 à 298,9 $, 9 N·m, 380 g ; AK80-64 : de 889,9 à 989,9 $, 120 N·m, 850 g, 75 tr/min (les fourchettes de prix ne sont pas expliquées ; la page n’écrit que « $ », sans code de monnaie ; le rapport se lit dans le nom).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-60" value="60"><b>Unitree G1 teardown reveals actuator and cooling tradeoffs</b>, humanoid.guide (septembre 2026), d’après un démontage filmé de Munro Live. <a href="https://humanoid.guide/unitree-g1-teardown-reveals-actuator-and-cooling-tradeoffs/" rel="noopener">humanoid.guide</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Chaque actionneur de hanche, de genou, d’épaule et de coude : un moteur et un réducteur planétaire à deux étages, d’un rapport d’environ 15:1 ; aux genoux, un caloduc en cuivre contre le stator.</span> <span class="m-statut">analyse tierce (démontage)</span></li>
+<li id="s-61" value="61"><b>SHD-14, réducteur harmonique à roulement à quatre points de contact</b>, Oz Robotics (place de marché ; le vendeur est « en cours de vérification »). <a href="https://ozrobotics.com/shop/four-point-contact-ball-bearings-motor-shaft-harmonic-drive-gear-reducer-shd-14/" rel="noopener">ozrobotics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1 325,00 $ US (au lieu de 1 528) ; au rapport 100 : 7,4 N·m nominal à 2 000 tr/min, 26 N·m au démarrage et à l’arrêt ; jeu de 10″ au plus ; 312 g.</span> <span class="m-statut">place de marché</span></li>
+<li id="s-62" value="62"><b>FHG-II-14, réducteur harmonique à roulement à rouleaux croisés</b>, Oz Robotics (place de marché ; le vendeur est « en cours de vérification »). <a href="https://ozrobotics.com/shop/high-precision-zero-backlash-cross-roller-bearing-strain-wave-harmonic-drive-gear-reducer-fhg-ii-14/" rel="noopener">ozrobotics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 625,00 $ US (au lieu de 712) ; rapports 50, 80, 100, 120 ; aux rapports 100 et 120 : 10 N·m nominal, 36 N·m admissibles au démarrage et à l’arrêt ; jeu de 20″ au plus ; masse incohérente sur la page.</span> <span class="m-statut">place de marché</span></li>
+<li id="s-63" value="63"><b>Component Sets</b>, Harmonic Drive LLC (fabricant). <a href="https://www.harmonicdrive.net/products/component-sets" rel="noopener">harmonicdrive.net</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Aucun prix : une demande de devis (« Request For Quote ») et des contacts de vente.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-64" value="64"><b>Réducteur cycloïdal de précision RV, série E (HRD-20E)</b>, Oz Robotics (place de marché). <a href="https://ozrobotics.com/shop/industrial-robot-precision-rv-e-series-cycloidal-high-rigidity-gearbox/" rel="noopener">ozrobotics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1 068,00 $ US ; 167 N·m nominal, 833 N·m de pointe momentanée ; rapports de 57 à 153 ; jeu 1 arcmin ; rendement annoncé de 85 à 95 %.</span> <span class="m-statut">place de marché</span></li>
+<li id="s-65" value="65"><b>Ball Screw or Roller Screw: Which Linear Actuator Is Best? (juin 2026)</b>, Tolomatic (fabricant d’actionneurs). <a href="https://www.tolomatic.com/blog/linear-actuator-screw-technologies-ball-and-roller/" rel="noopener">tolomatic.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: La vis à billes autour de 90 % de rendement, la vis à rouleaux de 80 à 85 % ; la vis à rouleaux peut durer jusqu’à 10 fois plus longtemps et tient mieux la vitesse, mais coûte plus cher.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-66" value="66"><b>Recirculating Planetary Roller Screw, série RSC (KGG)</b>, Made-in-China (place de marché). <a href="https://qssh2021.en.made-in-china.com/product/ldHTFPAOfCfI/China-Kgg-Smooth-Motion-Recirculating-Planetary-Roller-Screw-for-Medical-Imaging-Systems-RSC-Series-.html" rel="noopener">qssh2021.en.made-in-china.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: De 850 à 3 200 $ US la pièce (sans dire quelle configuration à quel prix) ; pas de 2 mm ; charge dynamique 30 kN, statique 63,8 kN.</span> <span class="m-statut">place de marché</span></li>
+<li id="s-67" value="67"><b>Standard Size, High Torque, Metal Gear Servo</b>, Adafruit (revendeur). <a href="https://www.adafruit.com/products/1142" rel="noopener">adafruit.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 19,95 $ US la pièce ; « We now carry the Tower-Pro MG-995 » : un TowerPro MG-995 ; 10 kg·cm à 6 V, 8,5 à 4,8 V ; 62,41 g ; 40,7 × 19,7 × 42,9 mm.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-68" value="68"><b>Waveshare MG996R Servo, Metal Gear, High Torque</b>, RobotShop (revendeur). <a href="https://www.robotshop.com/products/waveshare-mg996r-servo-metal-gear-high-torque" rel="noopener">robotshop.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 6,26 USD, en stock ; « jusqu’à 11 kg·cm » (la tension n’est pas dite) ; un MG996R de marque Waveshare, pas TowerPro ; ni masse ni vitesse.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-69" value="69"><b>STS3215 30 kg Serial Servo (Feetech ST3215-C047, 12 V)</b>, Seeed Studio (revendeur). <a href="https://www.seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html" rel="noopener">seeedstudio.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 22,00 $ US ; 30 kg·cm au blocage, 10 kg·cm nominal ; réducteur de métal 1:345 ; codeur magnétique de 12 bits ; la masse n’est pas donnée.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-70" value="70"><b>FeeTech 12V 30 kg·cm Magnetic Encoding Servo STS3215</b>, RobotShop (revendeur). <a href="https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215" rel="noopener">robotshop.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 31,71 USD, en commande différée ; « jusqu’à 30 kg·cm au blocage ».</span> <span class="m-statut">revendeur</span></li>
+<li id="s-71" value="71"><b>XL330-M288-T (boutique mondiale)</b>, ROBOTIS (fabricant). <a href="https://en.robotis.com/shop_en/item.php?it_id=902-0163-000" rel="noopener">en.robotis.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 23,90 $ (USD) ; 0,52 N·m au blocage à 5 V ; rapport 288,4:1, engrenages droits en plastique technique ; 18 g.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-72" value="72"><b>XM430-W350-T (boutique mondiale)</b>, ROBOTIS (fabricant). <a href="https://en.robotis.com/shop_en/item.php?it_id=902-0124-000" rel="noopener">en.robotis.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 269,90 $ (USD) ; 4,10 N·m au blocage ; 82 g ; rapport 353,5:1 (la boutique américaine du même fabricant affiche 310,39 $).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-73" value="73"><b>XH540-W270-T (boutique mondiale)</b>, ROBOTIS (fabricant). <a href="https://en.robotis.com/shop_en/item.php?it_id=902-0141-000" rel="noopener">en.robotis.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 539,90 $ (USD) ; 9,90 N·m au blocage ; 165 g ; rapport 272,5:1.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-74" value="74"><b>Xiaomi CyberGear Micromotor Intelligent Motor</b>, OpenELAB (revendeur). <a href="https://openelab.io/a/s/products/xiaomi-cybergear-micromotor-intelligent-motor" rel="noopener">openelab.io</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 179,90 € ; « fin de vie », épuisé ; 4 N·m nominal, 12 N·m de pointe ; 317 g ; rapport 7,75:1 ; 0,87 N·m/A (efficace).</span> <span class="m-statut">revendeur</span></li>
+<li id="s-75" value="75"><b>SteadyWin GIM8108-8 (moteur et planétaire 8:1)</b>, Robotics Center (revendeur). <a href="https://www.roboticscenter.ai/store/product/steadywin-gim8108-8-planetary-reducer-servo-motor/" rel="noopener">roboticscenter.ai</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 85,00 $ (US), en commande différée (4 à 6 semaines) ; 7,5 N·m nominal, 22 N·m au blocage ; rapport 8:1 ; 1 N·m/A ; 0,67 Ω par phase ; « Motor Weight (Without Driver) » 378 g, avec son variateur (GDS68) 396 g, et « Net weight » 1 kg ; la page ne dit pas si le variateur est compris dans le prix.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-76" value="76"><b>Robstride RS-01 Actuator</b>, Robotics Center (revendeur). <a href="https://www.roboticscenter.ai/es/store/product/robstride-01" rel="noopener">roboticscenter.ai</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 180,00 $ (US), en stock ; 6 N·m nominal, 17 N·m de pointe ; 380 g ; rapport 7,75:1.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-77" value="77"><b>Robstride RS-02 Actuator</b>, Robotics Center (revendeur). <a href="https://www.roboticscenter.ai/store/product/robstride-02" rel="noopener">roboticscenter.ai</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 228,00 $ (US), en stock ; 6 N·m nominal, 17 N·m de pointe ; 405 g ; le rapport n’est pas donné.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-78" value="78"><b>Robstride RS-03 Actuator</b>, Robotics Center (revendeur). <a href="https://www.roboticscenter.ai/store/product/robstride-03" rel="noopener">roboticscenter.ai</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 306,00 $ (US), en stock ; 20 N·m nominal, 60 N·m de pointe ; 880 g ; rapport 9:1.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-79" value="79"><b>GO-M8010-6 Motor (boutique)</b>, Unitree, boutique du fabricant. <a href="https://shop.unitree.com/products/go1-motor" rel="noopener">shop.unitree.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 369,00 $ US (la page dit à la fois « prêt à expédier » et « en commande différée »).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-80" value="80"><b>GO-M8010-6, Bionic Robot Joint Motor</b>, Unitree (fabricant). <a href="https://www.unitree.com/go1/motor" rel="noopener">unitree.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Environ 530 g ; couple maximal 23,7 N·m ; 30 rad/s à 24 V ; rapport 1:6,33 ; 40 A au plus ; 0,63895 N·m/A ; le réducteur n’est pas nommé.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-81" value="81"><b>MyActuator RMD-X8 Pro V2, CAN, réduction 1:9</b>, RobotShop (revendeur). <a href="https://www.robotshop.com/products/my-actuator-rmd-x8-pro-v2-can-bus-bldc-actuator-w-19-reduction-mc-x-300-o-driver" rel="noopener">robotshop.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 376,50 $ US, en commande différée ; 25 N·m de pointe ; rapport 9:1 ; rendement 77 % ; la masse n’est pas lisible.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-82" value="82"><b>AK70-10 KV100</b>, CubeMars (T-Motor), boutique du fabricant. <a href="https://www.cubemars.com/goods.php?id=1031" rel="noopener">cubemars.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 398,90 $ US (la page écrit « $398.90 », et « USD » dans son avis de livraison : « USD200 Consumption Free Shipping by International Express ») ; 8,3 N·m nominal, 24,8 N·m de pointe ; 621 g ; rapport 10:1.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-83" value="83"><b>Étiquette « harmonic reducer »</b>, RobotDigg (revendeur). <a href="https://www.robotdigg.com/product/tag/t/harmonic+reducer" rel="noopener">robotdigg.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Trois produits seulement : un réducteur harmonique avec moteur pas-à-pas à 110 $, deux servos intégrés à réducteur harmonique à 312 $ et 400 $ ; aucun réducteur seul de taille 14 ou 17.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-84" value="84"><b>Linear vs rotary actuators: why Tesla bet on the roller screw</b>, humanoid.guide (sans date). <a href="https://humanoid.guide/linear-vs-rotary-actuators-humanoid-joints/" rel="noopener">humanoid.guide</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Les rotatifs à 20, 110 et 180 N·m, les linéaires à 500, 3 900 et 8 000 N, attribués à la présentation de 2022 et à une analyse d’un tiers ; « selon des fournisseurs », 14 rotatifs et 14 linéaires, des vis d’abord fournies par GSA (propriétaire de Rollvis) ; une vis estimée à environ 2 000 yuans (presse chinoise, janvier 2026) ou de 1 350 à 2 700 $ (des banques, citées par Fast Company).</span> <span class="m-statut">analyse tierce, dont des rumeurs</span></li>
+<li id="s-85" value="85"><b>Hyundai Mobis forms strategic collaboration framework with Boston Dynamics (communiqué du 7 janvier 2026)</b>, Hyundai Mobis, reproduit par The Auto Channel. <a href="https://www.theautochannel.com/news/2026/01/08/1619487-hyundai-mobis-forms-strategic-collaboration-framework-with-boston-dynamics.html" rel="noopener">theautochannel.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Un accord de fourniture d’actionneurs pour l’Atlas de nouvelle génération ; les actionneurs « représentent plus de 60 % du coût matière » d’un humanoïde.</span> <span class="m-statut">fabricant (communiqué)</span></li>
+<li id="s-86" value="86"><b>Article sur Apollo</b>, IEEE Spectrum (2023). <a href="https://spectrum.ieee.org/humanoid-robot" rel="noopener">spectrum.ieee.org</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: « Une combinaison d’actionneurs linéaires et rotatifs dans tout le système » ; deux boulons pour changer un actionneur ; les moteurs, les variateurs et les actionneurs font 60 % ou plus du coût du robot ; charge utile maximale 25 kg.</span> <span class="m-statut">presse</span></li>
+<li id="s-87" value="87"><b>Unitree G1</b>, Unitree (fabricant). <a href="https://www.unitree.com/g1" rel="noopener">unitree.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Environ 35 kg ; le genou, 90 N·m au plus (120 pour la version EDU) ; « 13,5 k$ US », hors taxes et livraison ; le bras porte environ 2 kg.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-88" value="88"><b>Unitree H2</b>, Unitree (fabricant). <a href="https://www.unitree.com/H2" rel="noopener">unitree.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: Environ 70 kg ; 360 N·m aux jambes, 120 aux bras ; « $29,900 », hors taxes et livraison (la page n’écrit que « $ »).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-89" value="89"><b>Unitree R1</b>, Unitree (fabricant). <a href="https://www.unitree.com/R1" rel="noopener">unitree.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 1,23 m, environ 27 à 29 kg ; « à partir de 4 900 $ » (R1 AIR), 5 900 $ (R1), hors taxes et livraison (la page n’écrit que « $ »).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-90" value="90"><b>NEO Home Robot</b>, 1X Technologies (fabricant). <a href="https://www.1x.tech/neo" rel="noopener">1x.tech</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,68 m (5 pi 6 po), 30 kg (66 lb) ; soulève 70 kg (154 lb), porte 25 kg (55 lb) ; « entraînement par tendons à faible inertie » ; rétro-entraînabilité 95 %, précision de couple 2 % ; un dépôt de 200 $.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-91" value="91"><b>1X opens pre-orders for $20,000 NEO humanoid home robot</b>, Notebookcheck (octobre 2025). <a href="https://www.notebookcheck.net/1X-opens-pre-orders-for-20-000-NEO-humanoid-home-robot.1149203.0.html" rel="noopener">notebookcheck.net</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 20 000 $ à l’achat ou 499 $ par mois ; un dépôt de 200 $.</span> <span class="m-statut">presse</span></li>
+<li id="s-92" value="92"><b>Tesla Shares More Details About Optimus Humanoid Robot</b>, Robotics 24/7 (2022). <a href="https://www.robotics247.com/article/tesla_shares_more_details_about_optimus_humanoid_robot/autonomy" rel="noopener">robotics247.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Le prix visé : « moins de 20 000 $, à mon avis » (Elon Musk) ; la main de 2022 : des tendons à câbles, rappelés par ressort.</span> <span class="m-statut">presse</span></li>
+<li id="s-93" value="93"><b>Tesla unveils Optimus Gen 2 next generation humanoid robot</b>, Electrek (13 décembre 2023). <a href="https://electrek.co/2023/12/13/tesla-unveils-optimus-gen-2-next-generation-humanoid-robot/" rel="noopener">electrek.co</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Tous les actionneurs et capteurs conçus par Tesla ; 30 % plus rapide à la marche et 10 kg de moins (selon Tesla).</span> <span class="m-statut">presse</span></li>
+<li id="s-94" value="94"><b>Musk sur les actionneurs d’Optimus (appel aux actionnaires du 2e trimestre 2023)</b>, Teslarati (20 juillet 2023). <a href="https://www.teslarati.com/tesla-optimus-bot-update-production-actuators" rel="noopener">teslarati.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: « Nous avons dû concevoir nos propres actionneurs, qui intègrent le moteur et l’électronique de puissance […] chacun est conçu sur mesure. »</span> <span class="m-statut">presse</span></li>
+<li id="s-95" value="95"><b>Tesla unveils upgraded Optimus robot hand, but impressive demo is again teleoperated</b>, Electrek (29 novembre 2024). <a href="https://electrek.co/2024/11/29/tesla-unveils-upgraded-optimus-robot-hand-but-impressive-demo-is-again-teleoperated/" rel="noopener">electrek.co</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Une main à 22 degrés de liberté ; « tout l’actionnement est déplacé dans l’avant-bras » (le responsable du programme).</span> <span class="m-statut">presse</span></li>
+<li id="s-96" value="96"><b>Tesla’s Next Optimus Hand to Feature 50 Actuators, Musk Says</b>, Humanoids Daily (novembre 2025). <a href="https://www.humanoidsdaily.com/news/tesla-s-next-optimus-hand-to-feature-50-actuators-musk-says-eclipsing-current-prototype" rel="noopener">humanoidsdaily.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: Elon Musk annonce une main à 50 actionneurs, « donc 100 par robot » ; une note de l’éditeur, ajoutée après : Musk a précisé qu’il voulait dire « 50 actionneurs (25 dans chaque avant-bras et main) », donc 50 par robot.</span> <span class="m-statut">presse</span></li>
+<li id="s-97" value="97"><b>Figure 03 (page du robot)</b>, Figure AI (fabricant). <a href="https://figure.ai/figure" rel="noopener">figure.ai</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,73 m (5 pi 8 po), 61 kg, charge utile 20 kg, 5 h, 1,2 m/s, électrique ; rien sur les actionneurs.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-98" value="98"><b>Figure 02 humanoid robot is ready to get to work</b>, The Robot Report (6 août 2024). <a href="https://www.therobotreport.com/figure-02-humanoid-robot-is-ready-to-get-to-work/" rel="noopener">therobotreport.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Des moteurs fabriqués sur mesure pour chaque articulation ; la main porte jusqu’à 25 kg.</span> <span class="m-statut">presse</span></li>
+<li id="s-99" value="99"><b>Introducing Figure 03</b>, Figure AI (octobre 2025). <a href="https://www.figure.ai/news/introducing-figure-03" rel="noopener">figure.ai</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 9 % de masse en moins que Figure 02 ; des actionneurs « deux fois plus rapides, avec une meilleure densité de couple » ; aucune valeur.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-100" value="100"><b>Figure 02 humanoid robot launch</b>, New Atlas (août 2024), d’après la vidéo promotionnelle de Figure. <a href="https://newatlas.com/robotics/figure-02-humanoid-robot-launch" rel="noopener">newatlas.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Épaule 50 N·m, genou 150 N·m, hanche 150 N·m ; une main à 16 degrés de liberté ; une batterie de 2,25 kWh.</span> <span class="m-statut">presse</span></li>
+<li id="s-101" value="101"><b>Entrevue du fondateur de Figure sur Figure 01</b>, New Atlas (2023). <a href="https://newatlas.com/robotics/figure-humanoid-walking/" rel="noopener">newatlas.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: « Le genou et la hanche ont plus de 200 N·m » ; un capteur de couple dans chaque articulation.</span> <span class="m-statut">presse</span></li>
+<li id="s-102" value="102"><b>A1 Motor</b>, Unitree (fabricant). <a href="https://www.unitree.com/A1/motor" rel="noopener">unitree.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Le moteur A1 (des quadrupèdes) : 605 g, 33,5 N·m instantanés au plus, 21 rad/s, 0,9287 N·m/A ; « un réducteur planétaire extrêmement optimisé » : la seule page d’Unitree lue qui nomme un type de réducteur.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-103" value="103"><b>Atlas, fiche technique (révision du 15 octobre 2026)</b>, Boston Dynamics (fabricant). <a href="https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf" rel="noopener">bostondynamics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,9 m, 90 kg, 56 degrés de liberté ; charge instantanée 50 kg, soutenue 30 kg, d’une main 20 kg ; portée 2,3 m ; 4 h d’autonomie ; rien sur les actionneurs.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-104" value="104"><b>Boston Dynamics' Atlas humanoid robot goes electric</b>, TechCrunch (17 avril 2024). <a href="https://techcrunch.com/2024/04/17/boston-dynamics-atlas-humanoid-robot-goes-electric/" rel="noopener">techcrunch.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Le PDG : « des actionneurs sur mesure, puissants et très souples, à la plupart des articulations » ; aucun chiffre.</span> <span class="m-statut">presse</span></li>
+<li id="s-105" value="105"><b>Boston Dynamics unveils new Atlas robot to revolutionize industry</b>, Boston Dynamics (janvier 2026). <a href="https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/" rel="noopener">bostondynamics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: « 56 degrés de liberté, des articulations entièrement rotatives » ; jusqu’à 50 kg soulevés ; Hyundai Mobis fournira les actionneurs.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-106" value="106"><b>Digit 5</b>, Agility Robotics (fabricant ; en développement). <a href="https://www.agilityrobotics.com/solutions/digit-5" rel="noopener">agilityrobotics.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Charge utile 23 kg, portée 2,2 m ; spécifications préliminaires ; ni taille, ni masse, ni actionneurs.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-107" value="107"><b>Agility’s Digit 5 humanoid has new legs, batteries, and safety upgrades</b>, The Robot Report (15 septembre 2026). <a href="https://www.therobotreport.com/agilitys-digit-5-humanoid-has-new-legs-batteries-safety-upgrades/" rel="noopener">therobotreport.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,81 m, 129 kg ; « les nouvelles jambes sont mues par des actionneurs cycloïdaux propriétaires ».</span> <span class="m-statut">presse</span></li>
+<li id="s-108" value="108"><b>NEO’s Hands</b>, 1X Technologies (juillet 2026). <a href="https://www.1x.tech/discover/neos-hands" rel="noopener">1x.tech</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 25 degrés de liberté par main ; des tendons en quasi-entraînement direct, à des rapports d’environ 5:1 à 15:1 (« contre 100:1 ou 200:1 courants ») ; les moteurs dans l’avant-bras ; 3,5 N·m au pouce.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-109" value="109"><b>Apollo 2</b>, Apptronik (fabricant). <a href="https://apptronik.com/apollo/apollo-2" rel="noopener">apptronik.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: « Une technologie d’actionneur brevetée », conçue pour plus de 90 % de rendement énergétique ; ni taille, ni masse, ni couple.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-110" value="110"><b>About GR-3</b>, Fourier (documentation du fabricant). <a href="https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR3/GR-3_Introduction/" rel="noopener">support-old.fftai.com</a>. <span class="m-lu">Lu le 6 décembre 2026&nbsp;: 165 cm, 71 kg, 55 degrés de liberté ; couple de pointe maximal 440 N·m (366 N·m au tangage de la hanche et au genou).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-111" value="111"><b>Reference Guide, Fourier Smart Actuator</b>, Fourier (documentation du logiciel). <a href="https://fftai.github.io/fsa/fsa" rel="noopener">fftai.github.io</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Les rapports de réduction listés : 7, 30, 36, 50, 70, 80, 100 et 120 ; rien sur le type de réducteur.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-112" value="112"><b>About GR-1</b>, Fourier (documentation du fabricant). <a href="https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/" rel="noopener">support-old.fftai.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,65 m, environ 52 kg, jusqu’à 44 degrés de liberté ; 32 actionneurs FSA ; couple de pointe maximal d’une articulation 230 N·m.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-113" value="113"><b>Fourier Intelligence launches production version of GR-1 humanoid robot</b>, The Robot Report (décembre 2023). <a href="https://www.therobotreport.com/fourier-intelligence-launches-production-version-of-gr-1-humanoid-robot/" rel="noopener">therobotreport.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Un module de hanche de 300 N·m de pointe (la documentation de Fourier dit 230 au plus) ; 50 kg portés.</span> <span class="m-statut">presse</span></li>
+<li id="s-114" value="114"><b>Article sur le Fourier GR-2</b>, heise (traduction anglaise). <a href="https://heise.de/-9958213" rel="noopener">heise.de</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Des actionneurs « FSA 2.0 », jusqu’à 380 N·m ; 65 kg.</span> <span class="m-statut">presse</span></li>
+<li id="s-115" value="115"><b>Xiaomi demonstrates new bipedal robot CyberOne</b>, The Robot Report (août 2022). <a href="https://www.therobotreport.com/xiaomi-demonstrates-new-bipedal-robot-cyberone/" rel="noopener">therobotreport.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,77 m, 52 kg, 21 degrés de liberté ; un moteur de bras de 500 g, jusqu’à 30 N·m nominal ; un moteur de hanche jusqu’à 300 N·m de pointe ; le dirigeant de Xiaomi a avancé de 600 000 à 700 000 yuans par robot (coût ou prix : l’article ne le dit pas).</span> <span class="m-statut">presse</span></li>
+<li id="s-116" value="116"><b>Phoenix, sixième génération (mai 2023)</b>, Sanctuary AI (fabricant). <a href="https://sanctuary.ai/?p=967" rel="noopener">sanctuary.ai</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,70 m (5 pi 7 po), 70 kg (155 lb) ; charge utile maximale 25 kg (55 lb) ; 3 mi/h ; des mains à 20 degrés de liberté.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-117" value="117"><b>Hydraulic hands</b>, Sanctuary AI (fabricant). <a href="https://sanctuary.ai/solutions/hydraulic-hands/" rel="noopener">sanctuary.ai</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Des mains hydrauliques qui « dépassent les limites de l’actionnement électrique et à tendons » : haute densité de puissance, durabilité, commande précise ; basse pression, peu de fluide ; 17 degrés de liberté ; aucune force chiffrée.</span> <span class="m-statut">fabricant</span></li>
+</ol>
