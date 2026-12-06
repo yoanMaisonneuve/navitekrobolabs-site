@@ -1,11 +1,12 @@
 ---
 /**
  * « Le bras » (le catalogue du bras du 2.12.2026 la prévoyait : « la page Bras du site, avec ses versions et ce catalogue »). Le bras de
- * départ, B0 (le SO-ARM100 ouvert de LeRobot, simulé dans MuJoCo), ses versions, et ce qu'il a appris les 2, 3 et 5.12.2026, exercice par
+ * départ, B0 (le SO-ARM100 ouvert de LeRobot, simulé dans MuJoCo), ses versions, et ce qu'il a appris les 2, 3, 5 et 6.12.2026, exercice par
  * exercice, échecs compris. Les faits : les verdicts des cahiers R-282 (atteindre), R-285 (suivre), R-287 puis R-300 (tenir : raté le 2.12,
  * appris le 3.12 en corrections autour de la référence), R-288 (tracer), R-289 (le bras compilé), R-308 (prendre un cube) et R-310 (trier
  * les cubes de couleur ; le 5.12 : leurs bancs au banc exact et décalé de 1,5 et 2 cm, leurs films au meilleur essai du banc et du banc
- * décalé de 1,5 cm, la meilleure graine selon la règle de leurs cahiers), relus aux bancs de 30 essais
+ * décalé de 1,5 cm, la meilleure graine selon la règle de leurs cahiers), puis R-311 (le 6.12 : le choix du bac appris, d'après la
+ * couleur donnée à la politique ; son film au meilleur essai du banc de la meilleure graine, B0-R311-trier-160323), relus aux bancs de 30 essais
  * (navitek-sim/resultats/rl-gpu/B0-*), et le catalogue (navitek-recherche/CATALOGUE-BRAS.md). Les films : le rendu du studio, le meilleur
  * des 30 essais depuis le 5.12.2026 (bras_film_studio.py --meilleur ; Yoan : « on peut montrer les meilleures » ; les films du pire restent
  * dans public/bras/, plus montrés) ; pour « tenir », l'essai où la poussée écarte le plus la pince (l'essai 26, le bras appris de R-300 et
@@ -167,24 +168,30 @@ const exercices = [
 	{
 		n: 11,
 		nom: 'Trier des cubes de couleur dans trois bacs',
-		etat: 'appris le 5 décembre',
+		etat: 'appris les 5 et 6 décembre',
 		cls: 'ok',
 		cahier: 'R-310',
+		suite: 'R-311',
 		horsLigne: true,
-		regle: 'Réussi : le cube, rouge, vert ou bleu, posé au hasard devant le bras, finit dans le bac de sa couleur, relâché, immobile. Trois bacs à rebord : le rouge à gauche, le vert devant, le bleu à droite. Le geste est dessiné d’abord (prendre comme à l’exercice 5, porter au-dessus du bac de la couleur, lâcher au ras du bord) ; le bras apprend des corrections autour de lui.',
+		regle: 'Réussi : le cube, rouge, vert ou bleu, posé au hasard devant le bras, finit dans le bac de sa couleur, relâché, immobile. Trois bacs à rebord : le rouge à gauche, le vert devant, le bleu à droite. Le geste est dessiné d’abord (prendre comme à l’exercice 5, porter au-dessus du bac de la couleur, lâcher au ras du bord ; depuis le 6 décembre, un geste par bac, et le bras choisit lequel) ; le bras apprend des corrections autour de lui.',
 		chiffres: [
 			['30 et 30 sur 30', 'cubes triés aux deux graines, la référence exacte'],
 			['30 et 30 sur 30', 'la référence dessinée pour un cube vu à 1,5 cm de sa place ; les servos seuls : 14'],
 			['30 et 30 sur 30', 'à 2 cm ; les servos seuls : 3'],
 			['0 sur 180', 'cubes dans un mauvais bac, aux trois bancs des deux graines'],
+			['30 et 30 sur 30', 'le 6 décembre, le bac choisi par le bras lui-même ; aussi quand le geste vise 1,5 cm à côté : 30 et 30'],
+			['30 et 30 sur 30', 'le 6 décembre, quand on lui fait lire la couleur suivante : cubes au bac de la couleur lue'],
 		],
 		texte: [
 			'Rejoué par les servos seuls, le geste dessiné trie déjà les 30 cubes quand il vise juste ; dessiné pour un cube vu à 1,5 cm de sa place, il n’en trie plus que 14, et 3 à 2 cm : ses ratés laissent le cube sur la table, à la prise. Le bras a appris à corriger : 30 sur 30 aux deux décalages et aux deux graines, chaque cube posé à 0,20 cm du centre de son bac en médiane (à 1,5 cm), sans que le bras n’entre dans une paroi. Deux courses de 60 millions de pas, environ 12 minutes chacune. Une de nos huit prédictions est fausse : à 10 millions de pas, une graine n’en triait que 22 sur 30 (l’autre, 29) ; le tri s’apprend plus lentement que la prise.',
-			'Ce qu’il faut savoir pour le lire juste : le choix du bac est dans le geste dessiné, pas appris. La couleur donne le bac, et le geste va à ce bac ; le bras corrige autour, de quelques centimètres, et ne pourrait pas porter un cube à un autre bac. Quand on lui fait lire une autre couleur que la vraie, il trie encore 30 sur 30 : ses corrections ne dépendent pas de la couleur. Et, comme pour prendre, il voit la position exacte du cube, une mesure de simulation.',
+			'Dans ces deux courses du 5 décembre (R-310), c’était le geste dessiné qui choisissait le bac. La couleur donnait le bac, et le geste allait à ce bac ; le bras corrigeait autour, de quelques centimètres, et n’aurait pas pu porter un cube à un autre bac. Quand on lui faisait lire une autre couleur que la vraie, il triait encore 30 sur 30 : ses corrections ne dépendaient pas de la couleur.',
+			'Le 6 décembre (R-311), le bras a appris à choisir lui-même le bac, d’après la couleur qu’on lui donne. Le geste ne choisit plus : il y en a un par bac, les mêmes jusqu’à la fin de la levée ; là, une septième action, le choix, verrouille le bac, et le cube suit le geste de ce bac. Deux courses de 60 millions de pas : aux deux graines, 30 sur 30 au banc, chaque cube dans le bac de sa couleur, à 0,16 et 0,145 cm de son centre en médiane ; 30 sur 30 aussi quand le geste vise 1,5 cm à côté du cube. Quand on lui fait lire la couleur suivante, les 30 cubes vont au bac de la couleur lue : c’est bien la couleur qui choisit. Le choix décolle vers 12 millions de pas d’apprentissage : la part de bons choix passe 0,8 à 11,8 et 12,3 millions.',
+			'Ses limites : tout est simulé, et la couleur est donnée à la politique, pas vue par une caméra ; comme pour prendre, le bras voit la position exacte du cube, une mesure de simulation. Une couleur jamais vue, des bacs déplacés, un vrai bras : rien de cela n’est établi.',
 		],
 		films: [
 			{ src: 'trier-meilleur', titre: 'Le meilleur des 30 essais, la référence exacte', texte: 'La meilleure graine, l’essai 25 : le cube vert posé dans le bac vert, à 0,01 cm de son centre, relâché, immobile.' },
 			{ src: 'trier-decale-meilleur', titre: 'Le meilleur des 30 essais, la référence décalée de 1,5 cm', texte: 'La même graine, l’essai 1 : le geste est dessiné pour un cube vu à 1,5 cm de sa vraie place ; le bras, qui voit le vrai cube, corrige, et pose le cube vert à 0,02 cm du centre du bac vert.' },
+			{ src: 'trier-choix-meilleur', titre: 'Le meilleur des 30 essais, le bac choisi par le bras', texte: 'Le 6 décembre (R-311), la meilleure graine, l’essai 12 : le bras choisit lui-même le bac rouge pour le cube rouge, et l’y pose à 0,06 cm de son centre, relâché, immobile.' },
 		],
 	},
 	{
@@ -214,14 +221,15 @@ const exercices = [
 	current="bras"
 >
 	<header class="p-tete">
-		<p class="p-sur">Le bras · simulé seulement · 2, 3 et 5 décembre 2026</p>
+		<p class="p-sur">Le bras · simulé seulement · 2, 3, 5 et 6 décembre 2026</p>
 		<h1 class="p-titre">Le bras, un exercice à la fois</h1>
 		<p class="p-chapeau">
 			Après les jambes, un bras. Il n’existe <strong>qu’en simulation</strong>&nbsp;: rien n’est monté, rien n’est acheté. Le 2&nbsp;décembre,
 			en une centaine de minutes de carte graphique, il a appris à atteindre un point, à suivre une cible qui bouge et à tracer un
 			carré. Il n’a pas réussi à tenir sa pose quand on le pousse&nbsp;; le lendemain, en apprenant des corrections autour de sa
 			référence, il y est arrivé. Le 5&nbsp;décembre, il a appris à prendre un cube et à le trier dans le bac de sa couleur, en voyant
-			la position exacte du cube. Nous n’avons pas encore réussi à réunir ses gestes dans un seul modèle. Voici ce qu’il est, ce
+			la position exacte du cube&nbsp;; le 6, à choisir lui-même ce bac, d’après la couleur qu’on lui donne. Nous n’avons pas encore
+			réussi à réunir ses gestes dans un seul modèle. Voici ce qu’il est, ce
 			qu’il sait, ce qu’il rate.
 		</p>
 	</header>
@@ -229,7 +237,7 @@ const exercices = [
 	<div class="lh" role="region" aria-label="Lecture à voix haute">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
 		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
-		<span id="lh-temps">environ 9 min</span>
+		<span id="lh-temps">environ 10 min</span>
 		<audio id="lh-audio" src="/bras-lecture.mp3" preload="none"></audio>
 	</div>
 
@@ -299,13 +307,13 @@ const exercices = [
 	</section>
 
 	<section class="p-section">
-		<p class="p-code">Ce que B0 a appris les 2, 3 et 5 décembre 2026</p>
+		<p class="p-code">Ce que B0 a appris les 2, 3, 5 et 6 décembre 2026</p>
 		<h2>Six exercices appris, dont un après deux échecs&nbsp;; un modèle compilé qui s’effondre</h2>
 		<p>
 			Chaque exercice est jugé sur 30 essais tirés au hasard, selon une règle écrite avant l’apprentissage&nbsp;; nos prédictions aussi
 			sont écrites avant, le verdict après. Les quatre premiers exercices sont ceux de la première famille du catalogue (atteindre et
 			suivre, sans objet à prendre)&nbsp;; les deux suivants, appris le 5&nbsp;décembre, prennent un cube et le trient par couleur (les familles 2
-			et 3). Voici ce qui s’est passé, échecs compris.
+			et 3)&nbsp;; le 6, le bras a appris à choisir lui-même le bac du tri. Voici ce qui s’est passé, échecs compris.
 		</p>
 		<div class="br-exercices">
 			{
@@ -365,7 +373,9 @@ const exercices = [
 			des 30 essais du banc, et leur légende dit aussi le pire&nbsp;; ceux de «&nbsp;tenir&nbsp;», l’essai où la poussée écarte le plus la pince,
 			le bras appris puis les servos seuls sous la même poussée&nbsp;; ceux de «&nbsp;prendre&nbsp;» et de «&nbsp;trier&nbsp;», le meilleur essai du banc et
 			celui du banc décalé de 1,5&nbsp;cm, chez la meilleure graine (la règle d’égalité de leurs cahiers&nbsp;: les deux graines y réussissent
-			autant).
+			autant)&nbsp;; le troisième film de «&nbsp;trier&nbsp;», le bac choisi par le bras (le 6&nbsp;décembre), le meilleur essai du banc chez la
+			meilleure graine de ce jour (la règle de son cahier&nbsp;: le plus de réussis au banc, puis au banc décalé, puis la plus petite distance
+			médiane au centre du bac).
 		</p>
 	</section>
 

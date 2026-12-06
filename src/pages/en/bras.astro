@@ -1,11 +1,12 @@
 ---
 /**
  * "The arm", in English (3.12.2026): the English version of src/pages/bras.astro. The starting arm, B0 (LeRobot's open SO-ARM100,
- * simulated in MuJoCo), its versions, and what it learned on December 2, 3 and 5, 2026, exercise by exercise, failures included. The facts:
+ * simulated in MuJoCo), its versions, and what it learned on December 2, 3, 5 and 6, 2026, exercise by exercise, failures included. The facts:
  * the verdicts of notebooks R-282 (reaching), R-285 (following), R-287 then R-300 (holding: failed on 2.12, learned on 3.12 as corrections
  * around the reference), R-288 (tracing), R-289 (the compiled arm), R-308 (picking up a cube) and R-310 (sorting the coloured cubes; on 5.12:
  * their benches with the exact reference and offset by 1.5 and 2 cm, their films at the best trial of the bench and of the 1.5 cm offset bench,
- * the best seed by the rule of their notebooks), reread against the 30-trial benches (navitek-sim/resultats/rl-gpu/B0-*),
+ * the best seed by the rule of their notebooks), then R-311 (on 6.12: the choice of bin learned, from the colour given to the policy; its
+ * film at the best trial of the bench for the best seed, B0-R311-trier-160323), reread against the 30-trial benches (navitek-sim/resultats/rl-gpu/B0-*),
  * and the catalogue (navitek-recherche/CATALOGUE-BRAS.md). The films and the images are shared with the French page (public/bras/): the best
  * of the 30 trials since 5.12.2026 (bras_film_studio.py --meilleur; the worst-trial films stay in public/bras/, no longer shown); for
  * "holding", the trial where the push moves the gripper farthest (trial 26: the learned arm of R-300 and the servos alone under the same
@@ -165,24 +166,30 @@ const exercices = [
 	{
 		n: 11,
 		nom: 'Sorting coloured cubes into three bins',
-		etat: 'learned on December 5',
+		etat: 'learned on December 5 and 6',
 		cls: 'ok',
 		cahier: 'R-310',
+		suite: 'R-311',
 		horsLigne: true,
-		regle: 'Success: the cube, red, green or blue, placed at random in front of the arm, ends up in the bin of its colour, released, at rest. Three bins with rims: red on the left, green in front, blue on the right. The motion is drawn first (pick up as in exercise 5, carry above the bin of the colour, drop it just above the rim); the arm learns corrections around it.',
+		regle: 'Success: the cube, red, green or blue, placed at random in front of the arm, ends up in the bin of its colour, released, at rest. Three bins with rims: red on the left, green in front, blue on the right. The motion is drawn first (pick up as in exercise 5, carry above the bin of the colour, drop it just above the rim; since December 6, one motion per bin, and the arm chooses which); the arm learns corrections around it.',
 		chiffres: [
 			['30 and 30 out of 30', 'cubes sorted, for both seeds, with the exact reference'],
 			['30 and 30 out of 30', 'with the reference drawn for a cube seen 1.5 cm from where it is; the servos alone: 14'],
 			['30 and 30 out of 30', 'at 2 cm; the servos alone: 3'],
 			['0 out of 180', 'cubes in the wrong bin, over the three benches of both seeds'],
+			['30 and 30 out of 30', 'on December 6, the bin chosen by the arm itself; also when the motion aims 1.5 cm beside the cube: 30 and 30'],
+			['30 and 30 out of 30', 'on December 6, when it is made to read the next colour: cubes in the bin of the colour read'],
 		],
 		texte: [
 			'Replayed by the servos alone, the drawn motion already sorts all 30 cubes when it aims true; drawn for a cube seen 1.5 cm from where it is, it sorts only 14, and 3 at 2 cm: its misses leave the cube on the table, at the grasp. The arm learned to correct: 30 out of 30 at both offsets and for both seeds, each cube placed 0.20 cm from the centre of its bin (median, at 1.5 cm), without the arm entering a wall. Two runs of 60 million steps, about 12 minutes each. One of our eight predictions is wrong: at 10 million steps, one seed sorted only 22 out of 30 (the other, 29); sorting is learned more slowly than picking up.',
-			'What you need to know to read it right: the choice of bin is in the drawn motion, not learned. The colour gives the bin, and the motion goes to that bin; the arm corrects around it, by a few centimetres, and could not carry a cube to another bin. When it is made to read a colour other than the real one, it still sorts 30 out of 30: its corrections do not depend on the colour. And, as for picking up, it sees the exact position of the cube, a simulation measurement.',
+			'In these two runs of December 5 (R-310), it was the drawn motion that chose the bin. The colour gave the bin, and the motion went to that bin; the arm corrected around it, by a few centimetres, and could not have carried a cube to another bin. When it was made to read a colour other than the real one, it still sorted 30 out of 30: its corrections did not depend on the colour.',
+			'On December 6 (R-311), the arm learned to choose the bin itself, from the colour it is given. The motion no longer chooses: there is one per bin, the same up to the end of the lift; there, a seventh action, the choice, locks the bin, and the cube follows that bin’s motion. Two runs of 60 million steps: for both seeds, 30 out of 30 on the bench, each cube in the bin of its colour, 0.16 and 0.145 cm from its centre (median); 30 out of 30 also when the motion aims 1.5 cm beside the cube. When it is made to read the next colour, all 30 cubes go to the bin of the colour read: it is indeed the colour that chooses. The choice takes off at around 12 million training steps: the share of right choices passes 0.8 at 11.8 and 12.3 million.',
+			'Its limits: everything is simulated, and the colour is given to the policy, not seen by a camera; as for picking up, the arm sees the exact position of the cube, a simulation measurement. A colour never seen, bins moved, a real arm: none of this is established.',
 		],
 		films: [
 			{ src: 'trier-meilleur', titre: 'The best of the 30 trials, exact reference', texte: 'The best seed, trial 25: the green cube placed in the green bin, 0.01 cm from its centre, released, at rest.' },
 			{ src: 'trier-decale-meilleur', titre: 'The best of the 30 trials, reference offset by 1.5 cm', texte: 'The same seed, trial 1: the motion is drawn for a cube seen 1.5 cm from where it really is; the arm, which sees the real cube, corrects, and places the green cube 0.02 cm from the centre of the green bin.' },
+			{ src: 'trier-choix-meilleur', titre: 'The best of the 30 trials, the bin chosen by the arm', texte: 'On December 6 (R-311), the best seed, trial 12: the arm itself chooses the red bin for the red cube, and places it there 0.06 cm from its centre, released, at rest.' },
 		],
 	},
 	{
@@ -213,13 +220,14 @@ const exercices = [
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">The arm · simulated only · December 2, 3 and 5, 2026</p>
+		<p class="p-sur">The arm · simulated only · December 2, 3, 5 and 6, 2026</p>
 		<h1 class="p-titre">The arm, one exercise at a time</h1>
 		<p class="p-chapeau">
 			After the legs, an arm. It exists <strong>only in simulation</strong>: nothing is assembled, nothing is bought. On December&nbsp;2,
 			in about a hundred minutes of graphics-card time, it learned to reach a point, to follow a moving target and to trace a
 			square. It failed to hold its pose when pushed; the next day, by learning corrections around its reference, it succeeded.
-			On December&nbsp;5, it learned to pick up a cube and sort it into the bin of its colour, seeing the exact position of the cube.
+			On December&nbsp;5, it learned to pick up a cube and sort it into the bin of its colour, seeing the exact position of the cube;
+			on December&nbsp;6, to choose that bin itself, from the colour it is given.
 			We have not yet managed to gather its movements into a single model. Here is what it is, what it knows, what it fails.
 		</p>
 	</header>
@@ -227,7 +235,7 @@ const exercices = [
 	<div class="lh" role="region" aria-label="Read aloud">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
 		<select id="lh-vit" aria-label="Speed"><option value="1">1 ×</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option></select>
-		<span id="lh-temps">about 9 min</span>
+		<span id="lh-temps">about 10 min</span>
 		<audio id="lh-audio" src="/en/bras-lecture.mp3" preload="none"></audio>
 	</div>
 
@@ -297,13 +305,13 @@ const exercices = [
 	</section>
 
 	<section class="p-section">
-		<p class="p-code">What B0 learned on December 2, 3 and 5, 2026</p>
+		<p class="p-code">What B0 learned on December 2, 3, 5 and 6, 2026</p>
 		<h2>Six exercises learned, one after two failures; a compiled model that collapses</h2>
 		<p>
 			Each exercise is judged on 30 trials drawn at random, by a rule written before the learning; our predictions are also
 			written beforehand, the verdict afterwards. The first four exercises are those of the first family in the catalogue (reaching and
 			following, with no object to pick up); the next two, learned on December&nbsp;5, pick up a cube and sort it by colour (families 2 and
-			3). Here is what happened, failures included.
+			3); on December&nbsp;6, the arm learned to choose the sorting bin itself. Here is what happened, failures included.
 		</p>
 		<div class="br-exercices">
 			{
@@ -362,7 +370,9 @@ const exercices = [
 			studio from the positions recorded in simulation; those of “reaching” and “following” show the best of the bench’s 30 trials, and
 			their caption also gives the worst; those of “holding”, the trial where the push moves the gripper farthest, the learned arm then
 			the servos alone under the same push; those of “picking up” and “sorting”, the best trial of the bench and that of the bench offset by
-			1.5&nbsp;cm, for the best seed (the tie rule of their notebooks: both seeds succeed equally there).
+			1.5&nbsp;cm, for the best seed (the tie rule of their notebooks: both seeds succeed equally there); the third “sorting” film, the bin
+			chosen by the arm (December&nbsp;6), the best trial of the bench for that day’s best seed (the rule of its notebook: the most successes
+			on the bench, then on the offset bench, then the smallest median distance to the centre of the bin).
 		</p>
 	</section>
 
