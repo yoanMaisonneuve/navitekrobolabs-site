@@ -44,6 +44,10 @@ const categories = Object.values(T.categories) as string[];
 const nomCat = (k: string) => (T.categories as Record<string, string>)[k];
 // a notebook (R-163) is a link; the other references (E99: an entry of the error log) stay text
 const estCahier = (c: string) => /^R-\d+$/.test(c);
+// Le journal en ligne (ymiaconseil.com/navitek/recherche/) publie les cahiers jusqu'à R-294 : un cahier plus récent s'écrit en texte,
+// « pas encore en ligne », au lieu d'un lien vers une ancre absente (la revue du 5.12). Monter ce nombre quand la page est republiée.
+const DERNIER_EN_LIGNE = 294;
+const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_LIGNE;
 ---
 
 <Base
@@ -53,7 +57,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">Exercises · two catalogues · December 2, 2026</p>
+		<p class="p-sur">Exercises · two catalogues · December 2, 3 and 5, 2026</p>
 		<h1 class="p-titre">Exercises: what we teach robots, and how we judge it</h1>
 		<p class="p-chapeau">
 			An exercise, for us, is a movement a simulated robot has to learn, together with the way to judge it. Here are the two catalogues:
@@ -136,7 +140,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 								{t.cahiers.map((c, i) => (
 									<>
 										{i > 0 && ', '}
-										{estCahier(c) ? <a href={RECHERCHE + c}>{c}</a> : c}
+										{enLigne(c) ? <a href={RECHERCHE + c}>{c}</a> : estCahier(c) ? `${c} (not yet online)` : c}
 									</>
 								))}
 								{t.commande && (
@@ -214,7 +218,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 		<p class="p-code">Part two</p>
 		<h2>The arm <span class="puce attente">draft</span></h2>
 		<p>
-			The plan of the arm’s exercises, written before any learning; {B.n_essayes}&nbsp;are already tried (on December&nbsp;2), the others are the
+			The plan of the arm’s exercises, written before any learning; {B.n_essayes}&nbsp;are already tried (on December&nbsp;2, 3 and 5), the others are the
 			plan. The same method as for walking: the reference motion drawn first, the learning next, the learnings compiled into a single
 			model. The arm, its versions, its films and its failures: <a href="/en/bras/">the Arm page</a>.
 		</p>
@@ -266,7 +270,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 									{e.detail && <p class="ex-detail">{en(e.detail)}</p>}
 									{e.etat && (
 										<p class="ex-resultat">
-											<span class="ex-riche" set:html={riche(e.etat.resume)} /> · the notebook: <a href={RECHERCHE + e.etat.cahier}>{e.etat.cahier}</a>
+											<span class="ex-riche" set:html={riche(e.etat.resume)} /> · the notebook: {enLigne(e.etat.cahier) ? <a href={RECHERCHE + e.etat.cahier}>{e.etat.cahier}</a> : `${e.etat.cahier} (not yet online)`}
 										</p>
 									)}
 								</li>

@@ -1,7 +1,7 @@
 {
  "lecture": {
-  "fr": "environ 3 min",
-  "en": "about 3 min"
+  "fr": "environ 5 min",
+  "en": "about 5 min"
  },
  "familles": [
   {
@@ -844,13 +844,13 @@
    "famille_en": "Moving, without an object",
    "items_fr": [
     "Ouvrir et fermer (chaque articulation à 5° près, en 0,5 s) : appris le 3 décembre sur la LEAP Hand, 30 sur 30 (R-301)",
-    "Les poses : compter de un à cinq, pointer, la pince",
+    "Les poses : compter de un à cinq, pointer, la pince : réussies le 5 décembre sur la LEAP Hand (elle compte jusqu’à quatre : elle a quatre doigts), 30 et 30 suites sur 30 (R-305) ; mais la politique d’« ouvrir et fermer » les réussissait déjà, et plus juste : tel que défini, l’exercice ne départage pas",
     "L’opposition : le pouce touche chaque doigt (à 5 mm près)",
     "Tapoter un rythme, doigt par doigt (à 50 ms près)"
    ],
    "items_en": [
     "Open and close (each joint within 5°, in 0.5 s): learned on December 3 on the LEAP Hand, 30 out of 30 (R-301)",
-    "Poses: counting one to five, pointing, the pinch",
+    "Poses: counting one to five, pointing, the pinch: achieved on December 5 on the LEAP Hand (it counts to four: it has four fingers), 30 and 30 sequences out of 30 (R-305); but the “open and close” policy already achieved them, and more precisely: as defined, the exercise does not tell them apart",
     "Opposition: the thumb touches each finger (within 5 mm)",
     "Tapping a rhythm, finger by finger (within 50 ms)"
    ]
@@ -914,6 +914,75 @@
     "Getting up by pushing on its hands",
     "Running while holding a ball"
    ]
+  },
+  {
+   "famille_fr": "Se porter soi-même",
+   "famille_en": "Carrying itself",
+   "items_fr": [
+    "Marcher sur ses doigts, comme la Chose de La Famille Addams : appris au banc le 5 décembre sur la LEAP Hand, 30 et 30 essais sur 30 debout, 5,85 et 6,08 m en 10 s (R-306) ; mais ses bouts glissent quand ils sont posés : pas encore une marche à pas posés (sa fiche est plus haut)"
+   ],
+   "items_en": [
+    "Walking on its fingers, like Thing from The Addams Family: learned at the bench on December 5 on the LEAP Hand, 30 and 30 trials out of 30 upright, 5.85 and 6.08 m in 10 s (R-306); but its fingertips slide while they are down: not yet walking with planted steps (its card is above)"
+   ]
   }
- ]
+ ],
+ "marche": {
+  "cahier": "R-306",
+  "sur_fr": "La main qui marche · 5 décembre 2026",
+  "sur_en": "The walking hand · December 5, 2026",
+  "h2_fr": "La LEAP Hand avance sur ses doigts, à petits pas qui glissent",
+  "h2_en": "The LEAP Hand moves forward on its fingers, in small steps that slide",
+  "nom_fr": "La main qui marche",
+  "nom_en": "The walking hand",
+  "etat_fr": "appris au banc",
+  "etat_en": "learned at the bench",
+  "cls": "ok",
+  "titre_fr": "Avancer sur ses bouts de doigts, la paume libre",
+  "titre_en": "Moving forward on its fingertips, the palm free",
+  "regle_fr": "Réussi : rester debout 10 secondes sur ses bouts de doigts en avançant dans une direction donnée. Trente essais, chacun parti d’un cap tiré au hasard et d’une petite poussée. Aucun geste dessiné pour elle : sa seule paie, avancer sans tomber, avec une douceur raisonnable.",
+  "regle_en": "Success: staying upright for 10 seconds on its fingertips while moving forward in a given direction. Thirty trials, each starting from a random heading and a small push. No motion drawn for it: its only reward is moving forward without falling, reasonably smoothly.",
+  "chiffres": [
+   {
+    "a_fr": "30 et 30 sur 30",
+    "b_fr": "essais debout à 10 s, aux deux graines",
+    "a_en": "30 and 30 out of 30",
+    "b_en": "trials upright at 10 s, for both seeds"
+   },
+   {
+    "a_fr": "6,08 m",
+    "b_fr": "en 10 s, en médiane (61 cm/s) ; 5,85 m à l’autre graine",
+    "a_en": "6.08 m",
+    "b_en": "in 10 s, median (61 cm/s); 5.85 m for the other seed"
+   },
+   {
+    "a_fr": "87 %",
+    "b_fr": "de la vitesse de la paume : celle à laquelle glisse un bout posé au sol (médiane, au meilleur essai)",
+    "a_en": "87%",
+    "b_en": "of the palm’s speed: how fast a fingertip slides while it is down (median, in the best trial)"
+   },
+   {
+    "a_fr": "1,22 N·m",
+    "b_fr": "la plus grande pointe de couple (1,56 à l’autre graine) ; un servo de cette classe (le Dynamixel XC330-M288-T) bloque à 0,93 sous 5 V",
+    "a_en": "1.22 N·m",
+    "b_en": "the highest torque peak (1.56 for the other seed); a servo of this class (the Dynamixel XC330-M288-T) stalls at 0.93 at 5 V"
+   }
+  ],
+  "texte_fr": [
+   "La main du film plus haut, mais libre : retournée la paume vers le bas, posée debout sur ses quatre bouts de doigts, comme la Chose de La Famille Addams. Personne ne lui a montré de démarche : elle l’a trouvée seule, en 100 millions de pas d’apprentissage (40 et 49 minutes de carte graphique pour les deux graines). Au banc, elle ne tombe jamais, avance de 5,85 et 6,08 m en 10 secondes en médiane, et seuls ses bouts de doigts touchent le sol. Nos sept prédictions, écrites avant, tiennent toutes ; nous attendions 3,5 et 4,5 m.",
+   "Ce n’est pas encore une marche. Mesuré après coup sur le meilleur essai : chaque bout se lève et se pose de 11 à 14 fois par seconde, mais il glisse pendant qu’il est posé, à 87 % de la vitesse de la paume ; aucun ne tient sa place pendant que la main passe au-dessus, comme le ferait un doigt de la Chose. Elle trottine en frottant ses bouts sur le sol. Rien, dans sa paie, ne lui demandait de tenir un appui.",
+   "Deux autres réserves. Son couple reste bas la plupart du temps (0,22 N·m au 95e centile), mais monte par pointes jusqu’à 1,22 N·m, au-delà de ce que donne un servo de cette classe (le Dynamixel XC330-M288-T, par exemple, bloque à 0,93 N·m sous 5 V et 1,10 N·m sous 6 V, selon sa fiche Robotis) : le modèle publié n’a pas de limite de couple. Et elle dérive sur le côté, de 60 cm en 10 s, sans tourner. La suite : les limites des vrais moteurs dans la simulation, et un appui qui tient sa place."
+  ],
+  "texte_en": [
+   "The hand in the film above, but free: turned palm down, standing on its four fingertips, like Thing from The Addams Family. Nobody showed it a gait: it found one on its own, in 100 million learning steps (40 and 49 minutes of graphics card for the two seeds). At the bench it never falls, moves 5.85 and 6.08 m in 10 seconds (median), and only its fingertips touch the ground. Our seven predictions, written beforehand, all hold; we expected 3.5 and 4.5 m.",
+   "It is not walking yet. Measured afterwards on the best trial: each fingertip lifts and lands 11 to 14 times per second, but it slides while it is down, at 87% of the palm’s speed; none holds its place while the hand passes over it, as one of Thing’s fingers would. It scurries, rubbing its fingertips on the floor. Nothing in its reward asked it to hold a foothold.",
+   "Two more caveats. Its torque stays low most of the time (0.22 N·m at the 95th percentile), but peaks reach 1.22 N·m, beyond what a servo of this class delivers (the Dynamixel XC330-M288-T, for example, stalls at 0.93 N·m at 5 V and 1.10 N·m at 6 V, per its Robotis datasheet): the published model has no torque limit. And it drifts sideways, 60 cm in 10 s, without turning. Next: the real motors’ limits in the simulation, and a foothold that holds its place."
+  ],
+  "film": "leap-marche-meilleur",
+  "film_titre_fr": "Le meilleur des 30 essais",
+  "film_titre_en": "The best of the 30 trials",
+  "film_texte_fr": "La meilleure graine, l’essai 19 : 6,34 m en 10 secondes (63,4 cm/s), debout du début à la fin, en temps réel. La caméra suit la main ; la flèche rouge, au sol, montre la direction donnée au départ. Les 30 essais de cette graine vont de 5,85 à 6,34 m.",
+  "film_texte_en": "The best seed, trial 19: 6.34 m in 10 seconds (63.4 cm/s), upright from start to finish, in real time. The camera follows the hand; the red arrow on the ground shows the direction given at the start. This seed’s 30 trials range from 5.85 to 6.34 m.",
+  "alt_fr": "La LEAP Hand simulée, noire aux bouts des doigts blancs, retournée la paume vers le bas, debout sur ses quatre bouts de doigts sur un sol à carreaux gris et blancs",
+  "alt_en": "The simulated LEAP Hand, black with white fingertips, turned palm down, standing on its four fingertips on a grey and white checkered floor"
+ }
 }

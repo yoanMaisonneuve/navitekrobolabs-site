@@ -1438,7 +1438,11 @@
       "n": 5,
       "nom": "Picking up a cube and lifting it 10 cm",
       "detail": "success: held for 3 s",
-      "etat": null
+      "etat": {
+       "statut": "learned",
+       "cahier": "R-308",
+       "resume": "30 and 30 out of 30, whether the reference aims true or is drawn for a cube seen 1.5 or 2 cm from where it is (the servos alone: 30, 16 and 8), with no finger passing through the cube; the arm sees the exact position of the cube, a simulation measurement (a real gripper would need a camera)"
+      }
      },
      {
       "n": 6,
@@ -1479,9 +1483,13 @@
      },
      {
       "n": 11,
-      "nom": "Sorting by colour into two bins",
-      "detail": "",
-      "etat": null
+      "nom": "Sorting by colour into three bins",
+      "detail": "success: the cube placed in the bin of its colour, released, at rest",
+      "etat": {
+       "statut": "learned",
+       "cahier": "R-310",
+       "resume": "30 and 30 out of 30, whether the reference aims true or is drawn for a cube seen 1.5 or 2 cm from where it is (the servos alone: 30, 14 and 3), never in the wrong bin; the choice of bin is in the drawn motion, not learned, and the arm sees the exact position of the cube"
+      }
      },
      {
       "n": 12,
@@ -1551,6 +1559,6 @@
    "The families in order (1 → 4), each exercise picked up from the previous model (the requested exercise as an input, the rewards of the exercises already learned kept, the forgetting measured at each bench), on B0 first; then the hands (B0.1 to B0.3) on family 2, where they can be told apart; the motors (B0.4) on families 1 and 3. The arm’s compiled model is published at each stage (the weights, the network in ONNX, the MuJoCo scene, the references, the benches), on our site and on Hugging Face in LeRobot’s format. First compilation, that of family 1 (R-289), by resuming from a specialist: a failure, twice; what follows is distillation (a network that imitates the specialists), then a short reinforcement-learning phase."
   ],
   "n": 19,
-  "n_essayes": 4
+  "n_essayes": 6
  }
 }

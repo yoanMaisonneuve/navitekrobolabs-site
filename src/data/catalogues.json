@@ -1438,7 +1438,11 @@
       "n": 5,
       "nom": "Prendre un cube et le soulever de 10 cm",
       "detail": "réussi : tenu 3 s",
-      "etat": null
+      "etat": {
+       "statut": "appris",
+       "cahier": "R-308",
+       "resume": "30 et 30 sur 30, que la référence vise juste ou soit dessinée pour un cube vu à 1,5 ou 2 cm de sa place (les servos seuls : 30, 16 et 8), sans qu'aucun doigt ne traverse le cube ; le bras voit la position exacte du cube, une mesure de simulation (une vraie pince aurait besoin d'une caméra)"
+      }
      },
      {
       "n": 6,
@@ -1479,9 +1483,13 @@
      },
      {
       "n": 11,
-      "nom": "Trier par couleur dans deux bacs",
-      "detail": "",
-      "etat": null
+      "nom": "Trier par couleur dans trois bacs",
+      "detail": "réussi : le cube posé dans le bac de sa couleur, relâché, immobile",
+      "etat": {
+       "statut": "appris",
+       "cahier": "R-310",
+       "resume": "30 et 30 sur 30, que la référence vise juste ou soit dessinée pour un cube vu à 1,5 ou 2 cm de sa place (les servos seuls : 30, 14 et 3), jamais dans un mauvais bac ; le choix du bac est dans le geste dessiné, pas appris, et le bras voit la position exacte du cube"
+      }
      },
      {
       "n": 12,
@@ -1551,6 +1559,6 @@
    "Les familles dans l'ordre (1 → 4), chaque exercice repris du modèle d'avant (l'exercice demandé en entrée, les paies des exercices déjà appris gardées, l'oubli mesuré à chaque banc), sur B0 d'abord ; puis les mains (B0.1 à B0.3) sur la famille 2, où elles se départagent ; les moteurs (B0.4) sur les familles 1 et 3. Le modèle compilé du bras se publie à chaque étape (les poids, le réseau en ONNX, la scène MuJoCo, les références, les bancs), sur notre site et sur Hugging Face au format de LeRobot. Première compilation, celle de la famille 1 (R-289), par reprise d'une spécialiste : un échec, deux fois ; la suite est la distillation (un réseau qui imite les spécialistes), puis un court apprentissage par renforcement."
   ],
   "n": 19,
-  "n_essayes": 4
+  "n_essayes": 6
  }
 }

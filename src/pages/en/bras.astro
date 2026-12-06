@@ -1,9 +1,11 @@
 ---
 /**
  * "The arm", in English (3.12.2026): the English version of src/pages/bras.astro. The starting arm, B0 (LeRobot's open SO-ARM100,
- * simulated in MuJoCo), its versions, and what it learned on December 2 and 3, 2026, exercise by exercise, failures included. The facts:
+ * simulated in MuJoCo), its versions, and what it learned on December 2, 3 and 5, 2026, exercise by exercise, failures included. The facts:
  * the verdicts of notebooks R-282 (reaching), R-285 (following), R-287 then R-300 (holding: failed on 2.12, learned on 3.12 as corrections
- * around the reference), R-288 (tracing) and R-289 (the compiled arm), reread against the 30-trial benches (navitek-sim/resultats/rl-gpu/B0-*),
+ * around the reference), R-288 (tracing), R-289 (the compiled arm), R-308 (picking up a cube) and R-310 (sorting the coloured cubes; on 5.12:
+ * their benches with the exact reference and offset by 1.5 and 2 cm, their films at the best trial of the bench and of the 1.5 cm offset bench,
+ * the best seed by the rule of their notebooks), reread against the 30-trial benches (navitek-sim/resultats/rl-gpu/B0-*),
  * and the catalogue (navitek-recherche/CATALOGUE-BRAS.md). The films and the images are shared with the French page (public/bras/): the best
  * of the 30 trials since 5.12.2026 (bras_film_studio.py --meilleur; the worst-trial films stay in public/bras/, no longer shown); for
  * "holding", the trial where the push moves the gripper farthest (trial 26: the learned arm of R-300 and the servos alone under the same
@@ -138,6 +140,52 @@ const exercices = [
 		],
 	},
 	{
+		n: 5,
+		nom: 'Picking up a cube and lifting it 10 cm',
+		etat: 'learned on December 5',
+		cls: 'ok',
+		cahier: 'R-308',
+		horsLigne: true,
+		regle: 'Success: a 2.5 cm cube, placed at random in front of the arm, held by both jaws at least 10 cm above the table for the last 3 seconds. The motion is drawn first (approach, descend, close, lift, hold); the arm learns corrections around it.',
+		chiffres: [
+			['30 and 30 out of 30', 'cubes picked up and held, for both seeds, with the exact reference'],
+			['30 and 30 out of 30', 'with the reference drawn for a cube seen 1.5 cm from where it is; the servos alone: 16'],
+			['30 and 30 out of 30', 'at 2 cm; the servos alone: 8'],
+			['10 million', 'steps were already enough: 30 and 30 out of 30 at 1.5 cm'],
+		],
+		texte: [
+			'Replayed by the servos alone, with no policy, the drawn motion already picks up all 30 cubes when it aims true. What it cannot do is aim true when we do not know exactly where the cube is: drawn for a cube seen 1.5 cm from where it is, it picks up only 16 out of 30; at 2 cm, 8. The arm learned to correct that motion: 30 out of 30 at both offsets and for both seeds, in 30 million steps (about 6 minutes of graphics card each), with no finger passing through the cube.',
+			'What makes it possible, and its limit: the arm sees the exact position of the cube, at every moment. That is a simulation measurement: a real gripper would only have it with a camera, and that camera’s error. One of our eight predictions, written beforehand, is wrong: it does not centre its grasp as well as expected (6.2 mm off across the jaws, for 4 predicted; the servos alone: 11.2). And it holds the cube eight to ten times more loosely than the servos alone (0.06 and 0.04 N·m, against 0.46): the cube does not slip, but no jolt was tried.',
+		],
+		films: [
+			{ src: 'prendre-meilleur', titre: 'The best of the 30 trials, exact reference', texte: 'The best seed, trial 10: the cube lifted 11.0 cm at the lowest point of the last 3 seconds. The pale red ring marks the 10 cm.' },
+			{ src: 'prendre-decale-meilleur', titre: 'The best of the 30 trials, reference offset by 1.5 cm', texte: 'The same seed, trial 5: the motion is drawn for a cube seen 1.5 cm from where it really is; the arm, which sees the real cube, corrects, and lifts it 11.1 cm at the lowest point of the last 3 seconds.' },
+		],
+	},
+	{
+		n: 11,
+		nom: 'Sorting coloured cubes into three bins',
+		etat: 'learned on December 5',
+		cls: 'ok',
+		cahier: 'R-310',
+		horsLigne: true,
+		regle: 'Success: the cube, red, green or blue, placed at random in front of the arm, ends up in the bin of its colour, released, at rest. Three bins with rims: red on the left, green in front, blue on the right. The motion is drawn first (pick up as in exercise 5, carry above the bin of the colour, drop it just above the rim); the arm learns corrections around it.',
+		chiffres: [
+			['30 and 30 out of 30', 'cubes sorted, for both seeds, with the exact reference'],
+			['30 and 30 out of 30', 'with the reference drawn for a cube seen 1.5 cm from where it is; the servos alone: 14'],
+			['30 and 30 out of 30', 'at 2 cm; the servos alone: 3'],
+			['0 out of 180', 'cubes in the wrong bin, over the three benches of both seeds'],
+		],
+		texte: [
+			'Replayed by the servos alone, the drawn motion already sorts all 30 cubes when it aims true; drawn for a cube seen 1.5 cm from where it is, it sorts only 14, and 3 at 2 cm: its misses leave the cube on the table, at the grasp. The arm learned to correct: 30 out of 30 at both offsets and for both seeds, each cube placed 0.20 cm from the centre of its bin (median, at 1.5 cm), without the arm entering a wall. Two runs of 60 million steps, about 12 minutes each. One of our eight predictions is wrong: at 10 million steps, one seed sorted only 22 out of 30 (the other, 29); sorting is learned more slowly than picking up.',
+			'What you need to know to read it right: the choice of bin is in the drawn motion, not learned. The colour gives the bin, and the motion goes to that bin; the arm corrects around it, by a few centimetres, and could not carry a cube to another bin. When it is made to read a colour other than the real one, it still sorts 30 out of 30: its corrections do not depend on the colour. And, as for picking up, it sees the exact position of the cube, a simulation measurement.',
+		],
+		films: [
+			{ src: 'trier-meilleur', titre: 'The best of the 30 trials, exact reference', texte: 'The best seed, trial 25: the green cube placed in the green bin, 0.01 cm from its centre, released, at rest.' },
+			{ src: 'trier-decale-meilleur', titre: 'The best of the 30 trials, reference offset by 1.5 cm', texte: 'The same seed, trial 1: the motion is drawn for a cube seen 1.5 cm from where it really is; the arm, which sees the real cube, corrects, and places the green cube 0.02 cm from the centre of the green bin.' },
+		],
+	},
+	{
 		n: 0,
 		nom: 'A single network for all four',
 		etat: 'failed, twice',
@@ -160,17 +208,18 @@ const exercices = [
 
 <Base
 	title="The arm — Navitek Robolabs"
-	description="Navitek’s arm, simulated: LeRobot’s open SO-ARM100 learns, one exercise at a time, to reach a point, follow a target, hold its pose despite a push and trace; what it fails (a single model for all four), its planned versions, the films."
+	description="Navitek’s arm, simulated: LeRobot’s open SO-ARM100 learns, one exercise at a time, to reach a point, follow a target, hold its pose despite a push, trace, pick up a cube and sort it by colour; what it fails (a single model for the first four), its planned versions, the films."
 	current="bras"
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">The arm · simulated only · December 2 and 3, 2026</p>
+		<p class="p-sur">The arm · simulated only · December 2, 3 and 5, 2026</p>
 		<h1 class="p-titre">The arm, one exercise at a time</h1>
 		<p class="p-chapeau">
 			After the legs, an arm. It exists <strong>only in simulation</strong>: nothing is assembled, nothing is bought. On December&nbsp;2,
 			in about a hundred minutes of graphics-card time, it learned to reach a point, to follow a moving target and to trace a
 			square. It failed to hold its pose when pushed; the next day, by learning corrections around its reference, it succeeded.
+			On December&nbsp;5, it learned to pick up a cube and sort it into the bin of its colour, seeing the exact position of the cube.
 			We have not yet managed to gather its movements into a single model. Here is what it is, what it knows, what it fails.
 		</p>
 	</header>
@@ -178,7 +227,7 @@ const exercices = [
 	<div class="lh" role="region" aria-label="Read aloud">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
 		<select id="lh-vit" aria-label="Speed"><option value="1">1 ×</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option></select>
-		<span id="lh-temps">about 7 min</span>
+		<span id="lh-temps">about 9 min</span>
 		<audio id="lh-audio" src="/en/bras-lecture.mp3" preload="none"></audio>
 	</div>
 
@@ -248,12 +297,13 @@ const exercices = [
 	</section>
 
 	<section class="p-section">
-		<p class="p-code">What B0 learned on December 2 and 3, 2026</p>
-		<h2>Four exercises learned, one after two failures; a compiled model that collapses</h2>
+		<p class="p-code">What B0 learned on December 2, 3 and 5, 2026</p>
+		<h2>Six exercises learned, one after two failures; a compiled model that collapses</h2>
 		<p>
 			Each exercise is judged on 30 trials drawn at random, by a rule written before the learning; our predictions are also
 			written beforehand, the verdict afterwards. The first four exercises are those of the first family in the catalogue (reaching and
-			following, with no object to pick up). Here is what happened, failures included.
+			following, with no object to pick up); the next two, learned on December&nbsp;5, pick up a cube and sort it by colour (families 2 and
+			3). Here is what happened, failures included.
 		</p>
 		<div class="br-exercices">
 			{
@@ -299,7 +349,7 @@ const exercices = [
 							</div>
 						)}
 						<p class="p-ref">
-							{e.suite ? 'the notebooks (in French): ' : 'the notebook (in French): '}<a href={RECHERCHE + e.cahier}>{e.cahier}</a>{e.suite && `; ${e.suite} (not online yet)`}
+							{e.suite ? 'the notebooks (in French): ' : 'the notebook (in French): '}{e.horsLigne ? `${e.cahier} (not online yet)` : <a href={RECHERCHE + e.cahier}>{e.cahier}</a>}{e.suite && `; ${e.suite} (not online yet)`}
 						</p>
 					</article>
 				))
@@ -307,10 +357,12 @@ const exercices = [
 		</div>
 		<p class="p-note">
 			The eight training runs of December&nbsp;2, from 40 to 100 million steps each, took 104&nbsp;minutes of a desktop graphics card (an
-			RTX&nbsp;3060&nbsp;Ti), from 5.6 to 19.5 minutes each; the two of December&nbsp;3, about 7&nbsp;minutes each. The films are rendered in the
+			RTX&nbsp;3060&nbsp;Ti), from 5.6 to 19.5 minutes each; the two of December&nbsp;3, about 7&nbsp;minutes each; the four of December&nbsp;5, 5.8&nbsp;minutes each for
+			picking up and 11.7 for sorting. The films are rendered in the
 			studio from the positions recorded in simulation; those of “reaching” and “following” show the best of the bench’s 30 trials, and
 			their caption also gives the worst; those of “holding”, the trial where the push moves the gripper farthest, the learned arm then
-			the servos alone under the same push.
+			the servos alone under the same push; those of “picking up” and “sorting”, the best trial of the bench and that of the bench offset by
+			1.5&nbsp;cm, for the best seed (the tie rule of their notebooks: both seeds succeed equally there).
 		</p>
 	</section>
 
@@ -318,9 +370,9 @@ const exercices = [
 		<p class="p-code">Next steps</p>
 		<h2>What is coming</h2>
 		<ol class="p-etapes">
-			<li><strong>Corrections around the reference, wherever the arm must hold.</strong> The approach that learned “holding” on December&nbsp;3 will serve the exercises where the arm holds an object.</li>
+			<li><strong>Corrections around the reference, wherever the arm must hold.</strong> The approach that learned “holding” on December&nbsp;3 learned to pick up and to sort on December&nbsp;5; it will serve the other exercises where the arm holds an object.</li>
 			<li><strong>The compiled arm, redone by distillation.</strong> One network that imitates the specialists, then a short reinforcement-learning phase.</li>
-			<li><strong>Picking and placing.</strong> The second family of the catalogue: a cube, a cylinder, a sphere, a flat object, placing with precision. This is where hands B0.1 to B0.3 will be ranked against each other.</li>
+			<li><strong>The rest of picking and placing.</strong> A cylinder, a sphere, a flat object, placing with precision: this is where hands B0.1 to B0.3 will be ranked against each other. Then the arm on wheels.</li>
 		</ol>
 		<p>
 			The nineteen exercises of the catalogue, in five families, from the simplest to the hardest, with the reference to draw and the measured success

@@ -42,6 +42,10 @@ const categories = Object.values(T.categories) as string[];
 const nomCat = (k: string) => (T.categories as Record<string, string>)[k];
 // un cahier (R-163) est un lien ; les autres références (E99 : une erreur du registre) restent du texte
 const estCahier = (c: string) => /^R-\d+$/.test(c);
+// Le journal en ligne (ymiaconseil.com/navitek/recherche/) publie les cahiers jusqu'à R-294 : un cahier plus récent s'écrit en texte,
+// « pas encore en ligne », au lieu d'un lien vers une ancre absente (la revue du 5.12). Monter ce nombre quand la page est republiée.
+const DERNIER_EN_LIGNE = 294;
+const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_LIGNE;
 ---
 
 <Base
@@ -50,7 +54,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 	current="exercices"
 >
 	<header class="p-tete">
-		<p class="p-sur">Les exercices · deux catalogues · 2 décembre 2026</p>
+		<p class="p-sur">Les exercices · deux catalogues · 2, 3 et 5 décembre 2026</p>
 		<h1 class="p-titre">Les exercices&nbsp;: ce qu’on apprend aux robots, et comment on le juge</h1>
 		<p class="p-chapeau">
 			Un exercice, chez nous, est un geste qu’un robot simulé doit apprendre, avec la façon de le juger. Voici les deux catalogues&nbsp;:
@@ -130,7 +134,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 								{t.cahiers.map((c, i) => (
 									<>
 										{i > 0 && ', '}
-										{estCahier(c) ? <a href={RECHERCHE + c}>{c}</a> : c}
+										{enLigne(c) ? <a href={RECHERCHE + c}>{c}</a> : estCahier(c) ? `${c} (pas encore en ligne)` : c}
 									</>
 								))}
 								{t.commande && (
@@ -209,7 +213,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 		<p class="p-code">Deuxième partie</p>
 		<h2>Le bras <span class="puce attente">ébauche</span></h2>
 		<p>
-			Le plan des exercices du bras, écrit avant tout apprentissage&nbsp;; {B.n_essayes}&nbsp;sont déjà essayés (le 2&nbsp;décembre), les autres sont le
+			Le plan des exercices du bras, écrit avant tout apprentissage&nbsp;; {B.n_essayes}&nbsp;sont déjà essayés (les 2, 3 et 5&nbsp;décembre), les autres sont le
 			plan. La même méthode que pour la marche&nbsp;: le mouvement de référence dessiné d’abord, l’apprentissage ensuite, les
 			apprentissages compilés dans un seul modèle. Le bras, ses versions, ses films et ses échecs&nbsp;: <a href="/bras/">la page Le bras</a>.
 		</p>
@@ -261,7 +265,7 @@ const estCahier = (c: string) => /^R-\d+$/.test(c);
 									{e.detail && <p class="ex-detail">{fr(e.detail)}</p>}
 									{e.etat && (
 										<p class="ex-resultat">
-											<span class="ex-riche" set:html={riche(e.etat.resume)} /> · le cahier&nbsp;: <a href={RECHERCHE + e.etat.cahier}>{e.etat.cahier}</a>
+											<span class="ex-riche" set:html={riche(e.etat.resume)} /> · le cahier&nbsp;: {enLigne(e.etat.cahier) ? <a href={RECHERCHE + e.etat.cahier}>{e.etat.cahier}</a> : `${e.etat.cahier} (pas encore en ligne)`}
 										</p>
 									)}
 								</li>

@@ -1,9 +1,11 @@
 ---
 /**
  * « Le bras » (le catalogue du bras du 2.12.2026 la prévoyait : « la page Bras du site, avec ses versions et ce catalogue »). Le bras de
- * départ, B0 (le SO-ARM100 ouvert de LeRobot, simulé dans MuJoCo), ses versions, et ce qu'il a appris les 2 et 3.12.2026, exercice par
+ * départ, B0 (le SO-ARM100 ouvert de LeRobot, simulé dans MuJoCo), ses versions, et ce qu'il a appris les 2, 3 et 5.12.2026, exercice par
  * exercice, échecs compris. Les faits : les verdicts des cahiers R-282 (atteindre), R-285 (suivre), R-287 puis R-300 (tenir : raté le 2.12,
- * appris le 3.12 en corrections autour de la référence), R-288 (tracer) et R-289 (le bras compilé), relus aux bancs de 30 essais
+ * appris le 3.12 en corrections autour de la référence), R-288 (tracer), R-289 (le bras compilé), R-308 (prendre un cube) et R-310 (trier
+ * les cubes de couleur ; le 5.12 : leurs bancs au banc exact et décalé de 1,5 et 2 cm, leurs films au meilleur essai du banc et du banc
+ * décalé de 1,5 cm, la meilleure graine selon la règle de leurs cahiers), relus aux bancs de 30 essais
  * (navitek-sim/resultats/rl-gpu/B0-*), et le catalogue (navitek-recherche/CATALOGUE-BRAS.md). Les films : le rendu du studio, le meilleur
  * des 30 essais depuis le 5.12.2026 (bras_film_studio.py --meilleur ; Yoan : « on peut montrer les meilleures » ; les films du pire restent
  * dans public/bras/, plus montrés) ; pour « tenir », l'essai où la poussée écarte le plus la pince (l'essai 26, le bras appris de R-300 et
@@ -140,6 +142,52 @@ const exercices = [
 		],
 	},
 	{
+		n: 5,
+		nom: 'Prendre un cube et le soulever de 10 cm',
+		etat: 'appris le 5 décembre',
+		cls: 'ok',
+		cahier: 'R-308',
+		horsLigne: true,
+		regle: 'Réussi : un cube de 2,5 cm, posé au hasard devant le bras, tenu par les deux mâchoires au moins 10 cm au-dessus de la table pendant les 3 dernières secondes. Le geste est dessiné d’abord (approcher, descendre, fermer, soulever, tenir) ; le bras apprend des corrections autour de lui.',
+		chiffres: [
+			['30 et 30 sur 30', 'cubes pris et tenus aux deux graines, la référence exacte'],
+			['30 et 30 sur 30', 'la référence dessinée pour un cube vu à 1,5 cm de sa place ; les servos seuls : 16'],
+			['30 et 30 sur 30', 'à 2 cm ; les servos seuls : 8'],
+			['10 millions', 'de pas suffisaient déjà : 30 et 30 sur 30 à 1,5 cm'],
+		],
+		texte: [
+			'Rejoué par les servos seuls, sans politique, le geste dessiné prend déjà les 30 cubes quand il vise juste. Ce qu’il ne sait pas faire, c’est viser juste quand on ne sait pas exactement où est le cube : dessiné pour un cube vu à 1,5 cm de sa place, il n’en prend plus que 16 sur 30 ; à 2 cm, 8. Le bras a appris à corriger ce geste : 30 sur 30 aux deux décalages et aux deux graines, en 30 millions de pas (environ 6 minutes de carte chacune), sans qu’aucun doigt ne traverse le cube.',
+			'Ce qui le rend possible, et sa limite : le bras voit la position exacte du cube, à chaque instant. C’est une mesure de simulation : une vraie pince ne l’aurait qu’avec une caméra, et l’erreur de cette caméra. Une de nos huit prédictions, écrites avant, est fausse : il ne centre pas sa prise aussi bien que prévu (6,2 mm d’écart en travers des mâchoires, pour 4 prédits ; les servos seuls : 11,2). Et il tient le cube huit à dix fois moins serré que les servos seuls (0,06 et 0,04 N·m, contre 0,46) : le cube ne glisse pas, mais aucune secousse n’a été essayée.',
+		],
+		films: [
+			{ src: 'prendre-meilleur', titre: 'Le meilleur des 30 essais, la référence exacte', texte: 'La meilleure graine, l’essai 10 : le cube levé de 11,0 cm au plus bas des 3 dernières secondes. L’anneau rouge pâle marque les 10 cm.' },
+			{ src: 'prendre-decale-meilleur', titre: 'Le meilleur des 30 essais, la référence décalée de 1,5 cm', texte: 'La même graine, l’essai 5 : le geste est dessiné pour un cube vu à 1,5 cm de sa vraie place ; le bras, qui voit le vrai cube, corrige, et le lève de 11,1 cm au plus bas des 3 dernières secondes.' },
+		],
+	},
+	{
+		n: 11,
+		nom: 'Trier des cubes de couleur dans trois bacs',
+		etat: 'appris le 5 décembre',
+		cls: 'ok',
+		cahier: 'R-310',
+		horsLigne: true,
+		regle: 'Réussi : le cube, rouge, vert ou bleu, posé au hasard devant le bras, finit dans le bac de sa couleur, relâché, immobile. Trois bacs à rebord : le rouge à gauche, le vert devant, le bleu à droite. Le geste est dessiné d’abord (prendre comme à l’exercice 5, porter au-dessus du bac de la couleur, lâcher au ras du bord) ; le bras apprend des corrections autour de lui.',
+		chiffres: [
+			['30 et 30 sur 30', 'cubes triés aux deux graines, la référence exacte'],
+			['30 et 30 sur 30', 'la référence dessinée pour un cube vu à 1,5 cm de sa place ; les servos seuls : 14'],
+			['30 et 30 sur 30', 'à 2 cm ; les servos seuls : 3'],
+			['0 sur 180', 'cubes dans un mauvais bac, aux trois bancs des deux graines'],
+		],
+		texte: [
+			'Rejoué par les servos seuls, le geste dessiné trie déjà les 30 cubes quand il vise juste ; dessiné pour un cube vu à 1,5 cm de sa place, il n’en trie plus que 14, et 3 à 2 cm : ses ratés laissent le cube sur la table, à la prise. Le bras a appris à corriger : 30 sur 30 aux deux décalages et aux deux graines, chaque cube posé à 0,20 cm du centre de son bac en médiane (à 1,5 cm), sans que le bras n’entre dans une paroi. Deux courses de 60 millions de pas, environ 12 minutes chacune. Une de nos huit prédictions est fausse : à 10 millions de pas, une graine n’en triait que 22 sur 30 (l’autre, 29) ; le tri s’apprend plus lentement que la prise.',
+			'Ce qu’il faut savoir pour le lire juste : le choix du bac est dans le geste dessiné, pas appris. La couleur donne le bac, et le geste va à ce bac ; le bras corrige autour, de quelques centimètres, et ne pourrait pas porter un cube à un autre bac. Quand on lui fait lire une autre couleur que la vraie, il trie encore 30 sur 30 : ses corrections ne dépendent pas de la couleur. Et, comme pour prendre, il voit la position exacte du cube, une mesure de simulation.',
+		],
+		films: [
+			{ src: 'trier-meilleur', titre: 'Le meilleur des 30 essais, la référence exacte', texte: 'La meilleure graine, l’essai 25 : le cube vert posé dans le bac vert, à 0,01 cm de son centre, relâché, immobile.' },
+			{ src: 'trier-decale-meilleur', titre: 'Le meilleur des 30 essais, la référence décalée de 1,5 cm', texte: 'La même graine, l’essai 1 : le geste est dessiné pour un cube vu à 1,5 cm de sa vraie place ; le bras, qui voit le vrai cube, corrige, et pose le cube vert à 0,02 cm du centre du bac vert.' },
+		],
+	},
+	{
 		n: 0,
 		nom: 'Un seul réseau pour les quatre',
 		etat: 'échec, deux fois',
@@ -162,17 +210,18 @@ const exercices = [
 
 <Base
 	title="Le bras — Navitek Robolabs"
-	description="Le bras de Navitek, simulé : le SO-ARM100 ouvert de LeRobot apprend, un exercice à la fois, à atteindre un point, suivre une cible, tenir sa pose malgré une poussée et tracer ; ce qu’il rate (un seul modèle pour les quatre), ses versions prévues, les films."
+	description="Le bras de Navitek, simulé : le SO-ARM100 ouvert de LeRobot apprend, un exercice à la fois, à atteindre un point, suivre une cible, tenir sa pose malgré une poussée, tracer, prendre un cube et le trier par couleur ; ce qu’il rate (un seul modèle pour les quatre premiers), ses versions prévues, les films."
 	current="bras"
 >
 	<header class="p-tete">
-		<p class="p-sur">Le bras · simulé seulement · 2 et 3 décembre 2026</p>
+		<p class="p-sur">Le bras · simulé seulement · 2, 3 et 5 décembre 2026</p>
 		<h1 class="p-titre">Le bras, un exercice à la fois</h1>
 		<p class="p-chapeau">
 			Après les jambes, un bras. Il n’existe <strong>qu’en simulation</strong>&nbsp;: rien n’est monté, rien n’est acheté. Le 2&nbsp;décembre,
 			en une centaine de minutes de carte graphique, il a appris à atteindre un point, à suivre une cible qui bouge et à tracer un
 			carré. Il n’a pas réussi à tenir sa pose quand on le pousse&nbsp;; le lendemain, en apprenant des corrections autour de sa
-			référence, il y est arrivé. Nous n’avons pas encore réussi à réunir ses gestes dans un seul modèle. Voici ce qu’il est, ce
+			référence, il y est arrivé. Le 5&nbsp;décembre, il a appris à prendre un cube et à le trier dans le bac de sa couleur, en voyant
+			la position exacte du cube. Nous n’avons pas encore réussi à réunir ses gestes dans un seul modèle. Voici ce qu’il est, ce
 			qu’il sait, ce qu’il rate.
 		</p>
 	</header>
@@ -180,7 +229,7 @@ const exercices = [
 	<div class="lh" role="region" aria-label="Lecture à voix haute">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
 		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
-		<span id="lh-temps">environ 7 min</span>
+		<span id="lh-temps">environ 9 min</span>
 		<audio id="lh-audio" src="/bras-lecture.mp3" preload="none"></audio>
 	</div>
 
@@ -250,12 +299,13 @@ const exercices = [
 	</section>
 
 	<section class="p-section">
-		<p class="p-code">Ce que B0 a appris les 2 et 3 décembre 2026</p>
-		<h2>Quatre exercices appris, dont un après deux échecs&nbsp;; un modèle compilé qui s’effondre</h2>
+		<p class="p-code">Ce que B0 a appris les 2, 3 et 5 décembre 2026</p>
+		<h2>Six exercices appris, dont un après deux échecs&nbsp;; un modèle compilé qui s’effondre</h2>
 		<p>
 			Chaque exercice est jugé sur 30 essais tirés au hasard, selon une règle écrite avant l’apprentissage&nbsp;; nos prédictions aussi
 			sont écrites avant, le verdict après. Les quatre premiers exercices sont ceux de la première famille du catalogue (atteindre et
-			suivre, sans objet à prendre). Voici ce qui s’est passé, échecs compris.
+			suivre, sans objet à prendre)&nbsp;; les deux suivants, appris le 5&nbsp;décembre, prennent un cube et le trient par couleur (les familles 2
+			et 3). Voici ce qui s’est passé, échecs compris.
 		</p>
 		<div class="br-exercices">
 			{
@@ -301,7 +351,7 @@ const exercices = [
 							</div>
 						)}
 						<p class="p-ref">
-							{e.suite ? 'les cahiers : ' : 'le cahier : '}<a href={RECHERCHE + e.cahier}>{e.cahier}</a>{e.suite && ` ; ${e.suite} (pas encore en ligne)`}
+							{e.suite ? 'les cahiers : ' : 'le cahier : '}{e.horsLigne ? `${e.cahier} (pas encore en ligne)` : <a href={RECHERCHE + e.cahier}>{e.cahier}</a>}{e.suite && ` ; ${e.suite} (pas encore en ligne)`}
 						</p>
 					</article>
 				))
@@ -309,10 +359,13 @@ const exercices = [
 		</div>
 		<p class="p-note">
 			Les huit apprentissages du 2&nbsp;décembre, de 40 à 100 millions de pas chacun, ont pris 104&nbsp;minutes d’une carte graphique de bureau (une
-			RTX&nbsp;3060&nbsp;Ti), de 5,6 à 19,5 minutes chacun&nbsp;; les deux du 3&nbsp;décembre, environ 7&nbsp;minutes chacun. Les films sont rendus au
+			RTX&nbsp;3060&nbsp;Ti), de 5,6 à 19,5 minutes chacun&nbsp;; les deux du 3&nbsp;décembre, environ 7&nbsp;minutes chacun&nbsp;; les quatre du 5&nbsp;décembre,
+			5,8&nbsp;minutes chacun pour prendre et 11,7 pour trier. Les films sont rendus au
 			studio à partir des positions enregistrées en simulation&nbsp;; ceux d’«&nbsp;atteindre&nbsp;» et de «&nbsp;suivre&nbsp;» montrent le meilleur
 			des 30 essais du banc, et leur légende dit aussi le pire&nbsp;; ceux de «&nbsp;tenir&nbsp;», l’essai où la poussée écarte le plus la pince,
-			le bras appris puis les servos seuls sous la même poussée.
+			le bras appris puis les servos seuls sous la même poussée&nbsp;; ceux de «&nbsp;prendre&nbsp;» et de «&nbsp;trier&nbsp;», le meilleur essai du banc et
+			celui du banc décalé de 1,5&nbsp;cm, chez la meilleure graine (la règle d’égalité de leurs cahiers&nbsp;: les deux graines y réussissent
+			autant).
 		</p>
 	</section>
 
@@ -320,9 +373,9 @@ const exercices = [
 		<p class="p-code">La suite</p>
 		<h2>Ce qui vient</h2>
 		<ol class="p-etapes">
-			<li><strong>Les corrections autour de la référence, partout où le bras doit tenir.</strong> La façon qui a appris «&nbsp;tenir&nbsp;» le 3&nbsp;décembre servira aux exercices où le bras tient un objet.</li>
+			<li><strong>Les corrections autour de la référence, partout où le bras doit tenir.</strong> La façon qui a appris «&nbsp;tenir&nbsp;» le 3&nbsp;décembre a appris à prendre et à trier le 5&nbsp;; elle servira aux autres exercices où le bras tient un objet.</li>
 			<li><strong>Le bras compilé, refait par distillation.</strong> Un seul réseau qui imite les spécialistes, puis un court apprentissage par renforcement.</li>
-			<li><strong>Prendre et poser.</strong> La deuxième famille du catalogue&nbsp;: un cube, un cylindre, une sphère, un objet plat, poser avec précision. C’est là que les mains B0.1 à B0.3 se départageront.</li>
+			<li><strong>La suite de prendre et poser.</strong> Un cylindre, une sphère, un objet plat, poser avec précision&nbsp;: c’est là que les mains B0.1 à B0.3 se départageront. Puis le bras sur des roues.</li>
 		</ol>
 		<p>
 			Les dix-neuf exercices du catalogue, en cinq familles, du plus simple au plus dur, avec la référence à dessiner et la réussite

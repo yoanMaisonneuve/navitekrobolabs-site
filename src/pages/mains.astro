@@ -23,7 +23,8 @@ const fr = (s: string) =>
 type Main = (typeof donnees.mains)[number];
 const familles = donnees.familles.map((f) => ({ ...f, mains: donnees.mains.filter((m: Main) => m.famille === f.id) }));
 const coupDOeil = [...donnees.mains];
-// le cahier d'exercices : les numéros suivent d'une famille à l'autre (1 à 18), comme dans navitek-recherche/CATALOGUE-MAIN.md
+// le cahier d'exercices : les numéros suivent d'une famille à l'autre (1 à 19), comme dans navitek-recherche/CATALOGUE-MAIN.md
+// (5.12.2026 : la famille 6, se porter soi-même ; la fiche de la main qui marche, R-306 : donnees.marche)
 let n0 = 0;
 const exos = donnees.exercices.map((f) => {
 	const debut = n0 + 1;
@@ -38,14 +39,15 @@ const exos = donnees.exercices.map((f) => {
 	current="mains"
 >
 	<header class="p-tete">
-		<p class="p-sur">Les mains · veille et plan · 3 décembre 2026</p>
+		<p class="p-sur">Les mains · veille et plan · 3 et 5 décembre 2026</p>
 		<h1 class="p-titre">Vingt mains qu’on peut construire, et celle qu’il faut à N0.8</h1>
 		<p class="p-chapeau">
 			Nos robots n’ont pas encore de mains. Au bout du bras, N0.8 porte un bloc imprimé de 7&nbsp;grammes, sans doigts&nbsp;; le bras B0,
 			en simulation, une pince à deux doigts. Avant de dessiner les nôtres, nous avons vérifié à leur source vingt mains robotiques
 			ouvertes qu’on peut construire soi-même, de 12&nbsp;$ à plus de 2&nbsp;000&nbsp;$&nbsp;: leurs articulations, leurs moteurs, leur coût,
 			leur licence. Puis nous avons calculé, sur le modèle de N0.8, ce que ses mains peuvent peser et ce qu’elles doivent être, mis nos
-			premières mains au studio de la simulation, et écrit le cahier de leurs exercices.
+			premières mains au studio de la simulation, et écrit le cahier de leurs exercices. Le 5&nbsp;décembre, la LEAP Hand, libre et la
+			paume vers le bas, a appris en simulation à avancer sur ses bouts de doigts, à petits pas qui glissent encore.
 		</p>
 	</header>
 
@@ -267,12 +269,53 @@ const exos = donnees.exercices.map((f) => {
 		</div>
 	</section>
 
+	<section class="p-section" id="marche">
+		<p class="p-code">{donnees.marche.sur_fr}</p>
+		<h2>{fr(donnees.marche.h2_fr)}</h2>
+		<article class="p-carte mn-carte mn-ma">
+			<p class="mn-ma-tete">
+				<span class="mn-ma-nom">{donnees.marche.nom_fr}</span>
+				<span class={`puce ${donnees.marche.cls}`}>{donnees.marche.etat_fr}</span>
+			</p>
+			<h3 class="mn-titre">{fr(donnees.marche.titre_fr)}</h3>
+			<p class="mn-ma-regle">{fr(donnees.marche.regle_fr)}</p>
+			<div class="mn-ma-chiffres">
+				{donnees.marche.chiffres.map((c) => (
+					<div>
+						<strong>{fr(c.a_fr)}</strong>
+						<span>{fr(c.b_fr)}</span>
+					</div>
+				))}
+			</div>
+			{donnees.marche.texte_fr.map((t) => (
+				<p>{fr(t)}</p>
+			))}
+			<figure class="p-film">
+				<video
+					src={`/mains/${donnees.marche.film}.mp4`}
+					poster={`/mains/${donnees.marche.film}.jpg`}
+					controls
+					playsinline
+					muted
+					loop
+					preload="none"
+					aria-label={`${donnees.marche.film_titre_fr} : ${donnees.marche.alt_fr}`}
+				/>
+				<figcaption>
+					<b>{donnees.marche.film_titre_fr}</b>
+					<span>{fr(donnees.marche.film_texte_fr)}</span>
+				</figcaption>
+			</figure>
+			<p class="p-ref">le cahier&nbsp;: {donnees.marche.cahier} (pas encore en ligne)</p>
+		</article>
+	</section>
+
 	<section class="p-section" id="exercices">
 		<p class="p-code">Le cahier d’exercices de la main</p>
-		<h2>Dix-huit exercices, en cinq familles</h2>
+		<h2>Dix-neuf exercices, en six familles</h2>
 		<p>
 			La méthode du robot et du bras&nbsp;: pour chaque exercice, le geste de référence dessiné d’abord, l’apprentissage ensuite, puis tout
-			compilé dans un seul modèle. Chaque exercice est jugé sur 30 essais tirés au hasard, selon une règle écrite avant. Le premier est appris (son film est plus haut, avec la LEAP Hand) ; les autres ne le sont pas encore.
+			compilé dans un seul modèle. Chaque exercice est jugé sur 30 essais tirés au hasard, selon une règle écrite avant. Le premier est appris (son film est plus haut, avec la LEAP Hand)&nbsp;; le deuxième est réussi, mais la politique du premier le réussissait déjà&nbsp;; le dix-neuvième, marcher sur ses doigts, est appris au banc, avec ses réserves (sa fiche est plus haut)&nbsp;; les autres ne le sont pas encore.
 		</p>
 		<div class="mn-ex">
 			{
@@ -303,7 +346,8 @@ const exos = donnees.exercices.map((f) => {
 				simulation, puis imprimée. Rien n’est encore dessiné.
 			</li>
 			<li>
-				<strong>Les premiers exercices, chaque jour.</strong> Ouvrir, fermer, les poses, sur la LEAP Hand et l’Aero Hand Open, en rotation
+				<strong>Les exercices suivants, chaque jour.</strong> L’opposition (le pouce touche chaque doigt), sur la LEAP Hand puis l’Aero Hand
+				Open&nbsp;; la main qui marche, aux limites de couple des vrais moteurs et sur des appuis qui tiennent leur place&nbsp;; en rotation
 				avec le robot et le bras&nbsp;: les cartes graphiques servent les trois, tous les jours.
 			</li>
 			<li>
@@ -402,6 +446,54 @@ const exos = donnees.exercices.map((f) => {
 	.mn-carte {
 		gap: 0.6rem;
 		min-width: 0;
+	}
+	/* la fiche de la main qui marche (5.12.2026) : la forme des fiches d'exercice de la page du bras */
+	.mn-ma {
+		gap: 0.7rem;
+		margin-top: 1.2rem;
+	}
+	.mn-ma-tete {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3rem 0.7rem;
+	}
+	.mn-ma-nom {
+		font: 700 1.3rem var(--serif);
+		color: var(--c-accent);
+	}
+	.mn-ma-tete .puce {
+		font-size: 0.72rem;
+	}
+	.mn-ma-regle {
+		font-size: 0.93rem;
+		color: var(--c-muted);
+	}
+	.mn-ma-chiffres {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(8.2rem, 1fr));
+		gap: 0.7rem 1rem;
+		margin: 0.2rem 0;
+	}
+	.mn-ma-chiffres div {
+		border-top: 2px solid var(--c-accent-bright);
+		padding-top: 0.45rem;
+		min-width: 0;
+	}
+	.mn-ma-chiffres strong {
+		display: block;
+		font-family: var(--serif);
+		font-size: 1.3rem;
+		font-weight: 600;
+		line-height: 1.15;
+		font-variant-numeric: tabular-nums;
+	}
+	.mn-ma-chiffres span {
+		display: block;
+		font-size: 0.82rem;
+		line-height: 1.4;
+		color: var(--c-muted);
+		margin-top: 0.2rem;
 	}
 	.mn-carte p {
 		margin: 0;

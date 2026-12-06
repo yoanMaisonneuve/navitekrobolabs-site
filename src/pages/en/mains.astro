@@ -17,7 +17,8 @@ const en = (s: string) =>
 
 type Main = (typeof donnees.mains)[number];
 const familles = donnees.familles.map((f) => ({ ...f, mains: donnees.mains.filter((m: Main) => m.famille === f.id) }));
-// the exercise book: numbers run on from one family to the next (1 to 18), as in navitek-recherche/CATALOGUE-MAIN.md
+// the exercise book: numbers run on from one family to the next (1 to 19), as in navitek-recherche/CATALOGUE-MAIN.md
+// (December 5, 2026: family 6, carrying itself; the walking hand's card, R-306: donnees.marche)
 let n0 = 0;
 const exos = donnees.exercices.map((f) => {
 	const debut = n0 + 1;
@@ -33,13 +34,15 @@ const exos = donnees.exercices.map((f) => {
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">The hands · survey and plan · December 3, 2026</p>
+		<p class="p-sur">The hands · survey and plan · December 3 and 5, 2026</p>
 		<h1 class="p-titre">Twenty hands you can build, and the one N0.8 needs</h1>
 		<p class="p-chapeau">
 			Our robots have no hands yet. At the end of its arm, N0.8 carries a printed block of 7&nbsp;grams, with no fingers; the B0 arm, in
 			simulation, a two-finger gripper. Before drawing our own, we checked twenty open robotic hands you can build yourself, from $12 to
 			over $2,000, at their source: their joints, their motors, their cost, their licence. Then we computed, on N0.8’s model, what its
-			hands may weigh and what they must be, put our first hands in the simulation studio, and wrote the book of their exercises.
+			hands may weigh and what they must be, put our first hands in the simulation studio, and wrote the book of their exercises. On
+			December&nbsp;5, the LEAP Hand, free and palm down, learned in simulation to move forward on its fingertips, in small steps that still
+			slide.
 		</p>
 	</header>
 
@@ -260,12 +263,53 @@ const exos = donnees.exercices.map((f) => {
 		</div>
 	</section>
 
+	<section class="p-section" id="marche">
+		<p class="p-code">{donnees.marche.sur_en}</p>
+		<h2>{en(donnees.marche.h2_en)}</h2>
+		<article class="p-carte mn-carte mn-ma">
+			<p class="mn-ma-tete">
+				<span class="mn-ma-nom">{donnees.marche.nom_en}</span>
+				<span class={`puce ${donnees.marche.cls}`}>{donnees.marche.etat_en}</span>
+			</p>
+			<h3 class="mn-titre">{en(donnees.marche.titre_en)}</h3>
+			<p class="mn-ma-regle">{en(donnees.marche.regle_en)}</p>
+			<div class="mn-ma-chiffres">
+				{donnees.marche.chiffres.map((c) => (
+					<div>
+						<strong>{en(c.a_en)}</strong>
+						<span>{en(c.b_en)}</span>
+					</div>
+				))}
+			</div>
+			{donnees.marche.texte_en.map((t) => (
+				<p>{en(t)}</p>
+			))}
+			<figure class="p-film">
+				<video
+					src={`/mains/${donnees.marche.film}.mp4`}
+					poster={`/mains/${donnees.marche.film}.jpg`}
+					controls
+					playsinline
+					muted
+					loop
+					preload="none"
+					aria-label={`${donnees.marche.film_titre_en}: ${donnees.marche.alt_en}`}
+				/>
+				<figcaption>
+					<b>{donnees.marche.film_titre_en}</b>
+					<span>{en(donnees.marche.film_texte_en)}</span>
+				</figcaption>
+			</figure>
+			<p class="p-ref">the notebook (in French): {donnees.marche.cahier} (not online yet)</p>
+		</article>
+	</section>
+
 	<section class="p-section" id="exercices">
 		<p class="p-code">The hand’s exercise book</p>
-		<h2>Eighteen exercises, in five families</h2>
+		<h2>Nineteen exercises, in six families</h2>
 		<p>
 			The method of the robot and the arm: for each exercise, the reference movement drawn first, learning next, then everything compiled
-			into a single model. Each exercise is judged on 30 random trials, by a rule written beforehand. The first one is learned (its film is above, with the LEAP Hand); the others are not yet.
+			into a single model. Each exercise is judged on 30 random trials, by a rule written beforehand. The first one is learned (its film is above, with the LEAP Hand); the second is achieved, but the first one’s policy already achieved it; the nineteenth, walking on its fingers, is learned at the bench, with its caveats (its card is above); the others are not yet.
 		</p>
 		<div class="mn-ex">
 			{
@@ -297,8 +341,9 @@ const exos = donnees.exercices.map((f) => {
 				Nothing is drawn yet.
 			</li>
 			<li>
-				<strong>The first exercises, every day.</strong> Opening, closing, poses, on the LEAP Hand and the Aero Hand Open, in rotation with
-				the robot and the arm: the graphics cards serve all three, every day.
+				<strong>The next exercises, every day.</strong> Opposition (the thumb touches each finger), on the LEAP Hand then the Aero Hand
+				Open; the walking hand, within the real motors’ torque limits and on footholds that hold their place; in rotation with the robot
+				and the arm: the graphics cards serve all three, every day.
 			</li>
 			<li>
 				<strong>This list, kept up to date.</strong> Each open hand we find, checked at its source before it is added.
@@ -396,6 +441,54 @@ const exos = donnees.exercices.map((f) => {
 	.mn-carte {
 		gap: 0.6rem;
 		min-width: 0;
+	}
+	/* the walking hand's card (December 5, 2026): the shape of the exercise cards of the arm page */
+	.mn-ma {
+		gap: 0.7rem;
+		margin-top: 1.2rem;
+	}
+	.mn-ma-tete {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3rem 0.7rem;
+	}
+	.mn-ma-nom {
+		font: 700 1.3rem var(--serif);
+		color: var(--c-accent);
+	}
+	.mn-ma-tete .puce {
+		font-size: 0.72rem;
+	}
+	.mn-ma-regle {
+		font-size: 0.93rem;
+		color: var(--c-muted);
+	}
+	.mn-ma-chiffres {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(8.2rem, 1fr));
+		gap: 0.7rem 1rem;
+		margin: 0.2rem 0;
+	}
+	.mn-ma-chiffres div {
+		border-top: 2px solid var(--c-accent-bright);
+		padding-top: 0.45rem;
+		min-width: 0;
+	}
+	.mn-ma-chiffres strong {
+		display: block;
+		font-family: var(--serif);
+		font-size: 1.3rem;
+		font-weight: 600;
+		line-height: 1.15;
+		font-variant-numeric: tabular-nums;
+	}
+	.mn-ma-chiffres span {
+		display: block;
+		font-size: 0.82rem;
+		line-height: 1.4;
+		color: var(--c-muted);
+		margin-top: 0.2rem;
 	}
 	.mn-carte p {
 		margin: 0;
