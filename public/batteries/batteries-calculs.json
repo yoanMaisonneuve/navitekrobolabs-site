@@ -1,0 +1,737 @@
+{
+ "date": "2026-12-07",
+ "hypotheses": {
+  "k_u": 0.9,
+  "eta": 0.9,
+  "f_bas": 0.3,
+  "f_milieu": 0.5,
+  "f_haut": 0.7,
+  "kt_sg90_Nm_par_A": 0.277,
+  "tolerance_V": 0.1,
+  "chute_V": 0.5
+ },
+ "cellules": [
+  {
+   "nom": "LiPo, pack de modélisme 2S 1 300 mAh 45C (Gens Ace)",
+   "chimie": "LiPo",
+   "cellules": 2,
+   "v_nom": 3.7,
+   "v_pleine": 4.2,
+   "v_vide": 3.0,
+   "q_Ah": 1.3,
+   "masse_g": 90.0,
+   "i_max_A": 58.5,
+   "cycles": null,
+   "source": "prix-gensace-2s1300",
+   "note": "un pack : la masse compte le fil, la prise et l'emballage",
+   "e_Wh": 9.62,
+   "wh_kg": 106.9,
+   "p_max_W": 432.9,
+   "w_kg": 4810.0,
+   "taux_C": 45.0
+  },
+  {
+   "nom": "Li-ion 18650, Samsung INR18650-25R",
+   "chimie": "Li-ion (NCA)",
+   "cellules": 1,
+   "v_nom": 3.6,
+   "v_pleine": 4.2,
+   "v_vide": 3.0,
+   "q_Ah": 2.5,
+   "masse_g": 45.0,
+   "i_max_A": 20.0,
+   "cycles": null,
+   "source": "samsung-25r",
+   "note": "la masse : le maximum de la fiche (43,5 g mesurés) ; fin de décharge de la fiche : 2,5 V",
+   "e_Wh": 9.0,
+   "wh_kg": 200.0,
+   "p_max_W": 72.0,
+   "w_kg": 1600.0,
+   "taux_C": 8.0
+  },
+  {
+   "nom": "Li-ion 21700, Molicel INR-21700-P45B",
+   "chimie": "Li-ion",
+   "cellules": 1,
+   "v_nom": 3.6,
+   "v_pleine": 4.2,
+   "v_vide": 3.0,
+   "q_Ah": 4.5,
+   "masse_g": 70.0,
+   "i_max_A": 45.0,
+   "cycles": "au moins 80 % de la capacité mesurée à 4,5 A (4,20 Ah) après 500 cycles à 4,5 A",
+   "source": "molicel-p45b",
+   "note": "la masse : le maximum de la fiche ; fin de décharge de la fiche : 2,5 V",
+   "e_Wh": 16.2,
+   "wh_kg": 231.4,
+   "p_max_W": 162.0,
+   "w_kg": 2314.0,
+   "taux_C": 10.0
+  },
+  {
+   "nom": "LiFePO4 26650, Lithium Werks ANR26650M1B",
+   "chimie": "LiFePO4",
+   "cellules": 1,
+   "v_nom": 3.3,
+   "v_pleine": 3.6,
+   "v_vide": 2.5,
+   "q_Ah": 2.6,
+   "masse_g": 76.0,
+   "i_max_A": 52.0,
+   "cycles": "plus de 4 000 cycles à 1C, vidée à 100 %",
+   "source": "lithiumwerks-26650",
+   "note": "8,58 Wh publiés ; 2 V : sa tension minimale",
+   "e_Wh": 8.58,
+   "wh_kg": 112.9,
+   "p_max_W": 171.6,
+   "w_kg": 2258.0,
+   "taux_C": 20.0
+  },
+  {
+   "nom": "NiMH AA, Panasonic eneloop BK-3MCC",
+   "chimie": "NiMH",
+   "cellules": 1,
+   "v_nom": 1.2,
+   "v_pleine": 1.375,
+   "v_vide": 1.0,
+   "q_Ah": 2.0,
+   "masse_g": 27.0,
+   "i_max_A": null,
+   "cycles": null,
+   "source": "eneloop-bk3mcc",
+   "note": "1,375 V chargée : nos fichiers (4 piles à 5,5 V, choix-moteurs.json) ; aucun courant maximal publié",
+   "e_Wh": 2.4,
+   "wh_kg": 88.9,
+   "p_max_W": null,
+   "w_kg": null,
+   "taux_C": null
+  }
+ ],
+ "solide": {
+  "nom": "électrolyte solide, échantillon QuantumScape QSE-5 (non vendu)",
+  "wh_kg": 301,
+  "wh_l": 844,
+  "e_Wh": 21.6,
+  "source": "quantumscape-qse5",
+  "note": "mesuré sur un échantillon de 2024, à C/5 et 25 °C"
+ },
+ "moteurs": {
+  "SG90": {
+   "nom": "TowerPro SG90",
+   "v_min": 4.8,
+   "v_max": 6.0,
+   "v_service": 5.0,
+   "i_repos": 0.01,
+   "i_marche": "0,10 à 0,25",
+   "i_bloque": 0.65,
+   "i_bloque_texte": "0,36 mesuré ; « jusqu'à environ 0,65 »",
+   "sources": [
+    "towerpro-sg90",
+    "protosupplies-sg90",
+    "pcboard-sg90"
+   ],
+   "note": "TowerPro : 4,8 V seulement, aucun courant ; un revendeur : 4,8 à 6 V ; les courants : deux revendeurs, à 5 V"
+  },
+  "MG92B": {
+   "nom": "TowerPro MG92B",
+   "v_min": 5.0,
+   "v_max": 6.6,
+   "v_service": 6.0,
+   "i_repos": null,
+   "i_marche": null,
+   "i_bloque": null,
+   "couple_bloque_Nm": 0.343,
+   "sources": [
+    "towerpro-mg92b",
+    "adafruit-mg92b"
+   ],
+   "note": "aucun courant publié ; pour le pire cas, notre hypothèse : I = couple / 0,277 N·m/A (le SG90 de notre modèle)"
+  },
+  "DS3240": {
+   "nom": "DSServo DS3240",
+   "v_min": 4.8,
+   "v_max": 6.8,
+   "v_service": 6.8,
+   "i_repos": 0.005,
+   "i_marche": null,
+   "i_bloque": 3.9,
+   "couple_bloque_Nm": 4.4129925,
+   "sources": [
+    "evelta-ds3240"
+   ],
+   "note": "un revendeur (Evelta) ; 5 mA à l'arrêt et 3,9 A bloqué, à 6,8 V"
+  },
+  "KST": {
+   "nom": "KST A15-1810",
+   "v_min": 6.0,
+   "v_max": 8.4,
+   "v_service": 8.4,
+   "i_repos": null,
+   "i_marche": null,
+   "i_bloque": null,
+   "couple_bloque_Nm": 1.96133,
+   "sources": [
+    "kst-a15-1810"
+   ],
+   "note": "aucun courant publié ; pour le pire cas, notre hypothèse : la même constante de couple que le DS3240"
+  },
+  "STS3215": {
+   "nom": "Feetech STS3215 (version 7,4 V)",
+   "v_min": 4.0,
+   "v_max": 7.4,
+   "v_service": 7.4,
+   "i_repos": 0.006,
+   "i_marche": "0,15 à vide ; 0,65 à son couple nominal",
+   "i_vide": 0.15,
+   "i_nominal": 0.65,
+   "i_bloque": 2.5,
+   "sources": [
+    "feetech-sts3215"
+   ],
+   "note": "la fiche du fabricant, à 7,4 V (2 A bloqué à 6 V)"
+  },
+  "Pololu4753": {
+   "nom": "Pololu #4753 (50:1, 12 V)",
+   "v_min": null,
+   "v_max": null,
+   "v_service": 12.0,
+   "i_repos": null,
+   "i_vide": 0.2,
+   "i_marche": "0,2 à vide ; 0,66 au rendement maximal",
+   "i_bloque": 5.5,
+   "couple_bloque_Nm": 2.0593965,
+   "sources": [
+    "pololu-4753"
+   ],
+   "note": "le fabricant, à 12 V (le blocage est extrapolé par Pololu)"
+  },
+  "XC330": {
+   "nom": "Dynamixel XC330-M288-T",
+   "v_min": 3.7,
+   "v_max": 6.0,
+   "v_service": 5.0,
+   "i_repos": 0.017,
+   "i_marche": null,
+   "i_bloque": 1.8,
+   "kt_Nm_par_A": 0.517,
+   "sources": [
+    "robotis-xc330"
+   ],
+   "note": "le fabricant, à 5 V (2,15 A à 6 V)"
+  },
+  "XL330": {
+   "nom": "Dynamixel XL330-M288-T",
+   "v_min": 3.7,
+   "v_max": 6.0,
+   "v_service": 5.0,
+   "i_repos": 0.017,
+   "i_marche": null,
+   "i_bloque": 1.47,
+   "sources": [
+    "robotis-xl330"
+   ],
+   "note": "le fabricant, à 5 V (1,74 A à 6 V)"
+  }
+ },
+ "branchement_direct": [
+  {
+   "moteur": "TowerPro SG90",
+   "plage_V": "4.8 à 6.0",
+   "options": {
+    "LiPo": null,
+    "Li-ion (NCA)": null,
+    "Li-ion": null,
+    "LiFePO4": null,
+    "NiMH": {
+     "n_s": 4,
+     "v_pleine": 5.5,
+     "v_nom": 4.8,
+     "v_vide": 4.0
+    }
+   }
+  },
+  {
+   "moteur": "TowerPro MG92B",
+   "plage_V": "5.0 à 6.6",
+   "options": {
+    "LiPo": null,
+    "Li-ion (NCA)": null,
+    "Li-ion": null,
+    "LiFePO4": null,
+    "NiMH": null
+   }
+  },
+  {
+   "moteur": "DSServo DS3240",
+   "plage_V": "4.8 à 6.8",
+   "options": {
+    "LiPo": null,
+    "Li-ion (NCA)": null,
+    "Li-ion": null,
+    "LiFePO4": null,
+    "NiMH": {
+     "n_s": 4,
+     "v_pleine": 5.5,
+     "v_nom": 4.8,
+     "v_vide": 4.0
+    }
+   }
+  },
+  {
+   "moteur": "KST A15-1810",
+   "plage_V": "6.0 à 8.4",
+   "options": {
+    "LiPo": {
+     "n_s": 2,
+     "v_pleine": 8.4,
+     "v_nom": 7.4,
+     "v_vide": 6.0
+    },
+    "Li-ion (NCA)": {
+     "n_s": 2,
+     "v_pleine": 8.4,
+     "v_nom": 7.2,
+     "v_vide": 6.0
+    },
+    "Li-ion": {
+     "n_s": 2,
+     "v_pleine": 8.4,
+     "v_nom": 7.2,
+     "v_vide": 6.0
+    },
+    "LiFePO4": {
+     "n_s": 2,
+     "v_pleine": 7.2,
+     "v_nom": 6.6,
+     "v_vide": 5.0
+    },
+    "NiMH": {
+     "n_s": 5,
+     "v_pleine": 6.88,
+     "v_nom": 6.0,
+     "v_vide": 5.0
+    }
+   }
+  },
+  {
+   "moteur": "Feetech STS3215 (version 7,4 V)",
+   "plage_V": "4.0 à 7.4",
+   "options": {
+    "LiPo": null,
+    "Li-ion (NCA)": null,
+    "Li-ion": null,
+    "LiFePO4": {
+     "n_s": 2,
+     "v_pleine": 7.2,
+     "v_nom": 6.6,
+     "v_vide": 5.0
+    },
+    "NiMH": {
+     "n_s": 4,
+     "v_pleine": 5.5,
+     "v_nom": 4.8,
+     "v_vide": 4.0
+    }
+   }
+  },
+  {
+   "moteur": "Dynamixel XC330-M288-T",
+   "plage_V": "3.7 à 6.0",
+   "options": {
+    "LiPo": {
+     "n_s": 1,
+     "v_pleine": 4.2,
+     "v_nom": 3.7,
+     "v_vide": 3.0
+    },
+    "Li-ion (NCA)": {
+     "n_s": 1,
+     "v_pleine": 4.2,
+     "v_nom": 3.6,
+     "v_vide": 3.0
+    },
+    "Li-ion": {
+     "n_s": 1,
+     "v_pleine": 4.2,
+     "v_nom": 3.6,
+     "v_vide": 3.0
+    },
+    "LiFePO4": null,
+    "NiMH": {
+     "n_s": 3,
+     "v_pleine": 4.12,
+     "v_nom": 3.6,
+     "v_vide": 3.0
+    }
+   }
+  },
+  {
+   "moteur": "Dynamixel XL330-M288-T",
+   "plage_V": "3.7 à 6.0",
+   "options": {
+    "LiPo": {
+     "n_s": 1,
+     "v_pleine": 4.2,
+     "v_nom": 3.7,
+     "v_vide": 3.0
+    },
+    "Li-ion (NCA)": {
+     "n_s": 1,
+     "v_pleine": 4.2,
+     "v_nom": 3.6,
+     "v_vide": 3.0
+    },
+    "Li-ion": {
+     "n_s": 1,
+     "v_pleine": 4.2,
+     "v_nom": 3.6,
+     "v_vide": 3.0
+    },
+    "LiFePO4": null,
+    "NiMH": {
+     "n_s": 3,
+     "v_pleine": 4.12,
+     "v_nom": 3.6,
+     "v_vide": 3.0
+    }
+   }
+  }
+ ],
+ "puissance": {
+  "N0.8": {
+   "banc": {
+    "course": "N0.8-R304-R-150333",
+    "banc": "banc-course-80-110",
+    "commande_cm_s": 90,
+    "vitesse_cm_s": 75.29,
+    "watts_meca": 7.431,
+    "watts_joule": 43.568
+   },
+   "P_W": 51.0,
+   "part_chaleur": 0.854,
+   "W_par_kg": 76.7,
+   "mg92b_bloque_A_hypothese": 1.24,
+   "pic_moteurs_W": 72.0
+  },
+  "N0.1 (29.11)": {
+   "banc": {
+    "course": "N0.1-R263-T-MK2J3-150261",
+    "cahier": "R-263",
+    "vitesse_cm_s": 65.08,
+    "watts_meca": 3.087,
+    "watts_joule": 17.844,
+    "note": "la course de la page /moteurs, le 29.11 ; le record de N0.1 est monté le soir même à 65,35 cm/s (R-267)"
+   },
+   "P_W": 20.93
+  },
+  "grand robot": {
+   "jambes_W": {
+    "f_bas": 72.4,
+    "f_milieu": 120.6,
+    "f_haut": 168.9
+   },
+   "b0_replie_W": 6.66,
+   "P_W": {
+    "f_bas": 79.0,
+    "f_milieu": 127.3,
+    "f_haut": 175.6
+   },
+   "kst_bloque_A_hypothese": 1.73,
+   "pic_moteurs_W": 352.0,
+   "pic_ds3240_A": 31.2
+  },
+  "base": {
+   "i_roue_A": 0.818,
+   "roues_W": 19.6,
+   "b0_W": [
+    6.66,
+    28.9
+   ],
+   "rpi5_W_au_plus": 27.0,
+   "P_W": [
+    11.5,
+    75.5
+   ],
+   "pic_W": 270.0
+  },
+  "main LEAP": {
+   "i_95_A": 0.466,
+   "P_W_95e_centile": 37.3,
+   "P_W_tous_bloques": 144.0,
+   "pic_A": 28.8,
+   "repos_A": 0.27
+  }
+ },
+ "dimensionnement": [
+  {
+   "robot": "N0.8 (36,8 cm)",
+   "P_W": 51.0,
+   "pack": {
+    "chimie": "Li-ion (NCA)",
+    "cellule": "Li-ion 18650, Samsung INR18650-25R",
+    "n_s": 3,
+    "n_p": 1,
+    "v_nom": 10.8,
+    "v_pleine": 12.6,
+    "v_vide": 9.0,
+    "q_Ah": 2.5,
+    "e_Wh": 27.0,
+    "masse_cellules_g": 135.0,
+    "i_max_A": 20.0,
+    "source": "samsung-25r"
+   },
+   "t_min": 26.0,
+   "i_moy_A": 5.2,
+   "C_moy": 2.1,
+   "pic_moteurs_W": 72.0,
+   "i_pic_A": 8.9,
+   "C_pic": 3.6,
+   "pic_tenu": true,
+   "moins_de_100_Wh": true,
+   "note": "la puissance : le banc de son record (simulation), ses servos seulement ; 3 cellules (vides : 9,0 V) pour tenir le rail de 6 V (MG92B : 6,0 V + 0,5 V de chute ; le Pololu lu demande 6,5 V à l'entrée) ; 2 régulateurs : 6 V (MG92B), 5 V (SG90)"
+  },
+  {
+   "robot": "N0.8, pour comparer, avec la LiPo 2S de 1 300 mAh lue (vide à 6,0 V : trop bas pour le rail de 6 V)",
+   "P_W": 51.0,
+   "pack": {
+    "chimie": "LiPo",
+    "cellule": "LiPo, pack de modélisme 2S 1 300 mAh 45C (Gens Ace)",
+    "n_s": 2,
+    "n_p": 1,
+    "v_nom": 7.4,
+    "v_pleine": 8.4,
+    "v_vide": 6.0,
+    "q_Ah": 1.3,
+    "e_Wh": 9.6,
+    "masse_cellules_g": 90.0,
+    "i_max_A": 58.5,
+    "source": "prix-gensace-2s1300"
+   },
+   "t_min": 9.0,
+   "i_moy_A": 7.7,
+   "C_moy": 5.9,
+   "pic_moteurs_W": 72.0,
+   "i_pic_A": 13.3,
+   "C_pic": 10.3,
+   "pic_tenu": true,
+   "moins_de_100_Wh": true,
+   "note": "le pack de modélisme lu (2 cellules) : son énergie seulement, il ne tiendrait pas le rail de 6 V vide"
+  },
+  {
+   "robot": "Le grand robot de 80 cm (avec B0)",
+   "P_W": 127.3,
+   "pack": {
+    "chimie": "Li-ion",
+    "cellule": "Li-ion 21700, Molicel INR-21700-P45B",
+    "n_s": 4,
+    "n_p": 1,
+    "v_nom": 14.4,
+    "v_pleine": 16.8,
+    "v_vide": 12.0,
+    "q_Ah": 4.5,
+    "e_Wh": 64.8,
+    "masse_cellules_g": 280.0,
+    "i_max_A": 45.0,
+    "source": "molicel-p45b"
+   },
+   "t_min": 25.0,
+   "i_moy_A": 9.8,
+   "C_moy": 2.2,
+   "pic_moteurs_W": 352.0,
+   "i_pic_A": 32.6,
+   "C_pic": 7.2,
+   "pic_tenu": true,
+   "moins_de_100_Wh": true,
+   "note": "la puissance : estimée depuis les fiches (non mesurée)",
+   "t_min_fourchette": [
+    18.0,
+    40.0
+   ],
+   "P_fourchette_W": [
+    79.0,
+    175.6
+   ]
+  },
+  {
+   "robot": "Le grand robot, deux cellules en parallèle",
+   "P_W": 127.3,
+   "pack": {
+    "chimie": "Li-ion",
+    "cellule": "Li-ion 21700, Molicel INR-21700-P45B",
+    "n_s": 4,
+    "n_p": 2,
+    "v_nom": 14.4,
+    "v_pleine": 16.8,
+    "v_vide": 12.0,
+    "q_Ah": 9.0,
+    "e_Wh": 129.6,
+    "masse_cellules_g": 560.0,
+    "i_max_A": 90.0,
+    "source": "molicel-p45b"
+   },
+   "t_min": 49.0,
+   "i_moy_A": 9.8,
+   "C_moy": 1.1,
+   "pic_moteurs_W": 352.0,
+   "i_pic_A": 32.6,
+   "C_pic": 3.6,
+   "pic_tenu": true,
+   "moins_de_100_Wh": false,
+   "note": "le double d'énergie, au-delà de 100 Wh",
+   "t_min_fourchette": [
+    36.0,
+    80.0
+   ],
+   "P_fourchette_W": [
+    79.0,
+    175.6
+   ]
+  },
+  {
+   "robot": "La base à roues et B0 (borne haute)",
+   "P_W": 75.5,
+   "pack": {
+    "chimie": "Li-ion",
+    "cellule": "Li-ion 21700, Molicel INR-21700-P45B",
+    "n_s": 3,
+    "n_p": 2,
+    "v_nom": 10.8,
+    "v_pleine": 12.6,
+    "v_vide": 9.0,
+    "q_Ah": 9.0,
+    "e_Wh": 97.2,
+    "masse_cellules_g": 420.0,
+    "i_max_A": 90.0,
+    "source": "molicel-p45b"
+   },
+   "t_min": 63.0,
+   "i_moy_A": 7.8,
+   "C_moy": 0.9,
+   "pic_moteurs_W": 270.0,
+   "i_pic_A": 33.3,
+   "C_pic": 3.7,
+   "pic_tenu": true,
+   "moins_de_100_Wh": true,
+   "note": "la puissance : la borne haute de chaque poste, l'ordinateur compris"
+  },
+  {
+   "robot": "La base à roues, avec la LiPo 3S de 2 200 mAh prévue",
+   "P_W": 75.5,
+   "pack": {
+    "chimie": "LiPo",
+    "cellule": "Gens Ace 3S 2 200 mAh 60C",
+    "n_s": 3,
+    "n_p": 1,
+    "v_nom": 11.1,
+    "v_pleine": 12.6,
+    "v_vide": 9.0,
+    "q_Ah": 2.2,
+    "e_Wh": 24.4,
+    "masse_cellules_g": 185,
+    "i_max_A": 132.0,
+    "source": "prix-gensace-3s2200"
+   },
+   "t_min": 16.0,
+   "i_moy_A": 7.6,
+   "C_moy": 3.4,
+   "pic_moteurs_W": 270.0,
+   "i_pic_A": 33.3,
+   "C_pic": 15.2,
+   "pic_tenu": true,
+   "moins_de_100_Wh": true,
+   "note": "le pack lu (185 g, 60C) ; la batterie prévue par R-ROUES"
+  }
+ ],
+ "regulateur_ns": {
+  "LiPo": {
+   "6,0 V": 3,
+   "6,8 V": 3,
+   "8,4 V": 3
+  },
+  "Li-ion (NCA)": {
+   "6,0 V": 3,
+   "6,8 V": 3,
+   "8,4 V": 3
+  },
+  "Li-ion": {
+   "6,0 V": 3,
+   "6,8 V": 3,
+   "8,4 V": 3
+  },
+  "LiFePO4": {
+   "6,0 V": 3,
+   "6,8 V": 3,
+   "8,4 V": 4
+  },
+  "NiMH": {
+   "6,0 V": 7,
+   "6,8 V": 8,
+   "8,4 V": 9
+  }
+ },
+ "humanoides": [
+  {
+   "robot": "Tesla Optimus (2022)",
+   "e_Wh": 2300,
+   "autonomie_h": null,
+   "P_W_publie": 500,
+   "t_h_a_P": 4.6,
+   "note": "2,3 kWh et 500 W en marche rapide, présentés en 2022 (rapportés par la presse) : 4,6 h à ce rythme"
+  },
+  {
+   "robot": "Figure 03",
+   "e_Wh": 2300,
+   "autonomie_h": 5,
+   "P_W_moyenne": 460.0
+  },
+  {
+   "robot": "Figure 02",
+   "e_Wh": 2250,
+   "autonomie_h": 5,
+   "P_W_moyenne": 450.0,
+   "note": "5 h « visées »"
+  },
+  {
+   "robot": "1X NEO",
+   "e_Wh": 842,
+   "autonomie_h": 4,
+   "P_W_moyenne": 210.0
+  },
+  {
+   "robot": "Unitree H1",
+   "e_Wh": 864,
+   "autonomie_h": null
+  },
+  {
+   "robot": "Unitree G1",
+   "e_Wh": 421.0,
+   "autonomie_h": 2,
+   "P_W_moyenne": 211.0,
+   "note": "l'énergie : notre calcul (13 × 3,6 V × 9 Ah), non publiée"
+  },
+  {
+   "robot": "Fourier GR-2",
+   "e_Wh": 950,
+   "autonomie_h": 2,
+   "P_W_moyenne": 475.0,
+   "wh_kg_pack_au_moins": 105,
+   "wh_kg_pack_exact": 105.6,
+   "note": "le pack pèse 9 kg au plus : au moins 105 Wh/kg (950 / 9 = 105,6)"
+  }
+ ],
+ "controles": {
+  "E_P45B_Wh": 16.2,
+  "E_LFP_publiee_contre_calculee": [
+   8.58,
+   8.58
+  ],
+  "autonomie_unites": "t (h) = k_u (1) × E (Wh) × eta (1) / P (W) : Wh / W = h",
+  "N0.8_heures_a_la_main": 0.4288
+ },
+ "tableaux": {
+  "cellules": "| Cellule ou pack | Tension d'une cellule : nominale, pleine, vide | Capacité | Masse | Énergie | Énergie par kilo | Courant continu au plus (taux C) | Cycles lus |\n|---|---|---|---|---|---|---|---|\n| LiPo, pack de modélisme 2S 1 300 mAh 45C (Gens Ace) [@prix-gensace-2s1300] | 3,7 ; 4,2 ; 3,0 V | 1,3 Ah | 90 g | 9,62 Wh | 107 Wh/kg | 58,5 A (45 C) | non lus |\n| Li-ion 18650, Samsung INR18650-25R [@samsung-25r] | 3,6 ; 4,2 ; 3,0 V | 2,5 Ah | 45 g | 9,00 Wh | 200 Wh/kg | 20,0 A (8 C) | non lus |\n| Li-ion 21700, Molicel INR-21700-P45B [@molicel-p45b] | 3,6 ; 4,2 ; 3,0 V | 4,5 Ah | 70 g | 16,20 Wh | 231 Wh/kg | 45,0 A (10 C) | au moins 80 % de la capacité mesurée à 4,5 A (4,20 Ah) après 500 cycles à 4,5 A |\n| LiFePO4 26650, Lithium Werks ANR26650M1B [@lithiumwerks-26650] | 3,3 ; 3,6 ; 2,5 V | 2,6 Ah | 76 g | 8,58 Wh | 113 Wh/kg | 52,0 A (20 C) | plus de 4 000 cycles à 1C, vidée à 100 % |\n| NiMH AA, Panasonic eneloop BK-3MCC [@eneloop-bk3mcc] | 1,2 ; 1,375 ; 1,0 V | 2,0 Ah | 27 g | 2,40 Wh | 89 Wh/kg | non publié | non lus |\n| électrolyte solide, échantillon QuantumScape QSE-5 (non vendu) [@quantumscape-qse5] | — | — | — | 21,6 Wh | 301 Wh/kg (844 Wh/L) | — | — |",
+  "branchement": "| Moteur (sa plage) | LiPo | Li-ion (NCA) | Li-ion | LiFePO4 | NiMH |\n|---|---|---|---|---|---|\n| TowerPro SG90 (4,8 à 6,0 V) | non | non | non | non | 4 en série (4,0 à 5,5 V) |\n| TowerPro MG92B (5,0 à 6,6 V) | non | non | non | non | non |\n| DSServo DS3240 (4,8 à 6,8 V) | non | non | non | non | 4 en série (4,0 à 5,5 V) |\n| KST A15-1810 (6,0 à 8,4 V) | 2 en série (6,0 à 8,4 V) | 2 en série (6,0 à 8,4 V) | 2 en série (6,0 à 8,4 V) | 2 en série (5,0 à 7,2 V) | 5 en série (5,0 à 6,9 V) |\n| Feetech STS3215 (version 7,4 V) (4,0 à 7,4 V) | non | non | non | 2 en série (5,0 à 7,2 V) | 4 en série (4,0 à 5,5 V) |\n| Dynamixel XC330-M288-T (3,7 à 6,0 V) | 1 en série (3,0 à 4,2 V) | 1 en série (3,0 à 4,2 V) | 1 en série (3,0 à 4,2 V) | non | 3 en série (3,0 à 4,1 V) |\n| Dynamixel XL330-M288-T (3,7 à 6,0 V) | 1 en série (3,0 à 4,2 V) | 1 en série (3,0 à 4,2 V) | 1 en série (3,0 à 4,2 V) | non | 3 en série (3,0 à 4,1 V) |",
+  "dimensionnement": "| Robot | Puissance | La batterie | Énergie | Autonomie estimée | Courant moyen (taux C) | Pointe : tous les moteurs bloqués | La pointe tenue ? |\n|---|---|---|---|---|---|---|---|\n| N0.8 (36,8 cm) | 51,0 W | 3S1P, Li-ion 18650, Samsung INR18650-25R (10,8 V ; de 9,0 à 12,6 V) | 27,0 Wh | 26 min | 5,2 A (2,1 C) | 72 W, 8,9 A à la batterie vide (3,6 C) | oui |\n| N0.8, pour comparer, avec la LiPo 2S de 1 300 mAh lue (vide à 6,0 V : trop bas pour le rail de 6 V) | 51,0 W | 2S1P, LiPo, pack de modélisme 2S 1 300 mAh 45C (Gens Ace) (7,4 V ; de 6,0 à 8,4 V) | 9,6 Wh | 9 min | 7,7 A (5,9 C) | 72 W, 13,3 A à la batterie vide (10,3 C) | oui |\n| Le grand robot de 80 cm (avec B0) | 127,3 W (de 79 à 176) | 4S1P, Li-ion 21700, Molicel INR-21700-P45B (14,4 V ; de 12,0 à 16,8 V) | 64,8 Wh | 25 min (de 18 à 40) | 9,8 A (2,2 C) | 352 W, 32,6 A à la batterie vide (7,2 C) | oui |\n| Le grand robot, deux cellules en parallèle | 127,3 W (de 79 à 176) | 4S2P, Li-ion 21700, Molicel INR-21700-P45B (14,4 V ; de 12,0 à 16,8 V) | 129,6 Wh (plus de 100 Wh) | 49 min (de 36 à 80) | 9,8 A (1,1 C) | 352 W, 32,6 A à la batterie vide (3,6 C) | oui |\n| La base à roues et B0 (borne haute) | 75,5 W | 3S2P, Li-ion 21700, Molicel INR-21700-P45B (10,8 V ; de 9,0 à 12,6 V) | 97,2 Wh | 63 min | 7,8 A (0,9 C) | 270 W, 33,3 A à la batterie vide (3,7 C) | oui |\n| La base à roues, avec la LiPo 3S de 2 200 mAh prévue | 75,5 W | 3S1P, Gens Ace 3S 2 200 mAh 60C (11,1 V ; de 9,0 à 12,6 V) | 24,4 Wh | 16 min | 7,6 A (3,4 C) | 270 W, 33,3 A à la batterie vide (15,2 C) | oui |",
+  "humanoides_puissance": "| Robot | Énergie | Autonomie annoncée | Puissance moyenne qu'elle implique |\n|---|---|---|---|\n| Figure 03 | 2300 Wh | 5 h | 460 W |\n| Figure 02 | 2250 Wh | 5 h | 450 W |\n| 1X NEO | 842 Wh | 4 h | 210 W |\n| Unitree G1 | 421 Wh | 2 h | 211 W |\n| Fourier GR-2 | 950 Wh | 2 h | 475 W |"
+ }
+}

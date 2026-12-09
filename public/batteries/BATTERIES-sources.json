@@ -1,0 +1,964 @@
+{
+ "date": "2026-12-07",
+ "page": "https://navitekrobolabs.com/batteries/",
+ "note": "Chaque source a été ouverte le 7 décembre 2026 (« lu_le »), son texte gardé (« fichier », dans le dossier de travail) ; « lu » dit ce qui y a été lu, « citations » les mots exacts, vérifiés dans le texte gardé par ecrire_registre.py. Les prix : tels que lus, dans leur monnaie, sans conversion ; « $ US » seulement quand la page écrit USD ou US$. Le statut dit d'où vient le fait : le fabricant, un revendeur, un guide, une agence publique, un laboratoire, la presse.",
+ "sources": [
+  {
+   "cle": "towerpro-sg90",
+   "titre": "SG90 (analog), la page du produit",
+   "editeur": "TowerPro (Taïwan)",
+   "url": "https://towerpro.com.tw/product/sg90-analog/",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "9 g ; 1,8 kg·cm bloqué à 4,8 V ; tension de service : 4,8 V. Aucun courant publié.",
+   "citations": [
+    "Weight: 9g",
+    "Stall torque: 1.8kg/cm(4.8v)",
+    "Operating voltage: 4.8v"
+   ],
+   "fichier": "lectures/towerpro-sg90.txt"
+  },
+  {
+   "cle": "protosupplies-sg90",
+   "titre": "Servo Motor Micro SG90",
+   "editeur": "ProtoSupplies (revendeur)",
+   "url": "https://protosupplies.com/product/servo-motor-micro-sg90/",
+   "lu_le": "2026-12-07",
+   "statut": "revendeur",
+   "lu": "À 5 V : environ 10 mA au repos, de 100 à 250 mA quand il bouge, 360 mA au plus bloqué (« measured » : leur mesure).",
+   "citations": [
+    "The servo runs on 5V with a current draw about 10mA at idle and 100mA to 250mA when being commanded to move depending on how it is being operated. Current draw can get up to a maximum of 360mA under a stall condition.",
+    "360mA (measured)"
+   ],
+   "fichier": "lectures/protosupplies-sg90.txt"
+  },
+  {
+   "cle": "pcboard-sg90",
+   "titre": "SG90 Micro Servo",
+   "editeur": "PCBoard.ca (revendeur, Canada)",
+   "url": "https://www.pcboard.ca/sg90-servo",
+   "lu_le": "2026-12-07",
+   "statut": "revendeur",
+   "lu": "Une alimentation de 4,8 à 6 V ; environ 10 mA au repos ; « jusqu'à environ 650 mA » bloqué.",
+   "citations": [
+    "Operating on a standard 4.8–6V supply",
+    "~10 mA",
+    "Up to ~650 mA"
+   ],
+   "fichier": "lectures/pcboard-sg90.txt"
+  },
+  {
+   "cle": "towerpro-mg92b",
+   "titre": "MG92B, la page du produit",
+   "editeur": "TowerPro (Taïwan)",
+   "url": "https://towerpro.com.tw/product/mg92b/",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "13,8 g ; 3,1 kg·cm bloqué à 5,0 V, 3,5 à 6,0 V ; tension de service : 5,0 à 6,6 V. Aucun courant publié.",
+   "citations": [
+    "Weight: 13.8g",
+    "Stall torque: 3.1kg/cm (5.0v); 3.5kg/cm (6.0v)",
+    "Operating voltage: 5.0~6.6v"
+   ],
+   "fichier": "lectures/towerpro-mg92b.txt"
+  },
+  {
+   "cle": "adafruit-mg92b",
+   "titre": "Micro Servo - High Powered, High Torque Metal Gear - TowerPro MG92B",
+   "editeur": "Adafruit (revendeur)",
+   "url": "https://www.adafruit.com/product/2307",
+   "lu_le": "2026-12-07",
+   "statut": "revendeur",
+   "lu": "3,1 kg·cm à « 4,8 V » (TowerPro dit 5,0 V), 3,5 à 6,0 V ; 5,0 à 6,6 V ; 14 g. Aucun courant publié.",
+   "citations": [
+    "Stall Torque (4.8v): 3.1kg/cm",
+    "Stall Torque (6.0v): 3.5kg/cm",
+    "Operating Voltage: 5.0~6.6v",
+    "Weight: 14g"
+   ],
+   "fichier": "lectures/adafruit-mg92b.txt"
+  },
+  {
+   "cle": "evelta-ds3240",
+   "titre": "DS3240 6V 40 kg.cm 180deg RC Digital Servo Motor",
+   "editeur": "Evelta (revendeur, Inde)",
+   "url": "https://evelta.com/ds3240-6v-40kg-cm-180deg-1-342-rc-digital-servo-motor-waterproof-ip66/",
+   "lu_le": "2026-12-07",
+   "statut": "revendeur",
+   "lu": "Marque DSServo ; de 4,8 à 6,8 V ; 60 g ; à 6,8 V : 5 mA à l'arrêt, 0,17 s pour 60° à vide, 45 kg·cm et 3,9 A bloqué. Aucun courant en marche publié.",
+   "citations": [
+    "4.8-6.8V",
+    "60g",
+    "Idle current(at stopped)-6.8V:",
+    "5mA",
+    "45 kg-cm",
+    "Stall current (at locked)-6.8V:",
+    "3.9A"
+   ],
+   "fichier": "lectures/evelta-ds3240.txt"
+  },
+  {
+   "cle": "kst-a15-1810",
+   "titre": "A15-1810, Technical Specification (2021)",
+   "editeur": "KST (Shenzhen) ; la fiche, sur le serveur d'un revendeur",
+   "url": "https://cdn.shopify.com/s/files/1/0759/8009/files/KST_A15-1810_20210612.pdf",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant (fiche, copie chez un revendeur)",
+   "lu": "Tension nominale 7,4 V, plage de 6,0 à 8,4 V ; 15, 18 et 20 kg·cm à 6,0, 7,4 et 8,4 V ; moteur sans fer (« Coreless ») ; 42 g. Aucun courant publié.",
+   "citations": [
+    "DC7.4V",
+    "DC6.0V-8.4V",
+    "15Kg.cm@6.0V",
+    "18Kg.cm@7.4V",
+    "20Kg.cm@8.4V",
+    "Coreless",
+    "42g"
+   ],
+   "fichier": "lectures/kst-a15-1810.txt"
+  },
+  {
+   "cle": "feetech-sts3215",
+   "titre": "STS3215, Product Specification (7,4 V, 19 kg·cm)",
+   "editeur": "Feetech (Shenzhen)",
+   "url": "https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "À 6 et 7,4 V : 130 et 150 mA à vide ; 16,5 et 19,5 kg·cm, 2 et 2,5 A bloqué ; 6 mA à l'arrêt ; entrée de 4 à 7,4 V ; couple nominal 4 et 5 kg·cm pour 500 et 650 mA ; résistance 2,5 Ω ; 55 g.",
+   "citations": [
+    "130mA",
+    "150mA",
+    "16.5kg.cm",
+    "19.5kg.cm",
+    "2A",
+    "2.5A",
+    "6mA",
+    "4V-7.4V",
+    "500mA",
+    "650mA",
+    "2.5Ω",
+    "55± 1g"
+   ],
+   "fichier": "lectures/feetech-sts3215.txt"
+  },
+  {
+   "cle": "so-arm100",
+   "titre": "SO-ARM100 et SO-101, le dépôt du bras (README)",
+   "editeur": "TheRobotStudio, avec Hugging Face (LeRobot)",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "lu_le": "2026-12-07",
+   "statut": "dépôt du projet",
+   "lu": "Le STS3215 de 7,4 V sur une alimentation de 5 V (« un peu moins » que ses 16,5 kg·cm à 6 V) ; la version de 12 V demande une alimentation de 12 V et de 5 A ou plus.",
+   "citations": [
+    "The 7.4V has a stall torque of 16.5kg.cm at 6V (and likely slightly less for a 5V power supply).",
+    "you will also have to buy a 12V 5A+ power supply instead of a 5V one."
+   ],
+   "fichier": "lectures/so-arm100.txt"
+  },
+  {
+   "cle": "pololu-4753",
+   "titre": "50:1 Metal Gearmotor 37Dx70L mm 12V with 64 CPR Encoder (Helical Pinion), les caractéristiques",
+   "editeur": "Pololu (Las Vegas)",
+   "url": "https://www.pololu.com/product/4753/specs",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "À 12 V : 200 tr/min et 0,2 A à vide ; 5,5 A et 21 kg·cm bloqué (« une extrapolation théorique ») ; 10 W au plus ; rendement maximal 51 % à 180 tr/min, 2,2 kg·cm et 0,66 A ; 205 g.",
+   "citations": [
+    "0.2 A",
+    "5.5 A",
+    "21 kg·cm",
+    "10 W",
+    "51 %",
+    "0.66 A",
+    "205 g",
+    "Stall parameters come from a theoretical extrapolation of performance at loads far from stall."
+   ],
+   "fichier": "lectures/pololu-4753.txt"
+  },
+  {
+   "cle": "robotis-xc330",
+   "titre": "XC330-M288-T, e-Manual",
+   "editeur": "ROBOTIS (Corée)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "23 g ; bloqué : 0,93 N·m et 1,80 A à 5,0 V, 1,10 N·m et 2,15 A à 6,0 V ; entrée de 3,7 à 6,0 V (5,0 V recommandés) ; 17 mA au repos.",
+   "citations": [
+    "23 [g]",
+    "0.93 [N.m] (at 5.0 [V], 1.80 [A], 0.517 [Nm/A])",
+    "1.10 [N.m] (at 6.0 [V], 2.15 [A], 0.512 [Nm/A])",
+    "3.7 ~ 6.0 [V] (",
+    "Recommended : 5.0 [V]",
+    "17 [mA]"
+   ],
+   "fichier": "lectures/robotis-xc330.txt"
+  },
+  {
+   "cle": "robotis-xl330",
+   "titre": "XL330-M288-T, e-Manual",
+   "editeur": "ROBOTIS (Corée)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "18 g ; bloqué : 0,52 N·m et 1,47 A à 5,0 V, 0,60 N·m et 1,74 A à 6,0 V ; entrée de 3,7 à 6,0 V ; 17 mA au repos.",
+   "citations": [
+    "18 [g]",
+    "0.52 [N.m] (at 5.0 [V], 1.47 [A], 0.354 [Nm/A])",
+    "0.60 [N.m] (at 6.0 [V], 1.74 [A], 0.345 [Nm/A])",
+    "17 [mA]"
+   ],
+   "fichier": "lectures/robotis-xl330.txt"
+  },
+  {
+   "cle": "leaphand-pieces",
+   "titre": "LEAP Hand, la liste des pièces (version 1)",
+   "editeur": "Carnegie Mellon University (le projet LEAP Hand)",
+   "url": "https://v1.leaphand.com/parts",
+   "lu_le": "2026-12-07",
+   "statut": "site du projet",
+   "lu": "16 moteurs, XC330-M288-T (« Full ») ou XL330-M288-T (« Lite ») ; une alimentation « 5v 30a » (19,99 $ dans la liste, une liste datée d'août 2023 ; la monnaie n'est pas écrite).",
+   "citations": [
+    "XC330-M288-T",
+    "XL330-M288-T",
+    "Buy either Full OR Lite.",
+    "Power Supply (5v 30a)",
+    "Power Supply (5v 30a) 1 $19.99",
+    "As of Aug 2023"
+   ],
+   "fichier": "lectures/leaphand-pieces.txt"
+  },
+  {
+   "cle": "prix-rpi-27w",
+   "titre": "Official Raspberry Pi 27W PD Power Supply 5.1V 5A with USB C",
+   "editeur": "Adafruit (revendeur)",
+   "url": "https://www.adafruit.com/product/5814",
+   "lu_le": "2026-12-07",
+   "statut": "revendeur",
+   "lu": "L'alimentation officielle du Raspberry Pi 5 : 5,1 V et 5 A, 27 W au plus ; 14,04 $ (la monnaie n'est pas écrite), en stock.",
+   "citations": [
+    "DC 5.1V 5A output",
+    "27W maximum output power",
+    "$14.04",
+    "In stock"
+   ],
+   "fichier": "lectures/prix-rpi-27w.txt"
+  },
+  {
+   "cle": "samsung-25r",
+   "titre": "INR18650-25R, la fiche (mars 2013)",
+   "editeur": "Samsung SDI ; la fiche, sur le serveur d'un revendeur (akkuman.de)",
+   "url": "https://www.akkuman.de/shop/mediafiles/PDF/18650%20Lithium/samsung%20inr18650-25r%2036v%202550mah%208c%2020a.pdf",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant (fiche, copie chez un revendeur)",
+   "lu": "Chimie NCA ; 45,0 g au plus (43,5 mesurés) ; 3,6 V nominal ; charge CC-CV à 4,2 V ; fin de décharge 2,5 V ; 20 A en continu, 100 A moins d'une seconde ; 2 500 mAh à 0,2 C, 2 450 à 10 A.",
+   "citations": [
+    "NCA",
+    "Max. 45.0",
+    "CC-CV (4.2±0.05V)",
+    "Max. cont. current (A)",
+    "2,500",
+    "2,450"
+   ],
+   "fichier": "lectures/samsung-25r.txt"
+  },
+  {
+   "cle": "molicel-p45b",
+   "titre": "Cell Specifications of INR-21700-P45B (version 0.2)",
+   "editeur": "E-One Moli Energy (Molicel) ; copie hébergée par un revendeur (kronium.cz)",
+   "url": "https://www.kronium.cz/uploads/p45b-datasheet.pdf",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant (spécification, copie chez un revendeur)",
+   "lu": "4,5 Ah (4,35 au moins) ; 3,6 V nominal ; 4,20 V en fin de charge ; 2,5 V en fin de décharge ; 45 A en continu au plus (« la vie en cycles baisse aux forts courants ») ; 70,0 g au plus ; au moins 80 % de la capacité mesurée à 4,5 A (4,20 Ah) après 500 cycles à 4,5 A ; charge de 0 à 60 °C.",
+   "citations": [
+    "4.5Ah (Typical)",
+    "Mean voltage during rated discharge",
+    "4.20",
+    "45A",
+    "Cycle life is reduced at high rates.",
+    "70.0 (Max)",
+    "4.5A ≥4.20Ah Discharge capacity to 2.5V after rated charge",
+    "≥ 80% Per 5.1.4, 4.5A cycling at 23oC to 500 cycles. The % = (Ah / 4.20) x 100%"
+   ],
+   "fichier": "lectures/molicel-p45b.txt"
+  },
+  {
+   "cle": "lithiumwerks-26650",
+   "titre": "26650 Power Cell, ANR26650M1B (la fiche, 2022)",
+   "editeur": "Lithium Werks (anciennement les cellules d'A123)",
+   "url": "https://lithiumwerks.com/wp-content/uploads/2022/08/26650-Power-Cell-080322.pdf",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "LiFePO4 : 3,3 V ; 2,6 Ah (2,5 au moins) ; 8,58 Wh ; plus de 4 000 cycles à 1 C, vidée à 100 % ; 52 A en continu (20 C), 120 A pendant 10 s ; 2 V au plus bas ; charge à 3,6 V ; 76,0 g ; UN 38.3, UL 1642, IEC 62133-2 ; essais d'abus : clou EUCAR 4, surcharge EUCAR 2.",
+   "citations": [
+    "3.3 V",
+    "2.6 Ah (2.5 Ah)",
+    "8.58 Wh",
+    "> 4000 cycles",
+    "52 A (20C rate)",
+    "120 A (48C rate)",
+    "Recommended Fast Charge Voltage",
+    "76.0 g +/- 1.5 g",
+    "UN 3480 (UN38.3), CIQ",
+    "Pass - EUCAR4",
+    "Pass - EUCAR2"
+   ],
+   "fichier": "lectures/lithiumwerks-26650.txt"
+  },
+  {
+   "cle": "eneloop-bk3mcc",
+   "titre": "Cell Type BK-3MCC (eneloop AA), la fiche",
+   "editeur": "Panasonic ; copie hébergée par un tiers (peak-system.com)",
+   "url": "https://www.peak-system.com/produktcd/Tools/PCAN-Diag%20FD/Documentation/Addendum%20Batteries/Panasonic_Cell%20Type%20BK-3MCC.pdf",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant (fiche, copie chez un tiers)",
+   "lu": "NiMH ; 2 000 mAh typiques, 1 900 au moins ; 1,2 V ; environ 25 mΩ ; environ 27 g ; décharge jusqu'à 1,0 V.",
+   "citations": [
+    "2000mAh",
+    "1900mAh",
+    "1.2V",
+    "Approx. 25mΩ(at 1000Hz)",
+    "Approx.27g",
+    "Nickel-Metal Hydride",
+    "E.V.=1.0V"
+   ],
+   "fichier": "lectures/eneloop-bk3mcc.txt"
+  },
+  {
+   "cle": "bu-205",
+   "titre": "BU-205: Types of Lithium-ion",
+   "editeur": "Battery University (Cadex Electronics)",
+   "url": "https://batteryuniversity.com/article/bu-205-types-of-lithium-ion",
+   "lu_le": "2026-12-07",
+   "statut": "guide (tiers)",
+   "lu": "LFP : 3,2 à 3,3 V ; de 90 à 120 Wh/kg ; 2 000 cycles et plus ; coupure de décharge à 2,50 V (« plus bas que 2 V : dommage ») ; emballement thermique à 270 °C, « très sûre même pleine ». NMC : 3,6 à 3,7 V ; de 150 à 220 Wh/kg ; de 1 000 à 2 000 cycles ; 210 °C. NCA : 3,6 V ; de 200 à 260 Wh/kg ; 500 cycles ; 150 °C. Les autres lignes « Thermal runaway » du guide : LCO 150 °C, LMO 250 °C ; pour le titanate (LTO), il écrit seulement « One of safest Li-ion batteries », sans chiffre.",
+   "citations": [
+    "2.50V cut-off (lower that 2V causes damage)",
+    "90–120Wh/kg",
+    "2000 and higher (related to depth of discharge, temperature)",
+    "270°C (518°F) Very safe battery even if fully charged",
+    "150–220Wh/kg",
+    "1000–2000 (related to depth of discharge, temperature)",
+    "210°C (410°F) typical. High charge promotes thermal runaway",
+    "200-260Wh/kg; 300Wh/kg predictable",
+    "500 (related to depth of discharge, temperature)",
+    "150°C (302°F) typical, High charge promotes thermal runaway",
+    "150°C (302°F). Full charge promotes thermal runaway",
+    "250°C (482°F) typical. High charge promotes thermal runaway",
+    "One of safest Li-ion batteries"
+   ],
+   "fichier": "lectures/bu-205.txt"
+  },
+  {
+   "cle": "bu-206",
+   "titre": "BU-206: Lithium-polymer: Substance or Hype?",
+   "editeur": "Battery University (Cadex Electronics)",
+   "url": "https://batteryuniversity.com/article/bu-206-lithium-polymer-substance-or-hype",
+   "lu_le": "2026-12-07",
+   "statut": "guide (tiers)",
+   "lu": "Pour l'utilisateur, le lithium-polymère est un lithium-ion (mêmes matériaux), souvent en poche ; léger et puissant, le choix des modélistes ; ses poches peuvent gonfler.",
+   "citations": [
+    "As far as the user is concerned, lithium polymer is essentially the same as lithium-ion.",
+    "Light weight and high specific power make Li-polymer the preferred choice for hobbyists.",
+    "Gas buildup during charge can cause some prismatic and pouch cells to swell"
+   ],
+   "fichier": "lectures/bu-206.txt"
+  },
+  {
+   "cle": "bu-402",
+   "titre": "BU-402: What Is C-rate?",
+   "editeur": "Battery University (Cadex Electronics)",
+   "url": "https://batteryuniversity.com/article/bu-402-what-is-c-rate",
+   "lu_le": "2026-12-07",
+   "statut": "guide (tiers)",
+   "lu": "Le taux C : à 1 C, une batterie de 1 Ah donne 1 A pendant une heure ; à 2 C, 2 A pendant 30 minutes.",
+   "citations": [
+    "a fully charged battery rated at 1Ah should provide 1A for one hour",
+    "at 2C it delivers 2A for 30 minutes"
+   ],
+   "fichier": "lectures/bu-402.txt"
+  },
+  {
+   "cle": "bu-203",
+   "titre": "BU-203: Nickel-based Batteries",
+   "editeur": "Battery University (Cadex Electronics)",
+   "url": "https://batteryuniversity.com/article/bu-203-nickel-based-batteries",
+   "lu_le": "2026-12-07",
+   "statut": "guide (tiers)",
+   "lu": "Le NiMH perd 20 % de sa charge dans les 24 heures qui suivent la charge, puis 10 % par mois ; l'eneloop garde 85 % après un an de stockage (le tableau 2).",
+   "citations": [
+    "With 20 percent self-discharge in the first 24 hours after charge and 10 percent per month thereafter",
+    "Eneloop*",
+    "85%"
+   ],
+   "fichier": "lectures/bu-203.txt"
+  },
+  {
+   "cle": "quantumscape-qse5",
+   "titre": "A First Look at the QSE-5 B Sample (23 octobre 2024)",
+   "editeur": "QuantumScape",
+   "url": "https://www.quantumscape.com/blog/a-first-look-at-the-qse-5-b-sample/",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant (annonce)",
+   "lu": "Un échantillon de la cellule à électrolyte solide QSE-5 (environ 5 Ah, pour l'automobile, « le premier produit commercial prévu ») : 21,6 Wh mesurés à C/5 et 25 °C, 844 Wh/L, 301 Wh/kg.",
+   "citations": [
+    "21.6 Watt-hours (Wh) at C/5 discharge rate and 25 °C",
+    "of 844 Wh/L or by the cell mass to get the",
+    ") of 301 Wh/kg.",
+    "QuantumScape’s planned first commercial product, QSE-5, is a ~5 amp-hour cell designed to meet the requirements of automotive applications."
+   ],
+   "fichier": "lectures/quantumscape-qse5.txt"
+  },
+  {
+   "cle": "electrek-xpeng-iron",
+   "titre": "Xpeng AI Day: new AI model powering robots, robotaxis, and flying cars (5 novembre 2025)",
+   "editeur": "Electrek",
+   "url": "https://electrek.co/2025/11/05/xpeng-ai-day-new-ai-model-powering-robots-robotaxis-and-flying-cars/",
+   "lu_le": "2026-12-07",
+   "statut": "presse",
+   "lu": "Le nouvel IRON de Xpeng utilise une batterie « tout solide », sans aucune donnée publiée sur sa capacité ni son autonomie.",
+   "citations": [
+    "The new version of the IRON uses an all-solid-state battery, though they didn’t release any specs on capacity or autonomy."
+   ],
+   "fichier": "lectures/electrek-xpeng-iron.txt"
+  },
+  {
+   "cle": "bu-409",
+   "titre": "BU-409: Charging Lithium-ion",
+   "editeur": "Battery University (Cadex Electronics)",
+   "url": "https://batteryuniversity.com/article/bu-409-charging-lithium-ion",
+   "lu_le": "2026-12-07",
+   "statut": "guide (tiers)",
+   "lu": "Les Li-ion au cobalt, nickel, manganèse et aluminium se chargent à 4,20 V par cellule, à 50 mV près ; pleine, le courant doit être coupé : une charge d'entretien dépose du lithium métallique et compromet la sûreté.",
+   "citations": [
+    "typically charge to 4.20V/cell. The tolerance is +/–50mV/cell.",
+    "Li-ion cannot absorb overcharge. When fully charged, the charge current must be cut off.",
+    "A continuous trickle charge would cause plating of metallic lithium and compromise safety."
+   ],
+   "fichier": "lectures/bu-409.txt"
+  },
+  {
+   "cle": "bu-702",
+   "titre": "BU-702: How to Store Batteries",
+   "editeur": "Battery University (Cadex Electronics)",
+   "url": "https://batteryuniversity.com/article/bu-702-how-to-store-batteries",
+   "lu_le": "2026-12-07",
+   "statut": "guide (tiers)",
+   "lu": "Stocker vers 40 % de charge (environ 3,82 V par cellule de Li-ion au repos) ; la température recommandée : 15 °C.",
+   "citations": [
+    "Recommended storage is around 40 percent state-of-charge (SoC).",
+    "At 40 percent charge, most Li-ion has an OCV of 3.82V/cell at room temperature.",
+    "The recommended storage temperature for most batteries is 15°C"
+   ],
+   "fichier": "lectures/bu-702.txt"
+  },
+  {
+   "cle": "catsa-piles",
+   "titre": "Guidelines for Batteries",
+   "editeur": "Administration canadienne de la sûreté du transport aérien (ACSTA)",
+   "url": "https://www.catsa-acsta.gc.ca/en/guidelines-batteries",
+   "lu_le": "2026-12-07",
+   "statut": "agence publique",
+   "lu": "Wh = V × Ah. Jusqu'à 100 Wh : en cabine ; une batterie de rechange en soute seulement avec l'accord du transporteur. De 101 à 160 Wh : au plus 2 de rechange par personne, protégées une à une, avec l'accord du transporteur. Plus de 160 Wh : refusée en cabine ; en soute seulement avec l'accord du transporteur.",
+   "citations": [
+    "Watt-hours (Wh) = Volts (V) x Amp hour (Ah)",
+    "Maximum of 2 individually protected spares per person with",
+    "Most airlines follow the International Air Transport Association (IATA) guidelines"
+   ],
+   "fichier": "lectures/catsa-piles.txt"
+  },
+  {
+   "cle": "tuv-un383",
+   "titre": "UN/DOT 38.3 tests (infographie)",
+   "editeur": "TÜV SÜD (laboratoire d'essais)",
+   "url": "https://www.tuvsud.com/-/jssmedia/regions/us/pdf-files/infographics/tuvsud-un-dot-38-3-tests-infographic.pdf",
+   "lu_le": "2026-12-07",
+   "statut": "laboratoire d'essais (tiers)",
+   "lu": "Huit essais avant de transporter une batterie au lithium : l'altitude (11,6 kPa plus de 6 h), le chaud et le froid (de -40 à +75 °C), les vibrations, les chocs, le court-circuit externe (à 55 °C ; le boîtier sous 170 °C), l'impact, la surcharge (deux fois le courant recommandé pendant 24 h, puis 7 jours d'observation), la décharge forcée.",
+   "citations": [
+    "8 UN/DOT 38.3 testing requirements",
+    "After storing batteries at 11.6kPa for > 6 hours",
+    "-40°C to +75°C",
+    "Case temperature does not exceed +170°C",
+    "2x the manufacturer’s recommended charge current for 24 hours",
+    "Forced Discharge"
+   ],
+   "fichier": "lectures/tuv-un383.txt"
+  },
+  {
+   "cle": "ti-bms",
+   "titre": "Protector, Monitor or Gauge – Selecting the Correct Battery Electronics for Your Li-ion-powered System (SSZT466)",
+   "editeur": "Texas Instruments",
+   "url": "https://www.ti.com/lit/pdf/sszt466",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant de puces (note technique)",
+   "lu": "L'électronique d'une batterie surveille la tension, le courant et la température, et répond : un signal, un interrupteur qui empêche la charge ou la décharge, un fusible qui s'ouvre ; le protecteur, le moniteur (la tension de chaque cellule, l'équilibrage), la jauge (la charge restante).",
+   "citations": [
+    "Battery electronics monitor multiple conditions such as voltage, current and temperature",
+    "activating a switch to prevent charge or discharge, or opening a fuse",
+    "Battery monitors may provide a cell-balancing feature"
+   ],
+   "fichier": "lectures/ti-bms.txt"
+  },
+  {
+   "cle": "ul-emballement",
+   "titre": "What Is Thermal Runaway?",
+   "editeur": "UL Research Institutes",
+   "url": "https://ul.org/research-updates/what-is-thermal-runaway/",
+   "lu_le": "2026-12-07",
+   "statut": "institut de recherche sur la sécurité",
+   "lu": "L'emballement thermique : la cellule chauffe plus vite qu'elle ne refroidit ; plus de 20 °C par minute, plus de 300 °C, des gaz ou de l'électrolyte projetés, de la fumée, du feu.",
+   "citations": [
+    "the lithium-ion cell generates heat at a rate several times higher than the rate at which heat dissipates from the cell",
+    "rate greater than 20° centigrade per minute with maximum temperatures reaching greater than 300°C"
+   ],
+   "fichier": "lectures/ul-emballement.txt"
+  },
+  {
+   "cle": "usfa-lithium",
+   "titre": "Lithium-ion batteries: risks and response strategies",
+   "editeur": "U.S. Fire Administration (FEMA)",
+   "url": "https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/",
+   "lu_le": "2026-12-07",
+   "statut": "agence publique",
+   "lu": "La surcharge mène à la surchauffe ; des gaz inflammables ; des cellules éjectées qui propagent le feu ; le risque de rallumage après extinction ; les signes : fissures, gonflement, sifflement, gaz visibles, température qui monte.",
+   "citations": [
+    "Overcharging a lithium-ion battery beyond its designed",
+    "Batteries can be ejected from a battery pack or casing during an incident",
+    "Even after extinguishing a lithium-ion battery fire, there is a risk of",
+    "Signs of damage or thermal runaway include: Mechanical damage such as cracking (from abuse or dropping/collision). Bulging."
+   ],
+   "fichier": "lectures/usfa-lithium.txt"
+  },
+  {
+   "cle": "prix-pololu-d36v50f6",
+   "titre": "6V, 5.5A Step-Down Voltage Regulator D36V50F6",
+   "editeur": "Pololu (Las Vegas)",
+   "url": "https://www.pololu.com/product/4092",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "Un régulateur abaisseur de 6 V : entrée de 6,5 à 50 V ; de 3,3 à 8 A en continu selon les cas ; rendement de 80 à 95 % ; protections (inversion, sous- et surtension, surintensité, court-circuit, chaleur) ; 44,95 US$ l'unité, 203 en stock.",
+   "citations": [
+    "Input voltage: 6.5 V to 50 V",
+    "Output voltage: 6 V with 4% accuracy",
+    "Typical maximum continuous output current: 3.3 A to 8 A",
+    "Typical efficiency of 80% to 95%",
+    "Unit price (US$)",
+    "44.95",
+    "203",
+    "short-circuit protection"
+   ],
+   "fichier": "lectures/prix-pololu-d36v50f6.txt"
+  },
+  {
+   "cle": "teslaoracle-optimus",
+   "titre": "Elon Musk unveils Optimus Tesla Bot (2 octobre 2022)",
+   "editeur": "Tesla Oracle (presse, d'après la présentation de Tesla)",
+   "url": "https://teslaoracle.com/2022/10/02/elon-musk-unveils-optimus-tesla-bot-produced-at-high-volume-low-cost-brain-to-navigate-the-world",
+   "lu_le": "2026-12-07",
+   "statut": "presse (d'après la présentation du fabricant)",
+   "lu": "Présenté en 2022 : 100 W assis, 500 W en marche rapide ; 73 kg ; 2,3 kWh à 52 V nominal, à l'avant du torse, « assez pour une journée de travail » selon Tesla ; électronique, capteurs, fusibles, BMS et distribution dans un seul pack.",
+   "citations": [
+    "Sitting: 100W",
+    "Brisk Walking: 500W",
+    "73 kg (~161 lbs)",
+    "2.3 kWh / 52V Nominal",
+    "The front portion of the Tesla Bot’s torso consists of a 2.3 kWh battery which according to Tesla is enough for a whole day’s work."
+   ],
+   "fichier": "lectures/teslaoracle-optimus.txt"
+  },
+  {
+   "cle": "figure-f03-batterie",
+   "titre": "F.03 Battery Development (17 juillet 2025)",
+   "editeur": "Figure AI",
+   "url": "https://figure.ai/news/f-03-battery-development",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "2,3 kWh, 5 h à pleine performance ; charge rapide de 2 kW, refroidie ; BMS maison (surcharge, décharge profonde, chaleur, court-circuit) ; le pack, pièce de structure du torse, tient une chute de 1 m sur le béton ; anti-propagation, aucune flamme si une cellule lâche ; « en cours » de certification UN38.3 et UL2271 (la conclusion dit « la première batterie de robot certifiée UL ») ; +94 % de densité d'énergie depuis F.01.",
+   "citations": [
+    "2.3 kWh enables 5 hours of run time at peak performance",
+    "2 kW fast charge with active cooling",
+    "we have increased the energy density by 94%",
+    "dropped 1 meter onto concrete from any orientation",
+    "must not emit flames should a catastrophic failure of a single cell occur",
+    "The F.03 battery is also the first humanoid robot battery in process to be certified to both UN38.3 and UL2271 battery safety standards.",
+    "F.03 also sets a new benchmark for safety as the first robot battery certified to a UL safety standard"
+   ],
+   "fichier": "lectures/figure-f03-batterie.txt"
+  },
+  {
+   "cle": "figure-03-intro",
+   "titre": "Introducing Figure 03 (9 octobre 2025)",
+   "editeur": "Figure AI",
+   "url": "https://www.figure.ai/news/introducing-figure-03",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "La recharge sans fil : des bobines dans les pieds, le robot monte sur un support et charge à 2 kW ; la batterie a déjà obtenu la certification UN38.3.",
+   "citations": [
+    "Charging coils in the robot’s feet allow it to simply step onto a wireless stand and charge at 2 kW.",
+    "The battery has already achieved certification to the UN38.3 standard."
+   ],
+   "fichier": "lectures/figure-03-intro.txt"
+  },
+  {
+   "cle": "ieee-figure02",
+   "titre": "Figure 02: The New Humanoid Robot (6 août 2024)",
+   "editeur": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/figure-new-humanoid-robot",
+   "lu_le": "2026-12-07",
+   "statut": "presse (entrevue avec le fabricant)",
+   "lu": "Figure 02 : 2,25 kWh (dans la question) ; la batterie s'échange, « mais pas vite » ; 5 h d'autonomie « visées ».",
+   "citations": [
+    "Our battery is swappable, but it is not a quick swap procedure.",
+    "How much runtime do you get from 2.25 kilowatt-hours",
+    "We are targeting a 5-hour run time for our product."
+   ],
+   "fichier": "lectures/ieee-figure02.txt"
+  },
+  {
+   "cle": "unitree-g1-batt",
+   "titre": "Unitree G1, la fiche",
+   "editeur": "Unitree Robotics (Hangzhou)",
+   "url": "https://www.unitree.com/g1",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "Une batterie au lithium de 13 cellules en série, intelligente, à retrait rapide, 9 000 mAh ; chargeur 54 V 5 A ; environ 2 h ; environ 35 kg avec la batterie.",
+   "citations": [
+    "13 string lithium battery",
+    "Smart Battery (Quick Release)",
+    "9000mAh",
+    "54V 5A",
+    "About 2h",
+    "About 35kg"
+   ],
+   "fichier": "lectures/unitree-g1-batt.txt"
+  },
+  {
+   "cle": "unitree-h1-batt",
+   "titre": "Unitree H1, la fiche",
+   "editeur": "Unitree Robotics (Hangzhou)",
+   "url": "https://www.unitree.com/h1",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "864 Wh, changeable rapidement ; 15 Ah (0,864 kWh), 67,2 V au plus ; environ 47 kg.",
+   "citations": [
+    "Battery capacity: 864Wh,",
+    "quickly replaceable",
+    "Battery capacity 15Ah(0.864KWh)，Max Voltage 67.2V",
+    "Weight about 47kg"
+   ],
+   "fichier": "lectures/unitree-h1-batt.txt"
+  },
+  {
+   "cle": "robotreport-digit5-nyobolt",
+   "titre": "Agility chooses Nyobolt for ultra-fast charging for Digit 5 humanoid (octobre 2026)",
+   "editeur": "The Robot Report",
+   "url": "https://www.therobotreport.com/agility-robotics-chooses-nyobolt-ultra-fast-charging-digit-5-humanoid/",
+   "lu_le": "2026-12-07",
+   "statut": "presse (d'après Agility et Nyobolt)",
+   "lu": "Digit 5 (en développement) : une batterie Nyobolt, 90 minutes de travail, 9 minutes de charge (10 pour 1, contre 2 pour 1 pour Digit 4) ; « plus de 20 heures de travail par jour » selon Agility.",
+   "citations": [
+    "It will include a new battery system that delivers 90 minutes of runtime and charges in just nine minutes.",
+    "This 10:1 run-to-charge ratio is an improvement from Digit 4’s 2:1 ratio.",
+    "Digit 5 will deliver more than 20 hours of productive work in a 24-hour day"
+   ],
+   "fichier": "lectures/robotreport-digit5-nyobolt.txt"
+  },
+  {
+   "cle": "bd-atlas-fiche",
+   "titre": "Atlas, Specifications (révision du 15.10.2026)",
+   "editeur": "Boston Dynamics",
+   "url": "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "4 h d'autonomie, 2 h en levant lourd ; il change seul sa batterie en 3 min (la charge : 1,5 h) ; 110 V (220 V en option) ; 90 kg.",
+   "citations": [
+    "4 hrs",
+    "2 hrs",
+    "3 min (Charge Time 1.5 hrs)",
+    "110 V (220 V Optional)",
+    "90 kg (198 lbs)",
+    "swaps out"
+   ],
+   "fichier": "lectures/bd-atlas-fiche.txt"
+  },
+  {
+   "cle": "1x-neo-batt",
+   "titre": "NEO, la fiche",
+   "editeur": "1X Technologies",
+   "url": "https://www.1x.tech/neo",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "842 Wh ; 4 h ; la charge rapide : 6 min par heure d'autonomie ; il se branche seul.",
+   "citations": [
+    "842 Wh",
+    "Run-time",
+    "6min per hour runtime",
+    "NEO manages it’s own battery life so you don't have to. When NEO needs a charge—it plugs itself in."
+   ],
+   "fichier": "lectures/1x-neo-batt.txt"
+  },
+  {
+   "cle": "robotreport-apollo-batt",
+   "titre": "Apptronik unveils Apollo humanoid robot (2023)",
+   "editeur": "The Robot Report",
+   "url": "https://www.therobotreport.com/apptronik-unveils-apollo-humanoid-robot/",
+   "lu_le": "2026-12-07",
+   "statut": "presse (d'après le fabricant)",
+   "lu": "Apollo : 172 cm, 72,5 kg ; la batterie échangeable devrait tenir 4 h (selon l'entreprise).",
+   "citations": [
+    "the company expects the swappable battery to power the robot for 4 hours"
+   ],
+   "fichier": "lectures/robotreport-apollo-batt.txt"
+  },
+  {
+   "cle": "apptronik-apollo2",
+   "titre": "Apollo 2",
+   "editeur": "Apptronik",
+   "url": "https://apptronik.com/apollo/apollo-2",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "Des batteries échangeables pour « 7x22 » (22 h sur 24, 7 jours sur 7, notre lecture) ; aucune autonomie chiffrée.",
+   "citations": [
+    "Swappable batteries help enable 7x22 operation, allowing teams to quickly replace power packs and keep the robot moving with minimal interruption."
+   ],
+   "fichier": "lectures/apptronik-apollo2.txt"
+  },
+  {
+   "cle": "fourier-gr2-fiche",
+   "titre": "GR-2, la fiche",
+   "editeur": "Fourier (Shanghai)",
+   "url": "https://www.fftai.com/pdf/en/gr2.pdf",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "Environ 950 Wh, Li-ion ; 9 kg au plus ; 39,6 V nominal, 46,2 V en fin de charge ; 500 cycles au moins (à 80 % de profondeur) ; environ 2 h d'autonomie et 2 h de charge ; batterie amovible ; robot d'environ 63 kg.",
+   "citations": [
+    "≈ 950 Wh",
+    "Lithium-Ion Battery",
+    "≤ 9 kg",
+    "39.6 V",
+    "46.2 V",
+    "≥ 500 (80% DOD)",
+    "≈ 2 h",
+    "Detachable Design",
+    "≈ 63 kg"
+   ],
+   "fichier": "lectures/fourier-gr2-fiche.txt"
+  },
+  {
+   "cle": "tmtpost-gr3",
+   "titre": "Fourier Launches First Humanoid Care Robot, Advancing Emotional AI in Robotics (7 août 2025)",
+   "editeur": "TMTPost (presse)",
+   "url": "https://en.tmtpost.com/post/7651669",
+   "lu_le": "2026-12-07",
+   "statut": "presse",
+   "lu": "GR-3 : deux batteries échangeables à chaud, jusqu'à 3 h sans s'éteindre ; GR-2 avait doublé l'autonomie de GR-1.",
+   "citations": [
+    "a dual hot-swappable battery system allowing up to 3 hours of continuous runtime without powering down",
+    "doubled battery life"
+   ],
+   "fichier": "lectures/tmtpost-gr3.txt"
+  },
+  {
+   "cle": "ubtech-walker-s2-batt",
+   "titre": "Walker S2",
+   "editeur": "UBTech Robotics (Shenzhen)",
+   "url": "https://www.ubtrobot.com/en/humanoid/products/WalkerS2",
+   "lu_le": "2026-12-07",
+   "statut": "fabricant",
+   "lu": "Un échange autonome de batterie, à chaud, en 3 minutes ; deux batteries, le robot passe de deux à une ; il choisit d'échanger ou de charger selon ses tâches.",
+   "citations": [
+    "Walker S2 is able to swap battery autonomously within 3 minutes.",
+    "switch between dual-battery and single-battery working mode"
+   ],
+   "fichier": "lectures/ubtech-walker-s2-batt.txt"
+  },
+  {
+   "cle": "prix-gensace-2s1300",
+   "titre": "Gens Ace G-Tech Smart 2S LiPo Battery 45C (7.4V/1300mAh)",
+   "editeur": "AMain Hobbies (revendeur, États-Unis)",
+   "url": "https://www.amainhobbies.com/gens-ace-2s-lipo-battery-45c-7.4v-1300mah-gea2s130045d/p1336212",
+   "lu_le": "2026-12-07",
+   "statut": "revendeur",
+   "lu": "20,59 $ US (« All prices shown in USD ») ; en stock ; 1 300 mAh, 45C, 7,4 V ; 90 g ; la page annonce 9,62 Wh ; une prise d'équilibrage à puce.",
+   "citations": [
+    "$20.59",
+    "All prices shown in USD;",
+    "In Stock Online",
+    "3.17oz (90g)",
+    "Watt Hours: 9.62Wh",
+    "Balance plug with built-in chip and exclusive patented design technology"
+   ],
+   "fichier": "lectures/prix-gensace-2s1300.txt"
+  },
+  {
+   "cle": "prix-gensace-3s2200",
+   "titre": "Gens Ace G-Tech Smart 3S LiPo Battery 60C (11.1V/2200mAh) w/XT60",
+   "editeur": "AMain Hobbies (revendeur, États-Unis)",
+   "url": "https://www.amainhobbies.com/gens-ace-adventure-3s-50c-lipo-battery-pack-w-tstyle-connector-11.1v-2200mah-ga-b1130/p1001149",
+   "lu_le": "2026-12-07",
+   "statut": "revendeur",
+   "lu": "L'adresse mène au G-Tech Smart 3S 60C à prise XT60 : 35,09 $ US ; en stock ; 185 g ; la page annonce 24,42 Wh ; son texte parle d'une prise d'équilibrage à puce (« Balance plug with built-in chip »), mais ses spécifications écrivent « Balance: Not Applicable ».",
+   "citations": [
+    "Gens Ace G-Tech Smart 3S LiPo Battery 60C (11.1V/2200mAh) w/XT60 Connector",
+    "US Dollar (USD): $35.09",
+    "6.53oz (185g)",
+    "Watt Hours: 24.42Wh",
+    "Balance plug with built-in chip and exclusive patented design technology",
+    "Balance: Not Applicable"
+   ],
+   "fichier": "lectures/prix-gensace-3s2200.txt"
+  },
+  {
+   "cle": "prix-molicel-p45b",
+   "titre": "Molicel 21700 P45B 4500mAh 45A Battery",
+   "editeur": "18650 Battery Store (revendeur, États-Unis)",
+   "url": "https://www.18650batterystore.com/products/molicel-p45b",
+   "lu_le": "2026-12-07",
+   "statut": "revendeur",
+   "lu": "7,99 $ (la monnaie n'est pas écrite) ; épuisé ; 4 500 mAh, 45 A.",
+   "citations": [
+    "Molicel 21700 P45B 4500mAh 45A Battery",
+    "$7.99",
+    "Sold out"
+   ],
+   "fichier": "lectures/prix-molicel-p45b.txt"
+  },
+  {
+   "cle": "prix-samsung-25r",
+   "titre": "Samsung 25R 18650 2500mAh 20A Battery",
+   "editeur": "18650 Battery Store (revendeur, États-Unis)",
+   "url": "https://www.18650batterystore.com/products/samsung-25r-18650",
+   "lu_le": "2026-12-07",
+   "statut": "revendeur",
+   "lu": "4,50 $ (la monnaie n'est pas écrite) ; en stock.",
+   "citations": [
+    "Samsung 25R 18650 2500mAh 20A Battery",
+    "$4.50",
+    "In stock"
+   ],
+   "fichier": "lectures/prix-samsung-25r.txt"
+  },
+  {
+   "cle": "prix-lfp-26650",
+   "titre": "LiFePO4 26650 Rechargeable Cell: 3.3V 2560 mAh, 52A/20C Rate, 8.25Wh, ANR26650M1B",
+   "editeur": "BatterySpace (revendeur, États-Unis)",
+   "url": "https://www.batteryspace.com/LiFePO4-26650-Rechargeable-Cell-3.3V-2560-mAh-50A-Rate-8.25Wh-ANR26650M.aspx",
+   "lu_le": "2026-12-07",
+   "statut": "revendeur",
+   "lu": "De 15,53 à 18,98 $ (la monnaie n'est pas écrite ; la page ne dit pas pourquoi : une option de languettes ajoute 1,00 $) ; 2 560 mAh et 8,25 Wh dans le titre (2 600 mAh typiques dans la fiche) ; 76 g ; « UN38.3 Passed » ; le menu de la page liste des « Semi-solid-state batteries ».",
+   "citations": [
+    "From $15.53 to $18.98",
+    "3.3V 2560 mAh, 52A/20C Rate, 8.25Wh",
+    "76 ± 1.5g/ 2.5oz",
+    "UN38.3 Passed",
+    "Add Taps (+$1.00)",
+    "Tab: Select Tab No Yes (TB-DHZ)",
+    "Semi-solid-state batteries"
+   ],
+   "fichier": "lectures/prix-lfp-26650.txt"
+  }
+ ],
+ "produits": [
+  {
+   "produit": "Gens Ace G-Tech Smart 2S, 1 300 mAh, 45C (LiPo)",
+   "chimie": "LiPo",
+   "cellules": "2S",
+   "tension_V": 7.4,
+   "capacite_mAh": 1300,
+   "energie_Wh": 9.62,
+   "energie_calculee": false,
+   "masse_g": 90,
+   "decharge": "45C",
+   "prix": "20,59 $ US",
+   "prix_num": 20.59,
+   "monnaie": "$ US",
+   "stock": "en stock",
+   "source": "prix-gensace-2s1300",
+   "note": ""
+  },
+  {
+   "produit": "Gens Ace G-Tech Smart 3S, 2 200 mAh, 60C (LiPo)",
+   "chimie": "LiPo",
+   "cellules": "3S",
+   "tension_V": 11.1,
+   "capacite_mAh": 2200,
+   "energie_Wh": 24.42,
+   "energie_calculee": false,
+   "masse_g": 185,
+   "decharge": "60C",
+   "prix": "35,09 $ US",
+   "prix_num": 35.09,
+   "monnaie": "$ US",
+   "stock": "en stock",
+   "source": "prix-gensace-3s2200",
+   "note": ""
+  },
+  {
+   "produit": "Molicel P45B (21700, Li-ion)",
+   "chimie": "Li-ion",
+   "cellules": "1 cellule",
+   "tension_V": 3.6,
+   "capacite_mAh": 4500,
+   "energie_Wh": 16.2,
+   "energie_calculee": true,
+   "masse_g": 70,
+   "decharge": "45 A",
+   "prix": "7,99 $",
+   "prix_num": 7.99,
+   "monnaie": "$",
+   "stock": "épuisé",
+   "source": "prix-molicel-p45b",
+   "note": "la monnaie n'est pas écrite ; la masse : le maximum de sa fiche [@molicel-p45b]"
+  },
+  {
+   "produit": "Samsung 25R (18650, Li-ion)",
+   "chimie": "Li-ion",
+   "cellules": "1 cellule",
+   "tension_V": 3.6,
+   "capacite_mAh": 2500,
+   "energie_Wh": 9.0,
+   "energie_calculee": true,
+   "masse_g": 45,
+   "decharge": "20 A",
+   "prix": "4,50 $",
+   "prix_num": 4.5,
+   "monnaie": "$",
+   "stock": "en stock",
+   "source": "prix-samsung-25r",
+   "note": "la monnaie n'est pas écrite ; la masse : le maximum de sa fiche [@samsung-25r]"
+  },
+  {
+   "produit": "Lithium Werks ANR26650M1B (26650, LiFePO4)",
+   "chimie": "LiFePO4",
+   "cellules": "1 cellule",
+   "tension_V": 3.3,
+   "capacite_mAh": 2560,
+   "energie_Wh": 8.25,
+   "energie_calculee": false,
+   "masse_g": 76,
+   "decharge": "52 A",
+   "prix": "de 15,53 à 18,98 $",
+   "prix_num": [
+    15.53,
+    18.98
+   ],
+   "monnaie": "$",
+   "stock": "non dit",
+   "source": "prix-lfp-26650",
+   "note": "la monnaie n'est pas écrite ; la page écrit « From $15.53 to $18.98 » sans dire pourquoi (une option de languettes ajoute 1,00 $) ; l'énergie 8,25 Wh est celle du titre du revendeur (2 560 mAh), la fiche du fabricant donne 8,58 Wh (2,6 Ah) : 113 Wh/kg, et de 1,81 à 2,21 $ par wattheure"
+  }
+ ],
+ "autour": [
+  {
+   "produit": "Pololu D36V50F6, régulateur abaisseur de 6 V",
+   "prix": "44,95 $ US",
+   "source": "prix-pololu-d36v50f6",
+   "note": "de 3,3 à 8 A en continu selon la tension d'entrée ; 203 en stock"
+  },
+  {
+   "produit": "Alimentation officielle du Raspberry Pi 5 (5,1 V, 5 A, 27 W)",
+   "prix": "14,04 $",
+   "source": "prix-rpi-27w",
+   "note": "la monnaie n'est pas écrite ; en stock"
+  }
+ ]
+}

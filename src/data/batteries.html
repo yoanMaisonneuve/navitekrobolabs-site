@@ -1,0 +1,864 @@
+<h2 id="en-bref">En bref</h2>
+<ol>
+<li><strong>Ce que N0.8 demande à sa batterie, d’après notre banc, c’est d’abord de la chaleur.</strong> Au banc de son record (75,29 cm/s, en simulation), N0.8
+   dépense 51 W, dont 85 % en chaleur dans ses servos qui tiennent leur couple, et 7,4 W seulement en travail : 77 W par kilo de robot.
+   C’est une estimation de notre modèle, pas une mesure sur une pile : aucun de nos robots n’est monté.</li>
+<li><strong>La tension décide avant la capacité.</strong> Aucune batterie au lithium ne se branche directement sur nos petits servos : deux cellules
+   donnent 8,4 V pleines, plus que les 6,6 V du MG92B. Il faut un régulateur, ou, pour les SG90 seulement, des piles NiMH (N0.1 court sur quatre) ; rien ne se branche sur le MG92B.</li>
+<li><strong>Les cellules se valent moins qu’on ne croit.</strong> Calculées depuis leurs fiches (tension nominale fois capacité, divisée par la masse publiée) : de 200 à 231 Wh/kg pour les
+   Li-ion 18650 et 21700, 113 pour une LiFePO4, 89 pour une NiMH ; un pack LiPo de modélisme, 107 Wh/kg avec ses fils et sa prise. Parmi les
+   cellules au lithium lues, la LiFePO4 donne le moins d’énergie par kilo (113 Wh/kg, contre 200 à 231 pour les Li-ion), mais plus de
+   4 000 cycles et, selon un guide tiers, le plus haut des seuils d’emballement thermique qu’il chiffre (270 °C ; pour le titanate, il écrit seulement « One of safest Li-ion batteries », sans chiffre).</li>
+<li><strong>Les fabricants d’humanoïdes annoncent de 1,5 à 5 heures, et l’échange.</strong> De 842 Wh (1X NEO) à 2,3 kWh (Figure 03, Optimus en 2022) ;
+   l’autonomie annoncée implique de 210 à 475 W en moyenne. Boston Dynamics et UBTech font changer la batterie par le robot lui-même,
+   en 3 minutes ; Figure 03 se recharge par les pieds, sans fil.</li>
+<li><strong>Notre plan</strong> : des cellules 18650 et 21700 à forte décharge, en 3 ou 4 cellules en série (N0.8 passe à trois, voir le § 8), sous la barre de 100 Wh qui laisse une
+   batterie voyager en cabine, et un régulateur par tension de moteur (les roues de la base se branchent directement). D’environ 25 minutes (le grand robot, de 18 à 40 ; N0.8 : 26) à une heure (la
+   base à roues), estimées. Rien n’est acheté.</li>
+</ol>
+<h2 id="1-ce-que-nos-robots-demandent">1. Ce que nos robots demandent</h2>
+<p>Un moteur demande à sa batterie une <strong>tension</strong> (sa plage de service) et un <strong>courant</strong>, qui monte avec le couple qu’il donne : presque
+rien au repos, quelques dixièmes d’ampère en marche, le plus quand il est bloqué. Voici nos moteurs, lus sur leurs fiches. Quand le
+fabricant ne publie pas un courant, nous prenons un revendeur et le disons ; quand personne ne le publie, la case le dit.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 1 (il défile de côté)"><table style="min-width: 900px">
+<thead>
+<tr>
+<th>Robot</th>
+<th>Moteur, combien</th>
+<th>Tension (fiche)</th>
+<th>Au repos</th>
+<th>En marche</th>
+<th>Bloqué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N0.8</td>
+<td>TowerPro SG90, 13 <span class="m-ref">[<a href="#s-1">1</a>, <a href="#s-2">2</a>, <a href="#s-3">3</a>]</span></td>
+<td>4,8 V chez TowerPro ; de 4,8 à 6 V chez un revendeur</td>
+<td>environ 10 mA</td>
+<td>de 0,10 à 0,25 A, à 5 V</td>
+<td>0,36 A mesurés par un revendeur ; « jusqu’à environ 0,65 A » chez un autre</td>
+</tr>
+<tr>
+<td>N0.8</td>
+<td>TowerPro MG92B, 4 (hanches, genoux) <span class="m-ref">[<a href="#s-4">4</a>, <a href="#s-5">5</a>]</span></td>
+<td>de 5,0 à 6,6 V</td>
+<td>non publié</td>
+<td>non publié</td>
+<td>non publié</td>
+</tr>
+<tr>
+<td>Le grand robot de 80 cm</td>
+<td>DS3240, 8 (hanches de côté, genoux, chevilles) <span class="m-ref">[<a href="#s-6">6</a>]</span></td>
+<td>de 4,8 à 6,8 V</td>
+<td>5 mA, à 6,8 V</td>
+<td>non publié</td>
+<td>3,9 A, à 6,8 V</td>
+</tr>
+<tr>
+<td>Le grand robot de 80 cm</td>
+<td>KST A15-1810, 2 (tangage des hanches) <span class="m-ref">[<a href="#s-7">7</a>]</span></td>
+<td>de 6,0 à 8,4 V (7,4 V nominal)</td>
+<td>non publié</td>
+<td>non publié</td>
+<td>non publié</td>
+</tr>
+<tr>
+<td>Le bras B0 (sur le grand robot, sur la base)</td>
+<td>Feetech STS3215, version 7,4 V, 6 <span class="m-ref">[<a href="#s-8">8</a>]</span></td>
+<td>de 4 à 7,4 V</td>
+<td>6 mA</td>
+<td>0,15 A à vide ; 0,65 A à son couple nominal (7,4 V)</td>
+<td>2,5 A, à 7,4 V</td>
+</tr>
+<tr>
+<td>La base à roues</td>
+<td>Pololu #4753 (50:1, 12 V), 2 <span class="m-ref">[<a href="#s-9">9</a>]</span></td>
+<td>12 V</td>
+<td>—</td>
+<td>0,2 A à vide ; 0,66 A à son meilleur rendement</td>
+<td>5,5 A (extrapolé par Pololu)</td>
+</tr>
+<tr>
+<td>La main LEAP</td>
+<td>Dynamixel XC330-M288-T, 16 (ou XL330-M288-T) <span class="m-ref">[<a href="#s-10">10</a>, <a href="#s-11">11</a>, <a href="#s-12">12</a>]</span></td>
+<td>de 3,7 à 6,0 V (5 V recommandés)</td>
+<td>17 mA</td>
+<td>non publié</td>
+<td>1,80 A à 5 V (XL330 : 1,47 A)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ce que nos simulations mesurent.</strong> Notre banc compte, à chaque pas, les watts de chaque servo : le travail (le couple fois la
+vitesse) et la chaleur du courant qui tient le couple (R·I², avec I = couple / 0,277 N·m/A et R = 7,4 Ω : un SG90 bloqué tire 0,65 A
+sous 4,8 V). Au record de N0.8 (75,29 cm/s, 25 robots sur 30 debout à 90 cm/s demandés), la médiane des robots debout : <strong>7,43 W de
+travail et 43,57 W de chaleur, 51,0 W en tout</strong>. À la course de N0.1 de la page /moteurs (R-263, 65,08 cm/s, le 29 novembre ; son record est monté le soir même à 65,35 cm/s, R-267), 20,9 W. Trois réserves. La première est dite par notre
+cahier R-161 : ce sont des watts pour comparer les marches entre elles, pas une mesure de pile. Les deux autres se lisent dans le code du banc (gpu/rl_n0.py, lignes 71 et 1111-1115) : le modèle donne à tous les servos les
+constantes du SG90, les MG92B compris ; il ignore le rendement des engrenages.</p>
+<p><strong>Ce que nos simulations ne mesurent pas.</strong> Le grand robot (R-309) : ses couples, oui (ses hanches de côté à leur couple maximal de
+46 à 77 % du temps en marchant) ; ses watts, non (le compteur du banc est réglé pour un SG90, pas pour un DS3240). La base à roues
+(R-ROUES) : le couple et la vitesse des roues, oui (au plus 0,24 N·m et 9,4 rad/s pour rouler 50 cm), mais son moteur simulé n’a ni
+limite de courant ni batterie qui baisse. La main LEAP (R-306) : le couple de ses moteurs (le 95e centile : 0,241 N·m en marchant sur
+ses doigts), pas ses watts. Le bras B0 : rien d’électrique. Pour ceux-là, la puissance du § 4 est estimée depuis les fiches, et le dit.</p>
+<h2 id="2-les-grandeurs-et-leurs-équations">2. Les grandeurs, et leurs équations</h2>
+<p>Une batterie est faite de <strong>cellules</strong>. En série, leurs tensions s’additionnent ; en parallèle, leurs capacités. Son énergie, en
+wattheures, est sa tension fois sa capacité :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>V</mi><mo>&#x0003D;</mo><msub><mi>N</mi><mi>s</mi></msub><mspace width="0.167em" /><msub><mi>V</mi><mi>c</mi></msub><mspace width="2em" /><mi>Q</mi><mo>&#x0003D;</mo><msub><mi>N</mi><mi>p</mi></msub><mspace width="0.167em" /><msub><mi>Q</mi><mi>c</mi></msub><mspace width="2em" /><mi>E</mi><mo>&#x0003D;</mo><mi>V</mi><mspace width="0.167em" /><mi>Q</mi></mrow></math></div>
+<p>Un robot qui demande une puissance P la vide en un temps t. Nous ne comptons qu’une part k_u de son énergie (on ne vide pas une
+batterie au lithium jusqu’à sa tension de fin), et un régulateur en perd une part (η est son rendement) :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><mspace width="0.167em" /><mi>E</mi><mspace width="0.167em" /><mi>&#x003B7;</mi></mrow><mrow><mi>P</mi></mrow></mfrac><mspace width="2em" /><mi>I</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi></mrow><mrow><mi>&#x003B7;</mi><mspace width="0.167em" /><mi>V</mi></mrow></mfrac><mspace width="2em" /><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi></mrow><mrow><mi>Q</mi></mrow></mfrac></mrow></math></div>
+<p>Le taux C dit la vitesse de décharge : à 1 C, une batterie de 1 Ah donne 1 A pendant une heure ; à 2 C, 2 A pendant 30 minutes
+<span class="m-ref">[<a href="#s-13">13</a>]</span>. Chaque cellule a son taux maximal, sur sa fiche. Le pire cas, c’est le courant de pointe : tous les moteurs bloqués à la fois,
+la somme de leurs courants bloqués, tirée d’une batterie presque vide :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>I</mi><mrow><mi>p</mi><mi>k</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>V</mi><mi>j</mi></msub><mspace width="0.167em" /><msub><mi>I</mi><mrow><mi>b</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub></mrow><mrow><mi>&#x003B7;</mi><mspace width="0.167em" /><msub><mi>V</mi><mrow><mi>v</mi><mi>i</mi><mi>d</mi><mi>e</mi></mrow></msub></mrow></mfrac></mrow></math></div>
+<p>Brancher une batterie directement sur un moteur demande que sa tension pleine ne dépasse jamais celle du moteur ; un régulateur
+abaisseur demande que la batterie vide reste au-dessus de sa sortie, plus sa chute :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>N</mi><mi>s</mi></msub><mspace width="0.167em" /><msub><mi>V</mi><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>p</mi><mi>l</mi><mi>e</mi><mi>i</mi><mi>n</mi><mi>e</mi></mrow></msub><mo>&#x02264;</mo><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mspace width="2em" /><msub><mi>N</mi><mi>s</mi></msub><mspace width="0.167em" /><msub><mi>V</mi><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>v</mi><mi>i</mi><mi>d</mi><mi>e</mi></mrow></msub><mo>&#x02265;</mo><msub><mi>V</mi><mrow><mi>s</mi><mi>o</mi><mi>r</mi><mi>t</mi><mi>i</mi><mi>e</mi></mrow></msub><mo>&#x0002B;</mo><mi>&#x00394;</mi><mi>V</mi></mrow></math></div>
+<p>Pour un moteur à courant continu, le courant croît en ligne droite avec le couple, du courant à vide au courant bloqué ; pour un
+Dynamixel, la fiche donne directement la constante de couple K_t :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>I</mi><mo>&#x02248;</mo><msub><mi>I</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>I</mi><mi>b</mi></msub><mo>&#x02212;</mo><msub><mi>I</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mfrac><mrow><mi>&#x003C4;</mi></mrow><mrow><msub><mi>&#x003C4;</mi><mi>b</mi></msub></mrow></mfrac><mspace width="2em" /><mi>I</mi><mo>&#x02248;</mo><mfrac><mrow><mi>&#x003C4;</mi></mrow><mrow><msub><mi>K</mi><mi>t</mi></msub></mrow></mfrac></mrow></math></div>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 2"><table class="m-etroit">
+<thead>
+<tr>
+<th>Symbole</th>
+<th>Ce que c’est</th>
+<th>Unité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>s</mi></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>p</mi></msub></mrow></math></td>
+<td>le nombre de cellules en série, en parallèle</td>
+<td>sans unité</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>c</mi></msub></mrow></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>p</mi><mi>l</mi><mi>e</mi><mi>i</mi><mi>n</mi><mi>e</mi></mrow></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>v</mi><mi>i</mi><mi>d</mi><mi>e</mi></mrow></msub></mrow></math>), <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></td>
+<td>la tension d’une cellule (nominale, pleine, vide), de la batterie</td>
+<td>V</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Q</mi><mi>c</mi></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></td>
+<td>la capacité d’une cellule, de la batterie</td>
+<td>Ah</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math></td>
+<td>l’énergie de la batterie</td>
+<td>Wh</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></td>
+<td>la puissance que demande le robot</td>
+<td>W</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>u</mi></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math></td>
+<td>la part de l’énergie qu’on s’autorise (0,9) ; le rendement d’un régulateur (0,9)</td>
+<td>sans unité</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></td>
+<td>l’autonomie ; le courant moyen ; le taux de décharge</td>
+<td>h ; A ; 1/h</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>b</mi></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C4;</mi><mi>b</mi></msub></mrow></math></td>
+<td>le courant bloqué, le courant à vide, le couple bloqué d’un moteur</td>
+<td>A ; A ; N·m</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>j</mi></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mrow><mi>b</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub></mrow></math></td>
+<td>la tension de service du moteur j ; son courant bloqué</td>
+<td>V ; A</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mrow><mi>v</mi><mi>i</mi><mi>d</mi><mi>e</mi></mrow></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mrow><mi>p</mi><mi>k</mi></mrow></msub></mrow></math></td>
+<td>la tension de la batterie presque vide ; le courant de pointe</td>
+<td>V ; A</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mrow><mi>s</mi><mi>o</mi><mi>r</mi><mi>t</mi><mi>i</mi><mi>e</mi></mrow></msub></mrow></math></td>
+<td>la tension maximale d’un moteur ; la tension de sortie d’un régulateur</td>
+<td>V</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mi>t</mi></msub></mrow></math></td>
+<td>le couple ; la constante de couple</td>
+<td>N·m ; N·m/A</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>V</mi></mrow></math></td>
+<td>la chute d’un régulateur abaisseur (0,5 V)</td>
+<td>V</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Refaire le calcul.</strong> Notre dépôt de travail est privé ; le script de cette page, ses résultats et son registre se téléchargent ici :
+<a href="/batteries/batteries_calculs.py">batteries_calculs.py</a> (Python 3 seul ; il tourne seul et réécrit
+<a href="/batteries/batteries-calculs.json">batteries-calculs.json</a> à l’identique), et <a href="/batteries/BATTERIES-sources.json">BATTERIES-sources.json</a>
+(chaque source, son lien, ce qui y a été lu, les mots exacts, la date). Ses hypothèses sont dans HYP : k_u = 0,9 ; η = 0,9 (la fiche d’un
+régulateur lu dit de 80 à 95 % <span class="m-ref">[<a href="#s-14">14</a>]</span>) ; ΔV = 0,5 V ; et, pour le grand robot, la part du courant bloqué que tire un
+servo de jambe en marchant (0,3, 0,5 ou 0,7).</p>
+<h2 id="3-les-chimies-comparées">3. Les chimies comparées</h2>
+<p>Lues sur des fiches de fabricants (le pack LiPo : sur la page d’un revendeur), une cellule par chimie. L’énergie (la tension nominale
+fois la capacité) et l’énergie par kilo (divisée par la masse publiée) sont calculées par le script ; le pack LiPo compte sa prise et ses
+fils. Les tensions <em>vide</em> sont celles où nous arrêtons la décharge, pas celles des fiches (3,0 V pour le lithium, notre règle du § 7 ;
+la fiche de la 25R et celle de la P45B disent 2,5 V) ; celle de la LiFePO4, 2,5 V, vient d’un guide tiers <span class="m-ref">[<a href="#s-15">15</a>]</span> (sa fiche dit 2 V) ;
+la tension <em>pleine</em> du NiMH, 1,375 V, vient de nos fichiers (quatre piles à 5,5 V).</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 3 (il défile de côté)"><table style="min-width: 1200px">
+<thead>
+<tr>
+<th>Cellule ou pack</th>
+<th>Tension d’une cellule : nominale, pleine, vide</th>
+<th>Capacité</th>
+<th>Masse</th>
+<th>Énergie</th>
+<th>Énergie par kilo</th>
+<th>Courant continu au plus (taux C)</th>
+<th>Cycles lus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LiPo, pack de modélisme 2S 1 300 mAh 45C (Gens Ace) <span class="m-ref">[<a href="#s-16">16</a>]</span></td>
+<td>3,7 ; 4,2 ; 3,0 V</td>
+<td>1,3 Ah</td>
+<td>90 g</td>
+<td>9,62 Wh</td>
+<td>107 Wh/kg</td>
+<td>58,5 A (45 C)</td>
+<td>non lus</td>
+</tr>
+<tr>
+<td>Li-ion 18650, Samsung INR18650-25R <span class="m-ref">[<a href="#s-17">17</a>]</span></td>
+<td>3,6 ; 4,2 ; 3,0 V</td>
+<td>2,5 Ah</td>
+<td>45 g</td>
+<td>9,00 Wh</td>
+<td>200 Wh/kg</td>
+<td>20,0 A (8 C)</td>
+<td>non lus</td>
+</tr>
+<tr>
+<td>Li-ion 21700, Molicel INR-21700-P45B <span class="m-ref">[<a href="#s-18">18</a>]</span></td>
+<td>3,6 ; 4,2 ; 3,0 V</td>
+<td>4,5 Ah</td>
+<td>70 g</td>
+<td>16,20 Wh</td>
+<td>231 Wh/kg</td>
+<td>45,0 A (10 C)</td>
+<td>au moins 80 % de la capacité mesurée à 4,5 A (4,20 Ah) après 500 cycles à 4,5 A</td>
+</tr>
+<tr>
+<td>LiFePO4 26650, Lithium Werks ANR26650M1B <span class="m-ref">[<a href="#s-19">19</a>]</span></td>
+<td>3,3 ; 3,6 ; 2,5 V</td>
+<td>2,6 Ah</td>
+<td>76 g</td>
+<td>8,58 Wh</td>
+<td>113 Wh/kg</td>
+<td>52,0 A (20 C)</td>
+<td>plus de 4 000 cycles à 1C, vidée à 100 %</td>
+</tr>
+<tr>
+<td>NiMH AA, Panasonic eneloop BK-3MCC <span class="m-ref">[<a href="#s-20">20</a>]</span></td>
+<td>1,2 ; 1,375 ; 1,0 V</td>
+<td>2,0 Ah</td>
+<td>27 g</td>
+<td>2,40 Wh</td>
+<td>89 Wh/kg</td>
+<td>non publié</td>
+<td>non lus</td>
+</tr>
+<tr>
+<td>électrolyte solide, échantillon QuantumScape QSE-5 (non vendu) <span class="m-ref">[<a href="#s-21">21</a>]</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>21,6 Wh</td>
+<td>301 Wh/kg (844 Wh/L)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce qui les distingue :</p>
+<ul>
+<li><strong>LiPo et Li-ion sont la même chimie.</strong> Pour l’utilisateur, le lithium-polymère « est essentiellement le même » que le lithium-ion :
+  mêmes matériaux, souvent en poche plutôt qu’en tube ; léger et puissant, c’est le choix des modélistes ; ses poches peuvent gonfler
+  <span class="m-ref">[<a href="#s-22">22</a>]</span>. Les packs de modélisme lus annoncent leur taux de décharge (45 C, 60 C) ; les cellules cylindriques lues, leur courant en ampères.</li>
+<li><strong>L’énergie contre la durée de vie.</strong> Un guide tiers donne de 150 à 220 Wh/kg pour le Li-ion NMC (de 1 000 à 2 000 cycles), de 200 à 260
+  pour le NCA (500 cycles), de 90 à 120 pour le LiFePO4 (2 000 cycles et plus) <span class="m-ref">[<a href="#s-15">15</a>]</span>. Nos fiches vont dans le même sens : 200 Wh/kg pour
+  la Samsung 25R (sa fiche dit NCA) et 231 pour la Molicel P45B (sa fiche ne donne pas sa chimie) ; au moins 80 % de la capacité mesurée à 4,5 A (4,20 Ah) après 500 cycles pour la P45B <span class="m-ref">[<a href="#s-18">18</a>]</span> ; 113 Wh/kg, mais plus de
+  4 000 cycles, pour la LiFePO4 <span class="m-ref">[<a href="#s-19">19</a>]</span>.</li>
+<li><strong>La puissance n’est pas le problème.</strong> À sa tension nominale, une P45B donne 162 W pour 70 g, plus de 2 kW par kilo ; nos robots en
+  demandent de 21 W (N0.1 au banc) à 176 W (le grand robot, en haut de sa fourchette) (§ 1 et § 4). D’après nos estimations (§ 4), ce qui limite nos robots, c’est l’énergie plus que la puissance.</li>
+<li><strong>Le NiMH</strong> donne 1,2 V par pile, 89 Wh/kg <span class="m-ref">[<a href="#s-20">20</a>]</span>, et perd 20 % de sa charge le premier jour puis 10 % par mois ; l’eneloop,
+  faite pour garder sa charge, en garde 85 % après un an <span class="m-ref">[<a href="#s-23">23</a>]</span>. C’est la pile de N0.1 : 4,8 V sans régulateur.</li>
+<li><strong>Le solide, comme annoncé.</strong> QuantumScape a mesuré 301 Wh/kg et 844 Wh/L sur un échantillon de sa cellule QSE-5, prévue pour
+  l’automobile <span class="m-ref">[<a href="#s-21">21</a>]</span> ; Xpeng dit que son robot IRON a une batterie « tout solide », sans en donner ni la capacité ni
+  l’autonomie <span class="m-ref">[<a href="#s-24">24</a>]</span>. Aucune cellule « tout solide » lue ne se vend ; le menu d’un revendeur lu (BatterySpace) liste des « semi-solid-state batteries », que nous n’avons pas ouvertes <span class="m-ref">[<a href="#s-25">25</a>]</span>.</li>
+</ul>
+<h2 id="4-le-dimensionnement">4. Le dimensionnement</h2>
+<p><strong>La tension d’abord.</strong> Le script cherche, pour chaque moteur, combien de cellules en série se branchent directement : pleines, elles ne
+dépassent pas sa tension maximale, et leur tension nominale atteint sa tension minimale (à 0,1 V près) :</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 4 (il défile de côté)"><table style="min-width: 720px">
+<thead>
+<tr>
+<th>Moteur (sa plage)</th>
+<th>LiPo</th>
+<th>Li-ion (NCA)</th>
+<th>Li-ion</th>
+<th>LiFePO4</th>
+<th>NiMH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TowerPro SG90 (4,8 à 6,0 V)</td>
+<td>non</td>
+<td>non</td>
+<td>non</td>
+<td>non</td>
+<td>4 en série (4,0 à 5,5 V)</td>
+</tr>
+<tr>
+<td>TowerPro MG92B (5,0 à 6,6 V)</td>
+<td>non</td>
+<td>non</td>
+<td>non</td>
+<td>non</td>
+<td>non</td>
+</tr>
+<tr>
+<td>DSServo DS3240 (4,8 à 6,8 V)</td>
+<td>non</td>
+<td>non</td>
+<td>non</td>
+<td>non</td>
+<td>4 en série (4,0 à 5,5 V)</td>
+</tr>
+<tr>
+<td>KST A15-1810 (6,0 à 8,4 V)</td>
+<td>2 en série (6,0 à 8,4 V)</td>
+<td>2 en série (6,0 à 8,4 V)</td>
+<td>2 en série (6,0 à 8,4 V)</td>
+<td>2 en série (5,0 à 7,2 V)</td>
+<td>5 en série (5,0 à 6,9 V)</td>
+</tr>
+<tr>
+<td>Feetech STS3215 (version 7,4 V) (4,0 à 7,4 V)</td>
+<td>non</td>
+<td>non</td>
+<td>non</td>
+<td>2 en série (5,0 à 7,2 V)</td>
+<td>4 en série (4,0 à 5,5 V)</td>
+</tr>
+<tr>
+<td>Dynamixel XC330-M288-T (3,7 à 6,0 V)</td>
+<td>1 en série (3,0 à 4,2 V)</td>
+<td>1 en série (3,0 à 4,2 V)</td>
+<td>1 en série (3,0 à 4,2 V)</td>
+<td>non</td>
+<td>3 en série (3,0 à 4,1 V)</td>
+</tr>
+<tr>
+<td>Dynamixel XL330-M288-T (3,7 à 6,0 V)</td>
+<td>1 en série (3,0 à 4,2 V)</td>
+<td>1 en série (3,0 à 4,2 V)</td>
+<td>1 en série (3,0 à 4,2 V)</td>
+<td>non</td>
+<td>3 en série (3,0 à 4,1 V)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le lithium se branche directement sur le KST (sa plage, de 6,0 à 8,4 V, est celle de deux cellules), la LiFePO4 sur le STS3215 de 7,4 V, une seule cellule sur les
+Dynamixel, tant qu’elle reste au-dessus de leur minimum de 3,7 V (elle descend jusqu’à 3,0 V en fin de décharge) ; rien ne se branche sur le MG92B. Pour tout le reste, un régulateur abaisseur : il faut alors assez de cellules pour que la
+batterie vide reste au-dessus de sa sortie (pour 6,0, 6,8 ou 8,4 V, au moins trois cellules Li-ion ou LiPo, vides à 9,0 V).</p>
+<p><strong>La puissance, robot par robot</strong> :</p>
+<ul>
+<li><strong>N0.8</strong> : les 51,0 W du banc de son record (§ 1) : ses servos seulement, la carte et les capteurs ne sont pas comptés. Le pire cas, tous ses servos bloqués : 72 W (13 SG90 à 0,65 A sous 5 V, et 4 MG92B
+  à 1,24 A sous 6 V, une hypothèse : leur couple bloqué divisé par la constante de notre modèle, 0,277 N·m/A).</li>
+<li><strong>Le grand robot de 80 cm</strong> : non mesurée ; estimée. Chaque servo de jambe tire en moyenne une part f de son courant bloqué (0,3, 0,5
+  ou 0,7 : nos hypothèses, d’après ses hanches de côté au plafond la moitié du temps) ; le courant bloqué du KST n’est pas publié, nous
+  lui donnons celui d’un DS3240 à couple égal (1,73 A, une hypothèse) ; nous supposons que B0, replié, tire le courant à vide de la fiche pour ses six servos (150 mA chacun, 6,7 W en tout ; à l’arrêt, la fiche donne 6 mA).
+  Soit <strong>127 W</strong> (de 79 à 176). Le bras gauche et le cou ne sont pas comptés : leurs servos ne sont pas choisis (R-309).</li>
+<li><strong>La base à roues et B0</strong> : une borne haute. Les roues : au couple le plus fort du geste (0,24 N·m), la droite du moteur donne
+  0,82 A par roue sous 12 V, soit 9,8 W par roue et 19,6 W pour les deux ; B0 au couple nominal de ses six servos, 28,9 W ; le Raspberry Pi 5, au plus les 27 W de son
+  alimentation officielle <span class="m-ref">[<a href="#s-26">26</a>]</span> (sa consommation n’a pas été lue). Soit <strong>75,5 W au plus</strong>.</li>
+<li><strong>La main LEAP</strong> : au 95e centile de son couple (0,241 N·m), un XC330 tire 0,47 A (0,241 / 0,517 N·m/A) ; les seize à la fois, environ 37 W (le 95e centile du couple de chacun ; tous bloqués, ils tireraient 16 × 5 V × 1,80 A = 144 W). Sa pointe : 16 × 1,80 A = 28,8 A, ce que couvre l’alimentation de 5 V et 30 A de sa liste de pièces <span class="m-ref">[<a href="#s-12">12</a>]</span>.</li>
+</ul>
+<p><strong>La batterie, l’autonomie, la pointe</strong> (calculées par le script ; les cellules : leurs fiches <span class="m-ref">[<a href="#s-17">17</a>, <a href="#s-18">18</a>]</span> et le pack
+lu <span class="m-ref">[<a href="#s-16">16</a>, <a href="#s-27">27</a>]</span>) :</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 5 (il défile de côté)"><table style="min-width: 1200px">
+<thead>
+<tr>
+<th>Robot</th>
+<th>Puissance</th>
+<th>La batterie</th>
+<th>Énergie</th>
+<th>Autonomie estimée</th>
+<th>Courant moyen (taux C)</th>
+<th>Pointe : tous les moteurs bloqués</th>
+<th>La pointe tenue ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N0.8 (36,8 cm)</td>
+<td>51,0 W</td>
+<td>3S1P, Li-ion 18650, Samsung INR18650-25R (10,8 V ; de 9,0 à 12,6 V)</td>
+<td>27,0 Wh</td>
+<td>26 min</td>
+<td>5,2 A (2,1 C)</td>
+<td>72 W, 8,9 A à la batterie vide (3,6 C)</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>N0.8, pour comparer, avec la LiPo 2S de 1 300 mAh lue (vide à 6,0 V : trop bas pour le rail de 6 V)</td>
+<td>51,0 W</td>
+<td>2S1P, LiPo, pack de modélisme 2S 1 300 mAh 45C (Gens Ace) (7,4 V ; de 6,0 à 8,4 V)</td>
+<td>9,6 Wh</td>
+<td>9 min</td>
+<td>7,7 A (5,9 C)</td>
+<td>72 W, 13,3 A à la batterie vide (10,3 C)</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Le grand robot de 80 cm (avec B0)</td>
+<td>127,3 W (de 79 à 176)</td>
+<td>4S1P, Li-ion 21700, Molicel INR-21700-P45B (14,4 V ; de 12,0 à 16,8 V)</td>
+<td>64,8 Wh</td>
+<td>25 min (de 18 à 40)</td>
+<td>9,8 A (2,2 C)</td>
+<td>352 W, 32,6 A à la batterie vide (7,2 C)</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Le grand robot, deux cellules en parallèle</td>
+<td>127,3 W (de 79 à 176)</td>
+<td>4S2P, Li-ion 21700, Molicel INR-21700-P45B (14,4 V ; de 12,0 à 16,8 V)</td>
+<td>129,6 Wh (plus de 100 Wh)</td>
+<td>49 min (de 36 à 80)</td>
+<td>9,8 A (1,1 C)</td>
+<td>352 W, 32,6 A à la batterie vide (3,6 C)</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>La base à roues et B0 (borne haute)</td>
+<td>75,5 W</td>
+<td>3S2P, Li-ion 21700, Molicel INR-21700-P45B (10,8 V ; de 9,0 à 12,6 V)</td>
+<td>97,2 Wh</td>
+<td>63 min</td>
+<td>7,8 A (0,9 C)</td>
+<td>270 W, 33,3 A à la batterie vide (3,7 C)</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>La base à roues, avec la LiPo 3S de 2 200 mAh prévue</td>
+<td>75,5 W</td>
+<td>3S1P, Gens Ace 3S 2 200 mAh 60C (11,1 V ; de 9,0 à 12,6 V)</td>
+<td>24,4 Wh</td>
+<td>16 min</td>
+<td>7,6 A (3,4 C)</td>
+<td>270 W, 33,3 A à la batterie vide (15,2 C)</td>
+<td>oui</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce que le tableau dit : à la vitesse de son record, N0.8 viderait trois 18650 en 26 minutes (la petite LiPo de 2 cellules lue, pour comparer : 9 minutes, mais vide elle donne 6,0 V, trop bas pour un rail de 6 V) ; le grand robot tient
+de 18 à 40 minutes sur quatre 21700 ; la base à roues tient une heure sur six 21700, un quart d’heure sur la LiPo de 2 200 mAh que
+prévoyait son cahier. Aucune pointe ne dépasse ce que les cellules choisies donnent en continu (20 A pour la 25R, 45 A pour la P45B).</p>
+<h2 id="5-ce-qui-existe-et-à-quel-prix">5. Ce qui existe, et à quel prix</h2>
+<p>Des prix lus le 7 décembre 2026, tels quels, dans leur monnaie, sans conversion ; quand la page n’écrit que « $ », nous l’écrivons ainsi.
+Le prix par wattheure est calculé sur l’énergie de la ligne (publiée par le revendeur, ou calculée : la colonne de l’énergie le dit).</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 6 (il défile de côté)"><table style="min-width: 2090px">
+<thead>
+<tr>
+<th>Produit</th>
+<th>Prix lu le 7 décembre 2026</th>
+<th>Prix par Wh</th>
+<th>Chimie, cellules</th>
+<th>Capacité</th>
+<th>Énergie</th>
+<th>Masse</th>
+<th>Énergie par kilo</th>
+<th>Décharge</th>
+<th>Stock</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gens Ace G-Tech Smart 2S, 1 300 mAh, 45C (LiPo) <span class="m-ref">[<a href="#s-16">16</a>]</span></td>
+<td>20,59 $ US</td>
+<td>2,14 $ US</td>
+<td>LiPo, 2S</td>
+<td>1300 mAh</td>
+<td>9,62 Wh (publiée par le revendeur)</td>
+<td>90 g</td>
+<td>107 Wh/kg</td>
+<td>45C</td>
+<td>en stock</td>
+<td></td>
+</tr>
+<tr>
+<td>Gens Ace G-Tech Smart 3S, 2 200 mAh, 60C (LiPo) <span class="m-ref">[<a href="#s-27">27</a>]</span></td>
+<td>35,09 $ US</td>
+<td>1,44 $ US</td>
+<td>LiPo, 3S</td>
+<td>2200 mAh</td>
+<td>24,42 Wh (publiée par le revendeur)</td>
+<td>185 g</td>
+<td>132 Wh/kg</td>
+<td>60C</td>
+<td>en stock</td>
+<td></td>
+</tr>
+<tr>
+<td>Molicel P45B (21700, Li-ion) <span class="m-ref">[<a href="#s-28">28</a>]</span></td>
+<td>7,99 $</td>
+<td>0,49 $</td>
+<td>Li-ion, 1 cellule</td>
+<td>4500 mAh</td>
+<td>16,2 Wh (calculée)</td>
+<td>70 g</td>
+<td>231 Wh/kg</td>
+<td>45 A</td>
+<td>épuisé</td>
+<td>la monnaie n’est pas écrite ; la masse : le maximum de sa fiche <span class="m-ref">[<a href="#s-18">18</a>]</span></td>
+</tr>
+<tr>
+<td>Samsung 25R (18650, Li-ion) <span class="m-ref">[<a href="#s-29">29</a>]</span></td>
+<td>4,50 $</td>
+<td>0,50 $</td>
+<td>Li-ion, 1 cellule</td>
+<td>2500 mAh</td>
+<td>9 Wh (calculée)</td>
+<td>45 g</td>
+<td>200 Wh/kg</td>
+<td>20 A</td>
+<td>en stock</td>
+<td>la monnaie n’est pas écrite ; la masse : le maximum de sa fiche <span class="m-ref">[<a href="#s-17">17</a>]</span></td>
+</tr>
+<tr>
+<td>Lithium Werks ANR26650M1B (26650, LiFePO4) <span class="m-ref">[<a href="#s-25">25</a>]</span></td>
+<td>de 15,53 à 18,98 $</td>
+<td>de 1,88 à 2,30 $</td>
+<td>LiFePO4, 1 cellule</td>
+<td>2560 mAh</td>
+<td>8,25 Wh (publiée par le revendeur)</td>
+<td>76 g</td>
+<td>109 Wh/kg</td>
+<td>52 A</td>
+<td>non dit</td>
+<td>la monnaie n’est pas écrite ; la page écrit « From $15.53 to $18.98 » sans dire pourquoi (une option de languettes ajoute 1,00 $) ; l’énergie 8,25 Wh est celle du titre du revendeur (2 560 mAh), la fiche du fabricant donne 8,58 Wh (2,6 Ah) : 113 Wh/kg, et de 1,81 à 2,21 $ par wattheure</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce qu’on en tire :</p>
+<ul>
+<li><strong>La cellule nue coûte le moins par wattheure</strong> : 0,49 $ la Molicel P45B (épuisée ce jour-là), 0,50 $ la Samsung 25R, contre 2,14 $ US
+  pour un pack LiPo de 2 cellules et 1,44 $ US pour un pack de 3. Mais une cellule nue n’est pas une batterie : il faut l’assembler, la
+  souder, la protéger.</li>
+<li><strong>La LiFePO4 coûte presque le plus</strong> : de 1,88 à 2,30 $ par wattheure pour la 26650 lue, contre 2,14 $ US pour le pack LiPo de 2 cellules ; sa fiche promet plus de 4 000 cycles.</li>
+<li><strong>Autour de la batterie</strong> : un régulateur abaisseur de 6 V, de 3,3 à 8 A selon la tension d’entrée, 44,95 $ US <span class="m-ref">[<a href="#s-14">14</a>]</span> ;
+  l’alimentation officielle du Raspberry Pi 5, 14,04 $ <span class="m-ref">[<a href="#s-26">26</a>]</span>. Les prix des chargeurs, des cartes de protection et des piles
+  NiMH n’ont pas été lus.</li>
+</ul>
+<h2 id="6-ce-que-choisissent-les-fabricants-dhumanoïdes">6. Ce que choisissent les fabricants d’humanoïdes</h2>
+<p>Ce qui suit sépare ce que le fabricant publie (sa page, sa fiche, son article) de ce que la presse rapporte. Dans les pages lues, plusieurs n’indiquent pas l’énergie de leur batterie. Entre guillemets français, les mots en anglais sont ceux de la source ; les mots en français sont traduits de l’anglais, et leurs mots exacts sont au registre (§ 2).</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 7 (il défile de côté)"><table style="min-width: 900px">
+<thead>
+<tr>
+<th>Robot</th>
+<th>L’énergie</th>
+<th>L’autonomie annoncée</th>
+<th>La batterie s’échange ?</th>
+<th>La recharge</th>
+<th>D’où viennent les faits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tesla Optimus</strong> (2022)</td>
+<td>2,3 kWh à 52 V, à l’avant du torse ; 100 W assis, 500 W en marche rapide <span class="m-ref">[<a href="#s-30">30</a>]</span></td>
+<td>« une journée de travail », selon Tesla</td>
+<td>non dit</td>
+<td>non dit</td>
+<td>la présentation de 2022, rapportée par la presse ; rien de plus récent n’a été lu</td>
+</tr>
+<tr>
+<td><strong>Figure 03</strong></td>
+<td>2,3 kWh <span class="m-ref">[<a href="#s-31">31</a>]</span></td>
+<td>5 h « à pleine performance »</td>
+<td>non dit</td>
+<td>2 kW, sans fil, par des bobines dans les pieds <span class="m-ref">[<a href="#s-32">32</a>]</span></td>
+<td>publié</td>
+</tr>
+<tr>
+<td><strong>Figure 02</strong></td>
+<td>2,25 kWh (chiffre posé dans la question du journaliste ; Figure répond sans le corriger) <span class="m-ref">[<a href="#s-33">33</a>]</span></td>
+<td>5 h « visées »</td>
+<td>oui, « mais pas vite »</td>
+<td>non dit</td>
+<td>une entrevue, dans la presse</td>
+</tr>
+<tr>
+<td><strong>Unitree G1</strong></td>
+<td>13 cellules en série, 9 000 mAh (l’énergie n’est pas publiée) <span class="m-ref">[<a href="#s-34">34</a>]</span></td>
+<td>environ 2 h</td>
+<td>oui : « Quick Release »</td>
+<td>un chargeur de 54 V et 5 A</td>
+<td>publié</td>
+</tr>
+<tr>
+<td><strong>Unitree H1</strong></td>
+<td>864 Wh, 15 Ah, 67,2 V au plus <span class="m-ref">[<a href="#s-35">35</a>]</span></td>
+<td>non lue</td>
+<td>oui : « quickly replaceable »</td>
+<td>non dit</td>
+<td>publié</td>
+</tr>
+<tr>
+<td><strong>Agility Digit 5</strong> (en développement)</td>
+<td>non lue dans la page</td>
+<td>90 min, rechargées en 9 min (10 pour 1, contre 2 pour 1 pour Digit 4) ; « plus de 20 h de travail par jour » <span class="m-ref">[<a href="#s-36">36</a>]</span></td>
+<td>non dit</td>
+<td>une batterie à charge ultra-rapide de Nyobolt</td>
+<td>la presse, d’après Agility</td>
+</tr>
+<tr>
+<td><strong>Boston Dynamics Atlas</strong></td>
+<td>non lue dans la page</td>
+<td>4 h ; 2 h en levant lourd <span class="m-ref">[<a href="#s-37">37</a>]</span></td>
+<td>oui : il la change lui-même, en 3 min</td>
+<td>1,5 h de charge ; 110 V</td>
+<td>publié</td>
+</tr>
+<tr>
+<td><strong>1X NEO</strong></td>
+<td>842 Wh <span class="m-ref">[<a href="#s-38">38</a>]</span></td>
+<td>4 h</td>
+<td>non dit</td>
+<td>6 min de charge par heure d’autonomie ; il se branche seul</td>
+<td>publié</td>
+</tr>
+<tr>
+<td><strong>Apptronik Apollo 2</strong></td>
+<td>non lue dans la page</td>
+<td>non chiffrée (Apollo, en 2023 : 4 h attendues <span class="m-ref">[<a href="#s-39">39</a>]</span>)</td>
+<td>oui : « 7x22 » <span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+<td>non dit</td>
+<td>publié ; 2023 : la presse</td>
+</tr>
+<tr>
+<td><strong>Fourier GR-2, GR-3</strong></td>
+<td>GR-2 : environ 950 Wh, 39,6 V, 9 kg au plus <span class="m-ref">[<a href="#s-41">41</a>]</span></td>
+<td>GR-2 : environ 2 h ; GR-3 : jusqu’à 3 h <span class="m-ref">[<a href="#s-42">42</a>]</span></td>
+<td>GR-2 : amovible ; GR-3 : deux batteries, échangeables à chaud</td>
+<td>GR-2 : environ 2 h</td>
+<td>GR-2 : publié ; GR-3 : la presse</td>
+</tr>
+<tr>
+<td><strong>UBTech Walker S2</strong></td>
+<td>non lue dans la page</td>
+<td>non lue dans la page</td>
+<td>oui : il la change lui-même, en 3 min, sans s’éteindre (deux batteries) <span class="m-ref">[<a href="#s-43">43</a>]</span></td>
+<td>il choisit d’échanger ou de charger</td>
+<td>publié</td>
+</tr>
+<tr>
+<td><strong>Xpeng IRON</strong></td>
+<td>non lue dans la page : une batterie « tout solide » <span class="m-ref">[<a href="#s-24">24</a>]</span></td>
+<td>non lue dans la page</td>
+<td>non dit</td>
+<td>non dit</td>
+<td>la presse</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quand un fabricant publie l’énergie et l’autonomie, leur rapport donne la puissance moyenne de son robot (calculée par le script ; pour
+le G1, l’énergie est notre calcul : 13 × 3,6 V × 9 Ah ; pour Figure 02, l’énergie est le chiffre de la question du journaliste) :</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 8 (il défile de côté)"><table style="min-width: 480px">
+<thead>
+<tr>
+<th>Robot</th>
+<th>Énergie</th>
+<th>Autonomie annoncée</th>
+<th>Puissance moyenne qu’elle implique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figure 03</td>
+<td>2300 Wh</td>
+<td>5 h</td>
+<td>460 W</td>
+</tr>
+<tr>
+<td>Figure 02</td>
+<td>2250 Wh</td>
+<td>5 h</td>
+<td>450 W</td>
+</tr>
+<tr>
+<td>1X NEO</td>
+<td>842 Wh</td>
+<td>4 h</td>
+<td>210 W</td>
+</tr>
+<tr>
+<td>Unitree G1</td>
+<td>421 Wh</td>
+<td>2 h</td>
+<td>211 W</td>
+</tr>
+<tr>
+<td>Fourier GR-2</td>
+<td>950 Wh</td>
+<td>2 h</td>
+<td>475 W</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce qui se dessine :</p>
+<ul>
+<li><strong>De 1,5 à 5 heures</strong> (Digit 5 : 90 minutes ; Figure : 5 heures). Aucun de ceux qui chiffrent leur autonomie n’annonce une journée de 8 heures sur une charge (Tesla disait en
+  2022 « une journée de travail », sans chiffre) : ils la contournent. La fiche de GR-2 donne, dans le bloc de sa batterie, environ
+  950 Wh et « Total Weight ≤ 9 kg » : au moins 105 Wh/kg au niveau du pack (950 divisés par 9 : 105,6 ; notre calcul).</li>
+<li><strong>Trois façons de ne pas s’arrêter</strong> : changer la batterie (Atlas et Walker S2 la changent eux-mêmes en 3 minutes ; G1, H1, Apollo 2,
+  GR-3 la font changer vite) ; charger vite (Digit 5 : 9 minutes pour 90 de travail ; NEO : 6 minutes par heure) ; charger sans câble
+  (Figure 03, par les pieds, à 2 kW).</li>
+<li><strong>La sécurité devient un argument</strong> : Figure demande à sa batterie de ne laisser sortir aucune flamme si une cellule lâche, et a dû
+  faire écrire une norme UL pour les robots humanoïdes, faute d’en trouver une <span class="m-ref">[<a href="#s-31">31</a>]</span>.</li>
+<li><strong>À l’échelle de nos robots</strong> : 500 W pour 73 kg, c’est 6,8 W par kilo pour Optimus en marche rapide (le chiffre de Tesla en 2022, rapporté par la presse) ; N0.8 dépense 77 W par kilo au
+  banc de son record (une estimation de notre modèle). La source d’Optimus ne dit pas où va sa puissance : seuls les deux ordres de
+  grandeur se comparent.</li>
+</ul>
+<h2 id="7-la-sécurité">7. La sécurité</h2>
+<ul>
+<li><strong>La charge.</strong> Le lithium-ion se charge à courant constant puis à tension constante, à 4,20 V par cellule, à 50 mV près ; plein, le
+  courant doit être coupé : une charge d’entretien dépose du lithium métallique et compromet la sûreté <span class="m-ref">[<a href="#s-44">44</a>]</span>. La LiFePO4 s’arrête à
+  3,6 V <span class="m-ref">[<a href="#s-19">19</a>]</span>. Une LiPo se charge comme un Li-ion <span class="m-ref">[<a href="#s-22">22</a>]</span>. Dans un pack de plusieurs cellules, l’équilibrage
+  égalise les cellules : un moniteur de batterie peut le faire, ce qui prolonge l’autonomie et la vie de la batterie <span class="m-ref">[<a href="#s-45">45</a>]</span> ; le pack LiPo
+  de 2 cellules lu a une prise d’équilibrage pour le chargeur <span class="m-ref">[<a href="#s-16">16</a>]</span> ; la page de celui de 3 cellules écrit « Balance plug
+  with built-in chip » dans son texte et « Balance: Not Applicable » dans ses spécifications <span class="m-ref">[<a href="#s-27">27</a>]</span>.</li>
+<li><strong>La décharge.</strong> Notre règle : jamais une LiPo sous 3,0 V (nos fichiers, 29 novembre) ; nos tableaux prennent 3,0 V pour tout le lithium, sauf 2,5 V pour la LiFePO4 (§ 3) ; ni le régulateur ni les servos ne
+  coupent seuls. C’est le rôle du circuit de protection.</li>
+<li><strong>Le stockage.</strong> Vers 40 % de charge (environ 3,82 V par cellule de Li-ion au repos), au frais : 15 °C est la température recommandée
+  <span class="m-ref">[<a href="#s-46">46</a>]</span>. Le gonflement d’une poche est un signe de dommage ou d’emballement thermique <span class="m-ref">[<a href="#s-47">47</a>]</span> ; il vient d’un gaz qui s’accumule à la
+  charge <span class="m-ref">[<a href="#s-22">22</a>]</span>. Notre règle, que ces sources ne disent pas : une poche qui gonfle sort du robot.</li>
+<li><strong>Le BMS</strong> (le système de gestion de la batterie). Il surveille la tension, le courant et la température, et répond : un signal, un
+  interrupteur qui empêche la charge ou la décharge, un fusible qui s’ouvre ; un moniteur suit chaque cellule et peut les équilibrer
+  <span class="m-ref">[<a href="#s-45">45</a>]</span>. Celui de Figure coupe la surcharge, la décharge profonde, la surchauffe et le court-circuit <span class="m-ref">[<a href="#s-31">31</a>]</span>.</li>
+<li><strong>Le transport.</strong> Une batterie au lithium passe huit essais (UN 38.3) avant de voyager : l’altitude, le chaud et le froid, les
+  vibrations, les chocs, le court-circuit, l’impact, la surcharge, la décharge forcée <span class="m-ref">[<a href="#s-48">48</a>]</span> ; la LiFePO4 lue les a passés
+  <span class="m-ref">[<a href="#s-19">19</a>]</span>. En avion, au Canada : jusqu’à 100 Wh, en cabine ; de 101 à 160 Wh, deux batteries de rechange au plus, protégées
+  une à une, avec l’accord du transporteur ; au-delà de 160 Wh, pas en cabine ; les wattheures, c’est la tension fois les ampères-heures
+  <span class="m-ref">[<a href="#s-49">49</a>]</span>. D’où notre règle : chaque batterie sous 100 Wh.</li>
+<li><strong>Le feu.</strong> L’emballement thermique : une cellule qui chauffe plus vite qu’elle ne refroidit, plus de 20 °C par minute, plus de 300 °C,
+  des gaz, de la fumée, du feu <span class="m-ref">[<a href="#s-50">50</a>]</span>. Des cellules peuvent être éjectées et propager le feu ; un feu éteint peut reprendre ;
+  les signes : une fissure, un gonflement, un sifflement, des gaz, une chaleur qui monte <span class="m-ref">[<a href="#s-47">47</a>]</span>. La chimie compte : un guide tiers
+  situe l’emballement vers 150 °C pour le NCA, 210 °C pour le NMC, 270 °C pour le LiFePO4, « très sûr même plein » <span class="m-ref">[<a href="#s-15">15</a>]</span> ; la LiFePO4
+  lue passe l’essai du clou « au niveau EUCAR 4 » selon sa fiche (une échelle que nos sources ne définissent pas : à ne pas lire comme
+  une bonne note avant de l’avoir lue) <span class="m-ref">[<a href="#s-19">19</a>]</span>.</li>
+</ul>
+<h2 id="8-notre-choix-robot-par-robot">8. Notre choix, robot par robot</h2>
+<p>Un plan, pas un essai : rien n’est acheté, rien n’est monté. Chaque batterie reste sous 100 Wh.</p>
+<ul>
+<li><strong>N0.8</strong> : trois Samsung 25R en série (3S, 10,8 V, 27 Wh, 135 g de cellules), une carte de protection 3S, et deux régulateurs abaisseurs :
+  6 V pour les quatre MG92B (le Pololu lu donne de 3,3 à 8 A et demande 6,5 V à l’entrée au moins ; trois cellules vides, 9,0 V, le permettent), 5 V pour les treize SG90 (il devra tenir 8,5 A en pointe ; pas encore
+  choisi). Environ 26 minutes à la puissance de son record. Notre simulation compte les SG90 à 4,8 V : un rail de 5 V est notre choix le
+  plus proche.</li>
+<li><strong>N0.1</strong> garde ses quatre piles NiMH : 4,8 V sans régulateur, et ses records sont comptés à 4,8 V.</li>
+<li><strong>Le grand robot de 80 cm</strong> : quatre Molicel P45B en série (4S, 14,4 V, 64,8 Wh, 280 g de cellules), une carte de protection 4S avec une
+  sonde de température, et trois rails : 6,8 V pour les huit DS3240 (31 A en pointe ; le régulateur n’est pas choisi), 8,4 V pour les deux
+  KST, 7,2 V pour B0. Environ 25 minutes (de 18 à 40). Quatre cellules plutôt que trois : la batterie vide (12 V) garde 3,6 V de marge sur
+  le rail de 8,4 V, au lieu de 0,6. Deux en parallèle doubleraient l’autonomie, mais dépasseraient 100 Wh.</li>
+<li><strong>Le bras B0 sur la table</strong> : sur le secteur, comme le SO-ARM100, que son dépôt alimente en 5 V dans sa version à servos de 7,4 V, au prix
+  d’un peu de couple <span class="m-ref">[<a href="#s-51">51</a>]</span> ; notre simulation lui donne son couple de 7,4 V (1,912 N·m) : une alimentation de 7 à 7,4 V, 15 A en
+  pointe, la rejoindrait.</li>
+<li><strong>La base à roues et B0</strong> : six Molicel P45B (3S2P, 10,8 V, 97,2 Wh, 420 g de cellules) au lieu de la LiPo 3S de 2 200 mAh prévue
+  (16 minutes à la borne haute) : environ une heure. Les deux Pololu directement sur la batterie (leur vitesse suit sa tension, de 9 à
+  12,6 V), B0 par un régulateur de 7,2 V, le Raspberry Pi 5 par un régulateur de 5,1 V et 5 A.</li>
+<li><strong>La main LEAP</strong> : sur son alimentation de 5 V et 30 A tant qu’elle reste au banc ; montée sur un robot, un rail de 5 V qui tienne
+  30 A en pointe (150 W), tiré de la batterie du robot.</li>
+</ul>
+<h2 id="9-ce-qui-nest-pas-établi">9. Ce qui n’est pas établi</h2>
+<ul>
+<li><strong>Aucun robot n’est monté ; aucune batterie n’a été mesurée.</strong> Les 51 W de N0.8 sont une estimation de notre banc (les constantes du
+  SG90 pour tous ses servos, le rendement des engrenages ignoré) ; les autres puissances sont estimées depuis les fiches.</li>
+<li><strong>Des courants manquent</strong> : ni TowerPro ni Adafruit ne publient ceux du MG92B ; KST ne publie pas ceux de l’A15-1810 (nos deux
+  hypothèses du § 4) ; le courant bloqué du SG90 va de 0,36 A (mesuré par un revendeur) à « environ 0,65 A » (un autre) ; celui du Pololu
+  est extrapolé par Pololu ; aucune fiche ne donne le courant en marche du DS3240.</li>
+<li><strong>Le grand robot</strong> : une fourchette, pas une mesure (f de 0,3 à 0,7) ; son bras gauche et son cou ne sont pas comptés. <strong>La base</strong> : la
+  consommation du Raspberry Pi 5 n’a pas été lue (le site de son fabricant nous a demandé une vérification anti-robot ; nous l’avons
+  laissé).</li>
+<li><strong>Les humanoïdes</strong> : les pages lues de Boston Dynamics, Agility, Apptronik, UBTech et Xpeng n’indiquent pas l’énergie de leur batterie ; l’énergie du G1
+  est notre calcul ; les chiffres d’Optimus sont ceux de 2022, rapportés par la presse ; Figure dit sa batterie « en cours » de
+  certification UN38.3 et UL2271 dans un article et « certifiée » dans sa conclusion, puis UN38.3 « obtenue » trois mois plus tard ; les
+  autonomies sont celles qu’annoncent les fabricants, sans conditions toujours dites.</li>
+<li><strong>Les prix</strong> viennent de revendeurs ; quatre pages n’écrivent pas leur monnaie ; une cellule était épuisée ; ils changent. Les fiches
+  de la Samsung 25R, de la Molicel P45B, de l’eneloop et du KST A15-1810 sont des copies hébergées par des tiers ; Battery University est le guide d’un
+  fabricant de chargeurs (Cadex). Le nombre de cycles de la 25R et de l’eneloop n’a pas été lu.</li>
+<li><strong>Le solide</strong> : un échantillon mesuré par son fabricant, une annonce sans chiffres ; aucune cellule « tout solide » lue ne se vend (le menu d’un revendeur lu liste des « semi-solid-state
+  batteries », que nous n’avons pas ouvertes).</li>
+</ul>
+<h2 id="les-sources">Les sources</h2>
+<p>Chaque source a été ouverte le 7 décembre 2026 ; son texte est gardé dans notre dossier de travail, et ses mots exacts sont dans le
+registre (téléchargeable au § 2), vérifiés contre ce texte par un script. Après le lien, ce qui y a été lu, et d’où vient le fait (le
+fabricant, un revendeur, un guide, une agence publique, un laboratoire, la presse). Nos propres cahiers (R-161, R-263, R-267, R-306, R-309, R-ROUES) sont nommés dans le texte. Entre guillemets français, les mots en anglais sont ceux de la source ; les mots en français sont traduits de l’anglais, et leurs mots exacts sont au registre.</p>
+<ol class="m-sources">
+<li id="s-1" value="1"><b>SG90 (analog), la page du produit</b>, TowerPro (Taïwan). <a href="https://towerpro.com.tw/product/sg90-analog/" rel="noopener">towerpro.com.tw</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 9 g ; 1,8 kg·cm bloqué à 4,8 V ; tension de service : 4,8 V. Aucun courant publié.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-2" value="2"><b>Servo Motor Micro SG90</b>, ProtoSupplies (revendeur). <a href="https://protosupplies.com/product/servo-motor-micro-sg90/" rel="noopener">protosupplies.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: À 5 V : environ 10 mA au repos, de 100 à 250 mA quand il bouge, 360 mA au plus bloqué (« measured » : leur mesure).</span> <span class="m-statut">revendeur</span></li>
+<li id="s-3" value="3"><b>SG90 Micro Servo</b>, PCBoard.ca (revendeur, Canada). <a href="https://www.pcboard.ca/sg90-servo" rel="noopener">pcboard.ca</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Une alimentation de 4,8 à 6 V ; environ 10 mA au repos ; « jusqu’à environ 650 mA » bloqué.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-4" value="4"><b>MG92B, la page du produit</b>, TowerPro (Taïwan). <a href="https://towerpro.com.tw/product/mg92b/" rel="noopener">towerpro.com.tw</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 13,8 g ; 3,1 kg·cm bloqué à 5,0 V, 3,5 à 6,0 V ; tension de service : 5,0 à 6,6 V. Aucun courant publié.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-5" value="5"><b>Micro Servo - High Powered, High Torque Metal Gear - TowerPro MG92B</b>, Adafruit (revendeur). <a href="https://www.adafruit.com/product/2307" rel="noopener">adafruit.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 3,1 kg·cm à « 4,8 V » (TowerPro dit 5,0 V), 3,5 à 6,0 V ; 5,0 à 6,6 V ; 14 g. Aucun courant publié.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-6" value="6"><b>DS3240 6V 40 kg.cm 180deg RC Digital Servo Motor</b>, Evelta (revendeur, Inde). <a href="https://evelta.com/ds3240-6v-40kg-cm-180deg-1-342-rc-digital-servo-motor-waterproof-ip66/" rel="noopener">evelta.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Marque DSServo ; de 4,8 à 6,8 V ; 60 g ; à 6,8 V : 5 mA à l’arrêt, 0,17 s pour 60° à vide, 45 kg·cm et 3,9 A bloqué. Aucun courant en marche publié.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-7" value="7"><b>A15-1810, Technical Specification (2021)</b>, KST (Shenzhen) ; la fiche, sur le serveur d’un revendeur. <a href="https://cdn.shopify.com/s/files/1/0759/8009/files/KST_A15-1810_20210612.pdf" rel="noopener">cdn.shopify.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Tension nominale 7,4 V, plage de 6,0 à 8,4 V ; 15, 18 et 20 kg·cm à 6,0, 7,4 et 8,4 V ; moteur sans fer (« Coreless ») ; 42 g. Aucun courant publié.</span> <span class="m-statut">fabricant (fiche, copie chez un revendeur)</span></li>
+<li id="s-8" value="8"><b>STS3215, Product Specification (7,4 V, 19 kg·cm)</b>, Feetech (Shenzhen). <a href="https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf" rel="noopener">feetechrc.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: À 6 et 7,4 V : 130 et 150 mA à vide ; 16,5 et 19,5 kg·cm, 2 et 2,5 A bloqué ; 6 mA à l’arrêt ; entrée de 4 à 7,4 V ; couple nominal 4 et 5 kg·cm pour 500 et 650 mA ; résistance 2,5 Ω ; 55 g.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-9" value="9"><b>50:1 Metal Gearmotor 37Dx70L mm 12V with 64 CPR Encoder (Helical Pinion), les caractéristiques</b>, Pololu (Las Vegas). <a href="https://www.pololu.com/product/4753/specs" rel="noopener">pololu.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: À 12 V : 200 tr/min et 0,2 A à vide ; 5,5 A et 21 kg·cm bloqué (« une extrapolation théorique ») ; 10 W au plus ; rendement maximal 51 % à 180 tr/min, 2,2 kg·cm et 0,66 A ; 205 g.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-10" value="10"><b>XC330-M288-T, e-Manual</b>, ROBOTIS (Corée). <a href="https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/" rel="noopener">emanual.robotis.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 23 g ; bloqué : 0,93 N·m et 1,80 A à 5,0 V, 1,10 N·m et 2,15 A à 6,0 V ; entrée de 3,7 à 6,0 V (5,0 V recommandés) ; 17 mA au repos.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-11" value="11"><b>XL330-M288-T, e-Manual</b>, ROBOTIS (Corée). <a href="https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/" rel="noopener">emanual.robotis.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 18 g ; bloqué : 0,52 N·m et 1,47 A à 5,0 V, 0,60 N·m et 1,74 A à 6,0 V ; entrée de 3,7 à 6,0 V ; 17 mA au repos.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-12" value="12"><b>LEAP Hand, la liste des pièces (version 1)</b>, Carnegie Mellon University (le projet LEAP Hand). <a href="https://v1.leaphand.com/parts" rel="noopener">v1.leaphand.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 16 moteurs, XC330-M288-T (« Full ») ou XL330-M288-T (« Lite ») ; une alimentation « 5v 30a » (19,99 $ dans la liste, une liste datée d’août 2023 ; la monnaie n’est pas écrite).</span> <span class="m-statut">site du projet</span></li>
+<li id="s-13" value="13"><b>BU-402: What Is C-rate?</b>, Battery University (Cadex Electronics). <a href="https://batteryuniversity.com/article/bu-402-what-is-c-rate" rel="noopener">batteryuniversity.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Le taux C : à 1 C, une batterie de 1 Ah donne 1 A pendant une heure ; à 2 C, 2 A pendant 30 minutes.</span> <span class="m-statut">guide (tiers)</span></li>
+<li id="s-14" value="14"><b>6V, 5.5A Step-Down Voltage Regulator D36V50F6</b>, Pololu (Las Vegas). <a href="https://www.pololu.com/product/4092" rel="noopener">pololu.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Un régulateur abaisseur de 6 V : entrée de 6,5 à 50 V ; de 3,3 à 8 A en continu selon les cas ; rendement de 80 à 95 % ; protections (inversion, sous- et surtension, surintensité, court-circuit, chaleur) ; 44,95 US$ l’unité, 203 en stock.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-15" value="15"><b>BU-205: Types of Lithium-ion</b>, Battery University (Cadex Electronics). <a href="https://batteryuniversity.com/article/bu-205-types-of-lithium-ion" rel="noopener">batteryuniversity.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: LFP : 3,2 à 3,3 V ; de 90 à 120 Wh/kg ; 2 000 cycles et plus ; coupure de décharge à 2,50 V (« plus bas que 2 V : dommage ») ; emballement thermique à 270 °C, « très sûre même pleine ». NMC : 3,6 à 3,7 V ; de 150 à 220 Wh/kg ; de 1 000 à 2 000 cycles ; 210 °C. NCA : 3,6 V ; de 200 à 260 Wh/kg ; 500 cycles ; 150 °C. Les autres lignes « Thermal runaway » du guide : LCO 150 °C, LMO 250 °C ; pour le titanate (LTO), il écrit seulement « One of safest Li-ion batteries », sans chiffre.</span> <span class="m-statut">guide (tiers)</span></li>
+<li id="s-16" value="16"><b>Gens Ace G-Tech Smart 2S LiPo Battery 45C (7.4V/1300mAh)</b>, AMain Hobbies (revendeur, États-Unis). <a href="https://www.amainhobbies.com/gens-ace-2s-lipo-battery-45c-7.4v-1300mah-gea2s130045d/p1336212" rel="noopener">amainhobbies.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 20,59 $ US (« All prices shown in USD ») ; en stock ; 1 300 mAh, 45C, 7,4 V ; 90 g ; la page annonce 9,62 Wh ; une prise d’équilibrage à puce.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-17" value="17"><b>INR18650-25R, la fiche (mars 2013)</b>, Samsung SDI ; la fiche, sur le serveur d’un revendeur (akkuman.de). <a href="https://www.akkuman.de/shop/mediafiles/PDF/18650%20Lithium/samsung%20inr18650-25r%2036v%202550mah%208c%2020a.pdf" rel="noopener">akkuman.de</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Chimie NCA ; 45,0 g au plus (43,5 mesurés) ; 3,6 V nominal ; charge CC-CV à 4,2 V ; fin de décharge 2,5 V ; 20 A en continu, 100 A moins d’une seconde ; 2 500 mAh à 0,2 C, 2 450 à 10 A.</span> <span class="m-statut">fabricant (fiche, copie chez un revendeur)</span></li>
+<li id="s-18" value="18"><b>Cell Specifications of INR-21700-P45B (version 0.2)</b>, E-One Moli Energy (Molicel) ; copie hébergée par un revendeur (kronium.cz). <a href="https://www.kronium.cz/uploads/p45b-datasheet.pdf" rel="noopener">kronium.cz</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 4,5 Ah (4,35 au moins) ; 3,6 V nominal ; 4,20 V en fin de charge ; 2,5 V en fin de décharge ; 45 A en continu au plus (« la vie en cycles baisse aux forts courants ») ; 70,0 g au plus ; au moins 80 % de la capacité mesurée à 4,5 A (4,20 Ah) après 500 cycles à 4,5 A ; charge de 0 à 60 °C.</span> <span class="m-statut">fabricant (spécification, copie chez un revendeur)</span></li>
+<li id="s-19" value="19"><b>26650 Power Cell, ANR26650M1B (la fiche, 2022)</b>, Lithium Werks (anciennement les cellules d’A123). <a href="https://lithiumwerks.com/wp-content/uploads/2022/08/26650-Power-Cell-080322.pdf" rel="noopener">lithiumwerks.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: LiFePO4 : 3,3 V ; 2,6 Ah (2,5 au moins) ; 8,58 Wh ; plus de 4 000 cycles à 1 C, vidée à 100 % ; 52 A en continu (20 C), 120 A pendant 10 s ; 2 V au plus bas ; charge à 3,6 V ; 76,0 g ; UN 38.3, UL 1642, IEC 62133-2 ; essais d’abus : clou EUCAR 4, surcharge EUCAR 2.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-20" value="20"><b>Cell Type BK-3MCC (eneloop AA), la fiche</b>, Panasonic ; copie hébergée par un tiers (peak-system.com). <a href="https://www.peak-system.com/produktcd/Tools/PCAN-Diag%20FD/Documentation/Addendum%20Batteries/Panasonic_Cell%20Type%20BK-3MCC.pdf" rel="noopener">peak-system.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: NiMH ; 2 000 mAh typiques, 1 900 au moins ; 1,2 V ; environ 25 mΩ ; environ 27 g ; décharge jusqu’à 1,0 V.</span> <span class="m-statut">fabricant (fiche, copie chez un tiers)</span></li>
+<li id="s-21" value="21"><b>A First Look at the QSE-5 B Sample (23 octobre 2024)</b>, QuantumScape. <a href="https://www.quantumscape.com/blog/a-first-look-at-the-qse-5-b-sample/" rel="noopener">quantumscape.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Un échantillon de la cellule à électrolyte solide QSE-5 (environ 5 Ah, pour l’automobile, « le premier produit commercial prévu ») : 21,6 Wh mesurés à C/5 et 25 °C, 844 Wh/L, 301 Wh/kg.</span> <span class="m-statut">fabricant (annonce)</span></li>
+<li id="s-22" value="22"><b>BU-206: Lithium-polymer: Substance or Hype?</b>, Battery University (Cadex Electronics). <a href="https://batteryuniversity.com/article/bu-206-lithium-polymer-substance-or-hype" rel="noopener">batteryuniversity.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Pour l’utilisateur, le lithium-polymère est un lithium-ion (mêmes matériaux), souvent en poche ; léger et puissant, le choix des modélistes ; ses poches peuvent gonfler.</span> <span class="m-statut">guide (tiers)</span></li>
+<li id="s-23" value="23"><b>BU-203: Nickel-based Batteries</b>, Battery University (Cadex Electronics). <a href="https://batteryuniversity.com/article/bu-203-nickel-based-batteries" rel="noopener">batteryuniversity.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Le NiMH perd 20 % de sa charge dans les 24 heures qui suivent la charge, puis 10 % par mois ; l’eneloop garde 85 % après un an de stockage (le tableau 2).</span> <span class="m-statut">guide (tiers)</span></li>
+<li id="s-24" value="24"><b>Xpeng AI Day: new AI model powering robots, robotaxis, and flying cars (5 novembre 2025)</b>, Electrek. <a href="https://electrek.co/2025/11/05/xpeng-ai-day-new-ai-model-powering-robots-robotaxis-and-flying-cars/" rel="noopener">electrek.co</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Le nouvel IRON de Xpeng utilise une batterie « tout solide », sans aucune donnée publiée sur sa capacité ni son autonomie.</span> <span class="m-statut">presse</span></li>
+<li id="s-25" value="25"><b>LiFePO4 26650 Rechargeable Cell: 3.3V 2560 mAh, 52A/20C Rate, 8.25Wh, ANR26650M1B</b>, BatterySpace (revendeur, États-Unis). <a href="https://www.batteryspace.com/LiFePO4-26650-Rechargeable-Cell-3.3V-2560-mAh-50A-Rate-8.25Wh-ANR26650M.aspx" rel="noopener">batteryspace.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: De 15,53 à 18,98 $ (la monnaie n’est pas écrite ; la page ne dit pas pourquoi : une option de languettes ajoute 1,00 $) ; 2 560 mAh et 8,25 Wh dans le titre (2 600 mAh typiques dans la fiche) ; 76 g ; « UN38.3 Passed » ; le menu de la page liste des « Semi-solid-state batteries ».</span> <span class="m-statut">revendeur</span></li>
+<li id="s-26" value="26"><b>Official Raspberry Pi 27W PD Power Supply 5.1V 5A with USB C</b>, Adafruit (revendeur). <a href="https://www.adafruit.com/product/5814" rel="noopener">adafruit.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: L’alimentation officielle du Raspberry Pi 5 : 5,1 V et 5 A, 27 W au plus ; 14,04 $ (la monnaie n’est pas écrite), en stock.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-27" value="27"><b>Gens Ace G-Tech Smart 3S LiPo Battery 60C (11.1V/2200mAh) w/XT60</b>, AMain Hobbies (revendeur, États-Unis). <a href="https://www.amainhobbies.com/gens-ace-adventure-3s-50c-lipo-battery-pack-w-tstyle-connector-11.1v-2200mah-ga-b1130/p1001149" rel="noopener">amainhobbies.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: L’adresse mène au G-Tech Smart 3S 60C à prise XT60 : 35,09 $ US ; en stock ; 185 g ; la page annonce 24,42 Wh ; son texte parle d’une prise d’équilibrage à puce (« Balance plug with built-in chip »), mais ses spécifications écrivent « Balance: Not Applicable ».</span> <span class="m-statut">revendeur</span></li>
+<li id="s-28" value="28"><b>Molicel 21700 P45B 4500mAh 45A Battery</b>, 18650 Battery Store (revendeur, États-Unis). <a href="https://www.18650batterystore.com/products/molicel-p45b" rel="noopener">18650batterystore.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 7,99 $ (la monnaie n’est pas écrite) ; épuisé ; 4 500 mAh, 45 A.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-29" value="29"><b>Samsung 25R 18650 2500mAh 20A Battery</b>, 18650 Battery Store (revendeur, États-Unis). <a href="https://www.18650batterystore.com/products/samsung-25r-18650" rel="noopener">18650batterystore.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 4,50 $ (la monnaie n’est pas écrite) ; en stock.</span> <span class="m-statut">revendeur</span></li>
+<li id="s-30" value="30"><b>Elon Musk unveils Optimus Tesla Bot (2 octobre 2022)</b>, Tesla Oracle (presse, d’après la présentation de Tesla). <a href="https://teslaoracle.com/2022/10/02/elon-musk-unveils-optimus-tesla-bot-produced-at-high-volume-low-cost-brain-to-navigate-the-world" rel="noopener">teslaoracle.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Présenté en 2022 : 100 W assis, 500 W en marche rapide ; 73 kg ; 2,3 kWh à 52 V nominal, à l’avant du torse, « assez pour une journée de travail » selon Tesla ; électronique, capteurs, fusibles, BMS et distribution dans un seul pack.</span> <span class="m-statut">presse (d'après la présentation du fabricant)</span></li>
+<li id="s-31" value="31"><b>F.03 Battery Development (17 juillet 2025)</b>, Figure AI. <a href="https://figure.ai/news/f-03-battery-development" rel="noopener">figure.ai</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 2,3 kWh, 5 h à pleine performance ; charge rapide de 2 kW, refroidie ; BMS maison (surcharge, décharge profonde, chaleur, court-circuit) ; le pack, pièce de structure du torse, tient une chute de 1 m sur le béton ; anti-propagation, aucune flamme si une cellule lâche ; « en cours » de certification UN38.3 et UL2271 (la conclusion dit « la première batterie de robot certifiée UL ») ; +94 % de densité d’énergie depuis F.01.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-32" value="32"><b>Introducing Figure 03 (9 octobre 2025)</b>, Figure AI. <a href="https://www.figure.ai/news/introducing-figure-03" rel="noopener">figure.ai</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: La recharge sans fil : des bobines dans les pieds, le robot monte sur un support et charge à 2 kW ; la batterie a déjà obtenu la certification UN38.3.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-33" value="33"><b>Figure 02: The New Humanoid Robot (6 août 2024)</b>, IEEE Spectrum. <a href="https://spectrum.ieee.org/figure-new-humanoid-robot" rel="noopener">spectrum.ieee.org</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Figure 02 : 2,25 kWh (dans la question) ; la batterie s’échange, « mais pas vite » ; 5 h d’autonomie « visées ».</span> <span class="m-statut">presse (entrevue avec le fabricant)</span></li>
+<li id="s-34" value="34"><b>Unitree G1, la fiche</b>, Unitree Robotics (Hangzhou). <a href="https://www.unitree.com/g1" rel="noopener">unitree.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Une batterie au lithium de 13 cellules en série, intelligente, à retrait rapide, 9 000 mAh ; chargeur 54 V 5 A ; environ 2 h ; environ 35 kg avec la batterie.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-35" value="35"><b>Unitree H1, la fiche</b>, Unitree Robotics (Hangzhou). <a href="https://www.unitree.com/h1" rel="noopener">unitree.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 864 Wh, changeable rapidement ; 15 Ah (0,864 kWh), 67,2 V au plus ; environ 47 kg.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-36" value="36"><b>Agility chooses Nyobolt for ultra-fast charging for Digit 5 humanoid (octobre 2026)</b>, The Robot Report. <a href="https://www.therobotreport.com/agility-robotics-chooses-nyobolt-ultra-fast-charging-digit-5-humanoid/" rel="noopener">therobotreport.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Digit 5 (en développement) : une batterie Nyobolt, 90 minutes de travail, 9 minutes de charge (10 pour 1, contre 2 pour 1 pour Digit 4) ; « plus de 20 heures de travail par jour » selon Agility.</span> <span class="m-statut">presse (d'après Agility et Nyobolt)</span></li>
+<li id="s-37" value="37"><b>Atlas, Specifications (révision du 15.10.2026)</b>, Boston Dynamics. <a href="https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf" rel="noopener">bostondynamics.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 4 h d’autonomie, 2 h en levant lourd ; il change seul sa batterie en 3 min (la charge : 1,5 h) ; 110 V (220 V en option) ; 90 kg.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-38" value="38"><b>NEO, la fiche</b>, 1X Technologies. <a href="https://www.1x.tech/neo" rel="noopener">1x.tech</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: 842 Wh ; 4 h ; la charge rapide : 6 min par heure d’autonomie ; il se branche seul.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-39" value="39"><b>Apptronik unveils Apollo humanoid robot (2023)</b>, The Robot Report. <a href="https://www.therobotreport.com/apptronik-unveils-apollo-humanoid-robot/" rel="noopener">therobotreport.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Apollo : 172 cm, 72,5 kg ; la batterie échangeable devrait tenir 4 h (selon l’entreprise).</span> <span class="m-statut">presse (d'après le fabricant)</span></li>
+<li id="s-40" value="40"><b>Apollo 2</b>, Apptronik. <a href="https://apptronik.com/apollo/apollo-2" rel="noopener">apptronik.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Des batteries échangeables pour « 7x22 » (22 h sur 24, 7 jours sur 7, notre lecture) ; aucune autonomie chiffrée.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-41" value="41"><b>GR-2, la fiche</b>, Fourier (Shanghai). <a href="https://www.fftai.com/pdf/en/gr2.pdf" rel="noopener">fftai.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Environ 950 Wh, Li-ion ; 9 kg au plus ; 39,6 V nominal, 46,2 V en fin de charge ; 500 cycles au moins (à 80 % de profondeur) ; environ 2 h d’autonomie et 2 h de charge ; batterie amovible ; robot d’environ 63 kg.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-42" value="42"><b>Fourier Launches First Humanoid Care Robot, Advancing Emotional AI in Robotics (7 août 2025)</b>, TMTPost (presse). <a href="https://en.tmtpost.com/post/7651669" rel="noopener">en.tmtpost.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: GR-3 : deux batteries échangeables à chaud, jusqu’à 3 h sans s’éteindre ; GR-2 avait doublé l’autonomie de GR-1.</span> <span class="m-statut">presse</span></li>
+<li id="s-43" value="43"><b>Walker S2</b>, UBTech Robotics (Shenzhen). <a href="https://www.ubtrobot.com/en/humanoid/products/WalkerS2" rel="noopener">ubtrobot.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Un échange autonome de batterie, à chaud, en 3 minutes ; deux batteries, le robot passe de deux à une ; il choisit d’échanger ou de charger selon ses tâches.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-44" value="44"><b>BU-409: Charging Lithium-ion</b>, Battery University (Cadex Electronics). <a href="https://batteryuniversity.com/article/bu-409-charging-lithium-ion" rel="noopener">batteryuniversity.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Les Li-ion au cobalt, nickel, manganèse et aluminium se chargent à 4,20 V par cellule, à 50 mV près ; pleine, le courant doit être coupé : une charge d’entretien dépose du lithium métallique et compromet la sûreté.</span> <span class="m-statut">guide (tiers)</span></li>
+<li id="s-45" value="45"><b>Protector, Monitor or Gauge – Selecting the Correct Battery Electronics for Your Li-ion-powered System (SSZT466)</b>, Texas Instruments. <a href="https://www.ti.com/lit/pdf/sszt466" rel="noopener">ti.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: L’électronique d’une batterie surveille la tension, le courant et la température, et répond : un signal, un interrupteur qui empêche la charge ou la décharge, un fusible qui s’ouvre ; le protecteur, le moniteur (la tension de chaque cellule, l’équilibrage), la jauge (la charge restante).</span> <span class="m-statut">fabricant de puces (note technique)</span></li>
+<li id="s-46" value="46"><b>BU-702: How to Store Batteries</b>, Battery University (Cadex Electronics). <a href="https://batteryuniversity.com/article/bu-702-how-to-store-batteries" rel="noopener">batteryuniversity.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Stocker vers 40 % de charge (environ 3,82 V par cellule de Li-ion au repos) ; la température recommandée : 15 °C.</span> <span class="m-statut">guide (tiers)</span></li>
+<li id="s-47" value="47"><b>Lithium-ion batteries: risks and response strategies</b>, U.S. Fire Administration (FEMA). <a href="https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/" rel="noopener">usfa.fema.gov</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: La surcharge mène à la surchauffe ; des gaz inflammables ; des cellules éjectées qui propagent le feu ; le risque de rallumage après extinction ; les signes : fissures, gonflement, sifflement, gaz visibles, température qui monte.</span> <span class="m-statut">agence publique</span></li>
+<li id="s-48" value="48"><b>UN/DOT 38.3 tests (infographie)</b>, TÜV SÜD (laboratoire d’essais). <a href="https://www.tuvsud.com/-/jssmedia/regions/us/pdf-files/infographics/tuvsud-un-dot-38-3-tests-infographic.pdf" rel="noopener">tuvsud.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Huit essais avant de transporter une batterie au lithium : l’altitude (11,6 kPa plus de 6 h), le chaud et le froid (de -40 à +75 °C), les vibrations, les chocs, le court-circuit externe (à 55 °C ; le boîtier sous 170 °C), l’impact, la surcharge (deux fois le courant recommandé pendant 24 h, puis 7 jours d’observation), la décharge forcée.</span> <span class="m-statut">laboratoire d'essais (tiers)</span></li>
+<li id="s-49" value="49"><b>Guidelines for Batteries</b>, Administration canadienne de la sûreté du transport aérien (ACSTA). <a href="https://www.catsa-acsta.gc.ca/en/guidelines-batteries" rel="noopener">catsa-acsta.gc.ca</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Wh = V × Ah. Jusqu’à 100 Wh : en cabine ; une batterie de rechange en soute seulement avec l’accord du transporteur. De 101 à 160 Wh : au plus 2 de rechange par personne, protégées une à une, avec l’accord du transporteur. Plus de 160 Wh : refusée en cabine ; en soute seulement avec l’accord du transporteur.</span> <span class="m-statut">agence publique</span></li>
+<li id="s-50" value="50"><b>What Is Thermal Runaway?</b>, UL Research Institutes. <a href="https://ul.org/research-updates/what-is-thermal-runaway/" rel="noopener">ul.org</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: L’emballement thermique : la cellule chauffe plus vite qu’elle ne refroidit ; plus de 20 °C par minute, plus de 300 °C, des gaz ou de l’électrolyte projetés, de la fumée, du feu.</span> <span class="m-statut">institut de recherche sur la sécurité</span></li>
+<li id="s-51" value="51"><b>SO-ARM100 et SO-101, le dépôt du bras (README)</b>, TheRobotStudio, avec Hugging Face (LeRobot). <a href="https://github.com/TheRobotStudio/SO-ARM100" rel="noopener">github.com</a>. <span class="m-lu">Lu le 7 décembre 2026&nbsp;: Le STS3215 de 7,4 V sur une alimentation de 5 V (« un peu moins » que ses 16,5 kg·cm à 6 V) ; la version de 12 V demande une alimentation de 12 V et de 5 A ou plus.</span> <span class="m-statut">dépôt du projet</span></li>
+</ol>

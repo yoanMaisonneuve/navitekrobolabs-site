@@ -1,0 +1,100 @@
+---
+/**
+ * La page /batteries (Yoan, 7.12.2026 12:54 : « On va ajouter une page sur le site Navitek /batteries, c'est la page qui manque »).
+ * Écrite par navitek-recherche/construire_batteries.py (dépôt dyad), jamais à la main : le texte est navitek-recherche/BATTERIES.md,
+ * ses sources BATTERIES-sources.json, ses calculs batteries_calculs.py ; la voix, public/batteries-lecture.mp3
+ * (BATTERIES-lecture.txt, un texte écrit pour l'oreille).
+ */
+import Base from '../layouts/Base.astro';
+import texte from '../data/batteries.html?raw';
+import '../styles/pages.css';
+---
+
+<Base
+	title="Les batteries d&#x27;un robot — Navitek Robolabs"
+	description="Une revue de recherche de Navitek Robolabs sur les batteries des robots : ce que demandent nos moteurs, les chimies comparées (LiPo, Li-ion 18650 et 21700, LiFePO4, NiMH, le solide annoncé), le dimensionnement (formules, hypothèses, script), des prix sourcés et datés, les choix des fabricants d&#x27;humanoïdes (Tesla, Figure, Unitree, Agility, Boston Dynamics, 1X, Apptronik, Fourier, UBTech, Xpeng) et notre plan."
+	current="batteries"
+>
+	<header class="p-tete">
+		<p class="p-sur">Batteries · revue de recherche · 7 décembre 2026</p>
+		<h1 class="p-titre">Les batteries d’un robot</h1>
+		<p class="p-chapeau">Ce que nos robots demandent à leur batterie, lu dans leurs fiches et dans nos simulations ; les chimies comparées sur leurs fiches de fabricant ; le dimensionnement, avec ses formules et ses hypothèses ; ce qui se vend, avec des prix lus le 7 décembre 2026 ; ce que choisissent les fabricants d’humanoïdes, en séparant ce qu’ils publient de ce qu’on rapporte ; la sécurité ; et notre plan, robot par robot.</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">environ 5 min</span>
+		<audio id="lh-audio" src="/batteries-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<article class="m-texte" set:html={texte} />
+</Base>
+
+<style is:global>
+	.m-texte { line-height: 1.65; padding-bottom: 48px; }
+	.lh { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 14px; margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border); border-radius: 14px; background: var(--c-card); font: 600 15px/1.2 var(--sans); }
+	.lh button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px;
+		background: var(--c-ink); color: var(--c-paper); font: inherit; cursor: pointer; }
+	.lh select { min-height: 38px; border-radius: 8px; border: 1px solid var(--c-rule); background: var(--c-paper); color: var(--c-ink);
+		font: inherit; padding: 0 8px; }
+	.lh span#lh-temps { color: var(--c-muted); font-weight: 400; font-size: 14px; }
+	.m-texte h2 { margin: 2.4em 0 0.6em; font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 3.2vw, 1.85rem);
+		line-height: 1.2; text-wrap: balance; }
+	.m-texte h3 { margin: 1.7em 0 0.5em; font-family: var(--serif); font-weight: 600; font-size: 1.15rem; line-height: 1.3; }
+	.m-texte p, .m-texte li { overflow-wrap: anywhere; }
+	.m-texte ul, .m-texte ol { padding-left: 1.3em; }
+	.m-texte li { margin: 0.3em 0; }
+	.m-texte a { color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-accent-bright); text-underline-offset: 3px; }
+	.m-texte a:hover { color: var(--c-accent); }
+	.m-texte blockquote { margin: 1.2em 0; padding: 0.4em 0 0.4em 1em; border-left: 3px solid var(--c-accent-bright); color: var(--c-muted); }
+	.m-texte blockquote p { margin: 0.3em 0; }
+	.m-texte .m-eq { overflow-x: auto; margin: 0.8em 0; padding: 0.5em 0.8em; border-left: 3px solid var(--c-accent); background: var(--c-card); }
+	.m-texte math { font-size: 1.08em; }
+	.m-texte math[display="block"] { margin: 0 auto; }
+	/* Les tableaux : dans un cadre qui défile seul, de côté ; la page, elle, ne déborde jamais */
+	.m-texte .m-tab { overflow-x: auto; margin: 1em 0 1.3em; border: 1px solid var(--c-card-border); border-radius: 12px; background: var(--c-card);
+		-webkit-overflow-scrolling: touch; }
+	.m-texte .m-tab:focus { outline: 2px solid var(--c-accent-bright); outline-offset: 2px; }
+	.m-texte table { border-collapse: collapse; font-size: 0.88rem; width: 100%; }
+	.m-texte table.m-etroit { min-width: 0; }
+	.m-texte th, .m-texte td { padding: 7px 10px; border-bottom: 1px solid var(--c-rule); text-align: left; vertical-align: top; line-height: 1.4; }
+	.m-texte th { font: 600 0.72rem var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted); vertical-align: bottom; }
+	.m-texte tbody tr:last-child td { border-bottom: 0; }
+	.m-texte td { font-variant-numeric: tabular-nums; }
+	.m-texte .m-ref { font-size: 0.78em; color: var(--c-muted); white-space: nowrap; }
+	.m-texte .m-ref a { color: var(--c-accent); text-decoration: none; }
+	.m-texte .m-sources { font-size: 0.86rem; line-height: 1.5; padding-left: 2.2em; }
+	.m-texte .m-sources li { margin: 0.55em 0; overflow-wrap: anywhere; scroll-margin-top: 5rem; }
+	.m-texte .m-sources li:target { background: var(--c-card); outline: 1px solid var(--c-accent-bright); border-radius: 6px; }
+	.m-texte .m-lu { color: var(--c-muted); }
+	.m-texte .m-statut { font-family: var(--mono); font-size: 0.72rem; border: 1px solid var(--c-rule); border-radius: 8px; padding: 0.05rem 0.45rem;
+		display: inline-block; max-width: 100%; }
+	.m-texte code { font-size: 0.9em; }
+	@media (max-width: 480px) { .m-texte .m-eq math { font-size: 0.94em; } }
+</style>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => { l.textContent = 'Pause'; i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z'); });
+	a.addEventListener('pause', () => { l.textContent = 'Reprendre la lecture'; i.setAttribute('d', 'M4 2l12 7-12 7z'); });
+	a.addEventListener('ended', () => { l.textContent = 'Lecture à voix haute'; i.setAttribute('d', 'M4 2l12 7-12 7z'); });
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
