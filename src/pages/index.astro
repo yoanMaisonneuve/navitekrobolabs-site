@@ -92,21 +92,29 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 		<CourbeRecords langue="fr" />
 	</section>
 
-	<section class="a-section">
+	<section class="a-section a-tps">
 		<p class="a-code">Le temps pour apprendre</p>
-		<h2>Repris de sa mère, un robot se tient 8 à 15 fois plus vite</h2>
+		<h2>De zéro, un robot met 21 à 36&nbsp;millions de pas à tenir debout. Repris de sa mère, il tient dès le départ.</h2>
 		<p>
-			Un robot qui part de zéro tombe des millions de fois avant de tenir debout. Repris d'une mère (le réseau d'un robot déjà entraîné,
-			qu'on continue d'entraîner), il se tient en 2 à 2,5&nbsp;millions de pas au lieu de 20 à 36, à la même tâche. Nous l'avons mesuré
-			sur nos journaux d'apprentissage, robot par robot, les prédictions écrites avant le calcul (<a
-				href="https://ymiaconseil.com/navitek/recherche/#R-326">cahier R-326</a>). L'unité est le million de pas de simulation, pas la
-			minute&nbsp;: les minutes dépendent surtout de la carte graphique.
+			Parti de zéro, un robot tombe des millions de fois avant de tenir debout&nbsp;: 21 à 36&nbsp;millions de pas de simulation (les
+			médianes de quatre comparaisons, même robot, même tâche). Repris d'une mère (le réseau d'un robot déjà entraîné, qu'on continue
+			d'entraîner), il tient dès les premières mesures&nbsp;: la mère savait déjà. Mesuré sur nos journaux d'apprentissage, les prédictions
+			écrites avant le calcul (<a href="https://ymiaconseil.com/navitek/recherche/#R-326">cahier R-326</a>). L'unité est le million de pas, pas la minute&nbsp;: les minutes
+			dépendent surtout de la carte graphique.
 		</p>
 		<TempsApprendre langue="fr" />
 		<p class="a-tps-apres">
+			<strong>Lire la bande grise.</strong> Au début d'une reprise, le réseau d'action reste gelé environ 2&nbsp;millions de pas, et la
+			mesure ne peut pas voir 7&nbsp;secondes avant 2 à 2,5&nbsp;M&nbsp;: 12 filles sur 15 y arrivent à cette limite, trois un peu plus tard
+			(3,9 à 5,4&nbsp;M). Ce n'est donc pas un temps d'apprentissage, et le rapport est un minimum&nbsp;: au moins 8 fois moins de pas. Le
+			premier passage peut aussi retomber (une fille passe 7,5&nbsp;s puis redescend à 4,9 avant de tenir pour de bon), et le seuil de
+			7&nbsp;s est près du plateau (7 à 8,8&nbsp;s à la fin des courses de zéro)&nbsp;: un seuil plus bas compterait bien moins de pas de
+			zéro.
+		</p>
+		<p>
 			La lignée fait aussi monter le plafond&nbsp;: reprise six fois, celle du record de N0.1 passe de 56,3 à 65,1&nbsp;cm/s, quand six
-			lignées neuves nées de zéro s'arrêtent vers 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260">R-260</a>)&nbsp;; et N0.8,
-			repris d'elle, fait 69,3 (<a href="https://ymiaconseil.com/navitek/recherche/#R-268">R-268</a>).
+			lignées neuves nées de zéro s'arrêtent vers 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260">R-260</a>)&nbsp;; et N0.8, un autre corps (les hanches plus
+			larges, un élastique au genou, des servos plus forts) repris d'elle, fait 69,3 (<a href="https://ymiaconseil.com/navitek/recherche/#R-268">R-268</a>).
 		</p>
 		<div class="a-tps-limites">
 			<p><b>Ce que ces graphiques ne disent pas</b></p>
@@ -124,9 +132,12 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 					grand robot de 80&nbsp;cm (G80) n'a jamais été essayé&nbsp;: nous ne savons pas si ça marche pour n'importe quel robot.
 				</li>
 				<li>
-					<b>La reprise peut échouer, et la lignée plafonne.</b> Repris de la politique du record de N0.1, N0.5 (une autre cheville) ne
-					se tient jamais&nbsp;: l'apprentissage diverge (<a href="https://ymiaconseil.com/navitek/recherche/#R-264">R-264</a>). À la
-					sixième reprise, la lignée du record ne gagne plus en moyenne&nbsp;: −2,2&nbsp;cm/s (<a
+					<b>Entre deux corps, la reprise peut échouer.</b> Elle a marché quand le corps changeait peu (des hanches plus larges, l'épaule
+					plus haute, N0.8)&nbsp;; repris du record de N0.1, N0.5 (la cheville inversée) diverge et ne se tient jamais, et N0.6 ne court
+					plus aux vitesses du record (<a href="https://ymiaconseil.com/navitek/recherche/#R-264">R-264</a>).
+				</li>
+				<li>
+					<b>La lignée plafonne.</b> À la sixième reprise, celle du record ne gagne plus en moyenne&nbsp;: −2,2&nbsp;cm/s (<a
 						href="https://ymiaconseil.com/navitek/recherche/#R-263">R-263</a>).
 				</li>
 				<li>
@@ -328,6 +339,15 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 	}
 	.a-section > p {
 		margin: 0 0 1.2rem;
+	}
+	.a-tps a {
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
+	}
+	.a-tps a:hover {
+		color: var(--c-accent);
 	}
 	.a-tps-apres {
 		margin-top: 1.4rem !important;

@@ -30,7 +30,12 @@ const paires = ['P1', 'P4', 'P2', 'P3'].map((id) => data.paires.find((p) => p.id
 	z: p.zero as { n: number; mediane: number; min: number; max: number },
 	r: p.reprise as { n: number; mediane: number; min: number; max: number },
 	rapport: p.rapport_medianes as number,
+	reprises: (p.courses_reprise as [string, number | null][]).map((c) => c[1]).filter((m): m is number => m !== null),
 }));
+// Le plancher de la mesure (R-326 § 6) : au départ d'une reprise, le réseau d'action est gelé ~2 M de pas et la durée mesurée ne peut
+// pas passer 7 s avant ~2 à 2,5 M ; 12 filles sur 15 l’atteignent à ce plancher. Ce n'est pas un temps d'apprentissage.
+const PLANCHER = 2.5;
+const fois = (x: number) => Math.floor(x);
 const MMAX = 40;
 const barres = [
 	{ cls: 'large', W: 640, G: { g: 14, d: 20 }, rang: 64 },
@@ -42,8 +47,8 @@ const barres = [
 	return { ...c, X, H, haut, axeY: haut + paires.length * c.rang + 4 };
 });
 const ariaA = en
-	? `Millions of steps for a robot to stand (mean episode length of 7 s or more): from scratch, ${paires.map((p) => `${p.nom} ${nf(p.z.mediane)} M`).join(', ')}; taken up from a mother, ${nf(Math.min(...paires.map((p) => p.r.mediane)))} to ${nf(Math.max(...paires.map((p) => p.r.mediane)))} M.`
-	: `Millions de pas pour qu'un robot se tienne (durée moyenne d'épisode de 7 s ou plus) : de zéro, ${paires.map((p) => `${p.nom} ${nf(p.z.mediane)} M`).join(', ')} ; repris d'une mère, ${nf(Math.min(...paires.map((p) => p.r.mediane)))} à ${nf(Math.max(...paires.map((p) => p.r.mediane)))} M.`;
+	? `Millions of steps for a robot to stand (mean episode length of 7 s or more): from scratch, ${paires.map((p) => `${p.nom} ${nf(p.z.mediane)} M (median)`).join(', ')}; taken up from its mother, it stands from the start, at the limit of the measurement (about ${nf(PLANCHER)} M).`
+	: `Millions de pas pour qu'un robot se tienne (durée moyenne d'épisode de 7 s ou plus) : de zéro, ${paires.map((p) => `${p.nom} ${nf(p.z.mediane)} M (médiane)`).join(', ')} ; repris de sa mère, il se tient dès le départ, à la limite de la mesure (environ ${nf(PLANCHER)} M).`;
 
 // (b) La lignée de N0.1 (de 40 à 480 M), et les six neuves à 40 M.
 const lig = data.lignee_course.filter((e) => e.robot === 'N0.1');
@@ -71,7 +76,8 @@ const ariaB = en
 	<p class="tps-legende">
 		<span class="tps-item"><span class="tps-cle tps-cle-zero"></span>{en ? 'from scratch' : 'de zéro'}</span>
 		<span class="tps-item"><span class="tps-cle tps-cle-rep"></span>{en ? 'taken up from its mother' : 'repris de sa mère'}</span>
-		<span class="tps-legende-note">{en ? 'dot: median · bar: fastest to slowest run' : 'point : la médiane · trait : de la course la plus rapide à la plus lente'}</span>
+		<span class="tps-item"><span class="tps-cle tps-cle-plancher"></span>{en ? 'limit of the measurement' : 'limite de la mesure'}</span>
+		<span class="tps-legende-note">{en ? 'from scratch: median (dot) and fastest to slowest run (bar) · taken up: one dot per run' : 'de zéro : la médiane (point) et de la course la plus rapide à la plus lente (trait) · repris : un point par course'}</span>
 	</p>
 	{
 		barres.map((c) => (
@@ -82,6 +88,7 @@ const ariaB = en
 						<text x={c.X(m)} y={c.axeY + 18} text-anchor={m === 0 ? 'start' : m === 40 ? 'end' : 'middle'} class="tps-grad">{m}</text>
 					</g>
 				))}
+				<rect x={c.X(0)} y={c.haut - 6} width={c.X(PLANCHER) - c.X(0)} height={c.axeY - c.haut + 6} class="tps-plancher" />
 				<text x={c.X(40)} y={c.haut - 12} text-anchor="end" class="tps-grad">{en ? 'millions of steps' : 'millions de pas'}</text>
 				{paires.map((p, k) => {
 					const y0 = c.haut + k * c.rang;
@@ -90,13 +97,14 @@ const ariaB = en
 					return (
 						<g>
 							<text x={c.G.g} y={y0 + 6} class="tps-nom">{p.nom}<tspan class="tps-n">{en ? ` · ${p.z.n} scratch, ${p.r.n} taken up` : ` · ${p.z.n} de zéro, ${p.r.n} reprises`}</tspan></text>
-							<line x1={c.X(p.r.min)} x2={c.X(p.r.max)} y1={yr} y2={yr} class="tps-trait tps-rep" />
-							<circle cx={c.X(p.r.mediane)} cy={yr} r="5" class="tps-pt-rep" />
-							<text x={c.X(p.r.max) + 9} y={yr + 4.5} class="tps-val">{nf(p.r.mediane)} M</text>
+							{p.reprises.map((m, j) => (
+								<circle cx={c.X(m)} cy={yr + (j % 2 ? 2.5 : -2.5)} r="3.6" class="tps-pt-rep" />
+							))}
+							<text x={c.X(Math.max(PLANCHER, p.r.max)) + 9} y={yr + 4.5} class="tps-val">{en ? 'from the start' : 'dès le départ'}</text>
 							<line x1={c.X(p.z.min)} x2={c.X(p.z.max)} y1={yz} y2={yz} class="tps-trait tps-zero" />
 							<circle cx={c.X(p.z.mediane)} cy={yz} r="5" class="tps-pt-zero" />
 							<text x={c.X(p.z.min) - 9} y={yz + 4.5} text-anchor="end" class="tps-val">{nf(p.z.mediane)} M</text>
-							<text x={c.X(p.r.max) + 62} y={yr + 4.5} class="tps-rapport">{en ? `${nf(p.rapport)}× fewer steps` : `${nf(p.rapport)} fois moins de pas`}</text>
+							<text x={c.X(Math.max(PLANCHER, p.r.max)) + (en ? 110 : 104)} y={yr + 4.5} class="tps-rapport">{en ? `at least ${fois(p.rapport)}× fewer steps` : `au moins ${fois(p.rapport)}× moins de pas`}</text>
 						</g>
 					);
 				})}
@@ -105,8 +113,8 @@ const ariaB = en
 	}
 	<figcaption>
 		{en
-			? `Millions of simulation steps before the mean episode reaches 7 seconds (it almost no longer falls), same robot, same task. Computed from ${data.n_courses_mesurees.toLocaleString('en')} training logs, notebook R-326.`
-			: `Millions de pas de simulation avant que l'épisode moyen atteigne 7 secondes (il ne tombe presque plus), même robot, même tâche. Calculé sur les journaux de ${data.n_courses_mesurees.toLocaleString('fr').replace(/ /g, ' ')} apprentissages, cahier R-326.`}
+			? `Millions of simulation steps before the mean episode first reaches 7 seconds (it almost no longer falls), same robot, same task: the ${paires.reduce((a, p) => a + p.z.n + p.r.n, 0)} runs of four comparisons (notebook R-326, which also reads all ${data.n_courses_mesurees.toLocaleString('en')} logged runs for a wider table). The ratio is set against the limit of the measurement, so it is a minimum.`
+			: `Millions de pas de simulation avant que l'épisode moyen atteigne 7 secondes une première fois (il ne tombe presque plus), même robot, même tâche : les ${paires.reduce((a, p) => a + p.z.n + p.r.n, 0)} courses de quatre comparaisons (cahier R-326, qui lit aussi les ${data.n_courses_mesurees.toLocaleString('fr').replace(/ /g, ' ')} courses de nos journaux pour un tableau plus large). Le rapport se compte contre la limite de la mesure : c'est un minimum.`}
 	</figcaption>
 </figure>
 
@@ -151,8 +159,8 @@ const ariaB = en
 	}
 	<figcaption>
 		{en
-			? `The running lineage of N0.1: born from scratch at 40 M (${nf(lig[0].v, 2)} cm/s, R-248), taken up six times, ${nf(lig[lig.length - 1].v, 2)} cm/s at ${lig[lig.length - 1].M_cumule} M (R-263). In grey, six new lineages born from scratch with the full recipe, 40 M each (R-260). Then N0.8, taken up from this lineage: ${nf(n08.v, 2)} cm/s at ${n08.M_cumule} M added up (R-268). Speed held with at least 20 of 30 robots standing; the bench rises from one notebook to the next (50-80 then 80-110 cm/s requested).`
-			: `La lignée de la course de N0.1 : née de zéro à 40 M (${nf(lig[0].v, 2)} cm/s, R-248), reprise six fois, ${nf(lig[lig.length - 1].v, 2)} cm/s à ${lig[lig.length - 1].M_cumule} M (R-263). En gris, six lignées neuves nées de zéro avec la recette entière, 40 M chacune (R-260). Puis N0.8, repris de cette lignée : ${nf(n08.v, 2)} cm/s à ${n08.M_cumule} M cumulés (R-268). La vitesse tenue avec au moins 20 robots debout sur 30 ; le banc monte d'un cahier à l'autre (50 à 80, puis 80 à 110 cm/s demandés).`}
+			? `The running lineage of N0.1: born from scratch at 40 M (${nf(lig[0].v, 2)} cm/s, R-248), taken up six times, ${nf(lig[lig.length - 1].v, 2)} cm/s at ${lig[lig.length - 1].M_cumule} M (R-263). In grey, six new lineages born from scratch with the full recipe, 40 M each, judged on the 60-90 cm/s bench (R-260); the lineage at 400 and 480 M on the 80-110 bench. Then N0.8, a different body taken up from this lineage: ${nf(n08.v, 2)} cm/s at ${n08.M_cumule} M added up (R-268); taken up from the same record, N0.5 (the inverted ankle) diverges (R-264). Speed held with at least 20 of 30 robots standing; the bench rises from one notebook to the next (50-80, 60-90, then 80-110 cm/s requested).`
+			: `La lignée de la course de N0.1 : née de zéro à 40 M (${nf(lig[0].v, 2)} cm/s, R-248), reprise six fois, ${nf(lig[lig.length - 1].v, 2)} cm/s à ${lig[lig.length - 1].M_cumule} M (R-263). En gris, six lignées neuves nées de zéro avec la recette entière, 40 M chacune, jugées au banc 60 à 90 cm/s (R-260) ; la lignée à 400 et 480 M, au banc 80 à 110. Puis N0.8, un autre corps repris de cette lignée : ${nf(n08.v, 2)} cm/s à ${n08.M_cumule} M cumulés (R-268) ; repris du même record, N0.5 (la cheville inversée) diverge (R-264). La vitesse tenue avec au moins 20 robots debout sur 30 ; le banc monte d’un cahier à l’autre (50 à 80, 60 à 90, puis 80 à 110 cm/s demandés).`}
 	</figcaption>
 </figure>
 
@@ -161,6 +169,7 @@ const ariaB = en
 		margin: 1.5rem 0 0;
 		--orange: #d9622b;
 		--gris: #7d8590;
+		--plancher: rgba(125, 133, 144, 0.22);
 	}
 	.tps + .tps {
 		margin-top: 2.2rem;
@@ -212,6 +221,14 @@ const ariaB = en
 	}
 	.tps-cle-rep {
 		background: var(--orange);
+	}
+	.tps-cle-plancher {
+		border-radius: 2px;
+		background: var(--plancher);
+		outline: 1px solid var(--gris);
+	}
+	.tps-plancher {
+		fill: var(--plancher);
 	}
 	.tps-grille {
 		stroke: var(--c-rule);

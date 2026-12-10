@@ -93,21 +93,28 @@ const last = chronologie[chronologie.length - 1];
 		<CourbeRecords langue="en" />
 	</section>
 
-	<section class="p-section">
+	<section class="p-section en-tps">
 		<p class="p-code">Time to learn</p>
-		<h2>Taken up from its mother, a robot stands 8 to 15 times sooner</h2>
+		<h2>From scratch, a robot needs 21 to 36&nbsp;million steps to stay up. Taken up from its mother, it stands from the start.</h2>
 		<p>
-			A robot that starts from scratch falls millions of times before it stays up. Taken up from a mother (the network of a robot
-			already trained, which we keep training), it stands after 2 to 2.5&nbsp;million steps instead of 20 to 36, on the same task. We
-			measured it on our training logs, robot by robot, with the predictions written before the computation (<a
-				href="https://ymiaconseil.com/navitek/recherche/#R-326" hreflang="fr">notebook R-326</a>, in French). The unit is the million
-			simulation steps, not the minute: minutes depend mostly on the graphics card.
+			Starting from scratch, a robot falls millions of times before it stays up: 21 to 36&nbsp;million simulation steps (the medians of
+			four comparisons, same robot, same task). Taken up from a mother (the network of a robot already trained, which we keep training),
+			it stands from the first measurements: the mother already knew how. Measured on our training logs, with the predictions written
+			before the computation (<a href="https://ymiaconseil.com/navitek/recherche/#R-326" hreflang="fr">notebook R-326</a>, in French). The unit is the million steps, not the
+			minute: minutes depend mostly on the graphics card.
 		</p>
 		<TempsApprendre langue="en" />
 		<p class="en-tps-apres">
+			<strong>Reading the grey band.</strong> When a robot is taken up, its action network stays frozen for about 2&nbsp;million steps,
+			and the measurement cannot see 7&nbsp;seconds before 2 to 2.5&nbsp;M: 12 daughters out of 15 get there at that limit, three a little
+			later (3.9 to 5.4&nbsp;M). So it is not a learning time, and the ratio is a minimum: at least 8 times fewer steps. The first crossing
+			can also fall back (one daughter reaches 7.5&nbsp;s, drops to 4.9, then stays up for good), and the 7&nbsp;s threshold is close to
+			the plateau (7 to 8.8&nbsp;s at the end of the runs from scratch): a lower threshold would count far fewer steps from scratch.
+		</p>
+		<p>
 			The lineage also raises the ceiling: taken up six times, the N0.1 record lineage goes from 56.3 to 65.1&nbsp;cm/s, while six new
-			lineages born from scratch stop around 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260" hreflang="fr">R-260</a>);
-			and N0.8, taken up from it, reaches 69.3 (<a href="https://ymiaconseil.com/navitek/recherche/#R-268" hreflang="fr">R-268</a>).
+			lineages born from scratch stop around 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260" hreflang="fr">R-260</a>); and N0.8, a different body (wider hips, an
+			elastic at the knee, stronger servos) taken up from it, reaches 69.3 (<a href="https://ymiaconseil.com/navitek/recherche/#R-268" hreflang="fr">R-268</a>).
 		</p>
 		<div class="en-tps-limites">
 			<p><b>What these charts do not say</b></p>
@@ -125,9 +132,12 @@ const last = chronologie[chronologie.length - 1];
 					the 80&nbsp;cm robot (G80) has never been tried: we do not know whether it works for any robot.
 				</li>
 				<li>
-					<b>Taking up can fail, and the lineage plateaus.</b> Taken up from N0.1's record policy, N0.5 (a different ankle) never
-					stands: training diverges (<a href="https://ymiaconseil.com/navitek/recherche/#R-264" hreflang="fr">R-264</a>). At the sixth
-					take-up, the record lineage no longer gains on average: −2.2&nbsp;cm/s (<a
+					<b>Between two bodies, taking up can fail.</b> It worked when the body changed little (wider hips, a higher shoulder, N0.8);
+					taken up from N0.1's record, N0.5 (the inverted ankle) diverges and never stands, and N0.6 no longer runs at the record's
+					speeds (<a href="https://ymiaconseil.com/navitek/recherche/#R-264" hreflang="fr">R-264</a>).
+				</li>
+				<li>
+					<b>The lineage plateaus.</b> At the sixth take-up, the record lineage no longer gains on average: −2.2&nbsp;cm/s (<a
 						href="https://ymiaconseil.com/navitek/recherche/#R-263" hreflang="fr">R-263</a>).
 				</li>
 				<li>
@@ -205,6 +215,15 @@ const last = chronologie[chronologie.length - 1];
 	}
 	.en-avant-scene {
 		margin-bottom: 1.4rem;
+	}
+	.en-tps a {
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
+	}
+	.en-tps a:hover {
+		color: var(--c-accent);
 	}
 	.en-tps-apres {
 		margin-top: 1.4rem;
