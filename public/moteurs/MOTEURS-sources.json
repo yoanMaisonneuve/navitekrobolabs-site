@@ -1055,6 +1055,186 @@
    "lu_le": "2026-12-05",
    "lu": "Un module de hanche de 300 N·m de pointe (la documentation de Fourier dit 230 au plus) ; 50 kg portés.",
    "statut": "presse"
+  },
+  {
+   "cle": "ti-drv835x",
+   "titre": "DRV835x 100-V Three-Phase Smart Gate Driver (fiche technique SLVSDY6A, août 2018, révisée en juin 2019)",
+   "editeur": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8353.pdf",
+   "lu_le": "2026-12-10",
+   "lu": "Pilote de trois demi-ponts de 9 à 100 V ; trois amplificateurs de courant intégrés (gain 5, 10, 20 ou 40 V/V) selon la version ; courant de grille de 50 mA à 1 A (source) et de 100 mA à 2 A (puits) ; temps mort inséré automatiquement en surveillant la tension des grilles, plus un temps mort numérique réglable de 50, 100, 200 ou 400 ns ; signal PWM admis jusqu'à 200 kHz ; courant moyen de grille admis : 25 mA (sorties hautes et basses), la capacité de la pompe de charge VCP et du régulateur VGLS ; en commutation sinusoïdale, il faut I_VCP/VGLS > 3·Q_g·f_PWM (éq. 11 ; en trapézoïdal, > Q_g·f_PWM) : à 25 mA et 45 kHz, des MOSFET de Q_g < 185 nC en sinusoïdal ; l'exemple de conception : 48 V, MOSFET CSD19535KCS (Q_g 78 nC), 45 kHz, 100 A au plus.",
+   "statut": "fabricant"
+  },
+  {
+   "cle": "digikey-bsc016",
+   "titre": "BSC016N06NSATMA1, MOSFET N 60 V (Infineon)",
+   "editeur": "DigiKey Canada (distributeur)",
+   "url": "https://www.digikey.ca/en/products/detail/infineon-technologies/BSC016N06NSATMA1/3719792",
+   "lu_le": "2026-12-10",
+   "lu": "« All prices are in CAD » ; R_DS(on) 1,6 mΩ au plus à 50 A et 10 V ; Q_g 71 nC au plus ; 100 A (Tc) ; boîtier PG-TDSON-8 ; 5,12 CA$ à l'unité, 3,307 par 10, 2,2761 par 100, 1,8357 par 500 ; 1,44642 par bobine de 5 000.",
+   "statut": "distributeur"
+  },
+  {
+   "cle": "digikey-bsc066",
+   "titre": "BSC066N06NSATMA1, MOSFET N 60 V (Infineon)",
+   "editeur": "DigiKey Canada (distributeur)",
+   "url": "https://www.digikey.ca/en/products/detail/infineon-technologies/BSC066N06NSATMA1/5959907",
+   "lu_le": "2026-12-10",
+   "lu": "En CA$ ; R_DS(on) 6,6 mΩ au plus à 50 A et 10 V ; Q_g 21 nC au plus ; 64 A (Tc) ; boîtier PG-TDSON-8-6 ; 1,97 CA$ à l'unité, 0,8134 par 100, 0,63054 par 500 ; 0,46849 par bobine de 5 000.",
+   "statut": "distributeur"
+  },
+  {
+   "cle": "digikey-bsc012",
+   "titre": "BSC012N06NSATMA1, MOSFET N 60 V (Infineon)",
+   "editeur": "DigiKey Canada (distributeur)",
+   "url": "https://www.digikey.ca/en/products/detail/infineon-technologies/BSC012N06NSATMA1/9829533",
+   "lu_le": "2026-12-10",
+   "lu": "En CA$ ; R_DS(on) 1,2 mΩ au plus à 50 A et 10 V ; Q_g 143 nC au plus ; boîtier PG-TSON-8-3 ; 8,63 CA$ à l'unité, 4,0845 par 100, 3,62168 par 500 ; 2,95888 par bobine de 5 000.",
+   "statut": "distributeur"
+  },
+  {
+   "cle": "digikey-drv8353",
+   "titre": "DRV8353RSRGZR, pilote de grilles triphasé (Texas Instruments)",
+   "editeur": "DigiKey Canada (distributeur)",
+   "url": "https://www.digikey.ca/en/products/result?keywords=DRV8353RSRGZR",
+   "lu_le": "2026-12-10",
+   "lu": "« Multiphase Motor Driver Power MOSFET SPI 48-VQFN » ; en CA$ : 8,47 à l'unité, 6,467 par 10, 5,4102 par 100, 5,1728 par 250 ; 4,71844 par bobine de 2 500 ; épuisé, en commande différée, délai du fabricant 26 semaines.",
+   "statut": "distributeur"
+  },
+  {
+   "cle": "digikey-stm32g474",
+   "titre": "STM32G474RET6, microcontrôleur 32 bits, 512 Ko de mémoire flash (STMicroelectronics)",
+   "editeur": "DigiKey Canada (distributeur)",
+   "url": "https://www.digikey.ca/en/products/detail/stmicroelectronics/STM32G474RET6/10326780",
+   "lu_le": "2026-12-10",
+   "lu": "« All prices are in CAD » ; 17,17 à l'unité, 13,333 par 10, 11,3197 par 100, 10,5142 par 500 ; épuisé, en commande différée, délai du fabricant 52 semaines.",
+   "statut": "distributeur"
+  },
+  {
+   "cle": "digikey-shunt",
+   "titre": "CSS2H-2512R-L500F, résistance de mesure de 0,5 mΩ, 6 W, 2512 (Bourns)",
+   "editeur": "DigiKey Canada (distributeur)",
+   "url": "https://www.digikey.ca/en/products/detail/bourns-inc/CSS2H-2512R-L500F/6023753",
+   "lu_le": "2026-12-10",
+   "lu": "« All prices are in CAD » ; 0,5 mΩ ± 1 %, 6 W ; 2,92 à l'unité, 1,926 par 10, 1,3453 par 100, 1,08978 par 500, 1,00621 par 1 000.",
+   "statut": "distributeur"
+  },
+  {
+   "cle": "digikey-condo",
+   "titre": "EEH-ZA1H101P, condensateur aluminium-polymère de 100 µF, 50 V (Panasonic)",
+   "editeur": "DigiKey Canada (distributeur)",
+   "url": "https://www.digikey.ca/en/products/result?keywords=EEH-ZA1H101P",
+   "lu_le": "2026-12-10",
+   "lu": "« 100 µF 50 V Aluminum - Polymer Capacitors », 28 mΩ, courant d'ondulation 2 A à 100 kHz ; en CA$ : 3,09 à l'unité, 2,017 par 10, 1,4311 par 100 ; 1,13624 par bobine de 500, 1,06354 par 1 000 ; épuisé (500 attendus le 5 mars 2027).",
+   "statut": "distributeur"
+  },
+  {
+   "cle": "oshpark",
+   "titre": "Services (les tarifs des circuits imprimés)",
+   "editeur": "OSH Park",
+   "url": "https://docs.oshpark.com/services/",
+   "lu_le": "2026-12-10",
+   "lu": "Quatre couches (cuivre de 1 oz dehors, 0,5 oz dedans) : 10 $ le pouce carré pour trois cartes (prototype), 2 $ le pouce carré en « Medium Run » (100 pouces carrés au moins) ; deux couches : 5 $ le pouce carré pour trois cartes ; la page écrit « $ » sans nommer la monnaie (une entreprise américaine ; nous comptons des dollars américains).",
+   "statut": "fabricant"
+  },
+  {
+   "cle": "banque-du-canada",
+   "titre": "Taux de change quotidien USD/CAD (série FXUSDCAD, Valet)",
+   "editeur": "Banque du Canada",
+   "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=5",
+   "lu_le": "2026-12-10",
+   "lu": "1,4288 dollar canadien pour un dollar américain le 9 décembre 2026 (1,4256 le 8, 1,4239 le 7).",
+   "statut": "agence publique"
+  },
+  {
+   "cle": "mjbots-moteus-materiel",
+   "titre": "moteus, Hardware Specifications",
+   "editeur": "mjbots (fabricant du variateur moteus)",
+   "url": "https://mjbots.github.io/moteus/reference/hardware/",
+   "lu_le": "2026-12-10",
+   "lu": "moteus-r4 : de 10 à 44 V, 100 A de courant de sortie de pointe, découpage par défaut à 30 kHz (20 kHz pour le moteus-n1) ; la puissance permise « change linéairement avec la fréquence de découpage » (900 W de pointe sous 30 V au plus, 400 W au-dessus de 38 V, à 30 kHz).",
+   "statut": "fabricant"
+  },
+  {
+   "cle": "mjbots-moteus-config",
+   "titre": "moteus, Configuration (servo.pwm_rate_hz)",
+   "editeur": "mjbots",
+   "url": "https://mjbots.github.io/moteus/reference/configuration/",
+   "lu_le": "2026-12-10",
+   "lu": "La fréquence de découpage vaut 30 000 Hz par défaut, de 15 000 à 60 000 permis ; « des valeurs plus basses augmentent le rendement, mais limitent la puissance de pointe et réduisent la vitesse maximale et la bande passante de la commande ».",
+   "statut": "fabricant"
+  },
+  {
+   "cle": "infineon-an233652",
+   "titre": "100V OptiMOS 8 power MOSFETs: Advancing trench technology performance (note d'application AN233652, v1.0, 3 août 2026)",
+   "editeur": "Infineon Technologies",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-infineon-100-optimos-8-power-mosfets-advancing-trench-tech-performance-applicationnotes-en.pdf",
+   "lu_le": "2026-12-10",
+   "lu": "« Pour les applications à basse fréquence de découpage comme les entraînements de moteurs, les pertes des MOSFET sont dominées par la conduction » ; P_cond = R_DS(on)·I_eff² ; le banc : un onduleur triphasé de six MOSFET, 48 V, 10 kHz, MLI vectorielle, boîtier tenu à 100 °C ; R_DS(on) qui monte de 1,76 à 3,1 mΩ (OptiMOS 5) et de 1,71 à 2,8 mΩ (OptiMOS 8) entre 25 °C et ce point ; à 78,2 A : 57,2 W de conduction et 28,2 W de commutation pour les six (OptiMOS 5) ; l'OptiMOS 8 porte 4,3 % de courant de plus à la même température de boîtier.",
+   "statut": "fabricant"
+  },
+  {
+   "cle": "halbleiter",
+   "titre": "Si Power Devices (Power MOSFET, IGBT)",
+   "editeur": "halbleiter.org (site d'enseignement des semi-conducteurs)",
+   "url": "https://www.halbleiter.org/en/devices/si-power-devices/",
+   "lu_le": "2026-12-10",
+   "lu": "La résistance à l'état passant croît à peu près comme la puissance 2,5 de la tension de claquage, parce que le faible champ critique du silicium demande une couche de dérive épaisse et peu dopée ; dans un MOSFET vertical, toute la surface de la puce sert au passage du courant.",
+   "statut": "cours"
+  },
+  {
+   "cle": "openstax-audition",
+   "titre": "College Physics 2e, section 17.6, Hearing",
+   "editeur": "OpenStax (Rice University)",
+   "url": "https://openstax.org/books/college-physics-2e/pages/17-6-hearing",
+   "lu_le": "2026-12-10",
+   "lu": "« L'audition humaine normale couvre les fréquences de 20 à 20 000 Hz ».",
+   "statut": "manuel"
+  },
+  {
+   "cle": "maxon-ondulation",
+   "titre": "Current ripple due to PWM resulting in motor heating (note technique, version 1.00, 22 mai 2018)",
+   "editeur": "maxon motor ag",
+   "url": "https://support.maxongroup.com/hc/fr/article_attachments/360009938054",
+   "lu_le": "2026-12-10",
+   "lu": "Pour une commutation à trois niveaux (+V, 0, −V), l'ondulation crête à crête vaut ΔI_pp = V/(4·L_tot·f_PWM), L_tot sommant le moteur, les selfs du contrôleur et les selfs ajoutées ; le courant efficace I_eff² = I_L² + ΔI_pp²/12 (le courant moyen fait le couple, l'efficace chauffe) ; une ondulation de 1,5 fois le courant nominal laisse environ 90 % du couple continu, 0,5 fois en laisse 99 % ; le pire cas est un rapport cyclique de 50 % ; l'inductance du catalogue est mesurée à 1 kHz, l'inductance effective aux fréquences de découpage (« plusieurs dizaines de kHz ») en vaut environ le tiers (règle empirique).",
+   "statut": "fabricant"
+  },
+  {
+   "cle": "slocum1994",
+   "titre": "Precision Machine Design, Topic 19 : Power transmission system requirements (notes de cours, MIT 2.70)",
+   "editeur": "A. H. Slocum, 1994",
+   "url": "https://web.mit.edu/course/2/2.70/Lecture%20Materials/Documents/Week%2005/PMD%20Topic%2019%20Power%20trans%20req..pdf",
+   "lu_le": "2026-12-10",
+   "lu": "Pour une charge dominée par son inertie, le rapport « optimal » est n_opt = √(J_charge/J_moteur) (la « doctrine de l'inertie adaptée » : le moteur dépense autant pour mouvoir son rotor que la charge) ; pour de grandes charges de frottement ou d'effort, l'adaptation d'inertie ne marche plus : le rapport qui minimise la chaleur du moteur prend un terme de plus, et se réduit à √(J_charge/J_moteur) quand ce terme est nul ; quand l'inertie de la charge est très grande, le rapport l'est aussi et demande un moteur très rapide.",
+   "statut": "cours"
+  },
+  {
+   "cle": "urs2022",
+   "titre": "Alternative Metrics to Select Motors for Quasi-Direct Drive Actuators (arXiv:2202.12365, 2022)",
+   "editeur": "K. Urs, C. Enninful Adu, E. J. Rouse, T. Y. Moore (Université du Michigan)",
+   "url": "https://arxiv.org/pdf/2202.12365",
+   "lu_le": "2026-12-10",
+   "lu": "Deux métriques indépendantes du rapport : S_M = J_m/K_M² (la « métrique de réactivité », qui approche la constante de temps mécanique du moteur) et S_T = J_m/K_T² ; mesurés : le T-Motor RI50 (rotor intérieur, sans cadre, 193 g, rayon d'entrefer 14,6 mm) : R 0,705 Ω, inductance effective 2 559 µH, K_T 0,105 N·m/A, K_M 0,12 N·m/√W, J_m 90,1 g·cm², S_M 0,67 ms ; le T-Motor U8 (rotor extérieur, 242 g, rayon 40,8 mm) : R 0,279 Ω, 69 µH, K_T 0,14, K_M 0,23, J_m 1 200 g·cm², S_M 2,3 ms ; le RI50 est 3,4 fois plus réactif ; le U8 et ses équivalents « 8108 » comptent parmi les moteurs les plus employés des robots à jambes ; la forte inductance du RI50 limite la bande passante de la boucle de courant.",
+   "statut": "prépublication scientifique"
+  },
+  {
+   "cle": "mit-biomimetics",
+   "titre": "Optimal Actuator Design",
+   "editeur": "Biomimetic Robotics Lab, MIT (génie mécanique)",
+   "url": "https://biomimetics.mit.edu/research/1a9ba04b-d200-4743-b8fc-bf231f3231f0",
+   "lu_le": "2026-12-10",
+   "lu": "Le couple de sortie croît comme le carré du rayon d'entrefer, la masse comme le rayon (à épaisseurs de rotor et de stator constantes) ; un rapport minimal convient à une interaction « constante et bidirectionnelle » ; le moteur du Cheetah : tiré d'un Emoteq HT-5001, rayon d'entrefer de 77,5 mm, un étage planétaire de 5,8:1.",
+   "statut": "laboratoire universitaire"
+  },
+  {
+   "cle": "cubemars-ak80-9v3-fiche",
+   "titre": "AK80-9 V3.0 KV100, tableau des caractéristiques",
+   "editeur": "CubeMars (T-Motor), boutique du fabricant",
+   "url": "https://www.cubemars.com/goods-1195-AK80-9+V30.html",
+   "lu_le": "2026-12-10",
+   "lu": "9 N·m nominal, 22 de pointe ; 12 A nominaux, 28 de pointe ; K_t 0,095 N·m/A ; K_V 100 tr/min/V ; 160 mΩ et 116 µH entre phases ; inertie du rotor 1 118,3238 g·cm² ; rapport 9:1 ; 490 g ; 48 V nominaux ; 390 tr/min nominaux ; la fréquence de découpage de son variateur n'est pas donnée.",
+   "statut": "fabricant"
   }
  ],
  "produits": [

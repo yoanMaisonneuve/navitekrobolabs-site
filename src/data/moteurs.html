@@ -25,6 +25,10 @@
    tient, et au plafond : dans notre simulation, ses hanches de côté sont à leur couple maximal de la moitié aux trois quarts du temps.
    Un servo plus fort de la même famille existe (le DS51150, 150 kg·cm à 10 V, environ 175 g) : nous ne l’avons pas essayé. Au-dessus,
    des moteurs sans balais peu réduits, essayés d’abord en simulation.</li>
+<li><strong>Le rapport d’une réduction n’a pas de bon nombre universel</strong> (ni « 10 et 88 % ») : il se calcule pour chaque articulation,
+   entre l’accélération (√(J_L/J_m)), la chaleur de ce qu’elle porte et le plafond de vitesse. Pour le genou de notre robot d’un mètre,
+   nous recommandons un moteur sans balais de la classe 8108 à 9:1 (à essayer d’abord en simulation contre 16:1) ; dans notre
+   simulation du grand robot, le meilleur rapport essayé à la hanche latérale est 1,5, et un rapport 2 partout le ralentit (§ 9).</li>
 </ol>
 <h2 id="1-les-grandeurs-et-leurs-équations">1. Les grandeurs, et leurs équations</h2>
 <p>Un moteur de robot se juge sur trois nombres et un comportement : le <strong>couple</strong> qu’il donne (la force qui fait tourner, en
@@ -1592,8 +1596,630 @@ l’inertie du rotor vue de la sortie (N²·J_m). Rien n’est acheté.</p>
   115 N·m au lieu de 60) ; le genou d’appui à 15° en marchant et à 55° sur la marche sont nos choix ; le tronc est rigide ; la caisse est
   au milieu des mains.</li>
 </ul>
+<h2 id="9-du-contrôleur-au-genou-qui-inverse">9. Du contrôleur au genou qui inverse</h2>
+<p>Le 10 décembre, Yoan a posé une suite de questions qui descend de l’objet au mécanisme, puis remonte jusqu’à nos robots : que contient
+le contrôleur d’un moteur sans balais, et où va son prix ? pourquoi la pièce la plus chère ne baisse-t-elle pas ? que fait-elle ? la
+fréquence de découpage est-elle un goulot ? comment l’inductance du moteur s’en mêle-t-elle ? entre la taille du moteur et la
+réduction, où est l’optimum ? « le secret, c’est toujours un rapport de 10 et 88 % ? » ; et, pour finir, un genou qui inverse trois
+fois par seconde en course : quel moteur, et quel rapport ? Les réponses d’un autre assistant (Gemini) ont servi de pistes ; chaque
+chiffre gardé ici a été lu à une source, citée, ou calculé par notre script <code>controleur_genou.py</code> (dans notre dépôt de travail), dont
+les tableaux sont tirés tels quels. Les chiffres que nous n’avons pas pu vérifier sont dits à la fin de la section, écartés.</p>
+<h3 id="91-démonter-un-contrôleur-où-va-largent">9.1 Démonter un contrôleur : où va l’argent</h3>
+<p>Un contrôleur de moteur sans balais (on dit variateur, ou ESC ; « FOC » quand il commande le courant dans le repère du rotor) est un
+pont de six interrupteurs, deux par phase, et ce qu’il faut pour les commander : un pilote de grilles, un microcontrôleur, la mesure du
+courant, des condensateurs qui tiennent la tension du bus, un circuit imprimé. Un pilote comme le DRV8353 de Texas Instruments commande
+les trois demi-ponts de 9 à 100 V et intègre, selon la version, trois amplificateurs de courant <span class="m-ref">[<a href="#s-118">118</a>]</span>.</p>
+<p>Nous n’avons pas démonté un produit : nous avons composé une nomenclature d’exemple, pour un variateur de 48 V de la classe de ceux des
+actionneurs du § 5, et lu le prix de chaque pièce chez DigiKey Canada le 10 décembre 2026, en dollars canadiens, à l’unité et par 500
+<span class="m-ref">[<a href="#s-119">119</a>, <a href="#s-120">120</a>, <a href="#s-121">121</a>, <a href="#s-122">122</a>, <a href="#s-123">123</a>]</span> ; le circuit imprimé au tarif d’OSH Park
+<span class="m-ref">[<a href="#s-124">124</a>]</span> (la page écrit « $ » sans nommer la monnaie ; nous comptons des dollars américains), converti au taux de la Banque du Canada du 9 décembre (1,4288 CA$ pour 1 $ US) <span class="m-ref">[<a href="#s-125">125</a>]</span>.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 14 (il défile de côté)"><table style="min-width: 900px">
+<thead>
+<tr>
+<th>Famille</th>
+<th>La pièce de l’exemple</th>
+<th>Par carte</th>
+<th>CA$ à l’unité</th>
+<th>CA$ par 500</th>
+<th>Part du total (unité / 500)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>les MOSFET de puissance</td>
+<td>MOSFET Infineon BSC016N06NS (60 V, 1,6 mΩ)</td>
+<td>6</td>
+<td>30,72</td>
+<td>11,01</td>
+<td>33 % / 26 %</td>
+</tr>
+<tr>
+<td>le pilote de grilles</td>
+<td>pilote de grilles TI DRV8353RS (trois demi-ponts, trois amplificateurs de courant)</td>
+<td>1</td>
+<td>8,47</td>
+<td>5,17 (le prix par 250 : DigiKey n’a pas de palier à 500)</td>
+<td>9 % / 12 %</td>
+</tr>
+<tr>
+<td>le microcontrôleur</td>
+<td>microcontrôleur ST STM32G474RET6</td>
+<td>1</td>
+<td>17,17</td>
+<td>10,51</td>
+<td>19 % / 24 %</td>
+</tr>
+<tr>
+<td>la mesure du courant</td>
+<td>résistance de mesure Bourns 0,5 mΩ, 6 W</td>
+<td>3</td>
+<td>8,76</td>
+<td>3,27</td>
+<td>10 % / 8 %</td>
+</tr>
+<tr>
+<td>les condensateurs du bus</td>
+<td>condensateur polymère Panasonic 100 µF, 50 V</td>
+<td>4</td>
+<td>12,36</td>
+<td>4,54 (en bobine de 500)</td>
+<td>13 % / 11 %</td>
+</tr>
+<tr>
+<td>le circuit imprimé</td>
+<td>quatre couches, 3 po² (supposé), OSH Park, converti au taux de la Banque du Canada</td>
+<td>1</td>
+<td>14,29</td>
+<td>8,57</td>
+<td>16 % / 20 %</td>
+</tr>
+<tr>
+<td><strong>le total des pièces comptées</strong></td>
+<td>sans le régulateur, le codeur, les connecteurs, les petits passifs, l’assemblage</td>
+<td></td>
+<td><strong>91,77</strong></td>
+<td><strong>43,09</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce que la nomenclature dit : à l’unité, les MOSFET sont le premier poste (un tiers des pièces comptées), devant le microcontrôleur et le
+circuit imprimé ; par 500, leur part tombe au quart, au niveau du microcontrôleur. Les pièces d’un variateur de cette classe coûtent
+donc de 43 à 92 CA$ selon la quantité, avant le régulateur, le codeur, les connecteurs, l’assemblage et la marge. Les deux tiers du
+prix ne sont pas dans les MOSFET : la « règle » des 45 % lue dans la conversation de départ ne se vérifie pas sur cette nomenclature.</p>
+<h3 id="92-pourquoi-le-mosfet-ne-baisse-pas-plus">9.2 Pourquoi le MOSFET ne baisse pas plus</h3>
+<p>Un MOSFET de puissance conduit par toute la surface de sa puce : sa résistance à l’état passant, R_DS(on), baisse quand la puce
+grandit, et la chaleur qu’il dégage en conduisant est le carré du courant multiplié par cette résistance <span class="m-ref">[<a href="#s-126">126</a>]</span> :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>R</mi><mrow><mi>D</mi><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>o</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mspace width="0.167em" /><msubsup><mi>I</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></mrow><mn>2</mn></msubsup></mrow></math></div>
+<p>Le silicium a sa limite : pour tenir une tension plus haute, il lui faut une couche épaisse et peu dopée, et la résistance croît à peu
+près comme la puissance 2,5 de la tension de claquage <span class="m-ref">[<a href="#s-127">127</a>]</span>. Trois MOSFET de la même famille d’Infineon, à 60 V et dans des
+boîtiers plats de la même famille, montrent le reste : chaque milliohm de moins se paie en surface, donc en prix, et en charge de grille (Q_g, la charge qu’il faut
+apporter à la grille pour l’ouvrir), qui suit la surface.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 15 (il défile de côté)"><table style="min-width: 840px">
+<thead>
+<tr>
+<th>MOSFET Infineon de 60 V</th>
+<th>R_DS(on) max</th>
+<th>Q_g max</th>
+<th>CA$ à l’unité</th>
+<th>CA$ par 500</th>
+<th>Prix × R_DS(on) (par 500)</th>
+<th>Q_g × R_DS(on)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BSC066N06NS <span class="m-ref">[<a href="#s-128">128</a>]</span></td>
+<td>6,6 mΩ</td>
+<td>21 nC</td>
+<td>1,97</td>
+<td>0,63</td>
+<td>4,2 CA$·mΩ</td>
+<td>139 mΩ·nC</td>
+</tr>
+<tr>
+<td>BSC016N06NS <span class="m-ref">[<a href="#s-119">119</a>]</span></td>
+<td>1,6 mΩ</td>
+<td>71 nC</td>
+<td>5,12</td>
+<td>1,84</td>
+<td>2,9 CA$·mΩ</td>
+<td>114 mΩ·nC</td>
+</tr>
+<tr>
+<td>BSC012N06NS <span class="m-ref">[<a href="#s-129">129</a>]</span></td>
+<td>1,2 mΩ</td>
+<td>143 nC</td>
+<td>8,63</td>
+<td>3,62</td>
+<td>4,3 CA$·mΩ</td>
+<td>172 mΩ·nC</td>
+</tr>
+</tbody>
+</table></div>
+<p>Diviser la résistance par 5,5 (de 6,6 à 1,2 mΩ) multiplie le prix par 5,7 par 500 (par 4,4 à l’unité) et la charge de grille par 6,8 : le produit du prix et de
+la résistance reste entre 2,9 et 4,3 CA$·mΩ. Le prix d’un MOSFET de variateur est donc d’abord le prix d’une conductance, c’est-à-dire
+d’une surface de silicium, et la surface ne rétrécit pas comme celle d’un transistor de calcul : elle doit porter des ampères. Le
+progrès vient de la structure de la puce (les cellules en tranchée), par petits pas : la génération 8 d’Infineon à 100 V supporte 4,3 %
+de courant en plus que la génération 5 à la même température de boîtier <span class="m-ref">[<a href="#s-126">126</a>]</span>.</p>
+<h3 id="93-ce-que-fait-un-mosfet">9.3 Ce que fait un MOSFET</h3>
+<p>C’est un interrupteur commandé par une tension. Sa grille se comporte comme un petit condensateur : on la charge (une dizaine de volts),
+le passage s’ouvre entre le drain et la source ; on la décharge, il se ferme. Il ne consomme presque rien pour rester ouvert ou fermé ;
+il dépense à chaque bascule. Six MOSFET en trois demi-ponts relient chaque phase du moteur tantôt au plus, tantôt au moins de la
+batterie ; en changeant très vite la part du temps passée en haut (le rapport cyclique, la modulation de largeur d’impulsion, PWM), le
+variateur fabrique dans chaque phase une tension moyenne choisie, et le courant qui fait le couple. Entre l’ouverture d’un interrupteur
+et la fermeture de son voisin du même demi-pont, le pilote insère un temps mort, pour ne jamais court-circuiter la batterie : de 50 à
+400 ns sur le DRV8353 (quatre réglages : 50, 100, 200, 400 ns), qui ajuste aussi ce temps en surveillant la tension des grilles <span class="m-ref">[<a href="#s-118">118</a>]</span>.</p>
+<h3 id="94-la-fréquence-de-découpage-est-elle-un-goulot">9.4 La fréquence de découpage est-elle un goulot ?</h3>
+<p>Oui, mais pas par la vitesse du MOSFET. Les plages lues : un variateur de robotique, le moteus de mjbots, découpe par défaut à 30 kHz
+(20 kHz pour sa version n1) et accepte de 15 à 60 kHz <span class="m-ref">[<a href="#s-130">130</a>, <a href="#s-131">131</a>]</span> ; l’exemple de conception de
+la fiche du DRV8353 prend 45 kHz à 48 V, et la fiche admet jusqu’à 200 kHz en entrée <span class="m-ref">[<a href="#s-118">118</a>]</span> ; le banc d’Infineon pour un
+onduleur de moteur, 10 kHz <span class="m-ref">[<a href="#s-126">126</a>]</span>. Au-dessus de 20 kHz, le sifflement sort de l’audible (l’oreille humaine entend de 20
+à 20 000 Hz <span class="m-ref">[<a href="#s-132">132</a>]</span>).</p>
+<p>Ce qui limite vraiment, c’est la chaleur des bascules. Chaque ouverture et chaque fermeture coûte une énergie à peu près fixe, d’où des
+pertes de commutation proportionnelles à la fréquence :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow></msub><mo>&#x02248;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>E</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub><mo>&#x0002B;</mo><msub><mi>E</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">M</mi></mrow></mrow></msub><mspace width="2em" /><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>Q</mi><mi>g</mi></msub><mspace width="0.167em" /><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub><mspace width="0.167em" /><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">M</mi></mrow></mrow></msub></mrow></math></div>
+<p>Infineon a estimé, à partir de ses mesures, un onduleur de six MOSFET de 100 V à 48 V, 10 kHz et 78,2 A : 57,2 W de conduction, 28,2 W de commutation
+<span class="m-ref">[<a href="#s-126">126</a>]</span>. Si l’énergie par bascule reste la même, la commutation égale la conduction vers 20 kHz et la double à 40 kHz
+(dernière colonne du tableau suivant, notre mise à l’échelle). mjbots le dit pour son variateur : la puissance permise change
+linéairement avec la fréquence, et une fréquence plus basse « augmente le rendement, mais limite la puissance de pointe et réduit la
+vitesse maximale et la bande passante de la commande » <span class="m-ref">[<a href="#s-130">130</a>, <a href="#s-131">131</a>]</span>. Deux autres plafonds
+viennent ensuite : le temps mort, qui mange une part croissante de chaque période (0,6 % à 30 kHz, 4 % à 200 kHz pour deux temps morts de
+100 ns) ; et le pilote, qui doit recharger les grilles : la fiche du DRV8353 demande, en commande sinusoïdale, un courant moyen de
+3 × Q_g × f à sa pompe de charge, qui en fournit 25 mA ; avec le BSC012N06NS (143 nC), le plafond tombe vers 58 kHz, avec le
+BSC016N06NS (71 nC) vers 117 kHz <span class="m-ref">[<a href="#s-118">118</a>, <a href="#s-129">129</a>, <a href="#s-119">119</a>]</span>.
+Le gros MOSFET qui conduit le mieux est aussi celui qui découpe le plus mal.</p>
+<h3 id="95-le-couplage-linductance-du-moteur-et-londulation-du-coura">9.5 Le couplage : l’inductance du moteur et l’ondulation du courant</h3>
+<p>Entre deux bascules, le courant d’une phase monte ou descend à la vitesse que lui laisse l’inductance du bobinage. Pour une commutation à
+trois niveaux, maxon donne l’ondulation crête à crête, et ce qu’elle coûte en chaleur : le courant efficace, qui chauffe, dépasse le
+courant moyen, qui fait le couple <span class="m-ref">[<a href="#s-133">133</a>]</span> :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><msub><mi>I</mi><mrow><mi>p</mi><mi>p</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>V</mi></mrow><mrow><mn>4</mn><mspace width="0.167em" /><mi>L</mi><mspace width="0.167em" /><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">M</mi></mrow></mrow></msub></mrow></mfrac><mspace width="2em" /><msub><mi>I</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><msubsup><mi>I</mi><mi>L</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mfrac><mrow><mi>&#x00394;</mi><msubsup><mi>I</mi><mrow><mi>p</mi><mi>p</mi></mrow><mn>2</mn></msubsup></mrow><mrow><mn>12</mn></mrow></mfrac></mrow></msqrt></mrow></math></div>
+<p>Deux corrections de maxon pèsent lourd : l’inductance du catalogue est mesurée à 1 kHz, et vaut à peu près le tiers aux fréquences de
+découpage ; et une ondulation de 1,5 fois le courant nominal ne laisse plus que 90 % du couple continu (0,5 fois pour en garder 99 %)
+<span class="m-ref">[<a href="#s-133">133</a>]</span>. Appliqué à l’AK80-9 V3.0 du § 5 sous 48 V (116 µH entre phases, 12 A nominaux <span class="m-ref">[<a href="#s-134">134</a>]</span>), avec le
+tiers de son inductance :</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 16 (il défile de côté)"><table style="min-width: 840px">
+<thead>
+<tr>
+<th>Fréquence de découpage</th>
+<th>Ondulation crête à crête ΔI</th>
+<th>ΔI / I_N</th>
+<th>Courant utile à chaleur égale</th>
+<th>Une période</th>
+<th>Deux temps morts de 100 ns, en part de la période</th>
+<th>Pertes de commutation, mesure d’Infineon mise à l’échelle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 kHz</td>
+<td>31,0 A</td>
+<td>2,59</td>
+<td>67 %</td>
+<td>100,0 µs</td>
+<td>0,2 %</td>
+<td>28 W (la conduction : 57,2 W)</td>
+</tr>
+<tr>
+<td>20 kHz</td>
+<td>15,5 A</td>
+<td>1,29</td>
+<td>93 %</td>
+<td>50,0 µs</td>
+<td>0,4 %</td>
+<td>56 W (la conduction : 57,2 W)</td>
+</tr>
+<tr>
+<td>30 kHz</td>
+<td>10,3 A</td>
+<td>0,86</td>
+<td>97 %</td>
+<td>33,3 µs</td>
+<td>0,6 %</td>
+<td>85 W (la conduction : 57,2 W)</td>
+</tr>
+<tr>
+<td>45 kHz</td>
+<td>6,9 A</td>
+<td>0,57</td>
+<td>99 %</td>
+<td>22,2 µs</td>
+<td>0,9 %</td>
+<td>127 W (la conduction : 57,2 W)</td>
+</tr>
+<tr>
+<td>60 kHz</td>
+<td>5,2 A</td>
+<td>0,43</td>
+<td>99 %</td>
+<td>16,7 µs</td>
+<td>1,2 %</td>
+<td>169 W (la conduction : 57,2 W)</td>
+</tr>
+<tr>
+<td>200 kHz</td>
+<td>1,6 A</td>
+<td>0,13</td>
+<td>100 %</td>
+<td>5,0 µs</td>
+<td>4,0 %</td>
+<td>564 W (la conduction : 57,2 W)</td>
+</tr>
+</tbody>
+</table></div>
+<p>(La dernière colonne n’est pas l’AK80-9 : c’est l’onduleur de 78,2 A d’Infineon, mis à l’échelle de la fréquence.) Le couplage tient en
+une phrase : à 10 kHz, ce moteur de faible inductance perdrait un tiers de son couple continu à chaleur égale ; dès 30 kHz, l’ondulation
+ne coûte plus que 3 %, et chaque kilohertz de plus chauffe les MOSFET pour presque rien. Notre critère : la fréquence la plus basse qui
+garde au moins 90 % du couple continu (la règle de maxon, ΔI ≤ 1,5 × I_N) ; pour ce moteur, vers 20 kHz, et 30 kHz pour garder
+l’ondulation sous le courant nominal (97 %) : ce que font les variateurs lus. Un moteur de forte
+inductance découpe plus bas, mais son courant monte plus lentement : le T-Motor RI50, mesuré à 2,56 mH, a une constante de temps
+électrique de 3,6 ms, près de quinze fois celle du U8 (69 µH), et ses auteurs notent que cette inductance limite la bande passante de la boucle
+de courant <span class="m-ref">[<a href="#s-135">135</a>]</span>.</p>
+<h3 id="96-loptimum-entre-la-taille-du-moteur-et-la-réduction">9.6 L’optimum entre la taille du moteur et la réduction</h3>
+<p>Le § 4 a posé le dilemme : un rapport N divise par N² la chaleur pour tenir un couple, et multiplie par N² l’inertie du rotor vue de
+l’articulation. Le « secret » n’est pas un nombre, c’est une question : qu’est-ce que l’articulation fait la plupart du temps ? Le
+moteur fabrique de la vitesse presque gratuitement, et chaque newton-mètre lui coûte du cuivre et de la chaleur ; la réduction échange
+la vitesse dont l’articulation n’a pas besoin contre le couple qui lui manque, jusqu’au point où elle coûte plus (en inertie, en
+frottement, en vitesse) qu’elle ne rapporte. Le laboratoire de robotique biomimétique du MIT l’écrit pour ses moteurs : le couple croît
+comme le carré du rayon d’entrefer, la masse comme le rayon (à épaisseurs égales), d’où leur choix d’un grand rayon et d’un faible
+rapport, 5,8:1 pour le Cheetah ; et, pour une interaction « constante et bidirectionnelle » avec le sol, un rapport minimal
+<span class="m-ref">[<a href="#s-136">136</a>]</span>.</p>
+<p>Pour le rendement, la taille agit par la constante de moteur K_M : à couple égal, la chaleur du cuivre vaut (τ/K_M)², et K_M croît
+avec le rayon d’entrefer (le couple comme son carré, la masse comme lui <span class="m-ref">[<a href="#s-136">136</a>]</span>) ; un moteur plus gros donne le même couple
+avec moins de chaleur, mais plus de masse et d’inertie ; la réduction fait le même échange autrement (section 9.7).</p>
+<h3 id="97-le-calcul-du-rapport-optimal">9.7 Le calcul du rapport optimal</h3>
+<p><strong>L’accélération maximale.</strong> Un moteur de couple τ_m et d’inertie J_m, derrière un rapport N, accélère une charge d’inertie J_L à</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mi>&#x003B8;</mi></mrow><mo>&#x000A8;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mi>N</mi><mspace width="0.167em" /><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow><mrow><msub><mi>J</mi><mi>L</mi></msub><mo>&#x0002B;</mo><msup><mi>N</mi><mn>2</mn></msup><msub><mi>J</mi><mi>m</mi></msub></mrow></mfrac><mspace width="2em" /><mo>&#x021D2;</mo><mspace width="2em" /><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msub><mi>J</mi><mi>L</mi></msub></mrow><mrow><msub><mi>J</mi><mi>m</mi></msub></mrow></mfrac></mrow></msqrt><mspace width="2em" /><msub><mover><mrow><mi>&#x003B8;</mi></mrow><mo>&#x000A8;</mo></mover><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C4;</mi><mi>m</mi></msub></mrow><mrow><mn>2</mn><msqrt><mrow><msub><mi>J</mi><mi>L</mi></msub><mspace width="0.167em" /><msub><mi>J</mi><mi>m</mi></msub></mrow></msqrt></mrow></mfrac></mrow></math></div>
+<p>C’est l’adaptation d’inertie : au meilleur rapport, l’inertie du rotor vue de la charge égale celle de la charge <span class="m-ref">[<a href="#s-137">137</a>]</span>.</p>
+<p><strong>Le couple thermique.</strong> Si la charge demande aussi un couple τ_L (la gravité, l’appui au sol) pendant l’accélération, le couple du
+moteur vaut τ_m = (τ_L + J_L·θ̈)/N + N·J_m·θ̈ ; le rapport qui minimise sa chaleur, (τ_m/K_M)², est (notre dérivation, pour l’instant où la charge et
+l’accélération crête s’additionnent ; Slocum, pour la chaleur moyenne d’un mouvement trapézoïdal, obtient une autre forme,
+√(J_L/J_m)·(1+r)^¼, qui se réduit elle aussi à l’adaptation d’inertie quand la charge est nulle, et note que l’adaptation d’inertie ne
+vaut plus quand la charge domine <span class="m-ref">[<a href="#s-137">137</a>]</span>) :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msub><mi>J</mi><mi>L</mi></msub></mrow><mrow><msub><mi>J</mi><mi>m</mi></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msub><mi>&#x003C4;</mi><mi>L</mi></msub></mrow><mrow><msub><mi>J</mi><mi>m</mi></msub><mspace width="0.167em" /><mover><mrow><mi>&#x003B8;</mi></mrow><mo>&#x000A8;</mo></mover></mrow></mfrac></mrow></msqrt></mrow></math></div>
+<p><strong>La vitesse.</strong> Le rapport a un plafond : le moteur doit encore tourner assez vite, N ≤ ω_m,max / ω.</p>
+<p><strong>Un genou qui inverse, calculé.</strong> Prenons le genou de N2, notre robot d’un mètre (15 kg) : la jambe et le pied pèsent 0,915 kg aux
+proportions de Winter <span class="m-ref">[<a href="#s-5">5</a>]</span> ; tenus pour une tige de 30 cm pivotant au genou (notre hypothèse), J_L = 0,0275 kg·m². Le genou balance
+de ± 40° (notre hypothèse) à deux cycles par seconde, la cadence de nos robots (quatre pas par seconde, notre cahier R-255 ; c’est la cadence de N0.1, 33 cm ; à nombre de
+Froude égal, N2 en ferait environ 2,3, et l’accélération serait trois fois plus faible : notre hypothèse est donc pessimiste) : sa
+vitesse crête est de 8,8 rad/s, son accélération crête de 110 rad/s² (62 rad/s² aux trois inversions par seconde de la question, soit
+1,5 cycle). Le moteur : celui de l’AK80-9 V3.0, J_m = 1 118 g·cm², K_t = 0,095 N·m/A, 160 mΩ entre phases <span class="m-ref">[<a href="#s-134">134</a>]</span>,
+d’où K_M ≈ 0,24 N·m/√W (à la convention près, § 1). Les rendements des réductions sont supposés, dans les plages du § 4.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 17 (il défile de côté)"><table style="min-width: 1080px">
+<thead>
+<tr>
+<th>Rapport N</th>
+<th>La réduction</th>
+<th>η (supposé)</th>
+<th>Inertie du rotor vue du genou N²·J_m</th>
+<th>… en part de celle de la jambe</th>
+<th>Couple crête pour balancer la jambe</th>
+<th>Couple du moteur</th>
+<th>Chaleur du cuivre à ce couple</th>
+<th>Vitesse du moteur à la vitesse crête</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>aucune</td>
+<td>1,00</td>
+<td>0,0001 kg·m²</td>
+<td>0 %</td>
+<td>3,04 N·m</td>
+<td>3,04 N·m</td>
+<td>163,7 W</td>
+<td>84 tr/min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>planétaire, un étage</td>
+<td>0,97</td>
+<td>0,0010 kg·m²</td>
+<td>4 %</td>
+<td>3,14 N·m</td>
+<td>1,08 N·m</td>
+<td>20,6 W</td>
+<td>251 tr/min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>planétaire, un étage</td>
+<td>0,95</td>
+<td>0,0040 kg·m²</td>
+<td>15 %</td>
+<td>3,47 N·m</td>
+<td>0,61 N·m</td>
+<td>6,6 W</td>
+<td>503 tr/min</td>
+</tr>
+<tr>
+<td>9</td>
+<td>planétaire, un étage</td>
+<td>0,95</td>
+<td>0,0091 kg·m²</td>
+<td>33 %</td>
+<td>4,02 N·m</td>
+<td>0,47 N·m</td>
+<td>3,9 W</td>
+<td>754 tr/min</td>
+</tr>
+<tr>
+<td>16</td>
+<td>planétaire, deux étages</td>
+<td>0,90</td>
+<td>0,0286 kg·m²</td>
+<td>104 %</td>
+<td>6,18 N·m</td>
+<td>0,43 N·m</td>
+<td>3,3 W</td>
+<td>1 340 tr/min</td>
+</tr>
+<tr>
+<td>30</td>
+<td>planétaire, deux étages</td>
+<td>0,90</td>
+<td>0,1006 kg·m²</td>
+<td>367 %</td>
+<td>14,12 N·m</td>
+<td>0,52 N·m</td>
+<td>4,9 W</td>
+<td>2 513 tr/min</td>
+</tr>
+<tr>
+<td>50</td>
+<td>harmonique</td>
+<td>0,80</td>
+<td>0,2796 kg·m²</td>
+<td>1019 %</td>
+<td>33,85 N·m</td>
+<td>0,85 N·m</td>
+<td>12,7 W</td>
+<td>4 189 tr/min (au-delà de 80 % de sa vitesse à vide)</td>
+</tr>
+<tr>
+<td>100</td>
+<td>harmonique</td>
+<td>0,75</td>
+<td>1,1183 kg·m²</td>
+<td>4074 %</td>
+<td>126,32 N·m</td>
+<td>1,68 N·m</td>
+<td>50,3 W</td>
+<td>8 378 tr/min (au-delà de 80 % de sa vitesse à vide)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les trois optimums, pour ce genou et ce moteur : l’accélération, à N = 15,7 ; la chaleur, dans le cas le plus dur où le genou porterait
+10 N·m d’appui (le couple statique du genou de N2, § 7) pendant l’accélération crête (en course, les deux n’arrivent pas en même
+temps : une borne), à N = 32,5 ; et le plafond de vitesse, vers N = 46 (80 % de la vitesse à vide du moteur, 100 tr/min
+par volt sous 48 V). L’optimum est plat : à 9:1, ce moteur accélère la jambe à 603 rad/s² au plus, 14 % de moins qu’au rapport idéal
+(698 rad/s² ; les deux sans le rendement). Il n’est pas symétrique : en dessous, la chaleur explose (164 W sans réduction pour un seul
+balancement, et 3,04 N·m demandés à un moteur qui en donne 2,44 au plus : 22 N·m de pointe divisés par 9) ; au-dessus, l’inertie ramenée l’emporte vite (à 50:1, le rotor vu du genou pèse dix fois la jambe). À trois inversions par seconde (1,5 cycle), la chaleur du balancement
+baisse comme le carré de l’accélération : 1,2 W à 9:1 au lieu de 3,9.</p>
+<p><strong>Le tableau des compromis : le rendement total.</strong> Le rendement d’un actionneur n’existe qu’à un point de fonctionnement. Pour un genou
+qui pousse, 20 N·m à 5 rad/s (100 W), avec le même moteur, le rendement total est celui du moteur (le cuivre seul : les pertes du fer et
+des roulements ne sont pas comptées) multiplié par celui du réducteur :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B7;</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003B7;</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mspace width="0.167em" /><msub><mi>&#x003B7;</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mspace width="2em" /><msub><mi>&#x003B7;</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C4;</mi><mi>m</mi></msub><mspace width="0.167em" /><msub><mi>&#x003C9;</mi><mi>m</mi></msub></mrow><mrow><msub><mi>&#x003C4;</mi><mi>m</mi></msub><mspace width="0.167em" /><msub><mi>&#x003C9;</mi><mi>m</mi></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003C4;</mi><mi>m</mi></msub><mo>&#x0002F;</mo><msub><mi>K</mi><mi>M</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 18 (il défile de côté)"><table style="min-width: 720px">
+<thead>
+<tr>
+<th>Rapport N</th>
+<th>η du réducteur (supposé)</th>
+<th>Couple du moteur</th>
+<th>Chaleur du cuivre</th>
+<th>Rendement du moteur (le cuivre seul)</th>
+<th>Rendement total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1,00</td>
+<td>20,00 N·m</td>
+<td>7 091,4 W</td>
+<td>1 %</td>
+<td>1 %</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0,97</td>
+<td>6,87 N·m</td>
+<td>837,4 W</td>
+<td>11 %</td>
+<td>11 %</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0,95</td>
+<td>3,51 N·m</td>
+<td>218,3 W</td>
+<td>33 %</td>
+<td>31 %</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0,95</td>
+<td>2,34 N·m</td>
+<td>97,0 W</td>
+<td>52 %</td>
+<td>49 %</td>
+</tr>
+<tr>
+<td>16</td>
+<td>0,90</td>
+<td>1,39 N·m</td>
+<td>34,2 W</td>
+<td>76 %</td>
+<td>69 %</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0,90</td>
+<td>0,74 N·m</td>
+<td>9,7 W</td>
+<td>92 %</td>
+<td>83 %</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0,80</td>
+<td>0,50 N·m</td>
+<td>4,4 W</td>
+<td>97 %</td>
+<td>77 %</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0,75</td>
+<td>0,27 N·m</td>
+<td>1,3 W</td>
+<td>99 %</td>
+<td>74 %</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="98-contester-la-règle-toujours-10-et-88">9.8 Contester la règle : « toujours 10 et 88 % » ?</h3>
+<p>Non, et les deux tableaux le montrent. <strong>Le 88 % n’est pas une propriété du rapport 10</strong> : pour ce moteur et ce genou qui pousse 20 N·m,
+le rendement total est de 49 % à 9:1 et culmine à 83 % vers 30:1 ; avec un moteur de plus grand K_M, la chaleur du cuivre baisse comme 1/K_M², et l’optimum descendrait (notre raisonnement, non calculé ici). Le
+rendement d’un réducteur dépend aussi de sa charge : un harmonique tombe à environ 0,43 fois son rendement nominal à 10 % de son couple
+<span class="m-ref">[<a href="#s-40">40</a>]</span>. <strong>Le rapport 10 n’est pas l’optimum de l’énergie</strong> : pour porter, un rapport plus fort chauffe moins (§ 4). C’est l’optimum
+d’autre chose : se laisser pousser, encaisser un choc, lire son effort dans son courant. Quand le pied touche le sol, l’inertie ramenée
+N²·J_m est une masse que le choc doit mettre en mouvement d’un coup, à travers les dents ; le Cheetah, à 5,8:1, n’en voit que 0,0102
+kg·m², quand le modèle du HUBO à 160:1 en voit 0,0852 <span class="m-ref">[<a href="#s-1">1</a>]</span>. Et dans une inversion, il n’y a pas de rendement à calculer : le
+travail fourni pour lancer la jambe est repris pour l’arrêter ; ce qui reste, c’est la chaleur du cuivre pendant les deux, et l’énergie
+cinétique du rotor, perdue si le variateur ne la renvoie pas à la batterie.</p>
+<p>La règle juste est donc conditionnelle (notre synthèse des §§ 4 et 9.7) : un rapport bas (de 6 à 10) pour une articulation qui reçoit des chocs et inverse vite ; un
+rapport plus haut (de 30 à 100) pour une articulation qui tient une charge lentement ; et, entre les deux, le calcul de la section
+précédente, avec les inerties réelles.</p>
+<h3 id="99-notre-cas-un-genou-qui-inverse-en-course">9.9 Notre cas : un genou qui inverse en course</h3>
+<p><strong>Quel moteur inverse le mieux sa direction ?</strong> Pas le plus fort, ni le plus léger : celui qui accélère une charge donnée avec le moins
+de chaleur, une fois son meilleur rapport choisi. Au rapport d’adaptation, le couple du moteur vaut 2·θ̈·√(J_L·J_m), et sa chaleur (notre
+dérivation) :</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mi>J</mi></msub><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em" /><mover><mrow><mi>&#x003B8;</mi></mrow><mo>&#x000A8;</mo></mover><msqrt><mrow><msub><mi>J</mi><mi>L</mi></msub><msub><mi>J</mi><mi>m</mi></msub></mrow></msqrt></mrow><mrow><msub><mi>K</mi><mi>M</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup><mo>&#x0003D;</mo><mn>4</mn><mspace width="0.167em" /><msup><mover><mrow><mi>&#x003B8;</mi></mrow><mo>&#x000A8;</mo></mover><mn>2</mn></msup><mspace width="0.167em" /><msub><mi>J</mi><mi>L</mi></msub><mspace width="0.167em" /><mfrac><mrow><msub><mi>J</mi><mi>m</mi></msub></mrow><mrow><msubsup><mi>K</mi><mi>M</mi><mn>2</mn></msubsup></mrow></mfrac></mrow></math></div>
+<p>Tout ce qui tient au moteur est dans J_m/K_M², la « métrique de réactivité » d’Urs, Enninful Adu, Rouse et Moore, qui ne dépend pas du
+rapport et approche la constante de temps mécanique du moteur <span class="m-ref">[<a href="#s-135">135</a>]</span>. Ils l’ont mesurée sur deux moteurs de robots à jambes :</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 19 (il défile de côté)"><table style="min-width: 960px">
+<thead>
+<tr>
+<th>Moteur</th>
+<th>Rotor</th>
+<th>J_m</th>
+<th>K_M</th>
+<th>S_M = J_m/K_M²</th>
+<th>Rapport optimal pour la jambe √(J_L/J_m)</th>
+<th>Chaleur pour balancer la jambe à ce rapport, 4·α²·J_L·S_M</th>
+<th>Constante de temps électrique L/R</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-Motor RI50</td>
+<td>rotor intérieur, sans cadre</td>
+<td>90,1 g·cm²</td>
+<td>0,12 N·m/√W</td>
+<td>0,63 ms</td>
+<td>55,2</td>
+<td>0,8 W</td>
+<td>3,63 ms</td>
+</tr>
+<tr>
+<td>T-Motor U8</td>
+<td>rotor extérieur</td>
+<td>1 200,0 g·cm²</td>
+<td>0,23 N·m/√W</td>
+<td>2,27 ms</td>
+<td>15,1</td>
+<td>3,0 W</td>
+<td>0,25 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Leur tableau donne 0,67 et 2,3 ms ; nous recalculons avec leurs valeurs arrondies.) Le RI50, un moteur à rotor intérieur et sans cadre,
+au petit rayon d’entrefer (14,6 mm contre 40,8 pour le U8), est 3,4 fois plus réactif que le U8 selon leur tableau (3,6 avec leurs valeurs arrondies), un moteur à rotor extérieur parmi les
+plus répandus des robots à jambes <span class="m-ref">[<a href="#s-135">135</a>]</span> : pour la même jambe, au meilleur rapport de chacun, il la balance avec 3,6 fois moins de
+chaleur.
+Mais il le paie ailleurs : son meilleur rapport est 55, pas 15 (il faut qu’il tourne vite, et sa réduction lui fait perdre la
+transparence aux chocs), et son inductance ralentit son courant (3,6 ms). La réponse à la question : <strong>un moteur sans balais au rotor de
+faible inertie pour son couple</strong> (un J_m/K_M² bas : souvent un rotor intérieur, dont le stator, dehors, loge plus de cuivre <span class="m-ref">[<a href="#s-135">135</a>]</span>), à un rapport proche de
+√(J_L/J_m), plafonné par la vitesse et par les chocs. Le moteur plat à grand rayon reste le choix des robots qui courent, non parce
+qu’il inverse le mieux, mais parce qu’il donne son couple à un rapport bas, transparent aux chocs <span class="m-ref">[<a href="#s-136">136</a>, <a href="#s-1">1</a>]</span>.</p>
+<p><strong>Ce que disent nos mesures.</strong> Notre cahier R-313 a fait varier le rapport d’une réduction en simulation, sur le grand robot de 80 cm (§ 7)
+qui marche en portant son bras et un cube. Le modèle de la réduction fait ce qu’un vrai réducteur ferait au même servo : le couple
+× r × 0,9, la vitesse à vide ÷ r, l’inertie ramenée (l'« armature » du simulateur) × r², les gains de la boucle de position × r² × 0,9.
+Une courroie de rapport r à la seule hanche latérale (le roulis de la hanche, un DS3240 <span class="m-ref">[<a href="#s-23">23</a>]</span>), de quatre à six graines par
+rapport (cinq au rapport 2), la marche demandée à 45 cm/s ; la vitesse médiane obtenue, en moyenne des graines :</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 20 (il défile de côté)"><table style="min-width: 840px">
+<thead>
+<tr>
+<th>Rapport r à la hanche latérale</th>
+<th>1 (le témoin)</th>
+<th>1,25</th>
+<th><strong>1,5</strong></th>
+<th>1,75</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vitesse, cm/s (moyenne des graines)</td>
+<td>23,62</td>
+<td>25,45</td>
+<td><strong>27,08</strong></td>
+<td>26,27</td>
+<td>26,18</td>
+<td>24,97</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le rapport 2 sur <strong>toutes</strong> les articulations des jambes, lui, rend le robot plus lent (19,72 cm/s contre 23,62) ; et, sur N0.8 (37 cm),
+une fumée à couple égal et à l’inertie ramenée quatre fois plus grande a fait tomber chaque robot en moins d’une seconde, les servos des
+jambes à leur couple maximal 82 % du temps (R-313 §§ 5 et 6 ; le grand robot : §§ 9, 13 et 15).</p>
+<p>Ce que ça dit : <strong>dans nos simulations, le meilleur rapport est propre à chaque articulation</strong> (1,5 ne devance 1,75 que de
+0,8 cm/s, dans l’écart entre graines, de 24,20 à 28,46 au rapport 1,5). Une réduction n’aide que là où le couple manque (la hanche
+latérale, à son couple maximal de la moitié aux trois quarts du temps, § 7) ; là où la vitesse manque, toute réduction coûte. C’est
+le calcul de la section 9.7 : le rapport monte avec ce que l’articulation porte, descend avec ce qu’elle doit tourner vite. Et à couple
+égal, l’inertie seule a suffi, sur N0.8 et en fumée, à rendre la marche impossible : l’argument du § 4, vu chez nous.</p>
+<p>Ce que ça ne dit pas : ce sont des servos de modélisme simulés, pas des moteurs sans balais. Le DS3240 a déjà un réducteur de 342:1
+<span class="m-ref">[<a href="#s-23">23</a>]</span> : notre « 1,5 » s’ajoute à ce rapport (513:1 en tout), à l’opposé des actionneurs « quasi direct drive ». L’armature du
+modèle est une convention (0,002 kg·m² pour un SG90, portée au DS3240 en proportion de son couple), jamais mesurée, et nos propres calculs
+la croient de quatre à sept fois trop forte pour un SG90 (R-188). Le simulateur ne voit ni le jeu des engrenages, ni leur casse, ni la chaleur
+d’un servo qui force ; et la hanche latérale balance peu, elle n’inverse pas trois fois par seconde comme un genou. Sur N0.8, à 37 cm,
+des servos des jambes 75 % plus forts (des XL330) ne l’ont pas fait courir plus vite (vers 74,5 cm/s, comme ses MG92B) et ont coûté
+plus de chaleur (de 53 à 56 W au lieu de 43, sur une graine ; R-318 § 5) : à cette taille, le couple n’est plus le mur.</p>
+<p><strong>Ce que ça change pour Navitek.</strong></p>
+<ol>
+<li><strong>N0.8 et le grand robot de 80 cm gardent leurs servos.</strong> Dans la simulation du grand robot, le meilleur des rapports essayés à la
+   hanche latérale est 1,5 (devant 1,75 de 0,8 cm/s seulement, dans l’écart entre graines) ; si le grand robot se construit, une courroie
+   de cet ordre à la hanche latérale sera la première chose à essayer ; aucune réduction ailleurs (le rapport 2 partout est plus lent en
+   simulation). Rien n’est décidé pour le robot réel.</li>
+<li><strong>Le genou de N2, notre robot d’un mètre : notre recommandation, un moteur sans balais de la classe 8108 (comme l’AK80-9, à 9:1,
+   ou le GIM8108-8, à 8:1, du § 5), un seul étage planétaire.</strong> Pour ce moteur, le calcul place l’accélération optimale vers 16 et la
+   borne de la chaleur de l’appui vers 32 ; nous recommandons 9 pour la transparence aux chocs, parce que l’optimum de l’accélération est
+   plat (14 % de moins seulement), et parce que l’AK80-9 se vend avec sa carte de variateur (pour le GIM8108-8, sa page ne le dit pas,
+   § 8). Aucun achat n’est engagé : l’argent est à Yoan. Le 16:1 sera essayé contre lui en simulation, d’abord ; le critère qui tranchera
+   est la chaleur pendant l’appui (24 W à 9:1 pour 10 N·m tenus, 8,5 à 16:1, selon le même calcul), pas le balancement (4 W à 9:1).</li>
+<li><strong>Avant d’acheter, la simulation apprend le moteur sans balais</strong> : l’inertie ramenée N²·J_m tirée des fiches, la droite couple-vitesse,
+   la chaleur du cuivre (τ/K_M)² ; et nous mesurerons l’armature de nos servos (R-188 l’a laissée ouverte).</li>
+<li><strong>Nous n’écrirons pas notre propre variateur.</strong> Ses pièces coûtent de 43 à 92 CA$ ; le prix et le risque sont dans la conception
+   (le pont, la mesure du courant, la chaleur), pas dans les pièces. Nous recommandons des actionneurs à variateur intégré, réglés vers
+   20 à 30 kHz ; l’achat reste à Yoan.</li>
+</ol>
+<p><strong>Ce qui n’est pas établi ici.</strong> La nomenclature est un exemple, pas un démontage ; le prix d’un variateur complet n’a pas été lu ; la mise
+à l’échelle des pertes de commutation d’Infineon avec la fréquence suppose une énergie par bascule constante ; la formule d’ondulation de
+maxon vaut pour une commutation à trois niveaux, et l’inductance effective « environ le tiers » est leur règle empirique ; le K_M de
+l’AK80-9 dépend de la convention de résistance (§ 1) ; l’inertie de la jambe de N2 (une tige) et l’amplitude de son genou (± 40°) sont
+nos hypothèses ; les rendements des réductions sont supposés ; la chaleur des MOSFET, du fer et des roulements n’est pas dans les
+tableaux du genou. <strong>Écartés, faute de source lue</strong> : dans la conversation de départ, la part de 45 % des MOSFET (notre nomenclature :
+de 26 à 33 %), le coût des tranches de SiC et de GaN « 5 à 8 fois » celui du silicium, l’emballage qui ferait « plus de la moitié » du
+coût d’un MOSFET, le test d’avalanche de chaque pièce, la table qui associe une fréquence à chaque plage d’inductance, l’ondulation
+« sous 10 à 20 % » (maxon admet 0,5 à 1,5 fois le courant nominal selon le couple qu’on veut garder), le rendement maximal « à 70 à
+85 % de la vitesse à vide », le tableau des rendements totaux (de 75 à 88 % pour les rapports de 4 à 10 ; nos tableaux le remplacent, à
+un point de fonctionnement nommé), le rapport d’inertie « idéal de 1 à 4, plafond à 10 », le ressort parallèle qui soulagerait le moteur
+« de 30 à 50 % », le pied qui frapperait le sol « à 2 ou 3 fois le poids », et tous ses prix de produits en CA$.</p>
 <h2 id="les-sources">Les sources</h2>
-<p>Chaque source a été ouverte le 5 décembre 2026, quelques-unes le 6 (la date est donnée pour chacune) ; après son lien, ce qui y a été
+<p>Chaque source a été ouverte le 5 décembre 2026, quelques-unes le 6, et les vingt du § 9 le 10 (la date est donnée pour chacune) ; après son lien, ce qui y a été
 lu, et d’où vient le fait (le fabricant, un article, une agence, un revendeur, la presse, une analyse tierce). Notre dépôt de travail est
 privé : le script des couples, ses résultats et ce registre se téléchargent au § 2. Le point de départ de cette page fut une conversation
 avec un autre assistant (Gemini, de Google) : une matière à vérifier, pas une source. Ses formules sont au § 1, vérifiées ; ses exemples
@@ -1718,4 +2344,24 @@ sourcée ailleurs.</p>
 <li id="s-115" value="115"><b>Xiaomi demonstrates new bipedal robot CyberOne</b>, The Robot Report (août 2022). <a href="https://www.therobotreport.com/xiaomi-demonstrates-new-bipedal-robot-cyberone/" rel="noopener">therobotreport.com</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,77 m, 52 kg, 21 degrés de liberté ; un moteur de bras de 500 g, jusqu’à 30 N·m nominal ; un moteur de hanche jusqu’à 300 N·m de pointe ; le dirigeant de Xiaomi a avancé de 600 000 à 700 000 yuans par robot (coût ou prix : l’article ne le dit pas).</span> <span class="m-statut">presse</span></li>
 <li id="s-116" value="116"><b>Phoenix, sixième génération (mai 2023)</b>, Sanctuary AI (fabricant). <a href="https://sanctuary.ai/?p=967" rel="noopener">sanctuary.ai</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: 1,70 m (5 pi 7 po), 70 kg (155 lb) ; charge utile maximale 25 kg (55 lb) ; 3 mi/h ; des mains à 20 degrés de liberté.</span> <span class="m-statut">fabricant</span></li>
 <li id="s-117" value="117"><b>Hydraulic hands</b>, Sanctuary AI (fabricant). <a href="https://sanctuary.ai/solutions/hydraulic-hands/" rel="noopener">sanctuary.ai</a>. <span class="m-lu">Lu le 5 décembre 2026&nbsp;: Des mains hydrauliques qui « dépassent les limites de l’actionnement électrique et à tendons » : haute densité de puissance, durabilité, commande précise ; basse pression, peu de fluide ; 17 degrés de liberté ; aucune force chiffrée.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-118" value="118"><b>DRV835x 100-V Three-Phase Smart Gate Driver (fiche technique SLVSDY6A, août 2018, révisée en juin 2019)</b>, Texas Instruments. <a href="https://www.ti.com/lit/ds/symlink/drv8353.pdf" rel="noopener">ti.com</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: Pilote de trois demi-ponts de 9 à 100 V ; trois amplificateurs de courant intégrés (gain 5, 10, 20 ou 40 V/V) selon la version ; courant de grille de 50 mA à 1 A (source) et de 100 mA à 2 A (puits) ; temps mort inséré automatiquement en surveillant la tension des grilles, plus un temps mort numérique réglable de 50, 100, 200 ou 400 ns ; signal PWM admis jusqu’à 200 kHz ; courant moyen de grille admis : 25 mA (sorties hautes et basses), la capacité de la pompe de charge VCP et du régulateur VGLS ; en commutation sinusoïdale, il faut I_VCP/VGLS &gt; 3·Q_g·f_PWM (éq. 11 ; en trapézoïdal, &gt; Q_g·f_PWM) : à 25 mA et 45 kHz, des MOSFET de Q_g &lt; 185 nC en sinusoïdal ; l’exemple de conception : 48 V, MOSFET CSD19535KCS (Q_g 78 nC), 45 kHz, 100 A au plus.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-119" value="119"><b>BSC016N06NSATMA1, MOSFET N 60 V (Infineon)</b>, DigiKey Canada (distributeur). <a href="https://www.digikey.ca/en/products/detail/infineon-technologies/BSC016N06NSATMA1/3719792" rel="noopener">digikey.ca</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: « All prices are in CAD » ; R_DS(on) 1,6 mΩ au plus à 50 A et 10 V ; Q_g 71 nC au plus ; 100 A (Tc) ; boîtier PG-TDSON-8 ; 5,12 CA$ à l’unité, 3,307 par 10, 2,2761 par 100, 1,8357 par 500 ; 1,44642 par bobine de 5 000.</span> <span class="m-statut">distributeur</span></li>
+<li id="s-120" value="120"><b>DRV8353RSRGZR, pilote de grilles triphasé (Texas Instruments)</b>, DigiKey Canada (distributeur). <a href="https://www.digikey.ca/en/products/result?keywords=DRV8353RSRGZR" rel="noopener">digikey.ca</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: « Multiphase Motor Driver Power MOSFET SPI 48-VQFN » ; en CA$ : 8,47 à l’unité, 6,467 par 10, 5,4102 par 100, 5,1728 par 250 ; 4,71844 par bobine de 2 500 ; épuisé, en commande différée, délai du fabricant 26 semaines.</span> <span class="m-statut">distributeur</span></li>
+<li id="s-121" value="121"><b>STM32G474RET6, microcontrôleur 32 bits, 512 Ko de mémoire flash (STMicroelectronics)</b>, DigiKey Canada (distributeur). <a href="https://www.digikey.ca/en/products/detail/stmicroelectronics/STM32G474RET6/10326780" rel="noopener">digikey.ca</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: « All prices are in CAD » ; 17,17 à l’unité, 13,333 par 10, 11,3197 par 100, 10,5142 par 500 ; épuisé, en commande différée, délai du fabricant 52 semaines.</span> <span class="m-statut">distributeur</span></li>
+<li id="s-122" value="122"><b>CSS2H-2512R-L500F, résistance de mesure de 0,5 mΩ, 6 W, 2512 (Bourns)</b>, DigiKey Canada (distributeur). <a href="https://www.digikey.ca/en/products/detail/bourns-inc/CSS2H-2512R-L500F/6023753" rel="noopener">digikey.ca</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: « All prices are in CAD » ; 0,5 mΩ ± 1 %, 6 W ; 2,92 à l’unité, 1,926 par 10, 1,3453 par 100, 1,08978 par 500, 1,00621 par 1 000.</span> <span class="m-statut">distributeur</span></li>
+<li id="s-123" value="123"><b>EEH-ZA1H101P, condensateur aluminium-polymère de 100 µF, 50 V (Panasonic)</b>, DigiKey Canada (distributeur). <a href="https://www.digikey.ca/en/products/result?keywords=EEH-ZA1H101P" rel="noopener">digikey.ca</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: « 100 µF 50 V Aluminum - Polymer Capacitors », 28 mΩ, courant d’ondulation 2 A à 100 kHz ; en CA$ : 3,09 à l’unité, 2,017 par 10, 1,4311 par 100 ; 1,13624 par bobine de 500, 1,06354 par 1 000 ; épuisé (500 attendus le 5 mars 2027).</span> <span class="m-statut">distributeur</span></li>
+<li id="s-124" value="124"><b>Services (les tarifs des circuits imprimés)</b>, OSH Park. <a href="https://docs.oshpark.com/services/" rel="noopener">docs.oshpark.com</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: Quatre couches (cuivre de 1 oz dehors, 0,5 oz dedans) : 10 $ le pouce carré pour trois cartes (prototype), 2 $ le pouce carré en « Medium Run » (100 pouces carrés au moins) ; deux couches : 5 $ le pouce carré pour trois cartes ; la page écrit « $ » sans nommer la monnaie (une entreprise américaine ; nous comptons des dollars américains).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-125" value="125"><b>Taux de change quotidien USD/CAD (série FXUSDCAD, Valet)</b>, Banque du Canada. <a href="https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=5" rel="noopener">bankofcanada.ca</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: 1,4288 dollar canadien pour un dollar américain le 9 décembre 2026 (1,4256 le 8, 1,4239 le 7).</span> <span class="m-statut">agence publique</span></li>
+<li id="s-126" value="126"><b>100V OptiMOS 8 power MOSFETs: Advancing trench technology performance (note d’application AN233652, v1.0, 3 août 2026)</b>, Infineon Technologies. <a href="https://www.infineon.com/assets/row/public/documents/24/42/infineon-infineon-100-optimos-8-power-mosfets-advancing-trench-tech-performance-applicationnotes-en.pdf" rel="noopener">infineon.com</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: « Pour les applications à basse fréquence de découpage comme les entraînements de moteurs, les pertes des MOSFET sont dominées par la conduction » ; P_cond = R_DS(on)·I_eff² ; le banc : un onduleur triphasé de six MOSFET, 48 V, 10 kHz, MLI vectorielle, boîtier tenu à 100 °C ; R_DS(on) qui monte de 1,76 à 3,1 mΩ (OptiMOS 5) et de 1,71 à 2,8 mΩ (OptiMOS 8) entre 25 °C et ce point ; à 78,2 A : 57,2 W de conduction et 28,2 W de commutation pour les six (OptiMOS 5) ; l’OptiMOS 8 porte 4,3 % de courant de plus à la même température de boîtier.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-127" value="127"><b>Si Power Devices (Power MOSFET, IGBT)</b>, halbleiter.org (site d’enseignement des semi-conducteurs). <a href="https://www.halbleiter.org/en/devices/si-power-devices/" rel="noopener">halbleiter.org</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: La résistance à l’état passant croît à peu près comme la puissance 2,5 de la tension de claquage, parce que le faible champ critique du silicium demande une couche de dérive épaisse et peu dopée ; dans un MOSFET vertical, toute la surface de la puce sert au passage du courant.</span> <span class="m-statut">cours</span></li>
+<li id="s-128" value="128"><b>BSC066N06NSATMA1, MOSFET N 60 V (Infineon)</b>, DigiKey Canada (distributeur). <a href="https://www.digikey.ca/en/products/detail/infineon-technologies/BSC066N06NSATMA1/5959907" rel="noopener">digikey.ca</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: En CA$ ; R_DS(on) 6,6 mΩ au plus à 50 A et 10 V ; Q_g 21 nC au plus ; 64 A (Tc) ; boîtier PG-TDSON-8-6 ; 1,97 CA$ à l’unité, 0,8134 par 100, 0,63054 par 500 ; 0,46849 par bobine de 5 000.</span> <span class="m-statut">distributeur</span></li>
+<li id="s-129" value="129"><b>BSC012N06NSATMA1, MOSFET N 60 V (Infineon)</b>, DigiKey Canada (distributeur). <a href="https://www.digikey.ca/en/products/detail/infineon-technologies/BSC012N06NSATMA1/9829533" rel="noopener">digikey.ca</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: En CA$ ; R_DS(on) 1,2 mΩ au plus à 50 A et 10 V ; Q_g 143 nC au plus ; boîtier PG-TSON-8-3 ; 8,63 CA$ à l’unité, 4,0845 par 100, 3,62168 par 500 ; 2,95888 par bobine de 5 000.</span> <span class="m-statut">distributeur</span></li>
+<li id="s-130" value="130"><b>moteus, Hardware Specifications</b>, mjbots (fabricant du variateur moteus). <a href="https://mjbots.github.io/moteus/reference/hardware/" rel="noopener">mjbots.github.io</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: moteus-r4 : de 10 à 44 V, 100 A de courant de sortie de pointe, découpage par défaut à 30 kHz (20 kHz pour le moteus-n1) ; la puissance permise « change linéairement avec la fréquence de découpage » (900 W de pointe sous 30 V au plus, 400 W au-dessus de 38 V, à 30 kHz).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-131" value="131"><b>moteus, Configuration (servo.pwm_rate_hz)</b>, mjbots. <a href="https://mjbots.github.io/moteus/reference/configuration/" rel="noopener">mjbots.github.io</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: La fréquence de découpage vaut 30 000 Hz par défaut, de 15 000 à 60 000 permis ; « des valeurs plus basses augmentent le rendement, mais limitent la puissance de pointe et réduisent la vitesse maximale et la bande passante de la commande ».</span> <span class="m-statut">fabricant</span></li>
+<li id="s-132" value="132"><b>College Physics 2e, section 17.6, Hearing</b>, OpenStax (Rice University). <a href="https://openstax.org/books/college-physics-2e/pages/17-6-hearing" rel="noopener">openstax.org</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: « L’audition humaine normale couvre les fréquences de 20 à 20 000 Hz ».</span> <span class="m-statut">manuel</span></li>
+<li id="s-133" value="133"><b>Current ripple due to PWM resulting in motor heating (note technique, version 1.00, 22 mai 2018)</b>, maxon motor ag. <a href="https://support.maxongroup.com/hc/fr/article_attachments/360009938054" rel="noopener">support.maxongroup.com</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: Pour une commutation à trois niveaux (+V, 0, −V), l’ondulation crête à crête vaut ΔI_pp = V/(4·L_tot·f_PWM), L_tot sommant le moteur, les selfs du contrôleur et les selfs ajoutées ; le courant efficace I_eff² = I_L² + ΔI_pp²/12 (le courant moyen fait le couple, l’efficace chauffe) ; une ondulation de 1,5 fois le courant nominal laisse environ 90 % du couple continu, 0,5 fois en laisse 99 % ; le pire cas est un rapport cyclique de 50 % ; l’inductance du catalogue est mesurée à 1 kHz, l’inductance effective aux fréquences de découpage (« plusieurs dizaines de kHz ») en vaut environ le tiers (règle empirique).</span> <span class="m-statut">fabricant</span></li>
+<li id="s-134" value="134"><b>AK80-9 V3.0 KV100, tableau des caractéristiques</b>, CubeMars (T-Motor), boutique du fabricant. <a href="https://www.cubemars.com/goods-1195-AK80-9+V30.html" rel="noopener">cubemars.com</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: 9 N·m nominal, 22 de pointe ; 12 A nominaux, 28 de pointe ; K_t 0,095 N·m/A ; K_V 100 tr/min/V ; 160 mΩ et 116 µH entre phases ; inertie du rotor 1 118,3238 g·cm² ; rapport 9:1 ; 490 g ; 48 V nominaux ; 390 tr/min nominaux ; la fréquence de découpage de son variateur n’est pas donnée.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-135" value="135"><b>Alternative Metrics to Select Motors for Quasi-Direct Drive Actuators (arXiv:2202.12365, 2022)</b>, K. Urs, C. Enninful Adu, E. J. Rouse, T. Y. Moore (Université du Michigan). <a href="https://arxiv.org/pdf/2202.12365" rel="noopener">arxiv.org</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: Deux métriques indépendantes du rapport : S_M = J_m/K_M² (la « métrique de réactivité », qui approche la constante de temps mécanique du moteur) et S_T = J_m/K_T² ; mesurés : le T-Motor RI50 (rotor intérieur, sans cadre, 193 g, rayon d’entrefer 14,6 mm) : R 0,705 Ω, inductance effective 2 559 µH, K_T 0,105 N·m/A, K_M 0,12 N·m/√W, J_m 90,1 g·cm², S_M 0,67 ms ; le T-Motor U8 (rotor extérieur, 242 g, rayon 40,8 mm) : R 0,279 Ω, 69 µH, K_T 0,14, K_M 0,23, J_m 1 200 g·cm², S_M 2,3 ms ; le RI50 est 3,4 fois plus réactif ; le U8 et ses équivalents « 8108 » comptent parmi les moteurs les plus employés des robots à jambes ; la forte inductance du RI50 limite la bande passante de la boucle de courant.</span> <span class="m-statut">prépublication scientifique</span></li>
+<li id="s-136" value="136"><b>Optimal Actuator Design</b>, Biomimetic Robotics Lab, MIT (génie mécanique). <a href="https://biomimetics.mit.edu/research/1a9ba04b-d200-4743-b8fc-bf231f3231f0" rel="noopener">biomimetics.mit.edu</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: Le couple de sortie croît comme le carré du rayon d’entrefer, la masse comme le rayon (à épaisseurs de rotor et de stator constantes) ; un rapport minimal convient à une interaction « constante et bidirectionnelle » ; le moteur du Cheetah : tiré d’un Emoteq HT-5001, rayon d’entrefer de 77,5 mm, un étage planétaire de 5,8:1.</span> <span class="m-statut">laboratoire universitaire</span></li>
+<li id="s-137" value="137"><b>Precision Machine Design, Topic 19 : Power transmission system requirements (notes de cours, MIT 2.70)</b>, A. H. Slocum, 1994. <a href="https://web.mit.edu/course/2/2.70/Lecture%20Materials/Documents/Week%2005/PMD%20Topic%2019%20Power%20trans%20req..pdf" rel="noopener">web.mit.edu</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: Pour une charge dominée par son inertie, le rapport « optimal » est n_opt = √(J_charge/J_moteur) (la « doctrine de l’inertie adaptée » : le moteur dépense autant pour mouvoir son rotor que la charge) ; pour de grandes charges de frottement ou d’effort, l’adaptation d’inertie ne marche plus : le rapport qui minimise la chaleur du moteur prend un terme de plus, et se réduit à √(J_charge/J_moteur) quand ce terme est nul ; quand l’inertie de la charge est très grande, le rapport l’est aussi et demande un moteur très rapide.</span> <span class="m-statut">cours</span></li>
 </ol>

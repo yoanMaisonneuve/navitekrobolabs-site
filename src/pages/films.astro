@@ -98,19 +98,68 @@ const films = [
 ---
 
 <Base
-	title="Les films de N0.1 — Navitek Robolabs"
-	description="Les meilleures courses de N0.1, l'humanoïde imprimé de Navitek, rendues au studio à partir de la simulation : le record de 65,1 cm/s avec les 30 debout, les bras débloqués, l'objectif atteint les 30 debout, le penché, la jambe tendue, et un échec."
+	title="Les films — Navitek Robolabs"
+	description="Le grand robot de 80 cm qui ramasse, porte et pose un cube, en simulation ; et les meilleures courses de N0.1, l'humanoïde imprimé de Navitek, rendues au studio à partir de la simulation : le record de 65,1 cm/s avec les 30 debout, les bras débloqués, l'objectif atteint les 30 debout, le penché, la jambe tendue, et un échec."
 	current="films"
 	image="/these/film/n01-record-65cms.jpg"
 >
 	<header class="p-tete">
 		<p class="p-sur">Les films</p>
-		<h1 class="p-titre">N0.1 en mouvement</h1>
+		<h1 class="p-titre">Nos robots en mouvement</h1>
 		<p class="p-chapeau">
-			Rendus au studio à partir des positions enregistrées en simulation (MuJoCo, aux couples réels des SG90). Chaque film montre le
-			robot du milieu de trente départs, jamais le meilleur seul&nbsp;; et un échec, parce qu'on apprend surtout d'eux.
+			Tous simulés, rendus au studio à partir des positions enregistrées. Pour N0.1, le petit robot imprimé (MuJoCo, aux couples réels des SG90), chaque film montre le
+			robot du milieu de trente départs, jamais le meilleur seul&nbsp;; et un échec, parce qu'on apprend surtout d'eux. Pour le grand robot, chaque légende dit comment l'essai a été choisi.
 		</p>
 	</header>
+
+	<section class="p-section p-large grand">
+		<p class="p-code">Le grand robot de 80 cm · simulé</p>
+		<h2>Ramasser un cube, le porter, le poser sur une table</h2>
+		<p>
+			Notre tâche du moment, en simulation seulement (aucun grand robot n'est encore monté)&nbsp;: ramasser un cube au sol, se relever,
+			le porter 1,86&nbsp;m, s'arrêter à la marque et le poser sur une table. Le ramassage et la marche sont appris&nbsp;; le relevé et la
+			pose sont des gestes programmés. Sur 90 essais de la tâche entière, 83 réussissent&nbsp;; les 7 ratés sont des chutes pendant la marche.
+			La tâche entière est rejouée dans le moteur de simulation de la pose, qui n'est pas celui où la marche a appris&nbsp;: la marche y tombe
+			7,8&nbsp;% du temps, contre 1,1&nbsp;% dans le sien. C'est surtout cet écart qui la fait tomber&nbsp;; on y travaille.
+		</p>
+		<figure class="p-film">
+			<video src="/films/grand-robot/R-323-tache-entiere.mp4" poster="/films/grand-robot/R-323-tache-entiere.jpg" controls muted playsinline preload="none" aria-label="Le grand robot ramasse un cube, le porte et le pose sur une table, simulation"></video>
+			<figcaption>
+				<b>La tâche entière, d'un seul tenant</b>
+				<span>Chaque étape reprend l'état exact laissé par la précédente. Dans cet essai, il s'arrête à moins d'un millimètre de la marque et pose le cube à 3&nbsp;mm de sa cible. Un succès représentatif choisi à la main, pas tiré au hasard. Ramasser, se relever et s'arrêter à vitesse réelle&nbsp;; la marche accélérée 2,5 fois, l'attente debout 6 fois, la pose 1,5 fois&nbsp;; la table n'existait pas dans la simulation du ramassage et de la marche, elle est ajoutée au film.</span>
+				<span class="p-ref">R-322 · R-323 · le 10 décembre</span>
+			</figcaption>
+		</figure>
+		<div class="p-grille">
+			<figure class="p-film">
+				<video src="/films/grand-robot/R-319-prise-au-sol.mp4" poster="/films/grand-robot/R-319-prise-au-sol.jpg" controls muted playsinline preload="none"></video>
+				<figcaption>
+					<b>La prise au sol</b>
+					<span>Le cube est posé à 2&nbsp;cm de l'endroit attendu&nbsp;; le robot descend, le serre contre deux petites cales qui le centrent, le soulève et se relève avec lui. 30 essais sur 30, que le cube soit à sa place ou décalé de 1 ou 2&nbsp;cm. L'essai du milieu (sa hauteur de levée est la médiane des 30). Accroupi accéléré 1,5 fois, la prise au ralenti (deux fois plus lente), le relevé accéléré 1,2 fois.</span>
+					<span class="p-ref">R-319 · le 9 décembre</span>
+				</figcaption>
+			</figure>
+			<figure class="p-film">
+				<video src="/films/grand-robot/R-320-derive-pilote.mp4" poster="/films/grand-robot/R-320-derive-pilote.jpg" controls muted playsinline preload="none"></video>
+				<figcaption>
+					<b>Marcher droit</b>
+					<span>Sans correction, le robot glisse peu à peu vers sa droite en marchant et s'arrête à 7,8&nbsp;cm de sa ligne (trace rouge). Avec un pilote de cap qui vise la ligne, le même départ finit à 1,2&nbsp;cm (trace bleue). L'essai où l'écart est le plus net parmi ceux restés debout, choisi pour la démonstration&nbsp;; au banc de R-320, cette marche réussit son arrêt 12 fois sur 30 sans pilote, environ 21 avec (la moyenne de sept bancs identiques). Accéléré 4 fois, chaque arrivée tenue 2,5 s.</span>
+					<span class="p-ref">R-320 · R-321 · le banc du film rejoué le 10 décembre</span>
+				</figcaption>
+			</figure>
+			<figure class="p-film">
+				<video src="/films/grand-robot/R-317-main-opposition.mp4" poster="/films/grand-robot/R-317-main-opposition.jpg" controls muted playsinline preload="none"></video>
+				<figcaption>
+					<b>À part&nbsp;: une main, le pouce contre chaque doigt</b>
+					<span>Étudiée à part, elle n'est pas montée sur le grand robot, qui porte une pince. Une main robotique apprise touche du bout du pouce le bout de l'annulaire, de l'index puis du majeur, même quand on secoue ses commandes au hasard&nbsp;: 30 essais sur 30. L'essai au contact le plus juste. Ralenti trois fois.</span>
+					<span class="p-ref">R-317 · le 7 décembre</span>
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<p class="p-code p-large n01">N0.1, le petit coureur imprimé</p>
+
 
 	<figure class="p-film p-large vedette">
 		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 à 65,1 cm/s, les 30 robots debout, simulation"></video>
@@ -153,6 +202,9 @@ const films = [
 </Base>
 
 <style>
+	.grand { margin-top: 8px; }
+	.grand > .p-film { margin: 24px 0; }
+	.n01 { margin-top: 56px; }
 	.vedette video {
 		border-radius: 16px;
 		box-shadow: 0 30px 80px -40px rgba(10, 12, 18, 0.65);

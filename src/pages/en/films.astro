@@ -98,20 +98,68 @@ const films = [
 ---
 
 <Base
-	title="The films of N0.1 — Navitek Robolabs"
-	description="The best runs of N0.1, the humanoid you can print, rendered in the studio from the simulation: the 65.1 cm/s record with all 30 standing, the arms unlocked, the goal reached with all 30 standing, the lean, the straight leg, and one failure."
+	title="The films — Navitek Robolabs"
+	description="The 80 cm robot picking up, carrying and placing a cube, in simulation; and the best runs of N0.1, the humanoid you can print, rendered in the studio from the simulation: the 65.1 cm/s record with all 30 standing, the arms unlocked, the goal reached with all 30 standing, the lean, the straight leg, and one failure."
 	current="films"
 	langue="en"
 	image="/these/film/n01-record-65cms.jpg"
 >
 	<header class="p-tete">
 		<p class="p-sur">The films</p>
-		<h1 class="p-titre">N0.1 in motion</h1>
+		<h1 class="p-titre">Our robots in motion</h1>
 		<p class="p-chapeau">
-			Rendered in the studio from the positions recorded in simulation (MuJoCo, with the SG90’s real torques). Each film shows the
-			median robot of thirty starts, never the single best one; and one failure, because failures are what we learn from most.
+			All simulated, rendered in the studio from the recorded positions. For N0.1, the small printed robot (MuJoCo, with the SG90’s real torques), each film shows the
+			median robot of thirty starts, never the single best one; and one failure, because failures are what we learn from most. For the large robot, each caption says how the trial was chosen.
 		</p>
 	</header>
+
+	<section class="p-section p-large grand">
+		<p class="p-code">The 80 cm robot · simulated</p>
+		<h2>Pick up a cube, carry it, put it on a table</h2>
+		<p>
+			Our current task, in simulation only (no large robot has been built yet): pick up a cube from the floor, stand up, carry it
+			1.86&nbsp;m, stop at the mark and put it on a table. The pick-up and the walk are learned; standing up and placing are programmed
+			motions. Out of 90 trials of the whole task, 83 succeed; the 7 failures are falls during the walk. The whole task is replayed in the
+			placing's physics engine, not the one the walk learned in: there the walk falls 7.8% of the time, against 1.1% in its own. That gap is the main reason it falls; we are working on it.
+		</p>
+		<figure class="p-film">
+			<video src="/films/grand-robot/R-323-tache-entiere.mp4" poster="/films/grand-robot/R-323-tache-entiere.jpg" controls muted playsinline preload="none" aria-label="The large robot picks up a cube, carries it and puts it on a table, simulation"></video>
+			<figcaption>
+				<b>The whole task, in one piece</b>
+				<span>Each step starts from the exact state the previous one left. In this trial it stops less than a millimetre from the mark and places the cube 3&nbsp;mm from its target. A representative success chosen by hand, not drawn at random. Picking up, standing up and stopping at real speed; the walk sped up 2.5 times, the standing wait 6 times, the placing 1.5 times; the table did not exist in the simulation of the pick-up and the walk, it is added to the film. (Captions in the film are in French.)</span>
+				<span class="p-ref">R-322 · R-323 · December 10</span>
+			</figcaption>
+		</figure>
+		<div class="p-grille">
+			<figure class="p-film">
+				<video src="/films/grand-robot/R-319-prise-au-sol.mp4" poster="/films/grand-robot/R-319-prise-au-sol.jpg" controls muted playsinline preload="none"></video>
+				<figcaption>
+					<b>The pick-up</b>
+					<span>The cube sits 2&nbsp;cm from where it is expected; the robot crouches, clamps it against two small stops that centre it, lifts it and stands up with it. 30 trials out of 30, with the cube in place or shifted by 1 or 2&nbsp;cm. The middle trial (its lift height is the median of the 30). Crouching sped up 1.5 times, the grasp in slow motion (half speed), standing up sped up 1.2 times.</span>
+					<span class="p-ref">R-319 · December 9</span>
+				</figcaption>
+			</figure>
+			<figure class="p-film">
+				<video src="/films/grand-robot/R-320-derive-pilote.mp4" poster="/films/grand-robot/R-320-derive-pilote.jpg" controls muted playsinline preload="none"></video>
+				<figcaption>
+					<b>Walking straight</b>
+					<span>Without correction the robot slowly slides to its right as it walks and stops 7.8&nbsp;cm off its line (red trace). With a heading pilot aiming at the line, the same start ends 1.2&nbsp;cm off (blue trace). The trial with the clearest gap among those that stayed up, chosen to show it; on the R-320 bench this walk stops correctly 12 times out of 30 without the pilot, about 21 with it (the average of seven identical benches). Sped up 4 times, each arrival held 2.5 s.</span>
+					<span class="p-ref">R-320 · R-321 · the film’s bench replayed on December 10</span>
+				</figcaption>
+			</figure>
+			<figure class="p-film">
+				<video src="/films/grand-robot/R-317-main-opposition.mp4" poster="/films/grand-robot/R-317-main-opposition.jpg" controls muted playsinline preload="none"></video>
+				<figcaption>
+					<b>Apart: a hand, thumb to each finger</b>
+					<span>Studied separately, it is not mounted on the large robot, which carries a gripper. A learned robot hand touches the tip of its ring finger, index and middle finger with its thumb tip, even when its commands are shaken at random: 30 trials out of 30. The trial with the most precise contact. Slowed down three times.</span>
+					<span class="p-ref">R-317 · December 7</span>
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<p class="p-code p-large n01">N0.1, the small printed runner</p>
+
 
 	<figure class="p-film p-large vedette">
 		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 at 65.1 cm/s, all 30 robots standing, simulation"></video>
@@ -154,6 +202,9 @@ const films = [
 </Base>
 
 <style>
+	.grand { margin-top: 8px; }
+	.grand > .p-film { margin: 24px 0; }
+	.n01 { margin-top: 56px; }
 	.vedette video {
 		border-radius: 16px;
 		box-shadow: 0 30px 80px -40px rgba(10, 12, 18, 0.65);
