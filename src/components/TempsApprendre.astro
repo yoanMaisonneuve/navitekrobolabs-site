@@ -1,0 +1,287 @@
+---
+/**
+ * Le temps pour apprendre (10.12.2026 ; Yoan, 13:48 : « montrer sur l'accueil l'évolution du temps d'entraînement… grâce à nos
+ * cahiers »). Deux graphiques faits au build, sans bibliothèque :
+ *   (a) les millions de pas pour qu'un robot se tienne (durée moyenne d'épisode >= 7 s), de zéro contre repris d'une mère, à la même tâche ;
+ *   (b) la lignée de la course de N0.1 : les M de pas cumulés contre la vitesse au banc, et en regard six lignées neuves nées de zéro.
+ * Les chiffres : src/data/temps-pour-tenir.json, une copie telle quelle de la sortie de navitek-sim/gpu/temps_pour_tenir.py (dépôt dyad,
+ * cahier R-326) ; les vitesses de la lignée y sont citées des cahiers R-248 à R-268. Jamais à la main.
+ * Deux dessins, large et étroit (un téléphone), pour que le texte garde sa vraie taille (>= 12,5 px).
+ */
+import data from '../data/temps-pour-tenir.json';
+
+interface Props {
+	langue?: 'fr' | 'en';
+}
+const { langue = 'fr' } = Astro.props;
+const en = langue === 'en';
+const nf = (x: number, d = 1) => {
+	const s = x.toFixed(d);
+	return en ? s : s.replace('.', ',');
+};
+
+// (a) Les quatre paires, dans l'ordre du cahier.
+const NOMS: Record<string, string> = en
+	? { P1: 'N0.1 · run 42-60 cm/s', P4: 'N0.1 · run 60-90 cm/s', P2: 'N0.2 · run', P3: 'N0.6 · run' }
+	: { P1: 'N0.1 · la course 42-60 cm/s', P4: 'N0.1 · la course 60-90 cm/s', P2: 'N0.2 · la course', P3: 'N0.6 · la course' };
+const paires = ['P1', 'P4', 'P2', 'P3'].map((id) => data.paires.find((p) => p.id === id)!).map((p) => ({
+	id: p.id,
+	nom: NOMS[p.id],
+	z: p.zero as { n: number; mediane: number; min: number; max: number },
+	r: p.reprise as { n: number; mediane: number; min: number; max: number },
+	rapport: p.rapport_medianes as number,
+}));
+const MMAX = 40;
+const barres = [
+	{ cls: 'large', W: 640, G: { g: 14, d: 20 }, rang: 64 },
+	{ cls: 'etroite', W: 330, G: { g: 6, d: 10 }, rang: 70 },
+].map((c) => {
+	const X = (m: number) => c.G.g + (m / MMAX) * (c.W - c.G.g - c.G.d);
+	const haut = 30;
+	const H = haut + paires.length * c.rang + 34;
+	return { ...c, X, H, haut, axeY: haut + paires.length * c.rang + 4 };
+});
+const ariaA = en
+	? `Millions of steps for a robot to stand (mean episode length of 7 s or more): from scratch, ${paires.map((p) => `${p.nom} ${nf(p.z.mediane)} M`).join(', ')}; taken up from a mother, ${nf(Math.min(...paires.map((p) => p.r.mediane)))} to ${nf(Math.max(...paires.map((p) => p.r.mediane)))} M.`
+	: `Millions de pas pour qu'un robot se tienne (durée moyenne d'épisode de 7 s ou plus) : de zéro, ${paires.map((p) => `${p.nom} ${nf(p.z.mediane)} M`).join(', ')} ; repris d'une mère, ${nf(Math.min(...paires.map((p) => p.r.mediane)))} à ${nf(Math.max(...paires.map((p) => p.r.mediane)))} M.`;
+
+// (b) La lignée de N0.1 (de 40 à 480 M), et les six neuves à 40 M.
+const lig = data.lignee_course.filter((e) => e.robot === 'N0.1');
+const n08 = data.lignee_course.find((e) => e.robot === 'N0.8')!;
+const neuves = data.neuves_r260;
+const VMIN = 40;
+const VMAX = 70;
+const XMAX = 500;
+const courbes = [
+	{ cls: 'large', W: 640, H: 300, G: { g: 46, d: 24, h: 34, b: 40 } },
+	{ cls: 'etroite', W: 330, H: 300, G: { g: 30, d: 10, h: 34, b: 40 } },
+].map((c) => {
+	const X = (m: number) => c.G.g + (m / XMAX) * (c.W - c.G.g - c.G.d);
+	const Y = (v: number) => c.H - c.G.b - ((v - VMIN) / (VMAX - VMIN)) * (c.H - c.G.h - c.G.b);
+	const pts = lig.map((e) => ({ x: X(e.M_cumule), y: Y(e.v), e }));
+	const d = pts.map((p, k) => `${k ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+	return { ...c, X, Y, pts, d, dernier: pts[pts.length - 1], premier: pts[0] };
+});
+const ariaB = en
+	? `N0.1's running lineage: ${lig.map((e) => `${e.M_cumule} M, ${nf(e.v, 2)} cm/s`).join('; ')}. Six new lineages from scratch at 40 M: median ${nf(neuves.mediane, 2)}, best ${nf(neuves.meilleure, 2)} cm/s.`
+	: `La lignée de la course de N0.1 : ${lig.map((e) => `${e.M_cumule} M, ${nf(e.v, 2)} cm/s`).join(' ; ')}. Six lignées neuves de zéro à 40 M : médiane ${nf(neuves.mediane, 2)}, meilleure ${nf(neuves.meilleure, 2)} cm/s.`;
+---
+
+<figure class="tps">
+	<p class="tps-legende">
+		<span class="tps-item"><span class="tps-cle tps-cle-zero"></span>{en ? 'from scratch' : 'de zéro'}</span>
+		<span class="tps-item"><span class="tps-cle tps-cle-rep"></span>{en ? 'taken up from its mother' : 'repris de sa mère'}</span>
+		<span class="tps-legende-note">{en ? 'dot: median · bar: fastest to slowest run' : 'point : la médiane · trait : de la course la plus rapide à la plus lente'}</span>
+	</p>
+	{
+		barres.map((c) => (
+			<svg class={`tps-${c.cls}`} viewBox={`0 0 ${c.W} ${c.H}`} role="img" aria-label={ariaA}>
+				{[0, 10, 20, 30, 40].map((m) => (
+					<g>
+						<line x1={c.X(m)} x2={c.X(m)} y1={c.haut - 6} y2={c.axeY} class="tps-grille" />
+						<text x={c.X(m)} y={c.axeY + 18} text-anchor={m === 0 ? 'start' : m === 40 ? 'end' : 'middle'} class="tps-grad">{m}</text>
+					</g>
+				))}
+				<text x={c.X(40)} y={c.haut - 12} text-anchor="end" class="tps-grad">{en ? 'millions of steps' : 'millions de pas'}</text>
+				{paires.map((p, k) => {
+					const y0 = c.haut + k * c.rang;
+					const yr = y0 + 26;
+					const yz = y0 + 46;
+					return (
+						<g>
+							<text x={c.G.g} y={y0 + 6} class="tps-nom">{p.nom}<tspan class="tps-n">{en ? ` · ${p.z.n} scratch, ${p.r.n} taken up` : ` · ${p.z.n} de zéro, ${p.r.n} reprises`}</tspan></text>
+							<line x1={c.X(p.r.min)} x2={c.X(p.r.max)} y1={yr} y2={yr} class="tps-trait tps-rep" />
+							<circle cx={c.X(p.r.mediane)} cy={yr} r="5" class="tps-pt-rep" />
+							<text x={c.X(p.r.max) + 9} y={yr + 4.5} class="tps-val">{nf(p.r.mediane)} M</text>
+							<line x1={c.X(p.z.min)} x2={c.X(p.z.max)} y1={yz} y2={yz} class="tps-trait tps-zero" />
+							<circle cx={c.X(p.z.mediane)} cy={yz} r="5" class="tps-pt-zero" />
+							<text x={c.X(p.z.min) - 9} y={yz + 4.5} text-anchor="end" class="tps-val">{nf(p.z.mediane)} M</text>
+							<text x={c.X(p.r.max) + 62} y={yr + 4.5} class="tps-rapport">{en ? `${nf(p.rapport)}× fewer steps` : `${nf(p.rapport)} fois moins de pas`}</text>
+						</g>
+					);
+				})}
+			</svg>
+		))
+	}
+	<figcaption>
+		{en
+			? `Millions of simulation steps before the mean episode reaches 7 seconds (it almost no longer falls), same robot, same task. Computed from ${data.n_courses_mesurees.toLocaleString('en')} training logs, notebook R-326.`
+			: `Millions de pas de simulation avant que l'épisode moyen atteigne 7 secondes (il ne tombe presque plus), même robot, même tâche. Calculé sur les journaux de ${data.n_courses_mesurees.toLocaleString('fr').replace(/ /g, ' ')} apprentissages, cahier R-326.`}
+	</figcaption>
+</figure>
+
+<figure class="tps">
+	<p class="tps-legende">
+		<span class="tps-item"><span class="tps-cle tps-cle-rep"></span>{en ? 'one lineage, taken up again and again' : 'une lignée, reprise encore et encore'}</span>
+		<span class="tps-item"><span class="tps-cle tps-cle-zero"></span>{en ? 'six new lineages, from scratch' : 'six lignées neuves, de zéro'}</span>
+	</p>
+	{
+		courbes.map((c) => (
+			<svg class={`tps-${c.cls}`} viewBox={`0 0 ${c.W} ${c.H}`} role="img" aria-label={ariaB}>
+				{[40, 50, 60, 70].map((v) => (
+					<g>
+						<line x1={c.G.g} x2={c.W - c.G.d} y1={c.Y(v)} y2={c.Y(v)} class="tps-grille" />
+						<text x={c.G.g - 7} y={c.Y(v) + 4} text-anchor="end" class="tps-grad">{v}</text>
+					</g>
+				))}
+				<text x={c.G.g - 7} y={c.G.h - 16} text-anchor="end" class="tps-grad">cm/s</text>
+				{(c.cls === 'large' ? [0, 100, 200, 300, 400, 500] : [0, 160, 320, 480]).map((m) => (
+					<text x={c.X(m)} y={c.H - c.G.b + 18} text-anchor={m === 0 ? 'start' : 'middle'} class="tps-grad">{m}</text>
+				))}
+				<text x={c.W - c.G.d} y={c.H - 4} text-anchor="end" class="tps-grad">{en ? 'millions of steps, added up' : 'millions de pas, cumulés'}</text>
+				{neuves.v.map((v) => (
+					<circle cx={c.X(40) - 2} cy={c.Y(v)} r="4.2" class="tps-pt-zero" />
+				))}
+				<line x1={c.X(40) - 12} x2={c.X(40) + 8} y1={c.Y(neuves.mediane)} y2={c.Y(neuves.mediane)} class="tps-med" />
+				<text x={c.X(40) + 14} y={c.Y(neuves.mediane) + 4.5} class="tps-val">
+					{en ? `median ${nf(neuves.mediane, 2)}` : `médiane ${nf(neuves.mediane, 2)}`}
+				</text>
+				<path d={c.d} class="tps-ligne" />
+				{c.pts.map((q) => (
+					<circle cx={q.x} cy={q.y} r="4.2" class="tps-pt-rep">
+						<title>{`${q.e.M_cumule} M · ${nf(q.e.v, 2)} cm/s · ${q.e.debout}/30 · ${q.e.cahier}`}</title>
+					</circle>
+				))}
+				<text x={c.premier.x + 10} y={c.premier.y + 20} class="tps-val">{nf(c.premier.e.v, 1)}</text>
+				<text x={c.dernier.x} y={c.dernier.y - 14} text-anchor="end" class="tps-fort">
+					{`${nf(c.dernier.e.v, 2)} cm/s · ${c.dernier.e.M_cumule} M`}
+				</text>
+			</svg>
+		))
+	}
+	<figcaption>
+		{en
+			? `The running lineage of N0.1: born from scratch at 40 M (${nf(lig[0].v, 2)} cm/s, R-248), taken up six times, ${nf(lig[lig.length - 1].v, 2)} cm/s at ${lig[lig.length - 1].M_cumule} M (R-263). In grey, six new lineages born from scratch with the full recipe, 40 M each (R-260). Then N0.8, taken up from this lineage: ${nf(n08.v, 2)} cm/s at ${n08.M_cumule} M added up (R-268). Speed held with at least 20 of 30 robots standing; the bench rises from one notebook to the next (50-80 then 80-110 cm/s requested).`
+			: `La lignée de la course de N0.1 : née de zéro à 40 M (${nf(lig[0].v, 2)} cm/s, R-248), reprise six fois, ${nf(lig[lig.length - 1].v, 2)} cm/s à ${lig[lig.length - 1].M_cumule} M (R-263). En gris, six lignées neuves nées de zéro avec la recette entière, 40 M chacune (R-260). Puis N0.8, repris de cette lignée : ${nf(n08.v, 2)} cm/s à ${n08.M_cumule} M cumulés (R-268). La vitesse tenue avec au moins 20 robots debout sur 30 ; le banc monte d'un cahier à l'autre (50 à 80, puis 80 à 110 cm/s demandés).`}
+	</figcaption>
+</figure>
+
+<style>
+	.tps {
+		margin: 1.5rem 0 0;
+		--orange: #d9622b;
+		--gris: #7d8590;
+	}
+	.tps + .tps {
+		margin-top: 2.2rem;
+	}
+	.tps .tps-etroite {
+		display: none;
+	}
+	@media (max-width: 560px) {
+		.tps .tps-large {
+			display: none;
+		}
+		.tps .tps-etroite {
+			display: block;
+		}
+	}
+	.tps svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		overflow: visible;
+	}
+	.tps-legende {
+		font-size: 0.86rem;
+		color: var(--c-muted);
+		margin: 0 0 0.6rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3rem 0.5rem;
+	}
+	.tps-legende-note {
+		flex-basis: 100%;
+	}
+	.tps-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-right: 0.8rem;
+	}
+	.tps-cle {
+		display: inline-block;
+		flex: none;
+		width: 0.8rem;
+		height: 0.8rem;
+		border-radius: 50%;
+	}
+	.tps-cle-zero {
+		background: var(--gris);
+	}
+	.tps-cle-rep {
+		background: var(--orange);
+	}
+	.tps-grille {
+		stroke: var(--c-rule);
+		stroke-width: 1;
+	}
+	.tps-grad {
+		font: 500 12.5px var(--mono);
+		fill: var(--c-muted);
+	}
+	.tps-nom {
+		font: 600 13.5px var(--sans);
+		fill: var(--c-ink);
+	}
+	.tps-n {
+		font-weight: 400;
+		fill: var(--c-muted);
+	}
+	.tps-val {
+		font: 600 13px var(--sans);
+		fill: var(--c-ink);
+	}
+	.tps-rapport {
+		font: 500 12.5px var(--sans);
+		fill: var(--c-accent);
+	}
+	.tps-fort {
+		font: 600 13.5px var(--sans);
+		fill: var(--c-ink);
+	}
+	.tps-trait {
+		stroke-width: 3;
+		stroke-linecap: round;
+	}
+	.tps-zero {
+		stroke: var(--gris);
+		opacity: 0.55;
+	}
+	.tps-rep {
+		stroke: var(--orange);
+		opacity: 0.55;
+	}
+	.tps-pt-zero {
+		fill: var(--gris);
+		stroke: var(--c-paper);
+		stroke-width: 1.5;
+	}
+	.tps-pt-rep {
+		fill: var(--orange);
+		stroke: var(--c-paper);
+		stroke-width: 1.5;
+	}
+	.tps-ligne {
+		fill: none;
+		stroke: var(--orange);
+		stroke-width: 2.4;
+		stroke-linejoin: round;
+	}
+	.tps-med {
+		stroke: var(--c-ink);
+		stroke-width: 2;
+	}
+	figcaption {
+		font-size: 0.86rem;
+		color: var(--c-muted);
+		margin-top: 0.6rem;
+	}
+	@media (prefers-color-scheme: dark) {
+		.tps {
+			--orange: #f07a3e;
+			--gris: #9aa3ad;
+		}
+	}
+</style>

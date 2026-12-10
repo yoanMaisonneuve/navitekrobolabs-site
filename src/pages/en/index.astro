@@ -7,6 +7,7 @@
 import Base from '../../layouts/Base.astro';
 import Replay3D from '../../components/Replay3D.astro';
 import CourbeRecords from '../../components/CourbeRecords.astro';
+import TempsApprendre from '../../components/TempsApprendre.astro';
 import labo from '../../data/labo.json';
 import derniers from '../../data/derniers-records.json';
 import chronologie from '../../../public/n01/chronologie.json';
@@ -92,6 +93,51 @@ const last = chronologie[chronologie.length - 1];
 		<CourbeRecords langue="en" />
 	</section>
 
+	<section class="p-section">
+		<p class="p-code">Time to learn</p>
+		<h2>Taken up from its mother, a robot stands 8 to 15 times sooner</h2>
+		<p>
+			A robot that starts from scratch falls millions of times before it stays up. Taken up from a mother (the network of a robot
+			already trained, which we keep training), it stands after 2 to 2.5&nbsp;million steps instead of 20 to 36, on the same task. We
+			measured it on our training logs, robot by robot, with the predictions written before the computation (<a
+				href="https://ymiaconseil.com/navitek/recherche/#R-326" hreflang="fr">notebook R-326</a>, in French). The unit is the million
+			simulation steps, not the minute: minutes depend mostly on the graphics card.
+		</p>
+		<TempsApprendre langue="en" />
+		<p class="en-tps-apres">
+			The lineage also raises the ceiling: taken up six times, the N0.1 record lineage goes from 56.3 to 65.1&nbsp;cm/s, while six new
+			lineages born from scratch stop around 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260" hreflang="fr">R-260</a>);
+			and N0.8, taken up from it, reaches 69.3 (<a href="https://ymiaconseil.com/navitek/recherche/#R-268" hreflang="fr">R-268</a>).
+		</p>
+		<div class="en-tps-limites">
+			<p><b>What these charts do not say</b></p>
+			<ul>
+				<li>
+					<b>The newer robot does not learn faster.</b> From scratch, N0.2 stands after 20.6&nbsp;M steps, N0.1 after 24.1 and N0.6
+					after 36.4: what is fast is the robot that inherits from a mother, not the latest design (R-326, H1836).
+				</li>
+				<li>
+					<b>Taking up does not count the mother's cost.</b> The mother already paid her 20 to 40&nbsp;M steps, the record lineage
+					480&nbsp;M. It pays off when one mother serves several daughters, not for a single one.
+				</li>
+				<li>
+					<b>No robot has been taken up from another size.</b> All of this holds between our 37&nbsp;cm robots. Taking up N0.8 for
+					the 80&nbsp;cm robot (G80) has never been tried: we do not know whether it works for any robot.
+				</li>
+				<li>
+					<b>Taking up can fail, and the lineage plateaus.</b> Taken up from N0.1's record policy, N0.5 (a different ankle) never
+					stands: training diverges (<a href="https://ymiaconseil.com/navitek/recherche/#R-264" hreflang="fr">R-264</a>). At the sixth
+					take-up, the record lineage no longer gains on average: −2.2&nbsp;cm/s (<a
+						href="https://ymiaconseil.com/navitek/recherche/#R-263" hreflang="fr">R-263</a>).
+				</li>
+				<li>
+					<b>"Standing" is not "running fast".</b> The threshold, a 7-second mean episode, says the robot almost no longer falls;
+					speed is judged on the bench.
+				</li>
+			</ul>
+		</div>
+	</section>
+
 	<section class="p-section en-avant-scene">
 		<p class="p-code">Watch it learn</p>
 		<h2>The {chronologie.length} records, replayed in order</h2>
@@ -159,6 +205,23 @@ const last = chronologie[chronologie.length - 1];
 	}
 	.en-avant-scene {
 		margin-bottom: 1.4rem;
+	}
+	.en-tps-apres {
+		margin-top: 1.4rem;
+	}
+	.en-tps-limites {
+		border-left: 3px solid var(--c-accent-bright);
+		padding: 0.2rem 0 0.2rem 1rem;
+		font-size: 0.94rem;
+	}
+	.en-tps-limites p {
+		margin: 0 0 0.5rem;
+	}
+	.en-tps-limites ul {
+		margin: 0;
+		padding-left: 1.1rem;
+		display: grid;
+		gap: 0.55rem;
 	}
 	@media (prefers-color-scheme: dark) {
 		.en-titre em {

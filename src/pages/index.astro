@@ -7,6 +7,7 @@
 import Base from '../layouts/Base.astro';
 import Replay3D from '../components/Replay3D.astro';
 import CourbeRecords from '../components/CourbeRecords.astro';
+import TempsApprendre from '../components/TempsApprendre.astro';
 import labo from '../data/labo.json';
 import derniers from '../data/derniers-records.json';
 import chronologie from '../../public/n01/chronologie.json';
@@ -89,6 +90,51 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 			testée contre un témoin.
 		</p>
 		<CourbeRecords langue="fr" />
+	</section>
+
+	<section class="a-section">
+		<p class="a-code">Le temps pour apprendre</p>
+		<h2>Repris de sa mère, un robot se tient 8 à 15 fois plus vite</h2>
+		<p>
+			Un robot qui part de zéro tombe des millions de fois avant de tenir debout. Repris d'une mère (le réseau d'un robot déjà entraîné,
+			qu'on continue d'entraîner), il se tient en 2 à 2,5&nbsp;millions de pas au lieu de 20 à 36, à la même tâche. Nous l'avons mesuré
+			sur nos journaux d'apprentissage, robot par robot, les prédictions écrites avant le calcul (<a
+				href="https://ymiaconseil.com/navitek/recherche/#R-326">cahier R-326</a>). L'unité est le million de pas de simulation, pas la
+			minute&nbsp;: les minutes dépendent surtout de la carte graphique.
+		</p>
+		<TempsApprendre langue="fr" />
+		<p class="a-tps-apres">
+			La lignée fait aussi monter le plafond&nbsp;: reprise six fois, celle du record de N0.1 passe de 56,3 à 65,1&nbsp;cm/s, quand six
+			lignées neuves nées de zéro s'arrêtent vers 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260">R-260</a>)&nbsp;; et N0.8,
+			repris d'elle, fait 69,3 (<a href="https://ymiaconseil.com/navitek/recherche/#R-268">R-268</a>).
+		</p>
+		<div class="a-tps-limites">
+			<p><b>Ce que ces graphiques ne disent pas</b></p>
+			<ul>
+				<li>
+					<b>Le robot plus récent n'apprend pas plus vite.</b> Parti de zéro, N0.2 se tient en 20,6&nbsp;M de pas, N0.1 en 24,1 et N0.6
+					en 36,4&nbsp;: ce qui va vite, c'est le robot qui hérite d'une mère, pas le dernier dessiné (R-326, H1836).
+				</li>
+				<li>
+					<b>La reprise ne compte pas le coût de la mère.</b> La mère a déjà payé ses 20 à 40&nbsp;M de pas, la lignée du record
+					480&nbsp;M. On y gagne quand une mère sert plusieurs filles, pas pour une seule.
+				</li>
+				<li>
+					<b>Aucun robot n'a été repris d'une autre taille.</b> Tout ceci vaut entre nos robots de 37&nbsp;cm. Reprendre N0.8 pour le
+					grand robot de 80&nbsp;cm (G80) n'a jamais été essayé&nbsp;: nous ne savons pas si ça marche pour n'importe quel robot.
+				</li>
+				<li>
+					<b>La reprise peut échouer, et la lignée plafonne.</b> Repris de la politique du record de N0.1, N0.5 (une autre cheville) ne
+					se tient jamais&nbsp;: l'apprentissage diverge (<a href="https://ymiaconseil.com/navitek/recherche/#R-264">R-264</a>). À la
+					sixième reprise, la lignée du record ne gagne plus en moyenne&nbsp;: −2,2&nbsp;cm/s (<a
+						href="https://ymiaconseil.com/navitek/recherche/#R-263">R-263</a>).
+				</li>
+				<li>
+					<b>« Se tenir » n'est pas « courir vite ».</b> Le seuil, 7&nbsp;secondes d'épisode en moyenne, dit que le robot ne tombe presque
+					plus&nbsp;; la vitesse, elle, se juge au banc.
+				</li>
+			</ul>
+		</div>
 	</section>
 
 	<section class="a-section a-avant-scene">
@@ -282,6 +328,23 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 	}
 	.a-section > p {
 		margin: 0 0 1.2rem;
+	}
+	.a-tps-apres {
+		margin-top: 1.4rem !important;
+	}
+	.a-tps-limites {
+		border-left: 3px solid var(--c-accent-bright);
+		padding: 0.2rem 0 0.2rem 1rem;
+		font-size: 0.94rem;
+	}
+	.a-tps-limites p {
+		margin: 0 0 0.5rem;
+	}
+	.a-tps-limites ul {
+		margin: 0;
+		padding-left: 1.1rem;
+		display: grid;
+		gap: 0.55rem;
 	}
 	@media (max-width: 560px) {
 			}
