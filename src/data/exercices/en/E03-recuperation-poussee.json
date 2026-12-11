@@ -1,0 +1,184 @@
+{
+ "id": "E03",
+ "slug": "E03-recuperation-poussee",
+ "nom": "Push recovery",
+ "vague": 1,
+ "vague_titre": "doable now",
+ "categorie": "RoboCup",
+ "categories": [
+  "robocup"
+ ],
+ "critere": "survive 3 pushes in a row at the trunk, at the height of the centre of mass, while walking in place; measure: maximum impulse absorbed per kg of robot (N·s/kg), over at least 3 seeds",
+ "critere_catalogue": "Survive 3 pushes in a row (front then back) while walking in place. Measure: maximum impulse absorbed per kg of robot.",
+ "chaine": [
+  "P01",
+  "P02",
+  "P03",
+  "P07"
+ ],
+ "a_ajouter": "A push at the trunk at the height of the centre of mass (a short force or a simulated pendulum).",
+ "difficulte": "D2",
+ "film_prevu": "Yes, very filmable",
+ "source": "RoboCup Humanoid, technical challenge A \"Push Recovery\" (a pendulum at the centre of mass, ranked by mass and swing-back relative to the robot's mass)",
+ "benchmark_navitek": false,
+ "statut": "en_cours",
+ "statut_de": "progression/exercices/E03-recuperation-poussee.json",
+ "corps": [
+  "N0.1",
+  "N0.8"
+ ],
+ "cahiers": [
+  "R-334"
+ ],
+ "essais": [
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.8",
+   "politique": "N0.8-R275-K16-P64-150281",
+   "graines": "3 bench seeds (334001-334003); a single training run per policy",
+   "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s, zero command",
+   "valeur": 0.0,
+   "par_direction": null,
+   "verdict": "falls without any push (59/96 standing at rest): not measurable, score 0",
+   "film": false,
+   "simule": true
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-R267-T-150267",
+   "graines": "3 bench seeds (334001-334003); a single training run per policy",
+   "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s, zero command",
+   "valeur": 0.1,
+   "par_direction": {
+    "avant": 0.1,
+    "arriere": 0.3,
+    "gauche": 0.1,
+    "droite": 0.275
+   },
+   "verdict": "score 0.10; weak point: the front",
+   "film": true,
+   "simule": true
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-PZ-poussees-400",
+   "graines": "3 bench seeds (334001-334003); a single training run per policy",
+   "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s, zero command",
+   "valeur": 0.175,
+   "par_direction": {
+    "avant": 0.175,
+    "arriere": 0.175,
+    "gauche": 0.225,
+    "droite": 0.275
+   },
+   "verdict": "score 0.175; the only policy trained under pushes; lifts the front (+75%)",
+   "film": true,
+   "simule": true
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-photo-zero-genou",
+   "graines": "3 bench seeds (334001-334003); a single training run per policy",
+   "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s, zero command",
+   "valeur": 0.1,
+   "par_direction": {
+    "avant": 0.1,
+    "arriere": 0.25,
+    "gauche": 0.3,
+    "droite": 0.25
+   },
+   "verdict": "score 0.10",
+   "film": false,
+   "simule": true
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-PZ-zero-400",
+   "graines": "3 bench seeds (334001-334003); a single training run per policy",
+   "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s, zero command",
+   "valeur": 0.1,
+   "par_direction": {
+    "avant": 0.1,
+    "arriere": 0.25,
+    "gauche": 0.225,
+    "droite": 0.175
+   },
+   "verdict": "score 0.10",
+   "film": false,
+   "simule": true
+  }
+ ],
+ "metrique": {
+  "nom": "maximum Δv absorbed, worst direction (median of the bench seeds)",
+  "unite": "N·s/kg",
+  "sens": "haut"
+ },
+ "points": [
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.8",
+   "politique": "N0.8-R275-K16-P64-150281",
+   "valeur": 0.0,
+   "ordre": 0
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-R267-T-150267",
+   "valeur": 0.1,
+   "ordre": 1
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-PZ-poussees-400",
+   "valeur": 0.175,
+   "ordre": 2
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-photo-zero-genou",
+   "valeur": 0.1,
+   "ordre": 3
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-PZ-zero-400",
+   "valeur": 0.1,
+   "ordre": 4
+  }
+ ],
+ "relier": false,
+ "meilleur": {
+  "valeur": 0.175,
+  "corps": "N0.1",
+  "politique": "N0.1-PZ-poussees-400",
+  "cahier": "R-334",
+  "date": "2026-12-10"
+ },
+ "film": {
+  "url": "/exercices/E03-2026-12-11-poussees-avant.mp4",
+  "affiche": "/exercices/E03-2026-12-11-poussees-avant-affiche.jpg",
+  "date": "2026-12-11",
+  "note": "The film (Dec 11): a forward push of 0.15 N·s/kg, three times (3.5, 5.5, 7.5 s), the typical robot (median standing time) of each policy. N0.1 record: 11 out of 24 standing (falls at 6.5 s, image frozen at the fall); trained under pushes: 24 out of 24. Bench rerun with E03_FILM; same counts as the official bench in total (11 and 24), not identical seed by seed (graphics-card noise).",
+  "ko": 632
+ },
+ "note": "Status in progress: a single training seed per policy; the criterion requires 3 training seeds and 2 notebooks. Next: N0.8-R334-pousse-150341..43 queued (H1926-H1928).",
+ "simule": true
+}

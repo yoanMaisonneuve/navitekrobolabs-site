@@ -1,0 +1,184 @@
+{
+ "id": "E03",
+ "slug": "E03-recuperation-poussee",
+ "nom": "Récupération de poussée",
+ "vague": 1,
+ "vague_titre": "faisable maintenant",
+ "categorie": "RoboCup",
+ "categories": [
+  "robocup"
+ ],
+ "critere": "survivre à 3 poussées de suite au tronc, à la hauteur du centre de masse, en marchant sur place ; mesure : impulsion maximale encaissée par kg de robot (N·s/kg), sur au moins 3 graines",
+ "critere_catalogue": "Survivre à 3 poussées de suite (avant puis arrière) en marchant sur place. Mesure : impulsion maximale encaissée par kg de robot.",
+ "chaine": [
+  "P01",
+  "P02",
+  "P03",
+  "P07"
+ ],
+ "a_ajouter": "Une poussée au tronc à la hauteur du centre de masse (force brève ou pendule simulé).",
+ "difficulte": "D2",
+ "film_prevu": "Oui, très filmable",
+ "source": "RoboCup Humanoid, épreuve technique A « Push Recovery » (pendule au centre de masse, classé par masse et recul ramenés à la masse du robot)",
+ "benchmark_navitek": false,
+ "statut": "en_cours",
+ "statut_de": "progression/exercices/E03-recuperation-poussee.json",
+ "corps": [
+  "N0.1",
+  "N0.8"
+ ],
+ "cahiers": [
+  "R-334"
+ ],
+ "essais": [
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.8",
+   "politique": "N0.8-R275-K16-P64-150281",
+   "graines": "3 graines du banc (334001-334003) ; un seul entraînement par politique",
+   "essais_eval": "8 robots par graine, direction et palier ; 3 poussées à 3, 5 et 7 s, commande nulle",
+   "valeur": 0.0,
+   "par_direction": null,
+   "verdict": "tombe sans poussée (59/96 debout à l'arrêt) : non mesurable, score 0",
+   "film": false,
+   "simule": true
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-R267-T-150267",
+   "graines": "3 graines du banc (334001-334003) ; un seul entraînement par politique",
+   "essais_eval": "8 robots par graine, direction et palier ; 3 poussées à 3, 5 et 7 s, commande nulle",
+   "valeur": 0.1,
+   "par_direction": {
+    "avant": 0.1,
+    "arriere": 0.3,
+    "gauche": 0.1,
+    "droite": 0.275
+   },
+   "verdict": "score 0,10 ; point faible : l'avant",
+   "film": true,
+   "simule": true
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-PZ-poussees-400",
+   "graines": "3 graines du banc (334001-334003) ; un seul entraînement par politique",
+   "essais_eval": "8 robots par graine, direction et palier ; 3 poussées à 3, 5 et 7 s, commande nulle",
+   "valeur": 0.175,
+   "par_direction": {
+    "avant": 0.175,
+    "arriere": 0.175,
+    "gauche": 0.225,
+    "droite": 0.275
+   },
+   "verdict": "score 0,175 ; seule politique apprise sous poussées ; relève l'avant (+75 %)",
+   "film": true,
+   "simule": true
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-photo-zero-genou",
+   "graines": "3 graines du banc (334001-334003) ; un seul entraînement par politique",
+   "essais_eval": "8 robots par graine, direction et palier ; 3 poussées à 3, 5 et 7 s, commande nulle",
+   "valeur": 0.1,
+   "par_direction": {
+    "avant": 0.1,
+    "arriere": 0.25,
+    "gauche": 0.3,
+    "droite": 0.25
+   },
+   "verdict": "score 0,10",
+   "film": false,
+   "simule": true
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-PZ-zero-400",
+   "graines": "3 graines du banc (334001-334003) ; un seul entraînement par politique",
+   "essais_eval": "8 robots par graine, direction et palier ; 3 poussées à 3, 5 et 7 s, commande nulle",
+   "valeur": 0.1,
+   "par_direction": {
+    "avant": 0.1,
+    "arriere": 0.25,
+    "gauche": 0.225,
+    "droite": 0.175
+   },
+   "verdict": "score 0,10",
+   "film": false,
+   "simule": true
+  }
+ ],
+ "metrique": {
+  "nom": "Δv max encaissé, pire direction (médiane des graines du banc)",
+  "unite": "N·s/kg",
+  "sens": "haut"
+ },
+ "points": [
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.8",
+   "politique": "N0.8-R275-K16-P64-150281",
+   "valeur": 0.0,
+   "ordre": 0
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-R267-T-150267",
+   "valeur": 0.1,
+   "ordre": 1
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-PZ-poussees-400",
+   "valeur": 0.175,
+   "ordre": 2
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-photo-zero-genou",
+   "valeur": 0.1,
+   "ordre": 3
+  },
+  {
+   "date": "2026-12-10",
+   "cahier": "R-334",
+   "corps": "N0.1",
+   "politique": "N0.1-PZ-zero-400",
+   "valeur": 0.1,
+   "ordre": 4
+  }
+ ],
+ "relier": false,
+ "meilleur": {
+  "valeur": 0.175,
+  "corps": "N0.1",
+  "politique": "N0.1-PZ-poussees-400",
+  "cahier": "R-334",
+  "date": "2026-12-10"
+ },
+ "film": {
+  "url": "/exercices/E03-2026-12-11-poussees-avant.mp4",
+  "affiche": "/exercices/E03-2026-12-11-poussees-avant-affiche.jpg",
+  "date": "2026-12-11",
+  "note": "Le film (11.12) : poussée avant de 0,15 N·s/kg, trois fois (3,5, 5,5, 7,5 s), le robot typique (médiane du temps debout) de chaque politique. Record N0.1 : 11 sur 24 debout (tombe à 6,5 s, image figée à la chute) ; appris sous poussées : 24 sur 24. Banc refait avec E03_FILM ; mêmes comptes que le banc officiel au total (11 et 24), pas identique graine par graine (bruit de la carte).",
+  "ko": 632
+ },
+ "note": "Statut en_cours : une seule graine d'entraînement par politique ; le critère exige 3 graines d'entraînement et 2 cahiers. Suite : N0.8-R334-pousse-150341..43 en file (H1926-H1928).",
+ "simule": true
+}

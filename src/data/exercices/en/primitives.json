@@ -1,0 +1,672 @@
+{
+ "note": "One curve per micro-movement (P01 to P39, see EXERCICES-DUET-V1.md). One point = one notebook, one body, at least 3 seeds, simulated.",
+ "liste": [
+  {
+   "id": "P01",
+   "nom": "Standing",
+   "groupe": "Balance",
+   "quoi": "Keeping the centre of mass above the feet, without moving the feet.",
+   "mesure": "Seconds standing under sensor and motor noise (target 30 s).",
+   "exercices": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E09",
+    "E12",
+    "E16",
+    "E23",
+    "E24",
+    "E25",
+    "E27",
+    "E29",
+    "E36",
+    "E37",
+    "E38",
+    "E39"
+   ],
+   "n": 17,
+   "suivi": null
+  },
+  {
+   "id": "P02",
+   "nom": "Shifting the weight",
+   "groupe": "Balance",
+   "quoi": "Moving the weight from one foot to the other without a step.",
+   "mesure": "Lateral offset of the centre of mass reached, without lifting the support foot.",
+   "exercices": [
+    "E02",
+    "E03",
+    "E09",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E29",
+    "E34",
+    "E36",
+    "E37",
+    "E39"
+   ],
+   "n": 12,
+   "suivi": null
+  },
+  {
+   "id": "P03",
+   "nom": "Recovery step",
+   "groupe": "Balance",
+   "quoi": "Taking one or two steps to recover from a push.",
+   "mesure": "Maximum impulse absorbed (N·s per kg of robot).",
+   "exercices": [
+    "E03"
+   ],
+   "n": 1,
+   "suivi": {
+    "mesure": "maximum impulse absorbed, N·s per kg",
+    "points": [
+     {
+      "date": "2026-12-10",
+      "cahier": "R-334",
+      "corps": "N0.1",
+      "politique": "N0.1-PZ-poussees-400",
+      "valeur": 0.175,
+      "graines": "bench 334001-334003, 1 training run",
+      "simule": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P04",
+   "nom": "Squatting and standing back up",
+   "groupe": "Balance",
+   "quoi": "Bending the knees and hips, then rising.",
+   "mesure": "Lowest pelvis height reached without falling, 30/30.",
+   "exercices": [
+    "E04",
+    "E08",
+    "E15",
+    "E17",
+    "E20",
+    "E21",
+    "E22",
+    "E27",
+    "E30",
+    "E36"
+   ],
+   "n": 10,
+   "suivi": null
+  },
+  {
+   "id": "P05",
+   "nom": "Leaning the trunk",
+   "groupe": "Balance",
+   "quoi": "Hip flexion forward, compensating with the pelvis.",
+   "mesure": "Maximum trunk angle held for 3 s.",
+   "exercices": [
+    "E05",
+    "E08",
+    "E15",
+    "E21",
+    "E35"
+   ],
+   "n": 5,
+   "suivi": null
+  },
+  {
+   "id": "P06",
+   "nom": "Getting up after a fall",
+   "groupe": "Balance",
+   "quoi": "From the back or the belly up to standing.",
+   "mesure": "Time until stable standing, rate over 30 random starts.",
+   "exercices": [
+    "E04",
+    "E26"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P07",
+   "nom": "Step forward",
+   "groupe": "Locomotion",
+   "quoi": "The basic walking cycle.",
+   "mesure": "Mean speed vs commanded speed, standing out of 30.",
+   "exercices": [
+    "E02",
+    "E03",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E17",
+    "E18",
+    "E22",
+    "E26",
+    "E28"
+   ],
+   "n": 14,
+   "suivi": null
+  },
+  {
+   "id": "P08",
+   "nom": "Side step",
+   "groupe": "Locomotion",
+   "quoi": "Moving sideways without turning.",
+   "mesure": "Lateral speed vs commanded.",
+   "exercices": [
+    "E10",
+    "E23",
+    "E24"
+   ],
+   "n": 3,
+   "suivi": null
+  },
+  {
+   "id": "P09",
+   "nom": "Pivoting in place",
+   "groupe": "Locomotion",
+   "quoi": "Changing heading without moving forward.",
+   "mesure": "Heading error after a commanded 90° turn.",
+   "exercices": [
+    "E06",
+    "E08",
+    "E10",
+    "E15",
+    "E17",
+    "E26",
+    "E35"
+   ],
+   "n": 7,
+   "suivi": null
+  },
+  {
+   "id": "P10",
+   "nom": "Stopping short",
+   "groupe": "Locomotion",
+   "quoi": "Going from walking to a stable stop.",
+   "mesure": "Stopping distance and residual sway.",
+   "exercices": [
+    "E02",
+    "E06",
+    "E07",
+    "E10"
+   ],
+   "n": 4,
+   "suivi": null
+  },
+  {
+   "id": "P11",
+   "nom": "Lifting the foot high",
+   "groupe": "Locomotion",
+   "quoi": "Clearing the foot above an obstacle.",
+   "mesure": "Foot clearance height as a % of leg length.",
+   "exercices": [
+    "E09",
+    "E10",
+    "E11",
+    "E28",
+    "E29",
+    "E36"
+   ],
+   "n": 6,
+   "suivi": null
+  },
+  {
+   "id": "P12",
+   "nom": "Raising the weight onto one leg",
+   "groupe": "Locomotion",
+   "quoi": "Pushing the body up onto a higher support.",
+   "mesure": "Step height cleared as a % of the leg.",
+   "exercices": [
+    "E09",
+    "E29",
+    "E36"
+   ],
+   "n": 3,
+   "suivi": null
+  },
+  {
+   "id": "P13",
+   "nom": "Running",
+   "groupe": "Locomotion",
+   "quoi": "Walking with a flight phase.",
+   "mesure": "Speed and duration of the flight phase.",
+   "exercices": [
+    "E28"
+   ],
+   "n": 1,
+   "suivi": null
+  },
+  {
+   "id": "P14",
+   "nom": "Jump take-off",
+   "groupe": "Locomotion",
+   "quoi": "Pushing with both feet to take off.",
+   "mesure": "Height of the centre of mass at the top.",
+   "exercices": [
+    "E27",
+    "E32"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P15",
+   "nom": "Jump landing",
+   "groupe": "Locomotion",
+   "quoi": "Absorbing the landing and staying up.",
+   "mesure": "Rate of landings on the feet, peak knee torque.",
+   "exercices": [
+    "E11",
+    "E27",
+    "E28"
+   ],
+   "n": 3,
+   "suivi": null
+  },
+  {
+   "id": "P16",
+   "nom": "Reaching a point",
+   "groupe": "Arms and hands",
+   "quoi": "Bringing the hand to a position in space.",
+   "mesure": "Final hand error (cm).",
+   "exercices": [
+    "E05",
+    "E07",
+    "E08",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E25",
+    "E29",
+    "E31",
+    "E32",
+    "E33",
+    "E35",
+    "E37",
+    "E38"
+   ],
+   "n": 15,
+   "suivi": null
+  },
+  {
+   "id": "P17",
+   "nom": "Orienting the hand",
+   "groupe": "Arms and hands",
+   "quoi": "Presenting the hand at the right angle before the grasp.",
+   "mesure": "Hand angle error before contact.",
+   "exercices": [
+    "E08",
+    "E18",
+    "E20",
+    "E35",
+    "E38"
+   ],
+   "n": 5,
+   "suivi": null
+  },
+  {
+   "id": "P18",
+   "nom": "Grasping",
+   "groupe": "Arms and hands",
+   "quoi": "Closing the grip on the object.",
+   "mesure": "Rate of stable grasps 1 s after closing.",
+   "exercices": [
+    "E08",
+    "E15",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E25",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E35",
+    "E36"
+   ],
+   "n": 15,
+   "suivi": null
+  },
+  {
+   "id": "P19",
+   "nom": "Lifting",
+   "groupe": "Arms and hands",
+   "quoi": "Taking the object off the surface.",
+   "mesure": "Height lifted without slipping, maximum mass.",
+   "exercices": [
+    "E08",
+    "E15",
+    "E16",
+    "E17",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E30",
+    "E31",
+    "E35",
+    "E36"
+   ],
+   "n": 12,
+   "suivi": null
+  },
+  {
+   "id": "P20",
+   "nom": "Carrying while walking",
+   "groupe": "Arms and hands",
+   "quoi": "Keeping the load during locomotion.",
+   "mesure": "Distance covered without dropping or falling.",
+   "exercices": [
+    "E08",
+    "E15",
+    "E17",
+    "E21",
+    "E22",
+    "E30",
+    "E36"
+   ],
+   "n": 7,
+   "suivi": null
+  },
+  {
+   "id": "P21",
+   "nom": "Placing precisely",
+   "groupe": "Arms and hands",
+   "quoi": "Setting the object on a target.",
+   "mesure": "Final position error of the object (cm).",
+   "exercices": [
+    "E08",
+    "E15",
+    "E17",
+    "E19",
+    "E20",
+    "E21",
+    "E30",
+    "E31",
+    "E35"
+   ],
+   "n": 9,
+   "suivi": null
+  },
+  {
+   "id": "P22",
+   "nom": "Releasing",
+   "groupe": "Arms and hands",
+   "quoi": "Opening the hand without making the object fall or bounce.",
+   "mesure": "Speed of the object at release.",
+   "exercices": [
+    "E08",
+    "E15",
+    "E17",
+    "E19",
+    "E20",
+    "E30",
+    "E31",
+    "E33",
+    "E35"
+   ],
+   "n": 9,
+   "suivi": null
+  },
+  {
+   "id": "P23",
+   "nom": "Pushing an object",
+   "groupe": "Arms and hands",
+   "quoi": "Moving it without grasping (sliding, rolling).",
+   "mesure": "Position error of the pushed object.",
+   "exercices": [
+    "E07",
+    "E35"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P24",
+   "nom": "Pulling a handle",
+   "groupe": "Arms and hands",
+   "quoi": "Pulling a door, a drawer, a wheelbarrow.",
+   "mesure": "Opening angle or travel obtained.",
+   "exercices": [
+    "E18",
+    "E19",
+    "E22"
+   ],
+   "n": 3,
+   "suivi": null
+  },
+  {
+   "id": "P25",
+   "nom": "Holding under load",
+   "groupe": "Arms and hands",
+   "quoi": "Holding a piece still against a force.",
+   "mesure": "Drift of the piece (mm) over 20 s.",
+   "exercices": [
+    "E16",
+    "E30",
+    "E38",
+    "E39"
+   ],
+   "n": 4,
+   "suivi": null
+  },
+  {
+   "id": "P26",
+   "nom": "Coordinating two hands",
+   "groupe": "Arms and hands",
+   "quoi": "Both hands act on the same object.",
+   "mesure": "Height difference between the two hands while carrying.",
+   "exercices": [
+    "E15",
+    "E16",
+    "E18",
+    "E21",
+    "E22",
+    "E30",
+    "E31",
+    "E36",
+    "E39"
+   ],
+   "n": 9,
+   "suivi": null
+  },
+  {
+   "id": "P27",
+   "nom": "Striking with a tool",
+   "groupe": "Arms and hands",
+   "quoi": "Controlled swing and impact (paddle, hammer).",
+   "mesure": "Position and timing error at impact.",
+   "exercices": [
+    "E23",
+    "E24"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P28",
+   "nom": "Throwing",
+   "groupe": "Arms and hands",
+   "quoi": "Releasing an object at a target speed.",
+   "mesure": "Distance to the target.",
+   "exercices": [
+    "E25",
+    "E33"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P29",
+   "nom": "Kicking",
+   "groupe": "Legs as tools",
+   "quoi": "A kick while standing on the other leg.",
+   "mesure": "Ball speed and rate of kicks without falling.",
+   "exercices": [
+    "E12",
+    "E13",
+    "E14",
+    "E26",
+    "E34"
+   ],
+   "n": 5,
+   "suivi": null
+  },
+  {
+   "id": "P30",
+   "nom": "Predicting a trajectory",
+   "groupe": "Perception",
+   "quoi": "Estimating where and when a ball or an object arrives.",
+   "mesure": "Predicted position error 0.3 s before impact.",
+   "exercices": [
+    "E13",
+    "E23",
+    "E24",
+    "E26",
+    "E33",
+    "E34"
+   ],
+   "n": 6,
+   "suivi": null
+  },
+  {
+   "id": "P31",
+   "nom": "Aiming",
+   "groupe": "Perception",
+   "quoi": "Turning the body towards a target before the action.",
+   "mesure": "Angle error towards the target.",
+   "exercices": [
+    "E12",
+    "E13",
+    "E14",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E34",
+    "E38",
+    "E39"
+   ],
+   "n": 10,
+   "suivi": null
+  },
+  {
+   "id": "P32",
+   "nom": "Sorting",
+   "groupe": "Perception",
+   "quoi": "Choosing the destination according to the object (bin, shelf).",
+   "mesure": "Rate of correct destinations.",
+   "exercices": [
+    "E08",
+    "E17",
+    "E20",
+    "E35"
+   ],
+   "n": 4,
+   "suivi": null
+  },
+  {
+   "id": "P33",
+   "nom": "Syncing with a partner",
+   "groupe": "Perception",
+   "quoi": "Adjusting one's timing to another robot.",
+   "mesure": "Timing gap between the two robots.",
+   "exercices": [
+    "E24",
+    "E26",
+    "E33",
+    "E34",
+    "E36"
+   ],
+   "n": 5,
+   "suivi": null
+  },
+  {
+   "id": "P34",
+   "nom": "Catching",
+   "groupe": "Arms and hands",
+   "quoi": "Closing the hand on a flying object at the right moment.",
+   "mesure": "Catch rate on balls thrown at random speeds.",
+   "exercices": [
+    "E33"
+   ],
+   "n": 1,
+   "suivi": null
+  },
+  {
+   "id": "P35",
+   "nom": "Trapping a ball",
+   "groupe": "Legs as tools",
+   "quoi": "Receiving a pass with the foot and keeping the ball close.",
+   "mesure": "Distance from the ball to the foot 1 s after receiving it.",
+   "exercices": [
+    "E34"
+   ],
+   "n": 1,
+   "suivi": null
+  },
+  {
+   "id": "P36",
+   "nom": "Taking a tool in hand",
+   "groupe": "Tools",
+   "quoi": "Grasping a tool by its handle, the right way round, ready to use.",
+   "mesure": "Angle error of the tool in the hand after the grasp.",
+   "exercices": [
+    "E37",
+    "E38",
+    "E39"
+   ],
+   "n": 3,
+   "suivi": null
+  },
+  {
+   "id": "P37",
+   "nom": "Following a path in contact",
+   "groupe": "Tools",
+   "quoi": "Keeping the tool on a surface while following a path (roller, saw).",
+   "mesure": "Gap to the path and loss of contact (% of the time).",
+   "exercices": [
+    "E37",
+    "E39"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P38",
+   "nom": "Pushing along the axis",
+   "groupe": "Tools",
+   "quoi": "Applying a controlled force along the tool's axis (screwing, drilling).",
+   "mesure": "Angle gap to the axis and force held.",
+   "exercices": [
+    "E38",
+    "E39"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P39",
+   "nom": "Steady back-and-forth",
+   "groupe": "Tools",
+   "quoi": "Alternating movement at a stable rate and amplitude (sawing, painting).",
+   "mesure": "Variation of rate and amplitude between cycles.",
+   "exercices": [
+    "E37",
+    "E39"
+   ],
+   "n": 2,
+   "suivi": null
+  }
+ ]
+}

@@ -47,7 +47,7 @@
      "cahiers": [
       "R-201"
      ],
-     "mesure": "Une partie des départs commence juste avant la pose du talon, le corps déjà à 10-20 cm/s, la jambe ouverte ; l'idée de Yoan.",
+     "mesure": "Une partie des départs commence juste avant la pose du talon, le corps déjà à 10-20 cm/s, la jambe ouverte ; l'idée du fondateur.",
      "donne": "La première marche qui atteint la cible (L20c-elan : 44° entre les jambes, le genou à 4,7° à la pose, 0,93 fois la vitesse, 29 sur 30), là où les récompenses de la pose pliaient le genou ; de zéro, il ne suffit pas.",
      "commande": "N0_ELAN=0.10,0.20 N0_ELAN_P=0.5 N0_ELAN_POSE=0.04 N0_CADENCE_MIN=0.25",
      "film": "",
@@ -267,7 +267,7 @@
      ],
      "mesure": "Encaisser une poussée debout, de chaque côté, sans faire de pas.",
      "donne": "La théorie du point de capture prédit la limite à 1 à 28 % près ; l'arrière est le point faible.",
-     "commande": "N0_POUSSEES=... N0_POUSSEES_P=...",
+     "commande": "N0_POUSSEES=0.15 N0_POUSSEES_P=0.01 (R-168)",
      "film": "",
      "methode": 2,
      "n01": 2,
@@ -417,7 +417,7 @@
      ],
      "mesure": "Marcher sur des bosses de quelques millimètres et des rampes de 3 à 12°.",
      "donne": "Une marche apprise sur le plat ne passe pas les bosses (0 %) ; il faut les apprendre.",
-     "commande": "N0_BOSSES=... N0_PENTES=...",
+     "commande": "N0_BOSSES=0.008 N0_XML=n0-gpu-1-bosses.xml (R-182) ; N0_PENTES=3,6,9,12 (R-167)",
      "film": "",
      "methode": 2,
      "n01": 1,
@@ -451,7 +451,7 @@
      ],
      "mesure": "Marcher en portant un verre : de combien l'eau déborde.",
      "donne": "Une mesure de la stabilité du haut du corps lisible par tous ; l'eau déborde encore 71 % du temps.",
-     "commande": "N0_VERRE=...",
+     "commande": "N0_CONTRAINTES=verre:6 N0_LAM_MAX=1 (R-184)",
      "film": "",
      "methode": 1,
      "n01": 1,
@@ -468,7 +468,7 @@
      ],
      "mesure": "Payer l'énergie électrique des servos.",
      "donne": "Payer les watts tels quels paie l'immobilité : -34 % d'énergie, mais il n'avance plus. Un échec utile.",
-     "commande": "N0_ENERGIE=...",
+     "commande": "N0_ENERGIE=0.03 (R-161 : 0,03 point par watt ; 0,08 essayé aussi)",
      "film": "",
      "methode": 2,
      "n01": 0,
@@ -513,7 +513,8 @@
      "refaire": 1,
      "benefice": 2
     }
-   ]
+   ],
+   "date": "2026-12-02"
   },
   "exercices": {
    "etabli": "15.11.2026",
@@ -573,7 +574,7 @@
       {
        "exercice": "La marche du mannequin (les bras fixes, le tronc qui ne tourne pas, l'axe des épaules qui monte et descend ; plusieurs vitesses et grandeurs de pas)",
        "cahiers": "N0.1 R-169",
-       "meilleur": "Nouveau (Yoan, 15.11 à 11:40) : pas encore de résultat",
+       "meilleur": "Nouveau (demandé le 15.11 à 11:40) : pas encore de résultat",
        "bilan": "Les bras et le cou fixés, la rotation du tronc qui coûte, une grandeur de pas demandée (2 à 8 cm) ; le banc croise 3 vitesses et 3 grandeurs",
        "n01": "fait, raté (R-169 : resté planté au premier essai ; l'essai 2, parti du marcheur des grands pas, en file)",
        "statut": "fait, raté",
@@ -611,7 +612,7 @@
        "detail": ""
       },
       {
-       "exercice": "La vrille de Yoan (tête, bras, avion, saut)",
+       "exercice": "La vrille du fondateur (tête, bras, avion, saut)",
        "cahiers": "N3 R-128",
        "meilleur": "+141° d'un seul geste, tenue 6 fois sur 6, finie par un saut reçu debout (R-128 H237, H240)",
        "bilan": "Ce qui fait tourner est le passage en avion sur une jambe ; la tête d'abord et la torsion des bras ne changent rien sur 6 graines (H249, H250)",
@@ -673,7 +674,7 @@
       {
        "exercice": "Marcher sur une ligne (un pied devant l'autre, la pointe d'abord)",
        "cahiers": "N3 R-074 ; N0.1 R-176",
-       "meilleur": "N3 : centre de masse à 1,1 cm de la ligne, 10 % des pas à 4 cm ou moins (R-074 H33) ; N0.1 (Yoan, 15.11 à 16:38) : le 1er pas sur la ligne à 1,7 mm, puis la dérive et la chute au 3e ; 0 sur 20",
+       "meilleur": "N3 : centre de masse à 1,1 cm de la ligne, 10 % des pas à 4 cm ou moins (R-074 H33) ; N0.1 (demandé le 15.11 à 16:38) : le 1er pas sur la ligne à 1,7 mm, puis la dérive et la chute au 3e ; 0 sur 20",
        "bilan": "N3 suivait la ligne avec le corps, pas avec les pieds ; N0.1 : l'équilibre de côté sur 4 cm pendant que la jambe croise",
        "n01": "fait, raté (R-176 H569 ; la suite : partir les pieds sur la ligne)",
        "statut": "fait, raté",
@@ -865,7 +866,7 @@
       {
        "exercice": "La pointe des pieds (tenir, puis marcher sur la pointe)",
        "cahiers": "N0.1 R-171",
-       "meilleur": "Nouveau (Yoan, 15.11 à 13:29) : debout 10 s, mais les talons retombent (27 % du temps en l'air au mieux)",
+       "meilleur": "Nouveau (demandé le 15.11 à 13:29) : debout 10 s, mais les talons retombent (27 % du temps en l'air au mieux)",
        "bilan": "La cheville du SG90 ne tient pas le corps sur la ligne des bouts de semelle ; la marche sur la pointe : un apprentissage en file",
        "n01": "fait, raté (R-171 H539 ; la marche sur la pointe apprise, H541 : debout, sans un pas ; il manque des orteils)",
        "statut": "fait, raté",
@@ -875,7 +876,7 @@
       {
        "exercice": "La pointe d'un seul pied (le genou descend jusqu'au contact)",
        "cahiers": "N0.1 R-171",
-       "meilleur": "Nouveau (Yoan, 15.11 à 13:44) : le bout au sol, le talon à 27 mm, tenu 5 s, 17 sur 20 à ±2 %",
+       "meilleur": "Nouveau (demandé le 15.11 à 13:44) : le bout au sol, le talon à 27 mm, tenu 5 s, 17 sur 20 à ±2 %",
        "bilan": "La jambe d'appui reste droite ; c'est la jambe levée qui plie (le pied pointé est plus long) ; s'arrêter au contact",
        "n01": "fait, réussi (R-171 H543)",
        "statut": "fait, réussi",
@@ -885,7 +886,7 @@
       {
        "exercice": "La marche talon-pointe au ralenti (le talon d'abord, la jambe tendue ; le talon arrière levé)",
        "cahiers": "N0.1 R-172",
-       "meilleur": "Nouveau (Yoan, 15.11 à 13:47) : 3 pas sur 3, 20 sur 20 à ±2 %",
+       "meilleur": "Nouveau (demandé le 15.11 à 13:47) : 3 pas sur 3, 20 sur 20 à ±2 %",
        "bilan": "Le poids reste sur le pied à plat jusqu'à ce que le talon touche ; le talon arrière se lève une fois le poids passé devant ; le double appui de la photo, tenu immobile, roule de côté (c'est un instant de la marche dynamique)",
        "n01": "fait, réussi (R-172 H546, en partie)",
        "statut": "fait, réussi",
@@ -895,7 +896,7 @@
       {
        "exercice": "La marche en fente talon-pointe",
        "cahiers": "N0.1 R-172",
-       "meilleur": "Nouveau (Yoan, 15.11 à 13:47) : 3 pas sur 3, 17 sur 20 à ±2 %",
+       "meilleur": "Nouveau (demandé le 15.11 à 13:47) : 3 pas sur 3, 17 sur 20 à ±2 %",
        "bilan": "La fente de R-168, avec l'attaque du talon et le talon arrière levé",
        "n01": "fait, réussi (R-172 H544, H545)",
        "statut": "fait, réussi",
@@ -905,7 +906,7 @@
       {
        "exercice": "Le balancement talon-orteils",
        "cahiers": "N0.1 R-174",
-       "meilleur": "Nouveau (Yoan, 15.11 à 16:36) : 8 cycles sur 10, debout ; les talons à 5-7 mm ; 0 sur 20 à ±2 %",
+       "meilleur": "Nouveau (demandé le 15.11 à 16:36) : 8 cycles sur 10, debout ; les talons à 5-7 mm ; 0 sur 20 à ±2 %",
        "bilan": "Un mouvement continu et doux passe là où une pose tenue échoue ; l'amplitude est la limite des rouleaux et des SG90 ; sans la vitesse dans la correction, 2,5 fois moins d'à-coups",
        "n01": "fait, fragile (R-174 H559)",
        "statut": "fait, fragile",
@@ -1026,7 +1027,7 @@
        "exercice": "La chute rattrapée",
        "cahiers": "N3 R-082",
        "meilleur": "Côté droit rattrapé au mieux, jamais les deux côtés, sur 480 répétitions (R-082 H62)",
-       "bilan": "Le jeu plie le genou d'appui de 31° comme Yoan le décrit (H68) mais le pas posé au point de capture arrive trop tard",
+       "bilan": "Le jeu plie le genou d'appui de 31° comme le fondateur le décrit (H68) mais le pas posé au point de capture arrive trop tard",
        "n01": "pas encore refait",
        "statut": "pas encore refait",
        "classe": "attente",
@@ -1162,7 +1163,13 @@
        "n01": "en cours (R-166 : esc-a2 lancé à 07:59, esc-b2 et esc-c en file)",
        "statut": "en cours",
        "classe": "attente",
-       "detail": "(R-166 : esc-a2 lancé à 07:59, esc-b2 et esc-c en file)"
+       "detail": "(R-166 : esc-a2 lancé à 07:59, esc-b2 et esc-c en file)",
+       "depuis": {
+        "statut": "fait, réussi en partie",
+        "classe": "part",
+        "cahier": "R-186",
+        "texte": "En haut des cinq marches de 1 cm (23 sur 30) ; rien à 2 cm. Et la leçon E101 : un essai court vérifie que le monde est le bon."
+       }
       },
       {
        "exercice": "Monter une pente (rampes de 3 à 12°)",
@@ -1359,7 +1366,7 @@
    },
    {
     "nom": "B0.1",
-    "version": "la main de Yoan à trois doigts",
+    "version": "la main du fondateur à trois doigts",
     "change": "deux doigts face à face, le troisième à 45° de l'un d'eux"
    },
    {
@@ -1394,7 +1401,8 @@
       "etat": {
        "statut": "appris",
        "cahier": "R-282",
-       "resume": "30 sur 30, 0,21 cm"
+       "resume": "30 sur 30, 0,21 cm",
+       "date": "2.12"
       }
      },
      {
@@ -1404,7 +1412,8 @@
       "etat": {
        "statut": "appris",
        "cahier": "R-285",
-       "resume": "30 sur 30, 0,21 cm d'écart moyen"
+       "resume": "30 sur 30, 0,21 cm d'écart moyen",
+       "date": "2.12"
       }
      },
      {
@@ -1414,7 +1423,8 @@
       "etat": {
        "statut": "appris",
        "cahier": "R-300",
-       "resume": "en mode résiduel (des corrections autour de la référence), 30 et 30 sur 30, le retour en 0,28 et 0,26 s ; aux poussées dures, de 50 à 80 N, 28 et 29 (les servos seuls : 28)"
+       "resume": "en mode résiduel (des corrections autour de la référence), 30 et 30 sur 30, le retour en 0,28 et 0,26 s ; aux poussées dures, de 50 à 80 N, 28 et 29 (les servos seuls : 28)",
+       "date": "3.12"
       }
      },
      {
@@ -1424,7 +1434,8 @@
       "etat": {
        "statut": "appris",
        "cahier": "R-288",
-       "resume": "30 sur 30, 3,3 mm"
+       "resume": "30 sur 30, 3,3 mm",
+       "date": "2.12"
       }
      }
     ]
@@ -1441,13 +1452,14 @@
       "etat": {
        "statut": "appris",
        "cahier": "R-308",
-       "resume": "30 et 30 sur 30, que la référence vise juste ou soit dessinée pour un cube vu à 1,5 ou 2 cm de sa place (les servos seuls : 30, 16 et 8), sans qu'aucun doigt ne traverse le cube ; le bras voit la position exacte du cube, une mesure de simulation (une vraie pince aurait besoin d'une caméra)"
+       "resume": "30 et 30 sur 30, que la référence vise juste ou soit dessinée pour un cube vu à 1,5 ou 2 cm de sa place (les servos seuls : 30, 16 et 8), sans qu'aucun doigt ne traverse le cube ; le bras voit la position exacte du cube, une mesure de simulation (une vraie pince aurait besoin d'une caméra)",
+       "date": "5.12"
       }
      },
      {
       "n": 6,
       "nom": "Prendre un cylindre couché, un cylindre debout, une sphère",
-      "detail": "la prise ronde : là où la main de Yoan doit faire mieux que la pince",
+      "detail": "la prise ronde : là où la main du fondateur doit faire mieux que la pince",
       "etat": null
      },
      {
@@ -1488,7 +1500,8 @@
       "etat": {
        "statut": "appris",
        "cahier": "R-311",
-       "resume": "le bras choisit lui-même le bac d'après la couleur qu'on lui donne : aux deux graines, 30 et 30 sur 30 au banc, 30 et 30 quand le geste vise 1,5 cm à côté du cube ; quand on lui fait lire la couleur suivante, les 30 cubes vont au bac de la couleur lue. Le 5 décembre, c'était le geste dessiné qui choisissait le bac (30 et 30 sur 30, que la référence vise juste ou soit dessinée pour un cube vu à 1,5 ou 2 cm de sa place ; les servos seuls : 30, 14 et 3 ; jamais dans un mauvais bac). Tout est simulé : la couleur est donnée à la politique, pas vue par une caméra, et le bras voit la position exacte du cube"
+       "resume": "le bras choisit lui-même le bac d'après la couleur qu'on lui donne : aux deux graines, 30 et 30 sur 30 au banc, 30 et 30 quand le geste vise 1,5 cm à côté du cube ; quand on lui fait lire la couleur suivante, les 30 cubes vont au bac de la couleur lue. Le 5 décembre, c'était le geste dessiné qui choisissait le bac (30 et 30 sur 30, que la référence vise juste ou soit dessinée pour un cube vu à 1,5 ou 2 cm de sa place ; les servos seuls : 30, 14 et 3 ; jamais dans un mauvais bac). Tout est simulé : la couleur est donnée à la politique, pas vue par une caméra, et le bras voit la position exacte du cube",
+       "date": "6.12"
       }
      },
      {
@@ -1559,6 +1572,13 @@
    "Les familles dans l'ordre (1 → 4), chaque exercice repris du modèle d'avant (l'exercice demandé en entrée, les paies des exercices déjà appris gardées, l'oubli mesuré à chaque banc), sur B0 d'abord ; puis les mains (B0.1 à B0.3) sur la famille 2, où elles se départagent ; les moteurs (B0.4) sur les familles 1 et 3. Le modèle compilé du bras se publie à chaque étape (les poids, le réseau en ONNX, la scène MuJoCo, les références, les bancs), sur notre site et sur Hugging Face au format de LeRobot. Première compilation, celle de la famille 1 (R-289), par reprise d'une spécialiste : un échec, deux fois ; la suite est la distillation (un réseau qui imite les spécialistes), puis un court apprentissage par renforcement."
   ],
   "n": 19,
-  "n_essayes": 6
+  "n_essayes": 6,
+  "ecrit": "2.12.2026",
+  "jours_essais": [
+   "2.12",
+   "3.12",
+   "5.12",
+   "6.12"
+  ]
  }
 }

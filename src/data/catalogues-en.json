@@ -47,7 +47,7 @@
      "cahiers": [
       "R-201"
      ],
-     "mesure": "Some of the starts begin just before the heel lands, the body already moving at 10-20 cm/s, the legs apart; Yoan’s idea.",
+     "mesure": "Some of the starts begin just before the heel lands, the body already moving at 10-20 cm/s, the legs apart; the founder’s idea.",
      "donne": "The first walk to reach the target (L20c-elan: 44° between the legs, the knee at 4.7° at touchdown, 0.93 times the speed, 29 of 30), where the foot-placement rewards bent the knee; from a standstill, it is not enough.",
      "commande": "N0_ELAN=0.10,0.20 N0_ELAN_P=0.5 N0_ELAN_POSE=0.04 N0_CADENCE_MIN=0.25",
      "film": "",
@@ -267,7 +267,7 @@
      ],
      "mesure": "Taking a push while standing, from each side, without taking a step.",
      "donne": "Capture-point theory predicts the limit to within 1 to 28%; pushes from behind are the weak point.",
-     "commande": "N0_POUSSEES=... N0_POUSSEES_P=...",
+     "commande": "N0_POUSSEES=0.15 N0_POUSSEES_P=0.01 (R-168)",
      "film": "",
      "methode": 2,
      "n01": 2,
@@ -417,7 +417,7 @@
      ],
      "mesure": "Walking over bumps a few millimetres high and over ramps from 3 to 12°.",
      "donne": "A walk learned on the flat does not get over the bumps (0%); they have to be learned.",
-     "commande": "N0_BOSSES=... N0_PENTES=...",
+     "commande": "N0_BOSSES=0.008 N0_XML=n0-gpu-1-bosses.xml (R-182); N0_PENTES=3,6,9,12 (R-167)",
      "film": "",
      "methode": 2,
      "n01": 1,
@@ -451,7 +451,7 @@
      ],
      "mesure": "Walking while carrying a glass: how much the water spills.",
      "donne": "A measure of upper-body stability that anyone can read; the water still spills 71% of the time.",
-     "commande": "N0_VERRE=...",
+     "commande": "N0_CONTRAINTES=verre:6 N0_LAM_MAX=1 (R-184)",
      "film": "",
      "methode": 1,
      "n01": 1,
@@ -468,7 +468,7 @@
      ],
      "mesure": "Putting a cost on the servos’ electrical energy.",
      "donne": "Putting a cost on raw watts rewards standing still: -34% energy, but it no longer moves forward. A useful failure.",
-     "commande": "N0_ENERGIE=...",
+     "commande": "N0_ENERGIE=0.03 (R-161: 0.03 point per watt; 0.08 tried too)",
      "film": "",
      "methode": 2,
      "n01": 0,
@@ -513,7 +513,8 @@
      "refaire": 1,
      "benefice": 2
     }
-   ]
+   ],
+   "date": "2026-12-02"
   },
   "exercices": {
    "etabli": "15.11.2026",
@@ -573,7 +574,7 @@
       {
        "exercice": "The mannequin walk (arms fixed, trunk not rotating, the shoulder axis rising and falling; several speeds and step lengths)",
        "cahiers": "N0.1 R-169",
-       "meilleur": "New (Yoan, November 15 at 11:40 am): no result yet",
+       "meilleur": "New (asked on November 15 at 11:40 am): no result yet",
        "bilan": "Arms and neck fixed, trunk rotation made costly, a requested step length (2 to 8 cm); the bench crosses 3 speeds with 3 step lengths",
        "n01": "done, failed (R-169: stuck in place on the first attempt; attempt 2, started from the long-stride walker, queued)",
        "statut": "done, failed",
@@ -611,7 +612,7 @@
        "detail": ""
       },
       {
-       "exercice": "Yoan’s twist (head, arms, airplane, jump)",
+       "exercice": "The founder’s twist (head, arms, airplane, jump)",
        "cahiers": "N3 R-128",
        "meilleur": "+141° in a single movement, held 6 times out of 6, finished with a jump landed standing (R-128 H237, H240)",
        "bilan": "What makes it turn is the shift into the airplane position on one leg; leading with the head and twisting the arms change nothing over 6 seeds (H249, H250)",
@@ -673,7 +674,7 @@
       {
        "exercice": "Walking on a line (one foot in front of the other, toe first)",
        "cahiers": "N3 R-074 ; N0.1 R-176",
-       "meilleur": "N3: centre of mass 1.1 cm from the line, 10% of the steps at 4 cm or less (R-074 H33); N0.1 (Yoan, November 15 at 4:38 pm): the 1st step 1.7 mm from the line, then drift and a fall at the 3rd; 0 of 20",
+       "meilleur": "N3: centre of mass 1.1 cm from the line, 10% of the steps at 4 cm or less (R-074 H33); N0.1 (asked on November 15 at 4:38 pm): the 1st step 1.7 mm from the line, then drift and a fall at the 3rd; 0 of 20",
        "bilan": "N3 followed the line with its body, not with its feet; N0.1: sideways balance over 4 cm while the leg crosses over",
        "n01": "done, failed (R-176 H569; next: start with the feet on the line)",
        "statut": "done, failed",
@@ -865,7 +866,7 @@
       {
        "exercice": "Tiptoes (holding, then walking on the toes)",
        "cahiers": "N0.1 R-171",
-       "meilleur": "New (Yoan, November 15 at 1:29 pm): standing 10 s, but the heels drop back down (27% of the time in the air at best)",
+       "meilleur": "New (asked on November 15 at 1:29 pm): standing 10 s, but the heels drop back down (27% of the time in the air at best)",
        "bilan": "The SG90’s ankle cannot hold the body over the line of the sole tips; the walk on tiptoe: a training run in the queue",
        "n01": "done, failed (R-171 H539; the tiptoe walk learned, H541: standing, without a single step; toes are missing)",
        "statut": "done, failed",
@@ -875,7 +876,7 @@
       {
        "exercice": "Tiptoe on one foot only (the knee lowers until contact)",
        "cahiers": "N0.1 R-171",
-       "meilleur": "New (Yoan, November 15 at 1:44 pm): the tip on the ground, the heel at 27 mm, held for 5 s, 17 of 20 at ±2%",
+       "meilleur": "New (asked on November 15 at 1:44 pm): the tip on the ground, the heel at 27 mm, held for 5 s, 17 of 20 at ±2%",
        "bilan": "The stance leg stays straight; it is the raised leg that bends (the pointed foot is longer); stop at contact",
        "n01": "done, succeeded (R-171 H543)",
        "statut": "done, succeeded",
@@ -885,7 +886,7 @@
       {
        "exercice": "The heel-to-toe walk in slow motion (heel first, leg straight; rear heel raised)",
        "cahiers": "N0.1 R-172",
-       "meilleur": "New (Yoan, November 15 at 1:47 pm): 3 steps out of 3, 20 of 20 at ±2%",
+       "meilleur": "New (asked on November 15 at 1:47 pm): 3 steps out of 3, 20 of 20 at ±2%",
        "bilan": "The weight stays on the flat foot until the heel touches; the rear heel lifts once the weight has moved forward; the double support of the photo, held motionless, rolls sideways (it is an instant of the dynamic walk)",
        "n01": "done, succeeded (R-172 H546, in part)",
        "statut": "done, succeeded",
@@ -895,7 +896,7 @@
       {
        "exercice": "The heel-to-toe lunge walk",
        "cahiers": "N0.1 R-172",
-       "meilleur": "New (Yoan, November 15 at 1:47 pm): 3 steps out of 3, 17 of 20 at ±2%",
+       "meilleur": "New (asked on November 15 at 1:47 pm): 3 steps out of 3, 17 of 20 at ±2%",
        "bilan": "The lunge of R-168, with the heel strike and the rear heel raised",
        "n01": "done, succeeded (R-172 H544, H545)",
        "statut": "done, succeeded",
@@ -905,7 +906,7 @@
       {
        "exercice": "The heel-to-toes rocking",
        "cahiers": "N0.1 R-174",
-       "meilleur": "New (Yoan, November 15 at 4:36 pm): 8 cycles out of 10, standing; heels at 5-7 mm; 0 of 20 at ±2%",
+       "meilleur": "New (asked on November 15 at 4:36 pm): 8 cycles out of 10, standing; heels at 5-7 mm; 0 of 20 at ±2%",
        "bilan": "A smooth, continuous movement succeeds where a held pose fails; the range is limited by the rollers and the SG90s; with no velocity in the correction, 2.5 times fewer jerks",
        "n01": "done, fragile (R-174 H559)",
        "statut": "done, fragile",
@@ -1026,7 +1027,7 @@
        "exercice": "The caught fall",
        "cahiers": "N3 R-082",
        "meilleur": "Right side caught at best, never both sides, over 480 repetitions (R-082 H62)",
-       "bilan": "The training bends the stance knee by 31° as Yoan describes it (H68), but the step placed at the capture point arrives too late",
+       "bilan": "The training bends the stance knee by 31° as the founder describes it (H68), but the step placed at the capture point arrives too late",
        "n01": "not redone yet",
        "statut": "not redone yet",
        "classe": "attente",
@@ -1162,7 +1163,13 @@
        "n01": "in progress (R-166: esc-a2 started at 7:59 am, esc-b2 and esc-c queued)",
        "statut": "in progress",
        "classe": "attente",
-       "detail": "(R-166: esc-a2 started at 7:59 am, esc-b2 and esc-c queued)"
+       "detail": "(R-166: esc-a2 started at 7:59 am, esc-b2 and esc-c queued)",
+       "depuis": {
+        "statut": "done, partly succeeded",
+        "classe": "part",
+        "cahier": "R-186",
+        "texte": "At the top of the five 1 cm steps (23 of 30); nothing at 2 cm. And the lesson of E101: a short trial checks that the world is the right one."
+       }
       },
       {
        "exercice": "Climbing a slope (ramps from 3 to 12°)",
@@ -1359,7 +1366,7 @@
    },
    {
     "nom": "B0.1",
-    "version": "Yoan’s three-finger hand",
+    "version": "The founder’s three-finger hand",
     "change": "two fingers facing each other, the third at 45° from one of them"
    },
    {
@@ -1394,7 +1401,8 @@
       "etat": {
        "statut": "learned",
        "cahier": "R-282",
-       "resume": "30 of 30, 0.21 cm"
+       "resume": "30 of 30, 0.21 cm",
+       "date": "2.12"
       }
      },
      {
@@ -1404,7 +1412,8 @@
       "etat": {
        "statut": "learned",
        "cahier": "R-285",
-       "resume": "30 of 30, 0.21 cm average gap"
+       "resume": "30 of 30, 0.21 cm average gap",
+       "date": "2.12"
       }
      },
      {
@@ -1414,7 +1423,8 @@
       "etat": {
        "statut": "learned",
        "cahier": "R-300",
-       "resume": "in residual mode (corrections around the reference), 30 and 30 of 30, the return in 0.28 and 0.26 s; at hard pushes, from 50 to 80 N, 28 and 29 (the servos alone: 28)"
+       "resume": "in residual mode (corrections around the reference), 30 and 30 of 30, the return in 0.28 and 0.26 s; at hard pushes, from 50 to 80 N, 28 and 29 (the servos alone: 28)",
+       "date": "3.12"
       }
      },
      {
@@ -1424,7 +1434,8 @@
       "etat": {
        "statut": "learned",
        "cahier": "R-288",
-       "resume": "30 of 30, 3.3 mm"
+       "resume": "30 of 30, 3.3 mm",
+       "date": "2.12"
       }
      }
     ]
@@ -1441,13 +1452,14 @@
       "etat": {
        "statut": "learned",
        "cahier": "R-308",
-       "resume": "30 and 30 out of 30, whether the reference aims true or is drawn for a cube seen 1.5 or 2 cm from where it is (the servos alone: 30, 16 and 8), with no finger passing through the cube; the arm sees the exact position of the cube, a simulation measurement (a real gripper would need a camera)"
+       "resume": "30 and 30 out of 30, whether the reference aims true or is drawn for a cube seen 1.5 or 2 cm from where it is (the servos alone: 30, 16 and 8), with no finger passing through the cube; the arm sees the exact position of the cube, a simulation measurement (a real gripper would need a camera)",
+       "date": "5.12"
       }
      },
      {
       "n": 6,
       "nom": "Picking up a cylinder lying down, a cylinder standing up, a sphere",
-      "detail": "the round grasp: where Yoan’s hand has to do better than the gripper",
+      "detail": "the round grasp: where the founder’s hand has to do better than the gripper",
       "etat": null
      },
      {
@@ -1488,7 +1500,8 @@
       "etat": {
        "statut": "learned",
        "cahier": "R-311",
-       "resume": "the arm chooses the bin itself from the colour it is given: for both seeds, 30 and 30 out of 30 on the bench, 30 and 30 when the motion aims 1.5 cm beside the cube; when it is made to read the next colour, all 30 cubes go to the bin of the colour read. On December 5, it was the drawn motion that chose the bin (30 and 30 out of 30, whether the reference aims true or is drawn for a cube seen 1.5 or 2 cm from where it is; the servos alone: 30, 14 and 3; never in the wrong bin). Everything is simulated: the colour is given to the policy, not seen by a camera, and the arm sees the exact position of the cube"
+       "resume": "the arm chooses the bin itself from the colour it is given: for both seeds, 30 and 30 out of 30 on the bench, 30 and 30 when the motion aims 1.5 cm beside the cube; when it is made to read the next colour, all 30 cubes go to the bin of the colour read. On December 5, it was the drawn motion that chose the bin (30 and 30 out of 30, whether the reference aims true or is drawn for a cube seen 1.5 or 2 cm from where it is; the servos alone: 30, 14 and 3; never in the wrong bin). Everything is simulated: the colour is given to the policy, not seen by a camera, and the arm sees the exact position of the cube",
+       "date": "6.12"
       }
      },
      {
@@ -1559,6 +1572,13 @@
    "The families in order (1 → 4), each exercise picked up from the previous model (the requested exercise as an input, the rewards of the exercises already learned kept, the forgetting measured at each bench), on B0 first; then the hands (B0.1 to B0.3) on family 2, where they can be told apart; the motors (B0.4) on families 1 and 3. The arm’s compiled model is published at each stage (the weights, the network in ONNX, the MuJoCo scene, the references, the benches), on our site and on Hugging Face in LeRobot’s format. First compilation, that of family 1 (R-289), by resuming from a specialist: a failure, twice; what follows is distillation (a network that imitates the specialists), then a short reinforcement-learning phase."
   ],
   "n": 19,
-  "n_essayes": 6
+  "n_essayes": 6,
+  "ecrit": "2.12.2026",
+  "jours_essais": [
+   "2.12",
+   "3.12",
+   "5.12",
+   "6.12"
+  ]
  }
 }

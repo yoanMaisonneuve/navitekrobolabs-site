@@ -1,298 +1,628 @@
 ---
 /**
- * "The exercises", in English (3.12.2026): the English version of src/pages/exercices.astro. One catalogue, in two parts, the walking
- * robot and the arm (the arm catalogue of December 2, 2026: "a single catalogue in two parts", like the ymiaconseil.com/navitek/tests/
- * page). Nothing is kept by hand here: everything is read from src/data/catalogues-en.json, which navitek-recherche/exporter_catalogues_web.py
- * writes (to be rerun after each verdict) next to the French src/data/catalogues.json, from EXERCICES.md (the full list of exercises tried),
- * construire_annexes.py (the tests ranked by category and by benefit) and CATALOGUE-BRAS.md (the arm's versions and exercises, with the
- * status of those tried). The English export has the same structure and keys as the French one; every text in it is looked up in
- * navitek-recherche/catalogues-traduction-en.json (French string -> English string), and the export stops, listing them, if one is missing:
- * this page never shows French by oversight. The scaffolding of this page (headings, labels, notes) is written here, in English. Read aloud:
- * public/en/exercices-lecture.mp3, to be made by loops/outils/voix/lecture_haute.py from the English narration, a summary of the page.
+ * "The exercises", in English (rebuilt on 11.12.2026 with the French page, src/pages/exercices.astro: recommendation 4 of
+ * RECOMMANDATIONS-SITE-2026-12-11.md, "one file per exercise, one line per exercise, a small curve, the latest film, the status, the filter by
+ * category and by body"). Nothing is kept by hand here:
+ *  - the exercises: src/data/exercices/en/Exx-*.json, page.json, primitives.json, written by navitek-recherche/exporter_exercices_web.py
+ *    (dyad repository) from EXERCICES-DUET-V1.md and progression/ ; every text comes through navitek-recherche/exercices-traduction-en.json
+ *    and the export stops on a missing translation (no French by oversight) ;
+ *  - the earlier catalogues, kept and dated: src/data/catalogues-en.json (navitek-recherche/exporter_catalogues_web.py) ;
+ *  - read aloud: public/en/exercices-lecture.mp3 (the text: EXERCICES-lecture-en.txt, written by the exporter).
+ * The <style> block is copied from the French page by the build script of this page (one source for the style).
  */
 import Base from '../../layouts/Base.astro';
 import '../../styles/pages.css';
+import page from '../../data/exercices/en/page.json';
+import prims from '../../data/exercices/en/primitives.json';
 import cat from '../../data/catalogues-en.json';
 
+const fichiers = import.meta.glob('../../data/exercices/en/E*.json', { eager: true }) as Record<string, { default: any }>;
+const X: any[] = page.ordre.map((slug: string) => {
+	const f = fichiers[`../../data/exercices/en/${slug}.json`];
+	if (!f) throw new Error(`exercises: ${slug}.json is missing (rerun exporter_exercices_web.py)`);
+	return f.default;
+});
+if (X.length !== page.comptes.exercices || Object.keys(fichiers).length !== X.length) throw new Error('exercises: the number of files does not match page.json');
+
 const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
-const T = cat.marche.tests;
-const E = cat.marche.exercices;
-const B = cat.bras;
-
+const EN_LIGNE = new Set<string>(page.cahiers_en_ligne);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const [jE, mE, aE] = E.etabli.split('.').map(Number);
-const dateEtabli = `${MONTHS[mE - 1]} ${jE}, ${aE}`;
-
-// The catalogue's own strings (src/data/catalogues-en.json) are English: a number stays glued to its unit (a non-breaking space: a phone
-// never splits "0.13" from "cm", the rule of the robots page), and a straight apostrophe between two letters becomes a typographic one.
+const dateLongue = (iso: string) => {
+	const [a, m, j] = iso.split('-').map(Number);
+	return `${MONTHS[m - 1]} ${j}, ${a}`;
+};
+const dateCourte = (iso: string) => {
+	const [, m, j] = iso.split('-').map(Number);
+	return `${MONTHS[m - 1]} ${j}`;
+};
+// a number as in the notebooks: at least two decimals (0.10, not 0.1), zero as is
+const nb = (v: number) => {
+	let s = String(Math.round(v * 1000) / 1000);
+	if (/\.\d$/.test(s)) s += '0';
+	return s;
+};
 const en = (s: string) =>
 	(s || '')
 		.replace(/([A-Za-z0-9])'(?=[A-Za-z])/g, '$1’')
-		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|min|s|h)(?![A-Za-z]))/g, '$1\u00a0');
+		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|N·s\/kg|W|A|Ω|min|s|h|M)(?![A-Za-z]))/g, '$1 ');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-// The text of a source (a little markdown: bold, code) as safe HTML, each notebook number (R-163) turned into a link.
+const lienCahier = (c: string) => (EN_LIGNE.has(c) ? `<a href="${RECHERCHE}${c}" hreflang="fr">${c}</a>` : `${c}`);
 const riche = (s: string) =>
 	esc(en(s))
 		.replace(/`([^`]+)`/g, '<code>$1</code>')
 		.replace(/\b(SO-(?:ARM)?\d+)\b/g, '<span class="nb">$1</span>')
 		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-		.replace(/\b(R-\d{3})\b/g, (_m, r) => `<a href="${RECHERCHE}${r}">${r}</a>`);
+		.replace(/\b(R-\d{3})\b/g, (_m, r) => lienCahier(r));
 
-// the status of an arm exercise: the class of its chip (the words shown are already English in the data: learned, not learned yet, failed)
+const STATUT: Record<string, { mot: string; cls: string }> = {
+	pas_commence: { mot: 'not started', cls: 'attente' },
+	en_cours: { mot: 'in progress', cls: 'part' },
+	reussi: { mot: 'done', cls: 'ok' },
+};
+const CORPS_COULEUR: Record<string, string> = { 'N0.1': '#b8884a', 'N0.8': '#5b7fa6', G80: '#3f7a4f', bras: '#b3462b', mains: '#8a5fb0' };
+const NOM_CORPS: Record<string, string> = { 'N0.1': 'N0.1', 'N0.8': 'N0.8', G80: 'G80', bras: 'arm', mains: 'hands' };
+const nomCat = (k: string) => page.categories.find((c: any) => c.cle === k)?.nom ?? k;
+const PRIM: Record<string, any> = Object.fromEntries(prims.liste.map((p: any) => [p.id, p]));
+const C = page.comptes;
+
+function courbe(x: any, w = 132, h = 34) {
+	const P = x.points as any[];
+	if (!P.length) return '';
+	const max = Math.max(...P.map((p) => p.valeur), 1e-9);
+	const pad = 5;
+	const px = (i: number) => (P.length === 1 ? w / 2 : pad + (i * (w - 2 * pad)) / (P.length - 1));
+	const py = (v: number) => h - pad - (v / max) * (h - 2 * pad);
+	let lignes = '';
+	if (x.relier) {
+		const series: Record<string, number[]> = {};
+		P.forEach((p, i) => (series[p.corps + '|' + p.politique] ??= []).push(i));
+		for (const [k, ii] of Object.entries(series))
+			if (ii.length > 1)
+				lignes += `<polyline fill="none" stroke="${CORPS_COULEUR[k.split('|')[0]]}" stroke-width="1.5" points="${ii.map((i) => `${px(i).toFixed(1)},${py(P[i].valeur).toFixed(1)}`).join(' ')}"/>`;
+	}
+	const pts = P.map(
+		(p, i) =>
+			`<circle cx="${px(i).toFixed(1)}" cy="${py(p.valeur).toFixed(1)}" r="${x.meilleur && p.valeur === x.meilleur.valeur && p.politique === x.meilleur.politique ? 4.2 : 3}" fill="${CORPS_COULEUR[p.corps]}"/>`,
+	).join('');
+	const vals = P.map((p) => p.valeur);
+	const label = `${P.length} simulated point${P.length > 1 ? 's' : ''}, from ${nb(Math.min(...vals))} to ${nb(Math.max(...vals))} ${x.metrique.unite}${x.relier ? '' : '; one point per policy, not a progression over time'}`;
+	return `<svg class="xo-courbe" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}"><line x1="${pad}" x2="${w - pad}" y1="${h - pad}" y2="${h - pad}" class="xo-axe"/>${lignes}${pts}</svg>`;
+}
+
+const parVague = [1, 2, 3, 4].map((v) => ({ v, titre: page.vagues_titres[String(v)], def: page.vagues[String(v)], liste: X.filter((x) => x.vague === v) }));
+
+const T = cat.marche.tests;
+const E = cat.marche.exercices;
+const B = cat.bras;
+const [jE, mE, aE] = E.etabli.split('.').map(Number);
+const dateEtabli = `${MONTHS[mE - 1]} ${jE}, ${aE}`;
+const [jB, mB, aB] = B.ecrit.split('.').map(Number);
+const dateBras = `${MONTHS[mB - 1]} ${jB}, ${aB}`;
+const joursBras = (() => {
+	const j = B.jours_essais.map((d: string) => d.split('.').map(Number));
+	const memeMois = j.every((x: number[]) => x[1] === j[0][1]);
+	const jours = j.map((x: number[]) => (memeMois ? '' : MONTHS[x[1] - 1] + ' ') + String(x[0]));
+	return (memeMois ? MONTHS[j[0][1] - 1] + ' ' : '') + (jours.length > 1 ? jours.slice(0, -1).join(', ') + ' and ' + jours.at(-1) : jours[0]);
+})();
+const brasAppris = B.familles.flatMap((f: any) => f.exercices).filter((e: any) => e.etat?.statut === 'learned').length;
 const statutBras = (s: string) => ({ cls: s === 'learned' ? 'ok' : 'non', mot: s });
-const categories = Object.values(T.categories) as string[];
-const nomCat = (k: string) => (T.categories as Record<string, string>)[k];
-// a notebook (R-163) is a link; the other references (E99: an entry of the error log) stay text
+const categoriesTests = Object.values(T.categories) as string[];
+const nomCatTest = (k: string) => (T.categories as Record<string, string>)[k];
 const estCahier = (c: string) => /^R-\d+$/.test(c);
-// Le journal en ligne (ymiaconseil.com/navitek/recherche/) publie les cahiers jusqu'à R-294 : un cahier plus récent s'écrit en texte,
-// « pas encore en ligne », au lieu d'un lien vers une ancre absente (la revue du 5.12). Monter ce nombre quand la page est republiée.
-const DERNIER_EN_LIGNE = 294;
-const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_LIGNE;
+const jourMois = (d: string) => {
+	const [j, m] = d.split('.').map(Number);
+	return `${MONTHS[m - 1]} ${j}`;
+};
 ---
 
 <Base
 	title="Exercises — Navitek Robolabs"
-	description={`Navitek’s two exercise catalogues: ${T.n} tests ranked by benefit and ${E.n} exercises tried by the walking robot, then the arm’s ${B.n} exercises, from the simplest to the hardest, ${B.n_essayes} of them already tried.`}
+	description={`Navitek’s ${C.exercices} exercises, each a chain of micro-movements: their criterion, their status (${C.en_cours} in progress, ${C.reussi} done), their simulated trials and films; the ${C.benchmarks} Navitek Benchmarks; the earlier catalogues, kept and dated.`}
 	current="exercices"
 	langue="en"
+	maj={page.maj}
 >
 	<header class="p-tete">
-		<p class="p-sur">Exercises · two catalogues · December 2, 3, 5 and 6, 2026</p>
-		<h1 class="p-titre">Exercises: what we teach robots, and how we judge it</h1>
+		<p class="p-sur">Exercises · {C.exercices} exercises · {C.primitives} micro-movements</p>
+		<h1 class="p-titre">Exercises: what we teach the robots, and how we judge it</h1>
 		<p class="p-chapeau">
-			An exercise, for us, is a movement a simulated robot has to learn, together with the way to judge it. Here are the two catalogues:
-			the one for the <strong>walking robot</strong> ({T.n}&nbsp;tests ranked by benefit, {E.n}&nbsp;exercises tried) and the one for the <strong>arm</strong>
-			({B.n}&nbsp;exercises in {B.familles.length}&nbsp;families, {B.n_essayes}&nbsp;of them already tried). Everything is simulated: nothing is printed,
-			nothing is assembled. Ranked so that another researcher, or an AI, takes up first whatever is worth the most.
-		</p>
-		<p class="p-note">
-			The notebooks cited on this page (R-163 and the like) are written in French; your browser can translate them.
+			An exercise, for us, is a movement a simulated robot has to learn, together with the way it is judged. Each one is a chain of
+			micro-movements (standing, shifting the weight, grasping…), trained and measured on their own, because the same micro-movement serves
+			several exercises. Everything is simulated: no robot has been printed yet.
 		</p>
 	</header>
 
 	<div class="lh" role="region" aria-label="Read aloud">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
 		<select id="lh-vit" aria-label="Speed"><option value="1">1 ×</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option></select>
-		<span id="lh-temps">about 5 min</span>
+		<span id="lh-temps">{page.voix_minutes?.exercices_en ? `about ${page.voix_minutes.exercices_en} min` : ''}</span>
 		<audio id="lh-audio" src="/en/exercices-lecture.mp3" preload="none"></audio>
 	</div>
 
-	<div class="p-grille ex-parties">
-		<a class="p-carte" href="#marche">
-			<span class="p-code">Part one</span>
-			<b>The walking robot</b>
-			<span>{T.n} tests ranked by benefit, {E.n} exercises tried, from walking to dancing.</span>
-		</a>
-		<a class="p-carte" href="#bras">
-			<span class="p-code">Part two</span>
-			<b>The arm</b>
-			<span>{B.n} exercises in {B.familles.length} families, from the simplest to the hardest; {B.n_essayes} already tried. A draft.</span>
-		</a>
+	<div class="p-chiffres xo-chiffres">
+		<div><b>{C.exercices}</b><span>exercises, in four waves</span></div>
+		<div><b>{C.en_cours}</b><span>in progress</span></div>
+		<div><b>{C.reussi}</b><span>done</span></div>
+		<div><b>{C.pas_commence}</b><span>not started</span></div>
+		<div><b>{C.primitives}</b><span>micro-movements</span></div>
+		<div><b>{C.benchmarks}</b><span><a href="/benchmarks/" hreflang="fr">Navitek Benchmarks</a>, our own tests</span></div>
 	</div>
 
-	<section class="p-section" id="marche">
-		<p class="p-code">Part one</p>
-		<h2>The walking robot</h2>
-		<p>
-			Two lists. The <strong>ranking</strong> keeps the {T.n}&nbsp;tests that gave us the most useful data, each one scored; the
-			<strong>full list</strong> records the {E.n}&nbsp;exercises tried on our five robots (N0, N0.1, N1, N2, N3), compiled on {dateEtabli}.
-		</p>
-
-		<h3>The ranking: {T.n}&nbsp;tests, by benefit</h3>
-		<p>The benefit is scored out of {T.bareme.total}, the sum of three scores, each justified by its notebooks:</p>
-		<ul class="ex-bareme">
-			<li><strong>What it changed in the method</strong> (out of {T.bareme.methode}): a discovery, a mistake caught, a decision made thanks to it.</li>
-			<li><strong>What it teaches N0.1, for walking</strong> (out of {T.bareme.n01}): does the movement or the data serve the robot we print?</li>
-			<li><strong>What someone else can redo from it</strong> (out of {T.bareme.refaire}): a written protocol, a clear figure, a command.</li>
+	<section class="p-section" id="regle">
+		<p class="p-code">The status</p>
+		<h2>Not started, in progress, done: the rule</h2>
+		<ul class="xo-regles">
+			<li><span class="puce attente">not started</span> no trial recorded in the exercise’s tracking file.</li>
+			<li><span class="puce part">in progress</span> at least one trial recorded, the criterion not yet met.</li>
+			<li><span class="puce ok">done</span> the criterion holds on 3 seeds and on 2 notebooks in a row. The source’s rule, quoted as written: “Success criterion: {en(page.regle)}”</li>
 		</ul>
 		<p class="p-note">
-			The scores are our judgment, not a measurement: they say why, and the notebooks let you check. The categories:
-			{categories.join(' · ')}.
+			The status is not chosen on this page: it is read from each exercise’s tracking file, where every number is copied from a notebook,
+			with its number. An exercise without a tracking file is “not started”. Every result carries the label <span class="xo-simule">simulated</span>:
+			it stays until a real robot has done the exercise. The difficulty (D1 to D5) is {en(page.difficultes_note)}: {Object.entries(page.difficultes).map(([k, v]) => `${k} ${v}`).join('; ')}.
 		</p>
-		<div class="ex-tests">
-			{
-				T.liste.map((t) => (
-					<details class="ex-test" id={`test-${t.rang}`}>
-						<summary>
-							<span class="ex-rang">{t.rang}</span>
-							<span class="ex-nom">{en(t.nom)}</span>
-							<span class="ex-meta">
-								<span class="ex-note">
-									<span class="ex-barre" style={`width:${t.benefice * 7}px`} aria-hidden="true" />
-									benefit {t.benefice}/{T.bareme.total}
-								</span>
-								<span>{nomCat(t.categorie)}</span>
-								<span>{t.robots}</span>
-							</span>
-						</summary>
-						<div class="ex-corps">
-							<p>
-								<strong>What it measures.</strong> {en(t.mesure)}
-							</p>
-							<p>
-								<strong>What it yielded.</strong> {en(t.donne)}
-							</p>
-							<p class="ex-notes">
-								method {t.methode}/{T.bareme.methode} · for N0.1 {t.n01}/{T.bareme.n01} · to redo {t.refaire}/{T.bareme.refaire}
-							</p>
-							<p class="ex-refs">
-								Notebooks:{' '}
-								{t.cahiers.map((c, i) => (
-									<>
-										{i > 0 && ', '}
-										{enLigne(c) ? <a href={RECHERCHE + c}>{c}</a> : estCahier(c) ? `${c} (not yet online)` : c}
-									</>
-								))}
-								{t.commande && (
-									<>
-										{' '}
-										· to redo: <code>{t.commande}</code>
-									</>
-								)}
-								{t.film && (
-									<>
-										{' '}
-										· <a href={t.film}>the film</a>
-									</>
-								)}
-							</p>
-						</div>
-					</details>
-				))
-			}
-		</div>
-
-		<h3>Every exercise tried: {E.n}</h3>
-		<p>
-			The full list, across our five robots, compiled on {dateEtabli} from the notebooks: the best result, what worked or failed, and the
-			state on N0.1 <strong>at that date</strong> (the “today” of the last column means {dateEtabli}). What has been done since
-			(the staircase, the photo of a human step, the drop box, the pivot, the redone reference) is in the ranking above.
-		</p>
-		<p class="ex-legende ex-riche" set:html={riche(E.legende)} />
-		{
-			E.categories.map((c) => (
-				<details class="ex-cat">
-					<summary>
-						<span>{c.nom}</span>
-						<small>
-							{c.n} exercise{c.n > 1 ? 's' : ''}
-						</small>
-					</summary>
-					<div class="ex-tab ex-large">
-						<table>
-							<thead>
-								<tr>
-									{E.colonnes.map((h) => (
-										<th scope="col">{h}</th>
-									))}
-								</tr>
-							</thead>
-							<tbody>
-								{c.lignes.map((l) => (
-									<tr>
-										<th scope="row" class="ex-riche" set:html={riche(l.exercice)} />
-										<td class="ex-riche" data-label={E.colonnes[1]} set:html={riche(l.cahiers)} />
-										<td class="ex-riche" data-label={E.colonnes[2]} set:html={riche(l.meilleur)} />
-										<td class="ex-riche" data-label={E.colonnes[3]} set:html={riche(l.bilan)} />
-										<td data-label={E.colonnes[4]}>
-											<span class={`puce ${l.classe}`}>{l.statut}</span>
-											{l.detail && <span class="ex-riche ex-detail" set:html={' ' + riche(l.detail)} />}
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</details>
-			))
-		}
-		<div class="p-note">
-			<strong>Read alongside the table.</strong>
-			<ul class="ex-alire">
-				{E.a_lire.map((x) => <li class="ex-riche" set:html={riche(x)} />)}
-			</ul>
-		</div>
 	</section>
 
-	<section class="p-section" id="bras">
-		<p class="p-code">Part two</p>
-		<h2>The arm <span class="puce attente">draft</span></h2>
+	<section class="p-section" id="liste">
+		<p class="p-code">The catalogue · {dateLongue(page.version)}</p>
+		<h2>The {C.exercices} exercises, one line each</h2>
+		<p>{en(page.biomecanique)} {en(page.variete.charAt(0).toUpperCase() + page.variete.slice(1))}</p>
+		<p class="xo-taille">{en(page.taille)}</p>
+
+		<div class="xf" id="xf" hidden>
+			<div class="xf-groupe" role="group" aria-label="Filter by category">
+				<span class="xf-titre">Category</span>
+				<button type="button" data-f="cat" data-v="" aria-pressed="true">All <small>{C.exercices}</small></button>
+				{
+					page.categories.map((c: any) => (
+						<button type="button" data-f="cat" data-v={c.cle} aria-pressed="false">
+							{c.nom} <small>{C.categories[c.cle]}</small>
+						</button>
+					))
+				}
+			</div>
+			<div class="xf-groupe" role="group" aria-label="Filter by body tried">
+				<span class="xf-titre">Body tried</span>
+				<button type="button" data-f="corps" data-v="" aria-pressed="true">All</button>
+				{
+					page.corps.map((c: string) => (
+						<button type="button" data-f="corps" data-v={c} aria-pressed="false">
+							<i style={`background:${CORPS_COULEUR[c]}`} aria-hidden="true" />
+							{NOM_CORPS[c]} <small>{C.corps[c]}</small>
+						</button>
+					))
+				}
+			</div>
+			<p class="xf-compte" id="xf-compte" aria-live="polite"></p>
+			<div class="xf-renvois">
+				<p data-renvoi="vide" hidden>No exercise of this catalogue has a trial recorded on this body yet.</p>
+				<p data-renvoi="N0.1" hidden>
+					Before this catalogue, the walking robot had its own: {T.n}&nbsp;ranked tests and {E.n}&nbsp;exercises tried, kept <a href="#marche">further down</a>.
+				</p>
+				<p data-renvoi="bras" hidden>
+					The arm has its own catalogue: {B.n}&nbsp;exercises, {brasAppris}&nbsp;learned, <a href="#bras">further down</a>; its films on
+					<a href="/en/bras/">the Arm page</a>.
+				</p>
+				<p data-renvoi="mains" hidden>The hand has a draft exercise catalogue and its films on <a href="/en/mains/">the Hands page</a>.</p>
+			</div>
+		</div>
+
+		{
+			parVague.map((g) => (
+				<div class="xo-vague" data-vague={g.v}>
+					<h3>
+						Wave {g.v}: {en(g.titre)} <small>{g.liste.length} exercises</small>
+					</h3>
+					{g.def.length > g.titre.length * 1.4 && <p class="xo-vdef">{en(g.def.charAt(0).toUpperCase() + g.def.slice(1))}.</p>}
+					<div class="xo-liste">
+						{g.liste.map((x: any) => (
+							<details class="xo" id={x.id} data-cat={x.categories.join(' ')} data-corps={x.corps.join(' ')}>
+								<summary>
+									<span class="xo-id">{x.id}</span>
+									<span class="xo-nom">{en(x.nom)}</span>
+									<span class="xo-meta">
+										<span class={`puce ${STATUT[x.statut].cls}`}>{STATUT[x.statut].mot}</span>
+										<span>{x.categories.map(nomCat).join(' · ')}</span>
+										<span class="xo-d">{x.difficulte}</span>
+										{x.benchmark_navitek && <span class="xo-bn">Navitek Benchmark</span>}
+										{x.corps.length > 0 && (
+											<span class="xo-corps">
+												{x.corps.map((c: string) => (
+													<i style={`background:${CORPS_COULEUR[c]}`} title={NOM_CORPS[c]}>
+														{NOM_CORPS[c]}
+													</i>
+												))}
+											</span>
+										)}
+									</span>
+									<span class="xo-droite">
+										{x.points.length > 0 ? <span class="xo-mini" set:html={courbe(x)} /> : <span class="xo-sans">no point</span>}
+										{x.film ? <span class="xo-film-on">film</span> : <span class="xo-film-off" title="No film yet">film</span>}
+									</span>
+								</summary>
+								<div class="xo-corps-texte">
+									<dl class="xo-dl">
+										<div>
+											<dt>The criterion</dt>
+											<dd>{en(x.critere.charAt(0).toUpperCase() + x.critere.slice(1))}</dd>
+										</div>
+										<div>
+											<dt>The chain of micro-movements</dt>
+											<dd>
+												<ol class="xo-chaine">
+													{x.chaine.map((p: string) => (
+														<li>
+															<a href={`#${p}`}>{p}</a> {en(PRIM[p].nom)}
+															{PRIM[p].suivi && <span class="xo-psuivi"> (tracked: {PRIM[p].suivi.points.length} point)</span>}
+														</li>
+													))}
+												</ol>
+											</dd>
+										</div>
+										<div>
+											<dt>To add to the simulator</dt>
+											<dd>{en(x.a_ajouter)}</dd>
+										</div>
+										<div>
+											<dt>The source</dt>
+											<dd>{en(x.source)}</dd>
+										</div>
+										<div>
+											<dt>Estimated difficulty</dt>
+											<dd>
+												{x.difficulte}: {en(page.difficultes[x.difficulte])}
+											</dd>
+										</div>
+										<div>
+											<dt>Status read from</dt>
+											<dd>
+												<code>{x.statut_de}</code>
+											</dd>
+										</div>
+									</dl>
+									{x.note && <p class="xo-note" set:html={riche(x.note)} />}
+									{x.essais.length > 0 && (
+										<div class="xo-essais">
+											<p class="xo-sous">
+												The trials <span class="xo-simule">simulated</span> · {en(x.metrique.nom)}, in {x.metrique.unite}
+											</p>
+											<div class="xo-barres" role="list">
+												{x.essais.map((s: any) => (
+													<div class="xo-barre" role="listitem">
+														<span class="xo-b-qui">
+															<i style={`background:${CORPS_COULEUR[s.corps]}`} aria-hidden="true" />
+															<b>{NOM_CORPS[s.corps]}</b> <code>{s.politique}</code>
+														</span>
+														<span class="xo-b-val">
+															<span class="xo-b-piste" aria-hidden="true">
+																<span class="xo-b-trait" style={`width:${Math.max(3, (s.valeur / Math.max(...x.essais.map((e: any) => e.valeur), 1e-9)) * 100)}%;background:${CORPS_COULEUR[s.corps]}`} />
+															</span>
+															<b>
+																{nb(s.valeur)}&nbsp;{x.metrique.unite}
+															</b>
+														</span>
+														<span class="xo-b-verdict">
+															{en(s.verdict)}
+															{s.par_direction && (
+																<span class="xo-dir">
+																	{' '}
+																	(front {nb(s.par_direction.avant)}, back {nb(s.par_direction.arriere)}, left {nb(s.par_direction.gauche)}, right{' '}
+																	{nb(s.par_direction.droite)})
+																</span>
+															)}
+															{' · '}
+															{dateCourte(s.date)}, <span set:html={lienCahier(s.cahier) + (EN_LIGNE.has(s.cahier) ? ' (in French)' : ' (not online yet)')} />
+														</span>
+													</div>
+												))}
+											</div>
+											<p class="xo-graines">
+												The seeds: {en(x.essais[0].graines)}. The bench: {en(x.essais[0].essais_eval)}.
+												{!x.relier && x.essais.length > 1 && ' One point per policy, measured on the same day: this is not a progression over time.'}
+											</p>
+										</div>
+									)}
+									<div class="xo-film">
+										{x.film ? (
+											<figure class="p-film">
+												<video controls preload="none" playsinline src={x.film.url} poster={x.film.affiche} />
+												<figcaption>
+													<b>
+														The latest film, {dateCourte(x.film.date)} <span class="xo-simule">simulated</span>
+													</b>
+													<span set:html={riche(x.film.note)} />
+												</figcaption>
+											</figure>
+										) : (
+											<button type="button" class="xo-pasfilm" disabled>
+												No film yet
+											</button>
+										)}
+									</div>
+								</div>
+							</details>
+						))}
+					</div>
+				</div>
+			))
+		}
+		<p class="xf-aucun" id="xf-aucun" hidden>No exercise matches both filters.</p>
+	</section>
+
+	<section class="p-section" id="primitives">
+		<p class="p-code">The micro-movements</p>
+		<h2>The {C.primitives} micro-movements, and how many exercises each one moves forward</h2>
 		<p>
-			The plan of the arm’s exercises, written before any learning; {B.n_essayes}&nbsp;are already tried (on December&nbsp;2, 3, 5 and 6), the others are the
-			plan. The same method as for walking: the reference motion drawn first, the learning next, the learnings compiled into a single
-			model. The arm, its versions, its films and its failures: <a href="/en/bras/">the Arm page</a>.
+			A micro-movement at the top of the list, well trained on its own, moves many exercises forward at once. The number of exercises is
+			recounted at each export from the chains of the catalogue.
 		</p>
-
-		<h3>What existed, and the starting point</h3>
-		{B.existant.map((p) => <p class="ex-riche" set:html={riche(p)} />)}
-
-		<h3>The versions of the arm</h3>
-		<div class="ex-tab ex-petit">
+		<div class="ex-tab ex-large xp">
 			<table>
 				<thead>
 					<tr>
-						<th scope="col">Version</th>
+						<th scope="col">Micro-movement</th>
 						<th scope="col">What it is</th>
-						<th scope="col">What changes</th>
+						<th scope="col">Its measure, alone</th>
+						<th scope="col">Exercises</th>
+						<th scope="col">Tracking</th>
 					</tr>
 				</thead>
 				<tbody>
 					{
-						B.versions.map((v) => (
-							<tr>
-								<th scope="row">{v.nom}</th>
-								<td data-label="What it is">{en(v.version)}</td>
-								<td data-label="What changes">{en(v.change)}</td>
-							</tr>
-						))
+						[...prims.liste]
+							.sort((a: any, b: any) => b.n - a.n || a.id.localeCompare(b.id))
+							.map((p: any) => (
+								<tr id={p.id}>
+									<th scope="row">
+										<span class="xo-id">{p.id}</span> {en(p.nom)}
+										<small class="xp-groupe">{p.groupe}</small>
+									</th>
+									<td data-label="What it is">{en(p.quoi)}</td>
+									<td data-label="Its measure, alone">{en(p.mesure)}</td>
+									<td data-label="Exercises">
+										<b>{p.n}</b>: <span set:html={p.exercices.map((e: string) => `<a href="#${e}">${e}</a>`).join(', ')} />
+									</td>
+									<td data-label="Tracking">
+										{p.suivi
+											? p.suivi.points.map((q: any) => (
+													<span class="xp-point">
+														{nb(q.valeur)} ({q.corps}, {dateCourte(q.date)}, {q.cahier}) <span class="xo-simule">simulated</span>
+													</span>
+												))
+											: <span class="xo-sans">no point</span>}
+									</td>
+								</tr>
+							))
 					}
 				</tbody>
 			</table>
 		</div>
+	</section>
 
-		<h3>The {B.n}&nbsp;exercises, by family</h3>
-		{B.intro.map((p) => <p class="ex-riche" set:html={riche(p)} />)}
-		{
-			B.familles.map((f) => (
-				<div class="ex-famille">
-					<h4>
-						{f.numero}. {en(f.titre)}
-					</h4>
-					{f.texte && <p class="ex-riche" set:html={riche(f.texte.charAt(0).toUpperCase() + f.texte.slice(1))} />}
-					{f.exercices.length > 0 && (
-						<ol class="ex-liste" start={f.exercices[0].n}>
-							{f.exercices.map((e) => (
-								<li>
-									<div class="ex-ligne">
-										<strong>{en(e.nom)}</strong>
-										{e.etat && <span class={`puce ${statutBras(e.etat.statut).cls}`}>{statutBras(e.etat.statut).mot}</span>}
-									</div>
-									{e.detail && <p class="ex-detail">{en(e.detail)}</p>}
-									{e.etat && (
-										<p class="ex-resultat">
-											<span class="ex-riche" set:html={riche(e.etat.resume)} /> · the notebook: {enLigne(e.etat.cahier) ? <a href={RECHERCHE + e.etat.cahier}>{e.etat.cahier}</a> : `${e.etat.cahier} (not yet online)`}
-										</p>
-									)}
-								</li>
-							))}
-						</ol>
-					)}
+	<section class="p-section" id="avant">
+		<p class="p-code">The earlier catalogues, kept</p>
+		<h2>Before this catalogue: the walking robot and the arm</h2>
+		<p>
+			The catalogues that came before this format stay here, each with its own date: they are the trials actually run, with their notebooks.
+			The new exercises above take them over little by little, in the tracking format.
+		</p>
+
+		<details class="av" id="marche">
+			<summary>
+				<span>The walking robot: {T.n}&nbsp;tests ranked by benefit</span>
+				<small>ranking of {dateLongue(T.date)}</small>
+			</summary>
+			<div class="av-corps">
+				<p>The benefit is scored out of {T.bareme.total}, the sum of three scores, each justified by its notebooks:</p>
+				<ul class="ex-bareme">
+					<li><strong>What it changed in the method</strong> (out of {T.bareme.methode}): a discovery, an error caught, a decision made thanks to it.</li>
+					<li><strong>What it teaches N0.1, for walking</strong> (out of {T.bareme.n01}): does the movement or the data serve the robot we print?</li>
+					<li><strong>What someone else can redo from it</strong> (out of {T.bareme.refaire}): a written protocol, a clear number, a command.</li>
+				</ul>
+				<p class="p-note">
+					The scores are our judgement, not a measurement: they say why, and the notebooks let you check. The categories: {categoriesTests.join(' · ')}.
+				</p>
+				<div class="ex-tests">
+					{
+						T.liste.map((t: any) => (
+							<details class="ex-test" id={`test-${t.rang}`}>
+								<summary>
+									<span class="ex-rang">{t.rang}</span>
+									<span class="ex-nom">{en(t.nom)}</span>
+									<span class="ex-meta">
+										<span class="ex-note">
+											<span class="ex-barre" style={`width:${t.benefice * 7}px`} aria-hidden="true" />
+											benefit {t.benefice}/{T.bareme.total}
+										</span>
+										<span>{nomCatTest(t.categorie)}</span>
+										<span>{t.robots}</span>
+									</span>
+								</summary>
+								<div class="ex-corps">
+									<p>
+										<strong>What it measures.</strong> {en(t.mesure)}
+									</p>
+									<p>
+										<strong>What it gave.</strong> {en(t.donne)}
+									</p>
+									<p class="ex-notes">
+										method {t.methode}/{T.bareme.methode} · for N0.1 {t.n01}/{T.bareme.n01} · to redo {t.refaire}/{T.bareme.refaire}
+									</p>
+									<p class="ex-refs">
+										Notebooks (in French):{' '}
+										<span set:html={t.cahiers.map((c: string) => (EN_LIGNE.has(c) ? lienCahier(c) : estCahier(c) ? `${c} (not online yet)` : esc(c))).join(', ')} />
+										{t.commande && (
+											<>
+												{' '}
+												· redo: <code>{t.commande}</code>
+											</>
+										)}
+										{t.film && (
+											<>
+												{' '}
+												· <a href={t.film}>the film</a>
+											</>
+										)}
+									</p>
+								</div>
+							</details>
+						))
+					}
 				</div>
-			))
-		}
+			</div>
+		</details>
 
-		<h3>The order and the compilation</h3>
-		{B.ordre.map((p) => <p class="ex-riche" set:html={riche(p)} />)}
+		<details class="av" id="liste-15-novembre">
+			<summary>
+				<span>The walking robot: the {E.n}&nbsp;exercises tried</span>
+				<small>list drawn up on {dateEtabli}</small>
+			</summary>
+			<div class="av-corps">
+				<p>
+					The full list, on our first five robots (N0, N0.1, N1, N2, N3), drawn up on {dateEtabli} from the notebooks: the best result, what
+					worked or failed, and the state on N0.1 <strong>on that date</strong>. When a later notebook has settled it since, the line says so (“since”).
+				</p>
+				<p class="ex-legende ex-riche" set:html={riche(E.legende)} />
+				{
+					E.categories.map((c: any) => (
+						<details class="ex-cat">
+							<summary>
+								<span>{c.nom}</span>
+								<small>
+									{c.n} exercise{c.n > 1 ? 's' : ''}
+								</small>
+							</summary>
+							<div class="ex-tab ex-large">
+								<table>
+									<thead>
+										<tr>
+											{E.colonnes.map((h: string) => (
+												<th scope="col">{h}</th>
+											))}
+										</tr>
+									</thead>
+									<tbody>
+										{c.lignes.map((l: any) => (
+											<tr>
+												<th scope="row" class="ex-riche" set:html={riche(l.exercice)} />
+												<td class="ex-riche" data-label={E.colonnes[1]} set:html={riche(l.cahiers)} />
+												<td class="ex-riche" data-label={E.colonnes[2]} set:html={riche(l.meilleur)} />
+												<td class="ex-riche" data-label={E.colonnes[3]} set:html={riche(l.bilan)} />
+												<td data-label={E.colonnes[4]}>
+													<span class={`puce ${l.classe}`}>{l.statut}</span>
+													{l.detail && <span class="ex-riche ex-detail" set:html={' ' + riche(l.detail)} />}
+													{l.depuis && (
+														<span class="ex-depuis">
+															<span class={`puce ${l.depuis.classe}`}>since: {l.depuis.statut}</span>{' '}
+															<span class="ex-riche" set:html={'(' + lienCahier(l.depuis.cahier) + ') ' + riche(l.depuis.texte)} />
+														</span>
+													)}
+												</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						</details>
+					))
+				}
+				<div class="p-note">
+					<strong>To read with the table.</strong>
+					<ul class="ex-alire">
+						{E.a_lire.map((x: string) => <li class="ex-riche" set:html={riche(x)} />)}
+					</ul>
+				</div>
+			</div>
+		</details>
+
+		<details class="av" id="bras">
+			<summary>
+				<span>The arm: {B.n}&nbsp;exercises, {B.n_essayes}&nbsp;tried <span class="puce attente">draft</span></span>
+				<small>
+					written {dateBras}, trials on {joursBras}
+				</small>
+			</summary>
+			<div class="av-corps">
+				<p>
+					The plan of the arm exercises, written before any learning; {B.n_essayes}&nbsp;have been tried, the others are the plan. The same method as for
+					walking: the reference movement drawn first, the learning next, the learned skills compiled into a single model. The arm, its versions,
+					its films and its failures: <a href="/en/bras/">the Arm page</a>.
+				</p>
+
+				<h3>What existed, and the starting point</h3>
+				{B.existant.map((p: string) => <p class="ex-riche" set:html={riche(p)} />)}
+
+				<h3>The arm’s versions</h3>
+				<div class="ex-tab ex-petit">
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">Version</th>
+								<th scope="col">What it is</th>
+								<th scope="col">What changes</th>
+							</tr>
+						</thead>
+						<tbody>
+							{
+								B.versions.map((v: any) => (
+									<tr>
+										<th scope="row">{v.nom}</th>
+										<td data-label="What it is">{en(v.version)}</td>
+										<td data-label="What changes">{en(v.change)}</td>
+									</tr>
+								))
+							}
+						</tbody>
+					</table>
+				</div>
+
+				<h3>The {B.n}&nbsp;exercises, by family</h3>
+				{B.intro.map((p: string) => <p class="ex-riche" set:html={riche(p)} />)}
+				{
+					B.familles.map((f: any) => (
+						<div class="ex-famille">
+							<h4>
+								{f.numero}. {en(f.titre)}
+							</h4>
+							{f.texte && <p class="ex-riche" set:html={riche(f.texte.charAt(0).toUpperCase() + f.texte.slice(1))} />}
+							{f.exercices.length > 0 && (
+								<ol class="ex-liste" start={f.exercices[0].n}>
+									{f.exercices.map((e: any) => (
+										<li>
+											<div class="ex-ligne">
+												<strong>{en(e.nom)}</strong>
+												{e.etat && <span class={`puce ${statutBras(e.etat.statut).cls}`}>{statutBras(e.etat.statut).mot}</span>}
+											</div>
+											{e.detail && <p class="ex-detail">{en(e.detail)}</p>}
+											{e.etat && (
+												<p class="ex-resultat">
+													<span class="ex-riche" set:html={riche(e.etat.resume)} /> · {e.etat.date ? jourMois(e.etat.date) + ', ' : ''}the notebook:{' '}
+													<span set:html={lienCahier(e.etat.cahier) + (EN_LIGNE.has(e.etat.cahier) ? ' (in French)' : ' (not online yet)')} />
+												</p>
+											)}
+										</li>
+									))}
+								</ol>
+							)}
+						</div>
+					))
+				}
+
+				<h3>The order and the compilation</h3>
+				{B.ordre.map((p: string) => <p class="ex-riche" set:html={riche(p)} />)}
+			</div>
+		</details>
 
 		<div class="p-boutons">
-			<a href="/en/bras/" class="p-bouton">The arm, its films</a>
-			<a href="/en/code" class="p-bouton second">Code and data</a>
-			<a href="/en/robots" class="p-bouton second">Our robots</a>
-			<a href="/en/journal" class="p-bouton second">The journal</a>
+			<a href="/benchmarks/" class="p-bouton" hreflang="fr">The Benchmarks <small>(FR)</small></a>
+			<a href="/en/bras/" class="p-bouton second">The arm, its films</a>
+			<a href="/en/films/" class="p-bouton second">The films</a>
+			<a href="/en/journal/" class="p-bouton second">The journal</a>
 		</div>
 		<p class="p-note">
-			This page is not written by hand: at each export it is read from the ranking of the tests, from the walking robot’s list of exercises
-			(compiled on {dateEtabli}) and from the arm’s catalogue. When an exercise is redone or a verdict comes in, the page follows.
+			This page is not written by hand: the exercises are read, at each export, from the catalogue ({page.source}, version of
+			{dateLongue(page.version)}) and from their tracking files; the earlier catalogues, from their own sources. When a trial is recorded or a
+			verdict comes in, the page follows.
 		</p>
 	</section>
 </Base>
@@ -324,6 +654,56 @@ const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_
 	});
 	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' of ' + m(a.duration)));
 	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+
+	const barre = document.getElementById('xf')!;
+	barre.hidden = false;
+	const etat: Record<string, string> = { cat: '', corps: '' };
+	const lignes = [...document.querySelectorAll<HTMLElement>('details.xo')];
+	const compte = document.getElementById('xf-compte')!;
+	const aucun = document.getElementById('xf-aucun')!;
+	const appliquer = () => {
+		let n = 0;
+		for (const x of lignes) {
+			const ok = (!etat.cat || (x.dataset.cat || '').split(' ').includes(etat.cat)) && (!etat.corps || (x.dataset.corps || '').split(' ').includes(etat.corps));
+			x.hidden = !ok;
+			if (ok) n++;
+		}
+		for (const g of document.querySelectorAll<HTMLElement>('.xo-vague')) g.hidden = !g.querySelector('details.xo:not([hidden])');
+		compte.textContent = etat.cat || etat.corps ? `${n} exercise${n > 1 ? 's' : ''} of ${lignes.length}` : '';
+		aucun.hidden = n > 0;
+		for (const p of document.querySelectorAll<HTMLElement>('[data-renvoi]')) {
+			const r = p.dataset.renvoi!;
+			p.hidden = !(etat.corps && (r === etat.corps || (r === 'vide' && n === 0)));
+		}
+	};
+	for (const bt of barre.querySelectorAll<HTMLButtonElement>('button[data-f]')) {
+		bt.addEventListener('click', () => {
+			const f = bt.dataset.f!;
+			etat[f] = bt.dataset.v || '';
+			for (const o of barre.querySelectorAll<HTMLButtonElement>(`button[data-f="${f}"]`)) o.setAttribute('aria-pressed', String(o === bt));
+			appliquer();
+		});
+	}
+	const ouvrir = () => {
+		const id = decodeURIComponent(location.hash.slice(1));
+		const cible = id && document.getElementById(id);
+		if (!cible) return;
+		let e: HTMLElement | null = cible;
+		while (e) {
+			if (e instanceof HTMLDetailsElement) e.open = true;
+			e = e.parentElement;
+		}
+		if (cible.hidden) {
+			etat.cat = '';
+			etat.corps = '';
+			for (const o of barre.querySelectorAll<HTMLButtonElement>('button[data-f]')) o.setAttribute('aria-pressed', String(!o.dataset.v));
+			appliquer();
+		}
+		setTimeout(() => cible.scrollIntoView({ block: 'start' }), 120);
+	};
+	window.addEventListener('hashchange', ouvrir);
+	if (document.readyState === 'complete') ouvrir();
+	else window.addEventListener('load', ouvrir);
 </script>
 
 <style>
@@ -366,20 +746,30 @@ const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_
 		font-weight: 400;
 		font-size: 14px;
 	}
-	.ex-parties {
-		margin: 0 0 1rem;
+	.xo-chiffres a {
+		color: var(--c-accent);
 	}
-	/* the jump to a part: the sticky menu does not hide its title */
-	.p-section[id] {
-		scroll-margin-top: 7rem;
+	.p-section[id],
+	.xo,
+	.av,
+	.xp tr {
+		scroll-margin-top: 5rem;
 	}
 	.p-section h3 {
 		font-family: var(--serif);
 		font-weight: 600;
 		font-size: clamp(1.2rem, 2.6vw, 1.45rem);
 		line-height: 1.2;
-		margin: 2.4rem 0 0.8rem;
+		margin: 2.4rem 0 0.4rem;
 		text-wrap: balance;
+	}
+	.p-section h3 small {
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		font-weight: 400;
+		color: var(--c-muted);
+		margin-left: 0.4rem;
+		white-space: nowrap;
 	}
 	.p-section h4 {
 		font-family: var(--serif);
@@ -388,23 +778,450 @@ const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_
 		line-height: 1.25;
 		margin: 1.8rem 0 0.5rem;
 	}
+	.xo-regles {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1rem;
+		display: grid;
+		gap: 0.55rem;
+	}
+	.xo-regles .puce {
+		margin-right: 0.4rem;
+	}
+	.xo-simule {
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--c-accent);
+		border: 1px dashed var(--c-card-border);
+		border-radius: 4px;
+		padding: 0 0.3rem;
+		white-space: nowrap;
+	}
+	.xo-taille {
+		font-size: 0.92rem;
+		color: var(--c-muted);
+	}
+	/* les filtres */
+	.xf {
+		position: relative;
+		border: 1px solid var(--c-card-border);
+		background: var(--c-card);
+		border-radius: 14px;
+		padding: 0.8rem 0.9rem 0.5rem;
+		margin: 1.2rem 0 0.5rem;
+	}
+	.xf-groupe {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
+		margin-bottom: 0.55rem;
+	}
+	.xf-titre {
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		min-width: 7.5rem;
+	}
+	.xf button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		min-height: 36px;
+		padding: 0 0.75rem;
+		border-radius: 18px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: 500 0.86rem/1 var(--sans);
+		cursor: pointer;
+	}
+	.xf button small {
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		color: var(--c-muted);
+	}
+	.xf button[aria-pressed='true'] {
+		border-color: var(--c-accent);
+		background: var(--c-accent);
+		color: var(--c-paper);
+	}
+	.xf button[aria-pressed='true'] small {
+		color: var(--c-paper);
+	}
+	.xf button i,
+	.xo-b-qui i {
+		display: inline-block;
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+	}
+	.xf-compte {
+		margin: 0.2rem 0 0.3rem;
+		font-family: var(--mono);
+		font-size: 0.76rem;
+		color: var(--c-muted);
+	}
+	.xf-renvois p {
+		margin: 0 0 0.5rem;
+		font-size: 0.9rem;
+	}
+	.xf-renvois a,
+	.xo-chaine a,
+	.xp a,
+	.xo-note :global(a),
+	.xo-b-verdict :global(a),
+	.av :global(.ex-riche a),
+	.ex-refs :global(a),
+	.ex-resultat :global(a),
+	.xp :global(a),
+	.ex-depuis :global(a) {
+		color: var(--c-accent);
+		text-decoration: none;
+		border-bottom: 1px dotted currentColor;
+	}
+	.xf-aucun {
+		color: var(--c-muted);
+		font-style: italic;
+	}
+	/* une ligne par exercice */
+	.xo-vague[hidden],
+	.xo[hidden] {
+		display: none;
+	}
+	.xo-vdef {
+		margin: 0 0 0.8rem;
+		color: var(--c-muted);
+		font-size: 0.92rem;
+	}
+	.xo-liste {
+		display: grid;
+		gap: 0.45rem;
+	}
+	.xo {
+		border: 1px solid var(--c-card-border);
+		background: var(--c-card);
+		border-radius: 12px;
+		min-width: 0;
+	}
+	.xo > summary {
+		list-style: none;
+		cursor: pointer;
+		display: grid;
+		grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+		gap: 0.2rem 0.7rem;
+		align-items: center;
+		padding: 0.65rem 0.85rem;
+	}
+	.xo > summary::-webkit-details-marker {
+		display: none;
+	}
+	.xo-id {
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		color: var(--c-accent);
+	}
+	.xo-nom {
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.04rem;
+		line-height: 1.3;
+	}
+	.xo-meta {
+		grid-column: 2 / 3;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.7rem;
+		font-size: 0.8rem;
+		color: var(--c-muted);
+	}
+	.xo-d {
+		font-family: var(--mono);
+		font-size: 0.74rem;
+	}
+	.xo-bn {
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.04em;
+		color: var(--c-accent);
+		border: 1px solid var(--c-card-border);
+		border-radius: 4px;
+		padding: 0.05rem 0.35rem;
+	}
+	.xo-corps {
+		display: inline-flex;
+		gap: 0.25rem;
+	}
+	.xo-corps i {
+		font-style: normal;
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		color: #fff;
+		border-radius: 4px;
+		padding: 0.05rem 0.3rem;
+	}
+	.xo-droite {
+		grid-column: 3;
+		grid-row: 1 / 3;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.xo-mini :global(.xo-courbe) {
+		display: block;
+	}
+	.xo-mini :global(.xo-axe) {
+		stroke: var(--c-rule);
+		stroke-width: 1;
+	}
+	.xo-sans {
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		color: var(--c-muted);
+		opacity: 0.7;
+	}
+	.xo-film-on,
+	.xo-film-off {
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		border-radius: 999px;
+		padding: 0.15rem 0.55rem;
+		white-space: nowrap;
+	}
+	.xo-film-on {
+		background: var(--c-accent);
+		color: var(--c-paper);
+	}
+	.xo-film-on::before {
+		content: '▶ ';
+	}
+	.xo-film-off {
+		border: 1px dashed var(--c-rule);
+		color: var(--c-muted);
+		opacity: 0.6;
+	}
+	.xo[open] > summary {
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.xo-corps-texte {
+		padding: 0.8rem 0.95rem 1rem;
+		display: grid;
+		gap: 0.9rem;
+		min-width: 0;
+	}
+	.xo-dl {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+		gap: 0.7rem 1.2rem;
+		margin: 0;
+	}
+	.xo-dl dt {
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		margin-bottom: 0.15rem;
+	}
+	.xo-dl dd {
+		margin: 0;
+		font-size: 0.93rem;
+		line-height: 1.5;
+		overflow-wrap: anywhere;
+	}
+	.xo-dl code,
+	.xo-b-qui code,
+	.xo-note :global(code) {
+		font-family: var(--mono);
+		font-size: 0.8em;
+		overflow-wrap: anywhere;
+	}
+	.xo-chaine {
+		margin: 0;
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.15rem;
+	}
+	.xo-psuivi {
+		color: var(--c-muted);
+		font-size: 0.85em;
+	}
+	.xo-note {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--c-muted);
+		border-left: 2px solid var(--c-accent-bright);
+		padding-left: 0.7rem;
+	}
+	.xo-sous {
+		margin: 0 0 0.5rem;
+		font-size: 0.86rem;
+		font-weight: 600;
+	}
+	.xo-barres {
+		display: grid;
+		gap: 0.55rem;
+	}
+	.xo-barre {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.15rem 0.8rem;
+		align-items: center;
+		font-size: 0.86rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.xo-b-verdict {
+		grid-column: 1 / -1;
+	}
+	.xo-b-qui {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		flex-wrap: wrap;
+		min-width: 0;
+	}
+	.xo-b-val {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+	}
+	.xo-b-piste {
+		display: inline-block;
+		width: 6rem;
+		height: 8px;
+		border-radius: 4px;
+		background: var(--c-rule);
+		overflow: hidden;
+	}
+	.xo-b-trait {
+		display: block;
+		height: 100%;
+		border-radius: 4px;
+	}
+	.xo-b-val b {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		white-space: nowrap;
+	}
+	.xo-b-verdict {
+		color: var(--c-muted);
+		overflow-wrap: anywhere;
+	}
+	.xo-graines {
+		margin: 0.6rem 0 0;
+		font-size: 0.84rem;
+		color: var(--c-muted);
+	}
+	.xo-film .p-film video {
+		aspect-ratio: 720 / 812;
+		width: min(100%, 440px);
+		margin: 0 auto;
+	}
+	.xo-film figcaption .xo-simule {
+		display: inline;
+		margin-left: 0.4rem;
+		vertical-align: middle;
+	}
+	.xo-pasfilm {
+		min-height: 36px;
+		padding: 0 0.9rem;
+		border-radius: 18px;
+		border: 1px dashed var(--c-rule);
+		background: transparent;
+		color: var(--c-muted);
+		font: 500 0.84rem var(--sans);
+		opacity: 0.7;
+		cursor: not-allowed;
+	}
+	@media (max-width: 720px) {
+		.xo > summary {
+			grid-template-columns: 2.3rem minmax(0, 1fr);
+		}
+		.xo-droite {
+			grid-column: 2;
+			grid-row: auto;
+		}
+		.xo-barre {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.xo-b-piste {
+			width: 4.5rem;
+		}
+	}
+	/* les micro-mouvements */
+	.xp-groupe {
+		display: block;
+		font-family: var(--mono);
+		font-size: 0.66rem;
+		font-weight: 400;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		margin-top: 0.15rem;
+	}
+	.xp-point {
+		display: block;
+		font-family: var(--mono);
+		font-size: 0.78rem;
+	}
+	.xp tr:target th {
+		color: var(--c-accent);
+	}
+	/* les catalogues d'avant : chacun replié, avec sa date */
+	.av {
+		border-top: 1px solid var(--c-rule);
+	}
+	.av:last-of-type {
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.av > summary {
+		list-style: none;
+		cursor: pointer;
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 0.3rem 1rem;
+		padding: 0.95rem 0;
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.18rem;
+	}
+	.av > summary::-webkit-details-marker {
+		display: none;
+	}
+	.av > summary small {
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		font-weight: 400;
+		color: var(--c-muted);
+	}
+	.av > summary::after {
+		content: '+';
+		font-family: var(--mono);
+		color: var(--c-accent);
+		font-weight: 400;
+	}
+	.av[open] > summary::after {
+		content: '−';
+	}
+	.av-corps {
+		padding: 0 0 1.4rem;
+	}
 	.ex-bareme {
 		margin: 0 0 1rem;
 		padding-left: 1.2rem;
 		display: grid;
 		gap: 0.4rem;
 	}
-	/* the links and code of the texts read from the sources (set:html: outside the scope of these styles, hence :global) */
-	.ex-riche :global(a),
-	.ex-refs a,
-	.ex-resultat a {
-		color: var(--c-accent);
-		text-decoration: none;
-		border-bottom: 1px dotted currentColor;
-	}
 	.ex-riche :global(code),
-	.ex-refs code,
-	.p-section > p :global(code) {
+	.ex-refs code {
 		font-family: var(--mono);
 		font-size: 0.84em;
 		overflow-wrap: anywhere;
@@ -414,15 +1231,13 @@ const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_
 	}
 	.ex-riche :global(a),
 	.ex-riche :global(.nb),
-	.ex-refs a,
-	.ex-resultat a {
+	.ex-refs :global(a) {
 		white-space: nowrap;
 	}
 	.ex-legende {
 		font-size: 0.93rem;
 		color: var(--c-muted);
 	}
-	/* the ranking: one test per collapsed row, its details below */
 	.ex-tests {
 		display: grid;
 		gap: 0.5rem;
@@ -511,7 +1326,6 @@ const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_
 		color: var(--c-muted);
 		overflow-wrap: anywhere;
 	}
-	/* the full list: one category per collapsed block, a table (or, on a phone, one card per exercise) */
 	.ex-cat {
 		border-top: 1px solid var(--c-rule);
 	}
@@ -528,7 +1342,7 @@ const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_
 		padding: 0.85rem 0;
 		font-family: var(--serif);
 		font-weight: 600;
-		font-size: 1.15rem;
+		font-size: 1.08rem;
 	}
 	.ex-cat > summary::-webkit-details-marker {
 		display: none;
@@ -586,13 +1400,18 @@ const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_
 		display: inline-block;
 		margin-bottom: 0.2rem;
 	}
+	.ex-depuis {
+		display: block;
+		margin-top: 0.35rem;
+		padding-top: 0.35rem;
+		border-top: 1px dashed var(--c-rule);
+	}
 	.ex-alire {
 		margin: 0.5rem 0 0;
 		padding-left: 1.1rem;
 		display: grid;
 		gap: 0.5rem;
 	}
-	/* the arm: the families and their exercises */
 	.ex-famille p {
 		margin: 0 0 0.7rem;
 	}
@@ -625,7 +1444,6 @@ const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_
 		border-left: 2px solid var(--c-accent-bright);
 		padding-left: 0.7rem;
 	}
-	/* a wide table: wider than the text column, centred (the page never scrolls sideways) */
 	@media (min-width: 960px) {
 		.ex-large {
 			width: min(1100px, calc(100vw - 32px));
@@ -635,26 +1453,40 @@ const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_
 			min-width: 860px;
 			table-layout: fixed;
 		}
-		.ex-large thead th:nth-child(1) {
+		.av .ex-large thead th:nth-child(1) {
 			width: 17%;
 		}
-		.ex-large thead th:nth-child(2) {
+		.av .ex-large thead th:nth-child(2) {
 			width: 15%;
 		}
-		.ex-large thead th:nth-child(3) {
+		.av .ex-large thead th:nth-child(3) {
 			width: 22%;
 		}
-		.ex-large thead th:nth-child(4) {
+		.av .ex-large thead th:nth-child(4) {
 			width: 28%;
 		}
-		.ex-large thead th:nth-child(5) {
+		.av .ex-large thead th:nth-child(5) {
 			width: 18%;
+		}
+		.xp thead th:nth-child(1) {
+			width: 20%;
+		}
+		.xp thead th:nth-child(2) {
+			width: 25%;
+		}
+		.xp thead th:nth-child(3) {
+			width: 25%;
+		}
+		.xp thead th:nth-child(4) {
+			width: 15%;
+		}
+		.xp thead th:nth-child(5) {
+			width: 15%;
 		}
 		.ex-tab tbody th {
 			min-width: 9rem;
 		}
 	}
-	/* below 960 px: each table row becomes a card (five columns of text do not fit on a phone) */
 	@media (max-width: 959px) {
 		.ex-tab table,
 		.ex-tab tbody,
@@ -701,6 +1533,9 @@ const enLigne = (c: string) => estCahier(c) && Number(c.slice(2)) <= DERNIER_EN_
 	@media (max-width: 560px) {
 		.ex-corps {
 			padding: 0 0.9rem 0.9rem;
+		}
+		.xf-titre {
+			min-width: 100%;
 		}
 	}
 </style>

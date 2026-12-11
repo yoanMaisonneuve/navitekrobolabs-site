@@ -1,0 +1,672 @@
+{
+ "note": "Une courbe par micro-mouvement (P01 à P39, voir EXERCICES-DUET-V1.md). Un point = un cahier, un corps, au moins 3 graines, simulé.",
+ "liste": [
+  {
+   "id": "P01",
+   "nom": "Tenir debout",
+   "groupe": "Équilibre",
+   "quoi": "Garder le centre de masse au-dessus des pieds, sans bouger les pieds.",
+   "mesure": "Secondes debout sous bruit de capteurs et de moteurs (cible 30 s).",
+   "exercices": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E09",
+    "E12",
+    "E16",
+    "E23",
+    "E24",
+    "E25",
+    "E27",
+    "E29",
+    "E36",
+    "E37",
+    "E38",
+    "E39"
+   ],
+   "n": 17,
+   "suivi": null
+  },
+  {
+   "id": "P02",
+   "nom": "Transférer le poids",
+   "groupe": "Équilibre",
+   "quoi": "Passer le poids d'un pied à l'autre sans pas.",
+   "mesure": "Écart latéral du centre de masse atteint, sans soulever le pied d'appui.",
+   "exercices": [
+    "E02",
+    "E03",
+    "E09",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E29",
+    "E34",
+    "E36",
+    "E37",
+    "E39"
+   ],
+   "n": 12,
+   "suivi": null
+  },
+  {
+   "id": "P03",
+   "nom": "Pas de rattrapage",
+   "groupe": "Équilibre",
+   "quoi": "Faire un ou deux pas pour récupérer d'une poussée.",
+   "mesure": "Impulsion maximale encaissée (N·s par kg de robot).",
+   "exercices": [
+    "E03"
+   ],
+   "n": 1,
+   "suivi": {
+    "mesure": "impulsion maximale encaissée, N·s par kg",
+    "points": [
+     {
+      "date": "2026-12-10",
+      "cahier": "R-334",
+      "corps": "N0.1",
+      "politique": "N0.1-PZ-poussees-400",
+      "valeur": 0.175,
+      "graines": "banc 334001-334003, 1 entraînement",
+      "simule": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P04",
+   "nom": "S'accroupir et se relever",
+   "groupe": "Équilibre",
+   "quoi": "Plier genoux et hanches puis remonter.",
+   "mesure": "Hauteur de bassin minimale atteinte sans chute, 30/30.",
+   "exercices": [
+    "E04",
+    "E08",
+    "E15",
+    "E17",
+    "E20",
+    "E21",
+    "E22",
+    "E27",
+    "E30",
+    "E36"
+   ],
+   "n": 10,
+   "suivi": null
+  },
+  {
+   "id": "P05",
+   "nom": "Pencher le tronc",
+   "groupe": "Équilibre",
+   "quoi": "Flexion de hanche vers l'avant en compensant avec le bassin.",
+   "mesure": "Angle de tronc maximal tenu 3 s.",
+   "exercices": [
+    "E05",
+    "E08",
+    "E15",
+    "E21",
+    "E35"
+   ],
+   "n": 5,
+   "suivi": null
+  },
+  {
+   "id": "P06",
+   "nom": "Se relever après une chute",
+   "groupe": "Équilibre",
+   "quoi": "Du dos ou du ventre jusqu'à debout.",
+   "mesure": "Temps jusqu'à debout stable, taux sur 30 départs aléatoires.",
+   "exercices": [
+    "E04",
+    "E26"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P07",
+   "nom": "Pas vers l'avant",
+   "groupe": "Locomotion",
+   "quoi": "Le cycle de marche de base.",
+   "mesure": "Vitesse moyenne vs vitesse demandée, debout sur 30.",
+   "exercices": [
+    "E02",
+    "E03",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E17",
+    "E18",
+    "E22",
+    "E26",
+    "E28"
+   ],
+   "n": 14,
+   "suivi": null
+  },
+  {
+   "id": "P08",
+   "nom": "Pas de côté",
+   "groupe": "Locomotion",
+   "quoi": "Déplacement latéral sans tourner.",
+   "mesure": "Vitesse latérale vs demandée.",
+   "exercices": [
+    "E10",
+    "E23",
+    "E24"
+   ],
+   "n": 3,
+   "suivi": null
+  },
+  {
+   "id": "P09",
+   "nom": "Pivoter sur place",
+   "groupe": "Locomotion",
+   "quoi": "Changer de cap sans avancer.",
+   "mesure": "Erreur de cap après un virage demandé de 90°.",
+   "exercices": [
+    "E06",
+    "E08",
+    "E10",
+    "E15",
+    "E17",
+    "E26",
+    "E35"
+   ],
+   "n": 7,
+   "suivi": null
+  },
+  {
+   "id": "P10",
+   "nom": "S'arrêter net",
+   "groupe": "Locomotion",
+   "quoi": "Passer de la marche à l'arrêt stable.",
+   "mesure": "Distance d'arrêt et oscillation résiduelle.",
+   "exercices": [
+    "E02",
+    "E06",
+    "E07",
+    "E10"
+   ],
+   "n": 4,
+   "suivi": null
+  },
+  {
+   "id": "P11",
+   "nom": "Lever le pied haut",
+   "groupe": "Locomotion",
+   "quoi": "Dégager le pied au-dessus d'un obstacle.",
+   "mesure": "Hauteur de dégagement du pied en % de la longueur de jambe.",
+   "exercices": [
+    "E09",
+    "E10",
+    "E11",
+    "E28",
+    "E29",
+    "E36"
+   ],
+   "n": 6,
+   "suivi": null
+  },
+  {
+   "id": "P12",
+   "nom": "Monter le poids sur une jambe",
+   "groupe": "Locomotion",
+   "quoi": "Pousser le corps sur un appui plus haut.",
+   "mesure": "Hauteur de marche franchie en % de la jambe.",
+   "exercices": [
+    "E09",
+    "E29",
+    "E36"
+   ],
+   "n": 3,
+   "suivi": null
+  },
+  {
+   "id": "P13",
+   "nom": "Courir",
+   "groupe": "Locomotion",
+   "quoi": "Marche avec phase aérienne.",
+   "mesure": "Vitesse et durée de la phase aérienne.",
+   "exercices": [
+    "E28"
+   ],
+   "n": 1,
+   "suivi": null
+  },
+  {
+   "id": "P14",
+   "nom": "Impulsion de saut",
+   "groupe": "Locomotion",
+   "quoi": "Pousser des deux pieds pour décoller.",
+   "mesure": "Hauteur du centre de masse au sommet.",
+   "exercices": [
+    "E27",
+    "E32"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P15",
+   "nom": "Réception de saut",
+   "groupe": "Locomotion",
+   "quoi": "Amortir l'atterrissage et rester debout.",
+   "mesure": "Taux de réceptions debout, pic de couple aux genoux.",
+   "exercices": [
+    "E11",
+    "E27",
+    "E28"
+   ],
+   "n": 3,
+   "suivi": null
+  },
+  {
+   "id": "P16",
+   "nom": "Atteindre un point",
+   "groupe": "Bras et mains",
+   "quoi": "Amener la main à une position dans l'espace.",
+   "mesure": "Erreur finale de la main (cm).",
+   "exercices": [
+    "E05",
+    "E07",
+    "E08",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E25",
+    "E29",
+    "E31",
+    "E32",
+    "E33",
+    "E35",
+    "E37",
+    "E38"
+   ],
+   "n": 15,
+   "suivi": null
+  },
+  {
+   "id": "P17",
+   "nom": "Orienter la main",
+   "groupe": "Bras et mains",
+   "quoi": "Présenter la main dans le bon angle avant la prise.",
+   "mesure": "Erreur d'angle de la main avant contact.",
+   "exercices": [
+    "E08",
+    "E18",
+    "E20",
+    "E35",
+    "E38"
+   ],
+   "n": 5,
+   "suivi": null
+  },
+  {
+   "id": "P18",
+   "nom": "Saisir",
+   "groupe": "Bras et mains",
+   "quoi": "Fermer la prise sur l'objet.",
+   "mesure": "Taux de prises stables 1 s après fermeture.",
+   "exercices": [
+    "E08",
+    "E15",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E25",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E35",
+    "E36"
+   ],
+   "n": 15,
+   "suivi": null
+  },
+  {
+   "id": "P19",
+   "nom": "Soulever",
+   "groupe": "Bras et mains",
+   "quoi": "Décoller l'objet de la surface.",
+   "mesure": "Hauteur levée sans glissement, masse maximale.",
+   "exercices": [
+    "E08",
+    "E15",
+    "E16",
+    "E17",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E30",
+    "E31",
+    "E35",
+    "E36"
+   ],
+   "n": 12,
+   "suivi": null
+  },
+  {
+   "id": "P20",
+   "nom": "Porter en marchant",
+   "groupe": "Bras et mains",
+   "quoi": "Garder la charge pendant la locomotion.",
+   "mesure": "Distance parcourue sans échapper ni tomber.",
+   "exercices": [
+    "E08",
+    "E15",
+    "E17",
+    "E21",
+    "E22",
+    "E30",
+    "E36"
+   ],
+   "n": 7,
+   "suivi": null
+  },
+  {
+   "id": "P21",
+   "nom": "Déposer avec précision",
+   "groupe": "Bras et mains",
+   "quoi": "Poser l'objet sur une cible.",
+   "mesure": "Erreur de position finale de l'objet (cm).",
+   "exercices": [
+    "E08",
+    "E15",
+    "E17",
+    "E19",
+    "E20",
+    "E21",
+    "E30",
+    "E31",
+    "E35"
+   ],
+   "n": 9,
+   "suivi": null
+  },
+  {
+   "id": "P22",
+   "nom": "Relâcher",
+   "groupe": "Bras et mains",
+   "quoi": "Ouvrir la main sans faire tomber ou rebondir l'objet.",
+   "mesure": "Vitesse de l'objet au relâchement.",
+   "exercices": [
+    "E08",
+    "E15",
+    "E17",
+    "E19",
+    "E20",
+    "E30",
+    "E31",
+    "E33",
+    "E35"
+   ],
+   "n": 9,
+   "suivi": null
+  },
+  {
+   "id": "P23",
+   "nom": "Pousser un objet",
+   "groupe": "Bras et mains",
+   "quoi": "Déplacer sans saisir (glisser, rouler).",
+   "mesure": "Erreur de position de l'objet poussé.",
+   "exercices": [
+    "E07",
+    "E35"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P24",
+   "nom": "Tirer une poignée",
+   "groupe": "Bras et mains",
+   "quoi": "Tirer une porte, un tiroir, une brouette.",
+   "mesure": "Angle ou course d'ouverture obtenue.",
+   "exercices": [
+    "E18",
+    "E19",
+    "E22"
+   ],
+   "n": 3,
+   "suivi": null
+  },
+  {
+   "id": "P25",
+   "nom": "Maintenir sous charge",
+   "groupe": "Bras et mains",
+   "quoi": "Tenir une pièce immobile contre une force.",
+   "mesure": "Dérive de la pièce (mm) pendant 20 s.",
+   "exercices": [
+    "E16",
+    "E30",
+    "E38",
+    "E39"
+   ],
+   "n": 4,
+   "suivi": null
+  },
+  {
+   "id": "P26",
+   "nom": "Coordonner deux mains",
+   "groupe": "Bras et mains",
+   "quoi": "Les deux mains agissent sur le même objet.",
+   "mesure": "Écart de hauteur entre les deux mains pendant le port.",
+   "exercices": [
+    "E15",
+    "E16",
+    "E18",
+    "E21",
+    "E22",
+    "E30",
+    "E31",
+    "E36",
+    "E39"
+   ],
+   "n": 9,
+   "suivi": null
+  },
+  {
+   "id": "P27",
+   "nom": "Frapper avec un outil",
+   "groupe": "Bras et mains",
+   "quoi": "Élan et impact contrôlés (raquette, marteau).",
+   "mesure": "Erreur de position et de timing à l'impact.",
+   "exercices": [
+    "E23",
+    "E24"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P28",
+   "nom": "Lancer",
+   "groupe": "Bras et mains",
+   "quoi": "Relâcher un objet avec une vitesse visée.",
+   "mesure": "Distance à la cible.",
+   "exercices": [
+    "E25",
+    "E33"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P29",
+   "nom": "Botter",
+   "groupe": "Jambes outil",
+   "quoi": "Coup de pied en restant debout sur l'autre jambe.",
+   "mesure": "Vitesse de balle et taux de bottés sans chute.",
+   "exercices": [
+    "E12",
+    "E13",
+    "E14",
+    "E26",
+    "E34"
+   ],
+   "n": 5,
+   "suivi": null
+  },
+  {
+   "id": "P30",
+   "nom": "Prédire une trajectoire",
+   "groupe": "Perception",
+   "quoi": "Estimer où et quand arrive une balle ou un objet.",
+   "mesure": "Erreur de position prédite 0,3 s avant l'impact.",
+   "exercices": [
+    "E13",
+    "E23",
+    "E24",
+    "E26",
+    "E33",
+    "E34"
+   ],
+   "n": 6,
+   "suivi": null
+  },
+  {
+   "id": "P31",
+   "nom": "Viser",
+   "groupe": "Perception",
+   "quoi": "Orienter le corps vers une cible avant l'action.",
+   "mesure": "Erreur d'angle vers la cible.",
+   "exercices": [
+    "E12",
+    "E13",
+    "E14",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E34",
+    "E38",
+    "E39"
+   ],
+   "n": 10,
+   "suivi": null
+  },
+  {
+   "id": "P32",
+   "nom": "Classer",
+   "groupe": "Perception",
+   "quoi": "Choisir la destination selon l'objet (bac, tablette).",
+   "mesure": "Taux de bonnes destinations.",
+   "exercices": [
+    "E08",
+    "E17",
+    "E20",
+    "E35"
+   ],
+   "n": 4,
+   "suivi": null
+  },
+  {
+   "id": "P33",
+   "nom": "Se synchroniser avec un partenaire",
+   "groupe": "Perception",
+   "quoi": "Ajuster son timing à un autre robot.",
+   "mesure": "Écart de timing entre les deux robots.",
+   "exercices": [
+    "E24",
+    "E26",
+    "E33",
+    "E34",
+    "E36"
+   ],
+   "n": 5,
+   "suivi": null
+  },
+  {
+   "id": "P34",
+   "nom": "Attraper",
+   "groupe": "Bras et mains",
+   "quoi": "Refermer la main sur un objet en vol au bon moment.",
+   "mesure": "Taux d'attrapés sur balles lancées à vitesse aléatoire.",
+   "exercices": [
+    "E33"
+   ],
+   "n": 1,
+   "suivi": null
+  },
+  {
+   "id": "P35",
+   "nom": "Amortir un ballon",
+   "groupe": "Jambes outil",
+   "quoi": "Recevoir une passe au pied et garder le ballon près de soi.",
+   "mesure": "Distance du ballon au pied 1 s après la réception.",
+   "exercices": [
+    "E34"
+   ],
+   "n": 1,
+   "suivi": null
+  },
+  {
+   "id": "P36",
+   "nom": "Prendre un outil en main",
+   "groupe": "Outils",
+   "quoi": "Saisir un outil par sa poignée, dans le bon sens, prêt à l'emploi.",
+   "mesure": "Erreur d'angle de l'outil dans la main après la prise.",
+   "exercices": [
+    "E37",
+    "E38",
+    "E39"
+   ],
+   "n": 3,
+   "suivi": null
+  },
+  {
+   "id": "P37",
+   "nom": "Suivre un trajet en contact",
+   "groupe": "Outils",
+   "quoi": "Garder l'outil sur une surface en suivant un trajet (rouleau, scie).",
+   "mesure": "Écart au trajet et perte de contact (% du temps).",
+   "exercices": [
+    "E37",
+    "E39"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P38",
+   "nom": "Pousser dans l'axe",
+   "groupe": "Outils",
+   "quoi": "Appliquer une force contrôlée dans l'axe de l'outil (visser, percer).",
+   "mesure": "Écart d'angle avec l'axe et force tenue.",
+   "exercices": [
+    "E38",
+    "E39"
+   ],
+   "n": 2,
+   "suivi": null
+  },
+  {
+   "id": "P39",
+   "nom": "Va-et-vient régulier",
+   "groupe": "Outils",
+   "quoi": "Mouvement alterné à cadence et amplitude stables (scier, peindre).",
+   "mesure": "Variation de cadence et d'amplitude entre les cycles.",
+   "exercices": [
+    "E37",
+    "E39"
+   ],
+   "n": 2,
+   "suivi": null
+  }
+ ]
+}

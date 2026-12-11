@@ -1,0 +1,755 @@
+---
+/**
+ * « Benchmarks » (11.12.2026, la recommandation 4 de RECOMMANDATIONS-SITE-2026-12-11.md : « publier page-benchmarks.md avec le tableau Navitek
+ * à venir rempli au fur et à mesure, et l'étiquette simulé sur chaque chiffre »). Le texte vient du brouillon BENCHMARKS-BROUILLON-DUET.md,
+ * corrigé là où sa source le contredit (HITTER : 106 coups dans un échange, pas 106 échanges ; le code n'est pas encore public). Aucun chiffre
+ * n'est écrit ici : tout est lu dans src/data/benchmarks.json, que écrit navitek-recherche/exporter_exercices_web.py (dépôt dyad) à partir de
+ * BENCHMARKS-donnees.json, où chaque chiffre a sa source et ses preuves (retrouvées mot pour mot dans le cahier ou la lecture, sinon l'export
+ * s'arrête). Nos lignes : « a_venir », « verification » (des courses finies, aucun chiffre avant le verdict), « verdict » (les chiffres du
+ * verdict écrit au cahier), « progression » (lus dans le suivi de l'exercice). La lecture à voix haute : public/benchmarks-lecture.mp3.
+ */
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+import bancs from '../data/benchmarks.json';
+import page from '../data/exercices/page.json';
+
+const B = bancs.fr;
+const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
+const EN_LIGNE = new Set<string>(page.cahiers_en_ligne);
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const dateLongue = (iso: string) => {
+	const [a, m, j] = iso.split('-').map(Number);
+	return `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}`;
+};
+const fr = (s: string) =>
+	(s || '')
+		.replace(/ ([:;?!»])/g, ' $1')
+		.replace(/« /g, '« ')
+		.replace(/([A-Za-zÀ-ÿ0-9])'(?=[A-Za-zÀ-ÿ])/g, '$1’')
+		.replace(/(\d) (?=(?:cm\/s|cm|mm|m|kg|g|N·s\/kg|%|min|s|h|M|heures|minutes)(?![A-Za-zÀ-ÿ]))/g, '$1 ');
+const cahier = (c: string) => (!c ? '' : EN_LIGNE.has(c) ? `<a href="${RECHERCHE}${c}">${c}</a>` : `${c} (pas encore en ligne)`);
+const source = (s: string) => {
+	if (!s.startsWith('R-')) return 'relu le 11 décembre 2026';
+	const c = s.split(' ')[0];
+	return EN_LIGNE.has(c) ? cahier(c) + s.slice(c.length) : `${s} (pas encore en ligne)`;
+};
+const FIAB: Record<string, string> = { L: 'lu dans le code ou le fichier de résultats', E: 'lu dans l’article', V: 'relu mot pour mot dans la source' };
+const ETAT: Record<string, { mot: string; cls: string }> = {
+	a_venir: { mot: 'à venir', cls: 'attente' },
+	en_cours: { mot: 'en cours', cls: 'attente' },
+	verification: { mot: 'en cours de vérification', cls: 'attente' },
+	verdict: { mot: 'verdict écrit', cls: 'part' },
+};
+const STATUT: Record<string, { mot: string; cls: string }> = {
+	pas_commence: { mot: 'à venir', cls: 'attente' },
+	en_cours: { mot: 'en cours', cls: 'part' },
+	reussi: { mot: 'fait', cls: 'ok' },
+};
+const etatDe = (l: any) => (l.etat === 'progression' ? STATUT[l.statut] : ETAT[l.etat]);
+const etiquette = (c: any) => (c.simule === true ? 'simulé' : c.simule === false && /robot/i.test(c.quoi + c.valeur) ? 'robot réel' : 'règle');
+const catalogue = B.publics.filter((p: any) => p.section === 'catalogue');
+const sport = B.publics.filter((p: any) => p.section === 'sport');
+const essayer = B.navitek.filter((l: any) => l.essayer && Object.keys(l.essayer).length);
+const STATUT_EX: Record<string, string> = { pas_commence: 'pas commencé', en_cours: 'en cours', reussi: 'fait' };
+const maj = [B.lu_le, page.maj].sort().at(-1)!;
+---
+
+<Base
+	title="Benchmarks — Navitek Robolabs"
+	description="Les bancs publics de la robotique humanoïde (HumanoidBench, MuJoCo Playground, RoboCup…), leurs chiffres publiés et leurs sources ; nos propres épreuves, les Benchmarks Navitek ; nos mesures, simulées, et comment les refaire chez vous."
+	current="benchmarks"
+	maj={maj}
+>
+	<header class="p-tete">
+		<p class="p-sur">Benchmarks · les bancs publics et les nôtres</p>
+		<h1 class="p-titre">Benchmarks humanoïdes, pour tout le monde</h1>
+		<p class="p-chapeau">
+			Un benchmark, c’est un exercice avec une règle de mesure que tout le monde applique de la même façon. C’est ce qui permet de dire qu’un
+			robot fait mieux qu’un autre, au lieu de le croire sur une vidéo. Cette page rassemble les épreuves reconnues, ce qu’elles mesurent et
+			leurs chiffres publiés, et y met nos propres mesures, simulées, à côté.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">{page.voix_minutes?.benchmarks ? `environ ${page.voix_minutes.benchmarks} min` : ''}</span>
+		<audio id="lh-audio" src="/benchmarks-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<nav class="bm-sommaire" aria-label="Sur cette page">
+		<a href="#catalogue">Les bancs publics</a>
+		<a href="#sport">Le sport</a>
+		<a href="#navitek">Les Benchmarks Navitek</a>
+		<a href="#nos-mesures">Nos mesures</a>
+		<a href="#essayer">Essayer chez vous</a>
+	</nav>
+
+	<section class="p-section">
+		<p class="p-code">Pourquoi maintenant</p>
+		<h2>Pourquoi c’est accessible maintenant</h2>
+		<ul class="bm-liste">
+			<li>Le simulateur MuJoCo est gratuit et ouvert.</li>
+			<li>Une carte graphique grand public suffit pour entraîner des milliers de robots en parallèle&nbsp;: chez nous, une carte de bureau (RTX&nbsp;3060&nbsp;Ti) fait rouler des dizaines de milliers de robots simulés à la fois.</li>
+			<li>Les règlements des compétitions et le code des bancs sont publics.</li>
+		</ul>
+		<p class="p-note">
+			Il n’existe aucun classement officiel de la locomotion humanoïde apprise&nbsp;: les bancs publient des tâches et des courbes, pas un tableau
+			d’honneur. Le seul banc public qui donne à la fois un seuil de réussite chiffré, des résultats téléchargeables et des temps publiés est
+			HumanoidBench (notre lecture des bancs&nbsp;: <span set:html={cahier('R-327')} />).
+		</p>
+	</section>
+
+	<section class="p-section" id="catalogue">
+		<p class="p-code">Le catalogue</p>
+		<h2>Les bancs publics, et leurs chiffres publiés</h2>
+		<p>
+			Chaque chiffre porte son étiquette&nbsp;: <span class="bm-tag simule">simulé</span> pour un résultat de simulation,
+			<span class="bm-tag reel">robot réel</span> pour un résultat sur un vrai robot, <span class="bm-tag regle">règle</span> pour un seuil
+			ou une taille fixés par le banc. Et sa source&nbsp;: le cahier qui l’a lu, et comment il l’a lu.
+		</p>
+		<div class="bm-bancs">
+			{
+				catalogue.map((b: any) => (
+					<article class="bm-banc" id={b.cle}>
+						<header>
+							<h3>{b.nom}</h3>
+							<p class="bm-qui">
+								{b.organise} · {fr(b.type)}
+							</p>
+						</header>
+						<p>{fr(b.mesure)}</p>
+						<p class="bm-maison">
+							<strong>Faisable chez soi&nbsp;:</strong> {fr(b.maison)}
+						</p>
+						{b.chiffres.length > 0 && (
+							<ul class="bm-chiffres">
+								{b.chiffres.map((c: any) => (
+									<li>
+										<span class="bm-quoi">{fr(c.quoi)}</span>
+										<span class="bm-val">
+											{fr(c.valeur)} <span class={`bm-tag ${etiquette(c) === 'simulé' ? 'simule' : etiquette(c) === 'robot réel' ? 'reel' : 'regle'}`}>{etiquette(c)}</span>
+										</span>
+										<span class="bm-src">
+											<span set:html={source(c.source)} /> · {FIAB[c.fiabilite]}
+										</span>
+									</li>
+								))}
+							</ul>
+						)}
+						<p class="bm-liens">
+							<a href={b.url} rel="noopener">La source</a>
+							{b.code && (
+								<>
+									{' · '}
+									<a href={b.code} rel="noopener">
+										Le code
+									</a>
+								</>
+							)}
+						</p>
+					</article>
+				))
+			}
+		</div>
+		<p class="p-note">
+			<strong>La taille des robots.</strong> En RoboCup, la catégorie enfant accepte les robots de 40 à 100&nbsp;cm debout, la catégorie adulte de
+			100 à 200&nbsp;cm. Notre N0.1 est sous le minimum, notre G80 entre en taille enfant&nbsp;; un robot plus petit peut quand même faire les
+			épreuves en simulation, les distances mises à l’échelle.
+		</p>
+	</section>
+
+	<section class="p-section" id="sport">
+		<p class="p-code">Le sport</p>
+		<h2>Le sport, la meilleure vidéo</h2>
+		<p>
+			Le sport est le benchmark que tout le monde comprend sans explication&nbsp;: penalty, ping-pong, saut, chaque épreuve se mesure et se
+			filme.
+		</p>
+		{
+			sport.map((b: any) => (
+				<article class="bm-banc bm-seul" id={b.cle}>
+					<header>
+						<h3>{b.nom}</h3>
+						<p class="bm-qui">
+							{b.organise} · {fr(b.type)}
+						</p>
+					</header>
+					<p>{fr(b.mesure)}</p>
+					<ul class="bm-chiffres">
+						{b.chiffres.map((c: any) => (
+							<li>
+								<span class="bm-quoi">{fr(c.quoi)}</span>
+								<span class="bm-val">
+									{fr(c.valeur)} <span class={`bm-tag ${etiquette(c) === 'simulé' ? 'simule' : etiquette(c) === 'robot réel' ? 'reel' : 'regle'}`}>{etiquette(c)}</span>
+								</span>
+								<span class="bm-src">{FIAB[c.fiabilite]}, le 11 décembre 2026</span>
+							</li>
+						))}
+					</ul>
+					<p class="bm-maison">{fr(b.maison)}</p>
+					<p class="bm-liens">
+						<a href={b.url} rel="noopener">
+							La source
+						</a>
+					</p>
+				</article>
+			))
+		}
+	</section>
+
+	<section class="p-section" id="navitek">
+		<p class="p-code">Les Benchmarks Navitek</p>
+		<h2>Le chantier, que personne ne mesure</h2>
+		<p>
+			Les compétitions mesurent surtout le soccer et la maison. Nous publions donc nos propres épreuves, avec leur critère de réussite écrit
+			avant tout entraînement, pour que n’importe qui puisse les tenter avec son robot. Chacune se décompose en micro-mouvements suivis
+			séparément&nbsp;: on voit lequel bloque (la page <a href="/exercices/">Exercices</a>).
+		</p>
+		<div class="ex-tab bm-tab">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Épreuve</th>
+						<th scope="col">Critère de réussite</th>
+						<th scope="col">Difficulté</th>
+						<th scope="col">Statut</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						B.benchmarks_navitek.map((x: any) => (
+							<tr>
+								<th scope="row">
+									<a href={`/exercices/#${x.id}`}>
+										<span class="bm-id">{x.id}</span> {fr(x.nom)}
+									</a>
+								</th>
+								<td data-label="Critère de réussite">{fr(x.critere)}</td>
+								<td data-label="Difficulté">
+									{x.difficulte}, vague {x.vague}
+								</td>
+								<td data-label="Statut">
+									<span class={`puce ${STATUT[x.statut].cls === 'attente' ? 'attente' : STATUT[x.statut].cls}`}>{STATUT_EX[x.statut]}</span>
+								</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">La méthode</p>
+		<h2>Nos règles pour mesurer honnêtement</h2>
+		<ol class="bm-regles">
+			<li><strong>Plusieurs graines.</strong> Chaque résultat vient d’au moins trois entraînements lancés avec des graines différentes, jamais du meilleur seul.</li>
+			<li><strong>L’étiquette «&nbsp;simulé&nbsp;».</strong> Tant qu’aucun robot réel n’a fait l’exercice, le résultat est marqué simulé.</li>
+			<li><strong>Le protocole publié avant.</strong> Le critère de réussite est écrit avant l’entraînement, pas après.</li>
+			<li><strong>Un film par résultat.</strong> Rejoué dans le simulateur, dès qu’il existe&nbsp;; un point sans film reste affiché, son bouton grisé.</li>
+		</ol>
+	</section>
+
+	<section class="p-section" id="nos-mesures">
+		<p class="p-code">Nos mesures</p>
+		<h2>Le tableau Navitek</h2>
+		<p>
+			Une ligne par mesure, remplie à mesure que les verdicts s’écrivent dans nos cahiers. Tant qu’un verdict n’est pas écrit, la ligne ne
+			montre aucun chiffre. Tout est simulé.
+		</p>
+		<div class="bm-lignes">
+			{
+				B.navitek.map((l: any) => (
+					<article class="bm-ligne" id={`mesure-${l.cle}`}>
+						<header>
+							<h3>
+								{l.exercice_id ? (
+									<a href={`/exercices/#${l.exercice_id}`}>
+										<span class="bm-id">{l.exercice_id}</span> {fr(l.exercice)}
+									</a>
+								) : (
+									fr(l.exercice)
+								)}
+							</h3>
+							<span class={`puce ${etatDe(l).cls}`}>{etatDe(l).mot}</span>
+						</header>
+						<p class="bm-qui">
+							{fr(l.banc)} · {fr(l.corps)}
+							{l.cahier && (
+								<>
+									{' · '}
+									<span set:html={cahier(l.cahier)} />
+								</>
+							)}
+						</p>
+						{l.chiffres.length > 0 && (
+							<ul class="bm-chiffres">
+								{l.chiffres.map((c: any) => (
+									<li>
+										<span class="bm-quoi">{fr(c.quoi)}</span>
+										<span class="bm-val">
+											{fr(c.valeur)} <span class="bm-tag simule">simulé</span>
+										</span>
+									</li>
+								))}
+							</ul>
+						)}
+						<p class="bm-note">{fr(l.note)}</p>
+						{l.planches.length > 0 && (
+							<div class="bm-planches">
+								{l.planches.map((pl: any) => (
+									<figure>
+										<a href={pl.url}>
+											<img src={pl.url} alt={pl.legende} width="1920" height="868" loading="lazy" decoding="async" />
+										</a>
+										<figcaption>{fr(pl.legende)}</figcaption>
+									</figure>
+								))}
+							</div>
+						)}
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section" id="essayer">
+		<p class="p-code">Essayer chez vous</p>
+		<h2>Battre nos chiffres avec votre robot simulé</h2>
+		<ol class="bm-regles">
+			<li>Installez MuJoCo (gratuit, ouvert).</li>
+			<li>Choisissez une épreuve et lisez son critère de réussite, écrit avant toute mesure.</li>
+			<li>Entraînez, puis mesurez sur au moins trois graines&nbsp;; filmez la politique.</li>
+			<li>Envoyez-nous le résultat avec le protocole et le film&nbsp;: la page <a href="/participer/">Participer</a> dit comment.</li>
+		</ol>
+		<div class="bm-essais">
+			{
+				essayer.map((l: any) => (
+					<article class="bm-essai">
+						<h3>{fr(l.exercice)}</h3>
+						<dl>
+							<div>
+								<dt>Le banc</dt>
+								<dd>{fr(l.essayer.banc)}</dd>
+							</div>
+							<div>
+								<dt>Le critère</dt>
+								<dd>{fr(l.essayer.critere)}</dd>
+							</div>
+							<div>
+								<dt>Le fichier de scène</dt>
+								<dd>
+									{fr(l.essayer.scene)}
+									{l.essayer.scene_url && (
+										<>
+											{' '}
+											<a href={l.essayer.scene_url} rel="noopener">
+												Le dépôt
+											</a>
+										</>
+									)}
+								</dd>
+							</div>
+							<div>
+								<dt>Ce qui manque</dt>
+								<dd>{fr(l.essayer.manque)}</dd>
+							</div>
+						</dl>
+					</article>
+				))
+			}
+			<article class="bm-essai">
+				<h3>Les {B.benchmarks_navitek.length} Benchmarks Navitek</h3>
+				<dl>
+					<div>
+						<dt>Le banc et le critère</dt>
+						<dd>Le tableau <a href="#navitek">plus haut</a>&nbsp;; ce qu’il faut ajouter au simulateur, exercice par exercice, sur la page <a href="/exercices/">Exercices</a>.</dd>
+					</div>
+					<div>
+						<dt>Le fichier de scène</dt>
+						<dd>Pas encore public.</dd>
+					</div>
+					<div>
+						<dt>Ce qui manque</dt>
+						<dd>
+							Aucune de ces épreuves n’a encore sa scène dans le dépôt public du site (le lien «&nbsp;Source de ce site&nbsp;», en bas de page)&nbsp;:
+							c’est à construire, et une contribution y est la bienvenue.
+						</dd>
+					</div>
+				</dl>
+			</article>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">Les sources</p>
+		<h2>Les sources</h2>
+		<ul class="bm-sources">
+			{
+				B.sources.map((s: any) => (
+					<li>
+						<a href={s.url} rel="noopener">
+							{s.titre}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<p class="p-note">
+			Lues le 10 décembre 2026 (<span set:html={cahier('R-327')} />) et relues le {dateLongue(B.lu_le)} pour HITTER, HumanoidBench et le règlement
+			RoboCup. Cette page n’est pas écrite à la main&nbsp;: ses chiffres sont lus, à chaque export, dans un fichier où chacun a sa source.
+		</p>
+		<div class="p-boutons">
+			<a href="/exercices/" class="p-bouton">Les exercices</a>
+			<a href="/participer/" class="p-bouton second">Participer</a>
+			<a href="/journal/" class="p-bouton second">Le journal</a>
+		</div>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Reprendre la lecture';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.bm-sommaire {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.1rem;
+		font-family: var(--mono);
+		font-size: 0.76rem;
+		margin: 0.4rem 0 0;
+	}
+	.bm-sommaire a,
+	.p-section a,
+	.p-section :global(a) {
+		color: var(--c-accent);
+		text-decoration: none;
+		border-bottom: 1px dotted currentColor;
+	}
+	.p-section .p-bouton {
+		border-bottom: 0;
+	}
+	.p-section[id],
+	.bm-banc,
+	.bm-ligne {
+		scroll-margin-top: 5rem;
+	}
+	.bm-liste,
+	.bm-regles {
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.45rem;
+		margin: 0 0 1.1rem;
+	}
+	.bm-tag {
+		font-family: var(--mono);
+		font-size: 0.66rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		border-radius: 4px;
+		padding: 0.02rem 0.32rem;
+		white-space: nowrap;
+		vertical-align: 0.1em;
+	}
+	.bm-tag.simule {
+		color: var(--c-accent);
+		border: 1px dashed var(--c-card-border);
+	}
+	.bm-tag.reel {
+		color: #3f7a4f;
+		border: 1px solid rgba(63, 122, 79, 0.35);
+	}
+	.bm-tag.regle {
+		color: var(--c-muted);
+		border: 1px solid var(--c-rule);
+	}
+	.bm-bancs,
+	.bm-lignes,
+	.bm-essais {
+		display: grid;
+		gap: 0.8rem;
+	}
+	.bm-banc,
+	.bm-ligne,
+	.bm-essai {
+		border: 1px solid var(--c-card-border);
+		background: var(--c-card);
+		border-radius: 14px;
+		padding: 1rem 1.1rem 0.9rem;
+		min-width: 0;
+	}
+	.bm-banc h3,
+	.bm-ligne h3,
+	.bm-essai h3 {
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.18rem;
+		line-height: 1.25;
+		margin: 0;
+	}
+	.bm-ligne header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.3rem 0.8rem;
+	}
+	.bm-qui {
+		font-size: 0.84rem;
+		color: var(--c-muted);
+		margin: 0.25rem 0 0.6rem;
+	}
+	.bm-banc > p,
+	.bm-ligne > p {
+		margin: 0 0 0.6rem;
+		font-size: 0.94rem;
+	}
+	.bm-maison {
+		font-size: 0.9rem !important;
+	}
+	.bm-chiffres {
+		list-style: none;
+		padding: 0;
+		margin: 0.3rem 0 0.7rem;
+		display: grid;
+		gap: 0.5rem;
+	}
+	.bm-chiffres li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		gap: 0.1rem 1rem;
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--c-rule);
+		font-size: 0.9rem;
+	}
+	.bm-val {
+		font-weight: 600;
+	}
+	.bm-src {
+		grid-column: 1 / -1;
+		font-size: 0.78rem;
+		color: var(--c-muted);
+	}
+	.bm-note {
+		font-size: 0.88rem !important;
+		color: var(--c-muted);
+	}
+	.bm-planches {
+		display: grid;
+		gap: 1rem;
+		margin: 0.4rem 0 0.4rem;
+	}
+	.bm-planches figure {
+		margin: 0;
+	}
+	.bm-planches img {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 10px;
+		border: 1px solid var(--c-rule);
+	}
+	.bm-planches a {
+		border-bottom: 0 !important;
+	}
+	.bm-planches figcaption {
+		font-size: 0.84rem;
+		color: var(--c-muted);
+		margin-top: 0.45rem;
+		line-height: 1.5;
+	}
+	.bm-liens {
+		font-family: var(--mono);
+		font-size: 0.76rem;
+		margin: 0 !important;
+	}
+	.bm-id {
+		font-family: var(--mono);
+		font-size: 0.78em;
+		color: var(--c-accent);
+	}
+	.bm-essai dl {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+		gap: 0.6rem 1.2rem;
+		margin: 0.7rem 0 0;
+	}
+	.bm-essai dt {
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.bm-essai dd {
+		margin: 0.1rem 0 0;
+		font-size: 0.92rem;
+		overflow-wrap: anywhere;
+	}
+	.bm-sources {
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.3rem;
+	}
+	/* le tableau des Benchmarks Navitek (les mêmes fiches que la page Exercices sous 960 px) */
+	.ex-tab {
+		position: relative;
+		overflow-x: auto;
+		margin: 0 0 1.2rem;
+	}
+	.ex-tab table {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: 0.88rem;
+		line-height: 1.5;
+	}
+	.ex-tab th,
+	.ex-tab td {
+		text-align: left;
+		vertical-align: top;
+		padding: 0.6rem 0.65rem;
+		border-bottom: 1px solid var(--c-rule);
+		overflow-wrap: anywhere;
+	}
+	.ex-tab thead th {
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		font-weight: 400;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.ex-tab tbody th {
+		font-weight: 600;
+	}
+	@media (min-width: 960px) {
+		.bm-tab table {
+			table-layout: fixed;
+		}
+		.bm-tab thead th:nth-child(1) {
+			width: 30%;
+		}
+		.bm-tab thead th:nth-child(2) {
+			width: 46%;
+		}
+		.bm-tab thead th:nth-child(3) {
+			width: 12%;
+		}
+		.bm-tab thead th:nth-child(4) {
+			width: 12%;
+		}
+	}
+	@media (max-width: 959px) {
+		.ex-tab table,
+		.ex-tab tbody,
+		.ex-tab tr,
+		.ex-tab th,
+		.ex-tab td {
+			display: block;
+		}
+		.ex-tab thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+		}
+		.ex-tab tr {
+			border: 1px solid var(--c-card-border);
+			background: var(--c-card);
+			border-radius: 12px;
+			padding: 0.75rem 0.9rem 0.8rem;
+			margin: 0 0 0.7rem;
+		}
+		.ex-tab th,
+		.ex-tab td {
+			border: 0;
+			padding: 0.35rem 0 0;
+		}
+		.ex-tab tbody th {
+			font-family: var(--serif);
+			font-size: 1.05rem;
+			padding: 0;
+		}
+		.ex-tab td::before {
+			content: attr(data-label);
+			display: block;
+			font-family: var(--mono);
+			font-size: 0.7rem;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--c-muted);
+		}
+	}
+	@media (max-width: 560px) {
+		.bm-chiffres li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
