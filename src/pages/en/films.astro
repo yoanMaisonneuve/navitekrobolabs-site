@@ -1,22 +1,42 @@
 ---
 /**
- * N0.1's films, in English (29.11.2026): the same films as src/pages/films.astro. All rendered in the studio (navitek-sim/studio_n01.py)
- * from the positions recorded in simulation; the median robot of thirty starts, never the single best one. The files: those of the
- * thesis (/these/film/), the lean and the goal reached (/films/); the headline film is the 65.1 cm/s record, the record of November 25
- * kept in the list.
+ * The films, in English (29.11.2026): the same films as src/pages/films.astro. All simulated. N0.1 rendered in the studio
+ * (navitek-sim/studio_n01.py) from the positions recorded in simulation; the median robot of thirty starts, never the single best one.
+ * The files: those of the thesis (/these/film/), the lean and the goal reached (/films/).
+ * 11.12.2026 (the site recommendations, section B, "Films"): sorted by robot, then by exercise; N0.8 and N0.8a added (their records
+ * replayed in 3D, the same as the home page: derniers-records.json, public/n01/essai-dernier-*.bin); the arm (public/bras/, the captions
+ * taken from the arm page, with their notebook) and the hand (public/mains/, the captions read from mains.json; the opposition,
+ * /films/grand-robot/); the former records dated as such (34.2 and 33.3 of November 25); N0.1's record named correctly (65.35, R-267;
+ * the studio film shows 65.1 with all 30 standing); the date at the top says how far the films go.
  */
 import Base from '../../layouts/Base.astro';
+import Replay3D from '../../components/Replay3D.astro';
 import '../../styles/pages.css';
+import derniers from '../../data/derniers-records.json';
+import mains from '../../data/mains.json';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (iso: string) => {
+	const [, m, j] = iso.split('-').map(Number);
+	return `${MONTHS[m - 1]} ${j}`;
+};
+// N0.8, N0.8a, N0.1: each version's record, replayed in 3D (as on the home page), read from derniers-records.json; the fastest first
+const runs = [...derniers.records].sort((x, y) => y.vitesse - x.vitesse).map((d) => ({
+	nom: d.essai,
+	titre: `${d.robot}'s record · ${day(d.date)}`,
+	detail: `${d.vitesse.toFixed(2)} cm/s · ${d.debout} robots out of 30 standing · ${d.cahier}`,
+}));
+const n01 = derniers.records.find((d) => d.robot === 'N0.1')!;
 
 const vedette = {
 	src: '/these/film/n01-record-65cms.mp4',
 	affiche: '/these/film/n01-record-65cms.jpg',
-	titre: 'The record: 65.1 cm/s, all 30 standing',
+	titre: '65.1 cm/s, all 30 robots standing',
 	texte:
-		'65.1 cm/s for 80 commanded, and all thirty robots stay standing. The lineage of the 56.3 record, resumed a sixth time, on a fresh seed: on average this resumption no longer gained, but this seed holds the record. Still four steps per second, no flight phase, 21 W.',
+		'65.1 cm/s for 80 commanded, and all thirty robots stay standing: N0.1’s fastest with all its robots standing. The lineage of the 56.3 record, resumed a sixth time, on a fresh seed: on average this resumption no longer gained, but this seed gets through. Still four steps per second, no flight phase, 21 W.',
 	ref: 'R-263 · R263-T-MK2J3-150261 · November 29',
 };
-const films = [
+const tous = [
 	{
 		src: '/these/film/n01-record-64cms.mp4',
 		affiche: '/these/film/n01-record-64cms.jpg',
@@ -48,15 +68,15 @@ const films = [
 	{
 		src: '/these/film/n01-record-34cms.mp4',
 		affiche: '/these/film/n01-record-34cms.jpg',
-		titre: 'The November 25 record: 34.2 cm/s',
-		texte: '34.2 cm/s for 27 commanded, 26 robots standing out of 30: the ceiling of the time, before the four ideas that broke it.',
+		titre: 'A former record, November 25: 34.2 cm/s',
+		texte: '34.2 cm/s for 27 commanded, 26 robots standing out of 30: the record and the ceiling of the time, beaten on November 28 by the four ideas of the plateau.',
 		ref: 'R-217 § 62 · L76-chasse-150150',
 	},
 	{
 		src: '/films/n01-penche-33cms.mp4',
 		affiche: '/films/n01-penche-33cms.jpg',
-		titre: 'Leaning like a plane',
-		texte: 'Yoan’s idea: run with the torso tilted forward, like a plane taking off. 33.3 cm/s for 28 commanded, 26 standing out of 30, a stride of nearly 14 cm.',
+		titre: 'Leaning like a plane (a former record, November 25)',
+		texte: 'The founder’s idea: run with the torso tilted forward, like a plane taking off. 33.3 cm/s for 28 commanded, 26 standing out of 30, a stride of nearly 14 cm.',
 		ref: 'R-217 § 61 · L73-avion-150109',
 	},
 	{
@@ -95,25 +115,53 @@ const films = [
 		ref: 'R-217 § 37 · L42d · a failure, shown too',
 	},
 ];
+
+
+// Sorted by exercise (11.12): running fast, walking, and one failure
+const parSrc = (x: string) => tous.find((f) => f.src.includes(x))!;
+const courir = ['record-64cms', 'record-63cms', 'record-62cms', 'objectif-60cms', 'record-34cms', 'penche-33cms'].map(parSrc);
+const marcher = ['pivot-5cms', 'l18-suite-400', 'l20c-elan', 'l42d-28cms'].map(parSrc);
+const echec = ['piege-35cms'].map(parSrc);
+
+// The B0 arm: one film per exercise, the caption taken from the arm page (src/pages/en/bras.astro, on 11.12), with its notebook
+const bras = [
+	{ ex: 'Reaching a point', src: 'atteindre-meilleur', titre: 'the best of the 30 trials', texte: 'The repeat with another seed, trial 24: the gripper ends 0.05 cm from the target; the worst trial: 0.32 cm. Two seconds of simulation.', ref: 'R-282 · December 2' },
+	{ ex: 'Following a target', src: 'suivre-meilleur', titre: 'the best of the 30 trials', texte: 'The target travels a figure eight; from 1.5 to 5 seconds, the gripper’s average gap is 0.15 cm. In the worst of the 30 trials, on a circle: 0.35 cm.', ref: 'R-285 · December 2' },
+	{ ex: 'Holding against a push', src: 'tenir-plus-grand-ecart', titre: 'the learned arm, under the push that moves it most', texte: 'Trial 26, the one of the 30 where the gripper is pushed farthest: a 47.1-newton push on the jaw, for 0.16 s, moves it up to 47.7 cm from its pose. It is back within 1 cm 0.78 s after the push ends, and ends 0.18 cm away.', ref: 'R-287 · R-300 · December 3' },
+	{ ex: 'Tracing', src: 'tracer-carre', titre: 'a 10 cm square', texte: 'A demonstration from the bench, not the worst trial: the 10 cm square, traced in 6 seconds, at a 0.33 cm average gap.', ref: 'R-288 · December 2' },
+	{ ex: 'Picking up a cube', src: 'prendre-decale-meilleur', titre: 'the best of the 30 trials, reference offset by 1.5 cm', texte: 'The same seed, trial 5: the motion is drawn for a cube seen 1.5 cm from where it really is; the arm, which sees the real cube, corrects, and lifts it 11.1 cm at the lowest point of the last 3 seconds.', ref: 'R-308 · December 5' },
+	{ ex: 'Sorting by colour', src: 'trier-choix-meilleur', titre: 'the best of the 30 trials, the bin chosen by the arm', texte: 'On December 6 (R-311), the best seed, trial 12: the arm itself chooses the red bin for the red cube, and places it there 0.06 cm from its centre, released, at rest.', ref: 'R-310 · R-311 · December 6' },
+];
+// The LEAP hand: the captions read from mains.json (the hands page)
+const leap = mains.versions.find((v) => v.nom === 'LEAP Hand')!;
+const marche = mains.marche;
+const minus = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 ---
 
 <Base
 	title="The films — Navitek Robolabs"
-	description="The 80 cm robot picking up, carrying and placing a cube, in simulation; and the best runs of N0.1, the humanoid you can print, rendered in the studio from the simulation: the 65.1 cm/s record with all 30 standing, the arms unlocked, the goal reached with all 30 standing, the lean, the straight leg, and one failure."
+	description="Our robots in motion, all simulated, sorted by robot and by exercise: the 80 cm robot picking up, carrying and placing a cube; N0.1 and N0.8 running, their records replayed in 3D and N0.1's best runs in the studio; the B0 arm, one exercise at a time; the LEAP hand opening, touching each finger with its thumb and walking on its fingers."
 	current="films"
 	langue="en"
 	image="/these/film/n01-record-65cms.jpg"
 >
 	<header class="p-tete">
-		<p class="p-sur">The films</p>
+		<p class="p-sur">The films · up to December 10, 2026 · page reread on December 11, 2026</p>
 		<h1 class="p-titre">Our robots in motion</h1>
 		<p class="p-chapeau">
-			All simulated, rendered in the studio from the recorded positions. For N0.1, the small printed robot (MuJoCo, with the SG90’s real torques), each film shows the
-			median robot of thirty starts, never the single best one; and one failure, because failures are what we learn from most. For the large robot, each caption says how the trial was chosen.
+			All simulated: none of these robots has been printed or built yet. Sorted by robot, then by exercise. For N0.1, the small printed
+			robot (MuJoCo, with the SG90’s real torques), each film shows the median robot of thirty starts, never the single best one; and one
+			failure, because failures are what we learn from most. For the others, each caption says how the trial was chosen.
 		</p>
+		<nav class="f-sommaire" aria-label="The robots">
+			<a href="#grand">The large robot</a>
+			<a href="#course">N0.1 and N0.8</a>
+			<a href="#bras">The arm</a>
+			<a href="#main">The hand</a>
+		</nav>
 	</header>
 
-	<section class="p-section p-large grand">
+	<section class="p-section p-large grand" id="grand">
 		<p class="p-code">The 80 cm robot · simulated</p>
 		<h2>Pick up a cube, carry it, put it on a table</h2>
 		<p>
@@ -125,7 +173,7 @@ const films = [
 		<figure class="p-film">
 			<video src="/films/grand-robot/R-323-tache-entiere.mp4" poster="/films/grand-robot/R-323-tache-entiere.jpg" controls muted playsinline preload="none" aria-label="The large robot picks up a cube, carries it and puts it on a table, simulation"></video>
 			<figcaption>
-				<b>The whole task, in one piece</b>
+				<b>Pick up, carry, place: the whole task, in one piece</b>
 				<span>Each step starts from the exact state the previous one left. In this trial it stops less than a millimetre from the mark and places the cube 3&nbsp;mm from its target. A representative success chosen by hand, not drawn at random. Picking up, standing up and stopping at real speed; the walk sped up 2.5 times, the standing wait 6 times, the placing 1.5 times; the table did not exist in the simulation of the pick-up and the walk, it is added to the film. (Captions in the film are in French.)</span>
 				<span class="p-ref">R-322 · R-323 · December 10</span>
 			</figcaption>
@@ -134,7 +182,7 @@ const films = [
 			<figure class="p-film">
 				<video src="/films/grand-robot/R-319-prise-au-sol.mp4" poster="/films/grand-robot/R-319-prise-au-sol.jpg" controls muted playsinline preload="none"></video>
 				<figcaption>
-					<b>The pick-up</b>
+					<b>Picking up: the grasp from the floor</b>
 					<span>The cube sits 2&nbsp;cm from where it is expected; the robot crouches, clamps it against two small stops that centre it, lifts it and stands up with it. 30 trials out of 30, with the cube in place or shifted by 1 or 2&nbsp;cm. The middle trial (its lift height is the median of the 30). Crouching sped up 1.5 times, the grasp in slow motion (half speed), standing up sped up 1.2 times.</span>
 					<span class="p-ref">R-319 · December 9</span>
 				</figcaption>
@@ -142,25 +190,31 @@ const films = [
 			<figure class="p-film">
 				<video src="/films/grand-robot/R-320-derive-pilote.mp4" poster="/films/grand-robot/R-320-derive-pilote.jpg" controls muted playsinline preload="none"></video>
 				<figcaption>
-					<b>Walking straight</b>
+					<b>Carrying while walking straight</b>
 					<span>Without correction the robot slowly slides to its right as it walks and stops 7.8&nbsp;cm off its line (red trace). With a heading pilot aiming at the line, the same start ends 1.2&nbsp;cm off (blue trace). The trial with the clearest gap among those that stayed up, chosen to show it; on the R-320 bench this walk stops correctly 12 times out of 30 without the pilot, about 21 with it (the average of seven identical benches). Sped up 4 times, each arrival held 2.5 s.</span>
 					<span class="p-ref">R-320 · R-321 · the film’s bench replayed on December 10</span>
-				</figcaption>
-			</figure>
-			<figure class="p-film">
-				<video src="/films/grand-robot/R-317-main-opposition.mp4" poster="/films/grand-robot/R-317-main-opposition.jpg" controls muted playsinline preload="none"></video>
-				<figcaption>
-					<b>Apart: a hand, thumb to each finger</b>
-					<span>Studied separately, it is not mounted on the large robot, which carries a gripper. A learned robot hand touches the tip of its ring finger, index and middle finger with its thumb tip, even when its commands are shaken at random: 30 trials out of 30. The trial with the most precise contact. Slowed down three times.</span>
-					<span class="p-ref">R-317 · December 7</span>
 				</figcaption>
 			</figure>
 		</div>
 	</section>
 
-	<p class="p-code p-large n01">N0.1, the small printed runner</p>
+	<section class="p-section p-large" id="course">
+		<p class="p-code">N0.1 and N0.8 · simulated</p>
+		<h2>Running</h2>
+		<p>
+			N0.1 is 37.5&nbsp;cm tall and moves with seventeen SG90 servos. N0.8a and N0.8 keep its body, with stronger servos (MG92B) at the
+			hips and knees and an elastic at the knee; N0.8 also has the inverted ankle and shin and the higher shoulder. Their records are not
+			filmed in the studio: they are replayed in 3D, step by step, from the simulation (the median robot of thirty starts). Choose the run
+			below the scene.
+		</p>
+		<Replay3D essais={runs} langue="en" />
+		<p class="f-note">
+			N0.1’s record is {n01.vitesse.toFixed(2)}&nbsp;cm/s with {n01.debout} robots out of 30 standing ({n01.cahier}, {day(n01.date)}); the
+			studio film below shows its fastest with all 30 robots standing.
+		</p>
+	</section>
 
-
+	<p class="p-code p-large n01">N0.1 in the studio · running fast</p>
 	<figure class="p-film p-large vedette">
 		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 at 65.1 cm/s, all 30 robots standing, simulation"></video>
 		<figcaption>
@@ -169,11 +223,10 @@ const films = [
 			<span class="p-ref">{vedette.ref}</span>
 		</figcaption>
 	</figure>
-
 	<section class="p-section p-large">
 		<div class="p-grille">
 			{
-				films.map((f) => (
+				courir.map((f) => (
 					<figure class="p-film">
 						<video src={f.src} poster={f.affiche} controls playsinline preload="none" />
 						<figcaption>
@@ -187,16 +240,111 @@ const films = [
 		</div>
 	</section>
 
+	<section class="p-section p-large">
+		<p class="p-code">N0.1 in the studio · walking</p>
+		<h2>The first steps, then straight</h2>
+		<div class="p-grille">
+			{
+				marcher.map((f) => (
+					<figure class="p-film">
+						<video src={f.src} poster={f.affiche} controls playsinline preload="none" />
+						<figcaption>
+							<b>{f.titre}</b>
+							<span>{f.texte}</span>
+							<span class="p-ref">{f.ref}</span>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section p-large">
+		<p class="p-code">N0.1 in the studio · a failure</p>
+		<div class="p-grille">
+			{
+				echec.map((f) => (
+					<figure class="p-film">
+						<video src={f.src} poster={f.affiche} controls playsinline preload="none" />
+						<figcaption>
+							<b>{f.titre}</b>
+							<span>{f.texte}</span>
+							<span class="p-ref">{f.ref}</span>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section p-large" id="bras">
+		<p class="p-code">The B0 arm · simulated</p>
+		<h2>One exercise at a time</h2>
+		<p>
+			The SO-ARM100 arm and its two-finger gripper, in simulation. One film per exercise; each has its rule, its figures and its other
+			films on <a href="/en/bras">the arm page</a>.
+		</p>
+		<div class="p-grille">
+			{
+				bras.map((f) => (
+					<figure class="p-film">
+						<video src={`/bras/${f.src}.mp4`} poster={`/bras/${f.src}.jpg`} controls muted playsinline preload="none" aria-label={`${f.ex}, the B0 arm in simulation`} />
+						<figcaption>
+							<b>{f.ex}: {f.titre}</b>
+							<span>{f.texte}</span>
+							<span class="p-ref">{f.ref}</span>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section p-large" id="main">
+		<p class="p-code">The LEAP hand · simulated</p>
+		<h2>Opening, touching each finger, walking on its fingers</h2>
+		<p>
+			Carnegie Mellon University’s hand, as the MuJoCo Menagerie describes it (16 joints, 16 motors), studied on its own: it is not
+			mounted on any of our robots. The details on <a href="/en/mains">the hands page</a>.
+		</p>
+		<div class="p-grille">
+			<figure class="p-film">
+				<video src={`/mains/${leap.film2}.mp4`} poster={`/mains/${leap.film2}.jpg`} controls muted playsinline preload="none" aria-label="The LEAP hand opens and closes its fingers, simulation"></video>
+				<figcaption>
+					<b>{leap.film2_titre_en}</b>
+					<span>{leap.film2_texte_en}</span>
+					<span class="p-ref">R-301 · December 3</span>
+				</figcaption>
+			</figure>
+			<figure class="p-film">
+				<video src="/films/grand-robot/R-317-main-opposition.mp4" poster="/films/grand-robot/R-317-main-opposition.jpg" controls muted playsinline preload="none" aria-label="The LEAP hand touches each finger with its thumb, simulation"></video>
+				<figcaption>
+					<b>Opposition: thumb to each finger</b>
+					<span>A learned robot hand touches the tip of its ring finger, index and middle finger with its thumb tip, even when its commands are shaken at random: 30 trials out of 30. The trial with the most precise contact. Slowed down three times.</span>
+					<span class="p-ref">R-317 · December 7</span>
+				</figcaption>
+			</figure>
+			<figure class="p-film">
+				<video src={`/mains/${marche.film}.mp4`} poster={`/mains/${marche.film}.jpg`} controls muted playsinline preload="none" aria-label="The LEAP hand walks on its fingers, simulation"></video>
+				<figcaption>
+					<b>Walking on its fingers: {minus(marche.film_titre_en)}</b>
+					<span>{marche.film_texte_en}</span>
+					<span class="p-ref">{marche.cahier} · December 6</span>
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
 	<section class="p-section">
 		<p class="p-code">And all the others</p>
 		<h2>248 trial films, successes and failures</h2>
 		<p>
-			Before the studio, every trial had its raw film: N3, the large robot, then N0, then N0.1. They remain published in the film log,
-			falls included.
+			Before the studio, every trial had its raw film: N3, the large robot, N0, then N0.1. They remain published, in the film journal,
+			falls included (in French).
 		</p>
 		<div class="p-boutons">
-			<a class="p-bouton second" href="https://ymiaconseil.com/navitek/reseaux/archives/" hreflang="fr">The film log (in French)</a>
-			<a class="p-bouton second" href="/these/" hreflang="fr">The thesis, where each film has its context (in French)</a>
+			<a class="p-bouton second" href="https://ymiaconseil.com/navitek/reseaux/archives/" hreflang="fr">The film journal (in French)</a>
+			<a class="p-bouton second" href="/these/" hreflang="fr">The thesis, where every film has its context (in French)</a>
 		</div>
 	</section>
 </Base>
@@ -213,5 +361,30 @@ const films = [
 		max-width: 720px;
 		margin: 0 auto;
 		padding: 0 4px;
+	}
+	.f-sommaire {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1.2rem;
+		margin-top: 1rem;
+		font-family: var(--mono);
+		font-size: 0.8rem;
+	}
+	.f-sommaire a {
+		color: var(--c-accent);
+		text-decoration: none;
+		min-height: 36px;
+		display: inline-flex;
+		align-items: center;
+	}
+	.f-note {
+		font-size: 0.92rem;
+		color: var(--c-muted);
+	}
+	#grand,
+	#course,
+	#bras,
+	#main {
+		scroll-margin-top: 90px;
 	}
 </style>

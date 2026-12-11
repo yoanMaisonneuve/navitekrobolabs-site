@@ -7,16 +7,20 @@
  * banc-course-42-60, at 60 cm/s), the training steps per day counted in the queue. The lent card is described without anything that
  * identifies its owner.
  * Read aloud: public/en/recherche/le-palier-lecture.mp3, to be made by loops/outils/voix/lecture_haute.py from the English narration.
+ * 11.12.2026 (the site recommendations, section B): the date says what the page covers and when it was reread; the chart caption reads
+ * the records from palier-graphiques.json; "six to eighteen seeds" (R-248 judged eighteen); the evening record of the 29th (65.35,
+ * R-267); "the founder's idea" instead of his name; what came next, read from derniers-records.json.
  */
 import Base from '../../../layouts/Base.astro';
 import '../../../styles/pages.css';
 import G from '../../../data/palier-graphiques.json';
+import derniers from '../../../data/derniers-records.json';
 
 const steps = [
 	{
 		h: '8:08 a.m.',
 		t: 'Pay for progress, not for staying up',
-		qui: 'Yoan’s idea · R-245',
+		qui: 'the founder’s idea · R-245',
 		avant: 'The reward paid the robot for staying upright. It learned first not to fall, and a motionless robot still collected its pay.',
 		apres: 'Everything other than speed is now paid in proportion to progress: a robot that stands still collects nothing. And a first fall costs nothing; only the fall that repeats costs.',
 		preuve: 'Starting from scratch, it learns to walk in six seeds out of six, in 20 million steps (five and a half minutes each): 27.6 cm/s at 28 cm/s commanded. The control, with the old reward, stays put (0.1 cm/s), as it had for 200 million steps the day before.',
@@ -32,7 +36,7 @@ const steps = [
 	{
 		h: '2:46 p.m.',
 		t: 'A run to imitate, at four steps per second',
-		qui: 'Yoan’s idea · R-246',
+		qui: 'the founder’s idea · R-246',
 		avant: 'The robot imitated a human walk. Our record ran at 2.5 steps per second.',
 		apres: 'It now imitates a human run (two runs from Carnegie Mellon’s motion-capture database), scaled down to its size and its servos: four steps per second, at every speed.',
 		preuve: 'At 42 cm/s commanded, 6.9 cm/s more than with the walk to imitate, as the median of six pairs of seeds. Then 52.2 cm/s. The robots picked up the tempo, four steps per second; not flight: no foot leaves the ground yet.',
@@ -43,7 +47,7 @@ const steps = [
 		qui: 'R-248',
 		avant: 'A record from a single seed does not make a law.',
 		apres: 'Six fresh seeds of the same recipe; three network shapes; and the afternoon’s six runs resumed for 40 million more steps.',
-		preuve: 'The recipe repeats: 46.1 cm/s in the median, all six with 29 or 30 robots standing. The network changes almost nothing in the median. Training longer does: +5.3 cm/s in the median. The best of the eighteen seeds: 56.3 cm/s, all 30 robots standing. Judged again at higher commands the same evening (70 and 80 cm/s commanded), another holds 57.9 cm/s, 23 robots standing. And the best one, resumed the following night for 40 million more steps: 59.9 cm/s, 24 robots standing. Resumed again, asked for more and more: 63.2 cm/s in the early morning, then 64.3 cm/s with all 30 robots standing: the goal of 60 is passed. Resumed a sixth time, the lineage no longer gains on average; a fresh seed holds 65.1 cm/s, all 30 robots standing.',
+		preuve: 'The recipe repeats: 46.1 cm/s in the median, all six with 29 or 30 robots standing. The network changes almost nothing in the median. Training longer does: +5.3 cm/s in the median. The best of the eighteen seeds: 56.3 cm/s, all 30 robots standing. Judged again at higher commands the same evening (70 and 80 cm/s commanded), another holds 57.9 cm/s, 23 robots standing. And the best one, resumed the following night for 40 million more steps: 59.9 cm/s, 24 robots standing. Resumed again, asked for more and more: 63.2 cm/s in the early morning, then 64.3 cm/s with all 30 robots standing: the goal of 60 is passed. Resumed a sixth time, the lineage no longer gains on average; a fresh seed holds 65.1 cm/s, all 30 robots standing. In the evening, a run of R-267 holds 65.35 cm/s, 27 robots standing: N0.1’s record ever since.',
 	},
 ];
 const compare = [
@@ -56,23 +60,30 @@ const compare = [
 	{ q: 'Mechanical work of the servos', a: '2.09 W', b: '2.09 W' },
 	{ q: 'Cost of transport', a: '6.5', b: '3.9' },
 ];
+// The successive records of the 28th and 29th (the history rule: 20 robots standing or more out of 30, all benches), read from the chart's JSON.
+const v1 = (x: number) => (Math.round(x * 100) % 10 === 0 ? x.toFixed(1) : x.toFixed(2));
+const liste = (j: string) => (G.records as Record<string, { vitesse: number }[]>)[j].map((x) => v1(x.vitesse));
+const r28 = liste('2026-11-28');
+const r29 = liste('2026-11-29');
+const n01 = derniers.records.find((d) => d.robot === 'N0.1');
+const n08 = derniers.records.find((d) => d.robot === 'N0.8');
 // English typography: the only thing kept together is a number and its unit (a non-breaking space between them).
 const nb = (s: string) => s.replace(/(\d) (cm\/s|km\/h|cm|W|V|°C|ms|min|s|GB|million|billion)(?![\w/])/g, '$1 $2');
 ---
 
 <Base
 	title="The 32 cm/s plateau — Navitek Robolabs"
-	description="For seven days, N0.1 plateaued between 28 and 34 cm/s. On November 28 it reached 57.9 cm/s, then 65.1 the next day: our goal of 60 is passed. What broke the plateau: four research ideas, each tested against a control."
+	description="For seven days, N0.1 plateaued between 28 and 34 cm/s, in simulation. On November 28 it reached 57.9 cm/s, then 65.1 the next day with all 30 robots standing, and 65.35 that evening: our goal of 60 was passed. What broke the plateau: four research ideas, each tested against a control."
 	current="recherche"
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">Research · November 28, 2026 · the plateau broken</p>
+		<p class="p-sur">Research · November 28 and 29, 2026 · reread on December 11, 2026</p>
 		<h1 class="p-titre">The 32&nbsp;cm/s plateau, and what broke it</h1>
 		<p class="p-chapeau">
 			From November 21 to 27, N0.1 plateaued between 28 and 34&nbsp;cm/s, despite two weeks of training programs. On the 28th, in a
 			single day, it went to <strong>57.9&nbsp;cm/s</strong>. The following night, training on and being asked for ever more, it passed
-			<strong>our goal of 60</strong>: <strong>65.1&nbsp;cm/s</strong>, all 30 robots standing. No part changed, no stronger motor: the
+			<strong>our goal of 60</strong>: <strong>65.1&nbsp;cm/s</strong>, all 30 robots standing (and 65.35 that evening, 27 standing). All simulated. No part changed, no stronger motor: the
 			same seventeen SG90 servos, on the same four batteries. Four research ideas did it, each tested against a control. Here they are,
 			in the order they came.
 		</p>
@@ -89,9 +100,9 @@ const nb = (s: string) => s.replace(/(\d) (cm\/s|km\/h|cm|W|V|°C|ms|min|s|GB|mi
 		<Fragment set:html={G.par_jour} />
 		<figcaption>
 			<span class="pl-fr">The chart’s labels are in French: « l’objectif » is the goal, « le palier : 7 jours » the seven-day plateau, « novembre » November, and decimals use a comma (34,2 reads 34.2).</span>
-			Each bar: the best speed held that day, 20 robots standing or more out of 30, at 4.8&nbsp;V, judged with the fine physics. The
-			records of November 28, in order: 39.1, then 48.9, 52.2, 54.0, 56.3 and 57.9&nbsp;cm/s; the following night and day, 59.9, 60.9,
-			61.9, 62.2, 63.2, 64.3, 64.6 and 65.1.
+			Each bar: the best speed held that day, 20 robots standing or more out of 30, at 4.8&nbsp;V, judged with the fine physics, in
+			simulation. The successive records, recounted over all benches: on the 28th, {r28.join(', ')}&nbsp;cm/s; the night and day of the
+			29th, {r29.join(', ')}.
 		</figcaption>
 	</figure>
 
@@ -102,7 +113,7 @@ const nb = (s: string) => s.replace(/(\d) (cm\/s|km\/h|cm|W|V|°C|ms|min|s|GB|mi
 			<li><b>It was what we paid for</b>: the reward paid for staying up; it had to pay for progress.</li>
 			<li><b>And what we showed</b>: a walk at 2.5 steps per second; a run at four steps per second showed the tempo.</li>
 			<li><b>Then asking for more, and letting it train longer</b>: the robots could go faster than what our bench was asking of them.</li>
-			<li><b>The two graphics cards did not break the plateau: they sped up the answers.</b> Four ideas, each tested on six to twelve seeds, in a single day.</li>
+			<li><b>The two graphics cards did not break the plateau: they sped up the answers.</b> Four ideas, each tested on six to eighteen seeds, in a single day.</li>
 		</ol>
 	</section>
 
@@ -156,7 +167,8 @@ const nb = (s: string) => s.replace(/(\d) (cm\/s|km\/h|cm|W|V|°C|ms|min|s|GB|mi
 		<p class="p-code">What remains</p>
 		<ul class="pl-reste">
 			<li><b>Beyond 60&nbsp;cm/s</b>: the goal is reached and passed (65.1&nbsp;cm/s, all 30 robots standing). The next one:
-				75&nbsp;cm/s, twice its height per second (November 29), then 90&nbsp;cm/s since December 1.</li>
+				75&nbsp;cm/s, twice its height per second (November 29), then 90&nbsp;cm/s since December 1.
+				{n01 && n08 && <>As of December 11, N0.1’s record is still {v1(n01.vitesse)}&nbsp;cm/s ({n01.cahier}); N0.8, the same body with stronger servos at the hips and knees, holds {v1(n08.vitesse)}&nbsp;cm/s ({n08.cahier}, {n08.debout} standing). <a href="/en/robots">The robots</a>.</>}</li>
 			<li><b>Flight</b>: no robot leaves the ground yet. This is a very fast walk, not yet a run.</li>
 			<li><b>The printed robot</b>: all of this is simulated, with the SG90’s real torques.</li>
 		</ul>
@@ -407,6 +419,12 @@ const nb = (s: string) => s.replace(/(\d) (cm\/s|km\/h|cm|W|V|°C|ms|min|s|GB|mi
 	.pl-tab th.pl-h {
 		white-space: normal;
 		width: 27%;
+	}
+	.pl-reste a {
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
 	}
 	.pl-liens {
 		margin-top: 0.9rem;

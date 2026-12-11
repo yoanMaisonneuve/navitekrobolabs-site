@@ -6,6 +6,8 @@
  * this page says so. The numbers come from src/data/labo.json, never written by hand. The date of the last update is written by hand in the
  * lead and in the "Compiled on…" line below: change it with each new copy of the document. The audio block reads this page's own English
  * prose (/en/recherche-lecture.mp3).
+ * 11.12.2026 (the site recommendations, section B): the state of the art's discrepancies corrected at export (exporter_etat_de_l_art.py,
+ * REMPLACER); the date of our research read from labo.json; the films card, all robots.
  */
 import Base from '../../layouts/Base.astro';
 import '../../styles/pages.css';
@@ -16,11 +18,14 @@ const nbLiens = (etat.match(/<a href="http/g) ?? []).length; // the report's sou
 const nbTableaux = (etat.match(/<table/g) ?? []).length;
 const v = labo.verdicts as { [k: string]: number };
 const nf = (x: number) => x.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const [an, mo, jo] = labo.ecrit.slice(0, 10).split('-').map(Number);
+const asOf = `${MONTHS[mo - 1]} ${jo}, ${an}`; // the date of our research: that of labo.json
 const portes: { code: string; titre: string; texte: string; href: string; fr?: boolean }[] = [
 	{ code: 'The thesis · in French', titre: 'Teaching a printed humanoid to walk', texte: 'The question, the robot, the method, the results, the discussion: the whole work, kept up to date.', href: '/these/', fr: true },
 	{ code: 'The notebooks', titre: `${labo.cahiers} notebooks, ${nf(labo.hypotheses)} predictions`, texte: `Each run: its question, its predictions written beforehand, its verdict afterwards. ${nf(v['réfutée'] ?? 0)} refuted, published too.`, href: '/en/journal' },
 	{ code: 'Data and code', titre: 'Everything needed to reproduce our results', texte: 'The walking model, the robot for MuJoCo, the parts, the software stack.', href: '/en/code' },
-	{ code: 'The films', titre: 'N0.1 in motion', texte: 'The best runs, in the studio, and one failure.', href: '/en/films' },
+	{ code: 'The films', titre: 'Our robots in motion', texte: 'N0.1 and N0.8 running, the large robot picking up and placing a cube, the arm, the hand: sorted by robot and by exercise, all simulated.', href: '/en/films' },
 ];
 ---
 
@@ -34,8 +39,9 @@ const portes: { code: string; titre: string; texte: string; href: string; fr?: b
 		<p class="p-sur">Research</p>
 		<h1 class="p-titre">What the field knows, what we are looking for</h1>
 		<p class="p-chapeau">
-			The state of the art of humanoid robotics in 2025 and 2026, compiled on November 25, 2026 and updated on December 2, 2026 from public
-			sources, every fact tied to its source; and our own research, open from the first notebook to the latest.
+			The state of the art of humanoid robotics in 2025 and 2026, compiled on November 25, 2026 and last updated on December 2, 2026 from
+			public sources, every fact tied to its source; and our own research, open from the first notebook to the latest, up to date as of
+			{asOf}.
 		</p>
 	</header>
 
@@ -59,7 +65,7 @@ const portes: { code: string; titre: string; texte: string; href: string; fr?: b
 				))
 			}
 		</div>
-		<p class="p-note">New, November 29, 2026: <a href="/en/recherche/choix-des-moteurs">“Choosing the motors”</a>, a research draft: what N0.1 asks of its servos, fourteen servos compared datasheet by datasheet, the battery and the voltage that sags, and what eighteen other robots and arms use.</p>
+		<p class="p-note">November 29, 2026: <a href="/en/recherche/choix-des-moteurs">“Choosing the motors”</a>, a research draft: what N0.1 asks of its servos, fourteen servos compared datasheet by datasheet, the battery and the voltage that sags, and what eighteen other robots and arms use.</p>
 		<p class="p-note">November 28, 2026: <a href="/en/recherche/le-palier">“The 32&nbsp;cm/s plateau, and what broke it”</a>: from 34 to 58&nbsp;cm/s in a single day, four research ideas, each tested against a control.</p>
 		<p class="p-note">November 28, 2026: <a href="/en/recherche/plusieurs-cartes">“Two cards, one queue”</a>, our method for training on several machines with no idle time, and a call: lend us GPU hours.</p>
 		<p class="p-note">November 27, 2026: <a href="/en/recherche/reseau">“Why this network?”</a>, the report on N0.1's brain: how many layers, how many parameters, what we tested and what we found.</p>

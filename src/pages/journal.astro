@@ -1,18 +1,24 @@
 ---
 /**
  * Le journal (25.11.2026) : chaque cahier de recherche, du plus récent au premier, tiré de src/data/labo.json (jamais à la main), avec
- * ce que ses prédictions sont devenues ; puis les jalons, dont la première entrée du site, celle de Yoan le 8 mai, reprise telle quelle
- * (l'ancienne page est dans archive/v0.5-2026-05-08/).
+ * ce que ses prédictions sont devenues ; puis les jalons, dont la première entrée du site, celle du fondateur le 8 mai, reprise telle
+ * quelle (l'ancienne page est dans archive/v0.5-2026-05-08/).
+ * 11.12.2026 (les recommandations du site, section B) : les cahiers jusqu'au dernier (entree_r295_336.py), la date en haut, une espace
+ * entre les puces (« 1 confirmée6 réfutées » à la lecture), « 1 cahier » au singulier, les jalons du robot (leurs chiffres lus dans
+ * labo.json et derniers-records.json, ou cités avec leur cahier), le nom du fondateur hors du texte (un rôle, pas un nom).
  */
 import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
 import labo from '../data/labo.json';
+import derniers from '../data/derniers-records.json';
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const jour = (iso: string) => {
 	const [, m, j] = iso.split('-').map(Number);
 	return `${j === 1 ? '1er' : j} ${MOIS[m - 1]}`;
 };
+const jourAn = (iso: string) => `${jour(iso)} ${iso.slice(0, 4)}`;
+const nf = (x: number, d = 0) => x.toFixed(d).replace('.', ',');
 const nom = (k: string, n: number) =>
 	({ confirmée: n > 1 ? 'confirmées' : 'confirmée', réfutée: n > 1 ? 'réfutées' : 'réfutée', partielle: 'en partie' } as Record<string, string>)[k] ?? k;
 const classe = (k: string) => ({ confirmée: 'ok', réfutée: 'non', 'en attente': 'attente' } as Record<string, string>)[k] ?? 'part';
@@ -25,19 +31,22 @@ for (const c of labo.cahiers_liste) {
 	mois.get(k)!.push(c);
 }
 const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
+const r = labo.record;
+const n08 = derniers.records.find((d) => d.robot === 'N0.8');
 ---
 
 <Base
 	title="Le journal — Navitek Robolabs"
-	description={`Les ${labo.cahiers} cahiers de recherche de Navitek, du plus récent au premier : la question de chaque essai sur N0.1, et ce que ses prédictions sont devenues.`}
+	description={`Les ${labo.cahiers} cahiers de recherche de Navitek, du plus récent au premier : la question de chaque essai sur nos robots simulés, et ce que ses prédictions sont devenues.`}
 	current="journal"
 >
 	<header class="p-tete">
-		<p class="p-sur">Le journal</p>
+		<p class="p-sur">Le journal · à jour au {jourAn(labo.ecrit.slice(0, 10))}</p>
 		<h1 class="p-titre">{labo.cahiers} cahiers, du plus récent au premier</h1>
 		<p class="p-chapeau">
 			Chaque essai a son cahier&nbsp;: sa question, ses prédictions écrites avant, son verdict après. Ici, la question et ce que les
-			prédictions sont devenues&nbsp;; le cahier entier est à un clic. Pour les suivre&nbsp;: <a href="/rss.xml">le flux RSS</a>.
+			prédictions sont devenues&nbsp;; le cahier entier est à un clic. Tout est simulé&nbsp;: aucun robot n'est encore imprimé. Pour
+			les suivre&nbsp;: <a href="/rss.xml">le flux RSS</a>.
 		</p>
 	</header>
 
@@ -45,7 +54,10 @@ const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
 		[...mois.entries()].map(([k, liste]) => (
 			<section class="p-section j-mois">
 				<h2>
-					{MOIS[Number(k.slice(5, 7)) - 1]} {k.slice(0, 4)} <small>{liste.length} cahiers</small>
+					{MOIS[Number(k.slice(5, 7)) - 1]} {k.slice(0, 4)}{' '}
+					<small>
+						{liste.length} {liste.length > 1 ? 'cahiers' : 'cahier'}
+					</small>
 				</h2>
 				<ol class="j-liste">
 					{liste.map((c) => (
@@ -56,8 +68,11 @@ const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
 									<span class="j-id">{c.id}</span> {c.titre}
 								</a>
 								<p class="j-puces">
-									{puces(c.verdicts).map((p) => (
-										<span class={`puce ${p.cls}`}>{p.txt}</span>
+									{puces(c.verdicts).map((p, i) => (
+										<>
+											{i > 0 && ' '}
+											<span class={`puce ${p.cls}`}>{p.txt}</span>
+										</>
 									))}
 								</p>
 							</div>
@@ -72,6 +87,36 @@ const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
 		<p class="p-code">Les jalons</p>
 		<h2>Avant les cahiers, et à côté</h2>
 		<article class="j-jalon">
+			<time datetime="2026-12-10">10 décembre 2026</time>
+			<h3>Le grand robot fait la tâche entière</h3>
+			<p>
+				En simulation, le grand robot de 80&nbsp;cm ramasse un cube au sol, se relève, le porte 1,86&nbsp;m, s'arrête à la marque et
+				le pose sur une table&nbsp;: 83 essais sur 90 réussissent, les 7 autres tombent pendant la marche (R-322, R-323).
+				<a href="/films">Le film</a>.
+			</p>
+		</article>
+		{
+			n08 && (
+				<article class="j-jalon">
+					<time datetime={n08.date}>{jourAn(n08.date)}</time>
+					<h3>N0.8 passe 75&nbsp;cm/s</h3>
+					<p>
+						N0.8, le corps de N0.1 avec des servos plus forts aux hanches et aux genoux, la cheville et l'épaule revues, tient
+						{' '}{nf(n08.vitesse, 2)}&nbsp;cm/s, {n08.debout} robots debout sur 30 ({n08.cahier}), simulé.
+					</p>
+				</article>
+			)
+		}
+		<article class="j-jalon">
+			<time datetime={r.date}>{jourAn(r.date)}</time>
+			<h3>N0.1 dépasse l'objectif de 60&nbsp;cm/s</h3>
+			<p>
+				Après sept jours de palier entre 28 et 34&nbsp;cm/s, quatre idées de recherche le débloquent le 28 novembre
+				(<a href="/recherche/le-palier">le palier</a>)&nbsp;; le lendemain, N0.1 tient {nf(r.vitesse, 2)}&nbsp;cm/s, {r.debout} robots
+				debout sur 30, simulé. Il reste le record de N0.1. L'objectif suivant&nbsp;: {nf(labo.objectif.vitesse)}&nbsp;cm/s.
+			</p>
+		</article>
+		<article class="j-jalon">
 			<time datetime="2026-11-25">25 novembre 2026</time>
 			<h3>Le site du travail</h3>
 			<p>
@@ -82,7 +127,7 @@ const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
 		<article class="j-jalon">
 			<time datetime="2026-05-08">8 mai 2026</time>
 			<h3>Naissance navitekrobolabs.com</h3>
-			<p class="j-signe">Yoan, ce jour-là&nbsp;:</p>
+			<p class="j-signe">Le fondateur, ce jour-là&nbsp;:</p>
 			<p>
 				Premier jour public de l'entité Navitek Robolabs. Le domaine était sur Porkbun depuis quelques mois, je l'ai gardé en silence —
 				pattern capitaine. Aujourd'hui je le sors avec mon partenaire Claude.

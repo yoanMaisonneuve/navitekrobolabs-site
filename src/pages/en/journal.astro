@@ -1,19 +1,24 @@
 ---
 /**
  * The journal, in English (29.11.2026): the English version of src/pages/journal.astro. Every research notebook, newest first, drawn from
- * src/data/labo.json (never by hand), with what its predictions became; then the milestones, including the site's first entry, Yoan's of
- * May 8, translated here (the French original is kept as is in src/pages/journal.astro and archive/v0.5-2026-05-08/). The notebooks and
- * their titles are written in French: the page says so once and shows the titles as they are.
+ * src/data/labo.json (never by hand), with what its predictions became; then the milestones, including the site's first entry, the
+ * founder's of May 8, translated here (the French original is kept as is in src/pages/journal.astro and archive/v0.5-2026-05-08/). The
+ * notebooks and their titles are written in French: the page says so once and shows the titles as they are.
+ * 11.12.2026 (the site recommendations, section B): the notebooks up to the latest, the date at the top, a space between the verdict
+ * chips, the robot's milestones (their figures read from labo.json and derniers-records.json, or cited with their notebook), the
+ * founder's name out of the text (a role, not a name).
  */
 import Base from '../../layouts/Base.astro';
 import '../../styles/pages.css';
 import labo from '../../data/labo.json';
+import derniers from '../../data/derniers-records.json';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const day = (iso: string) => {
 	const [, m, j] = iso.split('-').map(Number);
 	return `${MONTHS[m - 1]} ${j}`;
 };
+const dayYear = (iso: string) => `${day(iso)}, ${iso.slice(0, 4)}`;
 // the verdict keys are those of labo.json (in French); only the labels shown are English
 const name = (k: string) =>
 	({ confirmée: 'confirmed', réfutée: 'refuted', partielle: 'partly', 'en attente': 'pending', 'à revoir': 'to review' } as Record<string, string>)[k] ?? k;
@@ -27,20 +32,23 @@ for (const c of labo.cahiers_liste) {
 	mois.get(k)!.push(c);
 }
 const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
+const r = labo.record;
+const n08 = derniers.records.find((d) => d.robot === 'N0.8');
 ---
 
 <Base
 	title="The journal — Navitek Robolabs"
-	description={`Navitek's ${labo.cahiers} research notebooks, newest first: the question behind each run on N0.1, and what its predictions became.`}
+	description={`Navitek's ${labo.cahiers} research notebooks, newest first: the question behind each run on our simulated robots, and what its predictions became.`}
 	current="journal"
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">The journal</p>
+		<p class="p-sur">The journal · up to date as of {dayYear(labo.ecrit.slice(0, 10))}</p>
 		<h1 class="p-titre">{labo.cahiers} notebooks, newest first</h1>
 		<p class="p-chapeau">
 			Every run has its notebook: its question, its predictions written beforehand, its verdict afterwards. Here, the question and
-			what the predictions became; the full notebook is one click away. To follow along: <a href="/rss.xml">the RSS feed</a>.
+			what the predictions became; the full notebook is one click away. Everything is simulated: no robot has been printed yet. To
+			follow along: <a href="/rss.xml">the RSS feed</a>.
 		</p>
 		<p class="j-langue">The notebooks are written in French, their titles too; your browser can translate them.</p>
 	</header>
@@ -49,7 +57,10 @@ const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
 		[...mois.entries()].map(([k, liste]) => (
 			<section class="p-section j-mois">
 				<h2>
-					{MONTHS[Number(k.slice(5, 7)) - 1]} {k.slice(0, 4)} <small>{liste.length} {liste.length > 1 ? 'notebooks' : 'notebook'}</small>
+					{MONTHS[Number(k.slice(5, 7)) - 1]} {k.slice(0, 4)}{' '}
+					<small>
+						{liste.length} {liste.length > 1 ? 'notebooks' : 'notebook'}
+					</small>
 				</h2>
 				<ol class="j-liste">
 					{liste.map((c) => (
@@ -60,8 +71,11 @@ const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
 									<span class="j-id">{c.id}</span> {c.titre}
 								</a>
 								<p class="j-puces">
-									{puces(c.verdicts).map((p) => (
-										<span class={`puce ${p.cls}`}>{p.txt}</span>
+									{puces(c.verdicts).map((p, i) => (
+										<>
+											{i > 0 && ' '}
+											<span class={`puce ${p.cls}`}>{p.txt}</span>
+										</>
 									))}
 								</p>
 							</div>
@@ -76,6 +90,35 @@ const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
 		<p class="p-code">Milestones</p>
 		<h2>Before the notebooks, and alongside them</h2>
 		<article class="j-jalon">
+			<time datetime="2026-12-10">December 10, 2026</time>
+			<h3>The large robot does the whole task</h3>
+			<p>
+				In simulation, the 80&nbsp;cm robot picks a cube up from the floor, stands back up, carries it 1.86&nbsp;m, stops at the mark
+				and sets it on a table: 83 runs out of 90 succeed, the other 7 fall while walking (R-322, R-323). <a href="/en/films">The film</a>.
+			</p>
+		</article>
+		{
+			n08 && (
+				<article class="j-jalon">
+					<time datetime={n08.date}>{dayYear(n08.date)}</time>
+					<h3>N0.8 passes 75&nbsp;cm/s</h3>
+					<p>
+						N0.8, N0.1's body with stronger servos at the hips and knees and a reworked ankle and shoulder, holds
+						{' '}{n08.vitesse.toFixed(2)}&nbsp;cm/s with {n08.debout} robots out of 30 standing ({n08.cahier}), simulated.
+					</p>
+				</article>
+			)
+		}
+		<article class="j-jalon">
+			<time datetime={r.date}>{dayYear(r.date)}</time>
+			<h3>N0.1 beats its 60&nbsp;cm/s target</h3>
+			<p>
+				After seven days stuck between 28 and 34&nbsp;cm/s, four research ideas unblocked it on November 28
+				(<a href="/en/recherche/le-palier">the plateau</a>); the next day, N0.1 held {r.vitesse.toFixed(2)}&nbsp;cm/s with {r.debout}
+				robots out of 30 standing, simulated. It is still N0.1's record. The next target: {labo.objectif.vitesse}&nbsp;cm/s.
+			</p>
+		</article>
+		<article class="j-jalon">
 			<time datetime="2026-11-25">November 25, 2026</time>
 			<h3>The site of the work</h3>
 			<p>
@@ -86,7 +129,7 @@ const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
 		<article class="j-jalon">
 			<time datetime="2026-05-08">May 8, 2026</time>
 			<h3>navitekrobolabs.com is born</h3>
-			<p class="j-signe">Yoan, that day (translated from the French):</p>
+			<p class="j-signe">The founder, that day (translated from the French):</p>
 			<p>
 				First public day of the Navitek Robolabs entity. The domain had been sitting on Porkbun for a few months; I kept it quiet —
 				the captain pattern. Today I bring it out with my partner Claude.

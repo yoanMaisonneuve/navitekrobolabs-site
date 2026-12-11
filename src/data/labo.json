@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-03 08:09",
+ "ecrit": "2026-12-11 08:58",
  "record": {
   "vitesse": 65.35,
   "commande": 90.0,
@@ -203,68 +203,86 @@
    "debout": 27
   }
  ],
- "cahiers": 241,
+ "cahiers": 277,
  "debut": "2026-10-06",
- "fin": "2026-12-03",
- "hypotheses": 1628,
+ "fin": "2026-12-11",
+ "hypotheses": 1924,
  "verdicts": {
-  "partielle": 116,
-  "réfutée": 823,
-  "confirmée": 566,
-  "à revoir": 69,
-  "en attente": 54
+  "partielle": 119,
+  "réfutée": 934,
+  "confirmée": 700,
+  "à revoir": 76,
+  "en attente": 95
  },
- "erreurs": 148,
- "apprentissages": 1714,
- "pas_simulation": 77677000000,
+ "erreurs": 173,
+ "apprentissages": 1968,
+ "pas_simulation": 116613000000,
  "en_cours": [
   {
-   "id": "R-294",
-   "date": "2026-12-03",
-   "titre": "Les deux bras qui balancent et le pied qui se lève : deux paies réglées sur la mère droite de R-292",
+   "id": "R-334",
+   "date": "2026-12-10",
+   "titre": "E03, la récupération de poussée (N0.8 et N0.1, SIMULÉ)",
    "attente": [
     {
-     "code": "H1520",
-     "enonce": "Le pied se lève : chez B, aux deux graines, le dégagement de chaque pied à 25 mm ou plus (la mère : 16 mm) ; chez A, sous 20 mm.",
-     "credence": 0.65
+     "code": "H1926",
+     "enonce": "Après 320 M, le témoin de N0.8 à 0,01 m/s reste sous 6/8 à au moins une graine du banc pour au moins 2 des 3 courses : les poussées n'apprennent pas à se tenir sur place, et la commande basse reste rare",
+     "credence": 0.6
     },
     {
-     "code": "H1521",
-     "enonce": "Les deux bras balancent : chez C, aux deux graines, chaque épaule balance de 20° ou plus et aucune n'est à sa borne ; chez A, une épaule reste sous 5° de balancement.",
+     "code": "H1927",
+     "enonce": "Au moins 2 des 3 courses atteignent un score E03 (à 0,01 m/s) d'au moins 0,10 N·s/kg",
+     "credence": 0.3
+    },
+    {
+     "code": "H1928",
+     "enonce": "Au banc de course (90 cm/s commandés, N0_POUSSEES=0, 0,5 ms), au moins 2 des 3 courses perdent plus de 5 cm/s contre le record (70,94) : R-324 § 8, les poussées défont ce qui était appris",
+     "credence": 0.5
+    }
+   ],
+   "n_attente": 3
+  },
+  {
+   "id": "R-332",
+   "date": "2026-12-10",
+   "titre": "Le plafond de mémoire de la carte (N0.1, MuJoCo Warp)",
+   "attente": [
+    {
+     "code": "H1937",
+     "enonce": "À la minute où le témoin de la même graine a fini, 16 384 en 16 morceaux le dépasse (durée moyenne plus longue) aux deux graines",
      "credence": 0.55
     },
     {
-     "code": "H1522",
-     "enonce": "Sans perdre de vitesse : la v★ moyenne de B et celle de C à 2 cm/s ou moins sous celle de A.",
-     "credence": 0.6
+     "code": "H1938",
+     "enonce": "Au pas 60 M, il reste derrière le témoin de la même graine aux deux graines (le § 7 se reproduit)",
+     "credence": 0.8
     },
     {
-     "code": "H1523",
-     "enonce": "Les deux s'additionnent : D tient H1520 et H1521 aux deux graines, sa v★ moyenne à 2 cm/s ou moins sous celle de A.",
-     "credence": 0.35
+     "code": "H1939",
+     "enonce": "Sa durée moyenne à 110 M dépasse 8,8 s en moyenne des deux graines (les témoins : 8,23 et 8,22 s à 60 M)",
+     "credence": 0.45
     }
    ],
-   "n_attente": 6
+   "n_attente": 3
   },
   {
-   "id": "R-291",
-   "date": "2026-12-02",
-   "titre": "Le vrai N0.8 court-il plus vite si on lui apprend des commandes au-delà de 1,0 m/s ?",
+   "id": "R-330",
+   "date": "2026-12-10",
+   "titre": "Deux astuces de Seo et al. (la symétrie gauche-droite, le curriculum des pénalités) font-elles tenir N0.1 plus tôt et courir plus vite ?",
    "attente": [
     {
-     "code": "H1507",
-     "enonce": "La commande la plus haute de la fin de l'apprentissage dépasse 1,05 m/s dans au moins une des deux courses (le robot suit assez pour que la rampe monte).",
-     "credence": 0.5
+     "code": "H1940",
+     "enonce": "P atteint 7 s de durée moyenne (M7) dans ses 40 M à au moins 2 graines sur 3",
+     "credence": 0.55
     },
     {
-     "code": "H1508",
-     "enonce": "Une course de R-291 au-delà de 69 cm/s avec 20 robots debout ou plus.",
-     "credence": 0.25
+     "code": "H1941",
+     "enonce": "La médiane de M7 de P est au plus celle de T (30,47 M) : la perte miroir seule ne ralentit pas l'apprentissage",
+     "credence": 0.4
     },
     {
-     "code": "H1509",
-     "enonce": "Rien n'est perdu : les deux v★ de R-291 à 1,5 cm/s ou moins de la meilleure de leurs témoins F, ou au-dessus.",
-     "credence": 0.6
+     "code": "H1942",
+     "enonce": "Au banc, P − T vaut au moins −1 cm/s de v★ en médiane des trois paires",
+     "credence": 0.45
     }
    ],
    "n_attente": 3
@@ -272,63 +290,389 @@
  ],
  "derniers": [
   {
-   "id": "R-292",
-   "date": "2026-12-02",
-   "titre": "La course belle : le vrai N0.8 peut-il courir droit, symétrique, les bras le long du corps, sans perdre plus de quelques cm/s ?",
+   "id": "R-336",
+   "date": "2026-12-11",
+   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench stand (800) et run (700), en combien de millions de pas et de minutes ?",
    "verdicts": {
-    "confirmée": 1,
-    "réfutée": 6
+    "confirmée": 2
    }
   },
   {
-   "id": "R-290",
-   "date": "2026-12-02",
-   "titre": "Le vrai N0.8, cinquième génération : la lignée passe-t-elle 69 cm/s ?",
+   "id": "R-334",
+   "date": "2026-12-10",
+   "titre": "E03, la récupération de poussée (N0.8 et N0.1, SIMULÉ)",
    "verdicts": {
-    "réfutée": 2,
-    "partielle": 1
-   }
-  },
-  {
-   "id": "R-289",
-   "date": "2026-12-02",
-   "titre": "Un seul réseau du bras fait-il les quatre exercices de la famille 1 (atteindre, suivre, tenir, tracer), et combien oublie-t-il ?",
-   "verdicts": {
-    "confirmée": 1,
-    "réfutée": 3,
+    "réfutée": 5,
     "à revoir": 1
    }
   },
   {
-   "id": "R-288",
-   "date": "2026-12-02",
-   "titre": "Le bras B0 trace-t-il un carré et des lettres sur la table à moins de 5 mm en moyenne, sans que le stylo passe sous la table ?",
-   "verdicts": {
-    "confirmée": 4,
-    "réfutée": 1
-   }
-  },
-  {
-   "id": "R-287",
-   "date": "2026-12-02",
-   "titre": "Le bras B0 tient-il sa pose malgré une poussée (revenu à moins de 1 cm en moins de 1 s), et l'apprentissage fait-il mieux que ses servos seuls ?",
+   "id": "R-333",
+   "date": "2026-12-10",
+   "titre": "Le solveur jamais réglé (N0.1, MuJoCo Warp)",
    "verdicts": {
     "confirmée": 1,
-    "réfutée": 4
+    "à revoir": 2
    }
   },
   {
-   "id": "R-286",
-   "date": "2026-12-02",
-   "titre": "Le vrai N0.8, quatrième génération : la lignée qui vient de gagner 4 cm/s monte-t-elle encore ?",
+   "id": "R-332",
+   "date": "2026-12-10",
+   "titre": "Le plafond de mémoire de la carte (N0.1, MuJoCo Warp)",
    "verdicts": {
-    "confirmée": 2,
-    "réfutée": 1
+    "confirmée": 7,
+    "réfutée": 4,
+    "partielle": 1
+   }
+  },
+  {
+   "id": "R-330",
+   "date": "2026-12-10",
+   "titre": "Deux astuces de Seo et al. (la symétrie gauche-droite, le curriculum des pénalités) font-elles tenir N0.1 plus tôt et courir plus vite ?",
+   "verdicts": {
+    "réfutée": 7,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-329",
+   "date": "2026-12-10",
+   "titre": "FastSAC (holosoma, Amazon FAR) apprend-il à N0.1 à se tenir plus vite que notre PPO, en minutes sur la même carte ?",
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 4
    }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-336",
+   "date": "2026-12-11",
+   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench stand (800) et run (700), en combien de millions de pas et de minutes ?",
+   "verdicts": {
+    "confirmée": 2,
+    "en attente": 6
+   }
+  },
+  {
+   "id": "R-334",
+   "date": "2026-12-10",
+   "titre": "E03, la récupération de poussée (N0.8 et N0.1, SIMULÉ)",
+   "verdicts": {
+    "réfutée": 5,
+    "à revoir": 1,
+    "en attente": 3
+   }
+  },
+  {
+   "id": "R-333",
+   "date": "2026-12-10",
+   "titre": "Le solveur jamais réglé (N0.1, MuJoCo Warp)",
+   "verdicts": {
+    "confirmée": 1,
+    "à revoir": 2
+   }
+  },
+  {
+   "id": "R-332",
+   "date": "2026-12-10",
+   "titre": "Le plafond de mémoire de la carte (N0.1, MuJoCo Warp)",
+   "verdicts": {
+    "confirmée": 7,
+    "réfutée": 4,
+    "partielle": 1,
+    "en attente": 3
+   }
+  },
+  {
+   "id": "R-331",
+   "date": "2026-12-10",
+   "titre": "Le même exercice sur des corps très différents : combien de temps la méthode met-elle à faire marcher un corps qu'elle n'a jamais vu ?",
+   "verdicts": {
+    "en attente": 10
+   }
+  },
+  {
+   "id": "R-330",
+   "date": "2026-12-10",
+   "titre": "Deux astuces de Seo et al. (la symétrie gauche-droite, le curriculum des pénalités) font-elles tenir N0.1 plus tôt et courir plus vite ?",
+   "verdicts": {
+    "réfutée": 7,
+    "confirmée": 1,
+    "en attente": 3
+   }
+  },
+  {
+   "id": "R-329",
+   "date": "2026-12-10",
+   "titre": "FastSAC (holosoma, Amazon FAR) apprend-il à N0.1 à se tenir plus vite que notre PPO, en minutes sur la même carte ?",
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 4
+   }
+  },
+  {
+   "id": "R-328",
+   "date": "2026-12-10",
+   "titre": "Notre PPO, de zéro, atteint-il le seuil de HumanoidBench walk (700 sur 1 000), en combien de millions de pas et de minutes sur la RTX 3060 Ti ?",
+   "verdicts": {
+    "confirmée": 7
+   }
+  },
+  {
+   "id": "R-327",
+   "date": "2026-12-10",
+   "titre": "Les bancs publics de la marche humanoïde : ce qu'ils mesurent, qui mène, et lequel nous mesure honnêtement",
+   "verdicts": {}
+  },
+  {
+   "id": "R-326",
+   "date": "2026-12-10",
+   "titre": "Le temps pour se tenir : de zéro, 21 à 36 millions de pas ; repris de sa mère, dès le départ",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-324",
+   "date": "2026-12-10",
+   "titre": "Pourquoi le grand robot tombe-t-il en portant le cube, et quel apprentissage ou réglage fait baisser ce taux sans perdre le reste ?",
+   "verdicts": {
+    "réfutée": 7,
+    "confirmée": 3,
+    "à revoir": 3,
+    "partielle": 1
+   }
+  },
+  {
+   "id": "R-323",
+   "date": "2026-12-10",
+   "titre": "Le grand robot, arrêté à la marque le cube en main, le pose-t-il sur la table par un geste dessiné rejoué seul ?",
+   "verdicts": {
+    "confirmée": 7,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-322",
+   "date": "2026-12-10",
+   "titre": "Le grand robot enchaîne-t-il ramasser, se relever, porter le cube libre et s'arrêter, chaque politique reprenant l'état laissé par la précédente ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-321",
+   "date": "2026-12-10",
+   "titre": "Le grand robot s'arrête à la marque mais mal tourné : d'où vient l'écart de cap, et le règle-t-on sans rien apprendre ?",
+   "verdicts": {
+    "réfutée": 7,
+    "confirmée": 3,
+    "en attente": 3
+   }
+  },
+  {
+   "id": "R-320",
+   "date": "2026-12-09",
+   "titre": "Le grand robot dérive à droite en portant le cube : un pilote de cap qui vise la ligne suffit-il, ou faut-il l'apprendre ?",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 5
+   }
+  },
+  {
+   "id": "R-319",
+   "date": "2026-12-09",
+   "titre": "Le grand robot réapprend-il à ramasser le cube au sol quand la pince porte les butées de transport (deux joues et un toit à 1 mm du cube) ?",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-318",
+   "date": "2026-12-07",
+   "titre": "Le couple est-il le mur de la vitesse de N0.8 ? La même reprise, la même mère, des servos plus forts aux hanches et aux genoux",
+   "verdicts": {
+    "en attente": 4
+   }
+  },
+  {
+   "id": "R-317",
+   "date": "2026-12-07",
+   "titre": "La main LEAP apprend-elle l'opposition (le bout du pouce touche le bout de chaque doigt, l'un après l'autre) au-delà de ce que sa mère sait déjà ?",
+   "verdicts": {
+    "confirmée": 2
+   }
+  },
+  {
+   "id": "R-316",
+   "date": "2026-12-07",
+   "titre": "Le grand robot de 80 cm marche-t-il 1,86 m et s'arrête-t-il à la marque en portant le cube ramassé (l'étape 3) ?",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-314",
+   "date": "2026-12-07",
+   "titre": "Le grand robot de 80 cm apprend-il à s'accroupir, ramasser un cube posé au sol et se relever en le tenant, même quand le cube est vu à 1 ou 2 cm de sa place ?",
+   "verdicts": {
+    "réfutée": 1,
+    "confirmée": 2,
+    "en attente": 3
+   }
+  },
+  {
+   "id": "R-313",
+   "date": "2026-12-06",
+   "titre": "La marche apprise de N0.8 supporte-t-elle l'inertie ramenée d'un réducteur plus fort (moins réversible), à couple égal ?",
+   "verdicts": {
+    "réfutée": 8,
+    "confirmée": 3,
+    "en attente": 1
+   }
+  },
+  {
+   "id": "R-312",
+   "date": "2026-12-06",
+   "titre": "Le bras B0 posé sur une base à roues apprend-il à prendre un cube posé au sol à distance, après avoir roulé jusqu'à lui, même quand le cube est vu à 2 cm de sa place ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-311",
+   "date": "2026-12-06",
+   "titre": "Le bras B0 apprend-il à choisir lui-même le bac de chaque cube d'après sa couleur, au lieu de suivre un geste dessiné qui y va déjà ?",
+   "verdicts": {
+    "confirmée": 4
+   }
+  },
+  {
+   "id": "R-310",
+   "date": "2026-12-05",
+   "titre": "Le bras B0 apprend-il à trier des cubes de trois couleurs dans leurs trois bacs : prendre le cube, le porter au bac de sa couleur, le poser, le lâcher, même quand sa référence vise à côté du cube ?",
+   "verdicts": {
+    "confirmée": 7,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-309",
+   "date": "2026-12-05",
+   "titre": "Le grand robot de 80 cm porte-t-il vraiment B0 et un cube : les servos de R-307 tiennent-ils ses trois postures en simulation, et quel est le vrai facteur de la marche ?",
+   "verdicts": {
+    "réfutée": 12,
+    "confirmée": 6,
+    "partielle": 1,
+    "en attente": 1
+   }
+  },
+  {
+   "id": "R-308",
+   "date": "2026-12-05",
+   "titre": "Le bras B0 apprend-il à prendre un cube posé sur la table et à le tenir soulevé de 10 cm pendant 3 s, même quand sa référence vise à côté du cube ?",
+   "verdicts": {
+    "confirmée": 7,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-307",
+   "date": "2026-12-05",
+   "titre": "Quelle est la taille minimale d'un robot imprimé qui porte son bras (B0) : se pencher, ramasser un cube au sol, se relever, marcher 2 m et le poser sur une table ?",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 3
+   }
+  },
+  {
+   "id": "R-306",
+   "date": "2026-12-05",
+   "titre": "La LEAP Hand, libre et la paume vers le bas, peut-elle apprendre à marcher sur ses doigts comme la Chose de La Famille Addams, et à quelle vitesse ?",
+   "verdicts": {
+    "confirmée": 15,
+    "réfutée": 6,
+    "à revoir": 1,
+    "en attente": 4
+   }
+  },
+  {
+   "id": "R-305",
+   "date": "2026-12-05",
+   "titre": "La LEAP Hand tient-elle sept poses nommées (compter, le pouce levé, pointer, la pince), enchaînées au hasard, à 5° près, sans oublier d'ouvrir et fermer ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-304",
+   "date": "2026-12-04",
+   "titre": "La jambe gauche de N0.8 fauche-t-elle de côté parce que son genou ne se lève pas assez, et payer le genou levé la ramène-t-elle sous le corps ?",
+   "verdicts": {
+    "réfutée": 14,
+    "confirmée": 12
+   }
+  },
+  {
+   "id": "R-301",
+   "date": "2026-12-03",
+   "titre": "La LEAP Hand apprend-elle à ouvrir et fermer ses doigts sur une pose donnée, à 5° près, en une demi-seconde ?",
+   "verdicts": {
+    "confirmée": 4
+   }
+  },
+  {
+   "id": "R-300",
+   "date": "2026-12-03",
+   "titre": "Le bras B0 tient-il sa pose malgré une poussée quand il apprend des corrections autour de sa référence ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-299",
+   "date": "2026-12-03",
+   "titre": "La carte de la tour attend son processeur : deux courses à la fois rendent-elles plus de pas par heure ?",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-297",
+   "date": "2026-12-03",
+   "titre": "L'épaule droite figée vient-elle d'une commande saturée au-delà de sa borne, et un coût sur cet excès la décolle-t-il ?",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 2
+   }
+  },
+  {
+   "id": "R-296",
+   "date": "2026-12-03",
+   "titre": "Les épaules libres sur le côté servent-elles au vrai N0.8 de petites corrections du centre de masse, comme chez l'humain ?",
+   "verdicts": {
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-295",
+   "date": "2026-12-03",
+   "titre": "Si l'imitation voit les bras et les roulis, le vrai N0.8 balance-t-il les deux bras et tient-il ses hanches droites ?",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 2
+   }
+  },
   {
    "id": "R-294",
    "date": "2026-12-03",
@@ -870,7 +1214,7 @@
   {
    "id": "R-224",
    "date": "2026-11-20",
-   "titre": "Le poignet tenu, l'épaule du haut libre : la marche garde-t-elle son équilibre, et les bras bougent-ils comme Yoan les voit ?",
+   "titre": "Le poignet tenu, l'épaule du haut libre : la marche garde-t-elle son équilibre, et les bras bougent-ils comme le fondateur les voit ?",
    "verdicts": {
     "réfutée": 8,
     "à revoir": 1,
@@ -890,7 +1234,7 @@
   {
    "id": "R-221",
    "date": "2026-11-19",
-   "titre": "La marche au genou qui monte (la posture de Yoan) : la politique peut-elle seulement lever la cuisse, et une marche de référence qui le fait se laisse-t-elle apprendre ?",
+   "titre": "La marche au genou qui monte (la posture du fondateur) : la politique peut-elle seulement lever la cuisse, et une marche de référence qui le fait se laisse-t-elle apprendre ?",
    "verdicts": {
     "partielle": 1,
     "confirmée": 2,
@@ -1472,7 +1816,7 @@
   {
    "id": "R-155",
    "date": "2026-11-14",
-   "titre": "La semelle courbe (l'idée de Yoan) : le talon et la pointe arrondis",
+   "titre": "La semelle courbe (l'idée du fondateur) : le talon et la pointe arrondis",
    "verdicts": {
     "partielle": 1,
     "confirmée": 1,
@@ -1595,7 +1939,7 @@
   {
    "id": "R-142",
    "date": "2026-11-14",
-   "titre": "Les barres : l'exercice des cônes de Yoan, appris sur la carte de la tour",
+   "titre": "Les barres : l'exercice des cônes du fondateur, appris sur la carte de la tour",
    "verdicts": {
     "réfutée": 6,
     "confirmée": 2
@@ -1650,7 +1994,7 @@
   {
    "id": "R-136",
    "date": "2026-11-13",
-   "titre": "Les bras qui balancent et le retour droit : deux conseils de Yoan pour le T-test",
+   "titre": "Les bras qui balancent et le retour droit : deux conseils du fondateur pour le T-test",
    "verdicts": {
     "réfutée": 9,
     "confirmée": 3
@@ -1724,7 +2068,7 @@
   {
    "id": "R-128",
    "date": "2026-11-13",
-   "titre": "Se retourner : la rotation du coup de pied, les pentagones, la vrille de Yoan",
+   "titre": "Se retourner : la rotation du coup de pied, les pentagones, la vrille du fondateur",
    "verdicts": {
     "confirmée": 13,
     "réfutée": 19,

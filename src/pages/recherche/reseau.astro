@@ -1,6 +1,6 @@
 ---
 /**
- * Le rapport « Pourquoi ce réseau » (R-242 ; Yoan, 27.11.2026 22:00 : « publie le rapport de recherche sur l'analyse de la méthode et le
+ * Le rapport « Pourquoi ce réseau » (R-242 ; le fondateur, 27.11.2026 22:00 : « publie le rapport de recherche sur l'analyse de la méthode et le
  * choix du modèle, vulgarisé : nombre de couches et nombre de paramètres, hypothèses, plage de test et résultats, puis méthode et
  * conclusions »). Écrit à la main depuis le cahier R-242 (dyad, recherche/journal) ; mis à jour le 28.11 au matin avec B2 (le dégel
  * doux), la partie A (200 M de pas depuis zéro) et l'audit des paies (R-243 § 8) ; à mettre à jour au verdict de B3. La lecture à voix
@@ -55,7 +55,7 @@ const classe = (v: string) => ({ confirmée: 'ok', réfutée: 'non', 'en cours':
 		<p class="p-sur">Rapport de recherche · R-242 · 27 novembre 2026 · le verdict final le 28 novembre à 16 h 12</p>
 		<h1 class="p-titre">Pourquoi ce réseau&nbsp;? Combien de couches, combien de paramètres</h1>
 		<p class="p-chapeau">
-			Le cerveau de N0.1 est un réseau de neurones de 2 couches de 256 neurones. Nous l'avions choisi sans étude. Yoan a demandé de le
+			Le cerveau de N0.1 est un réseau de neurones de 2 couches de 256 neurones. Nous l'avions choisi sans étude. Le fondateur a demandé de le
 			justifier, comme un chercheur&nbsp;: voici ce que nous avons testé, ce que nous avons trouvé, et notre verdict.
 		</p>
 		<p class="rr-verdict">
@@ -80,7 +80,7 @@ const classe = (v: string) => ({ confirmée: 'ok', réfutée: 'non', 'en cours':
 			<li><b>Un réseau plus gros ne peut pas reprendre nos réglages tels quels.</b> Agrandi sans rien changer à ce qu'il calcule, il marche comme le nôtre&nbsp;; mais à la première mise à jour de l'apprentissage, il s'effondre. C'est le pas d'apprentissage, réglé pour 2 × 256.</li>
 			<li><b>Avec un départ dix fois plus doux, les gros réseaux tiennent, et vont un peu plus vite</b>&nbsp;: 1 024 × 2 +2,2 cm/s, 4 couches +1,9, sur six paires. À 6 et 10 couches, tout s'effondre encore. <b>Sur douze graines neuves, ce gain s'efface</b>&nbsp;: c'était le bruit de six paires.</li>
 			<li><b>Ce qui retient vraiment la vitesse, c'est la récompense</b>&nbsp;: elle paie surtout la posture, la vitesse ne compte que pour 8 à 10&nbsp;%, et une chute coûte cher. Debout et immobile, un robot touche déjà presque tout.</li>
-			<li><b>Payée à l'avance plutôt qu'à la tenue (l'idée de Yoan), la marche naît de zéro en cinq minutes</b>, à chaque graine&nbsp;: 25 à 28 cm/s à 28 demandés, tous les robots debout.</li>
+			<li><b>Payée à l'avance plutôt qu'à la tenue (l'idée du fondateur), la marche naît de zéro en cinq minutes</b>, à chaque graine&nbsp;: 25 à 28 cm/s à 28 demandés, tous les robots debout.</li>
 			<li><b>Notre banc d'essai n'est pas parfaitement répétable</b>&nbsp;: le même robot, jugé dix fois, garde de 19 à 26 robots debout sur 30. Un écart sur une seule graine ne prouve rien.</li>
 			<li><b>Le verdict&nbsp;: 4 × 256.</b> Avec la récompense d'aujourd'hui, parties de zéro, 4 couches de 256 apprennent à marcher en un tiers de temps de calcul de moins que notre réseau, sans rien perdre au banc. Pour reprendre les lignées d'avant, notre 2 × 256 suffit.</li>
 		</ol>
@@ -176,7 +176,7 @@ const classe = (v: string) => ({ confirmée: 'ok', réfutée: 'non', 'en cours':
 		<p class="p-code">Les résultats</p>
 		<h2 class="rr-h">1. Partis de zéro, 60 millions de pas</h2>
 		<p>Sans robot de départ, avec notre récompense&nbsp;: les deux réseaux apprennent à rester debout, puis s'arrêtent là. Commandés à 10, 20 ou 28 cm/s, ils restent sur place.</p>
-		<p><b>Notre mesure de la vitesse d'apprentissage</b>, la règle du 80/20 de Yoan&nbsp;: le nombre de pas d'apprentissage qu'il faut pour tenir <b>8 secondes debout sur 10</b>. Tout se joue dans les 20 premiers millions de pas&nbsp;; c'est là que nous regardons.</p>
+		<p><b>Notre mesure de la vitesse d'apprentissage</b>, la règle du 80/20 du fondateur&nbsp;: le nombre de pas d'apprentissage qu'il faut pour tenir <b>8 secondes debout sur 10</b>. Tout se joue dans les 20 premiers millions de pas&nbsp;; c'est là que nous regardons.</p>
 		<figure class="rr-fig">
 			<Fragment set:html={G.pilotes} />
 			<figcaption>
@@ -333,9 +333,9 @@ const classe = (v: string) => ({ confirmée: 'ok', réfutée: 'non', 'en cours':
 			le levier (le cahier R-243).
 		</p>
 
-		<h2 class="rr-h">8. L'idée de Yoan&nbsp;: payer l'avance, pas la tenue</h2>
+		<h2 class="rr-h">8. L'idée du fondateur&nbsp;: payer l'avance, pas la tenue</h2>
 		<p>
-			Le 28 novembre au matin, Yoan&nbsp;: «&nbsp;L'important n'est pas d'empêcher la chute… C'est l'apprentissage qui est récompensé, pas
+			Le 28 novembre au matin, le fondateur&nbsp;: «&nbsp;L'important n'est pas d'empêcher la chute… C'est l'apprentissage qui est récompensé, pas
 			tenir debout qu'on récompense.&nbsp;» Deux règles neuves (le cahier R-245)&nbsp;: tout ce qui n'est pas la vitesse est payé <b>au
 			prorata de l'avance</b> (immobile, un robot ne touche plus rien)&nbsp;; et une <b>première chute ne coûte rien</b>, seule la chute qui se
 			répète coûte. Depuis zéro, 20 millions de pas, cinq minutes et demie de carte graphique, six graines par récompense.
@@ -362,7 +362,7 @@ const classe = (v: string) => ({ confirmée: 'ok', réfutée: 'non', 'en cours':
 		<h2 class="rr-h">9. Ce qui tourne aujourd'hui</h2>
 		<ul class="rr-bref">
 			<li><b>Leur demander plus, fait</b>&nbsp;: les coureurs nés de zéro, payés à l'avance, avec une commande qui monte de 30 à 60 cm/s à mesure qu'ils la suivent (60 millions de pas)&nbsp;: <b>le record de N0.1, 39,1 cm/s</b>, les 30 robots debout. Six graines de plus tournent, pour savoir si c'est la recette ou la chance d'une graine.</li>
-			<li><b>Cette nuit, la course de Yoan</b>&nbsp;: un jogging à 42 cm/s, depuis zéro, avec une course de référence à 42, 50 et 60 cm/s.</li>
+			<li><b>Cette nuit, la course du fondateur</b>&nbsp;: un jogging à 42 cm/s, depuis zéro, avec une course de référence à 42, 50 et 60 cm/s.</li>
 			<li><b>N1, le dernier essai, fini</b>&nbsp;: les quatre formes depuis zéro, avec la récompense payée à l'avance (24 essais, sur la carte prêtée de <a href="/recherche/plusieurs-cartes">notre deuxième machine</a>). Le verdict, en section 11.</li>
 		</ul>
 
@@ -396,7 +396,7 @@ const classe = (v: string) => ({ confirmée: 'ok', réfutée: 'non', 'en cours':
 		</p>
 		<figure class="rr-fig">
 			<Fragment set:html={G.n1_suivi} />
-			<figcaption>Le suivi de la commande en apprenant (la vitesse du robot sur la vitesse demandée), la médiane des six graines&nbsp;; le trait pointillé&nbsp;: 8 sur 10, la règle de Yoan portée sur la marche.</figcaption>
+			<figcaption>Le suivi de la commande en apprenant (la vitesse du robot sur la vitesse demandée), la médiane des six graines&nbsp;; le trait pointillé&nbsp;: 8 sur 10, la règle du fondateur portée sur la marche.</figcaption>
 		</figure>
 		<div class="rr-tab">
 			<table>
@@ -445,8 +445,8 @@ const classe = (v: string) => ({ confirmée: 'ok', réfutée: 'non', 'en cours':
 			<li><b>Une graine seule ne prouve rien</b>&nbsp;: notre banc varie de plusieurs robots d'un jugement à l'autre&nbsp;; nous comparons toujours sur plusieurs graines appariées.</li>
 		</ol>
 		<p class="p-note">
-			<b>Notre recommandation, finale&nbsp;:</b> pour tout nouvel entraînement depuis zéro, avec la récompense payée à l'avance (l'idée de
-			Yoan, celle du record de 39,1 cm/s), <b>passer à 4 × 256</b>&nbsp;: un tiers de temps de calcul en moins pour apprendre à marcher, rien
+			<b>Notre recommandation, finale&nbsp;:</b> pour tout nouvel entraînement depuis zéro, avec la récompense payée à l'avance (l'idée du
+			fondateur, celle du record de 39,1 cm/s), <b>passer à 4 × 256</b>&nbsp;: un tiers de temps de calcul en moins pour apprendre à marcher, rien
 			de perdu au banc. Les lignées d'avant, apprises avec l'ancienne récompense, gardent leur 2 × 256&nbsp;: les agrandir n'apporte rien.
 			Et ne pas grossir davantage&nbsp;: 1 024 × 2 apprend moins bien et va moins vite. Cette nuit, la recette du record en 4 × 256 et
 			dans la forme du domaine, qui va le plus vite au banc.

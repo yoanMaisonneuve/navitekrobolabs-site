@@ -1,22 +1,43 @@
 ---
 /**
- * Les films de N0.1 (25.11.2026 ; remplace « Démos », dont les vidéos vivaient dans un dépôt privé). Tous au rendu du studio
+ * Les films (25.11.2026 ; remplace « Démos », dont les vidéos vivaient dans un dépôt privé). Tous simulés. N0.1 au rendu du studio
  * (navitek-sim/studio_n01.py), à partir des positions enregistrées en simulation ; le robot du milieu de trente départs, jamais le
- * meilleur seul. Les fichiers : ceux de la thèse (/these/film/), le penché et l'objectif atteint (/films/ ; 29.11 : la vedette est
- * le record de 61,9 cm/s, le record du 25.11 gardé dans la liste).
+ * meilleur seul. Les fichiers : ceux de la thèse (/these/film/), le penché et l'objectif atteint (/films/).
+ * 11.12.2026 (les recommandations du site, section B, « Films ») : classés par robot puis par exercice ; N0.8 et N0.8a ajoutés (leurs
+ * records rejoués en 3D, les mêmes que l'accueil : derniers-records.json, public/n01/essai-dernier-*.bin) ; le bras (public/bras/, les
+ * légendes reprises de la page du bras, avec leur cahier) et la main (public/mains/, les légendes lues dans mains.json ; l'opposition,
+ * /films/grand-robot/) ; les anciens records datés comme tels (34,2 et 33,3 du 25 novembre) ; le record de N0.1 nommé juste (65,35,
+ * R-267 ; le film du studio montre 65,1, les 30 debout) ; la date en haut dit jusqu'où vont les films.
  */
 import Base from '../layouts/Base.astro';
+import Replay3D from '../components/Replay3D.astro';
 import '../styles/pages.css';
+import derniers from '../data/derniers-records.json';
+import mains from '../data/mains.json';
+
+const nf = (x: number, d = 2) => x.toFixed(d).replace('.', ',');
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const jour = (iso: string) => {
+	const [, m, j] = iso.split('-').map(Number);
+	return `${j === 1 ? '1er' : j} ${MOIS[m - 1]}`;
+};
+// N0.8a, N0.8, N0.1 : le record de chaque version, rejoué en 3D (comme l'accueil), lu dans derniers-records.json
+const essais = [...derniers.records].sort((x, y) => y.vitesse - x.vitesse).map((d) => ({   // le plus rapide d'abord : N0.8
+	nom: d.essai,
+	titre: `Le record de ${d.robot} · ${jour(d.date)}`,
+	detail: `${nf(d.vitesse)} cm/s · ${d.debout} robots sur 30 debout · ${d.cahier}`,
+}));
+const n01 = derniers.records.find((d) => d.robot === 'N0.1')!;
 
 const vedette = {
 	src: '/these/film/n01-record-65cms.mp4',
 	affiche: '/these/film/n01-record-65cms.jpg',
-	titre: 'Le record : 65,1 cm/s, les 30 debout',
+	titre: '65,1 cm/s, les 30 robots debout',
 	texte:
-		"65,1 cm/s pour 80 demandés, et les trente robots restent debout. La lignée du record de 56,3, reprise une sixième fois, sur une graine neuve : en moyenne, cette reprise ne gagnait plus, mais cette graine tient le record. Toujours quatre pas par seconde, sans vol, 21 W.",
+		"65,1 cm/s pour 80 demandés, et les trente robots restent debout : le plus rapide de N0.1 avec tous ses robots debout. La lignée du record de 56,3, reprise une sixième fois, sur une graine neuve : en moyenne, cette reprise ne gagnait plus, mais cette graine passe. Toujours quatre pas par seconde, sans vol, 21 W.",
 	ref: 'R-263 · R263-T-MK2J3-150261 · le 29 novembre',
 };
-const films = [
+const tous = [
 	{
 		src: '/these/film/n01-record-64cms.mp4',
 		affiche: '/these/film/n01-record-64cms.jpg',
@@ -48,15 +69,15 @@ const films = [
 	{
 		src: '/these/film/n01-record-34cms.mp4',
 		affiche: '/these/film/n01-record-34cms.jpg',
-		titre: 'Le record du 25 novembre : 34,2 cm/s',
-		texte: "34,2 cm/s pour 27 demandés, 26 robots debout sur 30 : le plafond d'alors, avant les quatre idées qui l'ont débloqué.",
+		titre: 'Un ancien record, le 25 novembre : 34,2 cm/s',
+		texte: "34,2 cm/s pour 27 demandés, 26 robots debout sur 30 : le record et le plafond d'alors, battu le 28 novembre par les quatre idées du palier.",
 		ref: 'R-217 § 62 · L76-chasse-150150',
 	},
 	{
 		src: '/films/n01-penche-33cms.mp4',
 		affiche: '/films/n01-penche-33cms.jpg',
-		titre: 'Penché comme un avion',
-		texte: "L'idée de Yoan : courir le tronc incliné vers l'avant, comme un avion qui décolle. 33,3 cm/s pour 28 demandés, 26 debout sur 30, un pas de près de 14 cm.",
+		titre: 'Penché comme un avion (un ancien record, le 25 novembre)',
+		texte: "L'idée du fondateur : courir le tronc incliné vers l'avant, comme un avion qui décolle. 33,3 cm/s pour 28 demandés, 26 debout sur 30, un pas de près de 14 cm.",
 		ref: 'R-217 § 61 · L73-avion-150109',
 	},
 	{
@@ -95,24 +116,54 @@ const films = [
 		ref: 'R-217 § 37 · L42d · un échec, montré aussi',
 	},
 ];
+
+
+// Classés par exercice (11.12) : courir vite, marcher, et un échec
+const parSrc = (x: string) => tous.find((f) => f.src.includes(x))!;
+const courir = ['record-64cms', 'record-63cms', 'record-62cms', 'objectif-60cms', 'record-34cms', 'penche-33cms'].map(parSrc);
+const marcher = ['pivot-5cms', 'l18-suite-400', 'l20c-elan', 'l42d-28cms'].map(parSrc);
+const echec = ['piege-35cms'].map(parSrc);
+
+// Le bras B0 : un film par exercice, la légende reprise de la page du bras (src/pages/bras.astro, le 11.12), avec son cahier
+const bras = [
+	{ ex: 'Atteindre un point', src: 'atteindre-meilleur', titre: 'le meilleur des 30 essais', texte: 'La répétition à une autre graine, essai 24 : la pince finit à 0,05 cm de la cible ; le pire essai : 0,32 cm. Deux secondes de simulation.', ref: 'R-282 · le 2 décembre' },
+	{ ex: 'Suivre une cible', src: 'suivre-meilleur', titre: 'le meilleur des 30 essais', texte: 'La cible parcourt un huit ; de 1,5 à 5 secondes, l’écart moyen de la pince est de 0,15 cm. Au pire des 30 essais, sur un cercle : 0,35 cm.', ref: 'R-285 · le 2 décembre' },
+	{ ex: 'Tenir malgré une poussée', src: 'tenir-plus-grand-ecart', titre: 'le bras appris, sous la poussée qui l’écarte le plus', texte: 'L’essai 26, celui des 30 où la pince est écartée le plus loin : une poussée de 47,1 newtons sur la mâchoire, pendant 0,16 s, l’écarte jusqu’à 47,7 cm de sa pose. Elle y revient à moins de 1 cm 0,78 s après la fin de la poussée, et finit à 0,18 cm.', ref: 'R-287 · R-300 · le 3 décembre' },
+	{ ex: 'Tracer', src: 'tracer-carre', titre: 'un carré de 10 cm', texte: 'Une démonstration du banc, pas le pire essai : le carré de 10 cm, tracé en 6 secondes, à 0,33 cm d’écart moyen.', ref: 'R-288 · le 2 décembre' },
+	{ ex: 'Prendre un cube', src: 'prendre-decale-meilleur', titre: 'le meilleur des 30 essais, la référence décalée de 1,5 cm', texte: 'La même graine, l’essai 5 : le geste est dessiné pour un cube vu à 1,5 cm de sa vraie place ; le bras, qui voit le vrai cube, corrige, et le lève de 11,1 cm au plus bas des 3 dernières secondes.', ref: 'R-308 · le 5 décembre' },
+	{ ex: 'Trier par couleur', src: 'trier-choix-meilleur', titre: 'le meilleur des 30 essais, le bac choisi par le bras', texte: 'Le 6 décembre (R-311), la meilleure graine, l’essai 12 : le bras choisit lui-même le bac rouge pour le cube rouge, et l’y pose à 0,06 cm de son centre, relâché, immobile.', ref: 'R-310 · R-311 · le 6 décembre' },
+];
+// La main LEAP : les légendes lues dans mains.json (la page des mains)
+const leap = mains.versions.find((v) => v.nom === 'LEAP Hand')!;
+const marche = mains.marche;
+const minus = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+// La typographie française : une espace insécable avant « : », « ; », « ? », « ! »
+const fr = (t: string) => t.replace(/ ([:;?!])/g, '\u00a0$1');
 ---
 
 <Base
 	title="Les films — Navitek Robolabs"
-	description="Le grand robot de 80 cm qui ramasse, porte et pose un cube, en simulation ; et les meilleures courses de N0.1, l'humanoïde imprimé de Navitek, rendues au studio à partir de la simulation : le record de 65,1 cm/s avec les 30 debout, les bras débloqués, l'objectif atteint les 30 debout, le penché, la jambe tendue, et un échec."
+	description="Nos robots en mouvement, tous simulés, classés par robot et par exercice : le grand robot de 80 cm qui ramasse, porte et pose un cube ; N0.1 et N0.8 qui courent, leurs records rejoués en 3D et les meilleures courses de N0.1 au studio ; le bras B0, un exercice à la fois ; la main LEAP qui s'ouvre, touche chaque doigt du pouce et marche sur ses doigts."
 	current="films"
 	image="/these/film/n01-record-65cms.jpg"
 >
 	<header class="p-tete">
-		<p class="p-sur">Les films</p>
+		<p class="p-sur">Les films · jusqu'au 10 décembre 2026 · page relue le 11 décembre 2026</p>
 		<h1 class="p-titre">Nos robots en mouvement</h1>
 		<p class="p-chapeau">
-			Tous simulés, rendus au studio à partir des positions enregistrées. Pour N0.1, le petit robot imprimé (MuJoCo, aux couples réels des SG90), chaque film montre le
-			robot du milieu de trente départs, jamais le meilleur seul&nbsp;; et un échec, parce qu'on apprend surtout d'eux. Pour le grand robot, chaque légende dit comment l'essai a été choisi.
+			Tous simulés&nbsp;: aucun de ces robots n'est encore imprimé ni monté. Classés par robot, puis par exercice. Pour N0.1, le petit
+			robot imprimé (MuJoCo, aux couples réels des SG90), chaque film montre le robot du milieu de trente départs, jamais le meilleur
+			seul&nbsp;; et un échec, parce qu'on apprend surtout d'eux. Pour les autres, chaque légende dit comment l'essai a été choisi.
 		</p>
+		<nav class="f-sommaire" aria-label="Les robots">
+			<a href="#grand">Le grand robot</a>
+			<a href="#course">N0.1 et N0.8</a>
+			<a href="#bras">Le bras</a>
+			<a href="#main">La main</a>
+		</nav>
 	</header>
 
-	<section class="p-section p-large grand">
+	<section class="p-section p-large grand" id="grand">
 		<p class="p-code">Le grand robot de 80 cm · simulé</p>
 		<h2>Ramasser un cube, le porter, le poser sur une table</h2>
 		<p>
@@ -125,7 +176,7 @@ const films = [
 		<figure class="p-film">
 			<video src="/films/grand-robot/R-323-tache-entiere.mp4" poster="/films/grand-robot/R-323-tache-entiere.jpg" controls muted playsinline preload="none" aria-label="Le grand robot ramasse un cube, le porte et le pose sur une table, simulation"></video>
 			<figcaption>
-				<b>La tâche entière, d'un seul tenant</b>
+				<b>Ramasser, porter, poser&nbsp;: la tâche entière, d'un seul tenant</b>
 				<span>Chaque étape reprend l'état exact laissé par la précédente. Dans cet essai, il s'arrête à moins d'un millimètre de la marque et pose le cube à 3&nbsp;mm de sa cible. Un succès représentatif choisi à la main, pas tiré au hasard. Ramasser, se relever et s'arrêter à vitesse réelle&nbsp;; la marche accélérée 2,5 fois, l'attente debout 6 fois, la pose 1,5 fois&nbsp;; la table n'existait pas dans la simulation du ramassage et de la marche, elle est ajoutée au film.</span>
 				<span class="p-ref">R-322 · R-323 · le 10 décembre</span>
 			</figcaption>
@@ -134,7 +185,7 @@ const films = [
 			<figure class="p-film">
 				<video src="/films/grand-robot/R-319-prise-au-sol.mp4" poster="/films/grand-robot/R-319-prise-au-sol.jpg" controls muted playsinline preload="none"></video>
 				<figcaption>
-					<b>La prise au sol</b>
+					<b>Ramasser&nbsp;: la prise au sol</b>
 					<span>Le cube est posé à 2&nbsp;cm de l'endroit attendu&nbsp;; le robot descend, le serre contre deux petites cales qui le centrent, le soulève et se relève avec lui. 30 essais sur 30, que le cube soit à sa place ou décalé de 1 ou 2&nbsp;cm. L'essai du milieu (sa hauteur de levée est la médiane des 30). Accroupi accéléré 1,5 fois, la prise au ralenti (deux fois plus lente), le relevé accéléré 1,2 fois.</span>
 					<span class="p-ref">R-319 · le 9 décembre</span>
 				</figcaption>
@@ -142,48 +193,148 @@ const films = [
 			<figure class="p-film">
 				<video src="/films/grand-robot/R-320-derive-pilote.mp4" poster="/films/grand-robot/R-320-derive-pilote.jpg" controls muted playsinline preload="none"></video>
 				<figcaption>
-					<b>Marcher droit</b>
+					<b>Porter en marchant droit</b>
 					<span>Sans correction, le robot glisse peu à peu vers sa droite en marchant et s'arrête à 7,8&nbsp;cm de sa ligne (trace rouge). Avec un pilote de cap qui vise la ligne, le même départ finit à 1,2&nbsp;cm (trace bleue). L'essai où l'écart est le plus net parmi ceux restés debout, choisi pour la démonstration&nbsp;; au banc de R-320, cette marche réussit son arrêt 12 fois sur 30 sans pilote, environ 21 avec (la moyenne de sept bancs identiques). Accéléré 4 fois, chaque arrivée tenue 2,5 s.</span>
 					<span class="p-ref">R-320 · R-321 · le banc du film rejoué le 10 décembre</span>
-				</figcaption>
-			</figure>
-			<figure class="p-film">
-				<video src="/films/grand-robot/R-317-main-opposition.mp4" poster="/films/grand-robot/R-317-main-opposition.jpg" controls muted playsinline preload="none"></video>
-				<figcaption>
-					<b>À part&nbsp;: une main, le pouce contre chaque doigt</b>
-					<span>Étudiée à part, elle n'est pas montée sur le grand robot, qui porte une pince. Une main robotique apprise touche du bout du pouce le bout de l'annulaire, de l'index puis du majeur, même quand on secoue ses commandes au hasard&nbsp;: 30 essais sur 30. L'essai au contact le plus juste. Ralenti trois fois.</span>
-					<span class="p-ref">R-317 · le 7 décembre</span>
 				</figcaption>
 			</figure>
 		</div>
 	</section>
 
-	<p class="p-code p-large n01">N0.1, le petit coureur imprimé</p>
+	<section class="p-section p-large" id="course">
+		<p class="p-code">N0.1 et N0.8 · simulés</p>
+		<h2>Courir</h2>
+		<p>
+			N0.1 mesure 37,5&nbsp;cm et bouge avec dix-sept servos SG90. N0.8a et N0.8 gardent son corps, avec des servos plus forts (MG92B)
+			aux hanches et aux genoux et un élastique au genou&nbsp;; N0.8 a aussi la cheville et le tibia inversés et l'épaule plus haute.
+			Leurs records ne sont pas filmés au studio&nbsp;: ils sont rejoués en 3D, pas par pas, depuis la simulation (le robot du milieu
+			de trente départs). Choisissez l'essai sous la scène.
+		</p>
+		<Replay3D essais={essais} />
+		<p class="f-note">
+			Le record de N0.1 est {nf(n01.vitesse)}&nbsp;cm/s, {n01.debout} robots debout sur 30 ({n01.cahier}, le {jour(n01.date)})&nbsp;; le film
+			du studio ci-dessous montre son plus rapide avec les 30 robots debout.
+		</p>
+	</section>
 
-
+	<p class="p-code p-large n01">N0.1 au studio · courir vite</p>
 	<figure class="p-film p-large vedette">
 		<video src={vedette.src} poster={vedette.affiche} autoplay muted loop playsinline preload="metadata" aria-label="N0.1 à 65,1 cm/s, les 30 robots debout, simulation"></video>
 		<figcaption>
 			<b>{vedette.titre}</b>
-			<span>{vedette.texte}</span>
+			<span>{fr(vedette.texte)}</span>
 			<span class="p-ref">{vedette.ref}</span>
 		</figcaption>
 	</figure>
-
 	<section class="p-section p-large">
 		<div class="p-grille">
 			{
-				films.map((f) => (
+				courir.map((f) => (
 					<figure class="p-film">
 						<video src={f.src} poster={f.affiche} controls playsinline preload="none" />
 						<figcaption>
 							<b>{f.titre}</b>
-							<span>{f.texte}</span>
+							<span>{fr(f.texte)}</span>
 							<span class="p-ref">{f.ref}</span>
 						</figcaption>
 					</figure>
 				))
 			}
+		</div>
+	</section>
+
+	<section class="p-section p-large">
+		<p class="p-code">N0.1 au studio · marcher</p>
+		<h2>Les premiers pas, puis droit</h2>
+		<div class="p-grille">
+			{
+				marcher.map((f) => (
+					<figure class="p-film">
+						<video src={f.src} poster={f.affiche} controls playsinline preload="none" />
+						<figcaption>
+							<b>{f.titre}</b>
+							<span>{fr(f.texte)}</span>
+							<span class="p-ref">{f.ref}</span>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section p-large">
+		<p class="p-code">N0.1 au studio · un échec</p>
+		<div class="p-grille">
+			{
+				echec.map((f) => (
+					<figure class="p-film">
+						<video src={f.src} poster={f.affiche} controls playsinline preload="none" />
+						<figcaption>
+							<b>{f.titre}</b>
+							<span>{fr(f.texte)}</span>
+							<span class="p-ref">{f.ref}</span>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section p-large" id="bras">
+		<p class="p-code">Le bras B0 · simulé</p>
+		<h2>Un exercice à la fois</h2>
+		<p>
+			Le bras SO-ARM100 et sa pince à deux doigts, en simulation. Un film par exercice&nbsp;; chacun a sa règle, ses chiffres et ses
+			autres films sur <a href="/bras">la page du bras</a>.
+		</p>
+		<div class="p-grille">
+			{
+				bras.map((f) => (
+					<figure class="p-film">
+						<video src={`/bras/${f.src}.mp4`} poster={`/bras/${f.src}.jpg`} controls muted playsinline preload="none" aria-label={`${f.ex}, le bras B0 en simulation`} />
+						<figcaption>
+							<b>{f.ex}&nbsp;: {f.titre}</b>
+							<span>{fr(f.texte)}</span>
+							<span class="p-ref">{f.ref}</span>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="p-section p-large" id="main">
+		<p class="p-code">La main LEAP · simulée</p>
+		<h2>S'ouvrir, toucher chaque doigt, marcher sur ses doigts</h2>
+		<p>
+			La main de l'université Carnegie Mellon, telle que la ménagerie MuJoCo la décrit (16 articulations, 16 moteurs), étudiée à part&nbsp;:
+			elle n'est montée sur aucun de nos robots. Le détail sur <a href="/mains">la page des mains</a>.
+		</p>
+		<div class="p-grille">
+			<figure class="p-film">
+				<video src={`/mains/${leap.film2}.mp4`} poster={`/mains/${leap.film2}.jpg`} controls muted playsinline preload="none" aria-label="La main LEAP ouvre et ferme ses doigts, simulation"></video>
+				<figcaption>
+					<b>{leap.film2_titre_fr}</b>
+					<span>{fr(leap.film2_texte_fr)}</span>
+					<span class="p-ref">R-301 · le 3 décembre</span>
+				</figcaption>
+			</figure>
+			<figure class="p-film">
+				<video src="/films/grand-robot/R-317-main-opposition.mp4" poster="/films/grand-robot/R-317-main-opposition.jpg" controls muted playsinline preload="none" aria-label="La main LEAP touche chaque doigt du pouce, simulation"></video>
+				<figcaption>
+					<b>L'opposition&nbsp;: le pouce contre chaque doigt</b>
+					<span>Une main robotique apprise touche du bout du pouce le bout de l'annulaire, de l'index puis du majeur, même quand on secoue ses commandes au hasard&nbsp;: 30 essais sur 30. L'essai au contact le plus juste. Ralenti trois fois.</span>
+					<span class="p-ref">R-317 · le 7 décembre</span>
+				</figcaption>
+			</figure>
+			<figure class="p-film">
+				<video src={`/mains/${marche.film}.mp4`} poster={`/mains/${marche.film}.jpg`} controls muted playsinline preload="none" aria-label="La main LEAP marche sur ses doigts, simulation"></video>
+				<figcaption>
+					<b>Marcher sur ses doigts&nbsp;: {minus(marche.film_titre_fr)}</b>
+					<span>{fr(marche.film_texte_fr)}</span>
+					<span class="p-ref">{marche.cahier} · le 6 décembre</span>
+				</figcaption>
+			</figure>
 		</div>
 	</section>
 
@@ -213,5 +364,30 @@ const films = [
 		max-width: 720px;
 		margin: 0 auto;
 		padding: 0 4px;
+	}
+	.f-sommaire {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1.2rem;
+		margin-top: 1rem;
+		font-family: var(--mono);
+		font-size: 0.8rem;
+	}
+	.f-sommaire a {
+		color: var(--c-accent);
+		text-decoration: none;
+		min-height: 36px;
+		display: inline-flex;
+		align-items: center;
+	}
+	.f-note {
+		font-size: 0.92rem;
+		color: var(--c-muted);
+	}
+	#grand,
+	#course,
+	#bras,
+	#main {
+		scroll-margin-top: 90px;
 	}
 </style>

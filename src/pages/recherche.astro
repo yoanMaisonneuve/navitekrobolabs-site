@@ -1,11 +1,13 @@
 ---
 /**
- * La recherche (26.11.2026 ; Yoan, 06:24 : « ajoute l'état de l'art sur le site de Navitek, pour en faire une page avec toute notre
+ * La recherche (26.11.2026 ; le fondateur, 06:24 : « ajoute l'état de l'art sur le site de Navitek, pour en faire une page avec toute notre
  * recherche, avec les sources »). Notre recherche (la thèse, les cahiers, les données, les films), puis l'état de l'art de la robotique
  * humanoïde du 25.11.2026, mis à jour chaque semaine (2.12.2026 : « Ce qui a changé cette semaine »), converti du document d'origine par
  * navitek-recherche/exporter_etat_de_l_art.py (src/content/etat-de-l-art.html : ses tableaux et ses liens vers les sources, comptés ci-dessous
  * à chaque build ; la matrice refaite en grille). La date de la dernière mise à jour est écrite à la main dans le chapeau et dans la ligne
  * « Établi le… » plus bas : à changer avec chaque nouvelle copie du document.
+ * 11.12.2026 (les recommandations du site, section B) : les écarts de l'état de l'art corrigés à l'export (exporter_etat_de_l_art.py,
+ * REMPLACER) ; la date de notre recherche lue dans labo.json ; la porte des films, tous les robots.
  */
 import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
@@ -15,11 +17,14 @@ import etat from '../content/etat-de-l-art.html?raw';
 const nbLiens = (etat.match(/<a href="http/g) ?? []).length; // les sources du rapport : le compte de l'exporteur, refait à chaque build
 const v = labo.verdicts as { [k: string]: number };
 const nf = (x: number) => x.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const [an, mo, jo] = labo.ecrit.slice(0, 10).split('-').map(Number);
+const aJour = `${jo === 1 ? '1er' : jo} ${MOIS[mo - 1]} ${an}`; // la date de notre recherche : celle de labo.json
 const portes = [
 	{ code: 'La thèse', titre: 'Apprendre à marcher à un humanoïde imprimé', texte: 'La question, le robot, la méthode, les résultats, la discussion : tout le travail, tenu à jour.', href: '/these/' },
 	{ code: 'Les cahiers', titre: `${labo.cahiers} cahiers, ${nf(labo.hypotheses)} prédictions`, texte: `Chaque essai : sa question, ses prédictions écrites avant, son verdict après. ${nf(v['réfutée'] ?? 0)} réfutées, publiées aussi.`, href: '/journal' },
 	{ code: 'Les données et le code', titre: 'De quoi refaire nos résultats', texte: 'Le modèle de marche, le robot pour MuJoCo, les pièces, la pile logicielle.', href: '/code' },
-	{ code: 'Les films', titre: 'N0.1 en mouvement', texte: 'Les meilleures courses au studio, et un échec.', href: '/films' },
+	{ code: 'Les films', titre: 'Nos robots en mouvement', texte: 'N0.1 et N0.8 qui courent, le grand robot qui ramasse et pose un cube, le bras, la main : classés par robot et par exercice, tous simulés.', href: '/films' },
 ];
 ---
 
@@ -32,8 +37,9 @@ const portes = [
 		<p class="p-sur">La recherche</p>
 		<h1 class="p-titre">Ce que le domaine sait, ce que nous cherchons</h1>
 		<p class="p-chapeau">
-			L'état de l'art de la robotique humanoïde en 2025 et 2026, établi le 25 novembre 2026 et mis à jour le 2 décembre 2026 à partir de sources
-			publiques, chaque fait relié à sa source&nbsp;; et notre propre recherche, ouverte du premier cahier au dernier.
+			L'état de l'art de la robotique humanoïde en 2025 et 2026, établi le 25 novembre 2026 et mis à jour pour la dernière fois le 2 décembre
+			2026 à partir de sources publiques, chaque fait relié à sa source&nbsp;; et notre propre recherche, ouverte du premier cahier au dernier,
+			à jour au {aJour}.
 		</p>
 	</header>
 
@@ -57,7 +63,7 @@ const portes = [
 				))
 			}
 		</div>
-		<p class="p-note">Nouveau, le 29 novembre 2026&nbsp;: <a href="/recherche/choix-des-moteurs">« Le choix des moteurs »</a>, une ébauche de recherche&nbsp;: ce que N0.1 demande à ses servos, quatorze servos comparés fiche par fiche, la batterie et la tension qui baisse, et ce qu’utilisent dix-huit autres robots et bras.</p>
+		<p class="p-note">Le 29 novembre 2026&nbsp;: <a href="/recherche/choix-des-moteurs">« Le choix des moteurs »</a>, une ébauche de recherche&nbsp;: ce que N0.1 demande à ses servos, quatorze servos comparés fiche par fiche, la batterie et la tension qui baisse, et ce qu’utilisent dix-huit autres robots et bras.</p>
 		<p class="p-note">Le 28 novembre 2026&nbsp;: <a href="/recherche/le-palier">« Le palier de 32&nbsp;cm/s, et ce qui l’a débloqué »</a>&nbsp;: de 34 à 58&nbsp;cm/s en une journée, quatre idées de recherche, chacune testée contre un témoin.</p>
 		<p class="p-note">Le 28 novembre 2026&nbsp;: <a href="/recherche/plusieurs-cartes">« Deux cartes, une seule file »</a>, notre méthode pour entraîner sur plusieurs machines sans temps mort, et un appel&nbsp;: prêtez-nous des heures de GPU.</p>
 		<p class="p-note">Le 27 novembre 2026&nbsp;: <a href="/recherche/reseau">« Pourquoi ce réseau&nbsp;? »</a>, le rapport sur le cerveau de N0.1&nbsp;: combien de couches, combien de paramètres, ce que nous avons testé et trouvé.</p>

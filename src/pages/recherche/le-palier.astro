@@ -1,22 +1,27 @@
 ---
 /**
- * « Le palier de 32 cm/s, et ce qui l'a débloqué » (Yoan, 28.11.2026 21:31 : « c'est quoi qui nous a débloqués ? On doit le noter : ça
+ * « Le palier de 32 cm/s, et ce qui l'a débloqué » (le fondateur, 28.11.2026 21:31 : « c'est quoi qui nous a débloqués ? On doit le noter : ça
  * faisait des jours qu'on tournait autour de 32 cm/s. Ça doit être clairement expliqué comme un gros palier débloqué par la recherche, sur
  * le site »). Écrit depuis les cahiers (dyad : R-245 § 4 et § 5.1, R-246 § 4, R-248 § 3) et les bancs : la puissance et la foulée des deux
  * records lues dans leurs bilans (L76-chasse-150150, banc-fin-26-28-ref, à 27 cm/s ; R248-J3-512-256-128-150210, banc-course-42-60, à
  * 60 cm/s), les pas d'apprentissage par jour comptés dans la file. Le graphique : navitek-recherche/graphique_palier.py (dérivé de
  * historique-vitesse.json). La carte prêtée est décrite sans rien qui identifie son propriétaire.
  * La lecture à voix haute : public/recherche/le-palier-lecture.mp3 (loops/outils/voix/lecture_haute.py, la voix Sylvie).
+ * 11.12.2026 (les recommandations du site, section B) : la date dit ce que la page couvre (le 28, la nuit et la journée du 29, l'objectif
+ * relevé le 1er décembre) et quand elle a été relue ; la légende du graphique lit les records dans palier-graphiques.json ; « six à
+ * dix-huit graines » (R-248 en jugeait dix-huit) ; le record du soir du 29 (65,35, R-267) ; « l'idée du fondateur » au lieu de son nom ;
+ * la suite, lue dans derniers-records.json.
  */
 import Base from '../../layouts/Base.astro';
 import '../../styles/pages.css';
 import G from '../../data/palier-graphiques.json';
+import derniers from '../../data/derniers-records.json';
 
 const etapes = [
 	{
 		h: '8 h 08',
 		t: 'Payer l’avance, pas la tenue',
-		qui: 'l’idée de Yoan · R-245',
+		qui: 'l’idée du fondateur · R-245',
 		avant: 'La récompense payait le robot de rester debout. Il apprenait d’abord à ne pas tomber, et un robot immobile touchait sa paie.',
 		apres: 'Tout ce qui n’est pas la vitesse est payé au prorata de l’avance : immobile, un robot ne touche plus rien. Et une première chute ne coûte rien ; seule la chute qui se répète coûte.',
 		preuve: 'Parti de zéro, il apprend à marcher dans les six graines sur six, en 20 millions de pas (cinq minutes et demie chacune) : 27,6 cm/s à 28 cm/s demandés. Le témoin, avec l’ancienne récompense, reste immobile (0,1 cm/s), comme 200 millions de pas la veille.',
@@ -32,7 +37,7 @@ const etapes = [
 	{
 		h: '14 h 46',
 		t: 'Une course à imiter, à quatre pas par seconde',
-		qui: 'l’idée de Yoan · R-246',
+		qui: 'l’idée du fondateur · R-246',
 		avant: 'Le robot imitait une marche humaine. Notre record faisait 2,5 pas par seconde.',
 		apres: 'Il imite une course humaine (deux courses de la base de mouvements de Carnegie Mellon) ramenée à sa taille et à ses servos : quatre pas par seconde, à toutes les vitesses.',
 		preuve: 'À 42 cm/s demandés, 6,9 cm/s de plus que la marche à imiter, en médiane de six paires de graines. Puis 52,2 cm/s. Les robots ont pris le tempo, quatre pas par seconde ; pas le vol : aucun pied ne quitte encore le sol.',
@@ -43,7 +48,7 @@ const etapes = [
 		qui: 'R-248',
 		avant: 'Un record d’une seule graine ne fait pas une loi.',
 		apres: 'Six graines neuves de la même recette ; trois formes de réseau ; et les six courses de l’après-midi reprises pour 40 millions de pas de plus.',
-		preuve: 'La recette se répète : 46,1 cm/s en médiane, les six à 29 ou 30 robots debout. Le réseau ne change presque rien en médiane. Apprendre plus longtemps, si : +5,3 cm/s en médiane. La meilleure des dix-huit graines : 56,3 cm/s, les 30 robots debout. Rejugée plus haut le soir même (70 et 80 cm/s demandés), une autre tient 57,9 cm/s, 23 robots debout. Et la meilleure, reprise la nuit suivante pour 40 millions de pas de plus : 59,9 cm/s, 24 robots debout. Reprises encore, en leur demandant de plus en plus : 63,2 cm/s au petit matin, puis 64,3 cm/s avec les 30 robots debout : l’objectif de 60 est dépassé. Reprise une sixième fois, la lignée ne gagne plus en moyenne ; une graine neuve tient 65,1 cm/s, les 30 robots debout.',
+		preuve: 'La recette se répète : 46,1 cm/s en médiane, les six à 29 ou 30 robots debout. Le réseau ne change presque rien en médiane. Apprendre plus longtemps, si : +5,3 cm/s en médiane. La meilleure des dix-huit graines : 56,3 cm/s, les 30 robots debout. Rejugée plus haut le soir même (70 et 80 cm/s demandés), une autre tient 57,9 cm/s, 23 robots debout. Et la meilleure, reprise la nuit suivante pour 40 millions de pas de plus : 59,9 cm/s, 24 robots debout. Reprises encore, en leur demandant de plus en plus : 63,2 cm/s au petit matin, puis 64,3 cm/s avec les 30 robots debout : l’objectif de 60 est dépassé. Reprise une sixième fois, la lignée ne gagne plus en moyenne ; une graine neuve tient 65,1 cm/s, les 30 robots debout. Le soir, une course de R-267 tient 65,35 cm/s, 27 robots debout : le record de N0.1 depuis.',
 	},
 ];
 const compare = [
@@ -56,22 +61,29 @@ const compare = [
 	{ q: 'Travail mécanique des servos', a: '2,09 W', b: '2,09 W' },
 	{ q: 'Coût du transport', a: '6,5', b: '3,9' },
 ];
+// Les records successifs du 28 et du 29 (la règle de l'historique : 20 robots debout ou plus sur 30, tous bancs), lus dans le JSON du graphique.
+const v1 = (x: number) => (Math.round(x * 100) % 10 === 0 ? x.toFixed(1) : x.toFixed(2)).replace('.', ',');
+const liste = (j: string) => (G.records as Record<string, { vitesse: number }[]>)[j].map((x) => v1(x.vitesse));
+const r28 = liste('2026-11-28');
+const r29 = liste('2026-11-29');
+const n01 = derniers.records.find((d) => d.robot === 'N0.1');
+const n08 = derniers.records.find((d) => d.robot === 'N0.8');
 // La typographie française : une espace insécable avant « : », « ; », « ? », « ! » (jamais une ligne qui commence par l'un d'eux).
 const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 ---
 
 <Base
 	title="Le palier de 32 cm/s — Navitek Robolabs"
-	description="Pendant sept jours, N0.1 a plafonné entre 28 et 34 cm/s. Le 28 novembre, il est passé à 57,9 cm/s, puis à 65,1 le lendemain : notre objectif de 60 est dépassé. Ce qui l'a débloqué : quatre idées de recherche, chacune testée contre un témoin."
+	description="Pendant sept jours, N0.1 a plafonné entre 28 et 34 cm/s, en simulation. Le 28 novembre, il est passé à 57,9 cm/s, puis à 65,1 le lendemain avec les 30 robots debout, et 65,35 le soir : notre objectif de 60 était dépassé. Ce qui l'a débloqué : quatre idées de recherche, chacune testée contre un témoin."
 	current="recherche"
 >
 	<header class="p-tete">
-		<p class="p-sur">Recherche · 28 novembre 2026 · le palier débloqué</p>
+		<p class="p-sur">Recherche · le 28 et le 29 novembre 2026 · relu le 11 décembre 2026</p>
 		<h1 class="p-titre">Le palier de 32&nbsp;cm/s, et ce qui l’a débloqué</h1>
 		<p class="p-chapeau">
 			Du 21 au 27 novembre, N0.1 plafonnait entre 28 et 34&nbsp;cm/s, malgré deux semaines de programmes d’apprentissage. Le 28,
 			en une journée, il est passé à <strong>57,9&nbsp;cm/s</strong>. La nuit suivante, en continuant d’apprendre et en lui demandant toujours plus, il a dépassé <strong>notre objectif
-			de 60</strong>&nbsp;: <strong>65,1&nbsp;cm/s</strong>, les 30 robots debout.
+			de 60</strong>&nbsp;: <strong>65,1&nbsp;cm/s</strong>, les 30 robots debout (et 65,35 le soir, 27 debout). Tout est simulé.
 			Aucune pièce n’a changé, aucun moteur plus fort&nbsp;: les mêmes dix-sept servos SG90, sur les mêmes quatre piles. Ce sont
 			quatre idées de recherche, chacune testée contre un témoin. Les voici, dans l’ordre où elles sont venues.
 		</p>
@@ -88,7 +100,8 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 		<Fragment set:html={G.par_jour} />
 		<figcaption>
 			Chaque barre&nbsp;: la meilleure vitesse tenue ce jour-là, 20 robots debout ou plus sur 30, à 4,8&nbsp;V, jugée à la physique
-			fine. Les records de la journée du 28, dans l’ordre&nbsp;: 39,1, puis 48,9, 52,2, 54,0, 56,3 et 57,9&nbsp;cm/s&nbsp;; la nuit et la journée suivantes, 59,9, 60,9, 61,9, 62,2, 63,2, 64,3, 64,6 et 65,1.
+			fine, en simulation. Les records successifs, recomptés sur tous les bancs&nbsp;: le 28, {r28.join(', ')}&nbsp;cm/s&nbsp;; la nuit et
+			la journée du 29, {r29.join(', ')}.
 		</figcaption>
 	</figure>
 
@@ -99,7 +112,7 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 			<li><b>C’était ce qu’on payait</b>&nbsp;: la récompense payait la tenue, il fallait payer l’avance.</li>
 			<li><b>Et ce qu’on montrait</b>&nbsp;: une marche à 2,5 pas par seconde&nbsp;; une course à quatre pas par seconde a montré le tempo.</li>
 			<li><b>Puis demander plus, et laisser apprendre plus longtemps</b>&nbsp;: les robots savaient aller plus vite que ce que notre banc leur demandait.</li>
-			<li><b>Les deux cartes graphiques n’ont pas débloqué le palier&nbsp;: elles ont accéléré les réponses.</b> Quatre idées, chacune testée sur six à douze graines, en une journée.</li>
+			<li><b>Les deux cartes graphiques n’ont pas débloqué le palier&nbsp;: elles ont accéléré les réponses.</b> Quatre idées, chacune testée sur six à dix-huit graines, en une journée.</li>
 		</ol>
 	</section>
 
@@ -154,7 +167,8 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 		<p class="p-code">Ce qui reste</p>
 		<ul class="pl-reste">
 			<li><b>Au-delà de 60&nbsp;cm/s</b>&nbsp;: l’objectif est atteint et dépassé (65,1&nbsp;cm/s, les 30 robots debout). Le suivant&nbsp;:
-				75&nbsp;cm/s, deux fois sa taille par seconde (le 29 novembre), puis 90&nbsp;cm/s depuis le 1er décembre.</li>
+				75&nbsp;cm/s, deux fois sa taille par seconde (le 29 novembre), puis 90&nbsp;cm/s depuis le 1er décembre.
+				{n01 && n08 && <>Au 11 décembre, le record de N0.1 reste {v1(n01.vitesse)}&nbsp;cm/s ({n01.cahier})&nbsp;; N0.8, le même corps aux servos plus forts aux hanches et aux genoux, tient {v1(n08.vitesse)}&nbsp;cm/s ({n08.cahier}, {n08.debout} debout). <a href="/robots">Les robots</a>.</>}</li>
 			<li><b>Le vol</b>&nbsp;: aucun robot ne quitte encore le sol. C’est une marche très rapide, pas encore une course.</li>
 			<li><b>Le robot imprimé</b>&nbsp;: tout ceci est simulé, avec les vrais couples des SG90.</li>
 		</ul>
@@ -399,6 +413,12 @@ const fr = (s: string) => s.replace(/ ([:;?!])/g, ' $1');
 	.pl-tab th.pl-h {
 		white-space: normal;
 		width: 27%;
+	}
+	.pl-reste a {
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
 	}
 	.pl-liens {
 		margin-top: 0.9rem;

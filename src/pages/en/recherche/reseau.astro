@@ -166,7 +166,7 @@ const svgEn = (svg: string) =>
 		<p class="p-sur">Research report · R-242 · November 27, 2026 · final verdict on November 28 at 4:12 p.m.</p>
 		<h1 class="p-titre">Why this network? How many layers, how many parameters</h1>
 		<p class="p-chapeau">
-			N0.1's brain is a neural network of 2 layers of 256 neurons. We had chosen it without a study. Yoan asked us to justify it, as a
+			N0.1's brain is a neural network of 2 layers of 256 neurons. We had chosen it without a study. The founder asked us to justify it, as a
 			researcher would: here is what we tested, what we found, and our verdict.
 		</p>
 		<p class="rr-verdict">
@@ -191,7 +191,7 @@ const svgEn = (svg: string) =>
 			<li><b>A bigger network cannot take over our settings as they are.</b> Grown without changing anything it computes, it walks like ours; but at the first training update, it collapses. The cause is the learning rate, tuned for 2 × 256.</li>
 			<li><b>With a start ten times gentler, the big networks hold, and go a little faster</b>: 1,024 × 2 +2.2 cm/s, 4 layers +1.9, over six pairs. At 6 and 10 layers, everything still collapses. <b>On twelve new seeds, that gain vanishes</b>: it was the noise of six pairs.</li>
 			<li><b>What really holds the speed back is the reward</b>: it mostly pays for posture, speed counts for only 8 to 10%, and a fall is expensive. Standing still, a robot already collects almost everything.</li>
-			<li><b>Paid for progress rather than for staying up (Yoan's idea), walking emerges from scratch in five minutes</b>, on every seed: 25 to 28 cm/s with 28 requested, every robot standing.</li>
+			<li><b>Paid for progress rather than for staying up (the founder's idea), walking emerges from scratch in five minutes</b>, on every seed: 25 to 28 cm/s with 28 requested, every robot standing.</li>
 			<li><b>Our test bench is not perfectly repeatable</b>: the same robot, judged ten times, keeps 19 to 26 robots standing out of 30. A gap on a single seed proves nothing.</li>
 			<li><b>The verdict: 4 × 256.</b> With today's reward, started from scratch, 4 layers of 256 learn to walk in a third less compute time than our network, without losing anything on the bench. To resume the earlier lineages, our 2 × 256 is enough.</li>
 		</ol>
@@ -285,7 +285,7 @@ const svgEn = (svg: string) =>
 		<p class="p-code">The results</p>
 		<h2 class="rr-h">1. From scratch, 60 million steps</h2>
 		<p>Without a starting robot, with our reward: both networks learn to stay standing, then stop there. Commanded at 10, 20 or 28 cm/s, they stay in place.</p>
-		<p><b>Our measure of learning speed</b>, Yoan's 80/20 rule: the number of training steps needed to stay <b>standing 8 seconds out of 10</b>. Everything happens in the first 20 million steps; that is where we look.</p>
+		<p><b>Our measure of learning speed</b>, the founder's 80/20 rule: the number of training steps needed to stay <b>standing 8 seconds out of 10</b>. Everything happens in the first 20 million steps; that is where we look.</p>
 		<figure class="rr-fig">
 			<Fragment set:html={svgEn(G.pilotes)} />
 			<figcaption>
@@ -442,9 +442,9 @@ const svgEn = (svg: string) =>
 			(notebook R-243).
 		</p>
 
-		<h2 class="rr-h">8. Yoan's idea: pay for progress, not for staying up</h2>
+		<h2 class="rr-h">8. The founder's idea: pay for progress, not for staying up</h2>
 		<p>
-			On the morning of November 28, Yoan: “What matters is not preventing the fall… It is learning that gets rewarded, not standing up.”
+			On the morning of November 28, the founder: “What matters is not preventing the fall… It is learning that gets rewarded, not standing up.”
 			Two new rules (notebook R-245): everything that is not speed is paid <b>in proportion to progress</b> (standing still, a robot no
 			longer collects anything); and a <b>first fall costs nothing</b>, only a repeated fall costs. From scratch, 20 million steps, five
 			and a half minutes of graphics card, six seeds per reward.
@@ -470,7 +470,7 @@ const svgEn = (svg: string) =>
 		<h2 class="rr-h">9. What is running today</h2>
 		<ul class="rr-bref">
 			<li><b>Asking them for more, done</b>: the runners born from scratch, paid for progress, with a command rising from 30 to 60 cm/s as they follow it (60 million steps): <b>N0.1's record, 39.1 cm/s</b>, all 30 robots standing. Six more seeds are running, to know whether it is the recipe or one seed's luck.</li>
-			<li><b>Tonight, Yoan's run</b>: a jog at 42 cm/s, from scratch, with a reference run at 42, 50 and 60 cm/s.</li>
+			<li><b>Tonight, the founder's run</b>: a jog at 42 cm/s, from scratch, with a reference run at 42, 50 and 60 cm/s.</li>
 			<li><b>N1, the last trial, finished</b>: the four shapes from scratch, with the reward paid for progress (24 runs, on the graphics card lent by a friend, <a href="/en/recherche/plusieurs-cartes">our second machine</a>). The verdict, in section 11.</li>
 		</ul>
 
@@ -503,7 +503,7 @@ const svgEn = (svg: string) =>
 		</p>
 		<figure class="rr-fig">
 			<Fragment set:html={svgEn(G.n1_suivi)} />
-			<figcaption>Command tracking while learning (the robot's speed over the requested speed), the median of the six seeds; the dotted line: 8 out of 10, Yoan's rule carried over to walking.</figcaption>
+			<figcaption>Command tracking while learning (the robot's speed over the requested speed), the median of the six seeds; the dotted line: 8 out of 10, the founder's rule carried over to walking.</figcaption>
 		</figure>
 		<div class="rr-tab">
 			<table>
@@ -551,7 +551,7 @@ const svgEn = (svg: string) =>
 			<li><b>A single seed proves nothing</b>: our bench varies by several robots from one judgement to the next; we always compare over several paired seeds.</li>
 		</ol>
 		<p class="p-note">
-			<b>Our recommendation, final:</b> for any new training from scratch, with the reward paid for progress (Yoan's idea, the one behind
+			<b>Our recommendation, final:</b> for any new training from scratch, with the reward paid for progress (the founder's idea, the one behind
 			the 39.1 cm/s record), <b>switch to 4 × 256</b>: a third less compute time to learn to walk, nothing lost on the bench. The earlier
 			lineages, learned with the old reward, keep their 2 × 256: enlarging them brings nothing. And do not grow any further: 1,024 × 2
 			learns less well and goes slower. Tonight, the record's recipe in 4 × 256 and in the field's shape, which goes fastest on the bench.
