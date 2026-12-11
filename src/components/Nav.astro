@@ -2,7 +2,7 @@
 import { versAnglais } from '../lib/langue';
 
 const { current, langue = 'fr', autre } = Astro.props as {
-	current: 'home' | 'these' | 'robots' | 'bras' | 'mains' | 'moteurs' | 'batteries' | 'carte' | 'exercices' | 'recherche' | 'build' | 'achat' | 'code' | 'films' | 'journal' | 'pourquoi' | 'questions' | 'en';
+	current: 'home' | 'these' | 'robots' | 'bras' | 'mains' | 'moteurs' | 'batteries' | 'carte' | 'exercices' | 'recherche' | 'build' | 'achat' | 'code' | 'films' | 'journal' | 'pourquoi' | 'questions' | 'participer' | 'en';
 	langue?: 'fr' | 'en';
 	autre?: string; // la même page dans l'autre langue, quand elle existe (Base.astro, src/lib/langue.ts)
 };
@@ -26,6 +26,7 @@ const links = [
 	{ id: 'films', label: 'Films', href: '/films' },
 	{ id: 'journal', label: 'Journal', href: '/journal' },
 	{ id: 'pourquoi', label: en ? 'Why' : 'Pourquoi', href: '/pourquoi' },
+	{ id: 'participer', label: en ? 'Get involved' : 'Participer', href: '/participer' }, // 11.12.2026 : la page des quatre portes
 ].map((l) => {
 	if (!en) return { ...l, fr: false };
 	const v = versAnglais(l.href);
