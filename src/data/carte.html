@@ -1,9 +1,9 @@
 <h2 id="en-bref">En bref</h2>
 <ol>
-<li><strong>La mémoire n’a jamais été notre limite.</strong> On croyait la carte pleine. À 4 096 robots simulés en parallèle, notre script d’entraînement de N0.1 n’y prend qu’environ un demi-gigaoctet. Sur la RTX 3060 Ti (8 Go), 32 768 robots passent ; sur la RTX 5070 Ti (16 Go), 65 536 passent aussi.</li>
-<li><strong>Le débit, lui, montait avec le nombre de robots.</strong> À 4 096, les deux cartes attendaient le reste du programme : 40 364 décisions par seconde pour l’une, 45 094 pour l’autre. À 32 768, la 3060 Ti en fait 105 004 et la 5070 Ti 250 058.</li>
-<li><strong>Plus de décisions par seconde n’est pas plus d’apprentissage.</strong> Sans changer le réglage d’apprentissage, 16 384 et 32 768 robots ont appris moins que 4 096, même à la minute : après 4 minutes, 2,38 s et 0,89 s debout en moyenne, contre 5,25 s (section 5).</li>
-<li><strong>Un levier n’a rien rendu : le solveur.</strong> Baisser ses itérations de 100 à 4 n’a rien changé au débit (40 231, 39 402 et 39 364 décisions par seconde) : il s’arrête de lui-même bien avant.</li>
+<li><strong>La mémoire n’a jamais été notre limite.</strong> On croyait la carte pleine. À 4 096 robots simulés en parallèle, notre script d’entraînement de N0.1 n’y prend qu’environ 0,5 Go (0,46 Go réservés par PyTorch). Sur la RTX 3060 Ti (8 Go), 32 768 robots passent ; sur la RTX 5070 Ti (16 Go), 65 536 passent aussi.</li>
+<li><strong>Le débit, lui, montait avec le nombre de robots.</strong> À 4 096, les deux cartes attendaient le reste du programme : 40 820 décisions par seconde pour l’une, 46 042 pour l’autre. À 32 768, la 3060 Ti en fait 105 004 et la 5070 Ti 250 058.</li>
+<li><strong>Plus de décisions par seconde n’est pas plus d’apprentissage.</strong> Sans changer le réglage d’apprentissage, 16 384 et 32 768 robots ont appris moins que 4 096, même à la minute : après 4 minutes, 2,38 s pour 16 384, et 0,89 s pour 32 768 à la fin de sa course (3,51 min) debout en moyenne, contre 5,25 s (section 5).</li>
+<li><strong>Un levier n’a rien rendu : le solveur.</strong> Baisser ses itérations de 100 à 4 n’a rien changé au débit (40 439, 39 608 et 39 592 décisions par seconde) : il s’arrête de lui-même bien avant.</li>
 <li><strong>La méthode tient en quatre gestes,</strong> à la section 6 : mesurer où va le temps, monter le nombre de robots par paliers en notant la mémoire, vérifier l’apprentissage à la même minute, puis seulement régler.</li>
 </ol>
 <h2 id="1-notre-installation">1. Notre installation</h2>
@@ -72,21 +72,21 @@
 <td>0,37 Go</td>
 <td>0,46 Go</td>
 <td>1,76 Go</td>
-<td>40 364</td>
+<td>40 820</td>
 </tr>
 <tr>
 <td>8 192</td>
 <td>0,70 Go</td>
 <td>0,81 Go</td>
 <td>2,37 Go</td>
-<td>57 165</td>
+<td>58 126</td>
 </tr>
 <tr>
 <td>16 384</td>
 <td>1,39 Go</td>
 <td>1,59 Go</td>
 <td>3,71 Go</td>
-<td>84 490</td>
+<td>81 922</td>
 </tr>
 <tr>
 <td>32 768</td>
@@ -112,13 +112,13 @@
 <td>4 096</td>
 <td>0,43 Go</td>
 <td>0,53 Go</td>
-<td>45 094</td>
+<td>46 042</td>
 </tr>
 <tr>
 <td>8 192</td>
 <td>0,75 Go</td>
 <td>0,91 Go</td>
-<td>78 428</td>
+<td>78 629</td>
 </tr>
 <tr>
 <td>16 384</td>
@@ -143,7 +143,7 @@
 <p>Ce qu’on en tire :</p>
 <ul>
 <li><strong>La mémoire suit une droite :</strong> environ 0,16 Go de plus par millier de robots sur la 3060 Ti. Son plafond tombe vers 40 000 robots ; personne ne l’avait cherché.</li>
-<li><strong>La 5070 Ti ne se montre qu’à beaucoup de robots :</strong> 1,1 fois la 3060 Ti à 4 096, 1,4 fois à 8 192, 1,7 fois à 16 384, 2,4 fois à 32 768. À notre réglage habituel, on gaspillait la carte prêtée.</li>
+<li><strong>La 5070 Ti ne se montre qu’à beaucoup de robots :</strong> 1,1 fois la 3060 Ti à 4 096, 1,4 fois à 8 192, 1,7 fois à 16 384, 2,4 fois à 32 768. À notre réglage habituel (4 096 robots), elle tourne donc bien en dessous de son débit possible ; mais plus de robots n’apprend pas plus vite sans changer le réglage d’apprentissage (section 5).</li>
 </ul>
 <p>Les limites de ces chiffres, en clair :</p>
 <ul>
@@ -165,22 +165,22 @@
 <tbody>
 <tr>
 <td>d’origine (100 / 50)</td>
-<td>40 231</td>
+<td>40 439</td>
 <td>6,43 s</td>
 </tr>
 <tr>
 <td>10 / 10</td>
-<td>39 402</td>
+<td>39 608</td>
 <td>6,56 s</td>
 </tr>
 <tr>
 <td>4 / 4</td>
-<td>39 364</td>
+<td>39 592</td>
 <td>6,55 s</td>
 </tr>
 </tbody>
 </table></div>
-<p>Aucun gain. Sur une scène aussi simple (six contacts au sol), le solveur atteint sa précision en quelques itérations et s’arrête de lui-même : le plafond de 100 ne mord jamais. On garde le réglage d’origine.</p>
+<p>Aucun gain. Sur une scène aussi simple (six contacts au sol), le solveur atteint sa précision en quelques itérations et s’arrête de lui-même : baisser le plafond de 100 n’a donc rien changé (nous le déduisons du débit et de l’apprentissage identiques ; nous n’avons pas compté les itérations faites). On garde le réglage d’origine.</p>
 <h2 id="5-plus-de-robots-apprend-on-plus-vite">5. Plus de robots : apprend-on plus vite ?</h2>
 <p>Le débit ne dit pas si le robot apprend. On a donc lancé la même recette, avec la même graine, à trois nombres de robots, 30 millions de pas chacune sur la RTX 3060 Ti, sans rien changer d’autre (24 décisions par robot et par itération, 5 passes d’apprentissage). On lit la durée moyenne d’un essai : plus elle est longue, mieux le robot tient (10 s au plus).</p>
 <div class="m-tab" role="region" tabindex="0" aria-label="Tableau 5 (il défile de côté)"><table style="min-width: 840px">
@@ -192,7 +192,7 @@
 <th>à la fin (environ 30 millions)</th>
 <th>minutes pour finir</th>
 <th>après 2 min</th>
-<th>après 4 min</th>
+<th>après 4 min (ou à la fin si plus tôt)</th>
 </tr>
 </thead>
 <tbody>
@@ -221,11 +221,11 @@
 <td>0,89 s (27,5 millions)</td>
 <td>3,51</td>
 <td>0,73 s</td>
-<td>0,89 s</td>
+<td>0,89 s (fin, à 3,51 min)</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Plus de robots a appris moins, au même nombre de pas comme à la même minute.</strong> Après 4 minutes, le robot entraîné avec 4 096 robots en parallèle tient 5,25 s en moyenne ; avec 16 384, 2,38 s ; avec 32 768, 0,89 s, presque rien.</p>
+<p><strong>Plus de robots a appris moins, au même nombre de pas comme à la même minute.</strong> Après 4 minutes, le robot entraîné avec 4 096 robots en parallèle tient 5,25 s en moyenne ; avec 16 384, 2,38 s ; avec 32 768, 0,89 s à la fin de sa course (3,51 min), presque rien.</p>
 <p>La raison : à chaque itération, le réseau apprend une fois sur tout ce que les robots ont vécu. Avec 8 fois plus de robots, une itération contient 8 fois plus d’expérience, mais le réseau ne se met à jour que 8 fois moins souvent par million de pas : environ 35 mises à jour en 30 millions de pas à 32 768, contre plus de 300 à 4 096.</p>
 <p>Ce que ça veut dire pour votre carte : <strong>le débit ne vaut rien sans le réglage d’apprentissage qui va avec.</strong> Pour profiter de plus de robots, il faut aussi plus de mises à jour par lot (plus de passes, plus de morceaux), un pas d’apprentissage plus grand, ou un déroulé plus court. C’est notre prochaine expérience ; jusque-là, nous restons à 4 096. Limite de cette mesure : une seule graine par palier, sur un seul robot (N0.1) ; l’écart est grand, mais il reste à refaire sur d’autres graines.</p>
 <h2 id="6-la-méthode-pour-votre-carte">6. La méthode, pour votre carte</h2>
@@ -236,7 +236,7 @@
 <li><strong>Régler ensuite, un levier à la fois,</strong> chacun avec son pari écrit avant et son témoin : le solveur, le calcul des récompenses, la longueur du déroulé.</li>
 </ol>
 <h2 id="7-les-données">7. Les données</h2>
-<p>Les journaux bruts de chaque course citée sont en téléchargement : une ligne JSON par mesure (le pas, les minutes, les décisions par seconde, la mémoire).</p>
+<p>Les journaux bruts de chaque course citée sont en téléchargement : une ligne JSON par mesure (le pas, les minutes, les décisions par seconde, la mémoire). <strong>Règle du débit cité :</strong> la médiane de <code>decisions_par_s</code> sur le dernier tiers des lignes de chaque journal, arrondi vers le haut (4 lignes sur 10, 2 sur 5, 14 sur 40, la dernière quand il n’y en a qu’une ou deux). Le chiffre à 65 536 robots (environ 350 000) n’a pas de journal : la course n’a écrit aucune ligne ; il est lu de son temps total dans R-332 § 5, compilation comprise.</p>
 <ul>
 <li>RTX 3060 Ti : <a href="/carte/tour-rtx3060ti-4096-mondes.jsonl">4 096</a>, <a href="/carte/tour-rtx3060ti-8192-mondes.jsonl">8 192</a>, <a href="/carte/tour-rtx3060ti-16384-mondes.jsonl">16 384</a>, <a href="/carte/tour-rtx3060ti-32768-mondes.jsonl">32 768</a>.</li>
 <li>RTX 5070 Ti : <a href="/carte/pret-rtx5070ti-4096-mondes.jsonl">4 096</a>, <a href="/carte/pret-rtx5070ti-8192-mondes.jsonl">8 192</a>, <a href="/carte/pret-rtx5070ti-16384-mondes.jsonl">16 384</a>, <a href="/carte/pret-rtx5070ti-32768-mondes.jsonl">32 768</a>.</li>
