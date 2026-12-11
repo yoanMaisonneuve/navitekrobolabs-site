@@ -159,12 +159,13 @@ v.addEventListener('change',function(){a.playbackRate=parseFloat(v.value);});})(
   </figure>
   <div class="chiffres">
     <div><b>277</b><span>cahiers de recherche, du 6 octobre au 11 décembre 2026</span></div>
-    <div><b>1 918</b><span>prédictions écrites avant l'essai</span></div>
-    <div><b>925</b><span>réfutées : on les publie aussi</span></div>
-    <div><b>116,1&nbsp;G</b><span>pas de simulation (1964 apprentissages)</span></div>
+    <div><b>1 924</b><span>prédictions écrites avant l'essai</span></div>
+    <div><b>934</b><span>réfutées : on les publie aussi</span></div>
+    <div><b>116,6&nbsp;G</b><span>pas de simulation (1 968 apprentissages)</span></div>
     <div><b>173</b><span>erreurs notées, chacune avec sa règle</span></div>
   </div>
-  <div class='encadre' style='margin-top:18px'><h3>Télécharger, pour s'en servir</h3><p>La dernière version publiée du modèle de marche de N0.1 (version 2026.11.29, R263-T-MK2J3-150261) et ses données&nbsp;: les poids, le même réseau en ONNX, le robot pour MuJoCo, le code et tous les départs de son banc. Licences&nbsp;: <a href='https://creativecommons.org/licenses/by/4.0/deed.fr'>CC&nbsp;BY&nbsp;4.0</a> (modèles, données, textes)&nbsp;; <a href='https://opensource.org/license/mit'>MIT</a> (code).</p><p><a class='bouton' href='https://ymiaconseil.com/navitek/telechargements/2026.11.29/navitek-n0.1-marche-2026.11.29-modele.zip'>Le modèle (2,65&nbsp;Mo)</a> <a class='bouton b2' href='https://ymiaconseil.com/navitek/telechargements/2026.11.29/navitek-n0.1-marche-2026.11.29-donnees.zip'>Les données (7,29&nbsp;Mo)</a> <a href='https://ymiaconseil.com/navitek/telechargements/'>toutes les versions</a> (dont celles de ses variantes N0.8a et N0.8, nommées dans le manifeste)</p><p class='note'>Les empreintes SHA-256, pour vérifier un fichier reçu&nbsp;: le modèle, <code class='empreinte'>e1d47baea314353d1f1220fb0c6beb6f005d01bd582fc4cf118ff5400448c41d</code>&nbsp;; les données, <code class='empreinte'>6d4eeeb1a3f7bbaced6d663311ca2d5649ac4e004b3382d5586ecd3e683ede97</code>.</p></div>
+  <p class="note">Les comptes du 11 décembre 2026 à 08&nbsp;h&nbsp;58 (le même instantané que <a href="https://navitekrobolabs.com/projet/">le projet en une page</a>).</p>
+  <div class='encadre' style='margin-top:18px'><h3>Télécharger, pour s'en servir</h3><p>La dernière version publiée du modèle de marche de N0.1 (version 2026.11.29, R263-T-MK2J3-150261) et ses données&nbsp;: les poids, le même réseau en ONNX, le robot pour MuJoCo, le code et tous les départs de son banc. Licences&nbsp;: <a href='https://creativecommons.org/licenses/by/4.0/deed.fr'>CC&nbsp;BY&nbsp;4.0</a> (modèles, données, textes)&nbsp;; <a href='https://opensource.org/license/mit'>MIT</a> (code).</p><p><a class='bouton' href='https://ymiaconseil.com/navitek/telechargements/2026.11.29/navitek-n0.1-marche-2026.11.29-modele.zip'>Le modèle (2,65&nbsp;Mo)</a> <a class='bouton b2' href='https://ymiaconseil.com/navitek/telechargements/2026.11.29/navitek-n0.1-marche-2026.11.29-donnees.zip'>Les données (7,29&nbsp;Mo)</a> <a href='https://ymiaconseil.com/navitek/telechargements/'>toutes les versions</a> (dont celles de ses variantes N0.8a et N0.8, nommées dans le manifeste)</p><p class='note'>Les empreintes SHA-256, pour vérifier un fichier reçu&nbsp;: le modèle, <code class='empreinte'>29a7cb3021b744330b58ac7ba22a51c837c1eb113b92d76b9e2ec0d68e626726</code>&nbsp;; les données, <code class='empreinte'>fbd4a77a4584ad9083e51f9332c7e75e2de491dd55a3b319766518feca4d3edc</code>.</p></div>
 </header>
 <nav aria-label='Table des matières'><p class='code' style='margin-top:4px'>Table des matières</p><ol class='toc'><li><a href='#resume'><span>·</span>Résumé</a></li><li><a href='#ch1'><span>1</span>Introduction</a></li><li><a href='#ch2'><span>2</span>Ce qui existe</a></li><li><a href='#ch3'><span>3</span>Le robot</a></li><li><a href='#ch4'><span>4</span>La méthode</a></li><li><a href='#ch5'><span>5</span>Les résultats</a></li><li><a href='#ch6'><span>6</span>Discussion</a></li><li><a href='#ch7'><span>7</span>Conclusion et suite</a></li><li><a href='#annexes'><span>·</span>Annexes</a></li><li><a href='#declaration'><span>·</span>Déclaration d'usage de l'IA</a></li><li><a href='#references'><span>·</span>Références</a></li></ol></nav><h2 id='resume' data-chapitre="Résumé"><span class='n' aria-hidden='true'>Résumé</span>Résumé</h2><div class="resume">
 <p>Peut-on apprendre à un humanoïde de 37,5&nbsp;cm, imprimé en plastique et mû par dix-sept servomoteurs de modélisme de 9&nbsp;g (des SG90,
@@ -173,7 +174,7 @@ le pied&nbsp;? Nous l'apprenons en simulation (MuJoCo), sur une carte graphique 
 par apprentissage par renforcement (PPO), en imitant une marche de référence tirée d'une photo d'un pas humain (R-190), puis, pour la
 course, une course humaine de la base de capture de mouvement de Carnegie Mellon (R-246).</p>
 <p>La méthode est celle d'un cahier de laboratoire tenu en public&nbsp;: chaque essai écrit sa prédiction avant de tourner et son verdict
-après (1 918 prédictions dans 277 cahiers&nbsp;: 692 confirmées, 119 en partie, 925 réfutées)&nbsp;; toute mesure
+après (1 924 prédictions dans 277 cahiers&nbsp;: 700 confirmées, 119 en partie, 934 réfutées)&nbsp;; toute mesure
 nouvelle passe d'abord sur un cas dont on connaît la réponse&nbsp;; aucun résultat n'est annoncé avant d'avoir été vu en film. Un score de
 la marche, de 0 à 1, pèse quatre niveaux débloqués dans l'ordre&nbsp;: les grands pas, la vitesse, la fluidité, la sûreté.</p>
 <p>Résultats, à ce jour et en simulation&nbsp;: une marche droite qui obéit à 2, 5 et 10&nbsp;cm/s, un saut amorti depuis 6&nbsp;cm, un
@@ -324,7 +325,7 @@ pas de 3,7&nbsp;cm, piétine, tourne et quitte sa ligne&nbsp;; 4 robots sur 30 r
 quatre, filmé de plus haut pour le garder dans l'image.</figcaption></figure>
 <p><strong>Corriger par le vecteur, pas par la direction.</strong> Le principe du fondateur (R-217 §&nbsp;34)&nbsp;: ne pas payer le robot
 d'être sur la ligne, mais de la vitesse de côté qui l'y ramène. Mal codé (une cloche étroite, plate loin de la bonne correction), il n'a
-rien corrigé&nbsp;; bien codé (une pente partout), il a tenu sa ligne et couru à 32,7&nbsp;cm/s, notre record. Refait sur deux autres
+rien corrigé&nbsp;; bien codé (une pente partout), il a tenu sa ligne et couru à 32,7&nbsp;cm/s, notre record d'alors (le 21 novembre). Refait sur deux autres
 graines, ce record ne s'est pas refait&nbsp;: une chance sur trois (§&nbsp;43.1). Le principe tient&nbsp;; sa preuve, pas encore.</p>
 <p><strong>Le penché.</strong> Pencher le tronc plus en avant ne l'a pas fait courir plus vite en régime (deux départs)&nbsp;; au plafond,
 à 30&nbsp;cm/s, le plus penché restait le plus souvent debout. Un penché qui grandit avec l'accélération demandée rend la marche lente
@@ -548,7 +549,7 @@ n'achètent qu'un centimètre par seconde en médiane (R-262)&nbsp;: la suite pa
 C'est la voie de ses variantes N0.8a et N0.8 (71,25 et 75,29&nbsp;cm/s, R-276 et R-304), hors du cadre de cette thèse.</p>
 <p><strong>Ensuite</strong>&nbsp;: imprimer le premier gabarit, mesurer un vrai SG90, et passer du jumeau simulé au robot sur la table.
 Rien n'est encore imprimé.</p><h2 id='annexes' data-chapitre="Annexes"><span class='n' aria-hidden='true'>Annexes</span>Annexes</h2><div class="encadre"><h3>A. Le cahier de recherche</h3>
-<p>277 cahiers et 1 918 prédictions&nbsp;: 692 confirmées, 119 en partie, 925 réfutées, 76 à revoir, 106 en
+<p>277 cahiers et 1 924 prédictions&nbsp;: 700 confirmées, 119 en partie, 934 réfutées, 76 à revoir, 95 en
 attente. Chacun&nbsp;: la question, la prédiction avec sa crédence, le dispositif, le verdict, les films. <a href="https://ymiaconseil.com/navitek/recherche/">Le
 cahier de recherche</a>.</p></div>
 <div class="encadre"><h3>B. Les films</h3>

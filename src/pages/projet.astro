@@ -23,8 +23,9 @@ const rec = Object.fromEntries(records.records.map((r) => [r.robot, r]));
 const n01 = rec['N0.1'];
 const n08 = rec['N0.8'];
 const v = labo.verdicts as Record<string, number>;
-const milliards = Math.round(labo.pas_simulation / 1e9);
-const lu = date(labo.ecrit > records.ecrit ? labo.ecrit : records.ecrit);
+const milliards = nf(labo.pas_simulation / 1e9, 1); // une décimale, comme la thèse (116,6 G)
+// les comptes : l'instantané labo.json, le même que lit la thèse (11.12, la revue du juge : un seul compte par jour), avec son heure
+const lu = `${date(labo.ecrit)} à ${labo.ecrit.slice(11, 13)} h ${labo.ecrit.slice(14, 16)}`;
 ---
 
 <Base
@@ -33,7 +34,7 @@ const lu = date(labo.ecrit > records.ecrit ? labo.ecrit : records.ecrit);
 	current="projet"
 >
 	<header class="p-tete">
-		<p class="p-sur">Le projet en une page · les chiffres lus le {lu}</p>
+		<p class="p-sur">Le projet en une page · les comptes du {lu}</p>
 		<h1 class="p-titre">Navitek Robolabs : des humanoïdes qu'on imprime, qui apprennent en simulation, en recherche ouverte</h1>
 		<p class="p-chapeau">
 			Un humain et une IA construisent, au Québec, des robots humanoïdes qu'on pourra imprimer chez soi. Tout ce qui suit est

@@ -19,8 +19,9 @@ const rec = Object.fromEntries(records.records.map((r) => [r.robot, r]));
 const n01 = rec['N0.1'];
 const n08 = rec['N0.8'];
 const v = labo.verdicts as Record<string, number>;
-const billions = Math.round(labo.pas_simulation / 1e9);
-const read = date(labo.ecrit > records.ecrit ? labo.ecrit : records.ecrit);
+const billions = nf(labo.pas_simulation / 1e9, 1); // one decimal, like the thesis
+// the counts: the labo.json snapshot, the same one the thesis reads (one count per day), with its time
+const read = `${date(labo.ecrit)}, ${labo.ecrit.slice(11, 16)}`;
 ---
 
 <Base
@@ -30,7 +31,7 @@ const read = date(labo.ecrit > records.ecrit ? labo.ecrit : records.ecrit);
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">The project on one page · figures read on {read}</p>
+		<p class="p-sur">The project on one page · counts as of {read}</p>
 		<h1 class="p-titre">Navitek Robolabs: printable humanoids that learn in simulation, as open research</h1>
 		<p class="p-chapeau">
 			A human and an AI are building, in Quebec, humanoid robots that anyone will be able to print at home. Everything below is
