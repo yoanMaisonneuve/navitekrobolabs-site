@@ -9,7 +9,7 @@
 <h2 id="1-notre-installation">1. Notre installation</h2>
 <ul>
 <li><strong>Le simulateur :</strong> MuJoCo Warp, la version pour carte graphique de MuJoCo, écrite par Google DeepMind sur Warp de NVIDIA ; c’est l’un des solveurs du moteur Newton <span class="m-ref">[<a href="#s-1">1</a>, <a href="#s-2">2</a>]</span>. L’apprentissage, lui, est en PyTorch (PPO), en float32.</li>
-<li><strong>Le robot :</strong> N0.1, notre petit humanoïde de 33 cm à 17 servos SG90. Seuls ses pieds touchent le sol : six formes simples (une boîte et deux cylindres par pied) contre un plan ; aucun maillage n’entre dans les contacts. Au plus 32 contacts et 192 contraintes par robot.</li>
+<li><strong>Le robot :</strong> N0.1, notre petit humanoïde de 37,5 cm à 17 servos SG90. Seuls ses pieds touchent le sol : six formes simples (une boîte et deux cylindres par pied) contre un plan ; aucun maillage n’entre dans les contacts. Au plus 32 contacts et 192 contraintes par robot.</li>
 <li><strong>Le rythme :</strong> la physique avance par pas de 2 ms ; le robot décide toutes les 20 ms (10 pas de physique par décision), rejoués d’un bloc par un graphe CUDA.</li>
 <li><strong>Une itération :</strong> 24 décisions par robot, puis 5 passes d’apprentissage en 4 morceaux. À 4 096 robots : 98 304 décisions par itération.</li>
 <li><strong>Les deux cartes :</strong> la nôtre, une RTX 3060 Ti de 8 Go ; et une RTX 5070 Ti de 16 Go, prêtée par un proche, qui tourne deux courses à la fois quand son propriétaire ne s’en sert pas.</li>
