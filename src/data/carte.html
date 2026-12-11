@@ -1,0 +1,252 @@
+<h2 id="en-bref">En bref</h2>
+<ol>
+<li><strong>La mémoire n’a jamais été notre limite.</strong> On croyait la carte pleine. À 4 096 robots simulés en parallèle, notre script d’entraînement de N0.1 n’y prend qu’environ un demi-gigaoctet. Sur la RTX 3060 Ti (8 Go), 32 768 robots passent ; sur la RTX 5070 Ti (16 Go), 65 536 passent aussi.</li>
+<li><strong>Le débit, lui, montait avec le nombre de robots.</strong> À 4 096, les deux cartes attendaient le reste du programme : 40 364 décisions par seconde pour l’une, 45 094 pour l’autre. À 32 768, la 3060 Ti en fait 105 004 et la 5070 Ti 250 058.</li>
+<li><strong>Plus de décisions par seconde n’est pas plus d’apprentissage.</strong> Sans changer le réglage d’apprentissage, 16 384 et 32 768 robots ont appris moins que 4 096, même à la minute : après 4 minutes, 2,38 s et 0,89 s debout en moyenne, contre 5,25 s (section 5).</li>
+<li><strong>Un levier n’a rien rendu : le solveur.</strong> Baisser ses itérations de 100 à 4 n’a rien changé au débit (40 231, 39 402 et 39 364 décisions par seconde) : il s’arrête de lui-même bien avant.</li>
+<li><strong>La méthode tient en quatre gestes,</strong> à la section 6 : mesurer où va le temps, monter le nombre de robots par paliers en notant la mémoire, vérifier l’apprentissage à la même minute, puis seulement régler.</li>
+</ol>
+<h2 id="1-notre-installation">1. Notre installation</h2>
+<ul>
+<li><strong>Le simulateur :</strong> MuJoCo Warp, la version pour carte graphique de MuJoCo, écrite par Google DeepMind sur Warp de NVIDIA ; c’est l’un des solveurs du moteur Newton <span class="m-ref">[<a href="#s-1">1</a>, <a href="#s-2">2</a>]</span>. L’apprentissage, lui, est en PyTorch (PPO), en float32.</li>
+<li><strong>Le robot :</strong> N0.1, notre petit humanoïde de 33 cm à 17 servos SG90. Seuls ses pieds touchent le sol : six formes simples (une boîte et deux cylindres par pied) contre un plan ; aucun maillage n’entre dans les contacts. Au plus 32 contacts et 192 contraintes par robot.</li>
+<li><strong>Le rythme :</strong> la physique avance par pas de 2 ms ; le robot décide toutes les 20 ms (10 pas de physique par décision), rejoués d’un bloc par un graphe CUDA.</li>
+<li><strong>Une itération :</strong> 24 décisions par robot, puis 5 passes d’apprentissage en 4 morceaux. À 4 096 robots : 98 304 décisions par itération.</li>
+<li><strong>Les deux cartes :</strong> la nôtre, une RTX 3060 Ti de 8 Go ; et une RTX 5070 Ti de 16 Go, prêtée par Louis-Charles, qui tourne deux courses à la fois quand il ne s’en sert pas.</li>
+</ul>
+<h2 id="2-où-va-le-temps-dune-itération">2. Où va le temps d’une itération</h2>
+<p>Avant de toucher quoi que ce soit, on a mesuré (le 23 novembre, à 4 096 robots) le temps de chaque partie d’une itération, avec un chronomètre éteint par défaut dans le code.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 1"><table class="m-etroit">
+<thead>
+<tr>
+<th>la partie</th>
+<th>pas de 0,5 ms</th>
+<th>pas de 2 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>la physique</td>
+<td>2 224 ms (70 %)</td>
+<td>612 ms (39 %)</td>
+</tr>
+<tr>
+<td>les récompenses et les mesures</td>
+<td>737 ms (23 %)</td>
+<td>743 ms (48 %)</td>
+</tr>
+<tr>
+<td>le réseau pendant le déroulé</td>
+<td>57 ms (2 %)</td>
+<td>56 ms (4 %)</td>
+</tr>
+<tr>
+<td>la mise à jour du réseau</td>
+<td>144 ms (5 %)</td>
+<td>142 ms (9 %)</td>
+</tr>
+<tr>
+<td><strong>une itération (98 304 décisions)</strong></td>
+<td><strong>3 176 ms</strong></td>
+<td><strong>1 562 ms</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce que ça dit : à 2 ms, le plus gros morceau n’est plus la physique, ce sont les récompenses, des centaines de petits calculs lancés un à un. Le réseau, lui, ne coûte presque rien. On apprend à 2 ms et on juge à 0,5 ms : un robot qui profiterait d’une physique grossière tombe au jugement.</p>
+<h2 id="3-le-plafond-de-mémoire-palier-par-palier">3. Le plafond de mémoire, palier par palier</h2>
+<p>Quatre courtes courses de N0.1 (5 millions de pas chacune, la même recette), à 4 096, 8 192, 16 384 et 32 768 robots, et une à 65 536 sur la 5070 Ti. Chaque ligne du journal de course note le pic de mémoire de PyTorch et la mémoire de toute la carte vue par <code>nvidia-smi</code> (le drapeau <code>N0_MEM_LOG=1</code>).</p>
+<p><strong>Sur la RTX 3060 Ti (8 Go)</strong></p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 2 (il défile de côté)"><table style="min-width: 600px">
+<thead>
+<tr>
+<th>robots</th>
+<th>PyTorch, pic</th>
+<th>PyTorch, réservé</th>
+<th>toute la carte</th>
+<th>décisions par seconde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 096</td>
+<td>0,37 Go</td>
+<td>0,46 Go</td>
+<td>1,76 Go</td>
+<td>40 364</td>
+</tr>
+<tr>
+<td>8 192</td>
+<td>0,70 Go</td>
+<td>0,81 Go</td>
+<td>2,37 Go</td>
+<td>57 165</td>
+</tr>
+<tr>
+<td>16 384</td>
+<td>1,39 Go</td>
+<td>1,59 Go</td>
+<td>3,71 Go</td>
+<td>84 490</td>
+</tr>
+<tr>
+<td>32 768</td>
+<td>2,74 Go</td>
+<td>3,14 Go</td>
+<td>6,35 Go</td>
+<td>105 004</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sur la RTX 5070 Ti (16 Go)</strong></p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 3 (il défile de côté)"><table style="min-width: 480px">
+<thead>
+<tr>
+<th>robots</th>
+<th>PyTorch, pic</th>
+<th>PyTorch, réservé</th>
+<th>décisions par seconde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 096</td>
+<td>0,43 Go</td>
+<td>0,53 Go</td>
+<td>45 094</td>
+</tr>
+<tr>
+<td>8 192</td>
+<td>0,75 Go</td>
+<td>0,91 Go</td>
+<td>78 428</td>
+</tr>
+<tr>
+<td>16 384</td>
+<td>1,43 Go</td>
+<td>1,63 Go</td>
+<td>140 585</td>
+</tr>
+<tr>
+<td>32 768</td>
+<td>2,79 Go</td>
+<td>3,19 Go</td>
+<td>250 058</td>
+</tr>
+<tr>
+<td>65 536</td>
+<td>pas de ligne</td>
+<td>pas de ligne</td>
+<td>environ 350 000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce qu’on en tire :</p>
+<ul>
+<li><strong>La mémoire suit une droite :</strong> environ 0,16 Go de plus par millier de robots sur la 3060 Ti. Son plafond tombe vers 40 000 robots ; personne ne l’avait cherché.</li>
+<li><strong>La 5070 Ti ne se montre qu’à beaucoup de robots :</strong> 1,1 fois la 3060 Ti à 4 096, 1,4 fois à 8 192, 1,7 fois à 16 384, 2,4 fois à 32 768. À notre réglage habituel, on gaspillait la carte prêtée.</li>
+</ul>
+<p>Les limites de ces chiffres, en clair :</p>
+<ul>
+<li>Sur la 3060 Ti, des bancs d’essai tournaient en même temps : la colonne « toute la carte » les compte. Seules les colonnes PyTorch se comparent d’une carte à l’autre.</li>
+<li>Sur la 5070 Ti, deux courses tournaient à la fois, et environ 4,9 Go étaient déjà pris par les programmes de son propriétaire : on n’en donne pas la colonne « toute la carte ».</li>
+<li>PyTorch ne voit pas la mémoire du simulateur Warp ; seule la colonne « toute la carte » la compte.</li>
+<li>Aux grands paliers, 5 millions de pas ne font qu’une à cinq itérations : la première compile le programme, donc ces débits sont sous-estimés. À 65 536, la course a fini sans ligne de mesure ; son débit est compté sur la course entière, compilation comprise.</li>
+</ul>
+<h2 id="4-le-solveur-un-levier-qui-na-rien-rendu">4. Le solveur : un levier qui n’a rien rendu</h2>
+<p>Le solveur de contacts tournait avec les réglages d’origine de MuJoCo (méthode de Newton, jusqu’à 100 itérations, 50 pour la recherche linéaire) ; personne n’y avait touché. Les configurations de locomotion connues descendent à quelques itérations. On a essayé, trois courses de 20 millions de pas avec la même graine (le drapeau <code>N0_ITER</code>) :</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 4"><table class="m-etroit">
+<thead>
+<tr>
+<th>le solveur</th>
+<th>décisions par seconde</th>
+<th>durée moyenne d’un essai à la fin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>d’origine (100 / 50)</td>
+<td>40 231</td>
+<td>6,43 s</td>
+</tr>
+<tr>
+<td>10 / 10</td>
+<td>39 402</td>
+<td>6,56 s</td>
+</tr>
+<tr>
+<td>4 / 4</td>
+<td>39 364</td>
+<td>6,55 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aucun gain. Sur une scène aussi simple (six contacts au sol), le solveur atteint sa précision en quelques itérations et s’arrête de lui-même : le plafond de 100 ne mord jamais. On garde le réglage d’origine.</p>
+<h2 id="5-plus-de-robots-apprend-on-plus-vite">5. Plus de robots : apprend-on plus vite ?</h2>
+<p>Le débit ne dit pas si le robot apprend. On a donc lancé la même recette, avec la même graine, à trois nombres de robots, 30 millions de pas chacune sur la RTX 3060 Ti, sans rien changer d’autre (24 décisions par robot et par itération, 5 passes d’apprentissage). On lit la durée moyenne d’un essai : plus elle est longue, mieux le robot tient (10 s au plus).</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 5 (il défile de côté)"><table style="min-width: 840px">
+<thead>
+<tr>
+<th>robots</th>
+<th>à 10 millions de pas</th>
+<th>à 20 millions</th>
+<th>à la fin (environ 30 millions)</th>
+<th>minutes pour finir</th>
+<th>après 2 min</th>
+<th>après 4 min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 096</td>
+<td>2,45 s</td>
+<td>5,94 s</td>
+<td>6,86 s</td>
+<td>8,06</td>
+<td>1,38 s</td>
+<td>5,25 s</td>
+</tr>
+<tr>
+<td>16 384</td>
+<td>0,72 s</td>
+<td>1,19 s</td>
+<td>2,81 s</td>
+<td>4,34</td>
+<td>0,84 s</td>
+<td>2,38 s</td>
+</tr>
+<tr>
+<td>32 768</td>
+<td>0,79 s</td>
+<td>0,72 s</td>
+<td>0,89 s (27,5 millions)</td>
+<td>3,51</td>
+<td>0,73 s</td>
+<td>0,89 s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Plus de robots a appris moins, au même nombre de pas comme à la même minute.</strong> Après 4 minutes, le robot entraîné avec 4 096 robots en parallèle tient 5,25 s en moyenne ; avec 16 384, 2,38 s ; avec 32 768, 0,89 s, presque rien.</p>
+<p>La raison : à chaque itération, le réseau apprend une fois sur tout ce que les robots ont vécu. Avec 8 fois plus de robots, une itération contient 8 fois plus d’expérience, mais le réseau ne se met à jour que 8 fois moins souvent par million de pas : environ 35 mises à jour en 30 millions de pas à 32 768, contre plus de 300 à 4 096.</p>
+<p>Ce que ça veut dire pour votre carte : <strong>le débit ne vaut rien sans le réglage d’apprentissage qui va avec.</strong> Pour profiter de plus de robots, il faut aussi plus de mises à jour par lot (plus de passes, plus de morceaux), un pas d’apprentissage plus grand, ou un déroulé plus court. C’est notre prochaine expérience ; jusque-là, nous restons à 4 096. Limite de cette mesure : une seule graine par palier, sur un seul robot (N0.1) ; l’écart est grand, mais il reste à refaire sur d’autres graines.</p>
+<h2 id="6-la-méthode-pour-votre-carte">6. La méthode, pour votre carte</h2>
+<ol>
+<li><strong>Mesurer où va le temps</strong> d’une itération (la physique, les récompenses, le réseau, la mise à jour), avant de choisir quoi optimiser. On optimise le plus gros morceau, pas le plus facile.</li>
+<li><strong>Monter le nombre de robots par paliers,</strong> en doublant (4 096, 8 192, 16 384, 32 768…), avec des courses courtes, en notant à chaque ligne le pic de PyTorch et la mémoire de toute la carte. Le plafond est le premier palier qui casse ; la pente de la droite dit où il tombera.</li>
+<li><strong>Vérifier l’apprentissage, pas seulement le débit :</strong> la même recette et la même graine, à deux nombres de robots, comparées à la même minute et au même nombre de pas, puis jugées au même banc. Plus de décisions par seconde ne vaut que si le robot apprend autant.</li>
+<li><strong>Régler ensuite, un levier à la fois,</strong> chacun avec son pari écrit avant et son témoin : le solveur, le calcul des récompenses, la longueur du déroulé.</li>
+</ol>
+<h2 id="7-les-données">7. Les données</h2>
+<p>Les journaux bruts de chaque course citée sont en téléchargement : une ligne JSON par mesure (le pas, les minutes, les décisions par seconde, la mémoire).</p>
+<ul>
+<li>RTX 3060 Ti : <a href="/carte/tour-rtx3060ti-4096-mondes.jsonl">4 096</a>, <a href="/carte/tour-rtx3060ti-8192-mondes.jsonl">8 192</a>, <a href="/carte/tour-rtx3060ti-16384-mondes.jsonl">16 384</a>, <a href="/carte/tour-rtx3060ti-32768-mondes.jsonl">32 768</a>.</li>
+<li>RTX 5070 Ti : <a href="/carte/pret-rtx5070ti-4096-mondes.jsonl">4 096</a>, <a href="/carte/pret-rtx5070ti-8192-mondes.jsonl">8 192</a>, <a href="/carte/pret-rtx5070ti-16384-mondes.jsonl">16 384</a>, <a href="/carte/pret-rtx5070ti-32768-mondes.jsonl">32 768</a>.</li>
+<li>L’apprentissage, 30 millions de pas : <a href="/carte/apprendre-rtx3060ti-4096-mondes.jsonl">4 096</a>, <a href="/carte/apprendre-rtx3060ti-16384-mondes.jsonl">16 384</a>, <a href="/carte/apprendre-rtx3060ti-32768-mondes.jsonl">32 768</a>.</li>
+<li>Le solveur : <a href="/carte/solveur-temoin.jsonl">d’origine</a>, <a href="/carte/solveur-i10.jsonl">10 / 10</a>, <a href="/carte/solveur-i4.jsonl">4 / 4</a>.</li>
+<li>Le registre des sources : <a href="/carte/CARTE-sources.json">CARTE-sources.json</a>.</li>
+</ul>
+<p>Nos cahiers de recherche : R-332 (le plafond de mémoire), R-333 (le solveur), R-217 § 54.1 (le chronomètre).</p>
+<h2 id="sources">Sources</h2>
+<ol class="m-sources">
+<li id="s-1" value="1"><b>Announcing Newton, an Open-Source Physics Engine for Robotics Simulation</b>, NVIDIA Technical Blog (S. Huang, M. Macklin, G. State), 18 mars 2025. <a href="https://developer.nvidia.com/blog/announcing-newton-an-open-source-physics-engine-for-robotics-simulation/" rel="noopener">developer.nvidia.com</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: Google DeepMind présente MuJoCo-Warp, un simulateur accéléré par Warp, qui sera un moteur clé de Newton. Gains annoncés : plus de 70 fois pour les humanoïdes, 100 fois pour la manipulation dans la main, sans dire contre quoi ni sur quelle carte.</span> <span class="m-statut">fabricant</span></li>
+<li id="s-2" value="2"><b>Newton Adds Contact-Rich Manipulation and Locomotion Capabilities for Industrial Robotics</b>, NVIDIA Technical Blog (P. Reist et coll.), 16 mars 2026. <a href="https://developer.nvidia.com/blog/newton-adds-contact-rich-manipulation-and-locomotion-capabilities-for-industrial-robotics" rel="noopener">developer.nvidia.com</a>. <span class="m-lu">Lu le 10 décembre 2026&nbsp;: Newton 1.0 (GTC 2026) réunit plusieurs solveurs, dont MuJoCo Warp et Kamino. MuJoCo Warp irait 252 fois plus vite que MJX en locomotion et 475 fois en manipulation, sur une RTX PRO 6000 Blackwell ; la configuration de MJX n’est pas donnée. Leur exemple Isaac Lab règle njmax=2000, nconmax=1000.</span> <span class="m-statut">fabricant</span></li>
+</ol>

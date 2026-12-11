@@ -3,7 +3,7 @@
 import labo from '../data/labo.json';
 import { versAnglais } from '../lib/langue';
 
-const PAGES = ['/', '/en/', '/these/', '/questions/', '/robots/', '/bras/', '/mains/', '/moteurs/', '/batteries/', '/exercices/', '/recherche/', '/recherche/choix-des-moteurs/', '/recherche/le-palier/',
+const PAGES = ['/', '/en/', '/these/', '/questions/', '/robots/', '/bras/', '/mains/', '/moteurs/', '/batteries/', '/carte/', '/exercices/', '/recherche/', '/recherche/choix-des-moteurs/', '/recherche/le-palier/',
 	'/recherche/plusieurs-cartes/', '/recherche/reseau/', '/films/', '/build/', '/achat/', '/code/', '/journal/', '/pourquoi/'];
 const EN = PAGES.filter((p) => p !== '/' && p !== '/en/')
 	.map((p) => versAnglais(p))

@@ -1,0 +1,9 @@
+{
+ "date": "2026-12-10",
+ "page": "/carte",
+ "note": "Les sources de la page /carte. Nos propres chiffres viennent des cahiers R-332, R-333 et R-217 § 54.1 et des fichiers de /carte/.",
+ "sources": [
+  {"cle": "nvidia-newton-2025", "titre": "Announcing Newton, an Open-Source Physics Engine for Robotics Simulation", "editeur": "NVIDIA Technical Blog (S. Huang, M. Macklin, G. State), 18 mars 2025", "url": "https://developer.nvidia.com/blog/announcing-newton-an-open-source-physics-engine-for-robotics-simulation/", "lu_le": "2026-12-10", "statut": "fabricant", "lu": "Google DeepMind présente MuJoCo-Warp, un simulateur accéléré par Warp, qui sera un moteur clé de Newton. Gains annoncés : plus de 70 fois pour les humanoïdes, 100 fois pour la manipulation dans la main, sans dire contre quoi ni sur quelle carte.", "citations": ["Google DeepMind has also introduced MuJoCo-Warp, an open-source robotics simulator accelerated by Warp", "more than a 70x acceleration for humanoid simulations"]},
+  {"cle": "nvidia-newton-2026", "titre": "Newton Adds Contact-Rich Manipulation and Locomotion Capabilities for Industrial Robotics", "editeur": "NVIDIA Technical Blog (P. Reist et coll.), 16 mars 2026", "url": "https://developer.nvidia.com/blog/newton-adds-contact-rich-manipulation-and-locomotion-capabilities-for-industrial-robotics", "lu_le": "2026-12-10", "statut": "fabricant", "lu": "Newton 1.0 (GTC 2026) réunit plusieurs solveurs, dont MuJoCo Warp et Kamino. MuJoCo Warp irait 252 fois plus vite que MJX en locomotion et 475 fois en manipulation, sur une RTX PRO 6000 Blackwell ; la configuration de MJX n'est pas donnée. Leur exemple Isaac Lab règle njmax=2000, nconmax=1000.", "citations": ["speed up MJX by 252x for locomotion, and 475x for manipulation tasks", "njmax=2000, nconmax=1000"]}
+ ]
+}
