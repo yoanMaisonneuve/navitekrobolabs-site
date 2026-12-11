@@ -63,7 +63,7 @@ const STATUT: Record<string, { mot: string; cls: string }> = {
 	en_cours: { mot: 'en cours', cls: 'part' },
 	reussi: { mot: 'fait', cls: 'ok' },
 };
-const CORPS_COULEUR: Record<string, string> = { 'N0.1': '#b8884a', 'N0.8': '#5b7fa6', G80: '#3f7a4f', bras: '#b3462b', mains: '#8a5fb0' };
+const CORPS_COULEUR: Record<string, string> = { 'N0.1': '#b8884a', 'N0.8': '#5b7fa6', 'N0.8a': '#7a6aa8', G80: '#3f7a4f', bras: '#b3462b', mains: '#8a5fb0' };
 const nomCat = (k: string) => page.categories.find((c: any) => c.cle === k)?.nom ?? k;
 const PRIM: Record<string, any> = Object.fromEntries(prims.liste.map((p: any) => [p.id, p]));
 const C = page.comptes;

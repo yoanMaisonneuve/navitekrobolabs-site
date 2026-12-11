@@ -46,7 +46,9 @@ const STATUT: Record<string, { mot: string; cls: string }> = {
 	reussi: { mot: 'fait', cls: 'ok' },
 };
 const etatDe = (l: any) => (l.etat === 'progression' ? STATUT[l.statut] : ETAT[l.etat]);
-const etiquette = (c: any) => (c.simule === true ? 'simulé' : c.simule === false && /robot/i.test(c.quoi + c.valeur) ? 'robot réel' : 'règle');
+// l'étiquette d'un chiffre : lue de son champ (benchmarks.json, « etiquette »), jamais devinée
+const ETIQ: Record<string, string> = { simule: 'simulé', reel: 'robot réel', regle: 'règle' };
+const etiquette = (c: any) => ETIQ[c.etiquette];
 const catalogue = B.publics.filter((p: any) => p.section === 'catalogue');
 const sport = B.publics.filter((p: any) => p.section === 'sport');
 const essayer = B.navitek.filter((l: any) => l.essayer && Object.keys(l.essayer).length);
@@ -119,6 +121,7 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 							</p>
 						</header>
 						<p>{fr(b.mesure)}</p>
+						{b.reserve && <p class="bm-reserve">{fr(b.reserve)}</p>}
 						<p class="bm-maison">
 							<strong>Faisable chez soi&nbsp;:</strong> {fr(b.maison)}
 						</p>
@@ -128,7 +131,7 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 									<li>
 										<span class="bm-quoi">{fr(c.quoi)}</span>
 										<span class="bm-val">
-											{fr(c.valeur)} <span class={`bm-tag ${etiquette(c) === 'simulé' ? 'simule' : etiquette(c) === 'robot réel' ? 'reel' : 'regle'}`}>{etiquette(c)}</span>
+											{fr(c.valeur)} <span class={`bm-tag ${c.etiquette}`}>{etiquette(c)}</span>
 										</span>
 										<span class="bm-src">
 											<span set:html={source(c.source)} /> · {FIAB[c.fiabilite]}
@@ -181,7 +184,7 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 							<li>
 								<span class="bm-quoi">{fr(c.quoi)}</span>
 								<span class="bm-val">
-									{fr(c.valeur)} <span class={`bm-tag ${etiquette(c) === 'simulé' ? 'simule' : etiquette(c) === 'robot réel' ? 'reel' : 'regle'}`}>{etiquette(c)}</span>
+									{fr(c.valeur)} <span class={`bm-tag ${c.etiquette}`}>{etiquette(c)}</span>
 								</span>
 								<span class="bm-src">{FIAB[c.fiabilite]}, le 11 décembre 2026</span>
 							</li>
@@ -295,19 +298,23 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 								))}
 							</ul>
 						)}
-						<p class="bm-note">{fr(l.note)}</p>
 						{l.planches.length > 0 && (
 							<div class="bm-planches">
 								{l.planches.map((pl: any) => (
 									<figure>
-										<a href={pl.url}>
+										{pl.film ? (
+											<video controls preload="none" playsinline src={pl.film} poster={pl.affiche} width="640" height="360" />
+										) : (
 											<img src={pl.url} alt={pl.legende} width="1920" height="868" loading="lazy" decoding="async" />
-										</a>
-										<figcaption>{fr(pl.legende)}</figcaption>
+										)}
+										<figcaption>
+											{fr(pl.legende)} <a href={pl.url}>Les douze images</a>.
+										</figcaption>
 									</figure>
 								))}
 							</div>
 						)}
+						<p class="bm-note">{fr(l.note)}</p>
 					</article>
 				))
 			}
@@ -373,8 +380,7 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 					<div>
 						<dt>Ce qui manque</dt>
 						<dd>
-							Aucune de ces épreuves n’a encore sa scène dans le dépôt public du site (le lien «&nbsp;Source de ce site&nbsp;», en bas de page)&nbsp;:
-							c’est à construire, et une contribution y est la bienvenue.
+							Aucune de ces épreuves n’a encore sa scène dans un dépôt public&nbsp;: c’est à construire, et une contribution y est la bienvenue.
 						</dd>
 					</div>
 				</dl>
@@ -608,15 +614,25 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 	.bm-planches figure {
 		margin: 0;
 	}
+	.bm-planches video {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		display: block;
+		border-radius: 10px;
+		background: #12151c;
+	}
+	.bm-reserve {
+		font-size: 0.88rem !important;
+		border-left: 2px solid var(--c-accent-bright);
+		padding-left: 0.7rem;
+	}
 	.bm-planches img {
 		width: 100%;
 		height: auto;
 		display: block;
 		border-radius: 10px;
 		border: 1px solid var(--c-rule);
-	}
-	.bm-planches a {
-		border-bottom: 0 !important;
 	}
 	.bm-planches figcaption {
 		font-size: 0.84rem;

@@ -25,7 +25,7 @@
  "statut_de": "progression/exercices/E03-recuperation-poussee.json",
  "corps": [
   "N0.1",
-  "N0.8"
+  "N0.8a"
  ],
  "cahiers": [
   "R-334"
@@ -34,7 +34,7 @@
   {
    "date": "2026-12-10",
    "cahier": "R-334",
-   "corps": "N0.8",
+   "corps": "N0.8a",
    "politique": "N0.8-R275-K16-P64-150281",
    "graines": "3 bench seeds (334001-334003); a single training run per policy",
    "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s, zero command",
@@ -115,6 +115,60 @@
    "verdict": "score 0.10",
    "film": false,
    "simule": true
+  },
+  {
+   "date": "2026-12-11",
+   "cahier": "R-334",
+   "corps": "N0.8a",
+   "politique": "N0.8-R334-pousse-150341",
+   "graines": "3 bench seeds (334001-334003); a single training run per policy",
+   "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s, zero command",
+   "valeur": 0.325,
+   "par_direction": {
+    "avant": 0.35,
+    "arriere": 0.325,
+    "gauche": 0.325,
+    "droite": 0.325
+   },
+   "verdict": "score 0.325 at 0.01 m/s (0.275 at command 0); control 95/96 standing; pushes learned at 0.20 from the start, without the planned ramp",
+   "film": false,
+   "simule": true
+  },
+  {
+   "date": "2026-12-11",
+   "cahier": "R-334",
+   "corps": "N0.8a",
+   "politique": "N0.8-R334-pousse-150342",
+   "graines": "3 bench seeds (334001-334003); a single training run per policy",
+   "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s, zero command",
+   "valeur": 0.3,
+   "par_direction": {
+    "avant": 0.325,
+    "arriere": 0.3,
+    "gauche": 0.3,
+    "droite": 0.3
+   },
+   "verdict": "score 0.30 at 0.01 m/s (0.275 at command 0); control 96/96 standing; pushes learned at 0.20 from the start, without the planned ramp",
+   "film": false,
+   "simule": true
+  },
+  {
+   "date": "2026-12-11",
+   "cahier": "R-334",
+   "corps": "N0.8a",
+   "politique": "N0.8-R334-pousse-150343",
+   "graines": "3 bench seeds (334001-334003); a single training run per policy",
+   "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s, zero command",
+   "valeur": 0.25,
+   "par_direction": {
+    "avant": 0.325,
+    "arriere": 0.3,
+    "gauche": 0.275,
+    "droite": 0.25
+   },
+   "verdict": "score 0.25 at 0.01 m/s (0.075 at command 0); control 92/96 standing; pushes learned from 0 to 0.20 over 200 M (the ramp)",
+   "film": false,
+   "simule": true
   }
  ],
  "metrique": {
@@ -126,7 +180,7 @@
   {
    "date": "2026-12-10",
    "cahier": "R-334",
-   "corps": "N0.8",
+   "corps": "N0.8a",
    "politique": "N0.8-R275-K16-P64-150281",
    "valeur": 0.0,
    "ordre": 0
@@ -162,15 +216,39 @@
    "politique": "N0.1-PZ-zero-400",
    "valeur": 0.1,
    "ordre": 4
+  },
+  {
+   "date": "2026-12-11",
+   "cahier": "R-334",
+   "corps": "N0.8a",
+   "politique": "N0.8-R334-pousse-150341",
+   "valeur": 0.325,
+   "ordre": 5
+  },
+  {
+   "date": "2026-12-11",
+   "cahier": "R-334",
+   "corps": "N0.8a",
+   "politique": "N0.8-R334-pousse-150342",
+   "valeur": 0.3,
+   "ordre": 6
+  },
+  {
+   "date": "2026-12-11",
+   "cahier": "R-334",
+   "corps": "N0.8a",
+   "politique": "N0.8-R334-pousse-150343",
+   "valeur": 0.25,
+   "ordre": 7
   }
  ],
  "relier": false,
  "meilleur": {
-  "valeur": 0.175,
-  "corps": "N0.1",
-  "politique": "N0.1-PZ-poussees-400",
+  "valeur": 0.325,
+  "corps": "N0.8a",
+  "politique": "N0.8-R334-pousse-150341",
   "cahier": "R-334",
-  "date": "2026-12-10"
+  "date": "2026-12-11"
  },
  "film": {
   "url": "/exercices/E03-2026-12-11-poussees-avant.mp4",
@@ -179,6 +257,6 @@
   "note": "The film (Dec 11): a forward push of 0.15 N·s/kg, three times (3.5, 5.5, 7.5 s), the typical robot (median standing time) of each policy. N0.1 record: 11 out of 24 standing (falls at 6.5 s, image frozen at the fall); trained under pushes: 24 out of 24. Bench rerun with E03_FILM; same counts as the official bench in total (11 and 24), not identical seed by seed (graphics-card noise).",
   "ko": 632
  },
- "note": "Status in progress: a single training seed per policy; the criterion requires 3 training seeds and 2 notebooks. Next: N0.8-R334-pousse-150341..43 queued (H1926-H1928).",
+ "note": "Status in progress: all the measurements come from a single notebook (R-334); the criterion requires 3 training seeds and 2 notebooks in a row. The three restarts of N0.8a under pushes (R-334, verdict of section 4) are three training seeds; two of them ran without the planned push ramp. N0.8a: the body without the inverted ankle (rule E145), not the real N0.8.",
  "simule": true
 }

@@ -12,51 +12,52 @@
     "type": "Simulation MuJoCo, code public (MIT)",
     "mesure": "27 tâches, 12 de locomotion et 15 de manipulation, pour un Unitree H1 avec deux mains Shadow (des variantes sans mains existent). Une récompense par pas d'au plus 1, sur un épisode de 1 000 pas ; un seuil de réussite écrit dans le code pour chaque tâche.",
     "maison": "Oui : le code et le robot sont publics",
+    "reserve": "Un score au seuil de walk ne prouve pas une marche : la récompense paie toute vitesse de 1 m/s et plus, sans demander de faire face au trajet. Nos propres politiques au seuil courent en bondissant, de biais ou de côté (R-328 § 6, avec leurs films). La démarche des agents publiés n'est pas mesurée ici.",
     "chiffres": [
      {
-      "quoi": "Seuil de réussite de la marche (walk)",
+      "quoi": "Seuil de réussite de la tâche walk",
       "valeur": "700 sur 1 000",
-      "simule": false,
+      "etiquette": "regle",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "Seuils de la course (run) et de la station debout (stand)",
+      "quoi": "Seuils des tâches run et stand",
       "valeur": "700 et 800 sur 1 000",
-      "simule": false,
+      "etiquette": "regle",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "TD-MPC2, marche : premier passage du seuil",
+      "quoi": "TD-MPC2, tâche walk : premier passage du seuil",
       "valeur": "1,56 et 1,66 M de pas (2 graines sur 3 ; la troisième, jamais en 2 M)",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "DreamerV3, marche : premier passage du seuil",
+      "quoi": "DreamerV3, tâche walk : premier passage du seuil",
       "valeur": "8,98 à 9,77 M de pas (3 graines sur 3)",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "PPO (stable-baselines3), marche, en 10 M de pas",
+      "quoi": "PPO (stable-baselines3), tâche walk, en 10 M de pas",
       "valeur": "jamais au seuil : 36, 36 et 37 sur 1 000",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "SAC, marche, en 10 M de pas",
+      "quoi": "SAC, tâche walk, en 10 M de pas",
       "valeur": "jamais au seuil : 18, 67 et 12 sur 1 000",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
@@ -64,7 +65,7 @@
      {
       "quoi": "Temps de calcul des méthodes de l'article d'origine",
       "valeur": "environ 48 heures chacune",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "E",
       "url": "https://arxiv.org/html/2403.10506v2"
@@ -72,7 +73,7 @@
      {
       "quoi": "FastTD3 (article suivant, UC Berkeley)",
       "valeur": "« une gamme de tâches » résolue en moins de 3 heures sur un seul A100",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "E",
       "url": "https://arxiv.org/abs/2505.22642"
@@ -89,11 +90,12 @@
     "type": "Simulation MuJoCo sur carte graphique, code public (Apache-2.0)",
     "mesure": "La marche commandée de plusieurs humanoïdes (Unitree G1, Booster T1, Berkeley Humanoid, OP3), se relever, la manipulation. Des courbes de récompense, aucun seuil de réussite chiffré pour les humanoïdes.",
     "maison": "Oui : le code est public ; c'est la pile que nous utilisons",
+    "reserve": "",
     "chiffres": [
      {
       "quoi": "Berkeley Humanoid, marche sur sol plat (PPO)",
       "valeur": "moins de 15 minutes",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.2",
       "fiabilite": "E",
       "url": "https://arxiv.org/html/2502.08844v1"
@@ -101,7 +103,7 @@
      {
       "quoi": "Unitree G1 et Booster T1, marche (PPO)",
       "valeur": "moins de 30 minutes sur deux RTX 4090",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.2",
       "fiabilite": "E",
       "url": "https://arxiv.org/html/2502.08844v1"
@@ -118,11 +120,12 @@
     "type": "Simulation MuJoCo (CPU, MJX, MuJoCo Warp), code public (MIT)",
     "mesure": "L'imitation d'un mouvement capturé : l'écart à la trajectoire de référence, sur 9 humanoïdes. Pas de classement.",
     "maison": "Oui : le code est public",
+    "reserve": "",
     "chiffres": [
      {
       "quoi": "SuperMimic sur un Unitree G1 (imitation, PPO)",
       "valeur": "environ 50 minutes sur une RTX 6000 Ada",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.3",
       "fiabilite": "E",
       "url": "https://arxiv.org/abs/2611.26293"
@@ -139,11 +142,12 @@
     "type": "Simulation SAPIEN sur carte graphique (pas MuJoCo), code public",
     "mesure": "Surtout la manipulation sur table ; 4 tâches humanoïdes (poser une pomme dans un bol, porter une boîte, se tenir debout). Aucun résultat publié sur la page des tâches.",
     "maison": "Oui, mais sans barème publié pour les humanoïdes",
+    "reserve": "",
     "chiffres": [
      {
       "quoi": "Tâches humanoïdes",
       "valeur": "4, sans résultat publié",
-      "simule": false,
+      "etiquette": "regle",
       "source": "R-327 § 2.4",
       "fiabilite": "E",
       "url": "https://arxiv.org/html/2410.00425v1"
@@ -160,11 +164,12 @@
     "type": "Compétition de robots réels, règlement public",
     "mesure": "Sept épreuves, A à G : récupération de poussée, localisation à plusieurs robots, botté d'un ballon en mouvement, parkour, botté en hauteur, navigation entre obstacles, grand pas. Jugées par un arbitre.",
     "maison": "En simulation, en reproduisant l'épreuve (le jugement de l'arbitre est à traduire en mesure)",
+    "reserve": "",
     "chiffres": [
      {
       "quoi": "Taille enfant (KidSize), debout, genoux tendus",
       "valeur": "40 à 100 cm ; taille adulte : 100 à 200 cm",
-      "simule": false,
+      "etiquette": "regle",
       "source": "BENCHMARKS-lectures-2026-12-11",
       "fiabilite": "V",
       "url": "https://humanoid.robocup.org/wp-content/uploads/RC-HL-2025-Rules.pdf"
@@ -172,7 +177,7 @@
      {
       "quoi": "Épreuve A, la poussée : une bouteille en pendule, trois poussées en marchant sur place",
       "valeur": "1 kg en taille enfant, 3 kg en taille adulte (par défaut)",
-      "simule": false,
+      "etiquette": "regle",
       "source": "BENCHMARKS-lectures-2026-12-11",
       "fiabilite": "V",
       "url": "https://humanoid.robocup.org/wp-content/uploads/RC-HL-2025-Rules.pdf"
@@ -180,7 +185,7 @@
      {
       "quoi": "Le point de penalty, en taille enfant",
       "valeur": "1,5 m du but (2,1 m en taille adulte)",
-      "simule": false,
+      "etiquette": "regle",
       "source": "BENCHMARKS-lectures-2026-12-11",
       "fiabilite": "V",
       "url": "https://humanoid.robocup.org/wp-content/uploads/RC-HL-2025-Rules.pdf"
@@ -197,6 +202,7 @@
     "type": "Compétition de robots réels, dans une maison",
     "mesure": "Accueillir des invités, ouvrir la porte, desservir la table, servir le déjeuner, plier du linge, des tâches à la demande.",
     "maison": "En partie, en simulation",
+    "reserve": "",
     "chiffres": []
    },
    {
@@ -209,6 +215,7 @@
     "type": "Compétition de robots réels",
     "mesure": "Courses, sauts, gymnastique, soccer, combat, des tâches d'usine et d'hôpital.",
     "maison": "Les épreuves se reproduisent en simulation, sans barème public commun",
+    "reserve": "",
     "chiffres": []
    },
    {
@@ -221,11 +228,12 @@
     "type": "Un robot réel (Unitree G1), le contrôle du corps appris en simulation (PPO, Isaac Lab)",
     "mesure": "Renvoyer des balles lancées ; tenir l'échange contre un humain ; deux robots qui échangent seuls.",
     "maison": "L'épreuve se reproduit en simulation (notre exercice E23)",
+    "reserve": "",
     "chiffres": [
      {
       "quoi": "Balles renvoyées, sur le vrai robot",
       "valeur": "92,3 % (24 sur 26)",
-      "simule": false,
+      "etiquette": "reel",
       "source": "BENCHMARKS-lectures-2026-12-11",
       "fiabilite": "V",
       "url": "https://arxiv.org/html/2508.21043v2"
@@ -233,7 +241,7 @@
      {
       "quoi": "Le plus long échange contre un humain",
       "valeur": "106 coups de suite",
-      "simule": false,
+      "etiquette": "reel",
       "source": "BENCHMARKS-lectures-2026-12-11",
       "fiabilite": "V",
       "url": "https://arxiv.org/html/2508.21043v2"
@@ -244,8 +252,8 @@
   "navitek": [
    {
     "cle": "hb-walk",
-    "exercice_id": "E02",
-    "slug": "E02-marche-droite-a-vitesse-demandee",
+    "exercice_id": "",
+    "slug": "",
     "banc": "HumanoidBench h1-walk-v0, h1hand-walk-v0",
     "cahier": "R-328",
     "etat": "verdict",
@@ -278,11 +286,15 @@
     "planches": [
      {
       "url": "/benchmarks/h1-walk-328003-planche.png",
-      "legende": "h1-walk-v0, graine 328003 : la plus proche d'une marche, et pourtant aucun pied au sol 34 % du temps, à 1,54 m/s ; elle avance en crabe, pieds et bassin à 25-33° du trajet. Douze images sur 20 s, sans hasard ; le retour du film, 854,5. Simulé."
+      "legende": "h1-walk-v0, graine 328003 : la plus proche d'une marche, et pourtant aucun pied au sol 34 % du temps, à 1,54 m/s ; elle avance en crabe, pieds et bassin à 25-33° du trajet. Douze images sur 20 s, sans hasard ; le retour du film, 854,5. Simulé.",
+      "film": "/benchmarks/h1-walk-328003.mp4",
+      "affiche": "/benchmarks/h1-walk-328003-affiche.jpg"
      },
      {
       "url": "/benchmarks/h1hand-walk-328013-planche.png",
-      "legende": "h1hand-walk-v0, graine 328013 : le meilleur score (934) galope de côté, le bassin à environ 60° du trajet, 9 pas par seconde. Douze images sur 20 s, sans hasard. Simulé."
+      "legende": "h1hand-walk-v0, graine 328013 : le meilleur score (934) galope de côté, le bassin à environ 60° du trajet, 9 pas par seconde. Douze images sur 20 s, sans hasard. Simulé.",
+      "film": "/benchmarks/h1hand-walk-328013.mp4",
+      "affiche": "/benchmarks/h1hand-walk-328013-affiche.jpg"
      }
     ],
     "essayer": {
@@ -297,7 +309,7 @@
     "cle": "hb-stand-run",
     "exercice_id": "E01",
     "slug": "E01-debout-sous-perturbations",
-    "banc": "HumanoidBench h1-stand-v0, h1-run-v0, h1hand-stand-v0",
+    "banc": "HumanoidBench h1-stand-v0, h1-run-v0, h1hand-stand-v0, h1hand-run-v0",
     "cahier": "R-336",
     "etat": "en_cours",
     "statut": "",
@@ -317,17 +329,12 @@
     "etat": "progression",
     "statut": "en_cours",
     "exercice": "La récupération de poussée (RoboCup, épreuve A)",
-    "corps": "N0.1 et N0.8, nos robots imprimables (simulés)",
+    "corps": "N0.1 et N0.8a, nos robots imprimables (simulés)",
     "note": "Notre transposition, pas le barème de l'arbitre : une poussée au centre de masse, la plus forte encaissée par kilogramme de robot, dans la pire des quatre directions.",
     "chiffres": [
      {
       "quoi": "Le meilleur : Δv max encaissé, pire direction (médiane des graines du banc)",
-      "valeur": "0,175 N·s/kg (N0.1, R-334)",
-      "simule": true
-     },
-     {
-      "quoi": "N0.8a appris sous poussées (R-334 § 4), le score des 3 courses",
-      "valeur": "0,325, 0,30 et 0,25 N·s/kg ; deux des trois courses ont tourné sans la rampe de poussées prévue",
+      "valeur": "0,325 N·s/kg (N0.8a, R-334)",
       "simule": true
      }
     ],
@@ -380,21 +387,21 @@
     "statut": "",
     "exercice": "Apprendre à se tenir : FastSAC contre notre PPO",
     "corps": "N0.1 (simulé)",
-    "note": "Notre banc à nous, pas un banc public : le temps pour que N0.1 tienne 7 s de durée moyenne d'épisode, trois graines par méthode, sur la même carte (RTX 3060 Ti), 25 minutes pour FastSAC. Tout est simulé.",
+    "note": "Notre banc à nous, pas un banc public : le temps pour que N0.1 tienne 7 s de durée moyenne d'épisode, trois graines par méthode, 25 minutes pour FastSAC sur notre carte (RTX 3060 Ti) ; deux des trois PPO ont tourné sur une autre carte, leurs minutes ramenées à la nôtre. Tout est simulé.",
     "chiffres": [
      {
       "quoi": "Notre PPO, médiane des 3 graines",
-      "valeur": "7 s atteintes en 25,1 M de pas et 7,2 min",
+      "valeur": "7 s atteintes en 25,1 M de pas et 7,2 min de notre carte",
       "simule": true
      },
      {
       "quoi": "FastSAC, 6 courses de 25 minutes",
-      "valeur": "jamais 7 s : plafond entre 5,6 et 6,4 s",
+      "valeur": "jamais 7 s : plafond entre 5,6 et 6,4 s (sur notre carte, sans torch.compile, à notre critère)",
       "simule": true
      },
      {
       "quoi": "Débit de FastSAC, rapporté à notre PPO",
-      "valeur": "0,22 fois",
+      "valeur": "0,22 fois (0,36 sans symétrie), sur notre carte, sans torch.compile, à notre critère",
       "simule": true
      },
      {
@@ -404,7 +411,7 @@
      },
      {
       "quoi": "La symétrie, chez FastSAC",
-      "valeur": "loin d'aider, elle nuit",
+      "valeur": "loin d'aider, elle nuit (cause non vérifiée)",
       "simule": true
      }
     ],
@@ -604,51 +611,52 @@
     "type": "MuJoCo simulation, public code (MIT)",
     "mesure": "27 tasks, 12 locomotion and 15 manipulation, for a Unitree H1 with two Shadow hands (variants without hands exist). A reward of at most 1 per step, over a 1,000-step episode; a success threshold written in the code for each task.",
     "maison": "Yes: the code and the robot are public",
+    "reserve": "A score at the walk threshold does not prove a walk: the reward pays any speed of 1 m/s or more, without asking the robot to face its path. Our own policies at the threshold run in bounds, slanted or sideways (R-328 section 6, with their films). The gait of the published agents is not measured here.",
     "chiffres": [
      {
-      "quoi": "Success threshold for walking (walk)",
+      "quoi": "Success threshold of the walk task",
       "valeur": "700 out of 1,000",
-      "simule": false,
+      "etiquette": "regle",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "Thresholds for running (run) and standing (stand)",
+      "quoi": "Thresholds of the run and stand tasks",
       "valeur": "700 and 800 out of 1,000",
-      "simule": false,
+      "etiquette": "regle",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "TD-MPC2, walk: first time over the threshold",
+      "quoi": "TD-MPC2, walk task: first time over the threshold",
       "valeur": "1.56 and 1.66 M steps (2 seeds out of 3; the third, never within 2 M)",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "DreamerV3, walk: first time over the threshold",
+      "quoi": "DreamerV3, walk task: first time over the threshold",
       "valeur": "8.98 to 9.77 M steps (3 seeds out of 3)",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "PPO (stable-baselines3), walk, within 10 M steps",
+      "quoi": "PPO (stable-baselines3), walk task, within 10 M steps",
       "valeur": "never at the threshold: 36, 36 and 37 out of 1,000",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "SAC, walk, within 10 M steps",
+      "quoi": "SAC, walk task, within 10 M steps",
       "valeur": "never at the threshold: 18, 67 and 12 out of 1,000",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
       "url": "https://github.com/carlosferrazza/humanoid-bench"
@@ -656,7 +664,7 @@
      {
       "quoi": "Compute time of the methods in the original paper",
       "valeur": "about 48 hours each",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "E",
       "url": "https://arxiv.org/html/2403.10506v2"
@@ -664,7 +672,7 @@
      {
       "quoi": "FastTD3 (a later paper, UC Berkeley)",
       "valeur": "\"a range of tasks\" solved in under 3 hours on a single A100",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "E",
       "url": "https://arxiv.org/abs/2505.22642"
@@ -681,11 +689,12 @@
     "type": "MuJoCo simulation on a graphics card, public code (Apache-2.0)",
     "mesure": "Commanded walking for several humanoids (Unitree G1, Booster T1, Berkeley Humanoid, OP3), getting up, manipulation. Reward curves, no numerical success threshold for the humanoids.",
     "maison": "Yes: the code is public; it is the stack we use",
+    "reserve": "",
     "chiffres": [
      {
       "quoi": "Berkeley Humanoid, walking on flat ground (PPO)",
       "valeur": "under 15 minutes",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.2",
       "fiabilite": "E",
       "url": "https://arxiv.org/html/2502.08844v1"
@@ -693,7 +702,7 @@
      {
       "quoi": "Unitree G1 and Booster T1, walking (PPO)",
       "valeur": "under 30 minutes on two RTX 4090",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.2",
       "fiabilite": "E",
       "url": "https://arxiv.org/html/2502.08844v1"
@@ -710,11 +719,12 @@
     "type": "MuJoCo simulation (CPU, MJX, MuJoCo Warp), public code (MIT)",
     "mesure": "Imitating a captured motion: the gap to the reference trajectory, on 9 humanoids. No ranking.",
     "maison": "Yes: the code is public",
+    "reserve": "",
     "chiffres": [
      {
       "quoi": "SuperMimic on a Unitree G1 (imitation, PPO)",
       "valeur": "about 50 minutes on an RTX 6000 Ada",
-      "simule": true,
+      "etiquette": "simule",
       "source": "R-327 § 2.3",
       "fiabilite": "E",
       "url": "https://arxiv.org/abs/2611.26293"
@@ -731,11 +741,12 @@
     "type": "SAPIEN simulation on a graphics card (not MuJoCo), public code",
     "mesure": "Mostly tabletop manipulation; 4 humanoid tasks (put an apple in a bowl, carry a box, stand). No result published on the task page.",
     "maison": "Yes, but without a published score for the humanoids",
+    "reserve": "",
     "chiffres": [
      {
       "quoi": "Humanoid tasks",
       "valeur": "4, with no published result",
-      "simule": false,
+      "etiquette": "regle",
       "source": "R-327 § 2.4",
       "fiabilite": "E",
       "url": "https://arxiv.org/html/2410.00425v1"
@@ -752,11 +763,12 @@
     "type": "Competition of real robots, public rules",
     "mesure": "Seven challenges, A to G: push recovery, collaborative localization, kicking a moving ball, parkour, high kick, obstacle navigation, long stride. Judged by a referee.",
     "maison": "In simulation, by reproducing the challenge (the referee's judgement has to be turned into a measurement)",
+    "reserve": "",
     "chiffres": [
      {
       "quoi": "Kid size (KidSize), standing, knees extended",
       "valeur": "40 to 100 cm; adult size: 100 to 200 cm",
-      "simule": false,
+      "etiquette": "regle",
       "source": "BENCHMARKS-lectures-2026-12-11",
       "fiabilite": "V",
       "url": "https://humanoid.robocup.org/wp-content/uploads/RC-HL-2025-Rules.pdf"
@@ -764,7 +776,7 @@
      {
       "quoi": "Challenge A, the push: a bottle swung as a pendulum, three pushes while walking in place",
       "valeur": "1 kg for kid size, 3 kg for adult size (default)",
-      "simule": false,
+      "etiquette": "regle",
       "source": "BENCHMARKS-lectures-2026-12-11",
       "fiabilite": "V",
       "url": "https://humanoid.robocup.org/wp-content/uploads/RC-HL-2025-Rules.pdf"
@@ -772,7 +784,7 @@
      {
       "quoi": "The penalty mark, kid size",
       "valeur": "1.5 m from the goal (2.1 m for adult size)",
-      "simule": false,
+      "etiquette": "regle",
       "source": "BENCHMARKS-lectures-2026-12-11",
       "fiabilite": "V",
       "url": "https://humanoid.robocup.org/wp-content/uploads/RC-HL-2025-Rules.pdf"
@@ -789,6 +801,7 @@
     "type": "Competition of real robots, in a home",
     "mesure": "Welcoming guests, opening the door, clearing the table, serving breakfast, folding laundry, tasks on request.",
     "maison": "Partly, in simulation",
+    "reserve": "",
     "chiffres": []
    },
    {
@@ -801,6 +814,7 @@
     "type": "Competition of real robots",
     "mesure": "Races, jumps, gymnastics, soccer, fighting, factory and hospital tasks.",
     "maison": "The events can be reproduced in simulation, with no common public score",
+    "reserve": "",
     "chiffres": []
    },
    {
@@ -813,11 +827,12 @@
     "type": "A real robot (Unitree G1), whole-body control learned in simulation (PPO, Isaac Lab)",
     "mesure": "Return thrown balls; keep a rally going against a human; two robots rallying on their own.",
     "maison": "The test can be reproduced in simulation (our exercise E23)",
+    "reserve": "",
     "chiffres": [
      {
       "quoi": "Balls returned, on the real robot",
       "valeur": "92.3% (24 out of 26)",
-      "simule": false,
+      "etiquette": "reel",
       "source": "BENCHMARKS-lectures-2026-12-11",
       "fiabilite": "V",
       "url": "https://arxiv.org/html/2508.21043v2"
@@ -825,7 +840,7 @@
      {
       "quoi": "The longest rally against a human",
       "valeur": "106 consecutive shots",
-      "simule": false,
+      "etiquette": "reel",
       "source": "BENCHMARKS-lectures-2026-12-11",
       "fiabilite": "V",
       "url": "https://arxiv.org/html/2508.21043v2"
@@ -836,8 +851,8 @@
   "navitek": [
    {
     "cle": "hb-walk",
-    "exercice_id": "E02",
-    "slug": "E02-marche-droite-a-vitesse-demandee",
+    "exercice_id": "",
+    "slug": "",
     "banc": "HumanoidBench h1-walk-v0, h1hand-walk-v0",
     "cahier": "R-328",
     "etat": "verdict",
@@ -870,11 +885,15 @@
     "planches": [
      {
       "url": "/benchmarks/h1-walk-328003-planche.png",
-      "legende": "h1-walk-v0, seed 328003: the closest to a walk, and still no foot on the ground 34% of the time, at 1.54 m/s; it moves like a crab, feet and pelvis at 25-33° to the path. Twelve frames over 20 s, without randomness; the film's return, 854.5. Simulated. (The labels in the image are in French.)"
+      "legende": "h1-walk-v0, seed 328003: the closest to a walk, and still no foot on the ground 34% of the time, at 1.54 m/s; it moves like a crab, feet and pelvis at 25-33° to the path. Twelve frames over 20 s, without randomness; the film's return, 854.5. Simulated. (The labels in the image are in French.)",
+      "film": "/benchmarks/h1-walk-328003.mp4",
+      "affiche": "/benchmarks/h1-walk-328003-affiche.jpg"
      },
      {
       "url": "/benchmarks/h1hand-walk-328013-planche.png",
-      "legende": "h1hand-walk-v0, seed 328013: the best score (934) gallops sideways, the pelvis at about 60° to the path, 9 steps per second. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)"
+      "legende": "h1hand-walk-v0, seed 328013: the best score (934) gallops sideways, the pelvis at about 60° to the path, 9 steps per second. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "film": "/benchmarks/h1hand-walk-328013.mp4",
+      "affiche": "/benchmarks/h1hand-walk-328013-affiche.jpg"
      }
     ],
     "essayer": {
@@ -889,7 +908,7 @@
     "cle": "hb-stand-run",
     "exercice_id": "E01",
     "slug": "E01-debout-sous-perturbations",
-    "banc": "HumanoidBench h1-stand-v0, h1-run-v0, h1hand-stand-v0",
+    "banc": "HumanoidBench h1-stand-v0, h1-run-v0, h1hand-stand-v0, h1hand-run-v0",
     "cahier": "R-336",
     "etat": "en_cours",
     "statut": "",
@@ -909,17 +928,12 @@
     "etat": "progression",
     "statut": "en_cours",
     "exercice": "Push recovery (RoboCup, challenge A)",
-    "corps": "N0.1 and N0.8, our printable robots (simulated)",
+    "corps": "N0.1 and N0.8a, our printable robots (simulated)",
     "note": "Our transposition, not the referee's score: a push at the centre of mass, the strongest one absorbed per kilogram of robot, in the worst of the four directions.",
     "chiffres": [
      {
       "quoi": "The best: maximum Δv absorbed, worst direction (median of the bench seeds)",
-      "valeur": "0.175 N·s/kg (N0.1, R-334)",
-      "simule": true
-     },
-     {
-      "quoi": "N0.8a trained under pushes (R-334 section 4), the score of the 3 runs",
-      "valeur": "0.325, 0.30 and 0.25 N·s/kg; two of the three runs ran without the planned push ramp",
+      "valeur": "0.325 N·s/kg (N0.8a, R-334)",
       "simule": true
      }
     ],
@@ -972,21 +986,21 @@
     "statut": "",
     "exercice": "Learning to stand: FastSAC against our PPO",
     "corps": "N0.1 (simulated)",
-    "note": "Our own bench, not a public one: the time for N0.1 to hold a 7 s mean episode length, three seeds per method, on the same card (RTX 3060 Ti), 25 minutes for FastSAC. Everything is simulated.",
+    "note": "Our own bench, not a public one: the time for N0.1 to hold a 7 s mean episode length, three seeds per method, 25 minutes for FastSAC on our card (RTX 3060 Ti); two of the three PPO runs ran on another card, their minutes converted to ours. Everything is simulated.",
     "chiffres": [
      {
       "quoi": "Our PPO, median of 3 seeds",
-      "valeur": "7 s reached in 25.1 M steps and 7.2 min",
+      "valeur": "7 s reached in 25.1 M steps and 7.2 min of our card",
       "simule": true
      },
      {
       "quoi": "FastSAC, 6 runs of 25 minutes",
-      "valeur": "never 7 s: ceiling between 5.6 and 6.4 s",
+      "valeur": "never 7 s: ceiling between 5.6 and 6.4 s (on our card, without torch.compile, at our criterion)",
       "simule": true
      },
      {
       "quoi": "FastSAC throughput, relative to our PPO",
-      "valeur": "0.22 times",
+      "valeur": "0.22 times (0.36 without symmetry), on our card, without torch.compile, at our criterion",
       "simule": true
      },
      {
@@ -996,7 +1010,7 @@
      },
      {
       "quoi": "Symmetry, with FastSAC",
-      "valeur": "far from helping, it hurts",
+      "valeur": "far from helping, it hurts (cause not checked)",
       "simule": true
      }
     ],

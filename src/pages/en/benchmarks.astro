@@ -39,8 +39,10 @@ const STATUT: Record<string, { mot: string; cls: string }> = {
 	reussi: { mot: 'done', cls: 'ok' },
 };
 const etatDe = (l: any) => (l.etat === 'progression' ? STATUT[l.statut] : ETAT[l.etat]);
-const etiquette = (c: any) => (c.simule === true ? 'simulated' : c.simule === false && /robot/i.test(c.quoi + c.valeur) ? 'real robot' : 'rule');
-const classe = (c: any) => ({ simulated: 'simule', 'real robot': 'reel', rule: 'regle' })[etiquette(c)];
+// a number's label: read from its field (benchmarks.json, "etiquette"), never guessed
+const ETIQ: Record<string, string> = { simule: 'simulated', reel: 'real robot', regle: 'rule' };
+const etiquette = (c: any) => ETIQ[c.etiquette];
+const classe = (c: any) => c.etiquette;
 const catalogue = B.publics.filter((p: any) => p.section === 'catalogue');
 const sport = B.publics.filter((p: any) => p.section === 'sport');
 const essayer = B.navitek.filter((l: any) => l.essayer && Object.keys(l.essayer).length);
@@ -114,6 +116,7 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 							</p>
 						</header>
 						<p>{en(b.mesure)}</p>
+						{b.reserve && <p class="bm-reserve">{en(b.reserve)}</p>}
 						<p class="bm-maison">
 							<strong>Doable at home:</strong> {en(b.maison)}
 						</p>
@@ -283,19 +286,23 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 								))}
 							</ul>
 						)}
-						<p class="bm-note">{en(l.note)}</p>
 						{l.planches.length > 0 && (
 							<div class="bm-planches">
 								{l.planches.map((pl: any) => (
 									<figure>
-										<a href={pl.url}>
+										{pl.film ? (
+											<video controls preload="none" playsinline src={pl.film} poster={pl.affiche} width="640" height="360" />
+										) : (
 											<img src={pl.url} alt={pl.legende} width="1920" height="868" loading="lazy" decoding="async" />
-										</a>
-										<figcaption>{en(pl.legende)}</figcaption>
+										)}
+										<figcaption>
+											{en(pl.legende)} <a href={pl.url}>The twelve frames</a>.
+										</figcaption>
 									</figure>
 								))}
 							</div>
 						)}
+						<p class="bm-note">{en(l.note)}</p>
 					</article>
 				))
 			}
@@ -360,7 +367,7 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 					</div>
 					<div>
 						<dt>What is missing</dt>
-						<dd>None of these tests has its scene in the public site repository yet (the “Site source” link at the bottom of the page): it has to be built, and a contribution there is welcome.</dd>
+						<dd>None of these tests has its scene in a public repository yet: it has to be built, and a contribution there is welcome.</dd>
 					</div>
 				</dl>
 			</article>
@@ -593,15 +600,25 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 	.bm-planches figure {
 		margin: 0;
 	}
+	.bm-planches video {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		display: block;
+		border-radius: 10px;
+		background: #12151c;
+	}
+	.bm-reserve {
+		font-size: 0.88rem !important;
+		border-left: 2px solid var(--c-accent-bright);
+		padding-left: 0.7rem;
+	}
 	.bm-planches img {
 		width: 100%;
 		height: auto;
 		display: block;
 		border-radius: 10px;
 		border: 1px solid var(--c-rule);
-	}
-	.bm-planches a {
-		border-bottom: 0 !important;
 	}
 	.bm-planches figcaption {
 		font-size: 0.84rem;
