@@ -4,7 +4,7 @@
    au genou sans rien porter, 85 avec une caisse de 20 kg ; soulever cette caisse du sol jambes tendues, 119 N·m à chaque hanche ; la
    tenir bras tendus, 77 N·m à chaque épaule. Ce sont des couples statiques : un geste réel en demande davantage.</li>
 <li><strong>La taille décide de tout.</strong> Aux mêmes proportions, le couple d’un geste va comme la masse fois la taille, donc comme la taille à
-   la puissance quatre. À 37 cm, les mêmes gestes demandent cinq cents fois moins : la classe d’un servo de quelques dollars. À 80 cm,
+   la puissance quatre. À 36,8 cm, les mêmes gestes demandent cinq cents fois moins : la classe d’un servo de quelques dollars. À 80 cm,
    celle du DS3240, le plus fort servo de nos fiches, sans marge. À 1,75 m, des SG90 pèseraient plus de la moitié du robot ; des DS3240,
    14 % seulement (29 % avec une marge de deux) : ce n’est pas la masse qui chasse les servos de modélisme des grands robots, c’est
    qu’ils ne se laissent pas pousser, ne tiennent pas leur couple longtemps, et que leurs engrenages peuvent céder quand une charge les
@@ -671,7 +671,7 @@ technique, sans marge puis avec la marge ×2.</p>
 </table></div>
 <p>À 1,75 m, des SG90 (19,6 N·m/kg) pèseraient plus de la moitié du robot, plus que le robot entier avec la marge ; des DS3240, 14 % (29 %
 avec la marge ×2), à peu près autant qu’un actionneur sans balais du commerce à sa pointe (13 % pour le RS-04, 24 % pour l’AK80-9 ; de 38 à 58 %
-s’il doit tenir le couple en continu). À 37 cm, un dixième avec des SG90. Ce n’est donc pas la masse des moteurs qui chasse les servos de
+s’il doit tenir le couple en continu). À 36,8 cm, un dixième avec des SG90. Ce n’est donc pas la masse des moteurs qui chasse les servos de
 modélisme des grands robots : le plus fort de nos fiches, le DS3240, est aussi dense qu’un actionneur sans balais. C’est tout le reste : ils ne se
 laissent pas pousser, ne tiennent pas leur couple longtemps (leur couple de blocage n’est qu’une pointe : ROBOTIS estime le couple
 nominal de son XM430 à 20 % de son blocage <span class="m-ref">[<a href="#s-20">20</a>]</span>), leurs engrenages peuvent céder quand une charge les force (ceux d’un
@@ -1534,7 +1534,7 @@ démontage rapporte, et ce qui n’est qu’une rumeur. Aucun ne publie tout ; 
   mesure, Hyundai Mobis les fournira) : ce qui compte le plus dans un humanoïde est aussi ce qu’on en publie le moins.</li>
 </ul>
 <h2 id="7-ce-que-nous-en-tirons-pour-navitek">7. Ce que nous en tirons pour Navitek</h2>
-<h3 id="maintenant-des-servos-de-modélisme-et-ils-suffisent-à-37-cm">Maintenant : des servos de modélisme, et ils suffisent à 37 cm</h3>
+<h3 id="maintenant-des-servos-de-modélisme-et-ils-suffisent-à-368-cm">Maintenant : des servos de modélisme, et ils suffisent à 36,8 cm</h3>
 <p>N0.8, notre robot qui court (36,8 cm, 0,665 kg), porte treize servos SG90 (9 g, 0,177 N·m au blocage, à 4,8 V) et quatre MG92B (13,8 g,
 0,343 N·m à 6 V) aux hanches et aux genoux ; dans notre simulation, il court à 75,29 cm/s (son record, le 6 décembre ; 25 robots sur 30 debout à 90 cm/s demandés). Le tableau des
 tailles dit pourquoi cela marche : ramenés à 36,8 cm, les gestes d’un humanoïde demandent cinq cents fois moins de couple (M·H : 0,0020),
@@ -2173,7 +2173,7 @@ rapport (cinq au rapport 2), la marche demandée à 45 cm/s ; la vitesse médi
 </tr>
 </tbody>
 </table></div>
-<p>Le rapport 2 sur <strong>toutes</strong> les articulations des jambes, lui, rend le robot plus lent (19,72 cm/s contre 23,62) ; et, sur N0.8 (37 cm),
+<p>Le rapport 2 sur <strong>toutes</strong> les articulations des jambes, lui, rend le robot plus lent (19,72 cm/s contre 23,62) ; et, sur N0.8 (36,8 cm),
 une fumée à couple égal et à l’inertie ramenée quatre fois plus grande a fait tomber chaque robot en moins d’une seconde, les servos des
 jambes à leur couple maximal 82 % du temps (R-313 §§ 5 et 6 ; le grand robot : §§ 9, 13 et 15).</p>
 <p>Ce que ça dit : <strong>dans nos simulations, le meilleur rapport est propre à chaque articulation</strong> (1,5 ne devance 1,75 que de
@@ -2185,7 +2185,7 @@ le calcul de la section 9.7 : le rapport monte avec ce que l’articulation por
 <span class="m-ref">[<a href="#s-23">23</a>]</span> : notre « 1,5 » s’ajoute à ce rapport (513:1 en tout), à l’opposé des actionneurs « quasi direct drive ». L’armature du
 modèle est une convention (0,002 kg·m² pour un SG90, portée au DS3240 en proportion de son couple), jamais mesurée, et nos propres calculs
 la croient de quatre à sept fois trop forte pour un SG90 (R-188). Le simulateur ne voit ni le jeu des engrenages, ni leur casse, ni la chaleur
-d’un servo qui force ; et la hanche latérale balance peu, elle n’inverse pas trois fois par seconde comme un genou. Sur N0.8, à 37 cm,
+d’un servo qui force ; et la hanche latérale balance peu, elle n’inverse pas trois fois par seconde comme un genou. Sur N0.8, à 36,8 cm,
 des servos des jambes 75 % plus forts (des XL330) ne l’ont pas fait courir plus vite (vers 74,5 cm/s, comme ses MG92B) et ont coûté
 plus de chaleur (de 53 à 56 W au lieu de 43, sur une graine ; R-318 § 5) : à cette taille, le couple n’est plus le mur.</p>
 <p><strong>Ce que ça change pour Navitek.</strong></p>
