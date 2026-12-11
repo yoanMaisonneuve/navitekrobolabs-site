@@ -1,30 +1,52 @@
 ---
+/**
+ * Le gabarit de toutes les pages. 11.12.2026 (Yoan, 06:21, « effectue tout ça » sur RECOMMANDATIONS-SITE-2026-12-11.md, recommandations 2
+ * et 7) : la date du pied de page n'est plus celle des chiffres du labo (« les chiffres mis à jour le 3 décembre » sur des pages du 10) mais
+ * celle du site, la plus récente de src/data/etat-site.json (navitek-sim/exporter_etat_site.py, à chaque publication) et du dernier commit
+ * du dépôt (git, au moment de la construction) ; une page peut donner sa propre date, `maj="AAAA-MM-JJ"`, affichée une seule fois en haut ;
+ * sans elle, aucune date de page. Sous 700 px, l'en-tête ne reste plus collé en haut, et le menu s'ouvre d'un bouton (Nav.astro).
+ */
+import { execSync } from 'node:child_process';
 import Nav from '../components/Nav.astro';
-import labo from '../data/labo.json';
+import etat from '../data/etat-site.json';
 import { enFace } from '../lib/langue';
 
 interface Props {
 	title: string;
 	description: string;
-	current: 'home' | 'these' | 'robots' | 'bras' | 'mains' | 'moteurs' | 'batteries' | 'carte' | 'exercices' | 'recherche' | 'build' | 'achat' | 'code' | 'films' | 'journal' | 'pourquoi' | 'questions' | 'participer' | 'en';
+	current: string; // l'identifiant de la page dans le menu (Nav.astro) : 'home', 'robots', 'participer'…
 	pageClass?: string;
 	image?: string;
 	langue?: 'fr' | 'en';
 	autre?: string; // la même page dans l'autre langue ; sans lui, trouvée seule (src/lib/langue.ts)
+	maj?: string; // la date de la page (AAAA-MM-JJ), affichée une fois, en haut ; sans elle, rien
 }
 
-const { title, description, current, pageClass = '', image = '/partage.jpg', langue = 'fr' } = Astro.props;
+const { title, description, current, pageClass = '', image = '/partage.jpg', langue = 'fr', maj } = Astro.props;
 const autre = Astro.props.autre ?? enFace(Astro.url.pathname);
 const en = langue === 'en';
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-const [a, m, j] = labo.ecrit.slice(0, 10).split('-').map(Number);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const lastUpdated = en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}`;
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const date = (iso: string) => {
+	const [a, m, j] = iso.split('-').map(Number);
+	return en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}`;
+};
+// La date du site : la plus récente de l'état exporté et du dernier commit (le commit publié, quand GitHub construit le site).
+let commit = '';
+try {
+	commit = execSync('git log -1 --format=%cs', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+} catch {
+	commit = '';
+}
+const site = [etat.ecrit.slice(0, 10), commit].filter((d) => ISO.test(d)).sort().pop()!;
+const majPage = maj && ISO.test(maj) ? maj : undefined;
 ---
 
 <html lang={langue}>
 	<head>
 		<meta charset="utf-8" />
+		<script is:inline>document.documentElement.classList.add('js');</script>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -61,12 +83,22 @@ const lastUpdated = en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j}
 		<Nav current={current} langue={langue} autre={autre} />
 
 		<main>
+			{
+				majPage && (
+					<p class="page-maj">
+						<time datetime={majPage}>{en ? `Page updated ${date(majPage)}` : `Page mise à jour le ${date(majPage)}`}</time>
+					</p>
+				)
+			}
 			<slot />
 		</main>
 
 		<footer>
 			<p class="status">
-				{en ? `Navitek Robolabs · Greater Montreal, Quebec · figures updated ${lastUpdated}` : `Navitek Robolabs · Grand Montréal, Québec · les chiffres mis à jour le ${lastUpdated}`}
+				{en ? 'Navitek Robolabs · Greater Montreal, Quebec · site updated ' : 'Navitek Robolabs · Grand Montréal, Québec · site mis à jour le '}<time datetime={site}>{date(site)}</time>
+			</p>
+			<p class="simule">
+				{en ? 'Every result on this site is simulated; none of our robots has been printed yet.' : 'Tous les résultats de ce site sont simulés ; aucun de nos robots n’est encore imprimé.'}
 			</p>
 			<p class="links">
 				<a href={en ? '/en/participer/' : '/participer/'}>{en ? 'Get involved' : 'Participer'}</a> ·
@@ -295,14 +327,14 @@ const lastUpdated = en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j}
 				transition: transform 0.1s linear;
 			}
 
-			/* ---- NAV ---- */
+			/* ---- NAV ---- (refait le 11.12.2026 : six entrées, des menus déroulants ; sous 700 px, un bouton « Menu », l'en-tête non collé) */
 			.site-nav {
 				position: sticky;
 				top: 0;
 				z-index: 50;
 				display: flex;
 				align-items: center;
-				justify-content: space-between;
+				gap: 0.5rem 1rem;
 				padding: 1rem clamp(1.25rem, 4vw, 2rem);
 				max-width: 1100px;
 				margin: 0 auto;
@@ -317,6 +349,7 @@ const lastUpdated = en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j}
 				color: var(--c-ink);
 				text-decoration: none;
 				letter-spacing: -0.005em;
+				margin-right: auto;
 			}
 			.nav-brand .dot {
 				color: var(--c-accent);
@@ -327,31 +360,236 @@ const lastUpdated = en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j}
 				margin: 0;
 				padding: 0;
 				display: flex;
-				gap: clamp(0.85rem, 2.5vw, 1.75rem);
+				flex-wrap: wrap;
+				gap: 0.3rem clamp(0.9rem, 2.2vw, 1.6rem);
 				align-items: center;
 			}
-			.nav-links a {
+			.nav-links a,
+			.nav-tete {
 				color: var(--c-muted);
 				text-decoration: none;
+				font: inherit;
 				font-size: 0.92rem;
 				letter-spacing: 0.01em;
 				transition: color 0.2s;
 				position: relative;
 			}
-			.nav-links a:hover {
+			.nav-tete {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.3rem;
+				background: none;
+				border: 0;
+				padding: 0.25rem 0;
+				cursor: pointer;
+			}
+			.nav-tete svg {
+				transition: transform 0.2s;
+			}
+			.nav-tete[aria-expanded='true'] svg {
+				transform: rotate(180deg);
+			}
+			.nav-links a:hover,
+			.nav-tete:hover,
+			.nav-tete[aria-expanded='true'] {
 				color: var(--c-ink);
 			}
-			.nav-links a.active {
+			.nav-links a.active,
+			.nav-groupe.actif > .nav-tete {
 				color: var(--c-ink);
 			}
-			.nav-links a.active::after {
+			.nav-simple > a.active::after,
+			.nav-groupe.actif > .nav-tete::after {
 				content: '';
 				position: absolute;
 				left: 0;
 				right: 0;
-				bottom: -6px;
+				bottom: -4px;
 				height: 1.5px;
 				background: var(--c-accent);
+			}
+			.nav-links a.nav-participer {
+				color: var(--c-accent);
+				font-weight: 500;
+			}
+			.nav-groupe {
+				position: relative;
+			}
+			.nav-etiquette {
+				display: none;
+			}
+			.nav-sous {
+				display: none;
+				list-style: none;
+				margin: 0;
+				position: absolute;
+				top: calc(100% + 0.55rem);
+				left: -0.9rem;
+				min-width: 15rem;
+				padding: 0.45rem 0;
+				background: var(--c-paper);
+				border: 1px solid var(--c-card-border);
+				border-radius: 12px;
+				box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.35);
+				z-index: 60;
+			}
+			.nav-tete[aria-expanded='true'] ~ .nav-sous,
+			html:not(.js) .nav-groupe:hover .nav-sous,
+			html:not(.js) .nav-groupe:focus-within .nav-sous {
+				display: block;
+			}
+			.nav-sous a {
+				display: block;
+				padding: 0.45rem 1rem;
+				line-height: 1.35;
+			}
+			.nav-sous a:hover,
+			.nav-sous a:focus-visible {
+				background: var(--c-card);
+			}
+			.nav-sous a.active {
+				box-shadow: inset 2px 0 0 var(--c-accent);
+			}
+			.nav-bouton {
+				display: none;
+			}
+			/* l'aiguillage des langues, au bout du menu : une petite pastille (25.11.2026) */
+			.nav-langue a {
+				font-family: var(--mono);
+				font-size: 0.76rem;
+				letter-spacing: 0.06em;
+				color: var(--c-muted);
+				text-decoration: none;
+				border: 1px solid var(--c-rule);
+				border-radius: 999px;
+				padding: 0.12rem 0.5rem;
+			}
+			.nav-langue a:hover {
+				color: var(--c-ink);
+			}
+			/* en anglais, une page qui n'existe qu'en français le dit, « (FR) » (29.11.2026 ; en clair depuis le 11.12) */
+			.nav-fr {
+				font-family: var(--mono);
+				font-size: 0.68rem;
+				letter-spacing: 0.04em;
+				opacity: 0.8;
+			}
+			/* Sous 700 px : le nom, la langue et le bouton « Menu » sur une ligne ; le menu s'ouvre dessous, groupes dépliés, et l'en-tête défile
+			   avec la page (il mangeait 150 px d'un écran de 500 px, collé en haut). Sans JavaScript, le menu reste ouvert. */
+			@media (max-width: 699.98px) {
+				.site-nav {
+					position: relative;
+					flex-wrap: wrap;
+					background: none;
+					backdrop-filter: none;
+					-webkit-backdrop-filter: none;
+				}
+				.nav-langue {
+					order: 1;
+				}
+				.nav-bouton {
+					order: 2;
+					display: inline-flex;
+					align-items: center;
+					gap: 0.45rem;
+					min-height: 40px;
+					padding: 0 0.9rem;
+					border: 1px solid var(--c-rule);
+					border-radius: 999px;
+					background: var(--c-paper);
+					color: var(--c-ink);
+					font: 500 0.9rem var(--sans);
+					cursor: pointer;
+				}
+				html:not(.js) .nav-bouton {
+					display: none;
+				}
+				.nav-bouton[aria-expanded='true'] {
+					border-color: var(--c-accent);
+				}
+				.nav-links {
+					order: 3;
+					width: 100%;
+					display: grid;
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+					gap: 0.1rem 1rem;
+					padding: 0.6rem 0 0.4rem;
+					border-top: 1px solid var(--c-rule);
+					margin-top: 0.4rem;
+				}
+				html.js .nav-links {
+					display: none;
+				}
+				html.js .nav-bouton[aria-expanded='true'] ~ .nav-links {
+					display: grid;
+				}
+				.nav-groupe {
+					grid-column: 1 / -1;
+					padding-bottom: 0.3rem;
+				}
+				.nav-tete {
+					display: none;
+				}
+				.nav-etiquette {
+					display: block;
+					font-family: var(--mono);
+					font-size: 0.7rem;
+					letter-spacing: 0.12em;
+					text-transform: uppercase;
+					color: var(--c-accent);
+					padding: 0.5rem 0 0.1rem;
+				}
+				.nav-sous,
+				html:not(.js) .nav-groupe:hover .nav-sous {
+					display: grid;
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+					gap: 0 1rem;
+					position: static;
+					min-width: 0;
+					padding: 0;
+					border: 0;
+					border-radius: 0;
+					box-shadow: none;
+					background: none;
+				}
+				.nav-sous a,
+				.nav-simple > a {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: center;
+					column-gap: 0.3em;
+					min-height: 40px;
+					padding: 0;
+					font-size: 0.98rem;
+				}
+				.nav-sous a:hover,
+				.nav-sous a:focus-visible {
+					background: none;
+				}
+				.nav-simple > a.active::after {
+					display: none;
+				}
+				.nav-sous a.active,
+				.nav-simple > a.active {
+					box-shadow: none;
+					color: var(--c-ink);
+					font-weight: 600;
+				}
+				.nav-simple:first-of-type {
+					padding-top: 0.3rem;
+				}
+			}
+			/* une page peut dire sa date, une seule fois, en haut (Base.astro, la prop maj ; 11.12.2026) */
+			.page-maj {
+				font-family: var(--mono);
+				font-size: 0.74rem;
+				letter-spacing: 0.04em;
+				color: var(--c-muted);
+				margin: 0 0 -0.5rem;
+			}
+			footer .simule {
+				font-size: 0.8rem;
+				opacity: 0.85;
 			}
 
 			/* ---- MAIN ---- */
@@ -638,49 +876,9 @@ const lastUpdated = en ? `${MONTHS[m - 1]} ${j}, ${a}` : `${j === 1 ? '1er' : j}
 					background: linear-gradient(to bottom, var(--c-paper) 60%, transparent);
 				}
 			}
-			/* Le menu sur un téléphone (25.11.2026) : six liens ne tiennent pas sur une ligne à côté du nom ; ils passent dessous, et la
-			   page ne défile jamais de côté. */
-			@media (max-width: 640px) {
-				.site-nav {
-					flex-wrap: wrap;
-					row-gap: 0.45rem;
-				}
-				.nav-links {
-					flex-wrap: wrap;
-					gap: 0.3rem 1rem;
-					width: 100%;
-				}
-			}
-			/* Le menu ne sort jamais de l'écran (2.12.2026 : avec « Bras » et « Exercices », onze liens ne tiennent plus sur une ligne sous
-			   environ 940 px, et « Pourquoi » et « EN » étaient coupés sur une tablette) : s'il manque de place, les liens passent sous le nom. */
-			.site-nav {
-				flex-wrap: wrap;
-				row-gap: 0.45rem;
-			}
-			.nav-links {
-				flex-wrap: wrap;
-				row-gap: 0.3rem;
-			}
+			/* la page ne défile jamais de côté */
 			body {
 				overflow-x: clip;
-			}
-			/* l'aiguillage des langues, au bout du menu : une petite pastille (25.11.2026) */
-			.nav-langue a {
-				font-family: var(--mono);
-				font-size: 0.76rem;
-				letter-spacing: 0.06em;
-				border: 1px solid var(--c-rule);
-				border-radius: 999px;
-				padding: 0.12rem 0.5rem;
-			}
-			/* en anglais, une page qui n'existe qu'en français le dit (29.11.2026) */
-			.nav-fr {
-				font-family: var(--mono);
-				font-size: 0.6rem;
-				letter-spacing: 0.06em;
-				margin-left: 0.25em;
-				vertical-align: super;
-				opacity: 0.75;
 			}
 		</style>
 		<!-- le compteur de visites : GoatCounter, sans témoin (navitek.goatcounter.com) -->

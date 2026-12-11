@@ -1,60 +1,166 @@
 ---
-import { versAnglais } from '../lib/langue';
+/**
+ * Le menu (refait le 11.12.2026 ; Yoan, 06:21, « effectue tout ça » sur RECOMMANDATIONS-SITE-2026-12-11.md, recommandation 7) : six
+ * entrées au lieu de dix-sept, Projet, Robots, Exercices, Films, Journal, Participer, plus la langue. Toute page qui était au menu le reste,
+ * dans un groupe. « Achat » devient « Marché » (la page compare les humanoïdes du marché ; l'adresse /achat/ ne change pas).
+ * Une page neuve s'ajoute seule si son fichier existe (src/lib/langue.ts) : « Le projet en une page » (/projet), les Benchmarks.
+ * À l'ordinateur : des menus déroulants (au clic, au clavier, Échap ferme). Sous 700 px : un bouton « Menu » ouvre tout le menu, groupes
+ * dépliés ; l'en-tête ne reste plus collé en haut (Base.astro). Sans JavaScript, tout reste atteignable (la classe « js » de <html>,
+ * posée par Base.astro, cache ce qui ne s'ouvre qu'avec lui).
+ * En anglais, chaque lien mène à la version anglaise de sa page quand elle existe ; une page qui n'existe qu'en français le dit, « (FR) ».
+ */
+import { existe, versAnglais } from '../lib/langue';
 
 const { current, langue = 'fr', autre } = Astro.props as {
-	current: 'home' | 'these' | 'robots' | 'bras' | 'mains' | 'moteurs' | 'batteries' | 'carte' | 'exercices' | 'recherche' | 'build' | 'achat' | 'code' | 'films' | 'journal' | 'pourquoi' | 'questions' | 'participer' | 'en';
+	current: string; // l'identifiant de la page (Base.astro) : 'home', 'robots', 'participer'…
 	langue?: 'fr' | 'en';
 	autre?: string; // la même page dans l'autre langue, quand elle existe (Base.astro, src/lib/langue.ts)
 };
 const en = langue === 'en';
-// En anglais, chaque lien mène à la version anglaise de sa page quand elle existe (29.11.2026) ; une page qui n'existe qu'en
-// français (la thèse) le dit d'un « FR » discret, pour qu'un lecteur anglais n'y tombe pas sans être prévenu.
-const links = [
-	{ id: 'these', label: en ? 'Thesis' : 'La thèse', href: '/these/' },
-	{ id: 'questions', label: 'Questions', href: '/questions' },
-	{ id: 'robots', label: 'Robots', href: '/robots' },
-	{ id: 'bras', label: en ? 'Arm' : 'Bras', href: '/bras' },
-	{ id: 'mains', label: en ? 'Hands' : 'Mains', href: '/mains' },
-	{ id: 'moteurs', label: en ? 'Motors' : 'Moteurs', href: '/moteurs' },
-	{ id: 'batteries', label: 'Batteries', href: '/batteries' },
-	{ id: 'carte', label: en ? 'GPU' : 'Carte', href: '/carte' },
-	{ id: 'exercices', label: en ? 'Exercises' : 'Exercices', href: '/exercices' },
-	{ id: 'recherche', label: en ? 'Research' : 'Recherche', href: '/recherche' },
-	{ id: 'build', label: en ? 'Print it' : 'Imprimer', href: '/build' },
-	{ id: 'achat', label: en ? 'Buy' : 'Achat', href: '/achat' },
-	{ id: 'code', label: 'Code', href: '/code' },
-	{ id: 'films', label: 'Films', href: '/films' },
-	{ id: 'journal', label: 'Journal', href: '/journal' },
-	{ id: 'pourquoi', label: en ? 'Why' : 'Pourquoi', href: '/pourquoi' },
-	{ id: 'participer', label: en ? 'Get involved' : 'Participer', href: '/participer' }, // 11.12.2026 : la page des quatre portes
-].map((l) => {
-	if (!en) return { ...l, fr: false };
-	const v = versAnglais(l.href);
-	return { ...l, href: v ?? l.href, fr: !v };
-});
+
+type Lien = { id: string; fr: string; en: string; href: string };
+type Entree = { id: string; fr: string; en: string; href?: string; liens?: Lien[] };
+const L = (id: string, fr: string, enl: string, href: string): Lien => ({ id, fr, en: enl, href });
+
+const projet: Lien[] = [
+	L('these', 'La thèse', 'Thesis', '/these/'),
+	L('questions', 'Questions', 'Questions', '/questions/'),
+	L('pourquoi', 'Pourquoi', 'Why', '/pourquoi/'),
+	...(existe('/projet') ? [L('projet', 'Le projet en une page', 'The project on one page', '/projet/')] : []),
+	L('recherche', 'Recherche', 'Research', '/recherche/'),
+	L('carte', 'La carte graphique', 'The graphics card', '/carte/'),
+	L('code', 'Code', 'Code', '/code/'),
+];
+const robots: Lien[] = [
+	L('robots', 'Les robots', 'The robots', '/robots/'),
+	L('bras', 'Bras', 'Arm', '/bras/'),
+	L('mains', 'Mains', 'Hands', '/mains/'),
+	L('moteurs', 'Moteurs', 'Motors', '/moteurs/'),
+	L('batteries', 'Batteries', 'Batteries', '/batteries/'),
+	L('achat', 'Marché', 'Market', '/achat/'),
+	L('build', 'Imprimer', 'Print it', '/build/'),
+];
+const benchmarks = existe('/benchmarks');
+const entrees: Entree[] = [
+	{ id: 'projet', fr: 'Projet', en: 'Project', liens: projet },
+	{ id: 'robots', fr: 'Robots', en: 'Robots', liens: robots },
+	benchmarks
+		? { id: 'exercices', fr: 'Exercices', en: 'Exercises', liens: [L('exercices', 'Les exercices', 'The exercises', '/exercices/'), L('benchmarks', 'Benchmarks', 'Benchmarks', '/benchmarks/')] }
+		: { id: 'exercices', fr: 'Exercices', en: 'Exercises', href: '/exercices/' },
+	{ id: 'films', fr: 'Films', en: 'Films', href: '/films/' },
+	{ id: 'journal', fr: 'Journal', en: 'Journal', href: '/journal/' },
+	{ id: 'participer', fr: 'Participer', en: 'Get involved', href: '/participer/' },
+];
+
+/** le lien vu depuis la langue de la page : la version anglaise si elle existe, sinon la page française marquée « (FR) » */
+const vu = (href: string) => {
+	if (!en) return { href, fr: false };
+	const v = versAnglais(href);
+	return { href: v ?? href, fr: !v };
+};
+const menu = entrees.map((e) => ({
+	...e,
+	label: en ? e.en : e.fr,
+	actif: e.liens ? e.liens.some((l) => l.id === current) : e.id === current,
+	lien: e.href ? vu(e.href) : undefined,
+	liens: e.liens?.map((l) => ({ ...l, label: en ? l.en : l.fr, actif: l.id === current, ...vu(l.href) })),
+}));
+const T = en
+	? { nav: 'Main navigation', menu: 'Menu', accueil: 'Navitek Robolabs home', autre: autre ? 'Cette page en français' : 'Le site en français' }
+	: { nav: 'Navigation principale', menu: 'Menu', accueil: 'Accueil Navitek Robolabs', autre: autre ? 'This page in English' : 'Navitek Robolabs in English' };
 ---
 
-<nav class="site-nav" aria-label={en ? 'Main navigation' : 'Navigation principale'}>
-	<a href={en ? '/en/' : '/'} class={`nav-brand${current === 'home' || current === 'en' ? ' active' : ''}`} aria-label={en ? 'Navitek Robolabs home' : 'Accueil Navitek Robolabs'}>
+<nav class="site-nav" aria-label={T.nav}>
+	<a href={en ? '/en/' : '/'} class={`nav-brand${current === 'home' || current === 'en' ? ' active' : ''}`} aria-label={T.accueil}>
 		Navitek<span class="dot">·</span>
 	</a>
-	<ul class="nav-links">
+	<button type="button" class="nav-bouton" aria-expanded="false" aria-controls="nav-menu">
+		<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>
+		{T.menu}
+	</button>
+	<ul class="nav-links" id="nav-menu">
 		{
-			links.map((l) => (
-				<li>
-					<a href={l.href} class={current === l.id ? 'active' : ''} hreflang={l.fr ? 'fr' : undefined} title={l.fr ? 'In French' : undefined}>
-						{l.label}
-						{l.fr && <span class="nav-fr" lang="fr">FR</span>}
-					</a>
-				</li>
-			))
+			menu.map((e) =>
+				e.liens ? (
+					<li class={`nav-groupe${e.actif ? ' actif' : ''}`}>
+						<button type="button" class="nav-tete" aria-expanded="false" aria-controls={`nav-g-${e.id}`}>
+							{e.label}
+							<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+						</button>
+						<span class="nav-etiquette">{e.label}</span>
+						<ul class="nav-sous" id={`nav-g-${e.id}`}>
+							{e.liens.map((l) => (
+								<li>
+									<a href={l.href} class={l.actif ? 'active' : undefined} aria-current={l.actif ? 'page' : undefined} hreflang={l.fr ? 'fr' : undefined}>
+										{l.label}
+										{l.fr && <span class="nav-fr" lang="fr"> (FR)</span>}
+									</a>
+								</li>
+							))}
+						</ul>
+					</li>
+				) : (
+					<li class="nav-simple">
+						<a href={e.lien!.href} class={`${e.actif ? 'active' : ''}${e.id === 'participer' ? ' nav-participer' : ''}`.trim() || undefined} aria-current={e.actif ? 'page' : undefined} hreflang={e.lien!.fr ? 'fr' : undefined}>
+							{e.label}
+							{e.lien!.fr && <span class="nav-fr" lang="fr"> (FR)</span>}
+						</a>
+					</li>
+				)
+			)
 		}
-		<li class="nav-langue">
-			{en ? (
-				<a href={autre ?? '/'} hreflang="fr" lang="fr" aria-label={autre ? 'Cette page en français' : 'Le site en français'}>FR</a>
-			) : (
-				<a href={autre ?? '/en/'} hreflang="en" lang="en" aria-label={autre ? 'This page in English' : 'Navitek Robolabs in English'}>EN</a>
-			)}
-		</li>
 	</ul>
+	<span class="nav-langue">
+		{en ? (
+			<a href={autre ?? '/'} hreflang="fr" lang="fr" aria-label={T.autre}>FR</a>
+		) : (
+			<a href={autre ?? '/en/'} hreflang="en" lang="en" aria-label={T.autre}>EN</a>
+		)}
+	</span>
 </nav>
+
+<script is:inline>
+	(function () {
+		var nav = document.querySelector('.site-nav');
+		if (!nav) return;
+		var bouton = nav.querySelector('.nav-bouton');
+		var tetes = nav.querySelectorAll('.nav-tete');
+		function fermerGroupes(sauf) {
+			tetes.forEach(function (t) {
+				if (t !== sauf) t.setAttribute('aria-expanded', 'false');
+			});
+		}
+		tetes.forEach(function (t) {
+			t.addEventListener('click', function () {
+				var ouvert = t.getAttribute('aria-expanded') === 'true';
+				fermerGroupes(t);
+				t.setAttribute('aria-expanded', String(!ouvert));
+			});
+		});
+		if (bouton)
+			bouton.addEventListener('click', function () {
+				bouton.setAttribute('aria-expanded', String(bouton.getAttribute('aria-expanded') !== 'true'));
+			});
+		document.addEventListener('click', function (ev) {
+			if (!nav.contains(ev.target)) fermerGroupes(null);
+		});
+		nav.addEventListener('focusout', function (ev) {
+			var g = ev.target.closest && ev.target.closest('.nav-groupe');
+			if (g && ev.relatedTarget && !g.contains(ev.relatedTarget)) {
+				var t = g.querySelector('.nav-tete');
+				if (t) t.setAttribute('aria-expanded', 'false');
+			}
+		});
+		document.addEventListener('keydown', function (ev) {
+			if (ev.key !== 'Escape') return;
+			var ouvert = nav.querySelector('.nav-tete[aria-expanded="true"]');
+			if (ouvert) {
+				ouvert.setAttribute('aria-expanded', 'false');
+				ouvert.focus();
+			} else if (bouton && bouton.getAttribute('aria-expanded') === 'true') {
+				bouton.setAttribute('aria-expanded', 'false');
+				bouton.focus();
+			}
+		});
+	})();
+</script>
