@@ -9,7 +9,7 @@ import labo from '../data/labo.json';
 
 const YM = 'https://ymiaconseil.com/navitek/';
 const portes = [
-	{ code: 'Le modèle de marche', titre: 'Les poids, le réseau en ONNX, le robot pour MuJoCo', texte: "Le modèle le plus récent et ses données : de quoi faire marcher N0.1 dans votre simulation, et rejouer tous les départs de son banc.", href: YM + 'telechargements/' },
+	{ code: 'Le modèle de marche', titre: 'Les poids, le réseau en ONNX, le robot pour MuJoCo', texte: "De quoi faire marcher N0.1, N0.8a ou N0.8 dans votre simulation et rejouer tous les départs de leur banc. La dernière version, 2026.12.03, est celle du vrai N0.8 (71,63 cm/s) ; son record du 6 décembre (75,29) n'est pas encore en paquet. Chaque paquet a son empreinte SHA-256 ; CC BY 4.0, le code MIT.", href: YM + 'telechargements/' },
 	{ code: 'Les pièces', titre: 'STL, 3MF, STEP', texte: "Tout ce qu'il faut pour l'imprimer, et la CAO pour le modifier.", href: '/build' },
 	{ code: 'Les cahiers', titre: `${labo.cahiers} cahiers de recherche`, texte: 'Chaque essai, sa question, ses prédictions écrites avant, son verdict après, ses mesures.', href: YM + 'recherche/' },
 	{ code: 'La méthode', titre: "Comment on entraîne un coureur", texte: "Le tournoi, le juge, combien de pas il faut pour juger une marche, comment aller plus vite sans rien dépenser ; et la même méthode pour le bras.", href: YM + 'entrainement/' },
@@ -34,8 +34,10 @@ const pile = [
 		<p class="p-sur">Code et données</p>
 		<h1 class="p-titre">Pour refaire nos résultats</h1>
 		<p class="p-chapeau">
-			Le modèle de marche, le robot pour MuJoCo, les pièces, les cahiers et la méthode&nbsp;: publiés en paquets versionnés, sous
-			licences ouvertes, comme un article de recherche.
+			Le modèle de marche, le robot pour MuJoCo, les pièces, les cahiers et la méthode&nbsp;: publiés en paquets datés et versionnés (le
+			dernier&nbsp;: 2026.12.03), chacun avec son empreinte SHA-256, comme un article de recherche. Les licences&nbsp;: <a
+			href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a> pour les modèles, les données, les pièces et
+			les textes&nbsp;; <a href="https://opensource.org/license/mit" rel="license">MIT</a> pour le code. Tous les résultats sont simulés.
 		</p>
 	</header>
 
@@ -71,4 +73,25 @@ const pile = [
 			N0.1 est publié dans les paquets ci-dessus&nbsp;; s'il vous manque quelque chose, écrivez-nous.
 		</p>
 	</section>
+
+	<section class="p-section">
+		<p class="p-code">Contribuer</p>
+		<h2>Proposer une correction, une idée, un résultat</h2>
+		<p>
+			Le dépôt d'entraînement est privé&nbsp;: on ne peut pas encore y proposer de code. Trois voies restent ouvertes&nbsp;: la page
+			<a href="/participer/">Participer</a>, qui dit comment aider et par où commencer&nbsp;; une «&nbsp;issue&nbsp;» sur <a
+			href="https://github.com/yoanMaisonneuve/navitekrobolabs-site/issues">le dépôt public de ce site</a>, pour une erreur ou un lien
+			brisé&nbsp;; ou un courriel à <span class="courriel">contact@navitekrobolabs.com</span>, avec un résultat refait à partir d'un
+			paquet.
+		</p>
+	</section>
 </Base>
+
+<style>
+	.courriel {
+		font-family: var(--mono);
+		font-size: 0.88em;
+		color: var(--c-ink);
+		user-select: all;
+	}
+</style>

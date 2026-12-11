@@ -31,7 +31,7 @@ const exos = donnees.exercices.map((f) => {
 
 <Base
 	title="The hands — Navitek Robolabs"
-	description="Twenty open robotic hands you can build yourself, from $12 to over $2,000, checked at their source: joints, motors, published cost, licence. Then what our robot N0.8 needs, computed on its model."
+	description="Twenty open robotic hands you can build yourself, with published costs from a few tens of dollars to over $2,000, checked at their source: joints, motors, published cost, licence. Then what our robot N0.8 needs, computed on its model."
 	current="mains"
 	langue="en"
 >
@@ -40,8 +40,8 @@ const exos = donnees.exercices.map((f) => {
 		<h1 class="p-titre">Twenty hands you can build, and the one N0.8 needs</h1>
 		<p class="p-chapeau">
 			Our robots have no hands yet. At the end of its arm, N0.8 carries a printed block of 7&nbsp;grams, with no fingers; the B0 arm, in
-			simulation, a two-finger gripper. Before drawing our own, we checked twenty open robotic hands you can build yourself, from $12 to
-			over $2,000, at their source: their joints, their motors, their cost, their licence. Then we computed, on N0.8’s model, what its
+			simulation, a two-finger gripper. Before drawing our own, we checked twenty open robotic hands you can build yourself, with published
+			costs from a few tens of dollars (a frame without its motors) to over $2,000, at their source: their joints, their motors, their cost, their licence. Then we computed, on N0.8’s model, what its
 			hands may weigh and what they must be, put our first hands in the simulation studio, and wrote the book of their exercises. On
 			December&nbsp;5, the LEAP Hand, free and palm down, learned in simulation to move forward on its fingertips, in small steps that slid;
 			on December&nbsp;6, at its real motors’ force, to move forward almost without sliding.
@@ -270,7 +270,7 @@ const exos = donnees.exercices.map((f) => {
 		<h2>{en(donnees.marche.h2_en)}</h2>
 		<article class="p-carte mn-carte mn-ma">
 			<p class="mn-ma-tete">
-				<span class="mn-ma-nom">{donnees.marche.nom_en}</span>
+				<span class="mn-ma-nom">{donnees.marche.nom_en}</span><span class="mn-cache">: </span>
 				<span class={`puce ${donnees.marche.cls}`}>{donnees.marche.etat_en}</span>
 			</p>
 			<h3 class="mn-titre">{en(donnees.marche.titre_en)}</h3>
@@ -362,8 +362,8 @@ const exos = donnees.exercices.map((f) => {
 			</li>
 			<li>
 				<strong>The next exercises, every day.</strong> Opposition (the thumb touches each finger), on the LEAP Hand then the Aero Hand
-				Open; the walking hand, almost without sliding on the weaker of its two motors (the XL330), a measure of planted steps that does
-				not depend on the simulator’s version, then turning; in rotation with the robot and the arm: the graphics cards serve all three,
+				Open; for the walking hand, which already moves almost without sliding on the weaker of its two motors (the XL330, December
+				7), a measure of planted steps that does not depend on the simulator’s version; in rotation with the robot and the arm: the graphics cards serve all three,
 				every day.
 			</li>
 			<li>
@@ -473,6 +473,15 @@ const exos = donnees.exercices.map((f) => {
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.3rem 0.7rem;
+	}
+	/* December 11, 2026: a separator for screen readers ("The walking hand: learned at the bench"), invisible on screen */
+	.mn-cache {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 	.mn-ma-nom {
 		font: 700 1.3rem var(--serif);

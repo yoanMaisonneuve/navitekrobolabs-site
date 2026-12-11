@@ -17,25 +17,47 @@
 import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
 import labo from '../data/labo.json';
+import records from '../data/derniers-records.json';
 
-const rec = labo.record;
-const nf1 = (x: number) => x.toFixed(1).replace('.', ',');
+// 11.12.2026 (les recommandations du 11.12, rec. 6 : un seul chiffre par robot, avec son étiquette) : le record de chaque robot est lu dans
+// src/data/derniers-records.json (le même fichier que l'accueil et la page Moteurs), jamais recopié ; un chiffre d'une autre mesure dit ce qu'il est.
+const nf2 = (x: number) => x.toFixed(2).replace('.', ',');
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const jour = (d: string) => {
+	const [, m, j] = d.split('-').map(Number);
+	return `${j === 1 ? '1er' : j} ${MOIS[m - 1]}`;
+};
+const recDe = (robot: string) => records.records.find((r) => r.robot === robot)!;
+const r01 = recDe('N0.1'), r08a = recDe('N0.8a'), r08 = recDe('N0.8');
+const objectif = labo.objectif.vitesse;
+const enRecord = (r: typeof r01) =>
+	`${nf2(r.vitesse)} cm/s avec ${r.debout} robots sur 30 debout, à ${r.commande} cm/s demandés : son record au banc de course (le ${jour(r.date)}, ${r.cahier})`;
 const recordN01 =
-	`${nf1(rec.vitesse)} cm/s, ` +
-	(rec.vitesse >= labo.objectif.vitesse
-		? `au-delà de notre objectif de ${labo.objectif.vitesse}`
-		: `${Math.round((100 * rec.vitesse) / labo.objectif.vitesse)} % de notre objectif de ${labo.objectif.vitesse} (le premier, 60, dépassé le 29 novembre)`);
+	enRecord(r01) +
+	(r01.vitesse >= objectif
+		? `, au-delà de notre objectif de ${objectif}`
+		: `, ${Math.round((100 * r01.vitesse) / objectif)} % de notre objectif de ${objectif} (le premier, 60, dépassé le 29 novembre)`);
+// Les fichiers de N0, tels que publiés sur sa page ; l'empreinte SHA-256 calculée le 11.12.2026 sur le fichier téléchargé de cette adresse
+// (identique à la copie locale du site de ymiaconseil.com).
+const N0F = 'https://ymiaconseil.com/navitek/n0/fichiers/';
+const fichiersN0 = [
+	{ t: 'Les pièces, STL', mo: '0,2 Mo', href: N0F + 'navitek-n0-stl.zip', sha: 'a1a9642cb47c3b80ff46f788a6eb2e180aebe640d785207de6f407a652c58306' },
+	{ t: 'Les six plateaux, 3MF', mo: '0,4 Mo', href: N0F + 'navitek-n0-plateaux-3mf.zip', sha: 'bae7e657d2cd948e85fb931443c05621b7d957e12f3c072bd216015fab117069' },
+	{ t: 'La CAO, STEP', mo: '0,5 Mo', href: N0F + 'navitek-n0-step.zip', sha: '557579e3ce06883e1168e2216e7561bb7c3685a71ce22744ddb915b0b2082dfd' },
+];
 
 const lignee = [
 	{
 		nom: 'N0', quand: '8 novembre 2026', etat: 'dessiné · fichiers publiés', titre: 'Le premier', img: '/robots/n0.jpg',
-		texte: '33,1 cm, 13 servos de modélisme (des MG90S aux jambes, des SG90 aux bras et au cou), une carte Raspberry Pi Pico 2 W. 38 pièces en PLA, imprimées sans support sur six plateaux : 15 h 21 d’impression, 256 g de plastique. Les fichiers sont publiés (STL, STEP et 3MF, sous licence CC BY 4.0). Pas encore imprimé.',
+		texte: '33,1 cm, 13 servos de modélisme (des MG90S aux jambes, des SG90 aux bras et au cou), une carte Raspberry Pi Pico 2 W. 38 pièces en PLA, imprimées sans support sur six plateaux : 15 h 21 d’impression, 256 g de plastique. Les fichiers sont publiés, sous licence CC BY 4.0 (ci-dessous). Pas encore imprimé.',
+		fichiers: fichiersN0,
 		lien: { href: 'https://ymiaconseil.com/navitek/n0/', t: 'La page de N0' },
 	},
 	{
 		nom: 'N0.1', quand: '15 novembre', etat: 'le robot de nos records', titre: 'Celui qui court', img: '/robots/n01.jpg', fort: true,
-		texte: '37,5 cm, 679 g, dix-sept servos SG90 de 9 g, quatre piles AA (4,8 V), un Pico 2 W ; la hanche et l’épaule en deux servos croisés, la semelle arrondie. En simulation, il a appris à marcher, puis à presser le pas : ' + recordN01 + ' (aucun pied ne quitte encore le sol). Pas encore imprimé.',
+		texte: '37,5 cm debout et 654 g dans le modèle de simulation (679 g à la CAO, les rouleaux de semelle estimés), dix-sept servos SG90 de 9 g, quatre piles AA (4,8 V), un Pico 2 W ; la hanche et l’épaule en deux servos croisés, la semelle arrondie. En simulation, il a appris à marcher, puis à presser le pas : ' + recordN01 + '. Aucun pied ne quitte encore le sol. Pas encore imprimé ; ses fichiers sont sur la page Imprimer.',
 		lien: { href: '/recherche/le-palier', t: 'Comment il a passé le palier de 32 cm/s' },
+		lien2: { href: '/build', t: 'Imprimer N0.1 : les fichiers et ce qui manque' },
 	},
 	{
 		nom: 'N0.2', quand: '26 novembre', etat: 'simulé', titre: 'La cheville descendue', img: '/robots/n02.jpg',
@@ -52,7 +74,7 @@ const versions = [
 		alt: 'N0.3 : le robot N0.1 aux hanches écartées de 4,4 cm, debout, vu de trois quarts ; les deux hanches sont cerclées',
 		legende: 'Cerclées : les hanches, à 4,4 cm au lieu de 4,0 (4 mm de plus, à peine visibles).',
 		resultat: 'Les hanches à 4,4 cm : environ +0,8 cm/s à entraînement égal, sous le seuil d’un centimètre par seconde ; +1,1 en médiane sur six paires (R-264, R-267). Gardées dans N0.8a et N0.8.',
-		texte: 'Changer l’écart des jambes à la jonction du tronc. N0.1 est déjà à la proportion humaine : les axes des hanches à 4,0 cm l’un de l’autre, pour une jambe de 21,8 cm. Dessiné dans le modèle le 29 novembre (les axes à 4,4 cm, +10 %) ; essayé sur douze courses : il ne change pas la vitesse (+0,6 cm/s). Puis cinq largeurs, chacune avec les semaines d’entraînement de N0.1 (R-264) : 4,4 cm en tête, +2,5 cm/s sur les 4,0 de N0.1, 3,6 cm ensuite (+1,4), 3,2 et 4,8 cm sans effet. Deux paires seulement : à confirmer avant de changer le bassin. Confirmé sur deux graines de plus (R-267) : à entraînement égal, environ +0,8 cm/s, sous le seuil d’un centimètre par seconde ; +1,1 en médiane sur les six paires. Un petit avantage, régulier. Yoan a gardé les hanches à 4,4 cm pour l’entraînement de N0.8a (le 29 novembre, 20 h 20) ; elles sont aussi dans N0.6, donc dans le vrai N0.8.',
+		texte: 'Changer l’écart des jambes à la jonction du tronc. N0.1 est déjà à la proportion humaine : les axes des hanches à 4,0 cm l’un de l’autre, pour une jambe de 21,8 cm. Dessiné dans le modèle le 29 novembre (les axes à 4,4 cm, +10 %) ; essayé sur douze courses : il ne change pas la vitesse (+0,6 cm/s). Puis cinq largeurs, chacune avec les semaines d’entraînement de N0.1 (R-264) : 4,4 cm en tête, +2,5 cm/s sur les 4,0 de N0.1, 3,6 cm ensuite (+1,4), 3,2 et 4,8 cm sans effet. Deux paires seulement : à confirmer avant de changer le bassin. Confirmé sur deux graines de plus (R-267) : à entraînement égal, environ +0,8 cm/s, sous le seuil d’un centimètre par seconde ; +1,1 en médiane sur les six paires. Un petit avantage, régulier. Le fondateur a gardé les hanches à 4,4 cm pour l’entraînement de N0.8a (le 29 novembre, 20 h 20) ; elles sont aussi dans N0.6, donc dans le vrai N0.8.',
 	},
 	{
 		nom: 'N0.4', etat: 'simulé · dans le bruit', titre: 'L’épaule plus haute', img: '/robots/n04.jpg',
@@ -66,36 +88,44 @@ const versions = [
 		alt: 'N0.5 : le robot N0.1 aux chevilles et aux tibias inversés, debout, vu de trois quarts ; les deux chevilles sont cerclées',
 		legende: 'Cerclées : les chevilles, servos tournés d’un quart de tour pour l’image ; la simulation n’échange que les axes.',
 		resultat: '7,7 cm/s plus lente que N0.1 depuis zéro (R-259) ; elle ralentit l’apprentissage plus qu’elle ne plafonne (R-264). Elle est dans N0.6 et dans le vrai N0.8.',
-		texte: 'L’avant-arrière dans le pied, le côté dans le tibia : l’axe avant-arrière de la cheville presque à la hauteur humaine (1,6 cm à cette échelle). N0.2 l’a déjà descendu à 3,1 cm, sans changer la vitesse. Dessiné dans le modèle le 29 novembre (l’avant-arrière à 3,0 cm du sol au lieu de 6,6) ; essayé sur douze courses : 7,7 cm/s plus lent. Moins imiter la course de référence ne le rapproche pas de N0.1 : c’est la forme. Rangé pour N0.1 ; l’avant-arrière bas s’y garde à la façon de N0.2. Mais N0.6, qui la porte, rattrape presque N0.1 avec sa propre lignée (R-264) : la cheville inversée ralentit l’apprentissage plus qu’elle ne le plafonne. Elle est dans N0.6 et dans le vrai N0.8 (la définition de Yoan ; E145). Sur l’image, les deux servos de chaque cheville sont tournés d’un quart de tour (le dessin de N0.5) ; la simulation, elle, n’échange que les axes de ces deux articulations et laisse la masse des boîtiers où elle était (E150), et la jonction avec le pied n’est pas redessinée.',
+		texte: 'L’avant-arrière dans le pied, le côté dans le tibia : l’axe avant-arrière de la cheville presque à la hauteur humaine (1,6 cm à cette échelle). N0.2 l’a déjà descendu à 3,1 cm, sans changer la vitesse. Dessiné dans le modèle le 29 novembre (l’avant-arrière à 3,0 cm du sol au lieu de 6,6) ; essayé sur douze courses : 7,7 cm/s plus lent. Moins imiter la course de référence ne le rapproche pas de N0.1 : c’est la forme. Rangé pour N0.1 ; l’avant-arrière bas s’y garde à la façon de N0.2. Mais N0.6, qui la porte, rattrape presque N0.1 avec sa propre lignée (R-264) : la cheville inversée ralentit l’apprentissage plus qu’elle ne le plafonne. Elle est dans N0.6 et dans le vrai N0.8 (la définition du fondateur ; E145). Sur l’image, les deux servos de chaque cheville sont tournés d’un quart de tour (le dessin de N0.5) ; la simulation, elle, n’échange que les axes de ces deux articulations et laisse la masse des boîtiers où elle était (E150), et la jonction avec le pied n’est pas redessinée.',
 	},
 	{
 		nom: 'N0.6', etat: 'simulé · derrière N0.1', titre: 'Les trois ensemble', img: '/robots/n06.jpg',
 		alt: 'N0.6 : le robot N0.1 aux hanches écartées, aux épaules remontées et aux chevilles inversées, debout, vu de trois quarts ; ces trois endroits sont cerclés',
 		legende: 'Cerclés : les trois changements, les hanches, les épaules et les chevilles.',
 		resultat: '55,29 cm/s au mieux (banc de 50 à 80 cm/s) après deux reprises, 2,5 cm/s sous N0.1 à entraînement égal (R-264, R-267). Sa lignée est la mère du vrai N0.8.',
-		texte: 'N0.3, N0.4 et N0.5 dans un seul robot. Les huit robots essayés le 29 novembre (chacun des trois changements présent ou absent, la même recette, le même banc, trois graines) : N0.6 va 7,5 cm/s moins vite que N0.1, à cause de la cheville inversée ; les hanches et l’épaule ne changent rien. Une passe depuis zéro ne dit pas tout : N0.1 s’entraîne depuis des semaines. Repris une fois depuis ses propres politiques (R-264) : +11,7 cm/s, et l’écart à N0.1 passe de −7,5 à −0,4 cm/s. La remarque de Yoan était juste : la cheville inversée ralentit l’apprentissage, elle ne fait pas plafonner plus bas, pour l’instant. Transférer sur N0.6 la politique du record de N0.1, en revanche, ne marche pas : il réapprend presque tout. Repris une deuxième fois (R-267), N0.6 reprend du retard : −2,5 cm/s sous N0.1, et 55,29 cm/s au mieux. La cheville inversée est restée au parking pour N0.1 ; mais N0.6 est le corps du vrai N0.8, dont la lignée est repartie de ses politiques (R-278).',
+		texte: 'N0.3, N0.4 et N0.5 dans un seul robot. Les huit robots essayés le 29 novembre (chacun des trois changements présent ou absent, la même recette, le même banc, trois graines) : N0.6 va 7,5 cm/s moins vite que N0.1, à cause de la cheville inversée ; les hanches et l’épaule ne changent rien. Une passe depuis zéro ne dit pas tout : N0.1 s’entraîne depuis des semaines. Repris une fois depuis ses propres politiques (R-264) : +11,7 cm/s, et l’écart à N0.1 passe de −7,5 à −0,4 cm/s. La remarque du fondateur était juste : la cheville inversée ralentit l’apprentissage, elle ne fait pas plafonner plus bas, pour l’instant. Transférer sur N0.6 la politique du record de N0.1, en revanche, ne marche pas : il réapprend presque tout. Repris une deuxième fois (R-267), N0.6 reprend du retard : −2,5 cm/s sous N0.1, et 55,29 cm/s au mieux. La cheville inversée est restée au parking pour N0.1 ; mais N0.6 est le corps du vrai N0.8, dont la lignée est repartie de ses politiques (R-278).',
 	},
 	{
 		nom: 'N0.7', etat: 'simulé · l’élastique gagne', titre: 'Des ressorts dans les jambes', img: '/robots/n07.jpg',
 		alt: 'N0.7 : le robot N0.6 avec un élastique dessiné en vert devant chaque genou, debout, vu de trois quarts ; les deux genoux sont cerclés',
 		legende: 'Cerclé : l’élastique du genou, dessiné en vert pour l’image (en simulation, c’est une force).',
 		resultat: 'L’élastique au genou : +3,1 cm/s sur N0.1 (R-265) ; le tendon d’Achille seul, rien. Porté ensuite par N0.8a (R-268, R-270) et par le vrai N0.8 : N0.7 n’a pas de lignée à lui.',
-		texte: 'N0.6 avec des ressorts ou des élastiques en parallèle des servos des jambes : tendus quand la jambe plie, ils rendent leur énergie à la poussée, comme nos tendons. N0.1 en porte déjà deux par jambe dans notre modèle, à la cheville et à la hanche. L’hypothèse : au record, les servos des jambes poussent à leur force maximale jusqu’à 66 % du temps ; en portant une part du poids, les élastiques les soulagent (un servo va d’autant plus vite qu’il force moins), et ils ouvrent le chemin du vol, les deux pieds en l’air. Notre pari, avant l’essai : au moins 1 cm/s de plus, une chance sur trois. À essayer d’abord sur N0.1, pour mesurer les ressorts seuls : un élastique au genou et un tendon d’Achille, que notre modèle sait déjà poser. Mesuré sur N0.1 (R-265) : l’élastique au genou fait gagner +3,1 cm/s sur les deux mères (65,82 cm/s avec 24 robots debout, au mieux) ; le tendon d’Achille seul, rien. Pas de vol, et les servos ne chauffent pas moins : l’élastique n’allège pas le genou, il ajoute sa force là où le servo sature. N0.7 n’a pas été entraîné seul : son élastique a d’abord été mesuré sur N0.1, puis porté par N0.8a (0,08 N·m/rad ; R-268) et par le vrai N0.8 (0,16 ; R-278). Sur l’image, la bande verte n’existe que dans le dessin : dans la simulation, l’élastique est une force au genou, pas une pièce.',
+		texte: 'N0.6 avec des ressorts ou des élastiques en parallèle des servos des jambes : tendus quand la jambe plie, ils rendent leur énergie à la poussée, comme nos tendons. N0.1 en porte déjà deux par jambe dans notre modèle, à la cheville et à la hanche. L’hypothèse : au record, les servos des jambes poussent à leur force maximale jusqu’à 66 % du temps ; en portant une part du poids, les élastiques les soulagent (un servo va d’autant plus vite qu’il force moins), et ils ouvrent le chemin du vol, les deux pieds en l’air. Notre pari, avant l’essai : au moins 1 cm/s de plus, une chance sur trois. À essayer d’abord sur N0.1, pour mesurer les ressorts seuls : un élastique au genou et un tendon d’Achille, que notre modèle sait déjà poser. Mesuré sur N0.1 (R-265) : l’élastique au genou fait gagner +3,1 cm/s sur les deux mères (65,82 cm/s au mieux, avec 24 robots debout : un N0.1 qui porte l’élastique, donc pas un record de N0.1) ; le tendon d’Achille seul, rien. Pas de vol, et les servos ne chauffent pas moins : l’élastique n’allège pas le genou, il ajoute sa force là où le servo sature. N0.7 n’a pas été entraîné seul : son élastique a d’abord été mesuré sur N0.1, puis porté par N0.8a (0,08 N·m/rad ; R-268) et par le vrai N0.8 (0,16 ; R-278). Sur l’image, la bande verte n’existe que dans le dessin : dans la simulation, l’élastique est une force au genou, pas une pièce.',
 	},
 	{
 		nom: 'N0.8', etat: 'simulé · s’entraîne encore', titre: 'Des servos plus forts aux hanches et aux genoux', img: '/robots/n08.jpg',
 		alt: 'N0.8 : le robot N0.7 aux servos des genoux teintés en gris métal, debout, vu de trois quarts ; les genoux sont cerclés',
 		legende: 'Cerclés : les servos MG92B des genoux, teintés en gris métal (ceux des hanches se cachent derrière le bassin).',
-		resultat: '75,29 cm/s avec 25 robots sur 30 debout, à 90 cm/s demandés (R-304 : la reprise de Q-150332, la même recette, 320 M de pas de plus ; la course jugée à 100 cm/s demandés : l’écart des hanches, 1,8°, passe la porte de l’accueil, élargie à 13° le 4 décembre), au-dessus de N0.8a (71,25). Le coût sur le roulis de la hanche n’était pas la cause des records d’avant (le témoin, R-304 § 18) ; entraînée plus longtemps, la reprise de Q-150332 donne 75,29 et 74,28 cm/s (sa mère : 74,20) : un gain plus petit que l’écart entre deux graines, que ces deux courses n’établissent pas comme l’effet de la durée (R-304 § 20 bis).',
-		texte: 'N0.7 avec quatre servos TowerPro MG92B, à engrenages en métal, aux deux hanches avant-arrière et aux deux genoux : les articulations qui portent et qui poussent. Les treize autres restent des SG90. Un MG92B pèse 13,8 g, un SG90 9. Sa fiche le donne de 5 à 6,6 V. À 5 V : 3,1 kg·cm et 462 °/s à vide, plus fort que le SG90 (1,8 kg·cm) mais plus lent (500 à 600 °/s). À 6 V : 3,5 kg·cm et 750 °/s, plus fort et plus rapide. L’hypothèse : au record, les hanches et les genoux poussent à leur force maximale de 32 à 66 % du temps ; à 6 V, plus forts et plus rapides, ils passent ce mur. Ce qu’il faut pour ça : une autre batterie que nos quatre piles, qui tienne 6 V sous la charge, et une tension à part pour les SG90, que TowerPro donne à 4,8 V ; environ 19 g de plus en tout. Mesuré sur N0.1 (R-266) : tout servo plus fort aux hanches et aux genoux fait gagner de +2 à +2,6 cm/s ; le XL330 à 5 V a atteint 66,43 cm/s avec 26 debout ; le MG92B n’est pas plus rapide à 6 V qu’à 5 V, mais il garde les 30 robots debout jusqu’à 110 cm/s demandés. Le prix : plus de chaleur dans les bobinages, et une batterie de 6 V à dessiner. Le vrai N0.8 s’entraîne depuis la lignée de N0.6 (les hanches à 4,4 cm, l’épaule plus haute, la cheville et le tibia inversés), avec l’élastique du genou à 0,16 N·m/rad et les MG92B à 6 V, et il est mesuré : 67,34 cm/s avec 23 robots sur 30 debout (R-286), sa quatrième génération, au-dessus de N0.1 (65,35) ; sa lignée monte encore, de 1,9 cm/s à la quatrième génération contre 3,9 à la troisième (R-278, R-279, R-281, R-286). La variante entraînée d’abord sous ce nom, N0.8a, a sa carte juste après. Sur l’image, les quatre MG92B sont teintés et l’élastique du genou est dessiné en vert ; le modèle garde la boîte du SG90 : en simulation, seuls le couple, la vitesse à vide et la masse changent. Sur l’accueil, la vue 3D du vrai N0.8 tourne les deux servos de chaque cheville comme dans le dessin de N0.5 ; la simulation, elle, échange seulement les axes de ces deux articulations et laisse la masse des boîtiers où elle était.',
+		// le chiffre vient de derniers-records.json ; l'explication ne vaut que pour la course N0.8-R304-R-150333 (sinon, le cahier seul)
+		resultat:
+			enRecord(r08) +
+			`, au-dessus de N0.8a (${nf2(r08a.vitesse)}).` +
+			(r08.course === 'N0.8-R304-R-150333'
+				? ' La reprise de Q-150332 (la course Q de R-304), la même recette, 320 M de pas de plus ; jugée à 100 cm/s demandés, l’écart des hanches, 1,8°, passe la porte de l’accueil, élargie à 13° le 4 décembre. Le coût sur le roulis de la hanche n’était pas la cause des records d’avant (le témoin, R-304 § 18) ; entraînée plus longtemps, la reprise de Q-150332 donne 75,29 et 74,28 cm/s (sa mère : 74,20) : un gain plus petit que l’écart entre deux graines, que ces deux courses n’établissent pas comme l’effet de la durée (R-304 § 20 bis).'
+				: ''),
+		texte: 'N0.7 avec quatre servos TowerPro MG92B, à engrenages en métal, aux deux hanches avant-arrière et aux deux genoux : les articulations qui portent et qui poussent. Les treize autres restent des SG90. Un MG92B pèse 13,8 g, un SG90 9. Sa fiche le donne de 5 à 6,6 V. À 5 V : 3,1 kg·cm et 462 °/s à vide, plus fort que le SG90 (1,8 kg·cm) mais plus lent (500 à 600 °/s). À 6 V : 3,5 kg·cm et 750 °/s, plus fort et plus rapide. L’hypothèse : au record, les hanches et les genoux poussent à leur force maximale de 32 à 66 % du temps ; à 6 V, plus forts et plus rapides, ils passent ce mur. Ce qu’il faut pour ça : une autre batterie que nos quatre piles, qui tienne 6 V sous la charge, et une tension à part pour les SG90, que TowerPro donne à 4,8 V ; environ 19 g de plus en tout. Mesuré sur N0.1 (R-266) : tout servo plus fort aux hanches et aux genoux fait gagner de +2 à +2,6 cm/s ; le XL330 à 5 V a atteint 66,43 cm/s au mieux, avec 26 debout (un N0.1 aux servos changés : pas un record de N0.1) ; le MG92B n’est pas plus rapide à 6 V qu’à 5 V, mais il garde les 30 robots debout jusqu’à 110 cm/s demandés. Le prix : plus de chaleur dans les bobinages, et une batterie de 6 V à dessiner. Le vrai N0.8 s’entraîne depuis la lignée de N0.6 (les hanches à 4,4 cm, l’épaule plus haute, la cheville et le tibia inversés), avec l’élastique du genou à 0,16 N·m/rad et les MG92B à 6 V, et il est mesuré : le 2 décembre, à sa quatrième génération, 67,34 cm/s avec 23 robots sur 30 debout (R-286), déjà au-dessus de N0.1 (65,35) ; sa lignée montait encore, de 1,9 cm/s à la quatrième génération contre 3,9 à la troisième (R-278, R-279, R-281, R-286). Son record depuis : le chiffre en tête de cette carte. La variante entraînée d’abord sous ce nom, N0.8a, a sa carte juste après. Sur l’image, les quatre MG92B sont teintés et l’élastique du genou est dessiné en vert ; le modèle garde la boîte du SG90 : en simulation, seuls le couple, la vitesse à vide et la masse changent. Sur l’accueil, la vue 3D du vrai N0.8 tourne les deux servos de chaque cheville comme dans le dessin de N0.5 ; la simulation, elle, échange seulement les axes de ces deux articulations et laisse la masse des boîtiers où elle était.',
 		lien: { href: '/recherche/choix-des-moteurs', t: 'Le choix des moteurs, fiche par fiche' },
 	},
 	{
 		nom: 'N0.8a', etat: 'simulé · lignée arrêtée', titre: 'Le corps de N0.1, sans la cheville ni l’épaule', img: '/robots/n08a.jpg',
 		alt: 'N0.8a : le robot N0.1 avec un élastique dessiné en vert devant chaque genou et les servos des genoux teintés en gris métal, debout, vu de trois quarts ; les genoux sont cerclés',
 		legende: 'Cerclés : l’élastique (vert) et les servos MG92B (gris) des genoux. Ni l’épaule de N0.4 ni la cheville de N0.5.',
-		resultat: 'Son record : 71,25 cm/s avec 27 robots sur 30 debout (R-276), 79 % de l’objectif de 90 cm/s. Lignée arrêtée le 2 décembre ; le vrai N0.8 l’a dépassé (75,29 cm/s le 6 décembre).',
-		texte: 'Le robot entraîné depuis le 30 novembre sous le nom de N0.8 : le corps de N0.1 avec les hanches à 4,4 cm, l’élastique au genou et les MG92B à 6 V, sans la cheville et le tibia inversés de N0.5 ni l’épaule plus haute de N0.4. Yoan a vu le 1er décembre, à 23 h 22, que ce n’était pas le N0.8 qu’il avait défini ; il s’appelle N0.8a depuis (E145). Entraîné sur la décision de Yoan, son intuition qu’il battrait le record (R-268 à R-277), il a gagné +6,3 cm/s sur N0.1 entraîné aussi longtemps (quatre paires) ; le record de N0.8a : 71,25 cm/s avec 27 robots sur 30 debout (R-276), 79 % de l’objectif de 90 cm/s ; celui de N0.1 reste 65,35. Sa lignée s’arrête là (2 décembre : moins de 1 cm/s gagné en deux générations, 70,94 puis 71,25). Toujours pas de vol ; dans N0.8a, le XL330 a fait moins bien que le MG92B. La raideur de l’élastique du genou (de 0,04 à 0,16 N·m/rad) ne change pas la vitesse de N0.8a, mais la plus raide garde plus de robots debout aux commandes hautes (68,85 cm/s avec les 30 ; R-270). Des reprises de N0.8a se sont effondrées tôt : une reprise repartait à une commande de 60 cm/s quand sa mère était à 100 (trouvé et corrigé ; E143). Sur l’image, l’élastique du genou et les MG92B des genoux sont dessinés comme pour N0.8 ; les hanches à 4,4 cm ne se voient presque pas.',
+		resultat:
+			enRecord(r08a) +
+			`, ${Math.round((100 * r08a.vitesse) / objectif)} % de l’objectif de ${objectif} cm/s. Lignée arrêtée le 2 décembre ; le vrai N0.8 l’a dépassé (${nf2(r08.vitesse)} cm/s le ${jour(r08.date)}).`,
+		texte: 'Le robot entraîné depuis le 30 novembre sous le nom de N0.8 : le corps de N0.1 avec les hanches à 4,4 cm, l’élastique au genou et les MG92B à 6 V, sans la cheville et le tibia inversés de N0.5 ni l’épaule plus haute de N0.4. Le fondateur a vu le 1er décembre, à 23 h 22, que ce n’était pas le N0.8 qu’il avait défini ; il s’appelle N0.8a depuis (E145). Entraîné sur la décision du fondateur, qui pressentait qu’il battrait le record (R-268 à R-277), il a gagné +6,3 cm/s en moyenne sur N0.1 entraîné aussi longtemps (quatre paires de courses à entraînement égal, R-268) ; ce n’est pas l’écart des deux records (71,25 − 65,35 = 5,9 cm/s), une autre mesure ; le record de N0.8a : 71,25 cm/s avec 27 robots sur 30 debout (R-276), 79 % de l’objectif de 90 cm/s ; celui de N0.1 reste 65,35. Sa lignée s’arrête là (2 décembre : moins de 1 cm/s gagné en deux générations, 70,94 puis 71,25). Toujours pas de vol ; dans N0.8a, le XL330 a fait moins bien que le MG92B. La raideur de l’élastique du genou (de 0,04 à 0,16 N·m/rad) ne change pas la vitesse de N0.8a, mais la plus raide garde plus de robots debout aux commandes hautes (68,85 cm/s avec les 30 ; R-270). Des reprises de N0.8a se sont effondrées tôt : une reprise repartait à une commande de 60 cm/s quand sa mère était à 100 (trouvé et corrigé ; E143). Sur l’image, l’élastique du genou et les MG92B des genoux sont dessinés comme pour N0.8 ; les hanches à 4,4 cm ne se voient presque pas.',
 	},
 ];
 const grands = [
@@ -128,12 +158,20 @@ const fr = (s: string) =>
 	current="robots"
 >
 	<header class="p-tete">
-		<p class="p-sur">Navitek · tous nos robots · 28 novembre 2026</p>
+		<p class="p-sur">Navitek · tous nos robots · 28 novembre 2026, mis à jour le 11 décembre 2026</p>
 		<h1 class="p-titre">Nos robots, toutes les versions</h1>
 		<p class="p-chapeau">
-			Une seule idée, à plusieurs tailles&nbsp;: un humanoïde qu’on imprime soi-même. La lignée N0 est celle qu’on imprime, autour de
-			37&nbsp;cm et de servos à quelques dollars&nbsp;; N1, N2 et N3 sont les suites dessinées, de 62&nbsp;cm à 1,5&nbsp;m. Voici chacun&nbsp;: ce qu’il
-			est, ce qui change, où il en est.
+			Une seule idée, à plusieurs tailles&nbsp;: un humanoïde qu’on imprime soi-même. La lignée N0 est celle qu’on imprime, de 33&nbsp;cm
+			(N0) à 37,5&nbsp;cm (N0.1 et ses versions), avec des servos à quelques dollars&nbsp;; N1, N2 et N3 sont les suites dessinées, de 62&nbsp;cm à
+			1,5&nbsp;m. Voici chacun&nbsp;: ce qu’il est, ce qui change, où il en est. Tout résultat de cette page est simulé&nbsp;: aucun de ces robots
+			n’est encore imprimé.
+		</p>
+		<p class="ro-lexique">
+			<b>Pour lire les codes.</b> R-264&nbsp;: un de nos cahiers de recherche (sa question, nos prédictions écrites avant, le verdict après).
+			E145&nbsp;: une erreur inscrite à notre registre des erreurs. Q-150332&nbsp;: une course d’entraînement, sa lettre dans son cahier et le
+			numéro de sa graine. Le banc&nbsp;: le test qui juge une marche, trente robots pendant dix secondes à chaque vitesse demandée&nbsp;; son
+			chiffre est la vitesse tenue, en médiane, par ceux qui restent debout, là où au moins 20 sur 30 tiennent. Une reprise&nbsp;: un
+			entraînement qui repart d’une politique déjà apprise, sa mère.
 		</p>
 	</header>
 
@@ -160,7 +198,22 @@ const fr = (s: string) =>
 						<h2 class="ro-titre">{r.titre}</h2>
 						<p class="ro-quand">{r.quand}</p>
 						<p>{fr(r.texte)}</p>
+						{r.fichiers && (
+							<ul class="ro-fichiers" aria-label={`Les fichiers de ${r.nom}`}>
+								{r.fichiers.map((f) => (
+									<li>
+										<a href={f.href}>{f.t}</a> <span class="ro-mo">{f.mo}</span>
+										<span class="ro-sha">SHA-256&nbsp;: <code>{f.sha}</code></span>
+									</li>
+								))}
+								<li class="ro-licence">
+									Licence&nbsp;: <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a> (partager et
+									adapter, pour tout usage, en citant Navitek Robolabs)
+								</li>
+							</ul>
+						)}
 						{r.lien && <p class="ro-lien"><a href={r.lien.href}>{r.lien.t}</a></p>}
+						{r.lien2 && <p class="ro-lien"><a href={r.lien2.href}>{r.lien2.t}</a></p>}
 					</div>
 				</article>
 			))}
@@ -170,11 +223,11 @@ const fr = (s: string) =>
 	<section class="p-section">
 		<p class="p-code">La suite de la lignée : N0.3 à N0.8</p>
 		<p>
-			Six idées de Yoan, devenues six versions. Les quatre premières datent du 28&nbsp;novembre au soir, en regardant les films de N0.1&nbsp;: dessinées dans le
+			Six idées du fondateur, devenues six versions. Les quatre premières datent du 28&nbsp;novembre au soir, en regardant les films de N0.1&nbsp;: dessinées dans le
 			modèle le 29&nbsp;novembre, puis essayées. Les deux suivantes, du 29&nbsp;novembre, après une recherche sur <a href="/recherche/choix-des-moteurs">le choix des
 			moteurs</a>&nbsp;: des ressorts, puis des servos plus forts. Toutes sont maintenant simulées et entraînées à la recette de nos records, chacune avec son
 			verdict&nbsp;; rien n’est encore imprimé. Chaque image est un rendu du modèle de simulation de N0.1, changé de ce que la version change, à la même posture et
-			sous la même caméra que son portrait&nbsp;: un cadre doré entoure ce qui change. Une variante qui s’écarte de la définition de Yoan prend un autre nom&nbsp;:
+			sous la même caméra que son portrait&nbsp;: un cadre doré entoure ce qui change. Une variante qui s’écarte de la définition du fondateur prend un autre nom&nbsp;:
 			N0.8a n’est pas N0.8.
 		</p>
 		<div class="ro-grille ro-versions">
@@ -390,6 +443,43 @@ const fr = (s: string) =>
 	}
 	.ro-lien {
 		font-weight: 600;
+	}
+	/* 11.12.2026 : le lexique des codes, et les fichiers de N0 avec leur empreinte (une longue chaîne : elle se coupe où elle veut) */
+	.ro-lexique {
+		margin-top: 0.9rem;
+		font-size: 0.92rem;
+		line-height: 1.55;
+		color: var(--c-muted);
+	}
+	.ro-fichiers {
+		list-style: none;
+		margin: 0.2rem 0 0;
+		padding: 0;
+		display: grid;
+		gap: 0.45rem;
+		font-size: 0.9rem;
+	}
+	.ro-fichiers a {
+		color: var(--c-accent);
+		font-weight: 600;
+		text-decoration: none;
+		border-bottom: 1px solid currentColor;
+	}
+	.ro-mo {
+		color: var(--c-muted);
+	}
+	.ro-sha {
+		display: block;
+		color: var(--c-muted);
+		font-size: 0.78rem;
+	}
+	.ro-sha code {
+		font-family: var(--mono, ui-monospace, monospace);
+		overflow-wrap: anywhere;
+		word-break: break-all;
+	}
+	.ro-licence {
+		color: var(--c-muted);
 	}
 	/* les liens des fiches, à la couleur du site (29.11.2026 : ils sortaient en bleu par défaut, presque illisibles sur le fond sombre) */
 	.ro-lien a,

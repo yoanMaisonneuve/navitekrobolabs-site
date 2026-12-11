@@ -80,13 +80,13 @@ const sources = [
 ---
 
 <Base
-	title="Buy a humanoid robot today — Navitek Robolabs"
+	title="The humanoid market: what you can buy today — Navitek Robolabs"
 	description="Can you order a humanoid, unbox it and tell it to move boxes? What can be bought as a single unit, what is only rented to businesses, what is still missing: the state of the market on December 2, 2026."
 	current="achat"
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">Buy · the state of the market on December 2, 2026</p>
+		<p class="p-sur">The market · the state of play on December 2, 2026</p>
 		<h1 class="p-titre">Buy a humanoid, unbox it, tell it: “move these boxes”</h1>
 		<p class="p-chapeau">
 			Can you, today, order a humanoid robot online, receive it with its battery and charger, and ask it to carry boxes from one room
@@ -106,9 +106,9 @@ const sources = [
 	<section class="p-section">
 		<p class="p-code">The short answer</p>
 		<ol class="ac-bref">
-			<li><strong>You can buy a humanoid as a single unit</strong>, delivered with its battery and charger: from US$4,900 (Unitree R1 Air, 1.23&nbsp;m) to US$13,500 (Unitree G1, 1.32&nbsp;m), plus shipping and duties. These are platforms: they walk and keep their balance, but they cannot move your boxes straight out of the crate. You have to teach them the movement, and to program them you need their “EDU” version, which costs far more.</li>
+			<li><strong>You can buy a humanoid as a single unit</strong>, delivered with its battery and charger: in its base version, from US$4,900 (Unitree R1 Air, 1.23&nbsp;m) to US$13,500 (Unitree G1, 1.32&nbsp;m) from the manufacturer, plus shipping and duties. These are platforms: they walk and keep their balance, but they cannot move your boxes straight out of the crate. You have to teach them the movement, and to program them you need their “EDU” version, which costs far more: US$10,500 for the R1, from $40,000 to $80,000 for the G1 at resellers.</li>
 			<li><strong>Only one humanoid is designed for the home and sold to the public</strong>: 1X’s NEO (US$20,000, or $499 a month, in the United States). It does simple tasks on its own; for the others, a human operator drives it remotely. Its first deliveries are promised for the end of 2026.</li>
-			<li><strong>The robots that can really carry bins all day long are not sold off the shelf</strong>: Agility Digit, Apptronik Apollo, Figure&nbsp;03 and Boston Dynamics’ Atlas go through a pilot project or a fleet rental, with the premises mapped beforehand, for thousands of dollars a month.</li>
+			<li><strong>The robots that can really carry bins all day long are not sold off the shelf</strong>: Agility Digit, Apptronik Apollo, Figure&nbsp;03 and Boston Dynamics’ Atlas go through a pilot project or a fleet rental, with the premises mapped beforehand, for thousands of dollars a month. The only published purchase price: about $200,000 for a Digit, plus $36,000 a year (Agility’s stock-market prospectus, 2026).</li>
 			<li><strong>“Take these boxes over there” works today</strong> for standard bins, on a marked-out route, after a few days of setup; not yet for ordinary cardboard boxes, in a house the robot has never seen.</li>
 		</ol>
 	</section>
@@ -119,7 +119,7 @@ const sources = [
 		<div class="ac-cartes">
 			{unite.map((r) => (
 				<article class="p-carte ac-carte">
-					<h3 class="ac-nom">{r.nom}<span class="ac-qui">{r.qui} · {r.taille}</span></h3>
+					<h3 class="ac-nom">{r.nom}<span class="ac-cache">, </span><span class="ac-qui">{r.qui} · {r.taille}</span></h3>
 					<p class="ac-prix">{r.prix}</p>
 					<p>{r.recu}</p>
 					<p class="ac-boites"><span class="ac-q">Will it move your boxes on its own?</span> {r.boites}</p>
@@ -134,7 +134,7 @@ const sources = [
 		<div class="ac-cartes">
 			{flotte.map((r) => (
 				<article class="p-carte ac-carte">
-					<h3 class="ac-nom">{r.nom}<span class="ac-qui">{r.qui}</span></h3>
+					<h3 class="ac-nom">{r.nom}<span class="ac-cache">, </span><span class="ac-qui">{r.qui}</span></h3>
 					<p>{r.etat}</p>
 				</article>
 			))}
@@ -177,7 +177,7 @@ const sources = [
 				<li><a href={u} rel="noopener">{t}</a></li>
 			))}
 		</ul>
-		<p class="p-note">This page started from a conversation between Yoan and an AI assistant; every price and every date was rechecked against the sources above. Resellers’ figures often contradict each other: when they differ, the page gives the manufacturer’s figure, or a range.</p>
+		<p class="p-note">This page started from a conversation between the founder and an AI assistant; every price and every date was rechecked against the sources above. Resellers’ figures often contradict each other: when they differ, the page gives the manufacturer’s figure, or a range.</p>
 	</section>
 </Base>
 
@@ -267,6 +267,15 @@ const sources = [
 	}
 	.ac-carte p {
 		margin: 0 0 0.7rem;
+	}
+	/* December 11, 2026: a separator for screen readers and extracted text ("Unitree R1, Unitree, China"), invisible on screen */
+	.ac-cache {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 	.ac-nom {
 		font-family: var(--serif);

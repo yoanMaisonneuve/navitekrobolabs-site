@@ -17,25 +17,29 @@ const achats = [
 	['PLA, 314 g', 'About 236 g of orange and 78 g of grey, on six plates.'],
 ];
 const fichiers = [
-	{ nom: 'The parts', fmt: 'STL', poids: '0.2 MB', href: N01 + 'n01/fichiers/navitek-n01-stl.zip' },
-	{ nom: 'The six plates', fmt: '3MF', poids: '0.4 MB', href: N01 + 'n01/fichiers/navitek-n01-plateaux-3mf.zip' },
-	{ nom: 'The CAD', fmt: 'STEP', poids: '0.6 MB', href: N01 + 'n01/fichiers/navitek-n01-step.zip' },
+	{ nom: 'The parts', fmt: 'STL', poids: '0.2 MB', href: N01 + 'n01/fichiers/navitek-n01-stl.zip', sha: '1fb71caa1959ddf22c08ee2cb80f3eafd48ca57b7bd0dbc0afc3cb64298405eb' },
+	{ nom: 'The six plates', fmt: '3MF', poids: '0.4 MB', href: N01 + 'n01/fichiers/navitek-n01-plateaux-3mf.zip', sha: '6542fd8bace7c92b517f64409efe75338db7c09f2b8eec6b7139e9f67b785614' },
+	{ nom: 'The CAD', fmt: 'STEP', poids: '0.6 MB', href: N01 + 'n01/fichiers/navitek-n01-step.zip', sha: '354e8bd8b5532a4428facd4e84c14638e50118986e6d499072d47098b692c7a9' },
 ];
 ---
 
 <Base
 	title="Print N0.1 — Navitek Robolabs"
-	description="N0.1, Navitek's humanoid to print: 37 cm, seventeen SG90 servos, a Raspberry Pi Pico, 314 g of PLA. The parts, the plates, the CAD and the shopping list, under open licences; and what is left to do before printing it."
+	description="N0.1, Navitek's humanoid to print: 37 cm, seventeen SG90 servos, a Raspberry Pi Pico, 314 g of PLA. The parts, the plates and the CAD under CC BY 4.0, the shopping list; nothing is printed yet, and here is what is missing before printing it."
 	current="build"
 	langue="en"
 	image="/imprimer/n01-trois-quarts.jpg"
 >
 	<header class="p-tete">
-		<p class="p-sur">Print it</p>
-		<h1 class="p-titre">N0.1, the humanoid you print</h1>
+		<p class="p-sur">Print it · updated December 11, 2026</p>
+		<h1 class="p-titre">N0.1, the humanoid to print</h1>
+		<p class="im-alerte">
+			<b>Nothing is printed yet.</b> N0.1 exists only in simulation: no part printed, no robot assembled, no servo measured. All its
+			results are simulated.
+		</p>
 		<p class="p-chapeau">
-			Everything is published: the parts, the plates, the CAD, the shopping list. But we have not printed it yet. Here is what exists,
-			and what is left to do first.
+			What is published: the parts, the plates, the CAD, the shopping list. What is still missing: the Pico’s program, the wiring
+			diagram, the measurement of a real servo and the prices of the parts. Here is what exists, and what is left to do before printing it.
 		</p>
 	</header>
 
@@ -66,12 +70,19 @@ const fichiers = [
 				))
 			}
 		</ul>
+		<p class="p-note">
+			The prices are missing: we have not gathered them yet, and we will only give them with their source and their date.
+		</p>
 	</section>
 
 	<section class="p-section">
 		<p class="p-code">The files</p>
-		<h2>Everything, under open licences</h2>
-		<p>The parts and the drawings under CC BY 4.0, the code under MIT. Print, modify, share; credit Navitek Robolabs.</p>
+		<h2>The parts and the CAD, under CC BY 4.0</h2>
+		<p>
+			The parts, the plates and the CAD under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: print,
+			modify, share, for any purpose, crediting Navitek Robolabs. The code in the walking-model packages is under the MIT licence; N0.1’s
+			Pico program is not written yet.
+		</p>
 		<div class="p-boutons">
 			{
 				fichiers.map((f) => (
@@ -82,6 +93,16 @@ const fichiers = [
 			}
 			<a class="p-bouton second" href="https://ymiaconseil.com/navitek/telechargements/" hreflang="fr">The walking model and the robot for MuJoCo</a>
 		</div>
+		<ul class="im-sha" aria-label="The files' SHA-256 hashes">
+			{
+				fichiers.map((f) => (
+					<li>
+						{f.nom} ({f.fmt}): SHA-256 <code>{f.sha}</code>
+					</li>
+				))
+			}
+			<li>The walking model: each package, dated and versioned, has its hash on the downloads page.</li>
+		</ul>
 		<p class="p-note">
 			The complete guide, part by part, is on <a href={N01} hreflang="fr">N0.1’s page</a> (in French): the plates in order, the feet, the
 			battery holder, the assembly, the wiring and the Pico’s pin map.
@@ -90,10 +111,10 @@ const fichiers = [
 
 	<section class="p-section">
 		<p class="p-code">Before printing</p>
-		<h2>What is left to do</h2>
+		<h2>What is missing, and what is left to do</h2>
 		<ol class="p-etapes">
 			<li>
-				<b>Measure a real SG90 on the jig.</b> The first measurement, before anything else: the simulation assumes its torques; they
+				<b>Missing: the measurement of a real SG90 on the jig.</b> The first measurement, before anything else: the simulation assumes its torques; they
 				must be checked.
 			</li>
 			<li>
@@ -102,8 +123,12 @@ const fichiers = [
 				everything, with an inertial measurement unit that costs a few dollars.
 			</li>
 			<li>
-				<b>The Pico’s program and the wiring diagram.</b> Seventeen servos, the seventeenth driven by a PIO state machine; those of N0,
-				the previous version, are the starting point.
+				<b>Missing: the Pico’s program and the wiring diagram.</b> Not written yet. Seventeen servos, the seventeenth driven by a PIO
+				state machine; those of N0, the previous version, are the starting point. The wiring described in words and the pin map are on
+				N0.1’s page.
+			</li>
+			<li>
+				<b>Missing: the prices of the parts.</b> To be gathered, with their source and their date.
 			</li>
 		</ol>
 		<p class="p-note">
@@ -118,5 +143,29 @@ const fichiers = [
 		font-size: 0.88em;
 		color: var(--c-ink);
 		user-select: all;
+	}
+	/* 11.12.2026 : l'avertissement en haut (rien n'est imprimé), et l'empreinte de chaque fichier */
+	.im-alerte {
+		margin: 0.9rem 0 0;
+		padding: 0.75rem 1rem;
+		border-left: 4px solid var(--c-accent);
+		border-radius: 8px;
+		background: var(--c-card);
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+	.im-sha {
+		list-style: none;
+		margin: 0.9rem 0 0;
+		padding: 0;
+		display: grid;
+		gap: 0.4rem;
+		font-size: 0.82rem;
+		color: var(--c-muted);
+	}
+	.im-sha code {
+		font-family: var(--mono, ui-monospace, monospace);
+		overflow-wrap: anywhere;
+		word-break: break-all;
 	}
 </style>

@@ -17,24 +17,29 @@ const achats = [
 	['Du PLA, 314 g', "Environ 236 g d'orange et 78 g de gris, en six plateaux."],
 ];
 const fichiers = [
-	{ nom: 'Les pièces', fmt: 'STL', poids: '0,2 Mo', href: N01 + 'n01/fichiers/navitek-n01-stl.zip' },
-	{ nom: 'Les six plateaux', fmt: '3MF', poids: '0,4 Mo', href: N01 + 'n01/fichiers/navitek-n01-plateaux-3mf.zip' },
-	{ nom: 'La CAO', fmt: 'STEP', poids: '0,6 Mo', href: N01 + 'n01/fichiers/navitek-n01-step.zip' },
+	{ nom: 'Les pièces', fmt: 'STL', poids: '0,2 Mo', href: N01 + 'n01/fichiers/navitek-n01-stl.zip', sha: '1fb71caa1959ddf22c08ee2cb80f3eafd48ca57b7bd0dbc0afc3cb64298405eb' },
+	{ nom: 'Les six plateaux', fmt: '3MF', poids: '0,4 Mo', href: N01 + 'n01/fichiers/navitek-n01-plateaux-3mf.zip', sha: '6542fd8bace7c92b517f64409efe75338db7c09f2b8eec6b7139e9f67b785614' },
+	{ nom: 'La CAO', fmt: 'STEP', poids: '0,6 Mo', href: N01 + 'n01/fichiers/navitek-n01-step.zip', sha: '354e8bd8b5532a4428facd4e84c14638e50118986e6d499072d47098b692c7a9' },
 ];
 ---
 
 <Base
 	title="Imprimer N0.1 — Navitek Robolabs"
-	description="N0.1, l'humanoïde de Navitek à imprimer : 37 cm, dix-sept servos SG90, un Raspberry Pi Pico, 314 g de PLA. Les pièces, les plateaux, la CAO et la liste d'achats, sous licences ouvertes ; et ce qui reste à faire avant de l'imprimer."
+	description="N0.1, l'humanoïde de Navitek à imprimer : 37 cm, dix-sept servos SG90, un Raspberry Pi Pico, 314 g de PLA. Les pièces, les plateaux et la CAO sous licence CC BY 4.0, la liste d'achats ; rien n'est encore imprimé, et voici ce qui manque avant de l'imprimer."
 	current="build"
 	image="/imprimer/n01-trois-quarts.jpg"
 >
 	<header class="p-tete">
-		<p class="p-sur">Imprimer</p>
-		<h1 class="p-titre">N0.1, l'humanoïde qu'on imprime</h1>
+		<p class="p-sur">Imprimer · mis à jour le 11 décembre 2026</p>
+		<h1 class="p-titre">N0.1, l'humanoïde à imprimer</h1>
+		<p class="im-alerte">
+			<b>Rien n'est encore imprimé.</b> N0.1 n'existe qu'en simulation&nbsp;: aucune pièce imprimée, aucun robot monté, aucun servo
+			mesuré. Tous ses résultats sont simulés.
+		</p>
 		<p class="p-chapeau">
-			Tout est publié&nbsp;: les pièces, les plateaux, la CAO, la liste d'achats. Mais nous ne l'avons pas encore imprimé. Voici ce qui
-			existe, et ce qui reste à faire avant.
+			Ce qui est publié&nbsp;: les pièces, les plateaux, la CAO, la liste d'achats. Ce qui manque encore&nbsp;: le programme du Pico, le
+			schéma électrique, la mesure d'un vrai servo et les prix des pièces. Voici ce qui existe, et ce qui reste à faire avant de
+			l'imprimer.
 		</p>
 	</header>
 
@@ -65,12 +70,19 @@ const fichiers = [
 				))
 			}
 		</ul>
+		<p class="p-note">
+			Les prix manquent&nbsp;: nous ne les avons pas encore relevés, et nous ne les donnerons qu'avec leur source et leur date.
+		</p>
 	</section>
 
 	<section class="p-section">
 		<p class="p-code">Les fichiers</p>
-		<h2>Tout, sous licences ouvertes</h2>
-		<p>Les pièces et les plans sous CC BY 4.0, le code sous MIT. Imprimez, modifiez, partagez&nbsp;; citez Navitek Robolabs.</p>
+		<h2>Les pièces et la CAO, sous licence CC BY 4.0</h2>
+		<p>
+			Les pièces, les plateaux et la CAO sous <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a>&nbsp;:
+			imprimez, modifiez, partagez, pour tout usage, en citant Navitek Robolabs. Le code des paquets du modèle de marche est sous licence
+			MIT&nbsp;; le programme du Pico de N0.1, lui, n'est pas encore écrit.
+		</p>
 		<div class="p-boutons">
 			{
 				fichiers.map((f) => (
@@ -81,6 +93,16 @@ const fichiers = [
 			}
 			<a class="p-bouton second" href="https://ymiaconseil.com/navitek/telechargements/">Le modèle de marche et le robot pour MuJoCo</a>
 		</div>
+		<ul class="im-sha" aria-label="Les empreintes SHA-256 des fichiers">
+			{
+				fichiers.map((f) => (
+					<li>
+						{f.nom} ({f.fmt})&nbsp;: SHA-256 <code>{f.sha}</code>
+					</li>
+				))
+			}
+			<li>Le modèle de marche&nbsp;: chaque paquet, daté et versionné, a son empreinte sur la page des téléchargements.</li>
+		</ul>
 		<p class="p-note">
 			Le guide complet, pièce par pièce, est sur <a href={N01}>la page de N0.1</a>&nbsp;: les plateaux dans l'ordre, les pieds, le
 			boîtier des piles, le montage, le câblage et le plan des broches du Pico.
@@ -89,10 +111,10 @@ const fichiers = [
 
 	<section class="p-section">
 		<p class="p-code">Avant d'imprimer</p>
-		<h2>Ce qui reste à faire</h2>
+		<h2>Ce qui manque, et ce qui reste à faire</h2>
 		<ol class="p-etapes">
 			<li>
-				<b>Mesurer un vrai SG90 sur le gabarit.</b> La première mesure, avant tout le reste&nbsp;: la simulation suppose ses couples, il
+				<b>Manque&nbsp;: la mesure d'un vrai SG90 sur le gabarit.</b> La première mesure, avant tout le reste&nbsp;: la simulation suppose ses couples, il
 				faut les vérifier.
 			</li>
 			<li>
@@ -101,8 +123,12 @@ const fichiers = [
 				une centrale inertielle de quelques dollars.
 			</li>
 			<li>
-				<b>Le programme du Pico et le schéma électrique.</b> Dix-sept servos, le dix-septième par une machine PIO&nbsp;; ceux de N0, la
-				version précédente, servent de base.
+				<b>Manquent&nbsp;: le programme du Pico et le schéma électrique.</b> Pas encore écrits. Dix-sept servos, le dix-septième par une
+				machine PIO&nbsp;; ceux de N0, la version précédente, servent de base. Le câblage décrit en mots et le plan des broches, eux, sont
+				sur la page de N0.1.
+			</li>
+			<li>
+				<b>Manquent&nbsp;: les prix des pièces.</b> À relever, avec leur source et leur date.
 			</li>
 		</ol>
 		<p class="p-note">
@@ -117,5 +143,29 @@ const fichiers = [
 		font-size: 0.88em;
 		color: var(--c-ink);
 		user-select: all;
+	}
+	/* 11.12.2026 : l'avertissement en haut (rien n'est imprimé), et l'empreinte de chaque fichier */
+	.im-alerte {
+		margin: 0.9rem 0 0;
+		padding: 0.75rem 1rem;
+		border-left: 4px solid var(--c-accent);
+		border-radius: 8px;
+		background: var(--c-card);
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+	.im-sha {
+		list-style: none;
+		margin: 0.9rem 0 0;
+		padding: 0;
+		display: grid;
+		gap: 0.4rem;
+		font-size: 0.82rem;
+		color: var(--c-muted);
+	}
+	.im-sha code {
+		font-family: var(--mono, ui-monospace, monospace);
+		overflow-wrap: anywhere;
+		word-break: break-all;
 	}
 </style>

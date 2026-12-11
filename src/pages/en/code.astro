@@ -9,7 +9,7 @@ import labo from '../../data/labo.json';
 
 const YM = 'https://ymiaconseil.com/navitek/';
 const portes = [
-	{ code: 'The walking model · in French', titre: 'The weights, the network in ONNX, the robot for MuJoCo', texte: 'The latest model and its data: enough to make N0.1 walk in your own simulation, and to replay every start of its bench.', href: YM + 'telechargements/', fr: true },
+	{ code: 'The walking model · in French', titre: 'The weights, the network in ONNX, the robot for MuJoCo', texte: 'Enough to make N0.1, N0.8a or N0.8 walk in your own simulation and to replay every start of their bench. The latest version, 2026.12.03, is the true N0.8’s (71.63 cm/s); its December 6 record (75.29) is not packaged yet. Each package has its SHA-256 hash; CC BY 4.0, the code MIT.', href: YM + 'telechargements/', fr: true },
 	{ code: 'The parts', titre: 'STL, 3MF, STEP', texte: 'Everything needed to print it, and the CAD to modify it.', href: '/en/build', fr: false },
 	{ code: 'The notebooks · in French', titre: `${labo.cahiers} lab notebooks`, texte: 'Each trial, its question, its predictions written beforehand, its verdict afterwards, its measurements.', href: YM + 'recherche/', fr: true },
 	{ code: 'The method · in French', titre: 'How we train a runner', texte: 'The tournament, the judge, how many steps it takes to judge a walk, how to go faster without spending anything; and the same method for the arm.', href: YM + 'entrainement/', fr: true },
@@ -35,8 +35,10 @@ const pile = [
 		<p class="p-sur">Code and data</p>
 		<h1 class="p-titre">To reproduce our results</h1>
 		<p class="p-chapeau">
-			The walking model, the robot for MuJoCo, the parts, the notebooks and the method: published as versioned packages, under open
-			licences, the way a research paper is.
+			The walking model, the robot for MuJoCo, the parts, the notebooks and the method: published as dated, versioned packages (the
+			latest: 2026.12.03), each with its SHA-256 hash, the way a research paper is. The licences: <a
+			href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> for the models, the data, the parts and the texts;
+			<a href="https://opensource.org/license/mit" rel="license">MIT</a> for the code. All results are simulated.
 		</p>
 	</header>
 
@@ -72,4 +74,24 @@ const pile = [
 			result is published in the packages above; if something is missing, write to us.
 		</p>
 	</section>
+
+	<section class="p-section">
+		<p class="p-code">Contribute</p>
+		<h2>Suggest a fix, an idea, a result</h2>
+		<p>
+			The training repository is private: code cannot be proposed there yet. Three ways remain open: the <a
+			href="/en/participer/">Get involved</a> page, which says how to help and where to start; an issue on <a
+			href="https://github.com/yoanMaisonneuve/navitekrobolabs-site/issues">this site’s public repository</a>, for an error or a broken
+			link; or an email to <span class="courriel">contact@navitekrobolabs.com</span>, with a result reproduced from a package.
+		</p>
+	</section>
 </Base>
+
+<style>
+	.courriel {
+		font-family: var(--mono);
+		font-size: 0.88em;
+		color: var(--c-ink);
+		user-select: all;
+	}
+</style>
