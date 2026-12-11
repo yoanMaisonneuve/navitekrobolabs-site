@@ -1,5 +1,5 @@
 """couples_manutention.py : le couple que demandent des gestes de manutention à un humanoïde de taille humaine, et à nos robots
-(la page /moteurs de navitekrobolabs.com ; Yoan, 5.12.2026 à 12:20 : « ce que ça prend comme couple en fonction de tâches de
+(la page /moteurs de navitekrobolabs.com ; le fondateur, 5.12.2026 à 12:20 : « ce que ça prend comme couple en fonction de tâches de
 manutention courantes »).
 
     python -X utf8 couples_manutention.py                      # les tableaux à l'écran ; couples-manutention.json écrit à côté

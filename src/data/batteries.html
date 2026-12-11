@@ -9,7 +9,7 @@
    Li-ion 18650 et 21700, 113 pour une LiFePO4, 89 pour une NiMH ; un pack LiPo de modélisme, 107 Wh/kg avec ses fils et sa prise. Parmi les
    cellules au lithium lues, la LiFePO4 donne le moins d’énergie par kilo (113 Wh/kg, contre 200 à 231 pour les Li-ion), mais plus de
    4 000 cycles et, selon un guide tiers, le plus haut des seuils d’emballement thermique qu’il chiffre (270 °C ; pour le titanate, il écrit seulement « One of safest Li-ion batteries », sans chiffre).</li>
-<li><strong>Les fabricants d’humanoïdes annoncent de 1,5 à 5 heures, et l’échange.</strong> De 842 Wh (1X NEO) à 2,3 kWh (Figure 03, Optimus en 2022) ;
+<li><strong>Les fabricants d’humanoïdes annoncent de 1,5 à 5 heures, et l’échange.</strong> Les énergies publiées vont de 842 Wh (1X NEO) à 2,3 kWh (Figure 03, Optimus en 2022) ; le G1, qui ne publie pas la sienne, en aurait environ 421 Wh selon notre calcul (13 cellules × 3,6 V × 9 Ah) ;
    l’autonomie annoncée implique de 210 à 475 W en moyenne. Boston Dynamics et UBTech font changer la batterie par le robot lui-même,
    en 3 minutes ; Figure 03 se recharge par les pieds, sans fil.</li>
 <li><strong>Notre plan</strong> : des cellules 18650 et 21700 à forte décharge, en 3 ou 4 cellules en série (N0.8 passe à trois, voir le § 8), sous la barre de 100 Wh qui laisse une
@@ -373,7 +373,7 @@ dépassent pas sa tension maximale, et leur tension nominale atteint sa tension 
 </tbody>
 </table></div>
 <p>Le lithium se branche directement sur le KST (sa plage, de 6,0 à 8,4 V, est celle de deux cellules), la LiFePO4 sur le STS3215 de 7,4 V, une seule cellule sur les
-Dynamixel, tant qu’elle reste au-dessus de leur minimum de 3,7 V (elle descend jusqu’à 3,0 V en fin de décharge) ; rien ne se branche sur le MG92B. Pour tout le reste, un régulateur abaisseur : il faut alors assez de cellules pour que la
+Dynamixel, mais de justesse : leur minimum, 3,7 V, est la tension nominale d’une LiPo et 0,1 V au-dessus de celle d’une Li-ion (3,6 V, dans notre tolérance) ; en fin de décharge, la cellule descend jusqu’à 3,0 V, sous leur plage, où le moteur perd de la force ; rien ne se branche sur le MG92B. Pour tout le reste, un régulateur abaisseur : il faut alors assez de cellules pour que la
 batterie vide reste au-dessus de sa sortie (pour 6,0, 6,8 ou 8,4 V, au moins trois cellules Li-ion ou LiPo, vides à 9,0 V).</p>
 <p><strong>La puissance, robot par robot</strong> :</p>
 <ul>
@@ -561,14 +561,14 @@ Le prix par wattheure est calculé sur l’énergie de la ligne (publiée par le
 <li><strong>La cellule nue coûte le moins par wattheure</strong> : 0,49 $ la Molicel P45B (épuisée ce jour-là), 0,50 $ la Samsung 25R, contre 2,14 $ US
   pour un pack LiPo de 2 cellules et 1,44 $ US pour un pack de 3. Mais une cellule nue n’est pas une batterie : il faut l’assembler, la
   souder, la protéger.</li>
-<li><strong>La LiFePO4 coûte presque le plus</strong> : de 1,88 à 2,30 $ par wattheure pour la 26650 lue, contre 2,14 $ US pour le pack LiPo de 2 cellules ; sa fiche promet plus de 4 000 cycles.</li>
+<li><strong>La LiFePO4 coûte presque le plus</strong> : de 1,88 à 2,30 $ par wattheure pour la 26650 lue (à l’énergie qu’écrit le revendeur, 8,25 Wh, soit 109 Wh/kg dans le tableau ; à celle de sa fiche, 8,58 Wh : 113 Wh/kg, le chiffre du § 3, et de 1,81 à 2,21 $), contre 2,14 $ US pour le pack LiPo de 2 cellules ; sa fiche promet plus de 4 000 cycles.</li>
 <li><strong>Autour de la batterie</strong> : un régulateur abaisseur de 6 V, de 3,3 à 8 A selon la tension d’entrée, 44,95 $ US <span class="m-ref">[<a href="#s-14">14</a>]</span> ;
   l’alimentation officielle du Raspberry Pi 5, 14,04 $ <span class="m-ref">[<a href="#s-26">26</a>]</span>. Les prix des chargeurs, des cartes de protection et des piles
   NiMH n’ont pas été lus.</li>
 </ul>
 <h2 id="6-ce-que-choisissent-les-fabricants-dhumanoïdes">6. Ce que choisissent les fabricants d’humanoïdes</h2>
 <p>Ce qui suit sépare ce que le fabricant publie (sa page, sa fiche, son article) de ce que la presse rapporte. Dans les pages lues, plusieurs n’indiquent pas l’énergie de leur batterie. Entre guillemets français, les mots en anglais sont ceux de la source ; les mots en français sont traduits de l’anglais, et leurs mots exacts sont au registre (§ 2).</p>
-<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 7 (il défile de côté)"><table style="min-width: 900px">
+<div class="m-tab" role="region" tabindex="0" aria-label="Tableau 7 (il défile de côté)"><table style="min-width: 1140px">
 <thead>
 <tr>
 <th>Robot</th>
@@ -614,7 +614,7 @@ Le prix par wattheure est calculé sur l’énergie de la ligne (publiée par le
 </tr>
 <tr>
 <td><strong>Unitree H1</strong></td>
-<td>864 Wh, 15 Ah, 67,2 V au plus <span class="m-ref">[<a href="#s-35">35</a>]</span></td>
+<td>864 Wh, 15 Ah, 67,2 V au plus <span class="m-ref">[<a href="#s-35">35</a>]</span> (67,2 V est sa tension pleine ; 864 Wh ÷ 15 Ah = 57,6 V, la tension nominale de 16 cellules de 3,6 V : notre calcul)</td>
 <td>non lue</td>
 <td>oui : « quickly replaceable »</td>
 <td>non dit</td>
@@ -730,8 +730,8 @@ le G1, l’énergie est notre calcul : 13 × 3,6 V × 9 Ah ; pour Figure 02,
 <li><strong>Trois façons de ne pas s’arrêter</strong> : changer la batterie (Atlas et Walker S2 la changent eux-mêmes en 3 minutes ; G1, H1, Apollo 2,
   GR-3 la font changer vite) ; charger vite (Digit 5 : 9 minutes pour 90 de travail ; NEO : 6 minutes par heure) ; charger sans câble
   (Figure 03, par les pieds, à 2 kW).</li>
-<li><strong>La sécurité devient un argument</strong> : Figure demande à sa batterie de ne laisser sortir aucune flamme si une cellule lâche, et a dû
-  faire écrire une norme UL pour les robots humanoïdes, faute d’en trouver une <span class="m-ref">[<a href="#s-31">31</a>]</span>.</li>
+<li><strong>La sécurité devient un argument</strong> : Figure demande à sa batterie de ne laisser sortir aucune flamme si une cellule lâche, et la dit
+  « en cours » de certification aux normes UN38.3 et UL 2271 (sa conclusion la dit déjà « certifiée ») <span class="m-ref">[<a href="#s-31">31</a>]</span>.</li>
 <li><strong>À l’échelle de nos robots</strong> : 500 W pour 73 kg, c’est 6,8 W par kilo pour Optimus en marche rapide (le chiffre de Tesla en 2022, rapporté par la presse) ; N0.8 dépense 77 W par kilo au
   banc de son record (une estimation de notre modèle). La source d’Optimus ne dit pas où va sa puissance : seuls les deux ordres de
   grandeur se comparent.</li>
@@ -772,14 +772,14 @@ le G1, l’énergie est notre calcul : 13 × 3,6 V × 9 Ah ; pour Figure 02,
   choisi). Environ 26 minutes à la puissance de son record. Notre simulation compte les SG90 à 4,8 V : un rail de 5 V est notre choix le
   plus proche.</li>
 <li><strong>N0.1</strong> garde ses quatre piles NiMH : 4,8 V sans régulateur, et ses records sont comptés à 4,8 V.</li>
-<li><strong>Le grand robot de 80 cm</strong> : quatre Molicel P45B en série (4S, 14,4 V, 64,8 Wh, 280 g de cellules), une carte de protection 4S avec une
+<li><strong>Le grand robot de 80 cm</strong> : quatre Molicel P45B en série (4S, 14,4 V, 64,8 Wh, 280 g de cellules ; la P45B était épuisée chez le revendeur lu le 7 décembre : sa disponibilité est à revérifier avant l’achat), une carte de protection 4S avec une
   sonde de température, et trois rails : 6,8 V pour les huit DS3240 (31 A en pointe ; le régulateur n’est pas choisi), 8,4 V pour les deux
   KST, 7,2 V pour B0. Environ 25 minutes (de 18 à 40). Quatre cellules plutôt que trois : la batterie vide (12 V) garde 3,6 V de marge sur
   le rail de 8,4 V, au lieu de 0,6. Deux en parallèle doubleraient l’autonomie, mais dépasseraient 100 Wh.</li>
 <li><strong>Le bras B0 sur la table</strong> : sur le secteur, comme le SO-ARM100, que son dépôt alimente en 5 V dans sa version à servos de 7,4 V, au prix
   d’un peu de couple <span class="m-ref">[<a href="#s-51">51</a>]</span> ; notre simulation lui donne son couple de 7,4 V (1,912 N·m) : une alimentation de 7 à 7,4 V, 15 A en
   pointe, la rejoindrait.</li>
-<li><strong>La base à roues et B0</strong> : six Molicel P45B (3S2P, 10,8 V, 97,2 Wh, 420 g de cellules) au lieu de la LiPo 3S de 2 200 mAh prévue
+<li><strong>La base à roues et B0</strong> : six Molicel P45B (3S2P, 10,8 V, 97,2 Wh, 420 g de cellules ; la même réserve sur leur disponibilité) au lieu de la LiPo 3S de 2 200 mAh prévue
   (16 minutes à la borne haute) : environ une heure. Les deux Pololu directement sur la batterie (leur vitesse suit sa tension, de 9 à
   12,6 V), B0 par un régulateur de 7,2 V, le Raspberry Pi 5 par un régulateur de 5,1 V et 5 A.</li>
 <li><strong>La main LEAP</strong> : sur son alimentation de 5 V et 30 A tant qu’elle reste au banc ; montée sur un robot, un rail de 5 V qui tienne
@@ -804,6 +804,13 @@ le G1, l’énergie est notre calcul : 13 × 3,6 V × 9 Ah ; pour Figure 02,
   fabricant de chargeurs (Cadex). Le nombre de cycles de la 25R et de l’eneloop n’a pas été lu.</li>
 <li><strong>Le solide</strong> : un échantillon mesuré par son fabricant, une annonce sans chiffres ; aucune cellule « tout solide » lue ne se vend (le menu d’un revendeur lu liste des « semi-solid-state
   batteries », que nous n’avons pas ouvertes).</li>
+</ul>
+<h2 id="les-fichiers">Les fichiers de cette page</h2>
+<p>Chaque fichier mis en téléchargement ici, sa licence et son empreinte SHA-256 (pour vérifier que le fichier reçu est bien le nôtre). Le code sous licence <a href="https://opensource.org/license/mit" rel="license">MIT</a> ; les données, les registres et les films sous <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a> : partager et adapter, pour tout usage, en citant Navitek Robolabs.</p>
+<ul>
+<li><a href="/batteries/batteries_calculs.py">batteries_calculs.py</a> · 24 Ko · licence <a href="https://opensource.org/license/mit" rel="license">MIT</a><br><span class="empreinte">SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all">931dc7899ab1ba7d2cf83c6cb3b96f6df9abe75ad9049648968f2878e58d0171</code></span></li>
+<li><a href="/batteries/batteries-calculs.json">batteries-calculs.json</a> · 19 Ko · licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a><br><span class="empreinte">SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all">2d621a2c777bfc2b0c4243e988b5ada20180aef50f419cd15194539f435b7fcd</code></span></li>
+<li><a href="/batteries/BATTERIES-sources.json">BATTERIES-sources.json</a> · 40 Ko · licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a><br><span class="empreinte">SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all">f8e2b4f18463c3dbaae4f96b232db545c0bfbc499128b015766510dc0c7442e4</code></span></li>
 </ul>
 <h2 id="les-sources">Les sources</h2>
 <p>Chaque source a été ouverte le 7 décembre 2026 ; son texte est gardé dans notre dossier de travail, et ses mots exacts sont dans le

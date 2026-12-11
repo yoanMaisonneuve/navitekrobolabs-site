@@ -1,4 +1,4 @@
-"""Les calculs de la page /batteries de navitekrobolabs.com (Yoan, 7.12.2026 12:54 : « On va ajouter une page sur le site Navitek
+"""Les calculs de la page /batteries de navitekrobolabs.com (le fondateur, 7.12.2026 12:54 : « On va ajouter une page sur le site Navitek
 /batteries, c'est la page qui manque »).
 
 Tout ce que la page chiffre sur les batteries de nos robots se refait ici, et seulement ici : les fiches des cellules et des moteurs

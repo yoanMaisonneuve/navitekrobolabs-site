@@ -15,7 +15,7 @@
    réservé aux chocs et aux arrêts d’urgence. Les vis à billes et à rouleaux, elles, poussent en ligne droite avec une grande force, et
    se laissent pousser.</li>
 <li><strong>Parmi les actionneurs complets, le newton-mètre ne coûte presque plus rien chez les sans balais.</strong> Lus le 5 décembre 2026, par N·m de pointe :
-   de 2,8 à 22 $ US pour les actionneurs « quasi direct drive » du commerce (un RobStride RS-04, 120 N·m pour 330 $ US chez un
+   de 2,8 à 22 $ US pour les actionneurs à entraînement quasi direct du commerce (en anglais « quasi direct drive » : un moteur sans balais plat et un seul étage de réduction ; un RobStride RS-04, 120 N·m pour 330 $ US chez un
    revendeur ; un CubeMars AK80-9, 22 N·m pour 479,90 $ US), de 6 à 35 $ pour des servos de modélisme, de 46 à 66 $ US pour des
    Dynamixel. Mais un N·m de pointe n’est pas un N·m tenu, et un prix de revendeur n’est pas un prix de fabricant.</li>
 <li><strong>Les fabricants publient peu.</strong> Unitree, Fourier et UBTech publient des couples ; Boston Dynamics et Figure donnent la taille, la
@@ -26,7 +26,7 @@
    Un servo plus fort de la même famille existe (le DS51150, 150 kg·cm à 10 V, environ 175 g) : nous ne l’avons pas essayé. Au-dessus,
    des moteurs sans balais peu réduits, essayés d’abord en simulation.</li>
 <li><strong>Le rapport d’une réduction n’a pas de bon nombre universel</strong> (ni « 10 et 88 % ») : il se calcule pour chaque articulation,
-   entre l’accélération (√(J_L/J_m)), la chaleur de ce qu’elle porte et le plafond de vitesse. Pour le genou de notre robot d’un mètre,
+   entre l’accélération (√(J_L/J_m)), la chaleur de ce qu’elle porte et le plafond de vitesse. Pour le genou de N2, notre robot d’un mètre (encore un concept ; le grand robot de 80 cm, lui, est simulé),
    nous recommandons un moteur sans balais de la classe 8108 à 9:1 (à essayer d’abord en simulation contre 16:1) ; dans notre
    simulation du grand robot, le meilleur rapport essayé à la hanche latérale est 1,5, et un rapport 2 partout le ralentit (§ 9).</li>
 </ol>
@@ -715,7 +715,7 @@ l’articulation en poussant sur sa sortie (on dit « rétro-entraîner ») ;
 <td>les petits humanoïdes de recherche, les bras d’apprentissage</td>
 </tr>
 <tr>
-<td>Moteur sans balais et un étage planétaire, dit « quasi direct drive »</td>
+<td>Moteur sans balais et un étage planétaire, à entraînement quasi direct (« quasi direct drive »)</td>
 <td>un moteur plat de grand diamètre, un planétaire de rapport 6 à 10, un codeur, un variateur</td>
 <td>AK80-9 V3.0 : 22 N·m de pointe, 9 nominal, 490 g, rapport 9:1 <span class="m-ref">[<a href="#s-29">29</a>]</span></td>
 <td>de 38 à 85 N·m/kg (le RS-04 <span class="m-ref">[<a href="#s-30">30</a>]</span> en haut)</td>
@@ -1597,7 +1597,7 @@ l’inertie du rotor vue de la sortie (N²·J_m). Rien n’est acheté.</p>
   au milieu des mains.</li>
 </ul>
 <h2 id="9-du-contrôleur-au-genou-qui-inverse">9. Du contrôleur au genou qui inverse</h2>
-<p>Le 10 décembre, Yoan a posé une suite de questions qui descend de l’objet au mécanisme, puis remonte jusqu’à nos robots : que contient
+<p>Le 10 décembre, le fondateur a posé une suite de questions qui descend de l’objet au mécanisme, puis remonte jusqu’à nos robots : que contient
 le contrôleur d’un moteur sans balais, et où va son prix ? pourquoi la pièce la plus chère ne baisse-t-elle pas ? que fait-elle ? la
 fréquence de découpage est-elle un goulot ? comment l’inductance du moteur s’en mêle-t-elle ? entre la taille du moteur et la
 réduction, où est l’optimum ? « le secret, c’est toujours un rapport de 10 et 88 % ? » ; et, pour finir, un genou qui inverse trois
@@ -2198,13 +2198,13 @@ plus de chaleur (de 53 à 56 W au lieu de 43, sur une graine ; R-318 § 5) : 
    ou le GIM8108-8, à 8:1, du § 5), un seul étage planétaire.</strong> Pour ce moteur, le calcul place l’accélération optimale vers 16 et la
    borne de la chaleur de l’appui vers 32 ; nous recommandons 9 pour la transparence aux chocs, parce que l’optimum de l’accélération est
    plat (14 % de moins seulement), et parce que l’AK80-9 se vend avec sa carte de variateur (pour le GIM8108-8, sa page ne le dit pas,
-   § 8). Aucun achat n’est engagé : l’argent est à Yoan. Le 16:1 sera essayé contre lui en simulation, d’abord ; le critère qui tranchera
+   § 8). Aucun achat n’est engagé : la décision d’acheter revient au fondateur. Le 16:1 sera essayé contre lui en simulation, d’abord ; le critère qui tranchera
    est la chaleur pendant l’appui (24 W à 9:1 pour 10 N·m tenus, 8,5 à 16:1, selon le même calcul), pas le balancement (4 W à 9:1).</li>
 <li><strong>Avant d’acheter, la simulation apprend le moteur sans balais</strong> : l’inertie ramenée N²·J_m tirée des fiches, la droite couple-vitesse,
    la chaleur du cuivre (τ/K_M)² ; et nous mesurerons l’armature de nos servos (R-188 l’a laissée ouverte).</li>
 <li><strong>Nous n’écrirons pas notre propre variateur.</strong> Ses pièces coûtent de 43 à 92 CA$ ; le prix et le risque sont dans la conception
    (le pont, la mesure du courant, la chaleur), pas dans les pièces. Nous recommandons des actionneurs à variateur intégré, réglés vers
-   20 à 30 kHz ; l’achat reste à Yoan.</li>
+   20 à 30 kHz ; l’achat reste une décision du fondateur.</li>
 </ol>
 <p><strong>Ce qui n’est pas établi ici.</strong> La nomenclature est un exemple, pas un démontage ; le prix d’un variateur complet n’a pas été lu ; la mise
 à l’échelle des pertes de commutation d’Infineon avec la fréquence suppose une énergie par bascule constante ; la formule d’ondulation de
@@ -2218,6 +2218,13 @@ coût d’un MOSFET, le test d’avalanche de chaque pièce, la table qui associ
 85 % de la vitesse à vide », le tableau des rendements totaux (de 75 à 88 % pour les rapports de 4 à 10 ; nos tableaux le remplacent, à
 un point de fonctionnement nommé), le rapport d’inertie « idéal de 1 à 4, plafond à 10 », le ressort parallèle qui soulagerait le moteur
 « de 30 à 50 % », le pied qui frapperait le sol « à 2 ou 3 fois le poids », et tous ses prix de produits en CA$.</p>
+<h2 id="les-fichiers">Les fichiers de cette page</h2>
+<p>Chaque fichier mis en téléchargement ici, sa licence et son empreinte SHA-256 (pour vérifier que le fichier reçu est bien le nôtre). Le code sous licence <a href="https://opensource.org/license/mit" rel="license">MIT</a> ; les données, les registres et les films sous <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a> : partager et adapter, pour tout usage, en citant Navitek Robolabs.</p>
+<ul>
+<li><a href="/moteurs/couples_manutention.py">couples_manutention.py</a> · 51 Ko · licence <a href="https://opensource.org/license/mit" rel="license">MIT</a><br><span class="empreinte">SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all">fabaa80ed6ac9c62dd462319079a735e6a76a90d17031c43284f05d985d1efca</code></span></li>
+<li><a href="/moteurs/couples-manutention.json">couples-manutention.json</a> · 69 Ko · licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a><br><span class="empreinte">SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all">a4125de86f7f100cd309b6c977a693fd572dd045782d5aaadadf5b2f4fc59fa9</code></span></li>
+<li><a href="/moteurs/MOTEURS-sources.json">MOTEURS-sources.json</a> · 82 Ko · licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a><br><span class="empreinte">SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all">132b3a2cdd56830e58cae928d58def9f1186c27b3394aaf8cd1ee23e6865fcab</code></span></li>
+</ul>
 <h2 id="les-sources">Les sources</h2>
 <p>Chaque source a été ouverte le 5 décembre 2026, quelques-unes le 6, et les vingt du § 9 le 10 (la date est donnée pour chacune) ; après son lien, ce qui y a été
 lu, et d’où vient le fait (le fabricant, un article, une agence, un revendeur, la presse, une analyse tierce). Notre dépôt de travail est
