@@ -1,0 +1,411 @@
+---
+/**
+ * Participer (Yoan, 11.12.2026 06:21 : « effectue tout ça », sur RECOMMANDATIONS-SITE-2026-12-11.md, recommandation 1 ; 06:33 : la page
+ * passe en premier, jugée et publiée seule). Quatre portes, chacune avec ce qu'il faut savoir et le premier geste : essayer un Benchmark
+ * Navitek chez soi, juger un cahier, un projet étudiant (trois sujets tirés de nos cahiers ouverts : R-331, R-324, R-334), prêter du calcul
+ * (l'appel de /recherche/plusieurs-cartes, ses termes inchangés). Le nom du fondateur est sur le site à cet endroit seulement : la ligne des
+ * investisseurs (section D du document, décision confirmée le 11.12). Les comptes GitHub et Hugging Face au nom du projet n'existent pas
+ * encore : « bientôt », sans lien. Un cahier qui n'est pas encore en ligne est nommé sans lien. La lecture à voix haute :
+ * public/participer-lecture.mp3 (edge_tts, la voix Sylvie ; le texte lu : navitek-recherche/PARTICIPER-lecture.txt, dépôt dyad).
+ * Le contrat du juge : pilotage/juges/2026-12-11-0634-site-participer/contrat.md (dépôt dyad).
+ */
+import Base from '../layouts/Base.astro';
+import { existe } from '../lib/langue';
+import '../styles/pages.css';
+
+// La page Benchmarks (le lot D, en construction le 11.12) n'est liée que si elle existe dans le dépôt au moment de la construction.
+const benchmarks = existe('/benchmarks');
+const COURRIEL = 'contact@navitekrobolabs.com';
+---
+
+<Base
+	title="Participer — Navitek Robolabs"
+	description="Quatre façons de travailler avec Navitek : essayer un de nos bancs d'essai chez vous, juger un de nos cahiers de recherche, en faire un projet d'études, prêter des heures de carte graphique. Tout est simulé ; aucun de nos robots n'est encore imprimé."
+	current="participer"
+>
+	<header class="p-tete">
+		<p class="p-sur">Participer</p>
+		<h1 class="p-titre">Quatre façons de travailler avec nous</h1>
+		<p class="p-chapeau">
+			Navitek est une recherche ouverte&nbsp;: nous apprenons à des robots humanoïdes qu’on pourra imprimer soi-même à marcher, à porter
+			et à saisir, et nous publions tout, les ratés aussi. Tout se passe encore en simulation&nbsp;: aucun de nos robots n’est imprimé.
+			Il nous manque des mains et des regards de l’extérieur. Voici quatre portes, chacune avec ce qu’il faut savoir et le premier geste.
+		</p>
+	</header>
+
+	<div class="lh" role="region" aria-label="Lecture à voix haute">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
+		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
+		<span id="lh-temps">environ 6 min</span>
+		<audio id="lh-audio" src="/participer-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<nav class="pa-portes" aria-label="Les quatre portes">
+		<a href="#banc"><span>1</span>Essayer un banc d’essai chez vous</a>
+		<a href="#juger"><span>2</span>Juger un cahier</a>
+		<a href="#etudes"><span>3</span>En faire un projet d’études</a>
+		<a href="#calcul"><span>4</span>Prêter du calcul</a>
+	</nav>
+
+	<section class="p-section pa-porte" id="banc">
+		<p class="p-code">Porte 1 · pour un passionné de simulation</p>
+		<h2>Essayer un Benchmark Navitek chez vous</h2>
+		<p>
+			Un benchmark, c’est un exercice avec une règle de mesure que tout le monde applique de la même façon&nbsp;: c’est ce qui permet de
+			dire qu’un robot fait mieux qu’un autre, au lieu de le croire sur une vidéo. Les compétitions mesurent surtout le soccer et la
+			maison&nbsp;; nos épreuves mesurent des gestes de chantier. Mettez votre propre robot simulé à l’épreuve, avec la même règle que nous.
+		</p>
+		<div class="pa-deux">
+			<div>
+				<h3>Ce qu’il faut savoir</h3>
+				<ul>
+					<li>Ni robot ni permission&nbsp;: le simulateur MuJoCo est gratuit et ouvert, et nous entraînons nous-mêmes sur une carte graphique de bureau (une RTX&nbsp;3060&nbsp;Ti).</li>
+					<li>Chaque épreuve a son critère de réussite, écrit avant toute mesure.</li>
+					<li>Nos chiffres sont simulés, les vôtres le seront aussi&nbsp;: c’est là que tout le monde peut se comparer.</li>
+				</ul>
+			</div>
+			<div>
+				<h3>Le premier geste</h3>
+				{
+					benchmarks ? (
+						<p>Ouvrez la page des Benchmarks, choisissez une épreuve, mesurez votre robot, puis écrivez-nous votre résultat et la façon dont vous l’avez obtenu.</p>
+					) : (
+						<p>La page des Benchmarks arrive bientôt sur ce site. En attendant, nos exercices et leurs critères sont sur la page Exercices&nbsp;; écrivez-nous l’épreuve qui vous intéresse.</p>
+					)
+				}
+				<p class="p-boutons">
+					{benchmarks ? <a class="p-bouton" href="/benchmarks/">Les Benchmarks</a> : <a class="p-bouton" href="/exercices/">Les exercices</a>}
+					<a class="p-bouton second" href={`mailto:${COURRIEL}?subject=Benchmark`}>Nous écrire</a>
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="p-section pa-porte" id="juger">
+		<p class="p-code">Porte 2 · pour un œil critique</p>
+		<h2>Juger un cahier</h2>
+		<p>
+			Chaque essai a son cahier&nbsp;: la question, nos prédictions écrites avant l’essai avec la probabilité que nous leur donnons, puis le
+			verdict, avec ses chiffres et ses fichiers. Nos erreurs vont dans un registre, chacune avec la règle qu’elle nous laisse&nbsp;; jusqu’ici,
+			nous les avons toutes trouvées nous-mêmes (la page <a href="/questions/">Questions</a> en fait le compte). Un regard de l’extérieur
+			verrait ce que nous ne voyons plus.
+		</p>
+		<div class="pa-deux">
+			<div>
+				<h3>Ce qu’il faut savoir</h3>
+				<ul>
+					<li>Pas besoin d’être chercheur&nbsp;: un chiffre qu’on ne retrouve pas dans sa source, une conclusion qui va plus loin que ses mesures, une phrase obscure, tout compte.</li>
+					<li>Les cahiers sont en français&nbsp;; votre navigateur peut les traduire.</li>
+					<li>Les plus récents ne sont pas encore tous en ligne&nbsp;: ils le seront avec les prochains.</li>
+				</ul>
+			</div>
+			<div>
+				<h3>Le premier geste</h3>
+				<p>
+					Choisissez un cahier, prenez un chiffre de son verdict et cherchez-le dans le fichier ou le calcul qu’il cite. Écrivez-nous le
+					numéro du cahier (R-…), la phrase et ce que vous avez trouvé. Nous vous répondons, nous corrigeons le cahier en public et nous
+					notons l’erreur au registre, avec votre nom si vous le voulez.
+				</p>
+				<p class="p-boutons">
+					<a class="p-bouton" href="https://ymiaconseil.com/navitek/recherche/">Les cahiers</a>
+					<a class="p-bouton second" href="/journal/">Le journal</a>
+					<a class="p-bouton second" href={`mailto:${COURRIEL}?subject=Un%20cahier%20%C3%A0%20corriger`}>Nous écrire</a>
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="p-section pa-porte" id="etudes">
+		<p class="p-code">Porte 3 · pour un étudiant</p>
+		<h2>En faire un projet d’études</h2>
+		<p>
+			Trois questions ouvertes, prêtes pour un projet de fin d’études ou une maîtrise (à l’ÉTS, à Polytechnique Montréal ou ailleurs&nbsp;;
+			génie mécanique, électrique, logiciel ou informatique). Chacune a déjà sa question, sa mesure et nos premières prédictions. Tout se
+			fait en simulation (MuJoCo). Leurs cahiers ne sont pas encore en ligne&nbsp;: nous les envoyons à qui les demande.
+		</p>
+		<ol class="pa-sujets">
+			<li class="p-carte">
+				<p class="p-code">Sujet 1 · cahier R-331</p>
+				<h3>Une méthode qui fait marcher un corps qu’elle n’a jamais vu</h3>
+				<p>
+					La même tâche, la marche, sur des corps très différents&nbsp;: nos robots de 37&nbsp;cm, notre grand robot de 80&nbsp;cm, un
+					humanoïde du commerce, un quadrupède. La note de la méthode n’est pas la vitesse d’un corps, mais le temps total pour qu’un corps
+					tenu à part, jamais regardé pendant qu’on la réglait, passe l’exercice&nbsp;: une méthode générale garde cette note basse quand le
+					corps change. Le protocole est écrit&nbsp;; rien n’est encore construit.
+				</p>
+			</li>
+			<li class="p-carte">
+				<p class="p-code">Sujet 2 · cahiers R-323 et R-324</p>
+				<h3>Une marche qui ne dépend pas de son simulateur</h3>
+				<p>
+					Notre grand robot de 80&nbsp;cm ramasse un cube au sol, le porte 1,86&nbsp;m et le pose sur une table&nbsp;: 83 essais sur 90
+					réussissent en simulation, et les 7 ratés sont des chutes en marchant. Sa marche tombe 2 fois sur 180 dans le simulateur où elle a
+					appris (MuJoCo Warp, sur la carte graphique), 7 fois sur 90 dans un autre (MuJoCo, sur le processeur)&nbsp;: c’est cet écart qui la
+					fait tomber. Rendre une marche robuste d’un simulateur à l’autre, c’est un premier pas vers un vrai robot.
+				</p>
+			</li>
+			<li class="p-carte">
+				<p class="p-code">Sujet 3 · cahier R-334</p>
+				<h3>Un coureur qui encaisse une poussée</h3>
+				<p>
+					N0.8a, notre coureur aux hanches larges, tient 70,9&nbsp;cm/s au banc, mais au banc de la récupération de poussée son score est
+					nul&nbsp;: sans même être poussé, il ne sait pas se tenir sur place (59 robots debout sur 96). N0.1, plus lent, encaisse au moins
+					0,10&nbsp;N·s/kg dans chaque direction. La question&nbsp;: apprendre à courir vite et à encaisser une poussée, sans perdre l’un pour l’autre. Nos premières
+					courses sous des poussées sont en cours.
+				</p>
+			</li>
+		</ol>
+		<div class="pa-deux">
+			<div>
+				<h3>Ce qu’il faut savoir</h3>
+				<ul>
+					<li>Vous obtenez une question déjà posée, avec sa mesure et nos prédictions, nos cahiers et nos journaux d’apprentissage, et nos retours sur chacun de vos résultats.</li>
+					<li>Votre travail est publié sous votre nom, si vous le voulez, comme le reste de notre recherche.</li>
+					<li>Notre code d’entraînement est aujourd’hui dans un dépôt privé&nbsp;; il passera bientôt sur GitHub, au nom du projet.</li>
+				</ul>
+			</div>
+			<div>
+				<h3>Le premier geste</h3>
+				<p>Écrivez-nous le sujet qui vous intéresse, votre programme et votre échéancier&nbsp;: nous vous envoyons son cahier.</p>
+				<p class="p-boutons">
+					<a class="p-bouton" href={`mailto:${COURRIEL}?subject=Projet%20%C3%A9tudiant`}>Nous écrire</a>
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="p-section pa-porte" id="calcul">
+		<p class="p-code">Porte 4 · pour qui a une carte graphique</p>
+		<h2>Prêter des heures de carte graphique</h2>
+		<p>
+			Nos robots apprennent sur une carte graphique, et une deuxième, prêtée, travaille avec la nôtre depuis le 28&nbsp;novembre. Chaque
+			carte de plus, c’est plus d’essais par jour et des réponses plus tôt. <a href="/recherche/plusieurs-cartes">Notre méthode pour
+			plusieurs cartes</a> dit comment elles se partagent le travail.
+		</p>
+		<div class="pa-deux">
+			<div>
+				<h3>Ce qu’il faut savoir</h3>
+				<ul>
+					<li><b>Ce qu’il faut&nbsp;:</b> une carte NVIDIA (8&nbsp;Go ou plus), sous Windows ou Linux, et Internet.</li>
+					<li><b>Ce que nous apportons&nbsp;:</b> une trousse qui s’installe dans un seul dossier, sans droits d’administrateur, et ses garde-fous (la pause, la chaleur, jamais pendant que vous jouez).</li>
+					<li><b>Ce que vous gardez&nbsp;:</b> votre carte. Vous l’arrêtez quand vous voulez.</li>
+					<li><b>Ce que vous recevez&nbsp;:</b> votre nom, si vous le voulez, dans nos cahiers et sur ce site, à côté des résultats que votre carte aura trouvés.</li>
+				</ul>
+			</div>
+			<div>
+				<h3>Le premier geste</h3>
+				<p>Écrivez-nous le modèle de votre carte et votre système&nbsp;: nous vous envoyons la trousse et ses instructions.</p>
+				<p class="p-boutons">
+					<a class="p-bouton" href={`mailto:${COURRIEL}?subject=Pr%C3%AAter%20une%20carte%20graphique`}>Nous écrire</a>
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="p-section pa-contact" id="contact">
+		<p class="p-code">Nous écrire</p>
+		<h2><a href={`mailto:${COURRIEL}`}>{COURRIEL}</a></h2>
+		<p>
+			Une seule adresse pour les quatre portes, et pour tout le reste. Bientôt, nos fichiers (le code, les modèles, les cahiers, les films)
+			seront aussi sur GitHub et Hugging Face, au nom du projet, et vous pourrez y proposer une correction directement.
+		</p>
+		<p class="pa-plus-tard">
+			<b>Plus tard&nbsp;: imprimer N0.1 avec nous.</b> Rien n’est encore imprimé&nbsp;; cette porte ouvrira quand le premier robot sera monté.
+		</p>
+		<p class="pa-financer">Pour investir ou financer&nbsp;: Yoan Maisonneuve, <a href={`mailto:${COURRIEL}`}>{COURRIEL}</a></p>
+	</section>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Touchez encore pour lire'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => {
+		l.textContent = 'Pause';
+		i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z');
+	});
+	a.addEventListener('pause', () => {
+		l.textContent = 'Reprendre la lecture';
+		i.setAttribute('d', 'M4 2l12 7-12 7z');
+	});
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' sur ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>
+
+<style>
+	.lh {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		padding: 10px 14px;
+		margin: 0 0 1.5rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		font: 600 15px/1.2 var(--sans);
+	}
+	.lh button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--c-ink);
+		color: var(--c-paper);
+		font: inherit;
+		cursor: pointer;
+	}
+	.lh select {
+		min-height: 38px;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: var(--c-paper);
+		color: var(--c-ink);
+		font: inherit;
+		padding: 0 8px;
+	}
+	.lh span#lh-temps {
+		color: var(--c-muted);
+		font-weight: 400;
+		font-size: 14px;
+	}
+	.pa-portes {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.6rem;
+		margin: 0 0 1rem;
+	}
+	.pa-portes a {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		min-height: 52px;
+		padding: 0.6rem 0.9rem;
+		border: 1px solid var(--c-card-border);
+		border-radius: 12px;
+		background: var(--c-card);
+		color: var(--c-ink);
+		text-decoration: none;
+		font-size: 0.95rem;
+		line-height: 1.3;
+		transition: border-color 0.2s ease;
+	}
+	.pa-portes a:hover {
+		border-color: var(--c-accent-bright);
+	}
+	.pa-portes span {
+		flex: none;
+		display: inline-grid;
+		place-items: center;
+		width: 1.8rem;
+		height: 1.8rem;
+		border-radius: 999px;
+		background: var(--c-accent);
+		color: var(--c-paper);
+		font-family: var(--mono);
+		font-size: 0.8rem;
+	}
+	.pa-porte {
+		scroll-margin-top: 5rem;
+		border-top: 1px solid var(--c-rule);
+		padding-top: clamp(1.5rem, 4vw, 2.2rem);
+	}
+	.pa-porte h3,
+	.pa-sujets h3 {
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.1rem;
+		line-height: 1.3;
+		margin: 0 0 0.5rem;
+	}
+	.pa-deux {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.2rem 1.6rem;
+		margin-top: 1.2rem;
+	}
+	.pa-deux ul {
+		margin: 0;
+		padding-left: 1.1rem;
+		display: grid;
+		gap: 0.5rem;
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+	.pa-deux p {
+		margin: 0 0 0.6rem;
+		font-size: 0.95rem;
+		line-height: 1.55;
+	}
+	.pa-deux .p-boutons {
+		margin-top: 0.8rem;
+	}
+	.pa-porte > p a,
+	.pa-contact p a {
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
+	}
+	.pa-sujets {
+		list-style: none;
+		margin: 1.2rem 0 0;
+		padding: 0;
+		display: grid;
+		gap: 1rem;
+	}
+	.pa-sujets .p-carte {
+		display: block;
+	}
+	.pa-sujets .p-code {
+		margin: 0 0 0.45rem;
+	}
+	.pa-sujets p:last-child {
+		margin: 0;
+		font-size: 0.95rem;
+		line-height: 1.55;
+	}
+	.pa-contact {
+		border-top: 1px solid var(--c-rule);
+		padding-top: clamp(1.5rem, 4vw, 2.2rem);
+	}
+	.pa-contact h2 a {
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 5px;
+		overflow-wrap: anywhere;
+	}
+	.pa-plus-tard {
+		font-size: 0.95rem;
+		color: var(--c-muted);
+	}
+	.pa-financer {
+		margin-top: 1.8rem !important;
+		padding-top: 1rem;
+		border-top: 1px dashed var(--c-rule);
+		font-size: 0.95rem;
+	}
+	@media (max-width: 640px) {
+		.pa-portes,
+		.pa-deux {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
