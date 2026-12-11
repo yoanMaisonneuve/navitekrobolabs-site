@@ -1,0 +1,254 @@
+---
+/**
+ * Le projet en une page (11.12.2026, les recommandations du site, rec. 9 : « une page d'une page : problème, approche, preuves, besoins,
+ * contact ; elle sert aux dossiers de concours sans rien envoyer à personne »). Imprimable : une feuille d'impression cache le menu, le
+ * fond animé et le pied, et tient la page sur une ou deux feuilles lettre.
+ *
+ * Les chiffres sont lus des données à la construction, jamais recopiés : les records (src/data/derniers-records.json, le même fichier que
+ * l'accueil) et les comptes du laboratoire (src/data/labo.json). Les deux chiffres fixes ont leur cahier : la tâche du grand robot (83 sur
+ * 90, R-323 § verdict) et la hauteur de N0.1 (37,5 cm debout, R-204 § 1). Aucun nom : « nous », « le fondateur ».
+ */
+import Base from '../layouts/Base.astro';
+import records from '../data/derniers-records.json';
+import labo from '../data/labo.json';
+import '../styles/pages.css';
+
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const date = (iso: string) => {
+	const [a, m, j] = iso.slice(0, 10).split('-').map(Number);
+	return `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}`;
+};
+const nf = (x: number, d = 2) => x.toLocaleString('fr-CA', { minimumFractionDigits: d, maximumFractionDigits: d });
+const rec = Object.fromEntries(records.records.map((r) => [r.robot, r]));
+const n01 = rec['N0.1'];
+const n08 = rec['N0.8'];
+const v = labo.verdicts as Record<string, number>;
+const milliards = Math.round(labo.pas_simulation / 1e9);
+const lu = date(labo.ecrit > records.ecrit ? labo.ecrit : records.ecrit);
+---
+
+<Base
+	title="Le projet en une page — Navitek Robolabs"
+	description="Navitek Robolabs en une page : le problème, notre approche, ce qui est prouvé (en simulation seulement, rien n'est encore imprimé), ce qui nous manque et comment nous joindre."
+	current="projet"
+>
+	<header class="p-tete">
+		<p class="p-sur">Le projet en une page · les chiffres lus le {lu}</p>
+		<h1 class="p-titre">Navitek Robolabs : des humanoïdes qu'on imprime, qui apprennent en simulation, en recherche ouverte</h1>
+		<p class="p-chapeau">
+			Un humain et une IA construisent, au Québec, des robots humanoïdes qu'on pourra imprimer chez soi. Tout ce qui suit est
+			<strong>simulé</strong>&nbsp;: aucun de nos robots n'est encore imprimé. Nous cherchons des mains et des pairs.
+		</p>
+		<p class="pj-imprime">navitekrobolabs.com/projet · contact@navitekrobolabs.com</p>
+	</header>
+
+	<section class="p-section">
+		<h2>Le problème</h2>
+		<p>
+			Les humanoïdes qui travaillent coûtent cher (<a href="/achat">ceux du marché</a>), et les plus avancés gardent leur cerveau
+			fermé. Nous partons de l'autre bout&nbsp;: le robot le plus simple qu'on puisse imprimer, mû par des servos du commerce, et toute
+			la difficulté reportée dans l'apprentissage. Et tout est publié au moment où c'est fait&nbsp;: les pièces, le code, les cahiers de
+			recherche, les films et les erreurs.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<h2>Notre approche</h2>
+		<ol class="p-etapes">
+			<li><b>Simuler d'abord.</b> Chaque robot a un jumeau dans MuJoCo, aux masses et aux couples réels de ses servos&nbsp;; un résultat obtenu sur un autre robot que celui qu'on imprimera ne compte pas.</li>
+			<li><b>Apprendre.</b> Par renforcement (PPO), des milliers de robots simulés à la fois, sur des cartes graphiques de bureau (la nôtre et une prêtée).</li>
+			<li><b>Un cahier de laboratoire public.</b> Chaque essai écrit sa prédiction avant de tourner et son verdict après&nbsp;; un juge isolé relit avant chaque publication&nbsp;; chaque erreur est publiée avec la règle qu'elle laisse.</li>
+			<li><b>Un humain et une IA.</b> Le fondateur choisit les questions et décide de ce qui se fait et se publie&nbsp;; Claude, un modèle d'Anthropic, écrit le code, lance les essais et tient les cahiers (<a href="/these/#declaration">qui fait quoi</a>).</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<h2>Ce qui est prouvé, en simulation</h2>
+		<div class="p-chiffres">
+			<div><b>{nf(n01.vitesse)}&nbsp;cm/s</b><span>N0.1 (37,5&nbsp;cm, 17 servos SG90)&nbsp;: son record de course, {n01.debout} robots debout sur 30 (<span class="pj-ref">{n01.cahier}</span>). Simulé.</span></div>
+			<div><b>{nf(n08.vitesse)}&nbsp;cm/s</b><span>N0.8, sa variante aux servos plus forts (<span class="pj-ref">{n08.cahier}</span>). Simulé.</span></div>
+			<div><b>83 sur 90</b><span>Le grand robot de 80&nbsp;cm ramasse un cube, le porte 1,86&nbsp;m et le pose sur une table (<span class="pj-ref">R-323</span>). Simulé.</span></div>
+			<div><b>{labo.cahiers}</b><span>cahiers de recherche publics, du {date(labo.debut)} au {date(labo.fin)}</span></div>
+			<div><b>{nf(labo.hypotheses, 0)}</b><span>prédictions écrites avant l'essai&nbsp;; {nf(v['réfutée'], 0)} réfutées, publiées aussi</span></div>
+			<div><b>{labo.erreurs}</b><span>erreurs notées, chacune avec la règle qu'elle laisse</span></div>
+		</div>
+		<p class="p-note">
+			Un record est la vitesse médiane des robots restés debout dix secondes, sur 30 départs, au banc de référence&nbsp;; {milliards}&nbsp;milliards
+			de pas de simulation en tout. Rien n'est encore imprimé et aucun servo réel n'a été mesuré&nbsp;: le passage au vrai robot est la suite.
+		</p>
+		<div class="p-grille pj-films">
+			<figure class="p-image">
+				<a href="/films/grand-robot/R-323-tache-entiere.mp4"><img src="/films/grand-robot/R-323-tache-entiere.jpg" alt="Le grand robot simulé ramasse un cube, le porte et le pose sur une table." loading="lazy" /></a>
+				<figcaption>Le grand robot, la tâche entière (R-322, R-323). <a href="/films/grand-robot/R-323-tache-entiere.mp4">Le film</a>, simulé.</figcaption>
+			</figure>
+			<figure class="p-image">
+				<a href="/these/film/n01-record-65cms.mp4"><img src="/these/film/n01-record-65cms.jpg" alt="N0.1 simulé qui court, rendu au studio." loading="lazy" /></a>
+				<figcaption>N0.1 à 65,1&nbsp;cm/s, les 30 robots debout (R-263). <a href="/these/film/n01-record-65cms.mp4">Le film</a>, simulé. <a href="/films/">Tous les films</a>.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<h2>Ce qui nous manque</h2>
+		<ul class="p-etapes">
+			<li><b>Des mains et des pairs</b>&nbsp;: refaire nos bancs chez vous, relire un cahier et nous signaler une erreur, en faire un projet d'études.</li>
+			<li><b>Du temps de calcul</b>, prêté sur une carte graphique.</li>
+			<li><b>Ensuite</b>, des mains pour imprimer et monter le premier robot, et mesurer ses servos.</li>
+		</ul>
+		<div class="p-boutons pj-ecran">
+			<a class="p-bouton" href="/participer/">Participer →</a>
+			<a class="p-bouton second" href="/these/">La thèse</a>
+			<a class="p-bouton second" href="/questions">Questions</a>
+			<a class="p-bouton second" href="/journal">Le journal</a>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<h2>Nous joindre</h2>
+		<p>
+			<a href="mailto:contact@navitekrobolabs.com">contact@navitekrobolabs.com</a>. Les cahiers, les films, le code et la thèse sont sur
+			<a href="/">navitekrobolabs.com</a>.
+		</p>
+	</section>
+</Base>
+
+<style is:global>
+	.p-chiffres .pj-ref {
+		display: inline;
+		white-space: nowrap;
+		font-size: inherit;
+		margin: 0;
+		color: inherit;
+	}
+	.pj-imprime {
+		display: none;
+	}
+	.p-etapes b {
+		font-weight: 600;
+	}
+	.p-chapeau strong {
+		font-weight: 600;
+	}
+	.pj-films {
+		margin-top: 1.6rem;
+	}
+	.pj-films img {
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		background: #12151c;
+	}
+	.p-image figcaption a,
+	.p-etapes a,
+	.p-chapeau a {
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
+	}
+	/* L'impression (une ou deux feuilles lettre) : ni menu, ni fond animé, ni pied ; le texte en noir sur blanc ; l'adresse du site et le
+	   contact en tête, puisque les liens ne se cliquent pas sur papier. */
+	@media print {
+		@page {
+			size: letter;
+			margin: 13mm 14mm;
+		}
+		:root {
+			--c-ink: #000 !important;
+			--c-paper: #fff !important;
+			--c-muted: #333 !important;
+			--c-accent: #6b5428 !important;
+			--c-accent-bright: #8a6d3b !important;
+			--c-rule: #bbb !important;
+			--c-card: #fff !important;
+			--c-card-border: #bbb !important;
+		}
+		html,
+		body {
+			background: #fff !important;
+			color: #000 !important;
+		}
+		body {
+			font-size: 10pt;
+			line-height: 1.4;
+		}
+		.site-nav,
+		footer,
+		#constellation,
+		.scroll-progress,
+		.pj-ecran {
+			display: none !important;
+		}
+		main {
+			max-width: none;
+			padding: 0;
+		}
+		.pj-imprime {
+			display: block;
+			font-family: var(--mono);
+			font-size: 8.5pt;
+			margin: 4pt 0 0;
+		}
+		.p-tete {
+			padding-top: 0;
+			margin-bottom: 8pt;
+		}
+		.p-sur {
+			margin-bottom: 4pt;
+		}
+		.p-titre {
+			font-size: 19pt;
+			margin-bottom: 5pt;
+		}
+		.p-chapeau {
+			font-size: 10.5pt;
+			opacity: 1;
+		}
+		.p-section {
+			margin: 9pt 0;
+		}
+		.p-section h2 {
+			font-size: 13pt;
+			margin-bottom: 4pt;
+			break-after: avoid;
+		}
+		.p-etapes {
+			gap: 3pt;
+		}
+		.p-chiffres {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 6pt 10pt;
+			margin: 6pt 0;
+			break-inside: avoid;
+		}
+		.p-chiffres b {
+			font-size: 14pt;
+		}
+		.p-chiffres span {
+			font-size: 8.5pt;
+			color: #333;
+		}
+		.p-note {
+			margin: 6pt 0;
+			font-size: 9pt;
+			color: #333;
+		}
+		.pj-films {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 8pt;
+			margin-top: 6pt;
+			break-inside: avoid;
+		}
+		.pj-films img {
+			max-height: 40mm;
+			border-radius: 4px;
+		}
+		.p-image figcaption {
+			font-size: 8.5pt;
+			margin-top: 2pt;
+		}
+		a {
+			color: #000 !important;
+			text-decoration: none !important;
+		}
+	}
+</style>

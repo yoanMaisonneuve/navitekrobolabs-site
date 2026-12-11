@@ -1,4 +1,9 @@
 ---
+/**
+ * Pourquoi nous construisons : le manifeste de mai 2026. Revu le 11.12.2026 (les recommandations du site, rec. 9) : les chiffres de
+ * marché sans source retirés (« 100M unités par an », « usines pilotes », « dix fois l'énergie »), la chronologie rendue cohérente avec
+ * son cap (2126, plus 2050), ce qui existe dit tel quel (en simulation, rien d'imprimé), le vouvoiement, la signature sans nom.
+ */
 import Base from '../layouts/Base.astro';
 ---
 
@@ -17,8 +22,8 @@ import Base from '../layouts/Base.astro';
 		<h2>Pourquoi Navitek</h2>
 
 		<p class="lede dropcap fade-in">
-			<strong>La robotique est un protocole de paix programmé.</strong> Le monde aura besoin de dix fois l'énergie actuelle,
-			et nous ne construirons pas tous des réacteurs à fission. Mais nous pouvons construire des robots qui automatisent
+			<strong>La robotique est un protocole de paix programmé.</strong> Le monde aura besoin de bien plus d'énergie
+			qu'aujourd'hui, et nous ne construirons pas tous des réacteurs à fission. Mais nous pouvons construire des robots qui automatisent
 			nos besoins fondamentaux — l'alimentation, la construction, la production — et libèrent le temps et l'énergie
 			humaine pour autre chose.
 		</p>
@@ -74,23 +79,18 @@ import Base from '../layouts/Base.astro';
 				<div class="timeline-line"></div>
 				<div class="timeline-step">
 					<span class="dot"></span>
-					<span class="year" data-from="2026" data-to="2026">2026</span>
-					<span class="label">Premier prototype<br />Québec</span>
+					<span class="year">2026</span>
+					<span class="label">Nos robots, en simulation. <br />Rien n'est encore imprimé.</span>
 				</div>
 				<div class="timeline-step">
 					<span class="dot"></span>
-					<span class="year" data-from="2026" data-to="2030">2026</span>
-					<span class="label">Usines pilotes</span>
+					<span class="year">Ensuite</span>
+					<span class="label">Le premier robot imprimé, <br />face à son jumeau simulé.</span>
 				</div>
 				<div class="timeline-step">
 					<span class="dot"></span>
-					<span class="year" data-from="2030" data-to="2050">2030</span>
-					<span class="label">100M unités<br />par an</span>
-				</div>
-				<div class="timeline-step">
-					<span class="dot"></span>
-					<span class="year" data-from="2050" data-to="2126">2050</span>
-					<span class="label">Système<br />solaire</span>
+					<span class="year" data-from="2026" data-to="2126">2126</span>
+					<span class="label">Le système solaire&nbsp;: <br />un cap, pas un plan.</span>
 				</div>
 			</div>
 			<blockquote class="pullquote">
@@ -100,11 +100,12 @@ import Base from '../layouts/Base.astro';
 			</blockquote>
 		</section>
 
-		<p class="signature fade-in">— <strong>Yoan Maisonneuve</strong>, fondateur</p>
+		<p class="signature fade-in">— <strong>Le fondateur</strong> de Navitek</p>
 	</article>
 
 	<div class="next-steps fade-in">
-		<a href="/build" class="button">Imprime ton robot →</a>
+		<a href="/build" class="button">Imprimez votre robot →</a>
+		<a href="/projet/" class="button button-ghost">Le projet en une page</a>
 		<a href="/code" class="button button-ghost">Voir le code</a>
 	</div>
 </Base>
@@ -168,7 +169,7 @@ import Base from '../layouts/Base.astro';
 		}
 		function trigger() {
 			cap.classList.add('cap-active');
-			const years = cap.querySelectorAll('.year');
+			const years = cap.querySelectorAll('.year[data-from]'); // seules les années chiffrées s'animent (11.12)
 			years.forEach((y, i) => {
 				const from = parseInt(y.dataset.from, 10);
 				const to = parseInt(y.dataset.to, 10);
@@ -316,7 +317,7 @@ import Base from '../layouts/Base.astro';
 
 	section.cap .timeline {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: repeat(3, 1fr);
 		gap: 0;
 		position: relative;
 		margin: 2.5rem 0 2rem;
@@ -325,8 +326,8 @@ import Base from '../layouts/Base.astro';
 	section.cap .timeline-line {
 		position: absolute;
 		top: 1.65rem;
-		left: 12.5%;
-		right: 12.5%;
+		left: 16.667%;
+		right: 16.667%;
 		height: 1px;
 		background: var(--c-rule);
 		overflow: hidden;
@@ -429,7 +430,7 @@ import Base from '../layouts/Base.astro';
 			gap: 1.25rem;
 		}
 		section.cap .timeline-line {
-			left: 50%;
+			left: 5px;
 			right: auto;
 			top: 0;
 			bottom: 0;
@@ -449,7 +450,7 @@ import Base from '../layouts/Base.astro';
 			align-items: center;
 			text-align: left;
 			gap: 1rem;
-			padding-left: calc(50% - 5px);
+			padding-left: 0;
 		}
 		section.cap .dot {
 			margin: 0;

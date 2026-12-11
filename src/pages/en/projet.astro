@@ -1,0 +1,251 @@
+---
+/**
+ * The project on one page, in English (11.12.2026): the English version of src/pages/projet.astro (the site recommendations, rec. 9).
+ * Printable; the same figures, read from the same data files at build time (src/data/derniers-records.json, src/data/labo.json); the two
+ * fixed figures carry their notebook (the large robot's task, 83 of 90, R-323; N0.1's standing height, 37.5 cm, R-204). No names.
+ */
+import Base from '../../layouts/Base.astro';
+import records from '../../data/derniers-records.json';
+import labo from '../../data/labo.json';
+import '../../styles/pages.css';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (iso: string) => {
+	const [a, m, j] = iso.slice(0, 10).split('-').map(Number);
+	return `${MONTHS[m - 1]} ${j}, ${a}`;
+};
+const nf = (x: number, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const rec = Object.fromEntries(records.records.map((r) => [r.robot, r]));
+const n01 = rec['N0.1'];
+const n08 = rec['N0.8'];
+const v = labo.verdicts as Record<string, number>;
+const billions = Math.round(labo.pas_simulation / 1e9);
+const read = date(labo.ecrit > records.ecrit ? labo.ecrit : records.ecrit);
+---
+
+<Base
+	title="The project on one page — Navitek Robolabs"
+	description="Navitek Robolabs on one page: the problem, our approach, what is proven (in simulation only, nothing has been printed yet), what we need and how to reach us."
+	current="projet"
+	langue="en"
+>
+	<header class="p-tete">
+		<p class="p-sur">The project on one page · figures read on {read}</p>
+		<h1 class="p-titre">Navitek Robolabs: printable humanoids that learn in simulation, as open research</h1>
+		<p class="p-chapeau">
+			A human and an AI are building, in Quebec, humanoid robots that anyone will be able to print at home. Everything below is
+			<strong>simulated</strong>: none of our robots has been printed yet. We are looking for hands and peers.
+		</p>
+		<p class="pj-imprime">navitekrobolabs.com/en/projet · contact@navitekrobolabs.com</p>
+	</header>
+
+	<section class="p-section">
+		<h2>The problem</h2>
+		<p>
+			Humanoids that can work are expensive (<a href="/en/achat">the ones on the market</a>), and the most advanced keep their brains
+			closed. We start from the other end: the simplest robot one can print, driven by off-the-shelf hobby servos, with all the
+			difficulty moved into learning. And everything is published as it is done: the parts, the code, the research notebooks, the films
+			and the mistakes.
+		</p>
+	</section>
+
+	<section class="p-section">
+		<h2>Our approach</h2>
+		<ol class="p-etapes">
+			<li><b>Simulate first.</b> Every robot has a twin in MuJoCo, with the real masses and torques of its servos; a result obtained on a robot other than the one we will print does not count.</li>
+			<li><b>Learn.</b> By reinforcement learning (PPO), thousands of simulated robots at once, on desktop graphics cards (ours and a borrowed one).</li>
+			<li><b>A public lab notebook.</b> Every trial writes its prediction before it runs and its verdict after; an isolated judge reviews before every publication; every mistake is published with the rule it leaves behind.</li>
+			<li><b>A human and an AI.</b> The founder chooses the questions and decides what is done and published; Claude, a model by Anthropic, writes the code, runs the trials and keeps the notebooks (<a href="/these/#declaration" hreflang="fr">who does what</a>, in French).</li>
+		</ol>
+	</section>
+
+	<section class="p-section">
+		<h2>What is proven, in simulation</h2>
+		<div class="p-chiffres">
+			<div><b>{nf(n01.vitesse)}&nbsp;cm/s</b><span>N0.1 (37.5&nbsp;cm, 17 SG90 servos): its running record, {n01.debout} robots standing out of 30 (<span class="pj-ref">{n01.cahier}</span>). Simulated.</span></div>
+			<div><b>{nf(n08.vitesse)}&nbsp;cm/s</b><span>N0.8, its variant with stronger servos (<span class="pj-ref">{n08.cahier}</span>). Simulated.</span></div>
+			<div><b>83 of 90</b><span>The 80&nbsp;cm robot picks up a cube, carries it 1.86&nbsp;m and sets it on a table (<span class="pj-ref">R-323</span>). Simulated.</span></div>
+			<div><b>{labo.cahiers}</b><span>public research notebooks, from {date(labo.debut)} to {date(labo.fin)}</span></div>
+			<div><b>{nf(labo.hypotheses, 0)}</b><span>predictions written before the trial; {nf(v['réfutée'], 0)} refuted, published too</span></div>
+			<div><b>{labo.erreurs}</b><span>mistakes recorded, each with the rule it leaves</span></div>
+		</div>
+		<p class="p-note">
+			A record is the median speed of the robots still standing after ten seconds, out of 30 starts, on the reference bench;
+			{billions}&nbsp;billion simulation steps in all. Nothing has been printed and no real servo has been measured yet: moving to the
+			real robot comes next.
+		</p>
+		<div class="p-grille pj-films">
+			<figure class="p-image">
+				<a href="/films/grand-robot/R-323-tache-entiere.mp4"><img src="/films/grand-robot/R-323-tache-entiere.jpg" alt="The simulated large robot picks up a cube, carries it and sets it on a table." loading="lazy" /></a>
+				<figcaption>The large robot, the whole task (R-322, R-323). <a href="/films/grand-robot/R-323-tache-entiere.mp4">The film</a>, simulated.</figcaption>
+			</figure>
+			<figure class="p-image">
+				<a href="/these/film/n01-record-65cms.mp4"><img src="/these/film/n01-record-65cms.jpg" alt="N0.1, simulated, running, rendered in the studio." loading="lazy" /></a>
+				<figcaption>N0.1 at 65.1&nbsp;cm/s, all 30 robots standing (R-263). <a href="/these/film/n01-record-65cms.mp4">The film</a>, simulated. <a href="/en/films/">All the films</a>.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<h2>What we need</h2>
+		<ul class="p-etapes">
+			<li><b>Hands and peers</b>: rerun our benches on your machine, review a notebook and tell us about a mistake, make it a student project.</li>
+			<li><b>Compute time</b>, lent on a graphics card.</li>
+			<li><b>Next</b>, hands to print and assemble the first robot, and to measure its servos.</li>
+		</ul>
+		<div class="p-boutons pj-ecran">
+			<a class="p-bouton" href="/participer/" hreflang="fr">Get involved (in French) →</a>
+			<a class="p-bouton second" href="/these/" hreflang="fr">The thesis (in French)</a>
+			<a class="p-bouton second" href="/en/journal">The journal</a>
+		</div>
+	</section>
+
+	<section class="p-section">
+		<h2>Reach us</h2>
+		<p>
+			<a href="mailto:contact@navitekrobolabs.com">contact@navitekrobolabs.com</a>. The notebooks, the films, the code and the thesis are
+			on <a href="/en/">navitekrobolabs.com</a>.
+		</p>
+	</section>
+</Base>
+
+<style is:global>
+	.p-chiffres .pj-ref {
+		display: inline;
+		white-space: nowrap;
+		font-size: inherit;
+		margin: 0;
+		color: inherit;
+	}
+	.pj-imprime {
+		display: none;
+	}
+	.p-etapes b {
+		font-weight: 600;
+	}
+	.p-chapeau strong {
+		font-weight: 600;
+	}
+	.pj-films {
+		margin-top: 1.6rem;
+	}
+	.pj-films img {
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		background: #12151c;
+	}
+	.p-image figcaption a,
+	.p-etapes a,
+	.p-chapeau a {
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
+	}
+	/* Print (one or two letter sheets): no menu, no animated background, no footer; black on white; the site address and the contact at
+	   the top, since links cannot be clicked on paper. */
+	@media print {
+		@page {
+			size: letter;
+			margin: 13mm 14mm;
+		}
+		:root {
+			--c-ink: #000 !important;
+			--c-paper: #fff !important;
+			--c-muted: #333 !important;
+			--c-accent: #6b5428 !important;
+			--c-accent-bright: #8a6d3b !important;
+			--c-rule: #bbb !important;
+			--c-card: #fff !important;
+			--c-card-border: #bbb !important;
+		}
+		html,
+		body {
+			background: #fff !important;
+			color: #000 !important;
+		}
+		body {
+			font-size: 10pt;
+			line-height: 1.4;
+		}
+		.site-nav,
+		footer,
+		#constellation,
+		.scroll-progress,
+		.pj-ecran {
+			display: none !important;
+		}
+		main {
+			max-width: none;
+			padding: 0;
+		}
+		.pj-imprime {
+			display: block;
+			font-family: var(--mono);
+			font-size: 8.5pt;
+			margin: 4pt 0 0;
+		}
+		.p-tete {
+			padding-top: 0;
+			margin-bottom: 8pt;
+		}
+		.p-sur {
+			margin-bottom: 4pt;
+		}
+		.p-titre {
+			font-size: 19pt;
+			margin-bottom: 5pt;
+		}
+		.p-chapeau {
+			font-size: 10.5pt;
+			opacity: 1;
+		}
+		.p-section {
+			margin: 9pt 0;
+		}
+		.p-section h2 {
+			font-size: 13pt;
+			margin-bottom: 4pt;
+			break-after: avoid;
+		}
+		.p-etapes {
+			gap: 3pt;
+		}
+		.p-chiffres {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 6pt 10pt;
+			margin: 6pt 0;
+			break-inside: avoid;
+		}
+		.p-chiffres b {
+			font-size: 14pt;
+		}
+		.p-chiffres span {
+			font-size: 8.5pt;
+			color: #333;
+		}
+		.p-note {
+			margin: 6pt 0;
+			font-size: 9pt;
+			color: #333;
+		}
+		.pj-films {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 8pt;
+			margin-top: 6pt;
+			break-inside: avoid;
+		}
+		.pj-films img {
+			max-height: 40mm;
+			border-radius: 4px;
+		}
+		.p-image figcaption {
+			font-size: 8.5pt;
+			margin-top: 2pt;
+		}
+		a {
+			color: #000 !important;
+			text-decoration: none !important;
+		}
+	}
+</style>

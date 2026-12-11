@@ -1,7 +1,9 @@
 ---
 /**
  * Why we build, in English (29.11.2026): the English version of src/pages/pourquoi.astro, the manifesto of May 8, 2026. Same globe, same
- * timeline, same scripts; only the words change.
+ * timeline, same scripts; only the words change. Revised 11.12.2026 like the French page: the unsourced market figures removed, the
+ * timeline made consistent with its heading (2126), what exists said as it is (simulation only, nothing printed), the signature without
+ * a name.
  */
 import Base from '../../layouts/Base.astro';
 ---
@@ -22,7 +24,7 @@ import Base from '../../layouts/Base.astro';
 		<h2>Why Navitek</h2>
 
 		<p class="lede dropcap fade-in">
-			<strong>Robotics is a programmed peace protocol.</strong> The world will need ten times the energy it uses today, and we will
+			<strong>Robotics is a programmed peace protocol.</strong> The world will need far more energy than it uses today, and we will
 			not all be building fission reactors. But we can build robots that automate our fundamental needs — food, construction,
 			production — and free human time and energy for something else.
 		</p>
@@ -77,23 +79,18 @@ import Base from '../../layouts/Base.astro';
 				<div class="timeline-line"></div>
 				<div class="timeline-step">
 					<span class="dot"></span>
-					<span class="year" data-from="2026" data-to="2026">2026</span>
-					<span class="label">First prototype<br />Quebec</span>
+					<span class="year">2026</span>
+					<span class="label">Our robots, in simulation. <br />Nothing printed yet.</span>
 				</div>
 				<div class="timeline-step">
 					<span class="dot"></span>
-					<span class="year" data-from="2026" data-to="2030">2026</span>
-					<span class="label">Pilot plants</span>
+					<span class="year">Next</span>
+					<span class="label">The first printed robot, <br />against its simulated twin.</span>
 				</div>
 				<div class="timeline-step">
 					<span class="dot"></span>
-					<span class="year" data-from="2030" data-to="2050">2030</span>
-					<span class="label">100M units<br />per year</span>
-				</div>
-				<div class="timeline-step">
-					<span class="dot"></span>
-					<span class="year" data-from="2050" data-to="2126">2050</span>
-					<span class="label">Solar<br />system</span>
+					<span class="year" data-from="2026" data-to="2126">2126</span>
+					<span class="label">The solar system: <br />a heading, not a plan.</span>
 				</div>
 			</div>
 			<blockquote class="pullquote">
@@ -103,11 +100,12 @@ import Base from '../../layouts/Base.astro';
 			</blockquote>
 		</section>
 
-		<p class="signature fade-in">— <strong>Yoan Maisonneuve</strong>, founder</p>
+		<p class="signature fade-in">— <strong>The founder</strong> of Navitek</p>
 	</article>
 
 	<div class="next-steps fade-in">
 		<a href="/en/build" class="button">Print your robot →</a>
+		<a href="/en/projet/" class="button button-ghost">The project on one page</a>
 		<a href="/en/code" class="button button-ghost">See the code</a>
 	</div>
 </Base>
@@ -171,7 +169,7 @@ import Base from '../../layouts/Base.astro';
 		}
 		function trigger() {
 			cap.classList.add('cap-active');
-			const years = cap.querySelectorAll('.year');
+			const years = cap.querySelectorAll('.year[data-from]'); // seules les années chiffrées s'animent (11.12)
 			years.forEach((y, i) => {
 				const from = parseInt(y.dataset.from, 10);
 				const to = parseInt(y.dataset.to, 10);
@@ -319,7 +317,7 @@ import Base from '../../layouts/Base.astro';
 
 	section.cap .timeline {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: repeat(3, 1fr);
 		gap: 0;
 		position: relative;
 		margin: 2.5rem 0 2rem;
@@ -328,8 +326,8 @@ import Base from '../../layouts/Base.astro';
 	section.cap .timeline-line {
 		position: absolute;
 		top: 1.65rem;
-		left: 12.5%;
-		right: 12.5%;
+		left: 16.667%;
+		right: 16.667%;
 		height: 1px;
 		background: var(--c-rule);
 		overflow: hidden;
@@ -432,7 +430,7 @@ import Base from '../../layouts/Base.astro';
 			gap: 1.25rem;
 		}
 		section.cap .timeline-line {
-			left: 50%;
+			left: 5px;
 			right: auto;
 			top: 0;
 			bottom: 0;
@@ -452,7 +450,7 @@ import Base from '../../layouts/Base.astro';
 			align-items: center;
 			text-align: left;
 			gap: 1rem;
-			padding-left: calc(50% - 5px);
+			padding-left: 0;
 		}
 		section.cap .dot {
 			margin: 0;

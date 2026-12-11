@@ -1,6 +1,6 @@
 ---
 /**
- * La page /questions (Yoan, 4.12.2026 06:23 : « on va faire de cette page Questions une thèse de recherche sur l'intelligence du
+ * La page /questions (le fondateur, 4.12.2026 06:23 : « on va faire de cette page Questions une thèse de recherche sur l'intelligence du
  * progrès »). Écrite par navitek-recherche/construire_questions.py (dépôt dyad), jamais à la main : le texte est
  * fondation/meditation/INTELLIGENCE-DU-PROGRES.md, ses équations en MathML ; la voix, public/questions-lecture.mp3.
  */
@@ -15,14 +15,14 @@ import '../styles/pages.css';
 	current="questions"
 >
 	<header class="p-tete">
-		<p class="p-sur">Questions · thèse de recherche · 4 décembre 2026</p>
+		<p class="p-sur">Questions · thèse de recherche · 4 décembre 2026, revue le 11 décembre</p>
 		<h1 class="p-titre">L&#x27;intelligence du progrès : mesurer la vitesse d&#x27;apprentissage plutôt que l&#x27;état, et chercher d&#x27;abord le problème qui ralentit le plus</h1>
 	</header>
 
 	<div class="lh" role="region" aria-label="Lecture à voix haute">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Lecture à voix haute</span></button>
 		<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option></select>
-		<span id="lh-temps">environ 58 min</span>
+		<span id="lh-temps" aria-live="off">environ 59 min</span>
 		<audio id="lh-audio" src="/questions-lecture.mp3" preload="none"></audio>
 	</div>
 
@@ -46,7 +46,12 @@ import '../styles/pages.css';
 	.q-these .q-eq { overflow-x: auto; margin: 1em 0; padding: 0.4em 0; }
 	.q-these math { font-size: 1.08em; }
 	.q-these math[display="block"] { margin: 0 auto; }
-	.q-these .q-tab { overflow-x: auto; margin: 1em 0; }
+	.q-these .q-tab { overflow-x: auto; margin: 1em 0; -webkit-overflow-scrolling: touch;
+		background: linear-gradient(to right, var(--c-paper) 30%, transparent), linear-gradient(to right, transparent, var(--c-paper) 70%) 100% 0,
+			radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.18), transparent), radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.18), transparent) 100% 0;
+		background-repeat: no-repeat; background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+		background-attachment: local, local, scroll, scroll; }
+	.q-these .q-tab:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
 	.q-these table { border-collapse: collapse; font-size: 0.92em; min-width: 100%; }
 	.q-these th, .q-these td { padding: 6px 10px; border-bottom: 1px solid rgba(127, 127, 127, 0.3); text-align: left; vertical-align: top; }
 	.q-these code { font-size: 0.9em; }
