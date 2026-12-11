@@ -22,9 +22,11 @@ interface Props {
 	essais?: Essai[];
 	chronologie?: Record_[]; // le mode « Regardez-le apprendre » : un curseur sur les records, du premier au dernier
 	affiche?: string;
+	alt?: string; // 11.12.2026 : le texte de l'affiche et de la scène quand le premier essai n'est pas N0.1 (l'accueil : N0.8 d'abord)
+	aria?: string;
 	langue?: 'fr' | 'en';
 }
-const { essais = [], chronologie, affiche = '/n01/affiche-record.jpg', langue = 'fr' } = Astro.props;
+const { essais = [], chronologie, affiche = '/n01/affiche-record.jpg', langue = 'fr', alt, aria } = Astro.props;
 const L = {
 	fr: { note: 'Simulation MuJoCo, rejouée en direct', astuce: ' · glisser pour tourner autour', choisir: "Choisir l'essai", temps: "Le temps de l'essai",
 		vitesse: 'Vitesse de lecture', tourner: 'Tourner', recs: 'Les records, du premier au dernier', prec: 'Le record précédent', suiv: 'Le record suivant',
@@ -55,12 +57,12 @@ const chrono = chronologie?.map((r) => {
 		<img
 			class="r3d-affiche"
 			src={affiche}
-			alt={L.alt}
+			alt={alt ?? L.alt}
 			width="1280"
 			height="720"
 			decoding="async"
 		/>
-		<canvas class="r3d-canvas" aria-label={L.aria}></canvas>
+		<canvas class="r3d-canvas" aria-label={aria ?? L.aria}></canvas>
 		<p class="r3d-note">
 			{L.note}<span class="r3d-astuce">{L.astuce}</span>
 		</p>

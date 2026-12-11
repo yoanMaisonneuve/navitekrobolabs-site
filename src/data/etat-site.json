@@ -1,38 +1,12 @@
 {
- "ecrit": "2026-12-11 06:45",
+ "ecrit": "2026-12-11 08:58",
  "regle": "écrit par navitek-sim/exporter_etat_site.py à chaque publication : la file locale de la tour, les cahiers de Navitek de recherche/journal (sans les paris sportifs, Syllabes, Defender ni les limites de session), les cahiers en ligne sur ymiaconseil.com (la branche poussée) ; jamais à la main",
  "en_cours": [
   {
-   "cahier": "R-334",
-   "en_cours": 1,
-   "en_attente": 0,
-   "millions": 320,
-   "robots": [
-    "N0.8a"
-   ],
-   "nom_public": "le cahier écrit « N0.8 » ; ses courses n'ont pas la cheville inversée : N0.8a sur le site (E145)",
-   "titre": "E03, la récupération de poussée (N0.8a et N0.1, SIMULÉ)",
-   "date": "2026-12-10",
-   "en_ligne": false,
-   "n_attente": 3,
-   "predictions": [
-    {
-     "code": "H1926",
-     "enonce": "Après 320 M, le témoin de N0.8a à 0,01 m/s reste sous 6/8 à au moins une graine du banc pour au moins 2 des 3 courses : les poussées n'apprennent pas à se tenir sur place, et la commande basse reste rare.",
-     "credence": 0.6
-    },
-    {
-     "code": "H1927",
-     "enonce": "Au moins 2 des 3 courses atteignent un score E03 (à 0,01 m/s) d'au moins 0,10 N·s/kg.",
-     "credence": 0.3
-    }
-   ]
-  },
-  {
    "cahier": "R-336",
-   "en_cours": 0,
-   "en_attente": 9,
-   "millions": 600,
+   "en_cours": 1,
+   "en_attente": 7,
+   "millions": 650,
    "robots": [],
    "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench stand (800) et run (700), en combien de millions de pas et de minutes ?",
    "date": "2026-12-11",
@@ -50,12 +24,83 @@
      "credence": 0.6
     }
    ]
+  },
+  {
+   "cahier": "R-334",
+   "en_cours": 0,
+   "en_attente": 2,
+   "millions": 2,
+   "robots": [],
+   "titre": "E03, la récupération de poussée (N0.8 et N0.1, SIMULÉ)",
+   "date": "2026-12-10",
+   "en_ligne": false,
+   "n_attente": 3,
+   "predictions": [
+    {
+     "code": "H1926",
+     "enonce": "Après 320 M, le témoin de N0.8 à 0,01 m/s reste sous 6/8 à au moins une graine du banc pour au moins 2 des 3 courses : les poussées n'apprennent pas à se tenir sur place, et la commande basse reste rare.",
+     "credence": 0.6
+    },
+    {
+     "code": "H1927",
+     "enonce": "Au moins 2 des 3 courses atteignent un score E03 (à 0,01 m/s) d'au moins 0,10 N·s/kg.",
+     "credence": 0.3
+    }
+   ]
+  },
+  {
+   "cahier": "R-332",
+   "en_cours": 0,
+   "en_attente": 2,
+   "millions": 220,
+   "robots": [],
+   "titre": "Le plafond de mémoire de la carte (N0.1, MuJoCo Warp)",
+   "date": "2026-12-10",
+   "en_ligne": false,
+   "n_attente": 3,
+   "predictions": [
+    {
+     "code": "H1937",
+     "enonce": "À la minute où le témoin de la même graine a fini, 16 384 en 16 morceaux le dépasse (durée moyenne plus longue) aux deux graines.",
+     "credence": 0.55
+    },
+    {
+     "code": "H1938",
+     "enonce": "Au pas 60 M, il reste derrière le témoin de la même graine aux deux graines (le § 7 se reproduit).",
+     "credence": 0.8
+    }
+   ]
+  },
+  {
+   "cahier": "R-330",
+   "en_cours": 0,
+   "en_attente": 3,
+   "millions": 120,
+   "robots": [],
+   "titre": "Deux astuces de Seo et al. (la symétrie gauche-droite, le curriculum des pénalités) font-elles tenir N0.1 plus tôt et courir plus vite ?",
+   "date": "2026-12-10",
+   "en_ligne": false,
+   "n_attente": 3,
+   "predictions": [
+    {
+     "code": "H1940",
+     "enonce": "P atteint 7 s de durée moyenne (M7) dans ses 40 M à au moins 2 graines sur 3.",
+     "credence": 0.55
+    },
+    {
+     "code": "H1941",
+     "enonce": "La médiane de M7 de P est au plus celle de T (30,47 M) : la perte miroir seule ne ralentit pas l'apprentissage.",
+     "credence": 0.4
+    }
+   ]
   }
  ],
  "cette_nuit": {
-  "depuis": "2026-12-10 06:45",
-  "courses": 70,
-  "millions": 3640,
+  "depuis": "2026-12-10 08:58",
+  "courses": 72,
+  "apprentissages": 62,
+  "bancs": 10,
+  "millions": 3980,
   "cahiers": [
    "R-321",
    "R-324",
@@ -64,7 +109,8 @@
    "R-330",
    "R-332",
    "R-333",
-   "R-334"
+   "R-334",
+   "R-336"
   ]
  },
  "dernier_cahier": "R-336",

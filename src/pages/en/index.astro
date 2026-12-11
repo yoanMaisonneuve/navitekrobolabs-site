@@ -1,8 +1,9 @@
 ---
 /**
- * The English home page (25.11.2026). Same live data as the French one (src/data/labo.json, never written by hand), same 3D replays;
- * the thesis and the lab notebooks are in French, and this page says so. Since 29.11.2026 every page of the site has its English
- * version under /en/ (src/lib/langue.ts finds them), and this page links to them.
+ * The English home page (25.11.2026; redone on 11.12.2026 like the French one, see src/pages/index.astro for the why and the sources):
+ * a first screen of three sentences and a button to Get involved; "Where we stand" in three lines, one number from the data and one film
+ * each; the default 3D replay is the robot named first (N0.8); internal codes moved down, with a glossary at the bottom; the record curve
+ * of all our robots; "Right now" read from src/data/etat-site.json. The lab notebooks are in French, and this page says so.
  */
 import Base from '../../layouts/Base.astro';
 import Replay3D from '../../components/Replay3D.astro';
@@ -10,6 +11,9 @@ import CourbeRecords from '../../components/CourbeRecords.astro';
 import TempsApprendre from '../../components/TempsApprendre.astro';
 import labo from '../../data/labo.json';
 import derniers from '../../data/derniers-records.json';
+import etat from '../../data/etat-site.json';
+import catalogues from '../../data/catalogues.json';
+import mains from '../../data/mains.json';
 import chronologie from '../../../public/n01/chronologie.json';
 import '../../styles/pages.css';
 
@@ -19,74 +23,135 @@ const nf = (x: number, d = 0) => {
 };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const day = (iso: string) => {
-	const [, m, j] = iso.split('-').map(Number);
+	const [, m, j] = iso.slice(0, 10).split('-').map(Number);
 	return `${MONTHS[m - 1]} ${j}`;
 };
-const r = labo.record;
 const o = labo.objectif;
 const v = labo.verdicts as { [k: string]: number };
-// One record per version of the robot (Yoan, Dec 2, 2026 3:35 pm: keep one record per version, N0.8a's latest, N0.8's and N0.1's), read from
-// src/data/derniers-records.json (written by navitek-sim/exporter_derniers_records.py): N0.8a, N0.8, N0.1, in that order.
-const runs = derniers.records.map((d, k) => ({
-	nom: d.essai,
-	titre: `${d.robot} record · ${day(d.date)}`,
-	detail:
-		k === 0
-			? `${nf(d.vitesse, 2)} cm/s · ${d.debout} of 30 robots standing · ${nf(d.kmh_humain, 1)} km/h at human scale`
-			: `${nf(d.vitesse, 2)} cm/s · ${d.debout} of 30 robots standing`,
-}));
-const withN08a = derniers.records.some((d) => d.robot === 'N0.8a');
-const first = chronologie[0];
-const last = chronologie[chronologie.length - 1];
+
+// One record per version of the robot (derniers-records.json). The default replay is the robot named first in "Where we stand": N0.8,
+// the current record; then N0.1; N0.8a, the earlier version, last, its former record dated.
+const rec = (r: string) => derniers.records.find((d) => d.robot === r);
+const n08 = rec('N0.8');
+const n01 = rec('N0.1');
+const n08a = rec('N0.8a');
+const runs = [n08, n01, n08a]
+	.filter((d): d is NonNullable<typeof d> => Boolean(d))
+	.map((d) => ({
+		nom: d.essai,
+		titre: d.robot === 'N0.8a' ? `N0.8a · its former record · ${day(d.date)}` : `${d.robot} · bench record · ${day(d.date)}`,
+		detail: `${nf(d.vitesse, 2)} cm/s · ${d.debout} of 30 robots standing · ${nf(d.kmh_humain, 1)} km/h at human scale`,
+	}));
+const first = n08 ?? n01;
+const exArm = catalogues.bras.familles.flatMap((f) => f.exercices);
+const learned = exArm.filter((e) => e.etat && e.etat.statut === 'appris');
+const sort = exArm.find((e) => e.n === 11);
+const handNums = mains.marche.chiffres;
+const g80 = etat.g80_tache;
+const night = etat.cette_nuit;
+const [, hour] = etat.ecrit.split(' ');
+const c0 = chronologie[0];
+const cN = chronologie[chronologie.length - 1];
 ---
 
 <Base
-	title="Navitek Robolabs — a robot you can print is learning to walk"
-	description="N0.1, a 37 cm humanoid with seventeen SG90 hobby servos, is learning to walk in simulation on a single graphics card. A human and an AI, research in the open: every prediction written before the run, every verdict published."
+	title="Navitek Robolabs — robots you can print are learning to walk, carry and grasp"
+	description="Navitek Robolabs, open research run by a human and an AI: humanoid robots that anyone will be able to print are learning in simulation to walk, carry and grasp. Nothing has been printed yet. We are looking for hands and peers."
 	current="en"
 	langue="en"
 	autre="/"
 	pageClass="accueil"
 >
 	<header class="p-tete">
-		<p class="p-sur">Navitek Robolabs · Quebec · open research</p>
-		<h1 class="p-titre en-titre">A robot you can <em>print</em> is learning to walk.</h1>
+		<p class="p-sur">Navitek Robolabs · Greater Montreal, Quebec · open research</p>
+		<h1 class="p-titre en-titre">Robots you can <em>print</em> are learning to walk, carry and grasp.</h1>
 		<p class="p-chapeau">
-			N0.1 is 37&nbsp;cm tall and moves with seventeen hobby servos that cost a few dollars each. It learns in simulation, on a single
-			graphics card. A human and an AI write down every prediction before each run and publish every verdict, the failures too.
+			Navitek is open research, run by a human and an AI: we teach humanoid robots that anyone will be able to print to walk, carry and
+			grasp, and we publish everything, the failures too. Everything you see here is simulated: none of our robots has been printed yet.
+			We are looking for hands and peers: students, volunteers, people who can lend a graphics card, researchers who review our work.
+		</p>
+		<p class="en-actions">
+			<a class="button" href="/en/participer/">Get involved</a>
+			<a class="button button-ghost" href="#where-we-stand">Where we stand</a>
 		</p>
 	</header>
 
-	<Replay3D essais={runs} langue="en" />
+	<section class="p-section en-etat" id="where-we-stand" aria-labelledby="where-title">
+		<p class="p-code">Where we stand · all simulated</p>
+		<h2 id="where-title">Three projects, one number each</h2>
+		<ol class="en-lignes">
+			{
+				first && (
+					<li>
+						<p class="en-quoi">Walking · N0.8 and N0.1, 37.5&nbsp;cm</p>
+						<p class="en-chiffre">
+							<b>{nf(first.vitesse, 2)}<small> cm/s</small></b>
+							<span>
+								{first.robot}'s bench record, {first.debout} of 30 robots standing, {day(first.date)}{n01 && first !== n01 && <>; N0.1, with its original servos: {nf(n01.vitesse, 2)}&nbsp;cm/s, bench record of {day(n01.date)}</>}
+							</span>
+						</p>
+						<a class="en-film" href="#replay">The run, replayed in 3D</a>
+					</li>
+				)
+			}
+			<li>
+				<p class="en-quoi">The large robot · G80, 80&nbsp;cm</p>
+				<p class="en-chiffre">
+					<b>{g80.reussis}<small> of {g80.essais}</small></b>
+					<span>
+						trials of the whole task succeed: pick a cube up from the floor, carry it 1.86&nbsp;m, set it on a table ({day(g80.date)}); the
+						{g80.chutes} failures are falls while walking
+					</span>
+				</p>
+				<a class="en-film" href="/en/films/#grand">The film</a>
+			</li>
+			<li>
+				<p class="en-quoi">The arm and the hands</p>
+				<p class="en-chiffre">
+					<b>{learned.length}<small> of {catalogues.bras.n}</small></b>
+					<span>
+						arm exercises learned on the bench{sort && sort.etat && <>, the latest: sorting cubes by colour, 30 out of 30</>}; the LEAP hand
+						walks on its fingers, {handNums[1].a_en} in 10&nbsp;s, {handNums[0].a_en} trials upright
+					</span>
+				</p>
+				<span class="en-films">
+					<a class="en-film" href="/en/bras/#exercice-11">The arm's film</a>
+					<a class="en-film" href="/en/mains/#marche">The hand's film</a>
+				</span>
+			</li>
+		</ol>
+	</section>
+
+	<div id="replay" class="en-rejeu">
+		<Replay3D essais={runs} langue="en" alt="One of our simulated robots, mid-stride on the studio floor." aria="Our robots in 3D, replayed from the simulation" />
+	</div>
 	<p class="en-sous-scene">
 		Every step is the robot's own, from the simulation (MuJoCo, with its servos' real torques): the median robot of thirty starts,
-		replayed as is.{' '}
-		{withN08a && 'N0.8a is N0.1 with hips 4.4 cm apart, a knee elastic and stronger servos (MG92B) at hips and knees. The true N0.8 also has N0.5’s inverted ankle and shin and N0.4’s higher shoulder; it trains from N0.6’s lineage; restarted from a symmetric mother, it runs upright, and faster than N0.8a (R-292). '}
-		Nothing has been printed yet.
+		replayed as is. N0.8 is N0.1 with wider hips, a knee elastic, stronger servos at hips and knees, a higher shoulder, and an inverted
+		ankle and shin; N0.8a, its earlier version, has neither the higher shoulder nor the inverted ankle. Nothing has been printed yet.
 	</p>
 
-	<section class="p-chiffres" aria-label="The numbers">
-		<div><b>{nf(r.vitesse, 1)} cm/s</b><span>N0.1's speed record, {r.debout} robots standing out of 30 ({day(r.date)})</span></div>
-		<div><b>{nf(o.vitesse)} cm/s</b><span>the goal, raised on Dec. 1: about 2.4 times its height per second</span></div>
+	<section class="p-chiffres" aria-label="The journal in numbers">
 		<div><b>{labo.cahiers}</b><span>lab notebooks since {day(labo.debut)}</span></div>
 		<div><b>{nf(labo.hypotheses)}</b><span>predictions written before the run, {nf(v['réfutée'] ?? 0)} of them refuted and published</span></div>
-		<div><b>{nf(labo.pas_simulation / 1e9, 1)} G</b><span>simulation steps, {nf(labo.apprentissages)} training runs</span></div>
+		<div><b>{nf(labo.pas_simulation / 1e9, 1)} G</b><span>simulation steps, in {nf(labo.apprentissages)} training runs</span></div>
 		<div><b>{labo.erreurs}</b><span>logged mistakes, each with its rule</span></div>
 	</section>
 
 	<section class="p-section">
 		<p class="p-code">The race</p>
-		<h2>{r.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, and beyond` : `Toward ${nf(o.vitesse)} cm/s`}</h2>
+		<h2>{first && first.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, and beyond` : `Toward ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
-			The goal: 90&nbsp;cm/s, about 2.4 times its height per second (set on November 19 at 60&nbsp;cm/s; passed on the 29th and raised to
-			75; approached on November 30 by N0.8a, at 70.9&nbsp;cm/s; raised to 90 on December 1). Each point is an N0.1 record, measured on the
-			same bench (thirty robots, ten seconds, the speed held by those still standing). Scaled to its size with the Froude number, N0.1's
-			{nf(r.vitesse, 1)}&nbsp;cm/s record equals {nf(r.kmh_humain, 1)}&nbsp;km/h for a human with the same proportions; the goal,
-			{nf(o.kmh_humain, 1)}&nbsp;km/h: a walk, not yet a run.
+			The goal: {nf(o.vitesse)}&nbsp;cm/s, about 2.4 times the robot's height per second (set on November 19 at 60&nbsp;cm/s; passed on the
+			29th and raised to 75; approached on November 30 by N0.8a, at 70.9&nbsp;cm/s; raised to 90 on December 1). Each point is a record,
+			all robots together, measured on the same bench: thirty robots, ten seconds, the speed held by those still standing, at least 20 of
+			30. Scaled to size with the Froude number,
+			{first && <>{first.robot}'s {nf(first.vitesse, 2)}&nbsp;cm/s record equals {nf(first.kmh_humain, 1)}&nbsp;km/h for a human with the same proportions; </>}
+			the goal, {nf(o.kmh_humain, 1)}&nbsp;km/h: a brisk walk, not yet a run.
 		</p>
 		<p>
-			<strong>November 28, the plateau broken:</strong> after seven days between 28 and 34&nbsp;cm/s, 57.9&nbsp;cm/s in a single day,
-			with the same servos. Four research ideas, each tested against a control: paying for progress instead of for staying up, asking
+			<strong>November 28, the plateau broken:</strong> after seven days between 28 and 34&nbsp;cm/s, N0.1 reached 57.9&nbsp;cm/s in a single
+			day, with the same servos. Four research ideas, each tested against a control: paying for progress instead of for staying up, asking
 			for more speed, a human run to imitate at four steps per second, and longer training. <a href="/en/recherche/le-palier/">The full
 			story</a>.
 		</p>
@@ -112,9 +177,13 @@ const last = chronologie[chronologie.length - 1];
 			the plateau (7 to 8.8&nbsp;s at the end of the runs from scratch): a lower threshold would count far fewer steps from scratch.
 		</p>
 		<p>
-			The lineage also raises the ceiling: taken up six times, the N0.1 record lineage goes from 56.3 to 65.1&nbsp;cm/s, while six new
-			lineages born from scratch stop around 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260" hreflang="fr">R-260</a>); and N0.8, a different body (wider hips, an
-			elastic at the knee, stronger servos) taken up from it, reaches 69.3 (<a href="https://ymiaconseil.com/navitek/recherche/#R-268" hreflang="fr">R-268</a>).
+			The lineage also raises the ceiling: taken up six times, N0.1's running lineage goes from 56.3 to 65.1&nbsp;cm/s, while six new
+			lineages born from scratch stop around 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260" hreflang="fr">R-260</a>); N0.1's
+			record, {n01 ? nf(n01.vitesse, 2) : '65.35'}&nbsp;cm/s, is another take-up of that lineage, on a new seed
+			(<a href="https://ymiaconseil.com/navitek/recherche/#R-267" hreflang="fr">R-267</a>). N0.8a, a different body (wider hips, an elastic at
+			the knee, stronger servos) taken up from it, reaches 69.3 at its first take-up, on November 30
+			(<a href="https://ymiaconseil.com/navitek/recherche/#R-268" hreflang="fr">R-268</a>); its record, {n08a ? nf(n08a.vitesse, 2) : '71.25'}&nbsp;cm/s,
+			came three take-ups later.
 		</p>
 		<div class="en-tps-limites">
 			<p><b>What these charts do not say</b></p>
@@ -128,11 +197,11 @@ const last = chronologie[chronologie.length - 1];
 					480&nbsp;M. It pays off when one mother serves several daughters, not for a single one.
 				</li>
 				<li>
-					<b>No robot has been taken up from another size.</b> All of this holds between our 37&nbsp;cm robots. Taking up N0.8 for
+					<b>No robot has been taken up from another size.</b> All of this holds between our 37.5&nbsp;cm robots. Taking up N0.8 for
 					the 80&nbsp;cm robot (G80) has never been tried: we do not know whether it works for any robot.
 				</li>
 				<li>
-					<b>Between two bodies, taking up can fail.</b> It worked when the body changed little (wider hips, a higher shoulder, N0.8);
+					<b>Between two bodies, taking up can fail.</b> It worked when the body changed little (wider hips, a higher shoulder, N0.8a);
 					taken up from N0.1's record, N0.5 (the inverted ankle) diverges and never stands, and N0.6 no longer runs at the record's
 					speeds (<a href="https://ymiaconseil.com/navitek/recherche/#R-264" hreflang="fr">R-264</a>).
 				</li>
@@ -150,11 +219,10 @@ const last = chronologie[chronologie.length - 1];
 
 	<section class="p-section en-avant-scene">
 		<p class="p-code">Watch it learn</p>
-		<h2>The {chronologie.length} records, replayed in order</h2>
+		<h2>N0.1's {chronologie.length} records, replayed in order</h2>
 		<p>
-			From {day(first.date)}, {nf(first.vitesse, 1)}&nbsp;cm/s, to {day(last.date)}, {nf(last.vitesse, 1)}&nbsp;cm/s: every record on the
-			curve, on the same bench, the median robot of its run. Drag the slider or let it play through: the stride lengthens, the body
-			leans, the run comes.
+			From {day(c0.date)}, {nf(c0.vitesse, 1)}&nbsp;cm/s, to {day(cN.date)}, {nf(cN.vitesse, 1)}&nbsp;cm/s: every record of N0.1, on the
+			same bench, the median robot of its run. Drag the slider or let it play through: the stride lengthens, the body leans, the run comes.
 		</p>
 	</section>
 	<Replay3D chronologie={chronologie} langue="en" />
@@ -163,7 +231,7 @@ const last = chronologie[chronologie.length - 1];
 		<p class="p-code">The method</p>
 		<h2>Research done in the open</h2>
 		<ol class="p-etapes">
-			<li><b>Predict first.</b> Each run starts with its hypotheses, each with a credence, written before training starts.</li>
+			<li><b>Predict first.</b> Each run starts with its hypotheses, each with a credence (our probability), written before training starts.</li>
 			<li>
 				<b>Judge after.</b> The verdict fits in one sentence, with its measurements: confirmed, partly, refuted. {nf(v['réfutée'] ?? 0)} of
 				our {nf(labo.hypotheses)} predictions were refuted; they stay published.
@@ -173,39 +241,151 @@ const last = chronologie[chronologie.length - 1];
 	</section>
 
 	<section class="p-section">
-		<p class="p-code">In French, for now</p>
-		<h2>A Quebec lab</h2>
+		<p class="p-code">Right now · {day(etat.ecrit)}, {hour}</p>
+		<h2>On our graphics cards</h2>
 		<p>
-			The thesis and the {labo.cahiers} lab notebooks are written in French; your browser can translate them. The rest of this site
-			is in English, and the numbers, the films and the 3D replays need no translation.
+			Our robots learn on a desktop graphics card, an RTX 3060 Ti, helped by a card on loan. In the 24 hours before this update,
+			{night.apprentissages} training runs finished there ({nf(night.millions)} million steps){night.bancs > 0 && `, and ${night.bancs} bench runs`}.
+			{etat.en_cours.length > 0 && <> In the queue: {etat.en_cours.length} studies, notebooks {etat.en_cours.map((c) => c.cahier).join(', ')} (in French, each with its predictions written before the runs).</>}
+		</p>
+	</section>
+
+	<section class="p-section">
+		<p class="p-code">In French, for now</p>
+		<h2>A lab in Quebec</h2>
+		<p>
+			The thesis and the {labo.cahiers} lab notebooks are written in French; your browser can translate them. Most of this site is in
+			English, and the numbers, the films and the 3D replays need no translation.
 		</p>
 	</section>
 
 	<section class="p-section p-large">
 		<div class="p-grille">
-			<a class="p-carte" href="/these/" hreflang="fr">
-				<span class="p-code">The thesis · in French</span>
-				<b>Teaching a printed humanoid to walk</b>
-				<span>The method, the results, the films and the mistakes: the whole work, kept up to date.</span>
+			<a class="p-carte en-carte-forte" href="/en/participer/">
+				<span class="p-code">Get involved</span>
+				<b>Four ways to work with us</b>
+				<span>Try a benchmark at home, review a notebook, a student project, lend compute.</span>
 			</a>
 			<a class="p-carte" href="/en/films/">
 				<span class="p-code">The films</span>
-				<b>N0.1's best runs, in the studio</b>
-				<span>The record, the lean, the straight-legged walk, and one failure.</span>
+				<b>Our robots in motion</b>
+				<span>The large robot picking up and setting down a cube, the runs, the arm, the hand.</span>
 			</a>
-			<a class="p-carte" href="/en/build/">
-				<span class="p-code">Print it</span>
-				<b>Parts, plates, CAD, shopping list</b>
-				<span>Open licences (CC BY 4.0, MIT). Not printed by us yet: here is what is left to do.</span>
+			<a class="p-carte" href="/these/" hreflang="fr">
+				<span class="p-code">The thesis · in French</span>
+				<b>Teaching a printed humanoid to walk</b>
+				<span>The method, the results, the films and the mistakes.</span>
 			</a>
 		</div>
 	</section>
+
+	<details class="en-lexique" id="glossary">
+		<summary>The glossary of our pages: R-, H-, E-, a run, a seed, a mother, a take-up, the bench</summary>
+		<dl>
+			<dt>R-326</dt>
+			<dd>A lab notebook: a question, our predictions written before the run, the verdict after.</dd>
+			<dt>H1836</dt>
+			<dd>A prediction (a hypothesis) of a notebook, with its credence, our probability written before the run.</dd>
+			<dt>E145</dt>
+			<dd>A mistake logged in our register, with the rule we draw from it.</dd>
+			<dt>A run (R304-Q-150332)</dt>
+			<dd>A training run: its notebook, its letter in the notebook, its seed.</dd>
+			<dt>A seed</dt>
+			<dd>The number that fixes the randomness of a training run: two seeds, two runs of the same settings.</dd>
+			<dt>A mother, a take-up</dt>
+			<dd>A take-up keeps training the network of a robot already trained, its mother, instead of starting from scratch. A lineage chains take-ups.</dd>
+			<dt>The bench</dt>
+			<dd>Our common test: thirty robots, ten seconds at each requested speed; the number is the speed held, as a median, by those still standing, where at least 20 of 30 stay up.</dd>
+			<dt>Simulated</dt>
+			<dd>Every result on this site comes from simulation (MuJoCo); none of our robots has been printed yet.</dd>
+		</dl>
+	</details>
 </Base>
 
 <style>
 	.en-titre em {
 		font-style: italic;
 		color: #d9622b;
+	}
+	.en-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
+		margin: 1.4rem 0 0;
+	}
+	.en-actions a.button {
+		min-height: 44px;
+		padding: 0.6em 1.3em;
+		font-size: 0.98rem;
+		color: var(--c-paper);
+		text-decoration: none;
+	}
+	.en-actions a.button.button-ghost {
+		color: var(--c-accent);
+	}
+	.en-actions a.button.button-ghost:hover {
+		color: var(--c-paper);
+	}
+	.en-lignes {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.en-lignes > li {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr) auto;
+		gap: 0.3rem 1.2rem;
+		align-items: baseline;
+		padding: 1rem 0;
+		border-top: 1px solid var(--c-rule);
+	}
+	.en-lignes > li:last-child {
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.en-quoi {
+		margin: 0;
+		font-weight: 600;
+		font-size: 0.95rem;
+		line-height: 1.35;
+	}
+	.en-chiffre {
+		margin: 0;
+		font-size: 0.92rem;
+		line-height: 1.5;
+		color: var(--c-muted);
+	}
+	.en-chiffre b {
+		display: block;
+		font-family: var(--serif);
+		font-size: clamp(1.6rem, 3.6vw, 2rem);
+		font-weight: 600;
+		line-height: 1.1;
+		color: var(--c-ink);
+		font-variant-numeric: tabular-nums;
+	}
+	.en-chiffre small {
+		font-size: 0.55em;
+		font-weight: 500;
+		color: var(--c-muted);
+	}
+	.en-films {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+	}
+	.en-film {
+		font-size: 0.88rem;
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
+		white-space: nowrap;
+	}
+	.en-film:hover {
+		color: var(--c-accent);
+	}
+	.en-rejeu {
+		scroll-margin-top: 5rem;
 	}
 	.en-sous-scene {
 		font-size: 0.86rem;
@@ -215,6 +395,9 @@ const last = chronologie[chronologie.length - 1];
 	}
 	.en-avant-scene {
 		margin-bottom: 1.4rem;
+	}
+	.p-chiffres {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 	.en-tps a {
 		color: var(--c-ink);
@@ -241,6 +424,57 @@ const last = chronologie[chronologie.length - 1];
 		padding-left: 1.1rem;
 		display: grid;
 		gap: 0.55rem;
+	}
+	.en-carte-forte {
+		border-color: var(--c-accent) !important;
+	}
+	.en-lexique {
+		margin: 2.5rem 0 1rem;
+		border-top: 1px solid var(--c-rule);
+		padding-top: 1rem;
+		font-size: 0.92rem;
+		scroll-margin-top: 5rem;
+	}
+	.en-lexique summary {
+		cursor: pointer;
+		color: var(--c-muted);
+		line-height: 1.45;
+	}
+	.en-lexique dl {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+		gap: 0.5rem 1rem;
+		margin: 1rem 0 0;
+	}
+	.en-lexique dt {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		color: var(--c-accent);
+		padding-top: 0.1rem;
+	}
+	.en-lexique dd {
+		margin: 0;
+		line-height: 1.5;
+	}
+	@media (max-width: 720px) {
+		.p-chiffres {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.en-lignes > li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.en-films {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 0.3rem 1rem;
+		}
+		.en-lexique dl {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.15rem;
+		}
+		.en-lexique dd {
+			margin-bottom: 0.5rem;
+		}
 	}
 	@media (prefers-color-scheme: dark) {
 		.en-titre em {

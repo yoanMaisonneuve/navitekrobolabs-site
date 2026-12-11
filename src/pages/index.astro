@@ -1,8 +1,15 @@
 ---
 /**
- * L'accueil de navitekrobolabs.com (refait le 25.11.2026 ; Yoan, 23:04 : « This website is yours… make it great »). N0.1 rejoué en 3D,
- * les chiffres vivants (src/data/labo.json, écrit par navitek-recherche/exporter_labo_navitek.py, jamais à la main), la course vers
- * 60 cm/s, la méthode, ce qui tourne sur la tour. Le manifeste de mai est sur /pourquoi, tel quel.
+ * L'accueil de navitekrobolabs.com. Refait le 25.11.2026 (Yoan, 23:04 : « This website is yours… make it great ») ; le 11.12.2026 (Yoan,
+ * 06:21, « effectue tout ça » sur RECOMMANDATIONS-SITE-2026-12-11.md, recommandations 2 et 8 et la section B « Accueil ») : un premier
+ * écran de trois phrases (ce qu'est Navitek, ce qui existe : la simulation seulement, ce que nous cherchons) et un bouton vers Participer ;
+ * « Où on en est » en trois lignes, un chiffre lu des données et un film chacune ; le film 3D par défaut est celui du robot nommé en premier
+ * (N0.8) ; les codes internes descendent dans les sections de détail, avec un lexique en bas de page ; la courbe des records de tous nos
+ * robots ; « En ce moment » lu de src/data/etat-site.json (navitek-sim/exporter_etat_site.py, la file de la tour).
+ * Les chiffres, jamais à la main : derniers-records.json (exporter_derniers_records.py), etat-site.json (exporter_etat_site.py, dont la
+ * tâche du grand robot lue de R-323 § 6), catalogues.json (le bras), mains.json (la main), labo.json (les compteurs du journal,
+ * exporter_labo_navitek.py), temps-pour-tenir.json (R-326). Le contrat du juge : pilotage/juges/2026-12-11-0632-site-a-structure-accueil
+ * (dépôt dyad).
  */
 import Base from '../layouts/Base.astro';
 import Replay3D from '../components/Replay3D.astro';
@@ -10,83 +17,150 @@ import CourbeRecords from '../components/CourbeRecords.astro';
 import TempsApprendre from '../components/TempsApprendre.astro';
 import labo from '../data/labo.json';
 import derniers from '../data/derniers-records.json';
+import etat from '../data/etat-site.json';
+import catalogues from '../data/catalogues.json';
+import mains from '../data/mains.json';
 import chronologie from '../../public/n01/chronologie.json';
 
 const nf = (x: number, d = 0) => {
 	const [e, f] = x.toFixed(d).split('.');
-	return e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (f ? ',' + f : '');
+	return e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (f ? ',' + f : ''); // les milliers ne se coupent jamais en fin de ligne
 };
 const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const jour = (iso: string) => {
-	const [, m, j] = iso.split('-').map(Number);
+	const [, m, j] = iso.slice(0, 10).split('-').map(Number);
 	return `${j === 1 ? '1er' : j} ${MOIS[m - 1]}`;
 };
 const etiquette = (k: string, n: number) =>
 	({ confirmée: n > 1 ? 'confirmées' : 'confirmée', réfutée: n > 1 ? 'réfutées' : 'réfutée', partielle: 'en partie' } as Record<string, string>)[k] ?? k;
-const r = labo.record;
 const o = labo.objectif;
 const v = labo.verdicts as Record<string, number>;
 
-// Un record par version du robot (Yoan, 2.12.2026 15:35 : « garde un record par version : le dernier record de N0.8a, le record de N0.8 et
-// le record de N0.1 » ; le 1.12 : les trois derniers records tous robots confondus, à la place de « penché comme un avion » et « la marche »),
-// lus de src/data/derniers-records.json (navitek-sim/exporter_derniers_records.py, jamais à la main) : N0.8a, N0.8, N0.1, dans cet ordre.
-const essais = derniers.records.map((d, k) => ({
-	nom: d.essai,
-	titre: `Le record de ${d.robot} · ${jour(d.date)}`,
-	detail:
-		k === 0
-			? `${nf(d.vitesse, 2)} cm/s · ${d.debout} robots sur 30 debout · ${nf(d.kmh_humain, 1)} km/h à l'échelle humaine`
-			: `${nf(d.vitesse, 2)} cm/s · ${d.debout} robots sur 30 debout`,
-}));
-const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
+// Un record par version du robot (derniers-records.json : N0.8a, N0.8, N0.1). Le film par défaut est celui du robot nommé en premier dans
+// « Où on en est » : N0.8, le record actuel ; puis N0.1 ; N0.8a, la version d'avant, en dernier, son ancien record daté.
+const rec = (r: string) => derniers.records.find((d) => d.robot === r);
+const n08 = rec('N0.8');
+const n01 = rec('N0.1');
+const n08a = rec('N0.8a');
+const essais = [n08, n01, n08a]
+	.filter((d): d is NonNullable<typeof d> => Boolean(d))
+	.map((d) => ({
+		nom: d.essai,
+		titre: d.robot === 'N0.8a' ? `N0.8a · son ancien record · ${jour(d.date)}` : `${d.robot} · record au banc · ${jour(d.date)}`,
+		detail: `${nf(d.vitesse, 2)} cm/s · ${d.debout} robots sur 30 debout · ${nf(d.kmh_humain, 1)} km/h à l'échelle humaine`,
+	}));
+const premier = n08 ?? n01;
+
+// Le bras : les exercices appris du catalogue (catalogues.json, le bras), et le dernier, le tri par couleur (l'exercice 11, R-311).
+const exBras = catalogues.bras.familles.flatMap((f) => f.exercices);
+const appris = exBras.filter((e) => e.etat && e.etat.statut === 'appris');
+const tri = exBras.find((e) => e.n === 11);
+// La main : la main qui marche (mains.json, « marche », R-306) : 30 sur 30, 8,00 m en 10 s.
+const mainCh = mains.marche.chiffres;
+const g80 = etat.g80_tache;
+const [, eh] = etat.ecrit.split(' ');
+const nuit = etat.cette_nuit;
 ---
 
 <Base
-	title="Navitek Robolabs — un robot qu'on imprime apprend à marcher"
-	description="N0.1, un humanoïde de 37 cm à dix-sept servos SG90, apprend à marcher en simulation, sur une seule carte graphique. Un humain et une IA, une recherche ouverte : chaque prédiction écrite avant l'essai, chaque verdict publié."
+	title="Navitek Robolabs — des robots qu'on imprime apprennent à marcher, à porter, à saisir"
+	description="Navitek Robolabs, une recherche ouverte menée par un humain et une IA : des robots humanoïdes qu'on pourra imprimer soi-même apprennent en simulation à marcher, à porter et à saisir. Rien n'est encore imprimé. Nous cherchons des mains et des pairs."
 	current="home"
 	autre="/en/"
 	pageClass="accueil"
 >
 	<header class="a-tete">
-		<p class="a-sur">Navitek Robolabs · Québec · recherche ouverte</p>
-		<h1 class="a-titre">Un robot qu'on <em>imprime</em> apprend à marcher.</h1>
+		<p class="a-sur">Navitek Robolabs · Grand Montréal, Québec · recherche ouverte</p>
+		<h1 class="a-titre">Des robots qu'on <em>imprime</em> apprennent à marcher, à porter, à saisir.</h1>
 		<p class="a-chapeau">
-			N0.1 mesure 37&nbsp;cm et bouge avec dix-sept servos de modélisme à quelques dollars. Il apprend en simulation, sur une seule
-			carte graphique. Un humain et une IA écrivent chaque prédiction avant l'essai et publient chaque verdict, les ratés aussi.
+			Navitek est une recherche ouverte, menée par un humain et une IA&nbsp;: nous apprenons à des robots humanoïdes qu'on pourra imprimer
+			soi-même à marcher, à porter et à saisir, et nous publions tout, les ratés aussi. Tout ce que vous voyez ici est simulé&nbsp;: aucun
+			de nos robots n'est encore imprimé. Nous cherchons des mains et des pairs&nbsp;: des étudiants, des bénévoles, des prêteurs de carte
+			graphique, des chercheurs qui jugent notre travail.
+		</p>
+		<p class="a-actions">
+			<a class="button" href="/participer/">Participer</a>
+			<a class="button button-ghost" href="#ou-on-en-est">Où on en est</a>
 		</p>
 	</header>
 
-	<Replay3D essais={essais} />
+	<section class="a-section a-etat" id="ou-on-en-est" aria-labelledby="ou-titre">
+		<p class="a-code">Où on en est · tout est simulé</p>
+		<h2 id="ou-titre">Trois chantiers, un chiffre chacun</h2>
+		<ol class="a-lignes">
+			{
+				premier && (
+					<li>
+						<p class="a-quoi">La marche · N0.8 et N0.1, 37,5&nbsp;cm</p>
+						<p class="a-chiffre">
+							<b>{nf(premier.vitesse, 2)}<small> cm/s</small></b>
+							<span>
+								le record au banc de {premier.robot}, {premier.debout} robots sur 30 debout, le {jour(premier.date)}{n01 && premier !== n01 && <>&nbsp;; N0.1, aux servos d'origine&nbsp;: {nf(n01.vitesse, 2)}&nbsp;cm/s, record au banc du {jour(n01.date)}</>}
+							</span>
+						</p>
+						<a class="a-film" href="#rejeu">La course, rejouée en 3D</a>
+					</li>
+				)
+			}
+			<li>
+				<p class="a-quoi">Le grand robot · G80, 80&nbsp;cm</p>
+				<p class="a-chiffre">
+					<b>{g80.reussis}<small> sur {g80.essais}</small></b>
+					<span>
+						essais réussis de la tâche entière&nbsp;: ramasser un cube au sol, le porter 1,86&nbsp;m, le poser sur une table (le
+						{jour(g80.date)})&nbsp;; les {g80.chutes} ratés sont des chutes en marchant
+					</span>
+				</p>
+				<a class="a-film" href="/films/#grand">Le film</a>
+			</li>
+			<li>
+				<p class="a-quoi">Le bras et les mains</p>
+				<p class="a-chiffre">
+					<b>{appris.length}<small> sur {catalogues.bras.n}</small></b>
+					<span>
+						exercices du bras appris au banc{tri && tri.etat && <>, le dernier&nbsp;: trier des cubes par couleur, 30 sur 30</>}&nbsp;;
+						la main LEAP marche sur ses doigts, {mainCh[1].a_fr} en 10&nbsp;s, {mainCh[0].a_fr} essais debout
+					</span>
+				</p>
+				<span class="a-films">
+					<a class="a-film" href="/bras/#exercice-11">Le film du bras</a>
+					<a class="a-film" href="/mains/#marche">Le film de la main</a>
+				</span>
+			</li>
+		</ol>
+	</section>
+
+	<div id="rejeu" class="a-rejeu">
+		<Replay3D essais={essais} alt="Un de nos robots simulés, en pleine course sur le sol du studio." aria="Nos robots en trois dimensions, rejoués depuis la simulation" />
+	</div>
 	<p class="a-sous-scene">
 		Chaque pas est celui du robot en simulation (MuJoCo, aux couples réels de ses servos)&nbsp;: le robot du milieu de trente départs,
-		rejoué tel quel.{' '}
-		{avecN08a && 'N0.8a, c’est N0.1 avec les hanches à 4,4 cm, un élastique au genou et des servos plus forts (MG92B) aux hanches et aux genoux. Le vrai N0.8 a aussi la cheville et le tibia inversés de N0.5 et l’épaule plus haute de N0.4 ; il s’entraîne depuis la lignée de N0.6 ; reparti d’une mère symétrique, il court droit, et plus vite que N0.8a (R-292). '}
-		Rien n'est encore imprimé.
+		rejoué tel quel. N0.8, c'est N0.1 aux hanches plus larges, avec un élastique au genou, des servos plus forts aux hanches et aux genoux,
+		l'épaule plus haute, la cheville et le tibia inversés&nbsp;; N0.8a, sa version d'avant, n'a ni l'épaule plus haute ni la cheville
+		inversée. Rien n'est encore imprimé.
 	</p>
 
-	<section class="a-chiffres" aria-label="Les chiffres">
-		<div><b>{nf(r.vitesse, 1)}<small> cm/s</small></b><span>le record de N0.1, {r.debout} robots debout sur 30 ({jour(r.date)})</span></div>
-		<div><b>{nf(o.vitesse)}<small> cm/s</small></b><span>l'objectif, remonté le 1er&nbsp;déc.&nbsp;: environ 2,4 fois sa taille par seconde</span></div>
+	<section class="a-chiffres" aria-label="Le journal en chiffres">
 		<div><b>{labo.cahiers}</b><span>cahiers de recherche depuis le {jour(labo.debut)}</span></div>
 		<div><b>{nf(labo.hypotheses)}</b><span>prédictions écrites avant l'essai, dont {nf(v['réfutée'] ?? 0)} réfutées et publiées</span></div>
-		<div><b>{nf(labo.pas_simulation / 1e9, 1)}<small> G</small></b><span>pas de simulation, {nf(labo.apprentissages)} apprentissages</span></div>
+		<div><b>{nf(labo.pas_simulation / 1e9, 1)}<small> G</small></b><span>pas de simulation, en {nf(labo.apprentissages)} apprentissages</span></div>
 		<div><b>{labo.erreurs}</b><span>erreurs notées, chacune avec sa règle</span></div>
 	</section>
 
 	<section class="a-section">
 		<p class="a-code">La course</p>
-		<h2>{r.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, et au-delà` : `Vers ${nf(o.vitesse)} cm/s`}</h2>
+		<h2>{premier && premier.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, et au-delà` : `Vers ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
-			Le but&nbsp;: 90&nbsp;cm/s, environ 2,4 fois sa taille par seconde (posé le 19 novembre à 60&nbsp;cm/s&nbsp;; dépassé le 29 et remonté
-			à 75&nbsp;; approché le 30 novembre par N0.8a, à 70,9&nbsp;cm/s&nbsp;; remonté à 90 le 1er&nbsp;décembre). Chaque point est un record
-			de N0.1, mesuré au même banc (trente robots, dix secondes, la vitesse tenue par ceux qui restent debout). Rapporté à sa taille par le
-			nombre de Froude, le record de N0.1, {nf(r.vitesse, 1)}&nbsp;cm/s, vaut {nf(r.kmh_humain, 1)}&nbsp;km/h pour un humain de mêmes
-			proportions&nbsp;; l'objectif, {nf(o.kmh_humain, 1)}&nbsp;km/h&nbsp;: une marche, pas encore une course.
+			Le but&nbsp;: {nf(o.vitesse)}&nbsp;cm/s, environ 2,4 fois la taille du robot par seconde (posé le 19 novembre à 60&nbsp;cm/s&nbsp;;
+			dépassé le 29 et remonté à 75&nbsp;; approché le 30 novembre par N0.8a, à 70,9&nbsp;cm/s&nbsp;; remonté à 90 le 1er&nbsp;décembre).
+			Chaque point est un record, tous robots confondus, mesuré au même banc&nbsp;: trente robots, dix secondes, la vitesse tenue par ceux
+			qui restent debout, au moins 20 sur 30. Rapporté à la taille par le nombre de Froude,
+			{premier && <>le record de {premier.robot}, {nf(premier.vitesse, 2)}&nbsp;cm/s, vaut {nf(premier.kmh_humain, 1)}&nbsp;km/h pour un humain de mêmes proportions&nbsp;; </>}
+			l'objectif, {nf(o.kmh_humain, 1)}&nbsp;km/h&nbsp;: une marche rapide, pas encore une course.
 		</p>
 		<p>
-			<strong>Le 28 novembre, le palier débloqué&nbsp;:</strong> après sept jours entre 28 et 34&nbsp;cm/s, 57,9&nbsp;cm/s en une
-			journée, avec les mêmes servos. <a href="/recherche/le-palier">Ce qui l’a débloqué</a>&nbsp;: quatre idées de recherche, chacune
+			<strong>Le 28 novembre, le palier débloqué&nbsp;:</strong> après sept jours entre 28 et 34&nbsp;cm/s, N0.1 passe à 57,9&nbsp;cm/s en
+			une journée, avec les mêmes servos. <a href="/recherche/le-palier">Ce qui l’a débloqué</a>&nbsp;: quatre idées de recherche, chacune
 			testée contre un témoin.
 		</p>
 		<CourbeRecords langue="fr" />
@@ -112,9 +186,12 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 			zéro.
 		</p>
 		<p>
-			La lignée fait aussi monter le plafond&nbsp;: reprise six fois, celle du record de N0.1 passe de 56,3 à 65,1&nbsp;cm/s, quand six
-			lignées neuves nées de zéro s'arrêtent vers 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260">R-260</a>)&nbsp;; et N0.8, un autre corps (les hanches plus
-			larges, un élastique au genou, des servos plus forts) repris d'elle, fait 69,3 (<a href="https://ymiaconseil.com/navitek/recherche/#R-268">R-268</a>).
+			La lignée fait aussi monter le plafond&nbsp;: reprise six fois, la lignée de la course de N0.1 passe de 56,3 à 65,1&nbsp;cm/s, quand six
+			lignées neuves nées de zéro s'arrêtent vers 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260">R-260</a>)&nbsp;; le record
+			de N0.1, {n01 ? nf(n01.vitesse, 2) : '65,35'}&nbsp;cm/s, est une autre reprise de cette lignée, sur une graine neuve
+			(<a href="https://ymiaconseil.com/navitek/recherche/#R-267">R-267</a>). N0.8a, un autre corps (les hanches plus larges, un élastique
+			au genou, des servos plus forts) repris d'elle, fait 69,3 à sa première reprise, le 30 novembre (<a href="https://ymiaconseil.com/navitek/recherche/#R-268">R-268</a>)&nbsp;;
+			son record, {n08a ? nf(n08a.vitesse, 2) : '71,25'}&nbsp;cm/s, viendra trois reprises plus tard.
 		</p>
 		<div class="a-tps-limites">
 			<p><b>Ce que ces graphiques ne disent pas</b></p>
@@ -128,12 +205,12 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 					480&nbsp;M. On y gagne quand une mère sert plusieurs filles, pas pour une seule.
 				</li>
 				<li>
-					<b>Aucun robot n'a été repris d'une autre taille.</b> Tout ceci vaut entre nos robots de 37&nbsp;cm. Reprendre N0.8 pour le
+					<b>Aucun robot n'a été repris d'une autre taille.</b> Tout ceci vaut entre nos robots de 37,5&nbsp;cm. Reprendre N0.8 pour le
 					grand robot de 80&nbsp;cm (G80) n'a jamais été essayé&nbsp;: nous ne savons pas si ça marche pour n'importe quel robot.
 				</li>
 				<li>
 					<b>Entre deux corps, la reprise peut échouer.</b> Elle a marché quand le corps changeait peu (des hanches plus larges, l'épaule
-					plus haute, N0.8)&nbsp;; repris du record de N0.1, N0.5 (la cheville inversée) diverge et ne se tient jamais, et N0.6 ne court
+					plus haute, N0.8a)&nbsp;; repris du record de N0.1, N0.5 (la cheville inversée) diverge et ne se tient jamais, et N0.6 ne court
 					plus aux vitesses du record (<a href="https://ymiaconseil.com/navitek/recherche/#R-264">R-264</a>).
 				</li>
 				<li>
@@ -150,10 +227,10 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 
 	<section class="a-section a-avant-scene">
 		<p class="a-code">Regardez-le apprendre</p>
-		<h2>Les {chronologie.length} records, rejoués dans l'ordre</h2>
+		<h2>Les {chronologie.length} records de N0.1, rejoués dans l'ordre</h2>
 		<p>
 			Du {jour(chronologie[0].date)}, {nf(chronologie[0].vitesse, 1)}&nbsp;cm/s, au {jour(chronologie[chronologie.length - 1].date)},
-			{nf(chronologie[chronologie.length - 1].vitesse, 1)}&nbsp;cm/s&nbsp;: chaque record de la courbe, au même banc, le robot du milieu de
+			{nf(chronologie[chronologie.length - 1].vitesse, 1)}&nbsp;cm/s&nbsp;: chaque record de N0.1, au même banc, le robot du milieu de
 			son essai. Glissez le curseur, ou laissez-le dérouler&nbsp;: le pas s'allonge, le corps se penche, la course vient.
 		</p>
 	</section>
@@ -164,8 +241,8 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 		<h2>Une recherche tenue en public</h2>
 		<ol class="a-methode">
 			<li>
-				<b>Prédire avant.</b> Chaque essai commence par ses hypothèses, chacune avec sa crédence, écrites avant de lancer
-				l'apprentissage.
+				<b>Prédire avant.</b> Chaque essai commence par ses hypothèses, chacune avec sa crédence (notre probabilité), écrites avant de
+				lancer l'apprentissage.
 			</li>
 			<li>
 				<b>Juger après.</b> Le verdict tient en une phrase, avec ses mesures&nbsp;: confirmée, en partie, réfutée. {nf(v['réfutée'] ?? 0)}
@@ -179,30 +256,38 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 	</section>
 
 	<section class="a-section">
-		<p class="a-code">En ce moment</p>
-		<h2>Sur la tour, cette nuit</h2>
+		<p class="a-code">En ce moment · le {jour(etat.ecrit)} à {eh}</p>
+		<h2>Sur nos cartes graphiques</h2>
 		<p>
-			La tour, c'est une carte graphique de bureau (une RTX 3060 Ti). Elle apprend la nuit&nbsp;; les verdicts s'écrivent au matin.
-			Voici ce qu'elle mesure, avec ce que nous prédisons.
+			Nos robots apprennent sur une carte graphique de bureau, une RTX 3060 Ti, aidée d'une carte prêtée. Dans les 24 heures avant cette
+			mise à jour, {nuit.apprentissages} apprentissages y ont fini ({nf(nuit.millions)} millions de pas){nuit.bancs > 0 && `, et ${nuit.bancs} bancs d'essai`}.
+			Voici les études en file, avec ce que nous prédisons.
 		</p>
 		<div class="a-cahiers">
 			{
-				labo.en_cours.map((c) => (
+				etat.en_cours.map((c) => (
 					<article class="a-cahier">
 						<p class="a-cahier-id">
-							{c.id} · {jour(c.date)} · {c.n_attente} prédiction{c.n_attente > 1 ? 's' : ''} en attente
+							{c.en_ligne ? <a href={`https://ymiaconseil.com/navitek/recherche/#${c.cahier}`}>{c.cahier}</a> : c.cahier}
+							{' · '}
+							{jour(c.date)}
+							{' · '}
+							{[c.en_cours ? `${c.en_cours} en cours` : '', c.en_attente ? `${c.en_attente} en attente` : ''].filter(Boolean).join(', ')}
+							{!c.en_ligne && ' · cahier pas encore en ligne'}
 						</p>
 						<h3>{c.titre}</h3>
-						<ul>
-							{c.attente.slice(0, 2).map((h) => (
-								<li>
-									<span class="a-credence" title="crédence : notre probabilité, écrite avant l'essai">
-										{h.credence !== null ? nf(h.credence * 100) + ' %' : '?'}
-									</span>
-									{h.enonce}
-								</li>
-							))}
-						</ul>
+						{c.predictions.length > 0 && (
+							<ul>
+								{c.predictions.map((h) => (
+									<li>
+										<span class="a-credence" title="crédence : notre probabilité, écrite avant l'essai">
+											{h.credence !== null ? nf(h.credence * 100) + ' %' : '?'}
+										</span>
+										{h.enonce}
+									</li>
+								))}
+							</ul>
+						)}
 					</article>
 				))
 			}
@@ -220,9 +305,11 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 						<span class="a-v-titre">{c.titre}</span>
 						<span class="a-v-puces">
 							{Object.entries(c.verdicts).map(([k, n]) => (
-								<span class={`puce ${k === 'confirmée' ? 'ok' : k === 'réfutée' ? 'non' : 'part'}`}>
-									{n} {etiquette(k, n)}
-								</span>
+								<>
+									<span class={`puce ${k === 'confirmée' ? 'ok' : k === 'réfutée' ? 'non' : 'part'}`}>
+										{n} {etiquette(k, n as number)}
+									</span>{' '}
+								</>
 							))}
 						</span>
 					</li>
@@ -232,22 +319,49 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 	</section>
 
 	<section class="a-portes" aria-label="Pour aller plus loin">
+		<a class="a-porte a-porte-forte" href="/participer/">
+			<span class="a-code">Participer</span>
+			<b>Quatre façons de travailler avec nous</b>
+			<span>Essayer un banc d'essai chez vous, juger un cahier, un projet d'études, prêter du calcul.</span>
+		</a>
+		<a class="a-porte" href="/films/">
+			<span class="a-code">Les films</span>
+			<b>Nos robots en mouvement</b>
+			<span>Le grand robot qui ramasse et pose un cube, les courses, le bras, la main.</span>
+		</a>
 		<a class="a-porte" href="/these/">
 			<span class="a-code">La thèse</span>
 			<b>Apprendre à marcher à un humanoïde imprimé</b>
-			<span>La méthode, les résultats, les films, les erreurs&nbsp;: tout le travail, à jour.</span>
+			<span>La méthode, les résultats, les films, les erreurs.</span>
 		</a>
-		<a class="a-porte" href="https://ymiaconseil.com/navitek/reseaux/">
-			<span class="a-code">Les films</span>
-			<b>Les meilleures courses de N0.1, au studio</b>
-			<span>Le record, le penché, la marche.</span>
-		</a>
-		<a class="a-porte" href="/pourquoi">
+		<a class="a-porte" href="/pourquoi/">
 			<span class="a-code">Pourquoi</span>
 			<b>La robotique, un protocole de paix</b>
 			<span>Le manifeste de Navitek&nbsp;: l'intelligence physique, au service des besoins de base.</span>
 		</a>
 	</section>
+
+	<details class="a-lexique" id="lexique">
+		<summary>Le lexique de nos pages&nbsp;: R-, H-, E-, une course, une graine, une mère, une reprise, le banc</summary>
+		<dl>
+			<dt>R-326</dt>
+			<dd>Un cahier de recherche&nbsp;: une question, nos prédictions écrites avant l'essai, le verdict après.</dd>
+			<dt>H1836</dt>
+			<dd>Une prédiction (une hypothèse) d'un cahier, avec sa crédence, notre probabilité écrite avant l'essai.</dd>
+			<dt>E145</dt>
+			<dd>Une erreur notée à notre registre, avec la règle que nous en tirons.</dd>
+			<dt>Une course (R304-Q-150332)</dt>
+			<dd>Un apprentissage&nbsp;: son cahier, sa lettre dans le cahier, sa graine.</dd>
+			<dt>Une graine</dt>
+			<dd>Le nombre qui fixe le hasard d'un apprentissage&nbsp;: deux graines, deux apprentissages du même réglage.</dd>
+			<dt>Une mère, une reprise</dt>
+			<dd>Une reprise continue d'entraîner le réseau d'un robot déjà entraîné, sa mère, au lieu de partir de zéro. Une lignée enchaîne les reprises.</dd>
+			<dt>Le banc</dt>
+			<dd>Notre examen commun&nbsp;: trente robots, dix secondes à chaque vitesse demandée&nbsp;; leur chiffre est la vitesse tenue, en médiane, par ceux qui restent debout, là où au moins 20 sur 30 tiennent.</dd>
+			<dt>Simulé</dt>
+			<dd>Tout résultat de ce site vient de la simulation (MuJoCo)&nbsp;; aucun de nos robots n'est encore imprimé.</dd>
+		</dl>
+	</details>
 </Base>
 
 <style>
@@ -267,8 +381,8 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 	.a-titre {
 		font-family: var(--serif);
 		font-weight: 600;
-		font-size: clamp(2.2rem, 6.2vw, 3.6rem);
-		line-height: 1.04;
+		font-size: clamp(2.1rem, 5.8vw, 3.4rem);
+		line-height: 1.05;
 		letter-spacing: -0.02em;
 		margin: 0 0 1.1rem;
 		text-wrap: balance;
@@ -286,6 +400,81 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 		margin: 0;
 		max-width: 38em;
 	}
+	.a-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
+		margin: 1.4rem 0 0;
+	}
+	.a-actions .button {
+		min-height: 44px;
+		padding: 0.6em 1.3em;
+		font-size: 0.98rem;
+	}
+	.a-etat {
+		margin-top: clamp(2rem, 5vw, 3rem) !important;
+	}
+	.a-lignes {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.a-lignes > li {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr) auto;
+		gap: 0.3rem 1.2rem;
+		align-items: baseline;
+		padding: 1rem 0;
+		border-top: 1px solid var(--c-rule);
+	}
+	.a-lignes > li:last-child {
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.a-quoi {
+		margin: 0;
+		font-weight: 600;
+		font-size: 0.95rem;
+		line-height: 1.35;
+	}
+	.a-chiffre {
+		margin: 0;
+		font-size: 0.92rem;
+		line-height: 1.5;
+		color: var(--c-muted);
+	}
+	.a-chiffre b {
+		display: block;
+		font-family: var(--serif);
+		font-size: clamp(1.6rem, 3.6vw, 2rem);
+		font-weight: 600;
+		line-height: 1.1;
+		color: var(--c-ink);
+		font-variant-numeric: tabular-nums;
+	}
+	.a-chiffre small {
+		font-size: 0.55em;
+		font-weight: 500;
+		color: var(--c-muted);
+	}
+	.a-films {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+	}
+	.a-film {
+		font-size: 0.88rem;
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
+		white-space: nowrap;
+	}
+	.a-film:hover {
+		color: var(--c-accent);
+	}
+	.a-rejeu {
+		scroll-margin-top: 5rem;
+	}
 	.a-avant-scene {
 		margin-bottom: 1.4rem;
 	}
@@ -297,7 +486,7 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 	}
 	.a-chiffres {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 1.4rem 1.2rem;
 		margin: clamp(2.5rem, 6vw, 4rem) 0;
 	}
@@ -309,7 +498,7 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 	.a-chiffres b {
 		display: block;
 		font-family: var(--serif);
-		font-size: clamp(1.7rem, 4.2vw, 2.25rem);
+		font-size: clamp(1.6rem, 3.8vw, 2.1rem);
 		font-weight: 600;
 		line-height: 1.1;
 		font-variant-numeric: tabular-nums;
@@ -340,13 +529,14 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 	.a-section > p {
 		margin: 0 0 1.2rem;
 	}
-	.a-tps a {
+	.a-section > p a,
+	.a-cahier-id a {
 		color: var(--c-ink);
 		text-decoration: underline;
 		text-decoration-color: var(--c-accent-bright);
 		text-underline-offset: 3px;
 	}
-	.a-tps a:hover {
+	.a-section > p a:hover {
 		color: var(--c-accent);
 	}
 	.a-tps-apres {
@@ -357,6 +547,12 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 		padding: 0.2rem 0 0.2rem 1rem;
 		font-size: 0.94rem;
 	}
+	.a-tps-limites a {
+		color: var(--c-ink);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
+	}
 	.a-tps-limites p {
 		margin: 0 0 0.5rem;
 	}
@@ -366,8 +562,6 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 		display: grid;
 		gap: 0.55rem;
 	}
-	@media (max-width: 560px) {
-			}
 	.a-methode {
 		margin: 0;
 		padding-left: 1.3rem;
@@ -477,7 +671,7 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 	}
 	.a-portes {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1rem;
 		margin: clamp(3rem, 7vw, 4.5rem) 0 2rem;
 	}
@@ -493,6 +687,9 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 		text-decoration: none;
 		min-width: 0;
 		transition: border-color 0.2s ease, transform 0.2s ease;
+	}
+	.a-porte-forte {
+		border-color: var(--c-accent);
 	}
 	.a-porte:hover {
 		border-color: var(--c-accent-bright);
@@ -512,12 +709,55 @@ const avecN08a = derniers.records.some((d) => d.robot === 'N0.8a');
 		color: var(--c-muted);
 		line-height: 1.45;
 	}
+	.a-lexique {
+		margin: 2.5rem 0 1rem;
+		border-top: 1px solid var(--c-rule);
+		padding-top: 1rem;
+		font-size: 0.92rem;
+		scroll-margin-top: 5rem;
+	}
+	.a-lexique summary {
+		cursor: pointer;
+		color: var(--c-muted);
+		line-height: 1.45;
+	}
+	.a-lexique dl {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+		gap: 0.5rem 1rem;
+		margin: 1rem 0 0;
+	}
+	.a-lexique dt {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		color: var(--c-accent);
+		padding-top: 0.1rem;
+	}
+	.a-lexique dd {
+		margin: 0;
+		line-height: 1.5;
+	}
 	@media (max-width: 720px) {
 		.a-chiffres {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.a-portes {
 			grid-template-columns: 1fr;
+		}
+		.a-lignes > li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.a-films {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 0.3rem 1rem;
+		}
+		.a-lexique dl {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.15rem;
+		}
+		.a-lexique dd {
+			margin-bottom: 0.5rem;
 		}
 	}
 	@media (prefers-color-scheme: dark) {

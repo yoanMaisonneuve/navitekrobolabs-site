@@ -1,9 +1,14 @@
 ---
 /**
- * La courbe des records de vitesse de N0.1 contre l'objectif (src/data/labo.json : les records jugés seulement). Deux dessins, large et
- * étroit (un téléphone), pour que le texte reste à sa vraie taille ; en français ou en anglais.
+ * La courbe des records de vitesse contre l'objectif. Depuis le 11.12.2026 (RECOMMANDATIONS-SITE-2026-12-11.md, section B « Accueil » :
+ * « le graphique des records s'arrête le 29 novembre et ne montre que N0.1 ») : les records de tous nos robots, N0.1, N0.8a et N0.8, lus de
+ * src/data/derniers-records.json, « progression » (navitek-sim/exporter_derniers_records.py, jamais à la main : un record est une vitesse
+ * qui bat toutes les précédentes, tous robots confondus, au même banc, et seulement quand son cahier a son verdict). L'objectif : celui de
+ * src/data/labo.json. Chaque marche de la courbe a la couleur du robot qui a pris le record. Deux dessins, large et étroit (un téléphone),
+ * pour que le texte reste à sa vraie taille ; en français ou en anglais.
  */
 import labo from '../data/labo.json';
+import derniers from '../data/derniers-records.json';
 
 interface Props {
 	langue?: 'fr' | 'en';
@@ -12,45 +17,57 @@ const { langue = 'fr' } = Astro.props;
 const en = langue === 'en';
 const nf = (x: number, d = 0) => {
 	const [e, f] = x.toFixed(d).split('.');
-	return e.replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : ' ') + (f ? (en ? '.' : ',') + f : '');
+	return e.replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : ' ') + (f ? (en ? '.' : ',') + f : '');
 };
 const MOIS = en
 	? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 	: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const jour = (iso: string) => {
-	const [, m, j] = iso.split('-').map(Number);
+	const [, m, j] = iso.slice(0, 10).split('-').map(Number);
 	return en ? `${MOIS[m - 1]} ${j}` : `${j === 1 ? '1er' : j} ${MOIS[m - 1]}`;
 };
-const r = labo.record;
 const o = labo.objectif;
-const t0 = Date.parse(labo.records[0].date);
-const t1 = Date.parse(labo.records[labo.records.length - 1].date) + 86400000;
-const VMAX = Math.max(65, Math.ceil((Math.max(o.vitesse, r.vitesse) + 5) / 10) * 10);   // 29.11 : l'échelle suit l'objectif (75 : jusqu'à 80)
+const P = derniers.progression;
+const ROBOTS = ['N0.1', 'N0.8a', 'N0.8'].filter((r) => P.some((p) => p.robot === r));
+const cls = (r: string) => 'r-' + r.replace('.', '').toLowerCase();
+const dernier = P[P.length - 1];
+const t0 = Date.parse(P[0].date.slice(0, 10));
+const t1 = Date.parse(dernier.date.slice(0, 10)) + 86400000;
+const VMAX = Math.ceil((Math.max(o.vitesse, dernier.vitesse) + 5) / 10) * 10;
 const courbes = [
 	{
 		cls: 'large', W: 720, H: 300, G: { g: 46, d: 18, h: 22, b: 34 }, pas: 2,
 		obj: en ? `goal · ${nf(o.vitesse)} cm/s · ${nf(o.kmh_humain, 1)} km/h at human scale` : `l'objectif · ${nf(o.vitesse)} cm/s · ${nf(o.kmh_humain, 1)} km/h à l'échelle humaine`,
-		rec: `${nf(r.vitesse, 1)} cm/s · ${r.course}`,
+		rec: `${dernier.robot} · ${nf(dernier.vitesse, 2)} cm/s`,
 	},
-	{ cls: 'etroite', W: 360, H: 270, G: { g: 30, d: 8, h: 22, b: 30 }, pas: 4, obj: en ? `goal · ${nf(o.vitesse)} cm/s` : `l'objectif · ${nf(o.vitesse)} cm/s`, rec: `${nf(r.vitesse, 1)} cm/s` },
+	{ cls: 'etroite', W: 360, H: 270, G: { g: 30, d: 8, h: 22, b: 30 }, pas: 5, obj: en ? `goal · ${nf(o.vitesse)} cm/s` : `l'objectif · ${nf(o.vitesse)} cm/s`, rec: `${dernier.robot} · ${nf(dernier.vitesse, 2)}` },
 ].map((c) => {
-	const X = (iso: string) => c.G.g + ((Date.parse(iso) - t0) / (t1 - t0)) * (c.W - c.G.g - c.G.d);
+	const X = (iso: string) => c.G.g + ((Date.parse(iso.replace(' ', 'T')) - t0) / (t1 - t0)) * (c.W - c.G.g - c.G.d);
 	const Y = (cm: number) => c.H - c.G.b - (cm / VMAX) * (c.H - c.G.h - c.G.b);
-	const pts = labo.records.map((p) => ({ x: X(p.date), y: Y(p.vitesse), p }));
-	let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-	for (let k = 1; k < pts.length; k++) d += ` H ${pts[k].x.toFixed(1)} V ${pts[k].y.toFixed(1)}`;
-	d += ` H ${(c.W - c.G.d).toFixed(1)}`;
+	const pts = P.map((p) => ({ x: X(p.date), y: Y(p.vitesse), p }));
+	// une marche par record, de la couleur du robot qui le prend
+	const marches = pts.slice(1).map((q, k) => ({ r: q.p.robot, d: `M ${pts[k].x.toFixed(1)} ${pts[k].y.toFixed(1)} H ${q.x.toFixed(1)} V ${q.y.toFixed(1)}` }));
+	const queue = `M ${pts[pts.length - 1].x.toFixed(1)} ${pts[pts.length - 1].y.toFixed(1)} H ${(c.W - c.G.d).toFixed(1)}`;
 	const jours: string[] = [];
 	for (let t = t0; t < t1; t += c.pas * 86400000) jours.push(new Date(t).toISOString().slice(0, 10));
-	return { ...c, X, Y, pts, d, jours, dernier: pts[pts.length - 1] };
+	return { ...c, X, Y, pts, marches, queue, jours, fin: pts[pts.length - 1] };
+});
+const parRobot = ROBOTS.map((r) => {
+	const siens = P.filter((p) => p.robot === r);
+	return { r, n: siens.length, de: siens[0].date, a: siens[siens.length - 1].date, v: siens[siens.length - 1].vitesse };
 });
 const aria = en
-	? `N0.1 speed records, from ${nf(labo.records[0].vitesse, 1)} to ${nf(r.vitesse, 1)} cm/s, against the ${nf(o.vitesse)} cm/s goal`
-	: `Les records de vitesse de N0.1, de ${nf(labo.records[0].vitesse, 1)} à ${nf(r.vitesse, 1)} cm/s, contre l'objectif de ${nf(o.vitesse)} cm/s`;
+	? `Speed records of all our robots, from ${nf(P[0].vitesse, 1)} to ${nf(dernier.vitesse, 2)} cm/s, against the ${nf(o.vitesse)} cm/s goal: ${parRobot.map((x) => `${x.r}, ${x.n} records, up to ${nf(x.v, 2)} cm/s`).join('; ')}`
+	: `Les records de vitesse de tous nos robots, de ${nf(P[0].vitesse, 1)} à ${nf(dernier.vitesse, 2)} cm/s, contre l'objectif de ${nf(o.vitesse)} cm/s : ${parRobot.map((x) => `${x.r}, ${x.n} records, jusqu'à ${nf(x.v, 2)} cm/s`).join(' ; ')}`;
 const jours_n = Math.round((t1 - t0) / 86400000);
 ---
 
 <figure class="courbe">
+	<p class="courbe-legende">
+		{parRobot.map((x) => (
+			<span class="courbe-item"><span class={`courbe-cle ${cls(x.r)}`}></span>{x.r}<small>{en ? ` · ${jour(x.de)} to ${jour(x.a)}` : ` · du ${jour(x.de)} au ${jour(x.a)}`}</small></span>
+		))}
+	</p>
 	{
 		courbes.map((c) => (
 			<svg class={`courbe-${c.cls}`} viewBox={`0 0 ${c.W} ${c.H}`} role="img" aria-label={aria}>
@@ -64,29 +81,30 @@ const jours_n = Math.round((t1 - t0) / 86400000);
 				<line x1={c.G.g} x2={c.W - c.G.d} y1={c.Y(o.vitesse)} y2={c.Y(o.vitesse)} class="objectif" />
 				<text x={c.W - c.G.d} y={c.Y(o.vitesse) - 8} text-anchor="end" class="objectif-txt">{c.obj}</text>
 				{c.jours.map((d) => <text x={c.X(d)} y={c.H - 9} text-anchor="middle" class="graduation">{jour(d)}</text>)}
-				<path d={c.d} class="trace" />
+				{c.marches.map((m) => <path d={m.d} class={`trace ${cls(m.r)}`} />)}
+				<path d={c.queue} class={`trace ${cls(dernier.robot)}`} />
 				{c.pts.map((q) => (
-					<circle cx={q.x} cy={q.y} r="3.6" class="point">
-						<title>{`${nf(q.p.vitesse, 2)} cm/s, ${q.p.course}, ${jour(q.p.date)}, ${q.p.debout}/30`}</title>
+					<circle cx={q.x} cy={q.y} r="3.4" class={`point ${cls(q.p.robot)}`}>
+						<title>{`${q.p.robot} · ${nf(q.p.vitesse, 2)} cm/s · ${jour(q.p.date)} · ${q.p.debout}/30 · ${q.p.course}`}</title>
 					</circle>
 				))}
-				<circle cx={c.dernier.x} cy={c.dernier.y} r="6.5" class="point-fort" />
-				<text x={c.dernier.x - 10} y={c.dernier.y - 14} text-anchor="end" class="record-txt">{c.rec}</text>
+				<circle cx={c.fin.x} cy={c.fin.y} r="6.5" class={`point-fort ${cls(dernier.robot)}`} />
+				<text x={c.fin.x - 10} y={c.fin.y - 14} text-anchor="end" class="record-txt">{c.rec}</text>
 			</svg>
 		))
 	}
 	<figcaption>
 		{
 			en
-				? `${labo.records.length} records in ${jours_n} days, from ${nf(labo.records[0].vitesse, 1)} to ${nf(r.vitesse, 1)} cm/s.`
-				: `${labo.records.length} records en ${jours_n} jours, de ${nf(labo.records[0].vitesse, 1)} à ${nf(r.vitesse, 1)} cm/s.`
+				? `${P.length} records in ${jours_n} days, all robots together, from ${nf(P[0].vitesse, 1)} to ${nf(dernier.vitesse, 2)} cm/s, simulated, on the same bench. A record is a speed that beats every earlier one, shown only once its notebook has its verdict.`
+				: `${P.length} records en ${jours_n} jours, tous robots confondus, de ${nf(P[0].vitesse, 1)} à ${nf(dernier.vitesse, 2)} cm/s, simulés, au même banc. Un record bat toutes les vitesses d'avant ; il n'entre ici qu'une fois son cahier jugé.`
 		}
 		{
-			labo.records_en_attente_de_verdict > 0 && (
+			derniers.en_attente.length > 0 && (
 				<span>
 					{en
-						? " A run from last night is awaiting its verdict: it only appears here once judged and seen on film."
-						: " Une course de la nuit attend son verdict : elle n'entre ici qu'une fois jugée et vue en film."}
+						? ' A faster run is awaiting its verdict: it only appears here once judged and seen on film.'
+						: " Une course plus rapide attend son verdict : elle n'entre ici qu'une fois jugée et vue en film."}
 				</span>
 			)
 		}
@@ -96,7 +114,42 @@ const jours_n = Math.round((t1 - t0) / 86400000);
 <style>
 	.courbe {
 		margin: 1.5rem 0 0;
-		--orange: #d9622b;
+		--n01: #d9622b;
+		--n08a: #8a6d3b;
+		--n08: #2f6f8f;
+	}
+	.courbe-legende {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 1.1rem;
+		margin: 0 0 0.6rem;
+		font-size: 0.86rem;
+	}
+	.courbe-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-weight: 600;
+	}
+	.courbe-item small {
+		font-weight: 400;
+		color: var(--c-muted);
+		font-size: 0.82rem;
+	}
+	.courbe-cle {
+		width: 0.85rem;
+		height: 0.85rem;
+		border-radius: 999px;
+		display: inline-block;
+	}
+	.courbe-cle.r-n01 {
+		background: var(--n01);
+	}
+	.courbe-cle.r-n08a {
+		background: var(--n08a);
+	}
+	.courbe-cle.r-n08 {
+		background: var(--n08);
 	}
 	.courbe .courbe-etroite {
 		display: none;
@@ -140,19 +193,43 @@ const jours_n = Math.round((t1 - t0) / 86400000);
 	}
 	.trace {
 		fill: none;
-		stroke: var(--orange);
 		stroke-width: 2.4;
 		stroke-linejoin: round;
 	}
+	.trace.r-n01 {
+		stroke: var(--n01);
+	}
+	.trace.r-n08a {
+		stroke: var(--n08a);
+	}
+	.trace.r-n08 {
+		stroke: var(--n08);
+	}
 	.point {
 		fill: var(--c-paper);
-		stroke: var(--orange);
 		stroke-width: 2;
 	}
+	.point.r-n01 {
+		stroke: var(--n01);
+	}
+	.point.r-n08a {
+		stroke: var(--n08a);
+	}
+	.point.r-n08 {
+		stroke: var(--n08);
+	}
 	.point-fort {
-		fill: var(--orange);
 		stroke: var(--c-paper);
 		stroke-width: 2.5;
+	}
+	.point-fort.r-n01 {
+		fill: var(--n01);
+	}
+	.point-fort.r-n08a {
+		fill: var(--n08a);
+	}
+	.point-fort.r-n08 {
+		fill: var(--n08);
 	}
 	.record-txt {
 		font: 600 13px var(--sans);
@@ -165,7 +242,9 @@ const jours_n = Math.round((t1 - t0) / 86400000);
 	}
 	@media (prefers-color-scheme: dark) {
 		.courbe {
-			--orange: #f07a3e;
+			--n01: #f07a3e;
+			--n08a: #d4b078;
+			--n08: #6fb3d2;
 		}
 	}
 </style>

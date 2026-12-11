@@ -9,6 +9,7 @@
  * Deux dessins, large et étroit (un téléphone), pour que le texte garde sa vraie taille (>= 12,5 px).
  */
 import data from '../data/temps-pour-tenir.json';
+import derniers from '../data/derniers-records.json';
 
 interface Props {
 	langue?: 'fr' | 'en';
@@ -53,6 +54,10 @@ const ariaA = en
 // (b) La lignée de N0.1 (de 40 à 480 M), et les six neuves à 40 M.
 const lig = data.lignee_course.filter((e) => e.robot === 'N0.1');
 const n08 = data.lignee_course.find((e) => e.robot === 'N0.8')!;
+// Son nom public (11.12.2026) : la course de R-268 a le corps de N0.1 aux trois leviers, sans la cheville inversée ; le site l'appelle
+// N0.8a depuis E145 (Yoan, 1.12.2026 23:22). temps-pour-tenir.json garde le nom de la course ; le nom affiché vient de la progression
+// des records (derniers-records.json, exporter_derniers_records.nom_public), qui nomme cette même course.
+const nomN08 = derniers.progression.find((p) => p.course === n08.course)?.robot ?? 'N0.8a';
 const neuves = data.neuves_r260;
 const VMIN = 40;
 const VMAX = 70;
@@ -159,8 +164,8 @@ const ariaB = en
 	}
 	<figcaption>
 		{en
-			? `The running lineage of N0.1: born from scratch at 40 M (${nf(lig[0].v, 2)} cm/s, R-248), taken up six times, ${nf(lig[lig.length - 1].v, 2)} cm/s at ${lig[lig.length - 1].M_cumule} M (R-263). In grey, six new lineages born from scratch with the full recipe, 40 M each, judged on the 60-90 cm/s bench (R-260); the lineage at 400 and 480 M on the 80-110 bench. Then N0.8, a different body taken up from this lineage: ${nf(n08.v, 2)} cm/s at ${n08.M_cumule} M added up (R-268); taken up from the same record, N0.5 (the inverted ankle) diverges (R-264). Speed held with at least 20 of 30 robots standing; the bench rises from one notebook to the next (50-80, 60-90, then 80-110 cm/s requested).`
-			: `La lignée de la course de N0.1 : née de zéro à 40 M (${nf(lig[0].v, 2)} cm/s, R-248), reprise six fois, ${nf(lig[lig.length - 1].v, 2)} cm/s à ${lig[lig.length - 1].M_cumule} M (R-263). En gris, six lignées neuves nées de zéro avec la recette entière, 40 M chacune, jugées au banc 60 à 90 cm/s (R-260) ; la lignée à 400 et 480 M, au banc 80 à 110. Puis N0.8, un autre corps repris de cette lignée : ${nf(n08.v, 2)} cm/s à ${n08.M_cumule} M cumulés (R-268) ; repris du même record, N0.5 (la cheville inversée) diverge (R-264). La vitesse tenue avec au moins 20 robots debout sur 30 ; le banc monte d’un cahier à l’autre (50 à 80, 60 à 90, puis 80 à 110 cm/s demandés).`}
+			? `The running lineage of N0.1: born from scratch at 40 M (${nf(lig[0].v, 2)} cm/s, R-248), taken up six times, ${nf(lig[lig.length - 1].v, 2)} cm/s at ${lig[lig.length - 1].M_cumule} M (R-263). In grey, six new lineages born from scratch with the full recipe, 40 M each, judged on the 60-90 cm/s bench (R-260); the lineage at 400 and 480 M on the 80-110 bench. Then ${nomN08}, a different body taken up from this lineage: ${nf(n08.v, 2)} cm/s at ${n08.M_cumule} M added up (R-268); taken up from the same record, N0.5 (the inverted ankle) diverges (R-264). Speed held with at least 20 of 30 robots standing; the bench rises from one notebook to the next (50-80, 60-90, then 80-110 cm/s requested).`
+			: `La lignée de la course de N0.1 : née de zéro à 40 M (${nf(lig[0].v, 2)} cm/s, R-248), reprise six fois, ${nf(lig[lig.length - 1].v, 2)} cm/s à ${lig[lig.length - 1].M_cumule} M (R-263). En gris, six lignées neuves nées de zéro avec la recette entière, 40 M chacune, jugées au banc 60 à 90 cm/s (R-260) ; la lignée à 400 et 480 M, au banc 80 à 110. Puis ${nomN08}, un autre corps repris de cette lignée : ${nf(n08.v, 2)} cm/s à ${n08.M_cumule} M cumulés (R-268) ; repris du même record, N0.5 (la cheville inversée) diverge (R-264). La vitesse tenue avec au moins 20 robots debout sur 30 ; le banc monte d’un cahier à l’autre (50 à 80, 60 à 90, puis 80 à 110 cm/s demandés).`}
 	</figcaption>
 </figure>
 
