@@ -7,6 +7,12 @@ import path from 'node:path';
 
 const PAGES = path.join(process.cwd(), 'src', 'pages');
 
+// Les pages dont le nom change d'une langue à l'autre (12.12.2026 : « L'histoire des robots », /histoire/ ↔ /en/history/,
+// navitek-recherche/construire_histoire.py, dyad) : la page française et sa version anglaise, sans barre finale. Le menu, la pastille
+// de langue, les liens hreflang et le plan du site passent par ici.
+const PAIRES: Record<string, string> = { '/histoire': '/en/history' };
+const INVERSES: Record<string, string> = Object.fromEntries(Object.entries(PAIRES).map(([fr, en]) => [en, fr]));
+
 /** le chemin sans sa barre finale ('/' pour l'accueil) */
 export function net(chemin: string): string {
 	return chemin.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
@@ -27,7 +33,7 @@ export function estAnglais(chemin: string): boolean {
 /** la même page dans l'autre langue, avec sa barre finale ; undefined si elle n'existe pas */
 export function enFace(chemin: string): string | undefined {
 	const c = net(chemin);
-	const cible = estAnglais(c) ? c.slice(3) || '/' : c === '/' ? '/en' : '/en' + c;
+	const cible = INVERSES[c] ?? PAIRES[c] ?? (estAnglais(c) ? c.slice(3) || '/' : c === '/' ? '/en' : '/en' + c);
 	if (!existe(cible)) return undefined;
 	return cible === '/' ? '/' : cible + '/';
 }
@@ -35,6 +41,6 @@ export function enFace(chemin: string): string | undefined {
 /** un lien du menu (une page française), vu depuis l'anglais : sa version anglaise, si elle existe */
 export function versAnglais(href: string): string | undefined {
 	const c = net(href);
-	const cible = c === '/' ? '/en' : '/en' + c;
+	const cible = PAIRES[c] ?? (c === '/' ? '/en' : '/en' + c);
 	return existe(cible) ? cible + '/' : undefined;
 }

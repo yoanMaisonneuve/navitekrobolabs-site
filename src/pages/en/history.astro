@@ -1,0 +1,68 @@
+---
+/**
+ * The history of robots: the English version of /histoire/ (12.12.2026). Written by navitek-recherche/construire_histoire.py
+ * (dyad repository), never by hand: the data is src/data/histoire.json (extracted as is from the prototype
+ * communication/cmo/navitek/histoire-timeline.html), the static body src/data/histoire-en.html, the style
+ * src/styles/histoire.css, the script public/histoire/histoire.js; the voice, public/en/history-lecture.mp3
+ * (navitek-recherche/HISTOIRE-lecture-en.txt).
+ */
+import Base from '../../layouts/Base.astro';
+import texte from '../../data/histoire-en.html?raw';
+import donnees from '../../data/histoire.json';
+import '../../styles/pages.css';
+import '../../styles/histoire.css';
+
+// les données du prototype, embarquées telles quelles (compactées) : le script les relit dans <script id="data">
+const json = JSON.stringify(donnees).replace(/</g, '\\u003c');
+---
+
+<Base
+	title="The history of robots — Navitek Robolabs"
+	description="A timeline studio: the history of robots and of the components that made them possible, from 1206 to today. 172 milestones, 12 lanes, 5 eras, 141 sources."
+	current="histoire"
+	langue="en"
+	pageClass="histoire"
+	maj="2026-12-12"
+>
+	<header class="p-tete">
+		<p class="p-sur">History · 1206 to today</p>
+		<h1 class="p-titre">The history of robots</h1>
+		<p class="p-chapeau">From water-driven automata to humanoids running a half marathon: robots, and above all the components that made them possible. Tap a component to see the robots it enabled, or a robot to see what makes it work.</p>
+		<ul class="hi-chiffres"><li><b>172</b> <span>milestones</span></li><li><b>12</b> <span>lanes</span></li><li><b>5</b> <span>eras</span></li><li><b>141</b> <span>sources</span></li></ul>
+	</header>
+
+	<div class="lh" role="region" aria-label="Read aloud">
+		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
+		<select id="lh-vit" aria-label="Speed"><option value="1">1 ×</option><option value="1.25">1.25 ×</option><option value="1.5">1.5 ×</option></select>
+		<span id="lh-temps">about 4 min</span>
+		<audio id="lh-audio" src="/en/history-lecture.mp3" preload="none"></audio>
+	</div>
+
+	<div class="hi" set:html={texte} />
+	<script is:inline id="data" type="application/json" set:html={json} />
+	<script is:inline src="/histoire/histoire.js" defer></script>
+</Base>
+
+<script>
+	const a = document.getElementById('lh-audio') as HTMLAudioElement;
+	const b = document.getElementById('lh-btn')!;
+	const l = document.getElementById('lh-lbl')!;
+	const i = document.getElementById('lh-ico')!;
+	const v = document.getElementById('lh-vit') as HTMLSelectElement;
+	const t = document.getElementById('lh-temps')!;
+	const m = (s: number) => {
+		s = Math.max(0, Math.floor(s || 0));
+		return Math.floor(s / 60) + ' min ' + ('0' + (s % 60)).slice(-2) + ' s';
+	};
+	b.addEventListener('click', () => {
+		if (a.paused) {
+			a.playbackRate = parseFloat(v.value);
+			a.play().catch(() => (l.textContent = 'Tap again to play'));
+		} else a.pause();
+	});
+	a.addEventListener('play', () => { l.textContent = 'Pause'; i.setAttribute('d', 'M4 2h4v14H4zM10 2h4v14h-4z'); });
+	a.addEventListener('pause', () => { l.textContent = 'Resume'; i.setAttribute('d', 'M4 2l12 7-12 7z'); });
+	a.addEventListener('ended', () => { l.textContent = 'Read aloud'; i.setAttribute('d', 'M4 2l12 7-12 7z'); });
+	a.addEventListener('timeupdate', () => (t.textContent = m(a.currentTime) + ' of ' + m(a.duration)));
+	v.addEventListener('change', () => (a.playbackRate = parseFloat(v.value)));
+</script>

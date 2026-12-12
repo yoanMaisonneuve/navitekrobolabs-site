@@ -1,0 +1,4142 @@
+{
+ "version": 1,
+ "updated": "2026-12-12",
+ "lanes": [
+  {
+   "id": "auto",
+   "group": "robots",
+   "fr": "Automates et fiction",
+   "en": "Automata and fiction"
+  },
+  {
+   "id": "ind",
+   "group": "robots",
+   "fr": "Robots industriels",
+   "en": "Industrial robots"
+  },
+  {
+   "id": "serv",
+   "group": "robots",
+   "fr": "Service et maison",
+   "en": "Service and home"
+  },
+  {
+   "id": "pat",
+   "group": "robots",
+   "fr": "Pattes et chiens",
+   "en": "Legs and dogs"
+  },
+  {
+   "id": "hum",
+   "group": "robots",
+   "fr": "Humanoïdes",
+   "en": "Humanoids"
+  },
+  {
+   "id": "esp",
+   "group": "robots",
+   "fr": "Espace et médecine",
+   "en": "Space and medicine"
+  },
+  {
+   "id": "vis",
+   "group": "composants",
+   "fr": "Vision et caméras",
+   "en": "Vision and cameras"
+  },
+  {
+   "id": "ia",
+   "group": "composants",
+   "fr": "Intelligence artificielle",
+   "en": "Artificial intelligence"
+  },
+  {
+   "id": "cap",
+   "group": "composants",
+   "fr": "Capteurs",
+   "en": "Sensors"
+  },
+  {
+   "id": "act",
+   "group": "composants",
+   "fr": "Actionneurs",
+   "en": "Actuators"
+  },
+  {
+   "id": "ener",
+   "group": "composants",
+   "fr": "Énergie",
+   "en": "Energy"
+  },
+  {
+   "id": "calc",
+   "group": "composants",
+   "fr": "Calcul et logiciel",
+   "en": "Computing and software"
+  }
+ ],
+ "eras": [
+  {
+   "id": "emerveiller",
+   "start": 1200,
+   "end": 1947.99,
+   "fr": "Émerveiller",
+   "en": "Amaze",
+   "sub": {
+    "fr": "1206 à 1947",
+    "en": "1206 to 1947"
+   },
+   "text": {
+    "fr": "Avant l'électronique, des horlogers et des ingénieurs construisent des machines qui imitent la vie. La fiction donne le mot « robot » et ses premières règles.",
+    "en": "Before electronics, clockmakers and engineers build machines that imitate life. Fiction supplies the word 'robot' and its first rules."
+   }
+  },
+  {
+   "id": "obeir",
+   "start": 1948,
+   "end": 1979.99,
+   "fr": "Obéir",
+   "en": "Obey",
+   "sub": {
+    "fr": "1948 à 1979",
+    "en": "1948 to 1979"
+   },
+   "text": {
+    "fr": "Les robots entrent à l'usine pour répéter des gestes durs et dangereux. Le laser, le capteur CCD et le microprocesseur arrivent en même temps.",
+    "en": "Robots enter the factory to repeat hard, dangerous motions. The laser, the CCD sensor and the microprocessor arrive at the same time."
+   }
+  },
+  {
+   "id": "percevoir",
+   "start": 1980,
+   "end": 2004.99,
+   "fr": "Percevoir",
+   "en": "Perceive",
+   "sub": {
+    "fr": "1980 à 2004",
+    "en": "1980 to 2004"
+   },
+   "text": {
+    "fr": "Des capteurs sur puce, le GPS et la batterie lithium-ion font sortir les robots de l'usine : vers Mars, l'hôpital, la pelouse et le salon.",
+    "en": "Sensors on a chip, GPS and the lithium-ion battery take robots out of the factory: to Mars, the hospital, the lawn and the living room."
+   }
+  },
+  {
+   "id": "apprendre",
+   "start": 2005,
+   "end": 2021.99,
+   "fr": "Apprendre",
+   "en": "Learn",
+   "sub": {
+    "fr": "2005 à 2021",
+    "en": "2005 to 2021"
+   },
+   "text": {
+    "fr": "La carte graphique, les grandes bases d'images et la simulation rendent l'apprentissage profond utile. Les robots à pattes deviennent agiles et abordables.",
+    "en": "Graphics cards, large image datasets and simulation make deep learning useful. Legged robots become agile and affordable."
+   }
+  },
+  {
+   "id": "cohabiter",
+   "start": 2022,
+   "end": 2026.99,
+   "fr": "Cohabiter",
+   "en": "Live alongside",
+   "sub": {
+    "fr": "2022 à aujourd’hui",
+    "en": "2022 to today"
+   },
+   "text": {
+    "fr": "Les modèles vision-langage-action et la baisse des prix lancent la course aux humanoïdes, des usines jusqu'aux premières maisons.",
+    "en": "Vision-language-action models and falling prices launch the humanoid race, from factories to the first homes."
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "aljazari-1206",
+   "sort": 1206,
+   "date": {
+    "fr": "1206",
+    "en": "1206"
+   },
+   "lane": "auto",
+   "title": {
+    "fr": "Le livre d'al-Jazari",
+    "en": "Al-Jazari's book"
+   },
+   "why": {
+    "fr": "Un ingénieur décrit des automates à eau : horloge-éléphant, fontaine-paon, musiciens sur un bateau.",
+    "en": "An engineer describes water-driven automata: an elephant clock, a peacock fountain, musicians on a boat."
+   },
+   "source": "https://www.nationalgeographic.com/history/history-magazine/article/ismail-al-jazari-muslim-inventor-called-father-robotics",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "emerveiller"
+  },
+  {
+   "id": "leonard-1495",
+   "sort": 1495,
+   "date": {
+    "fr": "vers 1495",
+    "en": "c. 1495"
+   },
+   "lane": "auto",
+   "title": {
+    "fr": "Le chevalier mécanique de Léonard",
+    "en": "Leonardo's mechanical knight"
+   },
+   "why": {
+    "fr": "Une armure mue par poulies et câbles s'assoit, bouge les bras et lève sa visière.",
+    "en": "A suit of armour driven by pulleys and cables sits, moves its arms and lifts its visor."
+   },
+   "source": "https://openculture.com/2024/02/the-armored-knight-robot-designed-by-leonardo-da-vinci-circa-1495.html",
+   "confidence": "p",
+   "links": [],
+   "pivot": false,
+   "era": "emerveiller"
+  },
+  {
+   "id": "vaucanson-1738",
+   "sort": 1738.1,
+   "date": {
+    "fr": "février 1738",
+    "en": "February 1738"
+   },
+   "lane": "auto",
+   "title": {
+    "fr": "Le joueur de flûte de Vaucanson",
+    "en": "Vaucanson's flute player"
+   },
+   "why": {
+    "fr": "Un automate souffle dans une vraie flûte et joue douze airs devant Paris.",
+    "en": "An automaton blows into a real flute and plays twelve tunes for Paris."
+   },
+   "source": "https://www.aps.org/apsnews/2018/02/vaucanson-flute-playing-automaton",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "emerveiller"
+  },
+  {
+   "id": "jaquetdroz-1768",
+   "sort": 1768,
+   "date": {
+    "fr": "1768 à 1774",
+    "en": "1768 to 1774"
+   },
+   "lane": "auto",
+   "title": {
+    "fr": "L'Écrivain de Jaquet-Droz",
+    "en": "Jaquet-Droz's Writer"
+   },
+   "why": {
+    "fr": "Un enfant mécanique écrit un texte qu'on peut changer : un programme avant la lettre. Il fonctionne encore.",
+    "en": "A mechanical child writes a text that can be changed: a program before the word existed. It still works."
+   },
+   "source": "https://www.lindahall.org/about/news/scientist-of-the-day/pierre-jaquet-droz/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "emerveiller"
+  },
+  {
+   "id": "rur-1920",
+   "sort": 1920,
+   "date": {
+    "fr": "1920",
+    "en": "1920"
+   },
+   "lane": "auto",
+   "title": {
+    "fr": "R.U.R. : le mot « robot » naît",
+    "en": "R.U.R.: the word 'robot' is born"
+   },
+   "why": {
+    "fr": "La pièce de Karel Čapek tire « robot » du tchèque robota, la corvée.",
+    "en": "Karel Čapek's play takes 'robot' from the Czech robota, forced labour."
+   },
+   "source": "https://thereader.mitpress.mit.edu/origin-word-robot-rur",
+   "confidence": "v",
+   "links": [],
+   "pivot": true,
+   "era": "emerveiller"
+  },
+  {
+   "id": "elektro-1939",
+   "sort": 1939,
+   "date": {
+    "fr": "1939",
+    "en": "1939"
+   },
+   "lane": "auto",
+   "title": {
+    "fr": "Elektro de Westinghouse",
+    "en": "Westinghouse's Elektro"
+   },
+   "why": {
+    "fr": "Un robot à relais obéit à la voix et bouge la tête et les bras devant le public.",
+    "en": "A relay-driven robot obeys voice commands and moves its head and arms for the public."
+   },
+   "source": "https://www.computerhistory.org/timeline/ai-robotics/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "emerveiller"
+  },
+  {
+   "id": "asimov-1942",
+   "sort": 1942.2,
+   "date": {
+    "fr": "mars 1942",
+    "en": "March 1942"
+   },
+   "lane": "auto",
+   "title": {
+    "fr": "Les trois lois d'Asimov",
+    "en": "Asimov's three laws"
+   },
+   "why": {
+    "fr": "La nouvelle « Runaround » énonce pour la première fois les trois lois au complet.",
+    "en": "The story 'Runaround' states all three laws for the first time."
+   },
+   "source": "https://sf-encyclopedia.com/entry/laws_of_robotics",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "emerveiller"
+  },
+  {
+   "id": "walter-1948",
+   "sort": 1948.3,
+   "date": {
+    "fr": "1948",
+    "en": "1948"
+   },
+   "lane": "auto",
+   "title": {
+    "fr": "Les tortues de Grey Walter",
+    "en": "Grey Walter's tortoises"
+   },
+   "why": {
+    "fr": "De petits robots à deux « neurones » cherchent la lumière : les premiers robots autonomes.",
+    "en": "Small robots with two 'neurons' seek light: the first autonomous robots."
+   },
+   "source": "https://spectrum.ieee.org/meet-roombas-ancestor-cybernetic-tortoise",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "turing-1950",
+   "sort": 1950,
+   "date": {
+    "fr": "1950",
+    "en": "1950"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "« Une machine peut-elle penser? »",
+    "en": "'Can machines think?'"
+   },
+   "why": {
+    "fr": "Turing pose la question et propose le jeu de l'imitation.",
+    "en": "Turing asks the question and proposes the imitation game."
+   },
+   "source": "https://web-archive.southampton.ac.uk/cogprints.org/499/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "squee-1951",
+   "sort": 1951,
+   "date": {
+    "fr": "1951",
+    "en": "1951"
+   },
+   "lane": "auto",
+   "title": {
+    "fr": "Squee, l'écureuil robot",
+    "en": "Squee, the robot squirrel"
+   },
+   "why": {
+    "fr": "Il repère des balles de tennis à la lumière et les rapporte à son nid.",
+    "en": "It finds tennis balls by light and carries them back to its nest."
+   },
+   "source": "https://www.computerhistory.org/timeline/ai-robotics/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "devol-1954",
+   "sort": 1954.93,
+   "date": {
+    "fr": "décembre 1954",
+    "en": "December 1954"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Le brevet de George Devol",
+    "en": "George Devol's patent"
+   },
+   "why": {
+    "fr": "Devol dépose l'idée d'un bras qui rejoue des gestes enregistrés.",
+    "en": "Devol files the idea of an arm that replays recorded motions."
+   },
+   "source": "https://www.smithsonianmag.com/smart-news/story-first-industrial-robot-180967442/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "dartmouth-1956",
+   "sort": 1956.5,
+   "date": {
+    "fr": "1956",
+    "en": "1956"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Dartmouth nomme l'IA",
+    "en": "Dartmouth names AI"
+   },
+   "why": {
+    "fr": "Un atelier d'été donne son nom à l'« intelligence artificielle ».",
+    "en": "A summer workshop gives 'artificial intelligence' its name."
+   },
+   "source": "https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth",
+   "confidence": "v",
+   "links": [
+    "turing-1950"
+   ],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "harmonic-1957",
+   "sort": 1957,
+   "date": {
+    "fr": "1957",
+    "en": "1957"
+   },
+   "lane": "act",
+   "title": {
+    "fr": "L'engrenage harmonique",
+    "en": "The harmonic drive"
+   },
+   "why": {
+    "fr": "Un réducteur compact et sans jeu, devenu l'articulation type des bras robotiques.",
+    "en": "A compact, backlash-free reducer that became the standard robot-arm joint."
+   },
+   "source": "https://en.wikipedia.org/wiki/Harmonic_drive",
+   "confidence": "p",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "perceptron-1958",
+   "sort": 1958.5,
+   "date": {
+    "fr": "juillet 1958",
+    "en": "July 1958"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Le perceptron",
+    "en": "The perceptron"
+   },
+   "why": {
+    "fr": "Premier réseau de neurones qui apprend, sur un IBM 704.",
+    "en": "The first neural network that learns, on an IBM 704."
+   },
+   "source": "https://news.cornell.edu/node/313946",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "laser-1960",
+   "sort": 1960.37,
+   "date": {
+    "fr": "mai 1960",
+    "en": "May 1960"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "Le premier laser",
+    "en": "The first laser"
+   },
+   "why": {
+    "fr": "Sans laser, pas de télémètre laser ni de LiDAR.",
+    "en": "No laser, no laser rangefinder and no LiDAR."
+   },
+   "source": "https://hrl.com/about/laser",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "unimate-1961",
+   "sort": 1961,
+   "date": {
+    "fr": "1961",
+    "en": "1961"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Unimate entre chez GM",
+    "en": "Unimate goes to work at GM"
+   },
+   "why": {
+    "fr": "Premier robot sur une vraie chaîne : il manipule des pièces de fonderie brûlantes.",
+    "en": "The first robot on a real production line: it handles red-hot die castings."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [
+    "devol-1954"
+   ],
+   "pivot": true,
+   "era": "obeir"
+  },
+  {
+   "id": "versatran-1962",
+   "sort": 1962,
+   "date": {
+    "fr": "1962",
+    "en": "1962"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Versatran",
+    "en": "Versatran"
+   },
+   "why": {
+    "fr": "Premier robot cylindrique ; six unités partent chez Ford.",
+    "en": "The first cylindrical robot; six units go to Ford."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "bldc-1962",
+   "sort": 1962.5,
+   "date": {
+    "fr": "1962",
+    "en": "1962"
+   },
+   "lane": "act",
+   "title": {
+    "fr": "Le moteur sans balais",
+    "en": "The brushless motor"
+   },
+   "why": {
+    "fr": "L'électronique remplace les balais : le moteur des drones et des robots à pattes.",
+    "en": "Electronics replace the brushes: the motor of drones and legged robots."
+   },
+   "source": "https://en.wikipedia.org/wiki/Brushless_DC_electric_motor",
+   "confidence": "p",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "roberts-1963",
+   "sort": 1963,
+   "date": {
+    "fr": "1963",
+    "en": "1963"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "Un ordinateur voit des blocs en 3D",
+    "en": "A computer sees blocks in 3D"
+   },
+   "why": {
+    "fr": "La thèse de Larry Roberts reconstruit des formes 3D à partir d'une photo.",
+    "en": "Larry Roberts's thesis rebuilds 3D shapes from a photograph."
+   },
+   "source": "https://dspace.mit.edu/handle/1721.1/11589",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "servo-1965",
+   "sort": 1965,
+   "date": {
+    "fr": "années 1960",
+    "en": "1960s"
+   },
+   "lane": "act",
+   "title": {
+    "fr": "Le servo de modélisme",
+    "en": "The hobby servo"
+   },
+   "why": {
+    "fr": "Une impulsion de 1 à 2 ms fixe l'angle : ce standard anime encore les petits robots.",
+    "en": "A 1 to 2 ms pulse sets the angle: this standard still drives small robots."
+   },
+   "source": "https://hobbyking.com/fr_fr/blog/the_history_and_development_of_the_rc_servo",
+   "confidence": "p",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "shakey-1966",
+   "sort": 1966,
+   "date": {
+    "fr": "1966 à 1972",
+    "en": "1966 to 1972"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Shakey",
+    "en": "Shakey"
+   },
+   "why": {
+    "fr": "Premier robot mobile qui perçoit, planifie un trajet et déplace des objets.",
+    "en": "The first mobile robot that perceives, plans a route and moves objects."
+   },
+   "source": "https://sri.com/hoi/shakey-the-robot",
+   "confidence": "v",
+   "links": [
+    "laser-1960",
+    "dartmouth-1956"
+   ],
+   "pivot": true,
+   "era": "obeir"
+  },
+  {
+   "id": "summervision-1966",
+   "sort": 1966.5,
+   "date": {
+    "fr": "juillet 1966",
+    "en": "July 1966"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "Le projet de vision d'un été",
+    "en": "The Summer Vision Project"
+   },
+   "why": {
+    "fr": "Le MIT pense faire voir un ordinateur en un été ; le problème occupera des décennies.",
+    "en": "MIT thinks a computer can be made to see in one summer; it will take decades."
+   },
+   "source": "https://dspace.mit.edu/handle/1721.1/6125",
+   "confidence": "v",
+   "links": [
+    "roberts-1963"
+   ],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "stanfordarm-1969",
+   "sort": 1969,
+   "date": {
+    "fr": "1969",
+    "en": "1969"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Le bras de Stanford",
+    "en": "The Stanford Arm"
+   },
+   "why": {
+    "fr": "Premier bras électrique commandé par ordinateur qui marche vraiment.",
+    "en": "The first electric, computer-controlled arm that really works."
+   },
+   "source": "https://www.computerhistory.org/timeline/ai-robotics/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "kawasaki-1969",
+   "sort": 1969.5,
+   "date": {
+    "fr": "1969",
+    "en": "1969"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Kawasaki-Unimate 2000",
+    "en": "Kawasaki-Unimate 2000"
+   },
+   "why": {
+    "fr": "Premier robot industriel fabriqué au Japon.",
+    "en": "The first industrial robot built in Japan."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [
+    "unimate-1961"
+   ],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "ccd-1969",
+   "sort": 1969.79,
+   "date": {
+    "fr": "octobre 1969",
+    "en": "October 1969"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "Le capteur CCD",
+    "en": "The CCD sensor"
+   },
+   "why": {
+    "fr": "La lumière devient des charges électriques lisibles : l'ancêtre des caméras numériques.",
+    "en": "Light becomes readable electric charge: the ancestor of digital cameras."
+   },
+   "source": "https://ethw.org/Milestones:Charge-Coupled_Device%2C_1969",
+   "confidence": "v",
+   "links": [],
+   "pivot": true,
+   "era": "obeir"
+  },
+  {
+   "id": "lunokhod-1970",
+   "sort": 1970.87,
+   "date": {
+    "fr": "novembre 1970",
+    "en": "November 1970"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Lunokhod 1",
+    "en": "Lunokhod 1"
+   },
+   "why": {
+    "fr": "Premier robot à rouler sur un autre astre : plus de 10 km sur la Lune.",
+    "en": "The first robot to drive on another world: over 10 km on the Moon."
+   },
+   "source": "https://spacenews.com/nov-10-1970-soviets-send-robots-moon/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "i4004-1971",
+   "sort": 1971.87,
+   "date": {
+    "fr": "novembre 1971",
+    "en": "November 1971"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "Intel 4004",
+    "en": "Intel 4004"
+   },
+   "why": {
+    "fr": "Tout un processeur sur une puce : le cerveau des robots se miniaturise.",
+    "en": "A whole processor on one chip: the robot's brain shrinks."
+   },
+   "source": "https://www.computerhistory.org/tdih/November/15",
+   "confidence": "v",
+   "links": [],
+   "pivot": true,
+   "era": "obeir"
+  },
+  {
+   "id": "famulus-1973",
+   "sort": 1973,
+   "date": {
+    "fr": "1973",
+    "en": "1973"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "KUKA Famulus",
+    "en": "KUKA Famulus"
+   },
+   "why": {
+    "fr": "Premier robot à six axes tous mus par des moteurs électriques.",
+    "en": "The first robot with six electrically driven axes."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "wabot1-1973",
+   "sort": 1973.1,
+   "date": {
+    "fr": "1970 à 1973",
+    "en": "1970 to 1973"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "WABOT-1",
+    "en": "WABOT-1"
+   },
+   "why": {
+    "fr": "Premier humanoïde grandeur nature : il marche, saisit et parle japonais.",
+    "en": "The first full-scale humanoid: it walks, grasps and speaks Japanese."
+   },
+   "source": "https://www.humanoid.waseda.ac.jp/booklet/kato_2.html",
+   "confidence": "v",
+   "links": [],
+   "pivot": true,
+   "era": "obeir"
+  },
+  {
+   "id": "forcetorque-1973",
+   "sort": 1973.5,
+   "date": {
+    "fr": "années 1970",
+    "en": "1970s"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "Le capteur de force au poignet",
+    "en": "The wrist force sensor"
+   },
+   "why": {
+    "fr": "Le robot sent les forces à son poignet ; la commande en force suit.",
+    "en": "The robot feels forces at its wrist; force control follows."
+   },
+   "source": "https://robohub.org/robotic-force-torque-sensors-a-brief-history/",
+   "confidence": "p",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "irb6-1974",
+   "sort": 1974,
+   "date": {
+    "fr": "1974",
+    "en": "1974"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "ASEA IRB 6",
+    "en": "ASEA IRB 6"
+   },
+   "why": {
+    "fr": "Premier robot industriel électrique piloté par un microprocesseur.",
+    "en": "The first electric industrial robot controlled by a microprocessor."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [
+    "i4004-1971"
+   ],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "whittingham-1975",
+   "sort": 1975,
+   "date": {
+    "fr": "années 1970",
+    "en": "1970s"
+   },
+   "lane": "ener",
+   "title": {
+    "fr": "La batterie au lithium de Whittingham",
+    "en": "Whittingham's lithium battery"
+   },
+   "why": {
+    "fr": "Pendant la crise du pétrole naît la première batterie au lithium rechargeable.",
+    "en": "During the oil crisis, the first rechargeable lithium battery is born."
+   },
+   "source": "https://www.nobelprize.org/prizes/chemistry/2019/press-release/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "kodak-1975",
+   "sort": 1975.95,
+   "date": {
+    "fr": "décembre 1975",
+    "en": "December 1975"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "Premier appareil photo numérique",
+    "en": "First digital camera"
+   },
+   "why": {
+    "fr": "100 × 100 pixels, 23 secondes pour écrire une image sur cassette.",
+    "en": "100 × 100 pixels, 23 seconds to write one image to tape."
+   },
+   "source": "https://spectrum.ieee.org/first-digital-camera-history",
+   "confidence": "v",
+   "links": [
+    "ccd-1969"
+   ],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "viking-1976",
+   "sort": 1976.5,
+   "date": {
+    "fr": "1976",
+    "en": "1976"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Les bras des sondes Viking",
+    "en": "The Viking landers' arms"
+   },
+   "why": {
+    "fr": "Des bras robotisés prélèvent le sol de Mars.",
+    "en": "Robotic arms scoop Martian soil."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "puma-1978",
+   "sort": 1978,
+   "date": {
+    "fr": "1978",
+    "en": "1978"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "PUMA",
+    "en": "PUMA"
+   },
+   "why": {
+    "fr": "Un bras d'assemblage programmable qui devient le standard des laboratoires.",
+    "en": "A programmable assembly arm that becomes the lab standard."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [
+    "stanfordarm-1969"
+   ],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "scara-1978",
+   "sort": 1978.5,
+   "date": {
+    "fr": "1978",
+    "en": "1978"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Le bras SCARA",
+    "en": "The SCARA arm"
+   },
+   "why": {
+    "fr": "Souple à l'horizontale, rigide à la verticale : idéal pour assembler vite.",
+    "en": "Compliant sideways, stiff vertically: ideal for fast assembly."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "stanfordcart-1979",
+   "sort": 1979,
+   "date": {
+    "fr": "1979",
+    "en": "1979"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Le chariot de Stanford",
+    "en": "The Stanford Cart"
+   },
+   "why": {
+    "fr": "Il traverse seul une pièce encombrée en voyant en stéréo.",
+    "en": "It crosses a cluttered room on its own using stereo vision."
+   },
+   "source": "https://www.computerhistory.org/timeline/ai-robotics/",
+   "confidence": "v",
+   "links": [
+    "roberts-1963"
+   ],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
+   "id": "goodenough-1980",
+   "sort": 1980,
+   "date": {
+    "fr": "1980",
+    "en": "1980"
+   },
+   "lane": "ener",
+   "title": {
+    "fr": "La cathode de Goodenough",
+    "en": "Goodenough's cathode"
+   },
+   "why": {
+    "fr": "L'oxyde de cobalt double presque la tension de la batterie.",
+    "en": "Cobalt oxide nearly doubles the battery's voltage."
+   },
+   "source": "https://www.nobelprize.org/prizes/chemistry/2019/press-release/",
+   "confidence": "v",
+   "links": [
+    "whittingham-1975"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "polaroid-1980",
+   "sort": 1980.5,
+   "date": {
+    "fr": "vers 1980",
+    "en": "c. 1980"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "Le sonar Polaroid",
+    "en": "The Polaroid sonar"
+   },
+   "why": {
+    "fr": "Fait pour la mise au point des appareils photo, il devient le sonar des robots mobiles.",
+    "en": "Made for camera autofocus, it becomes the sonar of mobile robots."
+   },
+   "source": "https://acousticstoday.org/issues/2020AT/Winter2020/files/basic-html/page31.html",
+   "confidence": "p",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "canadarm-1981",
+   "sort": 1981.87,
+   "date": {
+    "fr": "novembre 1981",
+    "en": "November 1981"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Canadarm",
+    "en": "Canadarm"
+   },
+   "why": {
+    "fr": "Le bras canadien de 15 m vole sur la navette ; il servira sur 90 missions.",
+    "en": "The 15 m Canadian arm flies on the Shuttle; it will serve on 90 missions."
+   },
+   "source": "https://asc-csa.gc.ca/eng/canadarm/flight.asp",
+   "confidence": "v",
+   "links": [],
+   "pivot": true,
+   "era": "percevoir"
+  },
+  {
+   "id": "marr-1982",
+   "sort": 1982,
+   "date": {
+    "fr": "1982",
+    "en": "1982"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "« Vision » de David Marr",
+    "en": "David Marr's 'Vision'"
+   },
+   "why": {
+    "fr": "La vision vue comme un calcul en étapes, de l'image brute à la forme 3D.",
+    "en": "Vision as computation in stages, from raw image to 3D shape."
+   },
+   "source": "https://link.springer.com/article/10.1038/298691a0",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "dolphin-1983",
+   "sort": 1983,
+   "date": {
+    "fr": "1983",
+    "en": "1983"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Premier robot de piscine Dolphin",
+    "en": "First Dolphin pool robot"
+   },
+   "why": {
+    "fr": "Le nettoyage de piscine devient l'un des premiers métiers des robots à la maison.",
+    "en": "Pool cleaning becomes one of robots' first jobs at home."
+   },
+   "source": "https://maytronics.com/corporate/maytronics-timeline.html",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "adeptone-1984",
+   "sort": 1984,
+   "date": {
+    "fr": "1984",
+    "en": "1984"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "AdeptOne",
+    "en": "AdeptOne"
+   },
+   "why": {
+    "fr": "Premier SCARA à entraînement direct, sans réducteur.",
+    "en": "The first direct-drive SCARA, with no gearbox."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [
+    "scara-1978"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "wabot2-1984",
+   "sort": 1984.1,
+   "date": {
+    "fr": "1980 à 1984",
+    "en": "1980 to 1984"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "WABOT-2",
+    "en": "WABOT-2"
+   },
+   "why": {
+    "fr": "Un humanoïde lit une partition et joue de l'orgue.",
+    "en": "A humanoid reads sheet music and plays the organ."
+   },
+   "source": "https://www.humanoid.waseda.ac.jp/booklet/kato_2.html",
+   "confidence": "v",
+   "links": [
+    "wabot1-1973"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "raibert-1984",
+   "sort": 1984.45,
+   "date": {
+    "fr": "1984",
+    "en": "1984"
+   },
+   "lane": "pat",
+   "title": {
+    "fr": "Le sauteur à une patte de Raibert",
+    "en": "Raibert's one-legged hopper"
+   },
+   "why": {
+    "fr": "Une machine court et garde l'équilibre en sautant sur une seule patte.",
+    "en": "A machine runs and balances by hopping on a single leg."
+   },
+   "source": "https://publications.ri.cmu.edu/experiments-in-balance-with-a-3d-one-legged-hopping-machine",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "yoshino-1985",
+   "sort": 1985,
+   "date": {
+    "fr": "1985",
+    "en": "1985"
+   },
+   "lane": "ener",
+   "title": {
+    "fr": "La batterie de Yoshino",
+    "en": "Yoshino's battery"
+   },
+   "why": {
+    "fr": "Une anode en carbone rend la batterie sûre et vendable.",
+    "en": "A carbon anode makes the battery safe and sellable."
+   },
+   "source": "https://www.nobelprize.org/prizes/chemistry/2019/press-release/",
+   "confidence": "v",
+   "links": [
+    "goodenough-1980"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "hondae0-1986",
+   "sort": 1986,
+   "date": {
+    "fr": "1986",
+    "en": "1986"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Honda E0",
+    "en": "Honda E0"
+   },
+   "why": {
+    "fr": "Honda commence la marche à deux pattes, à 15 secondes par pas.",
+    "en": "Honda starts two-legged walking, at 15 seconds per step."
+   },
+   "source": "https://global.honda/en/ASIMO/history/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "backprop-1986",
+   "sort": 1986.8,
+   "date": {
+    "fr": "octobre 1986",
+    "en": "October 1986"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "La rétropropagation",
+    "en": "Backpropagation"
+   },
+   "why": {
+    "fr": "La méthode qui entraîne des réseaux à plusieurs couches.",
+    "en": "The method that trains multi-layer networks."
+   },
+   "source": "https://ui.adsabs.harvard.edu/abs/1986Natur.323..533R/abstract",
+   "confidence": "v",
+   "links": [
+    "perceptron-1958"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "helpmate-1988",
+   "sort": 1988,
+   "date": {
+    "fr": "1988",
+    "en": "1988"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "HelpMate",
+    "en": "HelpMate"
+   },
+   "why": {
+    "fr": "Premier robot mobile autonome à transporter du matériel dans un hôpital.",
+    "en": "The first autonomous mobile robot to carry supplies in a hospital."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "adxl50-1991",
+   "sort": 1991,
+   "date": {
+    "fr": "1991",
+    "en": "1991"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "L'accéléromètre MEMS ADXL50",
+    "en": "The ADXL50 MEMS accelerometer"
+   },
+   "why": {
+    "fr": "Un capteur d'inertie sur puce à quelques dollars, d'abord pour les coussins gonflables.",
+    "en": "An inertial sensor on a chip for a few dollars, first for airbags."
+   },
+   "source": "https://www.digikey.com/en/blog/mems-sensors-are-good-but-the-revolution-is-just-beginning",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "liion-1991",
+   "sort": 1991.5,
+   "date": {
+    "fr": "1991",
+    "en": "1991"
+   },
+   "lane": "ener",
+   "title": {
+    "fr": "Sony vend le lithium-ion",
+    "en": "Sony sells lithium-ion"
+   },
+   "why": {
+    "fr": "La batterie légère et rechargeable entre sur le marché ; elle alimentera les robots mobiles.",
+    "en": "The light rechargeable battery reaches the market; it will power mobile robots."
+   },
+   "source": "https://www.batterydesign.net/sony-lithium-ion-batteries-worlds-first-commercialized-lib-1991/",
+   "confidence": "v",
+   "links": [
+    "yoshino-1985"
+   ],
+   "pivot": true,
+   "era": "percevoir"
+  },
+  {
+   "id": "robodoc-1992",
+   "sort": 1992,
+   "date": {
+    "fr": "1992",
+    "en": "1992"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "ROBODOC",
+    "en": "ROBODOC"
+   },
+   "why": {
+    "fr": "Premières opérations de la hanche assistées par un robot actif.",
+    "en": "The first hip operations assisted by an active robot."
+   },
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5956578",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "tdgammon-1992",
+   "sort": 1992,
+   "date": {
+    "fr": "1992",
+    "en": "1992"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "TD-Gammon",
+    "en": "TD-Gammon"
+   },
+   "why": {
+    "fr": "Un réseau apprend le backgammon en jouant contre lui-même.",
+    "en": "A network learns backgammon by playing itself."
+   },
+   "source": "https://www.ibm.com/history/early-games",
+   "confidence": "v",
+   "links": [
+    "backprop-1986"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "gyro-1992",
+   "sort": 1992.5,
+   "date": {
+    "fr": "1992",
+    "en": "1992"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "Le gyroscope MEMS",
+    "en": "The MEMS gyroscope"
+   },
+   "why": {
+    "fr": "La rotation se mesure sur une puce : drones et robots équilibristes deviennent possibles.",
+    "en": "Rotation is measured on a chip: drones and balancing robots become possible."
+   },
+   "source": "https://www.mtl.mit.edu/events-seminars/seminars/how-invent-or-not-invent-first-silicon-mems-gyroscope",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "cmos-1995",
+   "sort": 1993,
+   "date": {
+    "fr": "début des années 1990",
+    "en": "early 1990s"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "Le capteur CMOS à pixels actifs",
+    "en": "The CMOS active-pixel sensor"
+   },
+   "why": {
+    "fr": "Toute la caméra sur une puce bon marché : celle des téléphones, drones et robots.",
+    "en": "The whole camera on one cheap chip: the one in phones, drones and robots."
+   },
+   "source": "https://www.jpl.nasa.gov/news/national-inventors-hall-of-fame-taps-former-jpl-engineer",
+   "confidence": "p",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "solarmower-1995",
+   "sort": 1995,
+   "date": {
+    "fr": "1995",
+    "en": "1995"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "La tondeuse solaire de Husqvarna",
+    "en": "Husqvarna's solar mower"
+   },
+   "why": {
+    "fr": "Considérée comme la première tondeuse robot vendue.",
+    "en": "Considered the first robot mower on sale."
+   },
+   "source": "https://www.husqvarna.com/uk/learn-and-discover/news-and-media/automower-30-year-anniversary/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "gps-1995",
+   "sort": 1995.32,
+   "date": {
+    "fr": "avril 1995",
+    "en": "April 1995"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "Le GPS pleinement opérationnel",
+    "en": "GPS fully operational"
+   },
+   "why": {
+    "fr": "La constellation GPS atteint sa pleine capacité.",
+    "en": "The GPS constellation reaches full capability."
+   },
+   "source": "https://www.cnmoc.usff.navy.mil/Our-Commands/United-States-Naval-Observatory/Precise-Time-Department/Global-Positioning-System/Global-Positioning-System-Overview/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "sea-1995",
+   "sort": 1995.6,
+   "date": {
+    "fr": "1995",
+    "en": "1995"
+   },
+   "lane": "act",
+   "title": {
+    "fr": "L'actionneur élastique en série",
+    "en": "The series elastic actuator"
+   },
+   "why": {
+    "fr": "Un ressort entre moteur et charge adoucit le contact et mesure la force.",
+    "en": "A spring between motor and load softens contact and measures force."
+   },
+   "source": "https://dspace.mit.edu/handle/1721.1/36966",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "hondap2-1996",
+   "sort": 1996.97,
+   "date": {
+    "fr": "décembre 1996",
+    "en": "December 1996"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Honda P2",
+    "en": "Honda P2"
+   },
+   "why": {
+    "fr": "Premier humanoïde autonome sans fil qui marche de façon dynamique et monte des escaliers.",
+    "en": "The first self-contained, untethered humanoid to walk dynamically and climb stairs."
+   },
+   "source": "https://ethw.org/Milestones:Honda_P2_Self-Contained,_Dynamically-Walking_Humanoid_Robot,_1996",
+   "confidence": "v",
+   "links": [
+    "hondae0-1986"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "lfp-1997",
+   "sort": 1997.3,
+   "date": {
+    "fr": "avril 1997",
+    "en": "April 1997"
+   },
+   "lane": "ener",
+   "title": {
+    "fr": "Le phosphate de fer (LiFePO4)",
+    "en": "Iron phosphate (LiFePO4)"
+   },
+   "why": {
+    "fr": "Une chimie plus stable et plus durable, le choix sûr des robots.",
+    "en": "A more stable, longer-lasting chemistry, the safe choice for robots."
+   },
+   "source": "https://iopscience.iop.org/article/10.1149/1.1837571",
+   "confidence": "v",
+   "links": [
+    "goodenough-1980"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "deepblue-1997",
+   "sort": 1997.36,
+   "date": {
+    "fr": "mai 1997",
+    "en": "May 1997"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Deep Blue bat Kasparov",
+    "en": "Deep Blue beats Kasparov"
+   },
+   "why": {
+    "fr": "Une machine bat le champion du monde d'échecs en match.",
+    "en": "A machine beats the world chess champion in a match."
+   },
+   "source": "https://ibm.com/history/deep-blue",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "robocup-1997",
+   "sort": 1997.5,
+   "date": {
+    "fr": "1997",
+    "en": "1997"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Première RoboCup",
+    "en": "First RoboCup"
+   },
+   "why": {
+    "fr": "Plus de 40 équipes ; le but : battre les champions humains au soccer en 2050.",
+    "en": "Over 40 teams; the goal: beat the human soccer champions by 2050."
+   },
+   "source": "https://robocup.org/a_brief_history_of_robocup",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "sojourner-1997",
+   "sort": 1997.51,
+   "date": {
+    "fr": "juillet 1997",
+    "en": "July 1997"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Sojourner",
+    "en": "Sojourner"
+   },
+   "why": {
+    "fr": "Premier rover sur Mars : 83 jours autour de sa sonde.",
+    "en": "The first rover on Mars: 83 days around its lander."
+   },
+   "source": "https://www.jpl.nasa.gov/news/nasa-marks-25-years-since-pathfinder-touched-down-on-mars/",
+   "confidence": "v",
+   "links": [
+    "lunokhod-1970"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "automower-1998",
+   "sort": 1998,
+   "date": {
+    "fr": "1998",
+    "en": "1998"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Première Automower",
+    "en": "First Automower"
+   },
+   "why": {
+    "fr": "Une tondeuse robot à batterie rechargeable qui évite les obstacles.",
+    "en": "A robot mower with a rechargeable battery that avoids obstacles."
+   },
+   "source": "https://www.husqvarna.com/uk/learn-and-discover/news-and-media/automower-30-year-anniversary/",
+   "confidence": "v",
+   "links": [
+    "solarmower-1995"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "aibo-1999",
+   "sort": 1999.41,
+   "date": {
+    "fr": "mai 1999",
+    "en": "May 1999"
+   },
+   "lane": "pat",
+   "title": {
+    "fr": "AIBO de Sony",
+    "en": "Sony's AIBO"
+   },
+   "why": {
+    "fr": "Le chien-robot vend 3 000 exemplaires en 20 minutes au Japon.",
+    "en": "The robot dog sells 3,000 units in 20 minutes in Japan."
+   },
+   "source": "https://www.guinnessworldrecords.com/world-records/71947-fastest-selling-entertainment-robot",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "gpssa-2000",
+   "sort": 2000.33,
+   "date": {
+    "fr": "mai 2000",
+    "en": "May 2000"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "Fin du brouillage du GPS",
+    "en": "GPS scrambling switched off"
+   },
+   "why": {
+    "fr": "La précision civile passe à quelques mètres : les robots d'extérieur en profitent.",
+    "en": "Civil accuracy improves to a few metres: outdoor robots benefit."
+   },
+   "source": "https://gps.gov/selective-availability",
+   "confidence": "v",
+   "links": [
+    "gps-1995"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "davinci-2000",
+   "sort": 2000.54,
+   "date": {
+    "fr": "juillet 2000",
+    "en": "July 2000"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "da Vinci approuvé",
+    "en": "da Vinci cleared"
+   },
+   "why": {
+    "fr": "Le chirurgien pilote trois bras depuis une console ; la FDA l'approuve.",
+    "en": "The surgeon drives three arms from a console; the FDA clears it."
+   },
+   "source": "https://www.sciencedaily.com/releases/2000/07/000717072719.htm",
+   "confidence": "v",
+   "links": [
+    "robodoc-1992"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "asimo-2000",
+   "sort": 2000.89,
+   "date": {
+    "fr": "novembre 2000",
+    "en": "November 2000"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "ASIMO",
+    "en": "ASIMO"
+   },
+   "why": {
+    "fr": "1,20 m et 43 kg : il marche, monte des escaliers et reconnaît visages et gestes.",
+    "en": "1.20 m and 43 kg: it walks, climbs stairs and recognises faces and gestures."
+   },
+   "source": "https://global.honda/en/newsroom/news/2000/c001120b-eng.html",
+   "confidence": "v",
+   "links": [
+    "hondap2-1996"
+   ],
+   "pivot": true,
+   "era": "percevoir"
+  },
+  {
+   "id": "trilobite-2001",
+   "sort": 2001,
+   "date": {
+    "fr": "2001",
+    "en": "2001"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Electrolux Trilobite",
+    "en": "Electrolux Trilobite"
+   },
+   "why": {
+    "fr": "Premier aspirateur robot vendu au grand public.",
+    "en": "The first robot vacuum sold to the public."
+   },
+   "source": "https://ai100.stanford.edu/2016-report/section-ii-ai-domain/homeservice-robots/vacuum-cleaners-annotated",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "canadarm2-2001",
+   "sort": 2001.3,
+   "date": {
+    "fr": "avril 2001",
+    "en": "April 2001"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Canadarm2",
+    "en": "Canadarm2"
+   },
+   "why": {
+    "fr": "Le bras de la Station spatiale décolle ; les deux bras canadiens se « serrent la main ».",
+    "en": "The Space Station arm launches; the two Canadian arms 'shake hands'."
+   },
+   "source": "https://www.asc-csa.gc.ca/eng/iss/canadarm2/history-of-canadarm2.asp",
+   "confidence": "v",
+   "links": [
+    "canadarm-1981"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "violajones-2001",
+   "sort": 2001.4,
+   "date": {
+    "fr": "2001",
+    "en": "2001"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "Détecteur de visages Viola-Jones",
+    "en": "Viola-Jones face detector"
+   },
+   "why": {
+    "fr": "Premier détecteur d'objets en temps réel sur un ordinateur ordinaire.",
+    "en": "The first real-time object detector on an ordinary computer."
+   },
+   "source": "https://www.cs.ubc.ca/~lowe/425/violaJones01.pdf",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "bigdog-2002",
+   "sort": 2002,
+   "date": {
+    "fr": "2002",
+    "en": "2002"
+   },
+   "lane": "pat",
+   "title": {
+    "fr": "Le programme BigDog",
+    "en": "The BigDog programme"
+   },
+   "why": {
+    "fr": "La DARPA finance un quadrupède hydraulique qui porte des charges en terrain difficile.",
+    "en": "DARPA funds a hydraulic quadruped that carries loads over rough ground."
+   },
+   "source": "https://www.scientificamerican.com/article/leggy-bigdog-robot/",
+   "confidence": "p",
+   "links": [
+    "raibert-1984"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "lipo-2002",
+   "sort": 2002.5,
+   "date": {
+    "fr": "vers 2002",
+    "en": "c. 2002"
+   },
+   "lane": "ener",
+   "title": {
+    "fr": "Les packs LiPo de modélisme",
+    "en": "Hobby LiPo packs"
+   },
+   "why": {
+    "fr": "Des cellules légères à fort courant rendent possibles drones et petits robots dynamiques.",
+    "en": "Light, high-current cells make drones and small dynamic robots possible."
+   },
+   "source": "https://library.modelaviation.com/article/introduction-lithium-polymer-batteries-200405",
+   "confidence": "p",
+   "links": [
+    "liion-1991"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "roomba-2002",
+   "sort": 2002.71,
+   "date": {
+    "fr": "septembre 2002",
+    "en": "September 2002"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Roomba",
+    "en": "Roomba"
+   },
+   "why": {
+    "fr": "Un aspirateur autonome à 199,95 $ US fait entrer le robot dans les maisons.",
+    "en": "An autonomous vacuum at US$199.95 brings the robot into homes."
+   },
+   "source": "https://media.irobot.com/2002-09-18-iRobot-Introduces-Roomba-Intelligent-FloorVac-The-First-Automatic-Floor-Cleaner-In-The-U-S",
+   "confidence": "v",
+   "links": [
+    "walter-1948",
+    "trilobite-2001"
+   ],
+   "pivot": true,
+   "era": "percevoir"
+  },
+  {
+   "id": "qrio-2003",
+   "sort": 2003.93,
+   "date": {
+    "fr": "décembre 2003",
+    "en": "December 2003"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "QRIO court",
+    "en": "QRIO runs"
+   },
+   "why": {
+    "fr": "Sony présente ce qu'il appelle le premier humanoïde capable de courir.",
+    "en": "Sony shows what it calls the first humanoid able to run."
+   },
+   "source": "https://www.biokon.de/worlds-first-running-humanoid-robot/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "spirit-2004",
+   "sort": 2004.05,
+   "date": {
+    "fr": "2004",
+    "en": "2004"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Spirit et Opportunity",
+    "en": "Spirit and Opportunity"
+   },
+   "why": {
+    "fr": "Deux rovers prévus pour 90 jours durent des années.",
+    "en": "Two rovers built for 90 days last for years."
+   },
+   "source": "https://www.computerhistory.org/timeline/ai-robotics/",
+   "confidence": "v",
+   "links": [
+    "sojourner-1997"
+   ],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "darpa-2004",
+   "sort": 2004.2,
+   "date": {
+    "fr": "mars 2004",
+    "en": "March 2004"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "DARPA Grand Challenge",
+    "en": "DARPA Grand Challenge"
+   },
+   "why": {
+    "fr": "Course de véhicules autonomes dans le désert : aucun ne finit.",
+    "en": "A desert race for self-driving vehicles: none finishes."
+   },
+   "source": "https://www.darpa.mil/news/2014/grand-challenge-ten-years-later",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "sift-2004",
+   "sort": 2004.4,
+   "date": {
+    "fr": "2004",
+    "en": "2004"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "SIFT",
+    "en": "SIFT"
+   },
+   "why": {
+    "fr": "Des points repères stables permettent de reconnaître un objet et de se situer.",
+    "en": "Stable keypoints let a machine recognise an object and locate itself."
+   },
+   "source": "https://cs.utexas.edu/~shivaram/readings/b2hd-Lowe2004.html",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "percevoir"
+  },
+  {
+   "id": "kiva-2005",
+   "sort": 2005,
+   "date": {
+    "fr": "2005",
+    "en": "2005"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Les robots Kiva",
+    "en": "Kiva robots"
+   },
+   "why": {
+    "fr": "De petits robots soulèvent les étagères d'entrepôt et les apportent aux gens.",
+    "en": "Small robots lift warehouse shelves and bring them to people."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "arduino-2005",
+   "sort": 2005.5,
+   "date": {
+    "fr": "2005",
+    "en": "2005"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "Arduino",
+    "en": "Arduino"
+   },
+   "why": {
+    "fr": "Une carte libre met le microcontrôleur entre les mains des bricoleurs.",
+    "en": "An open board puts the microcontroller in makers' hands."
+   },
+   "source": "https://spectrum.ieee.org/the-making-of-arduino",
+   "confidence": "v",
+   "links": [
+    "i4004-1971"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "stanley-2005",
+   "sort": 2005.8,
+   "date": {
+    "fr": "automne 2005",
+    "en": "autumn 2005"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Stanley gagne",
+    "en": "Stanley wins"
+   },
+   "why": {
+    "fr": "La voiture de Stanford boucle 132 milles sans conducteur.",
+    "en": "Stanford's car completes 132 miles with no driver."
+   },
+   "source": "https://www.darpa.mil/news/2014/grand-challenge-ten-years-later",
+   "confidence": "v",
+   "links": [
+    "darpa-2004",
+    "gpssa-2000"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "kukalbr-2006",
+   "sort": 2006,
+   "date": {
+    "fr": "2006",
+    "en": "2006"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "KUKA LBR",
+    "en": "KUKA LBR"
+   },
+   "why": {
+    "fr": "Un bras léger bourré de capteurs : l'ancêtre des cobots sensibles.",
+    "en": "A lightweight arm full of sensors: the ancestor of sensitive cobots."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "kinova-2006",
+   "sort": 2006.5,
+   "date": {
+    "fr": "2006",
+    "en": "2006"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Kinova (Boisbriand, Québec)",
+    "en": "Kinova (Boisbriand, Quebec)"
+   },
+   "why": {
+    "fr": "Une entreprise d'ici conçoit un bras d'assistance monté sur fauteuil roulant.",
+    "en": "A Quebec company designs an assistive arm mounted on a wheelchair."
+   },
+   "source": "https://www.tradecommissioner.gc.ca/fr/a-propos-nous/histoires-reussite/robotique-montrealaise-donne-pouvoir-gens.html",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "cuda-2006",
+   "sort": 2006.87,
+   "date": {
+    "fr": "novembre 2006",
+    "en": "November 2006"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "CUDA",
+    "en": "CUDA"
+   },
+   "why": {
+    "fr": "La carte graphique devient programmable pour le calcul général.",
+    "en": "The graphics card becomes programmable for general computing."
+   },
+   "source": "https://www.cgw.com/Press-Center/News/2006/Nvidia-Introduces-CUDA-Architecture-for-Computin.aspx",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "velodyne-2007",
+   "sort": 2007.3,
+   "date": {
+    "fr": "2005 à 2007",
+    "en": "2005 to 2007"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "Le LiDAR rotatif Velodyne",
+    "en": "Velodyne's spinning LiDAR"
+   },
+   "why": {
+    "fr": "64 lasers qui tournent équipent 5 des 6 voitures qui finissent l'Urban Challenge.",
+    "en": "64 spinning lasers equip 5 of the 6 cars that finish the Urban Challenge."
+   },
+   "source": "https://www.vision-systems.com/factory/robotics/article/16744918/velodyne-donates-lidar-and-robotic-artifacts-to-smithsonian",
+   "confidence": "v",
+   "links": [
+    "laser-1960",
+    "darpa-2004"
+   ],
+   "pivot": true,
+   "era": "apprendre"
+  },
+  {
+   "id": "urban-2007",
+   "sort": 2007.8,
+   "date": {
+    "fr": "2007",
+    "en": "2007"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "DARPA Urban Challenge",
+    "en": "DARPA Urban Challenge"
+   },
+   "why": {
+    "fr": "Des voitures autonomes roulent en ville en respectant le code ; Carnegie Mellon gagne.",
+    "en": "Self-driving cars drive through a mock city and obey traffic rules; Carnegie Mellon wins."
+   },
+   "source": "https://www.darpa.mil/news/2014/grand-challenge-ten-years-later",
+   "confidence": "v",
+   "links": [
+    "velodyne-2007",
+    "stanley-2005"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "ros-2007",
+   "sort": 2007.85,
+   "date": {
+    "fr": "novembre 2007",
+    "en": "November 2007"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "ROS",
+    "en": "ROS"
+   },
+   "why": {
+    "fr": "Le système d'exploitation libre des robots devient la langue commune de la recherche.",
+    "en": "The free robot operating system becomes research's common language."
+   },
+   "source": "https://spectrum.ieee.org/amp/wizards-of-ros-willow-garage-and-the-making-of-the-robot-operating-system-2650276292",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "ur5-2008",
+   "sort": 2008,
+   "date": {
+    "fr": "2008",
+    "en": "2008"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Universal Robots UR5",
+    "en": "Universal Robots UR5"
+   },
+   "why": {
+    "fr": "Premier cobot abordable qui travaille à côté des gens.",
+    "en": "The first affordable cobot that works next to people."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "dextre-2008",
+   "sort": 2008.19,
+   "date": {
+    "fr": "mars 2008",
+    "en": "March 2008"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Dextre",
+    "en": "Dextre"
+   },
+   "why": {
+    "fr": "Un robot canadien à deux bras fait l'entretien de la Station sans sortie dans l'espace.",
+    "en": "A two-armed Canadian robot services the Station without a spacewalk."
+   },
+   "source": "https://www.canada.ca/en/news/archive/2008/03/it-alive-dextre-flexes-muscles-gets-ready-work-international-space-station.html",
+   "confidence": "v",
+   "links": [
+    "canadarm2-2001"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "imagenet-2009",
+   "sort": 2009.45,
+   "date": {
+    "fr": "2009",
+    "en": "2009"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "ImageNet",
+    "en": "ImageNet"
+   },
+   "why": {
+    "fr": "Des millions d'images étiquetées : le carburant de l'apprentissage profond en vision.",
+    "en": "Millions of labelled images: the fuel of deep learning for vision."
+   },
+   "source": "https://mlanthology.org/cvpr/2009/deng2009cvpr-imagenet",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "gelsight-2009",
+   "sort": 2009.5,
+   "date": {
+    "fr": "2009",
+    "en": "2009"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "GelSight",
+    "en": "GelSight"
+   },
+   "why": {
+    "fr": "Un gel filmé par une caméra donne au robot un toucher très fin.",
+    "en": "A gel filmed by a camera gives the robot a very fine sense of touch."
+   },
+   "source": "https://people.csail.mit.edu/kimo/publications/retrographic",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "kinect-2010",
+   "sort": 2010.84,
+   "date": {
+    "fr": "novembre 2010",
+    "en": "November 2010"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "Kinect",
+    "en": "Kinect"
+   },
+   "why": {
+    "fr": "Une caméra de profondeur grand public devient le capteur 3D préféré des labos.",
+    "en": "A consumer depth camera becomes labs' favourite 3D sensor."
+   },
+   "source": "https://news.microsoft.com/2010/06/14/kinect-for-xbox-360-sets-the-future-in-motion-no-controller-required/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "robonaut2-2011",
+   "sort": 2011,
+   "date": {
+    "fr": "2011",
+    "en": "2011"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Robonaut 2",
+    "en": "Robonaut 2"
+   },
+   "why": {
+    "fr": "Premier humanoïde envoyé dans l'espace, à bord de la Station spatiale.",
+    "en": "The first humanoid sent to space, aboard the Space Station."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "raspi-2012",
+   "sort": 2012.16,
+   "date": {
+    "fr": "février 2012",
+    "en": "February 2012"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "Raspberry Pi",
+    "en": "Raspberry Pi"
+   },
+   "why": {
+    "fr": "Un ordinateur Linux complet à 35 $ US devient le cerveau de milliers de robots.",
+    "en": "A full Linux computer at US$35 becomes the brain of thousands of robots."
+   },
+   "source": "https://www.raspberrypi.com/news/happy-birthday-to-us/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "amazonkiva-2012",
+   "sort": 2012.2,
+   "date": {
+    "fr": "mars 2012",
+    "en": "March 2012"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Amazon achète Kiva",
+    "en": "Amazon buys Kiva"
+   },
+   "why": {
+    "fr": "775 M$ US pour une flotte de robots d'entrepôt.",
+    "en": "US$775 million for a fleet of warehouse robots."
+   },
+   "source": "https://spectrum.ieee.org/amazon-acquires-kiva-systems-for-775-million",
+   "confidence": "v",
+   "links": [
+    "kiva-2005"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "mujoco-2012",
+   "sort": 2012.5,
+   "date": {
+    "fr": "2012",
+    "en": "2012"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "MuJoCo",
+    "en": "MuJoCo"
+   },
+   "why": {
+    "fr": "Un simulateur rapide et précis pour les contacts, référence pour entraîner des robots.",
+    "en": "A fast, contact-accurate simulator, the reference for training robots."
+   },
+   "source": "https://diego.ucsd.edu/node/51",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "curiosity-2012",
+   "sort": 2012.6,
+   "date": {
+    "fr": "août 2012",
+    "en": "August 2012"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Curiosity",
+    "en": "Curiosity"
+   },
+   "why": {
+    "fr": "Un rover de la taille d'une auto se pose dans le cratère Gale.",
+    "en": "A car-sized rover lands in Gale crater."
+   },
+   "source": "https://www.jpl.nasa.gov/missions/mars-science-laboratory-curiosity-rover-msl/",
+   "confidence": "v",
+   "links": [
+    "spirit-2004"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "baxter-2012",
+   "sort": 2012.7,
+   "date": {
+    "fr": "septembre 2012",
+    "en": "September 2012"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Baxter",
+    "en": "Baxter"
+   },
+   "why": {
+    "fr": "Un cobot à deux bras qu'on entraîne en lui guidant les bras, à 22 000 $ US.",
+    "en": "A two-armed cobot you teach by guiding its arms, at US$22,000."
+   },
+   "source": "https://robohub.org/rethink-robotics-launches-baxter-the-robot",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "alexnet-2012",
+   "sort": 2012.9,
+   "date": {
+    "fr": "2012",
+    "en": "2012"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "AlexNet",
+    "en": "AlexNet"
+   },
+   "why": {
+    "fr": "Un réseau entraîné sur carte graphique écrase ImageNet : l'apprentissage profond prend la vision.",
+    "en": "A network trained on a graphics card crushes ImageNet: deep learning takes over vision."
+   },
+   "source": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+   "confidence": "v",
+   "links": [
+    "imagenet-2009",
+    "cuda-2006",
+    "backprop-1986"
+   ],
+   "pivot": true,
+   "era": "apprendre"
+  },
+  {
+   "id": "atlas-2013",
+   "sort": 2013.52,
+   "date": {
+    "fr": "juillet 2013",
+    "en": "July 2013"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Atlas hydraulique",
+    "en": "Hydraulic Atlas"
+   },
+   "why": {
+    "fr": "Boston Dynamics remet son humanoïde aux équipes du défi de sauvetage de la DARPA.",
+    "en": "Boston Dynamics hands its humanoid to the teams of DARPA's rescue challenge."
+   },
+   "source": "https://www.darpa.mil/news/2013/atlas-robot-unveiled",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "dqn-2013",
+   "sort": 2013.95,
+   "date": {
+    "fr": "2013 à 2015",
+    "en": "2013 to 2015"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "DQN joue à l'Atari",
+    "en": "DQN plays Atari"
+   },
+   "why": {
+    "fr": "Un agent apprend des dizaines de jeux à partir des pixels : l'apprentissage par renforcement profond est né.",
+    "en": "An agent learns dozens of games from pixels: deep reinforcement learning is born."
+   },
+   "source": "https://research.google/blog/from-pixels-to-actions-human-level-control-through-deep-reinforcement-learning/",
+   "confidence": "v",
+   "links": [
+    "tdgammon-1992",
+    "cuda-2006"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "realsense-2014",
+   "sort": 2014.02,
+   "date": {
+    "fr": "janvier 2014",
+    "en": "January 2014"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "Intel RealSense",
+    "en": "Intel RealSense"
+   },
+   "why": {
+    "fr": "Un module profondeur plus couleur compact devient un œil 3D standard des robots.",
+    "en": "A compact depth-plus-colour module becomes a standard 3D eye for robots."
+   },
+   "source": "https://www.intc.com/news-events/press-releases/detail/459/intel-brings-immersive-human-interaction-to-devices-in-2014",
+   "confidence": "v",
+   "links": [
+    "kinect-2010"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "jetsontk1-2014",
+   "sort": 2014.23,
+   "date": {
+    "fr": "mars 2014",
+    "en": "March 2014"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "Jetson TK1",
+    "en": "Jetson TK1"
+   },
+   "why": {
+    "fr": "La vision par carte graphique monte à bord du robot, à 192 $ US.",
+    "en": "Graphics-card vision goes on board the robot, at US$192."
+   },
+   "source": "https://nvidianews.nvidia.com/news/nvidia-unveils-first-mobile-supercomputer-for-embedded-systems",
+   "confidence": "v",
+   "links": [
+    "cuda-2006"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "pepper-2014",
+   "sort": 2014.4,
+   "date": {
+    "fr": "2014",
+    "en": "2014"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Pepper",
+    "en": "Pepper"
+   },
+   "why": {
+    "fr": "Un robot social qui reconnaît les visages et quelques émotions de base.",
+    "en": "A social robot that recognises faces and a few basic emotions."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "yolo-2015",
+   "sort": 2015.45,
+   "date": {
+    "fr": "juin 2015",
+    "en": "June 2015"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "YOLO",
+    "en": "YOLO"
+   },
+   "why": {
+    "fr": "Détecter les objets d'un seul coup, à 45 images par seconde.",
+    "en": "Detect objects in one pass, at 45 frames per second."
+   },
+   "source": "https://arxiv.org/abs/1506.02640",
+   "confidence": "v",
+   "links": [
+    "alexnet-2012"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "starship-2015",
+   "sort": 2015.85,
+   "date": {
+    "fr": "novembre 2015",
+    "en": "November 2015"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Starship, le robot livreur",
+    "en": "Starship, the delivery robot"
+   },
+   "why": {
+    "fr": "Un robot à six roues livre des colis sur le trottoir.",
+    "en": "A six-wheeled robot delivers parcels on the sidewalk."
+   },
+   "source": "https://techcrunch.com/2015/11/05/skype-co-founders-launch-the-starship-ground-drone-for-deliveries",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "directdrive-2015",
+   "sort": 2015.93,
+   "date": {
+    "fr": "décembre 2015",
+    "en": "December 2015"
+   },
+   "lane": "act",
+   "title": {
+    "fr": "Pattes à entraînement direct",
+    "en": "Direct-drive legs"
+   },
+   "why": {
+    "fr": "Sans réducteur, le moteur sert aussi de capteur de force.",
+    "en": "With no gearbox, the motor also acts as a force sensor."
+   },
+   "source": "https://kodlab.seas.upenn.edu/design-principles-for-a-family-of-direct-drive-legged-robots/",
+   "confidence": "v",
+   "links": [
+    "bldc-1962"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "resnet-2015",
+   "sort": 2015.95,
+   "date": {
+    "fr": "décembre 2015",
+    "en": "December 2015"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "ResNet",
+    "en": "ResNet"
+   },
+   "why": {
+    "fr": "Des raccourcis entre couches permettent d'empiler 152 couches.",
+    "en": "Shortcuts between layers allow 152 layers to be stacked."
+   },
+   "source": "https://arxiv.org/abs/1512.03385v1",
+   "confidence": "v",
+   "links": [
+    "alexnet-2012"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "meca500-2016",
+   "sort": 2016,
+   "date": {
+    "fr": "2016",
+    "en": "2016"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Meca500, de Mecademic (Montréal)",
+    "en": "Meca500, by Mecademic (Montreal)"
+   },
+   "why": {
+    "fr": "Le plus petit robot industriel à six axes du marché à l'époque : 4,6 kg.",
+    "en": "The smallest six-axis industrial robot on the market at the time: 4.6 kg."
+   },
+   "source": "https://ifr.org/robot-history",
+   "confidence": "p",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "alphago-2016",
+   "sort": 2016.2,
+   "date": {
+    "fr": "mars 2016",
+    "en": "March 2016"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "AlphaGo bat Lee Sedol",
+    "en": "AlphaGo beats Lee Sedol"
+   },
+   "why": {
+    "fr": "L'IA maîtrise le go, jugé hors de portée pour une décennie.",
+    "en": "AI masters Go, thought out of reach for another decade."
+   },
+   "source": "https://www.sciencenews.org/blog/science-ticker/computer-program-bests-world-champion-4-1-strategy-game-go",
+   "confidence": "v",
+   "links": [
+    "dqn-2013"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "spotmini-2016",
+   "sort": 2016.48,
+   "date": {
+    "fr": "juin 2016",
+    "en": "June 2016"
+   },
+   "lane": "pat",
+   "title": {
+    "fr": "SpotMini",
+    "en": "SpotMini"
+   },
+   "why": {
+    "fr": "Un petit quadrupède électrique monte les escaliers et charge le lave-vaisselle.",
+    "en": "A small electric quadruped climbs stairs and loads the dishwasher."
+   },
+   "source": "https://techcrunch.com/2016/06/23/spotmini",
+   "confidence": "v",
+   "links": [
+    "bigdog-2002"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "domainrand-2017",
+   "sort": 2017.2,
+   "date": {
+    "fr": "mars 2017",
+    "en": "March 2017"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Randomisation de domaine",
+    "en": "Domain randomisation"
+   },
+   "why": {
+    "fr": "Varier textures et couleurs en simulation fait marcher un réseau virtuel sur un vrai robot.",
+    "en": "Varying textures and colours in simulation makes a virtual network work on a real robot."
+   },
+   "source": "https://arxiv.org/abs/1703.06907",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "cheetahact-2017",
+   "sort": 2017.3,
+   "date": {
+    "fr": "2017",
+    "en": "2017"
+   },
+   "lane": "act",
+   "title": {
+    "fr": "L'actionneur proprioceptif du Cheetah",
+    "en": "The Cheetah proprioceptive actuator"
+   },
+   "why": {
+    "fr": "Gros moteur, faible réduction : la patte encaisse les chocs et sent le sol.",
+    "en": "Big motor, low reduction: the leg absorbs impacts and feels the ground."
+   },
+   "source": "https://dspace.mit.edu/handle/1721.1/119863",
+   "confidence": "v",
+   "links": [
+    "directdrive-2015",
+    "bldc-1962"
+   ],
+   "pivot": true,
+   "era": "apprendre"
+  },
+  {
+   "id": "transformer-2017",
+   "sort": 2017.45,
+   "date": {
+    "fr": "juin 2017",
+    "en": "June 2017"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Le Transformer",
+    "en": "The Transformer"
+   },
+   "why": {
+    "fr": "L'architecture à attention, base des modèles de langage puis des modèles de robots.",
+    "en": "The attention architecture, basis of language models and then of robot models."
+   },
+   "source": "https://arxiv.org/abs/1706.03762",
+   "confidence": "v",
+   "links": [],
+   "pivot": true,
+   "era": "apprendre"
+  },
+  {
+   "id": "ppo-2017",
+   "sort": 2017.55,
+   "date": {
+    "fr": "juillet 2017",
+    "en": "July 2017"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "PPO",
+    "en": "PPO"
+   },
+   "why": {
+    "fr": "Un algorithme de renforcement stable devient l'outil standard pour apprendre à marcher en simulation.",
+    "en": "A stable reinforcement algorithm becomes the standard tool to learn walking in simulation."
+   },
+   "source": "https://arxiv.org/abs/1707.06347",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "ros2-2017",
+   "sort": 2017.94,
+   "date": {
+    "fr": "décembre 2017",
+    "en": "December 2017"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "ROS 2",
+    "en": "ROS 2"
+   },
+   "why": {
+    "fr": "ROS réécrit pour l'industrie : temps réel, sécurité, flottes de robots.",
+    "en": "ROS rewritten for industry: real time, security, robot fleets."
+   },
+   "source": "https://discourse.openrobotics.org/t/ros-2-ardent-apalone-released/3371",
+   "confidence": "v",
+   "links": [
+    "ros-2007"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "aibo-2018",
+   "sort": 2018.03,
+   "date": {
+    "fr": "janvier 2018",
+    "en": "January 2018"
+   },
+   "lane": "pat",
+   "title": {
+    "fr": "Le retour d'aibo",
+    "en": "aibo returns"
+   },
+   "why": {
+    "fr": "Sony relance son chien avec une IA plus avancée, douze ans après l'arrêt.",
+    "en": "Sony relaunches its dog with more advanced AI, twelve years after stopping."
+   },
+   "source": "https://www.abs-cbn.com/business/01/11/18/old-dog-new-tricks-sony-unleashes-intelligent-robot-pet",
+   "confidence": "v",
+   "links": [
+    "aibo-1999"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "waymo-2018",
+   "sort": 2018.93,
+   "date": {
+    "fr": "décembre 2018",
+    "en": "December 2018"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Waymo One",
+    "en": "Waymo One"
+   },
+   "why": {
+    "fr": "Premier service commercial de taxi sans conducteur.",
+    "en": "The first commercial driverless taxi service."
+   },
+   "source": "https://waymo.com/blog/2018/12/waymo-one-next-step-on-our-self-driving/",
+   "confidence": "v",
+   "links": [
+    "urban-2007",
+    "velodyne-2007"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "minicheetah-2019",
+   "sort": 2019.17,
+   "date": {
+    "fr": "mars 2019",
+    "en": "March 2019"
+   },
+   "lane": "pat",
+   "title": {
+    "fr": "Mini Cheetah du MIT",
+    "en": "MIT Mini Cheetah"
+   },
+   "why": {
+    "fr": "Premier quadrupède à faire un salto arrière, avec des moteurs bon marché interchangeables.",
+    "en": "The first quadruped to backflip, with cheap interchangeable motors."
+   },
+   "source": "https://news.mit.edu/2019/mit-mini-cheetah-first-four-legged-robot-to-backflip-0304",
+   "confidence": "v",
+   "links": [
+    "cheetahact-2017",
+    "bldc-1962"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "nobel-2019",
+   "sort": 2019.77,
+   "date": {
+    "fr": "octobre 2019",
+    "en": "October 2019"
+   },
+   "lane": "ener",
+   "title": {
+    "fr": "Nobel de chimie pour le lithium-ion",
+    "en": "Chemistry Nobel for lithium-ion"
+   },
+   "why": {
+    "fr": "Goodenough, Whittingham et Yoshino sont récompensés.",
+    "en": "Goodenough, Whittingham and Yoshino are honoured."
+   },
+   "source": "https://www.nobelprize.org/prizes/chemistry/2019/summary/",
+   "confidence": "v",
+   "links": [
+    "liion-1991"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "ipadlidar-2020",
+   "sort": 2020.21,
+   "date": {
+    "fr": "mars 2020",
+    "en": "March 2020"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "Un LiDAR dans une tablette",
+    "en": "A LiDAR in a tablet"
+   },
+   "why": {
+    "fr": "Le capteur 3D entre dans un produit grand public.",
+    "en": "The 3D sensor enters a consumer product."
+   },
+   "source": "https://www.apple.com/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "gpt3-2020",
+   "sort": 2020.4,
+   "date": {
+    "fr": "mai 2020",
+    "en": "May 2020"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "GPT-3",
+    "en": "GPT-3"
+   },
+   "why": {
+    "fr": "Un modèle de langage géant apprend des tâches à partir de quelques exemples.",
+    "en": "A giant language model learns tasks from a few examples."
+   },
+   "source": "https://arxiv.org/abs/2005.14165",
+   "confidence": "v",
+   "links": [
+    "transformer-2017"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "digit-2020",
+   "sort": 2020.4,
+   "date": {
+    "fr": "mai 2020",
+    "en": "May 2020"
+   },
+   "lane": "cap",
+   "title": {
+    "fr": "DIGIT, un toucher bon marché",
+    "en": "DIGIT, cheap touch"
+   },
+   "why": {
+    "fr": "Un capteur tactile compact à plans ouverts pour les mains de robots.",
+    "en": "A compact tactile sensor with open plans for robot hands."
+   },
+   "source": "https://arxiv.org/abs/2005.14679",
+   "confidence": "v",
+   "links": [
+    "gelsight-2009"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "spot-2020",
+   "sort": 2020.46,
+   "date": {
+    "fr": "juin 2020",
+    "en": "June 2020"
+   },
+   "lane": "pat",
+   "title": {
+    "fr": "Spot en vente",
+    "en": "Spot goes on sale"
+   },
+   "why": {
+    "fr": "N'importe quelle entreprise américaine peut acheter Spot, à 74 500 $ US.",
+    "en": "Any US company can buy Spot, at US$74,500."
+   },
+   "source": "https://www.therobotreport.com/spot-commercial-availability-a-milestone-for-quadrupeds/",
+   "confidence": "v",
+   "links": [
+    "spotmini-2016",
+    "liion-1991"
+   ],
+   "pivot": true,
+   "era": "apprendre"
+  },
+  {
+   "id": "perseverance-2021",
+   "sort": 2021.13,
+   "date": {
+    "fr": "février 2021",
+    "en": "February 2021"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Perseverance",
+    "en": "Perseverance"
+   },
+   "why": {
+    "fr": "Le rover se pose sur Mars avec un hélicoptère sous le ventre.",
+    "en": "The rover lands on Mars with a helicopter under its belly."
+   },
+   "source": "https://www.jpl.nasa.gov/news/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/",
+   "confidence": "v",
+   "links": [
+    "curiosity-2012"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "ingenuity-2021",
+   "sort": 2021.3,
+   "date": {
+    "fr": "avril 2021",
+    "en": "April 2021"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Ingenuity vole",
+    "en": "Ingenuity flies"
+   },
+   "why": {
+    "fr": "Premier vol motorisé et contrôlé sur une autre planète.",
+    "en": "The first powered, controlled flight on another planet."
+   },
+   "source": "https://www.jpl.nasa.gov/news/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/",
+   "confidence": "v",
+   "links": [
+    "perseverance-2021",
+    "liion-1991"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "go1-2021",
+   "sort": 2021.4,
+   "date": {
+    "fr": "vers 2021",
+    "en": "c. 2021"
+   },
+   "lane": "pat",
+   "title": {
+    "fr": "Unitree Go1",
+    "en": "Unitree Go1"
+   },
+   "why": {
+    "fr": "Un chien-robot à 2 700 $ US fait chuter les prix.",
+    "en": "A US$2,700 robot dog drives prices down."
+   },
+   "source": "https://spectrum.ieee.org/quadruped-robot-unitree-go2",
+   "confidence": "p",
+   "links": [
+    "minicheetah-2019"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "isaacgym-2021",
+   "sort": 2021.6,
+   "date": {
+    "fr": "août 2021",
+    "en": "August 2021"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "Isaac Gym",
+    "en": "Isaac Gym"
+   },
+   "why": {
+    "fr": "Physique et apprentissage tournent ensemble sur carte graphique : 100 à 1000 fois plus vite.",
+    "en": "Physics and learning run together on the graphics card: 100 to 1,000 times faster."
+   },
+   "source": "https://arxiv.org/abs/2108.10470v2",
+   "confidence": "v",
+   "links": [
+    "cuda-2006",
+    "ppo-2017"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "teslabot-2021",
+   "sort": 2021.63,
+   "date": {
+    "fr": "août 2021",
+    "en": "August 2021"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Tesla annonce un humanoïde",
+    "en": "Tesla announces a humanoid"
+   },
+   "why": {
+    "fr": "Le constructeur auto entre dans la course aux humanoïdes.",
+    "en": "The carmaker enters the humanoid race."
+   },
+   "source": "https://www.cnbc.com/amp/2021/08/19/elon-musk-teases-tesla-bot-humanoid-robot-for-repetitive-tasks.html",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "mujocofree-2021",
+   "sort": 2021.8,
+   "date": {
+    "fr": "2021 et 2022",
+    "en": "2021 and 2022"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "MuJoCo devient gratuit, puis ouvert",
+    "en": "MuJoCo goes free, then open"
+   },
+   "why": {
+    "fr": "DeepMind rend le simulateur gratuit (2021), puis publie son code (2022).",
+    "en": "DeepMind makes the simulator free (2021), then publishes its code (2022)."
+   },
+   "source": "https://deepmind.google/blog/open-sourcing-mujoco/",
+   "confidence": "v",
+   "links": [
+    "mujoco-2012"
+   ],
+   "pivot": false,
+   "era": "apprendre"
+  },
+  {
+   "id": "nera-2022",
+   "sort": 2022.5,
+   "date": {
+    "fr": "2022 et 2023",
+    "en": "2022 and 2023"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Tondeuses robots sans fil périphérique",
+    "en": "Robot mowers without a boundary wire"
+   },
+   "why": {
+    "fr": "Les tondeuses se guident par satellite au lieu d'un fil enterré.",
+    "en": "Mowers navigate by satellite instead of a buried wire."
+   },
+   "source": "https://www.husqvarna.com/uk/learn-and-discover/news-and-media/automower-30-year-anniversary/",
+   "confidence": "v",
+   "links": [
+    "automower-1998",
+    "gpssa-2000"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "chatgpt-2022",
+   "sort": 2022.91,
+   "date": {
+    "fr": "novembre 2022",
+    "en": "November 2022"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "ChatGPT",
+    "en": "ChatGPT"
+   },
+   "why": {
+    "fr": "L'IA conversationnelle arrive dans le grand public.",
+    "en": "Conversational AI reaches the general public."
+   },
+   "source": "https://openai.com/index/chatgpt/",
+   "confidence": "v",
+   "links": [
+    "gpt3-2020"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "rt1-2022",
+   "sort": 2022.95,
+   "date": {
+    "fr": "décembre 2022",
+    "en": "December 2022"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "RT-1",
+    "en": "RT-1"
+   },
+   "why": {
+    "fr": "Un Transformer entraîné sur de vraies données de robots contrôle un bras.",
+    "en": "A Transformer trained on real robot data controls an arm."
+   },
+   "source": "https://arxiv.org/abs/2212.06817",
+   "confidence": "v",
+   "links": [
+    "transformer-2017"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "yarbo-2023",
+   "sort": 2023.02,
+   "date": {
+    "fr": "janvier 2023",
+    "en": "January 2023"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Yarbo, robot de cour avec souffleuse",
+    "en": "Yarbo, a yard robot with a snow blower"
+   },
+   "why": {
+    "fr": "Un robot modulaire tond, souffle la neige et ramasse les feuilles ; 60 000 intentions d'achat au CES.",
+    "en": "A modular robot mows, blows snow and clears leaves; 60,000 purchase intents at CES."
+   },
+   "source": "https://fr.yarbo.com/en/blogs/all/yarbo-receives-over-60000-intent-orders-at-ces-2023",
+   "confidence": "p",
+   "links": [],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "sam-2023",
+   "sort": 2023.27,
+   "date": {
+    "fr": "avril 2023",
+    "en": "April 2023"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "Segment Anything",
+    "en": "Segment Anything"
+   },
+   "why": {
+    "fr": "Un seul modèle découpe n'importe quel objet sur demande.",
+    "en": "One model cuts out any object on request."
+   },
+   "source": "https://arxiv.org/abs/2304.02643v1",
+   "confidence": "v",
+   "links": [
+    "transformer-2017"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "h1-2023",
+   "sort": 2023.3,
+   "date": {
+    "fr": "2023",
+    "en": "2023"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Unitree H1",
+    "en": "Unitree H1"
+   },
+   "why": {
+    "fr": "Premier humanoïde grandeur nature d'Unitree.",
+    "en": "Unitree's first full-size humanoid."
+   },
+   "source": "https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "go2-2023",
+   "sort": 2023.53,
+   "date": {
+    "fr": "juillet 2023",
+    "en": "July 2023"
+   },
+   "lane": "pat",
+   "title": {
+    "fr": "Unitree Go2",
+    "en": "Unitree Go2"
+   },
+   "why": {
+    "fr": "Un chien-robot avec LiDAR 360° dès 1 600 $ US.",
+    "en": "A robot dog with 360° LiDAR from US$1,600."
+   },
+   "source": "https://spectrum.ieee.org/quadruped-robot-unitree-go2",
+   "confidence": "v",
+   "links": [
+    "go1-2021",
+    "velodyne-2007"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "rt2-2023",
+   "sort": 2023.55,
+   "date": {
+    "fr": "juillet 2023",
+    "en": "July 2023"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "RT-2, premier modèle vision-langage-action",
+    "en": "RT-2, the first vision-language-action model"
+   },
+   "why": {
+    "fr": "Les gestes du robot s'écrivent comme du texte : le savoir du web passe au contrôle.",
+    "en": "Robot actions are written like text: web knowledge carries over to control."
+   },
+   "source": "https://arxiv.org/abs/2307.15818",
+   "confidence": "v",
+   "links": [
+    "rt1-2022"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "apollo-2023",
+   "sort": 2023.64,
+   "date": {
+    "fr": "août 2023",
+    "en": "August 2023"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Apptronik Apollo",
+    "en": "Apptronik Apollo"
+   },
+   "why": {
+    "fr": "1,72 m, 25 kg de charge et une batterie qu'on change.",
+    "en": "1.72 m, a 25 kg payload and a swappable battery."
+   },
+   "source": "https://www.therobotreport.com/apptronik-unveils-apollo-humanoid-robot/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "clearpath-2023",
+   "sort": 2023.75,
+   "date": {
+    "fr": "octobre 2023",
+    "en": "October 2023"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Rockwell achète Clearpath (Ontario)",
+    "en": "Rockwell buys Clearpath (Ontario)"
+   },
+   "why": {
+    "fr": "Les robots mobiles d'usine OTTO, conçus en Ontario, passent chez un géant de l'automatisation.",
+    "en": "OTTO factory mobile robots, designed in Ontario, go to an automation giant."
+   },
+   "source": "https://www.rockwellautomation.com/en-ca/company/news/press-releases/Rockwell-Automation-completes-acquisition-of-autonomous-robotics-leader-Clearpath-Robotics-and-its-industrial-offering-OTTO-Motors.html",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "oxe-2023",
+   "sort": 2023.78,
+   "date": {
+    "fr": "octobre 2023",
+    "en": "October 2023"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Open X-Embodiment",
+    "en": "Open X-Embodiment"
+   },
+   "why": {
+    "fr": "21 institutions mettent en commun les données de 22 robots différents.",
+    "en": "21 institutions pool data from 22 different robots."
+   },
+   "source": "https://arxiv.org/abs/2310.08864",
+   "confidence": "v",
+   "links": [
+    "rt2-2023"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "figure01-2023",
+   "sort": 2023.79,
+   "date": {
+    "fr": "octobre 2023",
+    "en": "October 2023"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Figure 01 marche",
+    "en": "Figure 01 walks"
+   },
+   "why": {
+    "fr": "La jeune pousse Figure montre son premier humanoïde en marche.",
+    "en": "The startup Figure shows its first humanoid walking."
+   },
+   "source": "https://techcrunch.com/2023/10/17/figures-humanoid-robot-walks-for-the-camera/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "optimus2-2023",
+   "sort": 2023.95,
+   "date": {
+    "fr": "décembre 2023",
+    "en": "December 2023"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Optimus Gen 2",
+    "en": "Optimus Gen 2"
+   },
+   "why": {
+    "fr": "Deuxième version, plus mince, avec de meilleures mains.",
+    "en": "Second version, slimmer, with better hands."
+   },
+   "source": "https://electrek.co/2023/12/13/tesla-unveils-optimus-gen-2-next-generation-humanoid-robot/",
+   "confidence": "v",
+   "links": [
+    "teslabot-2021"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "depthanything-2024",
+   "sort": 2024.05,
+   "date": {
+    "fr": "janvier 2024",
+    "en": "January 2024"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "Depth Anything",
+    "en": "Depth Anything"
+   },
+   "why": {
+    "fr": "La profondeur estimée avec une seule caméra ordinaire.",
+    "en": "Depth estimated from a single ordinary camera."
+   },
+   "source": "https://arxiv.org/abs/2401.10891v1",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "atlaselec-2024",
+   "sort": 2024.29,
+   "date": {
+    "fr": "avril 2024",
+    "en": "April 2024"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Atlas devient électrique",
+    "en": "Atlas goes electric"
+   },
+   "why": {
+    "fr": "Boston Dynamics retire l'Atlas hydraulique et dévoile un Atlas tout électrique.",
+    "en": "Boston Dynamics retires hydraulic Atlas and unveils an all-electric one."
+   },
+   "source": "https://techcrunch.com/2024/04/17/boston-dynamics-atlas-humanoid-robot-goes-electric/",
+   "confidence": "v",
+   "links": [
+    "atlas-2013"
+   ],
+   "pivot": true,
+   "era": "cohabiter"
+  },
+  {
+   "id": "g1-2024",
+   "sort": 2024.38,
+   "date": {
+    "fr": "mai 2024",
+    "en": "May 2024"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Unitree G1",
+    "en": "Unitree G1"
+   },
+   "why": {
+    "fr": "Un humanoïde compact à 16 000 $ US.",
+    "en": "A compact humanoid at US$16,000."
+   },
+   "source": "https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/",
+   "confidence": "v",
+   "links": [
+    "h1-2023"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "digitgxo-2024",
+   "sort": 2024.49,
+   "date": {
+    "fr": "juin 2024",
+    "en": "June 2024"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Digit loué chez GXO",
+    "en": "Digit rented to GXO"
+   },
+   "why": {
+    "fr": "Premier contrat commercial pour des humanoïdes, dans un entrepôt.",
+    "en": "The first commercial contract for humanoids, in a warehouse."
+   },
+   "source": "https://agilityrobotics.com/content/gxo-signs-industry-first-multi-year-agreement-with-agility-robotics",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "figure02-2024",
+   "sort": 2024.6,
+   "date": {
+    "fr": "août 2024",
+    "en": "August 2024"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Figure 02",
+    "en": "Figure 02"
+   },
+   "why": {
+    "fr": "Un humanoïde qui converse, en essai chez BMW.",
+    "en": "A humanoid that holds a conversation, on trial at BMW."
+   },
+   "source": "https://techcrunch.com/2024/08/06/figures-new-humanoid-robot-leverages-openai-for-natural-speech-conversations/",
+   "confidence": "v",
+   "links": [
+    "figure01-2023",
+    "chatgpt-2022"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "pi0-2024",
+   "sort": 2024.83,
+   "date": {
+    "fr": "octobre 2024",
+    "en": "October 2024"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "π0",
+    "en": "π0"
+   },
+   "why": {
+    "fr": "Une même politique plie le linge et débarrasse une table, sur plusieurs robots.",
+    "en": "One policy folds laundry and clears a table, on several robots."
+   },
+   "source": "https://arxiv.org/abs/2410.24164",
+   "confidence": "v",
+   "links": [
+    "transformer-2017",
+    "oxe-2023"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "saros-2025",
+   "sort": 2025.01,
+   "date": {
+    "fr": "janvier 2025",
+    "en": "January 2025"
+   },
+   "lane": "serv",
+   "title": {
+    "fr": "Un aspirateur robot avec un bras",
+    "en": "A robot vacuum with an arm"
+   },
+   "why": {
+    "fr": "Le Roborock Saros Z70 ramasse les petits objets de moins de 300 g avant de passer.",
+    "en": "The Roborock Saros Z70 picks up small items under 300 g before cleaning."
+   },
+   "source": "https://techcrunch.com/2025/01/05/roborocks-roomba-competitor-gets-a-robot-arm/",
+   "confidence": "v",
+   "links": [
+    "roomba-2002"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "playground-2025",
+   "sort": 2025.1,
+   "date": {
+    "fr": "février 2025",
+    "en": "February 2025"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "MuJoCo Playground",
+    "en": "MuJoCo Playground"
+   },
+   "why": {
+    "fr": "Une politique s'entraîne en minutes sur une seule carte graphique et passe au réel.",
+    "en": "A policy trains in minutes on a single graphics card and transfers to the real world."
+   },
+   "source": "https://arxiv.org/abs/2502.08844",
+   "confidence": "v",
+   "links": [
+    "mujocofree-2021",
+    "domainrand-2017"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "helix-2025",
+   "sort": 2025.13,
+   "date": {
+    "fr": "février 2025",
+    "en": "February 2025"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Helix",
+    "en": "Helix"
+   },
+   "why": {
+    "fr": "Un cerveau lent à 7-9 Hz et un réflexe à 200 Hz pilotent tout le haut d'un humanoïde.",
+    "en": "A slow brain at 7-9 Hz and a 200 Hz reflex drive a humanoid's whole upper body."
+   },
+   "source": "https://www.figure.ai/news/helix",
+   "confidence": "v",
+   "links": [
+    "transformer-2017"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "gemini-2025",
+   "sort": 2025.19,
+   "date": {
+    "fr": "mars 2025",
+    "en": "March 2025"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Gemini Robotics",
+    "en": "Gemini Robotics"
+   },
+   "why": {
+    "fr": "Un grand modèle de Google reçoit des gestes physiques en sortie.",
+    "en": "A large Google model gets physical actions as output."
+   },
+   "source": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+   "confidence": "v",
+   "links": [
+    "rt2-2023"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "groot-2025",
+   "sort": 2025.21,
+   "date": {
+    "fr": "mars 2025",
+    "en": "March 2025"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "GR00T N1",
+    "en": "GR00T N1"
+   },
+   "why": {
+    "fr": "Premier modèle de fondation ouvert pour humanoïdes.",
+    "en": "The first open foundation model for humanoids."
+   },
+   "source": "https://arxiv.org/abs/2503.14734",
+   "confidence": "v",
+   "links": [
+    "transformer-2017"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "halfmarathon-2025",
+   "sort": 2025.3,
+   "date": {
+    "fr": "avril 2025",
+    "en": "April 2025"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Premier demi-marathon d'humanoïdes",
+    "en": "First humanoid half marathon"
+   },
+   "why": {
+    "fr": "À Pékin, 6 robots sur 21 finissent ; le gagnant met 2 h 40.",
+    "en": "In Beijing, 6 robots out of 21 finish; the winner takes 2 h 40."
+   },
+   "source": "https://www.smithsonianmag.com/smart-news/a-humanoid-robot-just-beat-the-human-world-record-for-the-fastest-half-marathon-during-a-race-in-china-180988599/",
+   "confidence": "p",
+   "links": [],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "pi05-2025",
+   "sort": 2025.3,
+   "date": {
+    "fr": "avril 2025",
+    "en": "April 2025"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "π0.5",
+    "en": "π0.5"
+   },
+   "why": {
+    "fr": "Le robot nettoie des cuisines et des chambres qu'il n'a jamais vues.",
+    "en": "The robot cleans kitchens and bedrooms it has never seen."
+   },
+   "source": "https://arxiv.org/abs/2504.16054",
+   "confidence": "v",
+   "links": [
+    "pi0-2024"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "amazon1m-2025",
+   "sort": 2025.5,
+   "date": {
+    "fr": "juin 2025",
+    "en": "June 2025"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "Amazon : un million de robots",
+    "en": "Amazon: one million robots"
+   },
+   "why": {
+    "fr": "Le millionième robot est déployé, avec une IA qui coordonne la flotte.",
+    "en": "The millionth robot is deployed, with an AI that coordinates the fleet."
+   },
+   "source": "https://www.therobotreport.com/amazon-launches-new-ai-foundation-model-deploys-1-millionth-robot/",
+   "confidence": "v",
+   "links": [
+    "amazonkiva-2012"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "games-2025",
+   "sort": 2025.62,
+   "date": {
+    "fr": "août 2025",
+    "en": "August 2025"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Premiers Jeux mondiaux des robots humanoïdes",
+    "en": "First World Humanoid Robot Games"
+   },
+   "why": {
+    "fr": "280 équipes de 16 pays s'affrontent à Pékin.",
+    "en": "280 teams from 16 countries compete in Beijing."
+   },
+   "source": "https://www.eweek.com/news/world-humanoid-robot-games/",
+   "confidence": "v",
+   "links": [
+    "robocup-1997"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "thor-2025",
+   "sort": 2025.65,
+   "date": {
+    "fr": "août 2025",
+    "en": "August 2025"
+   },
+   "lane": "calc",
+   "title": {
+    "fr": "Jetson AGX Thor",
+    "en": "Jetson AGX Thor"
+   },
+   "why": {
+    "fr": "Assez de calcul embarqué pour faire tourner un modèle vision-langage-action dans l'humanoïde.",
+    "en": "Enough on-board compute to run a vision-language-action model inside the humanoid."
+   },
+   "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-powered-jetson-thor-now-available-accelerating-the-age-of-general-robotics",
+   "confidence": "v",
+   "links": [
+    "jetsontk1-2014"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "ifr-2025",
+   "sort": 2025.73,
+   "date": {
+    "fr": "septembre 2025",
+    "en": "September 2025"
+   },
+   "lane": "ind",
+   "title": {
+    "fr": "4,66 millions de robots en usine",
+    "en": "4.66 million factory robots"
+   },
+   "why": {
+    "fr": "Le parc mondial en service fin 2024, selon l'IFR ; la Chine fait 54 % des installations.",
+    "en": "The world's operating stock at the end of 2024, per the IFR; China makes 54% of installations."
+   },
+   "source": "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "gemini15-2025",
+   "sort": 2025.73,
+   "date": {
+    "fr": "septembre 2025",
+    "en": "September 2025"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Gemini Robotics 1.5",
+    "en": "Gemini Robotics 1.5"
+   },
+   "why": {
+    "fr": "Le robot raisonne avant d'agir ; un savoir-faire passe d'un robot à un autre.",
+    "en": "The robot reasons before acting; a skill transfers from one robot to another."
+   },
+   "source": "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/",
+   "confidence": "v",
+   "links": [
+    "gemini-2025"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "figure03-2025",
+   "sort": 2025.77,
+   "date": {
+    "fr": "octobre 2025",
+    "en": "October 2025"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Figure 03",
+    "en": "Figure 03"
+   },
+   "why": {
+    "fr": "Une version pensée pour la maison et la production en série.",
+    "en": "A version designed for the home and mass production."
+   },
+   "source": "https://figure.ai/news/introducing-figure-03",
+   "confidence": "v",
+   "links": [
+    "figure02-2024",
+    "helix-2025"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "neo-2025",
+   "sort": 2025.82,
+   "date": {
+    "fr": "octobre 2025",
+    "en": "October 2025"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "1X NEO en précommande",
+    "en": "1X NEO opens for pre-order"
+   },
+   "why": {
+    "fr": "Premier humanoïde domestique offert au public, à 20 000 $ US.",
+    "en": "The first home humanoid offered to the public, at US$20,000."
+   },
+   "source": "https://www.therobotreport.com/1x-announces-pre-order-launch-neo-humanoid-robot/",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "sam3-2025",
+   "sort": 2025.88,
+   "date": {
+    "fr": "novembre 2025",
+    "en": "November 2025"
+   },
+   "lane": "vis",
+   "title": {
+    "fr": "SAM 3 et SAM 3D",
+    "en": "SAM 3 and SAM 3D"
+   },
+   "why": {
+    "fr": "On segmente par une phrase et on reconstruit un objet en 3D depuis une image.",
+    "en": "Segment by a phrase and rebuild an object in 3D from one image."
+   },
+   "source": "https://about.fb.com/news/2025/11/new-sam-models-detect-objects-create-3d-reconstructions/",
+   "confidence": "v",
+   "links": [
+    "sam-2023"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "atlasprod-2026",
+   "sort": 2026.01,
+   "date": {
+    "fr": "janvier 2026",
+    "en": "January 2026"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Atlas entre en production",
+    "en": "Atlas goes into production"
+   },
+   "why": {
+    "fr": "Fabrication d'Atlas pour les usines Hyundai, avec l'IA de Google DeepMind.",
+    "en": "Atlas is built for Hyundai plants, with Google DeepMind AI."
+   },
+   "source": "https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/",
+   "confidence": "v",
+   "links": [
+    "atlaselec-2024",
+    "gemini-2025"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "groot16-2026",
+   "sort": 2026.01,
+   "date": {
+    "fr": "janvier 2026",
+    "en": "January 2026"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "GR00T N1.6 et Cosmos",
+    "en": "GR00T N1.6 and Cosmos"
+   },
+   "why": {
+    "fr": "Contrôle du corps entier et modèles du monde ouverts pour fabriquer des données.",
+    "en": "Whole-body control and open world models to generate data."
+   },
+   "source": "https://techcrunch.com/2026/01/05/nvidia-wants-to-be-the-android-of-generalist-robotics",
+   "confidence": "v",
+   "links": [
+    "groot-2025"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "pi07-2026",
+   "sort": 2026.29,
+   "date": {
+    "fr": "avril 2026",
+    "en": "April 2026"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "π0.7 et GEN-1",
+    "en": "π0.7 and GEN-1"
+   },
+   "why": {
+    "fr": "Les modèles de robots visent plus de 99 % de réussite et vont près de trois fois plus vite.",
+    "en": "Robot models aim for over 99% success and run nearly three times faster."
+   },
+   "source": "https://www.pi.website/blog",
+   "confidence": "v",
+   "links": [
+    "pi05-2025"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "record-2026",
+   "sort": 2026.3,
+   "date": {
+    "fr": "avril 2026",
+    "en": "April 2026"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Un robot bat le record humain du demi-marathon",
+    "en": "A robot beats the human half-marathon record"
+   },
+   "why": {
+    "fr": "Un humanoïde court en 50 min 26 s, sous le record humain de 57 min 20 s.",
+    "en": "A humanoid runs it in 50 min 26 s, under the human record of 57 min 20 s."
+   },
+   "source": "https://www.smithsonianmag.com/smart-news/a-humanoid-robot-just-beat-the-human-world-record-for-the-fastest-half-marathon-during-a-race-in-china-180988599/",
+   "confidence": "v",
+   "links": [
+    "halfmarathon-2025"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "canadarm-ieee-2026",
+   "sort": 2026.46,
+   "date": {
+    "fr": "juin 2026",
+    "en": "June 2026"
+   },
+   "lane": "esp",
+   "title": {
+    "fr": "Canadarm, 300e jalon IEEE",
+    "en": "Canadarm, 300th IEEE Milestone"
+   },
+   "why": {
+    "fr": "L'IEEE reconnaît le bras canadien comme jalon historique de l'ingénierie.",
+    "en": "The IEEE recognises the Canadian arm as a historic engineering milestone."
+   },
+   "source": "https://spectrum.ieee.org/canadarm-ieee-300th-milestone",
+   "confidence": "v",
+   "links": [
+    "canadarm-1981"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "gemini2-2026",
+   "sort": 2026.58,
+   "date": {
+    "fr": "juillet 2026",
+    "en": "July 2026"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Gemini Robotics 2",
+    "en": "Gemini Robotics 2"
+   },
+   "why": {
+    "fr": "Corps entier des humanoïdes, travail à plusieurs robots et version sans réseau.",
+    "en": "Whole-body humanoid control, multi-robot work and an offline version."
+   },
+   "source": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/",
+   "confidence": "v",
+   "links": [
+    "gemini15-2025"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "games-2026",
+   "sort": 2026.64,
+   "date": {
+    "fr": "août 2026",
+    "en": "August 2026"
+   },
+   "lane": "hum",
+   "title": {
+    "fr": "Deuxièmes Jeux mondiaux des humanoïdes",
+    "en": "Second World Humanoid Games"
+   },
+   "why": {
+    "fr": "Un humanoïde court le 100 m en 8,64 s ; des épreuves de vraies tâches s'ajoutent.",
+    "en": "A humanoid runs 100 m in 8.64 s; real-task events are added."
+   },
+   "source": "https://english.beijing.gov.cn/beijinginfo/sci/latesttrends/202608/t20260828_4840947.html",
+   "confidence": "v",
+   "links": [
+    "games-2025"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  },
+  {
+   "id": "piapi-2026",
+   "sort": 2026.78,
+   "date": {
+    "fr": "octobre 2026",
+    "en": "October 2026"
+   },
+   "lane": "ia",
+   "title": {
+    "fr": "Les modèles de robots par API",
+    "en": "Robot models by API"
+   },
+   "why": {
+    "fr": "Physical Intelligence ouvre ses modèles en bêta par API, comme les modèles de langage.",
+    "en": "Physical Intelligence opens its models in beta by API, like language models."
+   },
+   "source": "https://www.pi.website/blog",
+   "confidence": "p",
+   "links": [
+    "pi07-2026"
+   ],
+   "pivot": false,
+   "era": "cohabiter"
+  }
+ ]
+}
