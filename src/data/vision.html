@@ -3,7 +3,7 @@
 <li><strong>Deux écoles.</strong> Tesla, Figure, 1X, UBTech et Fourier misent surtout sur des caméras couleur seules et des réseaux de bout en bout. Unitree, Agility et AgiBot ajoutent une caméra de profondeur active et un LiDAR. <span class="m-ref">[<a href="#s-1">1</a>–<a href="#s-17">17</a>]</span></li>
 <li><strong>Les modèles vision-langage-action voient petit.</strong> GR00T N1 lit des images de 224 × 224 pixels, π0 prend 2 ou 3 vues, Helix une image monoculaire. La profondeur et le LiDAR restent dans la navigation et la sécurité. <span class="m-ref">[<a href="#s-18">18</a>–<a href="#s-21">21</a>]</span></li>
 <li><strong>La vitre est invisible.</strong> Stéréo, temps de vol et LiDAR échouent sur le verre : trous, ou pire, des distances fausses sans avertissement. <span class="m-ref">[<a href="#s-26">26</a>, <a href="#s-34">34</a>, <a href="#s-35">35</a>]</span></li>
-<li><strong>Un petit robot peut commencer avec une caméra à 8 $ US.</strong> Une caméra de profondeur avec calcul intégré coûte 269 $ US, un LiDAR 360° autour de 980 $ US. <span class="m-ref">[<a href="#s-36">36</a>–<a href="#s-52">52</a>]</span></li>
+<li><strong>Un petit robot peut commencer avec une caméra à 8 $ US.</strong> Une caméra de profondeur avec calcul intégré coûte 269 $ US, un LiDAR 360° autour de 980 $ US. <span class="m-ref">[<a href="#s-36">36</a>–<a href="#s-52">52</a>]</span></li>
 <li><strong>Nous entraînerons d’abord en simulation.</strong> Un professeur qui voit le terrain, puis un élève qui ne voit qu’une image de profondeur de 64 × 48 pixels, sur notre carte graphique.</li>
 </ul>
 <p>Tous les résultats de ce site sont simulés ; aucun de nos robots n’est encore imprimé.</p>
@@ -58,13 +58,13 @@
 <div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>Z</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>Z</mi><mn>2</mn></msup></mrow><mrow><mi>f</mi><mspace width="0.167em" /><mi>B</mi></mrow></mfrac><mspace width="0.167em" /><mi>&#x00394;</mi><mi>d</mi></mrow></math></div>
 <p>L’erreur croît comme le carré de la distance. Intel donne <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>d</mi><mo>&#x02248;</mo><mn>0,08</mn></mrow></math> pixel sur une cible bien texturée. <span class="m-ref">[<a href="#s-24">24</a>]</span> Calcul : pour une D435 à 848 pixels de large et 87° de champ, f ≈ 447 pixels, B = 50 mm. L’erreur est d’environ 3,6 mm à 1 m et 14 mm à 2 m. Une mesure indépendante trouve une pente de 1,967 en échelle log-log, donc presque exactement le carré. <span class="m-ref">[<a href="#s-25">25</a>]</span></p>
 <p>Une surface sans texture (mur blanc, vitre propre) ne donne rien à apparier : la carte de profondeur a des trous.</p>
-<p><strong>Stéréo active et lumière structurée.</strong> Un projecteur infrarouge (vers 850 nm) dessine des points sur la scène pour lui donner de la texture. Au soleil, le motif disparaît, mais la stéréo active garde sa texture naturelle : Intel note que ses D415 et D435 marchent même mieux en pleine lumière. <span class="m-ref">[<a href="#s-24">24</a>]</span> La lumière structurée pure n’a pas cette béquille : une Kinect v1 ne rendait plus aucun pixel valide au-delà d’environ 1 µW de lumière ambiante dans un essai. <span class="m-ref">[<a href="#s-26">26</a>]</span></p>
+<p><strong>Stéréo active et lumière structurée.</strong> Un projecteur infrarouge (vers 850 nm) dessine des points sur la scène pour lui donner de la texture. Au soleil, le motif disparaît, mais la stéréo active garde sa texture naturelle : Intel note que ses D415 et D435 marchent même mieux en pleine lumière. <span class="m-ref">[<a href="#s-24">24</a>]</span> La lumière structurée pure n’a pas cette béquille : une Kinect v1 ne rendait plus aucun pixel valide au-delà d’environ 1 µW de lumière ambiante dans un essai. <span class="m-ref">[<a href="#s-26">26</a>]</span></p>
 <p><strong>Temps de vol indirect (iToF).</strong> La caméra module sa lumière à une fréquence <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></math> et mesure le déphasage du retour. La distance sans ambiguïté vaut :</p>
 <div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>Z</mi><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mn>2</mn><mspace width="0.167em" /><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></mfrac></mrow></math></div>
-<p>Calcul : 20 MHz donnent 7,5 m, 100 MHz donnent 1,5 m. On combine plusieurs fréquences pour lever l’ambiguïté. <span class="m-ref">[<a href="#s-27">27</a>]</span> Le bruit de profondeur baisse quand <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></math> monte. Les défauts : les trajets multiples (la lumière rebondit et revient plus tard, donc plus loin), l’interférence entre caméras, et le soleil, environ 50 fois plus fort que le signal après filtrage pour une scène de 1 m². <span class="m-ref">[<a href="#s-28">28</a>]</span></p>
-<p><strong>Temps de vol direct (dToF).</strong> La caméra chronomètre une impulsion : 667 ns aller-retour pour 100 m (200 m à la vitesse de la lumière). <span class="m-ref">[<a href="#s-28">28</a>]</span> Les capteurs récents comptent les photons un par un et en font un histogramme par pixel.</p>
-<p><strong>LiDAR.</strong> Un faisceau balaie la scène et chronomètre chaque retour. Un LiDAR mécanique tournant repasse sur les mêmes lignes et garde les mêmes angles morts. Le balayage non répétitif de Livox couvre de plus en plus la scène à mesure qu’on accumule : en 100 ms, un Mid équivaut à un LiDAR de 32 lignes. <span class="m-ref">[<a href="#s-29">29</a>]</span> Entre 400 et 1400 nm, la lumière atteint la rétine ; au-delà de 1400 nm, la cornée l’absorbe. Un LiDAR à 905 nm doit donc limiter sa puissance pour rester en classe 1 (« sûr dans toutes les conditions normales d’utilisation »), alors qu’un LiDAR à 1550 nm peut tirer plus fort et plus loin, mais coûte plus cher. <span class="m-ref">[<a href="#s-30">30</a>]</span></p>
-<p><strong>Caméra événementielle.</strong> Chaque pixel réagit seul quand le logarithme de sa luminosité change au-delà d’un seuil. Il en sort des événements datés à la microseconde, l’équivalent de 50 000 à 300 000 images par seconde, avec une plage dynamique de 120 dB (contre 44,6 dB pour un bon appareil photo). <span class="m-ref">[<a href="#s-31">31</a>, <a href="#s-32">32</a>]</span> Les limites : pas de couleur, rien si la scène est immobile, un déluge d’événements quand la caméra bouge, et des résolutions de 0,1 à 1 mégapixel.</p>
+<p>Calcul : 20 MHz donnent 7,5 m, 100 MHz donnent 1,5 m. On combine plusieurs fréquences pour lever l’ambiguïté. <span class="m-ref">[<a href="#s-27">27</a>]</span> Le bruit de profondeur baisse quand <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></math> monte. Les défauts : les trajets multiples (la lumière rebondit et revient plus tard, donc plus loin), l’interférence entre caméras, et le soleil, environ 50 fois plus fort que le signal après filtrage pour une scène de 1 m². <span class="m-ref">[<a href="#s-28">28</a>]</span></p>
+<p><strong>Temps de vol direct (dToF).</strong> La caméra chronomètre une impulsion : 667 ns aller-retour pour 100 m (200 m à la vitesse de la lumière). <span class="m-ref">[<a href="#s-28">28</a>]</span> Les capteurs récents comptent les photons un par un et en font un histogramme par pixel.</p>
+<p><strong>LiDAR.</strong> Un faisceau balaie la scène et chronomètre chaque retour. Un LiDAR mécanique tournant repasse sur les mêmes lignes et garde les mêmes angles morts. Le balayage non répétitif de Livox couvre de plus en plus la scène à mesure qu’on accumule : en 100 ms, un Mid équivaut à un LiDAR de 32 lignes. <span class="m-ref">[<a href="#s-29">29</a>]</span> Entre 400 et 1400 nm, la lumière atteint la rétine ; au-delà de 1400 nm, la cornée l’absorbe. Un LiDAR à 905 nm doit donc limiter sa puissance pour rester en classe 1 (« sûr dans toutes les conditions normales d’utilisation »), alors qu’un LiDAR à 1550 nm peut tirer plus fort et plus loin, mais coûte plus cher. <span class="m-ref">[<a href="#s-30">30</a>]</span></p>
+<p><strong>Caméra événementielle.</strong> Chaque pixel réagit seul quand le logarithme de sa luminosité change au-delà d’un seuil. Il en sort des événements datés à la microseconde, l’équivalent de 50 000 à 300 000 images par seconde, avec une plage dynamique de 120 dB (contre 44,6 dB pour un bon appareil photo). <span class="m-ref">[<a href="#s-31">31</a>, <a href="#s-32">32</a>]</span> Les limites : pas de couleur, rien si la scène est immobile, un déluge d’événements quand la caméra bouge, et des résolutions de 0,1 à 1 mégapixel.</p>
 <p><strong>Caméra et centrale inertielle.</strong> Une seule caméra ne connaît pas l’échelle. Une centrale inertielle rend l’échelle, le roulis et le tangage observables. VINS-Mono fusionne les deux par optimisation et corrige la dérive en reconnaissant les lieux déjà vus. <span class="m-ref">[<a href="#s-33">33</a>]</span> Le SLAM, c’est cette odométrie, plus une carte qu’on garde, plus la fermeture de boucle.</p>
 <h2 id="3-les-familles-comparées">3. Les familles comparées</h2>
 <div class="m-tab" role="region" tabindex="0" aria-label="Tableau 2 (il défile de côté)"><table style="min-width: 600px">
@@ -163,44 +163,44 @@
 <td>RealSense D405</td>
 <td>Stéréo, très courte portée</td>
 <td>7 à 50 cm</td>
-<td>1280×720, 90 i/s</td>
+<td>1280×720, 90 i/s</td>
 <td>87°×58°</td>
 <td>Global</td>
 <td>60 g</td>
 <td>1,55 W</td>
 <td>USB 3.1</td>
-<td>325 $ US</td>
+<td>325 $ US</td>
 <td><span class="m-ref">[<a href="#s-36">36</a>]</span></td>
 </tr>
 <tr>
 <td>RealSense D435i</td>
 <td>Stéréo active + centrale inertielle</td>
 <td>0,3 à 3 m</td>
-<td>1280×720, 90 i/s</td>
+<td>1280×720, 90 i/s</td>
 <td>87°×58°</td>
 <td>Global (profondeur)</td>
 <td>n.l.</td>
 <td>n.l.</td>
 <td>USB-C 3.1</td>
-<td>399 $ US</td>
+<td>399 $ US</td>
 <td><span class="m-ref">[<a href="#s-36">36</a>]</span></td>
 </tr>
 <tr>
 <td>RealSense D455</td>
 <td>Stéréo active, base 95 mm</td>
 <td>0,6 à 6 m</td>
-<td>1280×720, 90 i/s</td>
+<td>1280×720, 90 i/s</td>
 <td>87°×58°</td>
 <td>Global</td>
 <td>n.l.</td>
 <td>n.l.</td>
 <td>USB</td>
-<td>499 $ US</td>
+<td>499 $ US</td>
 <td><span class="m-ref">[<a href="#s-37">37</a>]</span></td>
 </tr>
 <tr>
 <td>Luxonis OAK-D Lite</td>
-<td>Stéréo passive, calcul intégré (4 TOPS)</td>
+<td>Stéréo passive, calcul intégré (4 TOPS)</td>
 <td>≈ 0,8 à 12 m</td>
 <td>640×480</td>
 <td>86° diag.</td>
@@ -208,7 +208,7 @@
 <td>n.l.</td>
 <td>2,5 à 5 W</td>
 <td>USB</td>
-<td>269 $ US</td>
+<td>269 $ US</td>
 <td><span class="m-ref">[<a href="#s-38">38</a>]</span></td>
 </tr>
 <tr>
@@ -221,85 +221,85 @@
 <td>n.l.</td>
 <td>Par USB</td>
 <td>USB, IP66</td>
-<td>429 $ US</td>
+<td>429 $ US</td>
 <td><span class="m-ref">[<a href="#s-39">39</a>]</span></td>
 </tr>
 <tr>
 <td>Stereolabs ZED Mini</td>
 <td>Stéréo passive, base 63 mm</td>
 <td>0,1 à 9 m</td>
-<td>jusqu’à 100 i/s</td>
+<td>jusqu’à 100 i/s</td>
 <td>102°×57°</td>
 <td>Roulant</td>
 <td>60 g</td>
 <td>≈ 1,9 W</td>
 <td>USB-C</td>
-<td>399 $ US</td>
+<td>399 $ US</td>
 <td><span class="m-ref">[<a href="#s-40">40</a>]</span></td>
 </tr>
 <tr>
 <td>Stereolabs ZED 2i</td>
 <td>Stéréo passive, base 120 mm</td>
 <td>0,3 à 12 m</td>
-<td>jusqu’à 100 i/s</td>
+<td>jusqu’à 100 i/s</td>
 <td>110°×70°</td>
 <td>Roulant</td>
 <td>230 g</td>
 <td>≈ 1,9 W</td>
 <td>USB-C</td>
-<td>499 $ US</td>
+<td>499 $ US</td>
 <td><span class="m-ref">[<a href="#s-40">40</a>]</span></td>
 </tr>
 <tr>
 <td>Stereolabs ZED X Mini</td>
 <td>Stéréo passive, base 50 mm</td>
 <td>0,1 à 4 m</td>
-<td>1920×1200, 60 i/s</td>
+<td>1920×1200, 60 i/s</td>
 <td>110°×80°</td>
 <td>Global</td>
 <td>150 g</td>
 <td>Par GMSL2</td>
 <td>GMSL2</td>
-<td>549 $ US</td>
+<td>549 $ US</td>
 <td><span class="m-ref">[<a href="#s-40">40</a>]</span></td>
 </tr>
 <tr>
 <td>Orbbec Gemini 335L</td>
 <td>Stéréo active et passive</td>
 <td>0,25 à 6 m</td>
-<td>1280×800, 30 i/s</td>
+<td>1280×800, 30 i/s</td>
 <td>90°×65°</td>
 <td>Global</td>
 <td>133 g</td>
 <td>&lt; 3 W</td>
 <td>USB-C</td>
-<td>359 $ US</td>
+<td>359 $ US</td>
 <td><span class="m-ref">[<a href="#s-41">41</a>]</span></td>
 </tr>
 <tr>
 <td>Orbbec Gemini 2</td>
 <td>Stéréo active</td>
 <td>0,2 à 5 m</td>
-<td>1280×800, 30 i/s</td>
+<td>1280×800, 30 i/s</td>
 <td>91°×66°</td>
 <td>n.l.</td>
 <td>97 g</td>
 <td>2 W</td>
 <td>USB-C</td>
-<td>234 $ US (revendeur)</td>
+<td>234 $ US (revendeur)</td>
 <td><span class="m-ref">[<a href="#s-42">42</a>]</span></td>
 </tr>
 <tr>
 <td>Orbbec Femto Bolt</td>
 <td>iToF</td>
 <td>0,25 à 5,5 m</td>
-<td>1024×1024, 15 i/s</td>
+<td>1024×1024, 15 i/s</td>
 <td>120°×120°</td>
 <td>n.a.</td>
 <td>348 g</td>
 <td>4,35 W</td>
 <td>USB-C</td>
-<td>418 $ US, épuisée</td>
+<td>418 $ US, épuisée</td>
 <td><span class="m-ref">[<a href="#s-41">41</a>]</span></td>
 </tr>
 </tbody>
@@ -327,7 +327,7 @@
 <td>360°×59°</td>
 <td>≈ 265 g</td>
 <td>6,5 W</td>
-<td>≈ 979 $ US (presse)</td>
+<td>≈ 979 $ US (presse)</td>
 <td><span class="m-ref">[<a href="#s-43">43</a>]</span></td>
 </tr>
 <tr>
@@ -337,7 +337,7 @@
 <td>360°×96°</td>
 <td>n.l.</td>
 <td>n.l.</td>
-<td>419 $ US, en commande</td>
+<td>419 $ US, en commande</td>
 <td><span class="m-ref">[<a href="#s-44">44</a>]</span></td>
 </tr>
 </tbody>
@@ -359,52 +359,52 @@
 <tbody>
 <tr>
 <td>ESP32-CAM</td>
-<td>OV2640, 2 Mpx, Wi-Fi</td>
+<td>OV2640, 2 Mpx, Wi-Fi</td>
 <td>n.l.</td>
 <td>n.l.</td>
 <td>Roulant</td>
 <td>8 g</td>
-<td>7,99 $ US</td>
+<td>7,99 $ US</td>
 <td><span class="m-ref">[<a href="#s-45">45</a>]</span></td>
 </tr>
 <tr>
 <td>Raspberry Pi Camera Module 3</td>
-<td>IMX708, 12 Mpx</td>
-<td>1080p à 50 i/s</td>
+<td>IMX708, 12 Mpx</td>
+<td>1080p à 50 i/s</td>
 <td>75° diag.</td>
 <td>Roulant</td>
 <td>n.l.</td>
-<td>dès 25 $ US</td>
+<td>dès 25 $ US</td>
 <td><span class="m-ref">[<a href="#s-46">46</a>]</span></td>
 </tr>
 <tr>
 <td>Raspberry Pi Global Shutter Camera</td>
-<td>IMX296, 1,6 Mpx</td>
-<td>1456×1088 à 60 i/s</td>
+<td>IMX296, 1,6 Mpx</td>
+<td>1456×1088 à 60 i/s</td>
 <td>Selon objectif</td>
 <td>Global</td>
 <td>34 g</td>
-<td>63,75 $ US (revendeur)</td>
+<td>63,75 $ US (revendeur)</td>
 <td><span class="m-ref">[<a href="#s-47">47</a>]</span></td>
 </tr>
 <tr>
 <td>OV9281 mono (pour Pi)</td>
-<td>1 Mpx</td>
+<td>1 Mpx</td>
 <td>1280×800</td>
 <td>110° diag.</td>
 <td>Global</td>
 <td>n.l.</td>
-<td>25,99 $ US</td>
+<td>25,99 $ US</td>
 <td><span class="m-ref">[<a href="#s-48">48</a>]</span></td>
 </tr>
 <tr>
 <td>Raspberry Pi AI Camera</td>
 <td>IMX500, réseau sur le capteur</td>
-<td>2028×1520 à 30 i/s</td>
+<td>2028×1520 à 30 i/s</td>
 <td>78°</td>
 <td>n.l.</td>
 <td>n.l.</td>
-<td>70 $ US</td>
+<td>70 $ US</td>
 <td><span class="m-ref">[<a href="#s-49">49</a>]</span></td>
 </tr>
 </tbody>
@@ -450,19 +450,19 @@
 <td>Raspberry Pi 5, 8 Go</td>
 <td>4 cœurs Cortex-A76</td>
 <td>≈ 5 à 12 W</td>
-<td>≈ 180 à 200 $ US (revendeurs)</td>
+<td>≈ 180 à 200 $ US (revendeurs)</td>
 <td><span class="m-ref">[<a href="#s-51">51</a>]</span></td>
 </tr>
 <tr>
 <td>Jetson Orin Nano Super, kit</td>
-<td>67 TOPS</td>
+<td>67 TOPS</td>
 <td>7 à 25 W</td>
-<td>399 $ US, épuisé</td>
+<td>399 $ US, épuisé</td>
 <td><span class="m-ref">[<a href="#s-52">52</a>]</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>Le prix du Raspberry Pi 5 a monté avec celui de la mémoire en 2026, et NVIDIA a relevé ses prix Jetson le 22 juillet 2026 (le kit Orin Nano Super est passé de 249 $ à 399 $ US). <span class="m-ref">[<a href="#s-51">51</a>, <a href="#s-52">52</a>]</span></p>
+<p>Le prix du Raspberry Pi 5 a monté avec celui de la mémoire en 2026, et NVIDIA a relevé ses prix Jetson le 22 juillet 2026 (le kit Orin Nano Super est passé de 249 $ à 399 $ US). <span class="m-ref">[<a href="#s-51">51</a>, <a href="#s-52">52</a>]</span></p>
 <h2 id="6-ce-que-choisissent-les-fabricants-dhumanoïdes">6. Ce que choisissent les fabricants d’humanoïdes</h2>
 <p>« Fabricant » : publié par le fabricant. « Rapporté » : lu chez un intégrateur, un revendeur ou dans la presse.</p>
 <div class="m-tab" role="region" tabindex="0" aria-label="Tableau 8 (il défile de côté)"><table style="min-width: 750px">
@@ -527,7 +527,7 @@
 </tr>
 <tr>
 <td>1X NEO</td>
-<td>Deux caméras fisheye stéréo de 8,85 Mpx à 90 Hz</td>
+<td>Deux caméras fisheye stéréo de 8,85 Mpx à 90 Hz</td>
 <td>NVIDIA Jetson Thor</td>
 <td>Fabricant</td>
 <td><span class="m-ref">[<a href="#s-11">11</a>]</span></td>
@@ -535,7 +535,7 @@
 <tr>
 <td>Booster K1</td>
 <td>Caméra de profondeur stéréo (modèle non nommé)</td>
-<td>48 à 200 TOPS</td>
+<td>48 à 200 TOPS</td>
 <td>Fiche de revendeur</td>
 <td><span class="m-ref">[<a href="#s-12">12</a>]</span></td>
 </tr>
@@ -645,7 +645,7 @@ seg (480, 640, 2) int32 ids [-1, 0, 1] types [-1, 5]</code></pre>
 <p>L’image couleur fait 480 × 640 pixels sur 3 octets. La profondeur donne une distance en mètres par pixel : 0,46 m sur la face du cube, la plus proche, et 48,7 m là où le rayon ne touche rien (la distance du plan de coupe lointain : à traiter comme un trou). La segmentation donne deux entiers par pixel : le numéro de l’objet touché (−1 pour le fond, 0 pour le sol, 1 pour le cube) et son type (5 pour une géométrie).</p>
 <p>Sans écran, sous Linux, on règle <code>MUJOCO_GL=egl</code> (carte graphique) ou <code>osmesa</code> (processeur). Le rendu classique est un sténopé : ni obturateur roulant ni fisheye intégrés, à notre connaissance.</p>
 <p><strong>Des milliers de caméras à la fois.</strong> MuJoCo Warp a un rendu par lancer de rayons en lot, « haut débit, basse fidélité », couleur et profondeur, dont le coût croît avec le nombre total de pixels. <span class="m-ref">[<a href="#s-53">53</a>]</span> MJX passe par ce même rendu. MuJoCo Playground a entraîné une prise de cube à partir d’images 64 × 64 en 10 minutes sur une seule RTX 4090, puis réussi 12 essais sur 12 sur le vrai robot avec une RealSense D435. <span class="m-ref">[<a href="#s-54">54</a>]</span></p>
-<p><strong>Ce qui est réaliste sur notre carte (RTX 3060 Ti, 8 Go), estimation :</strong> une image de profondeur de 64 × 48 en flottants pèse environ 12 Ko ; 4096 robots font environ 50 Mo par trame. Le rendu n’est pas le goulot. La mémoire de la physique d’un humanoïde fois le nombre de mondes, et l’entraînement du réseau convolutif, le sont.</p>
+<p><strong>Ce qui est réaliste sur notre carte (RTX 3060 Ti, 8 Go), estimation :</strong> une image de profondeur de 64 × 48 en flottants pèse environ 12 Ko ; 4096 robots font environ 50 Mo par trame. Le rendu n’est pas le goulot. La mémoire de la physique d’un humanoïde fois le nombre de mondes, et l’entraînement du réseau convolutif, le sont.</p>
 <p><strong>Le bruit à ajouter.</strong> Une profondeur simulée est trop parfaite. Ce que nous comptons ajouter :</p>
 <ul>
 <li>un bruit gaussien d’écart-type <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>d</mi></msub><mspace width="0.167em" /><msup><mi>Z</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>f</mi><mspace width="0.167em" /><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, avec <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>d</mi></msub><mo>&#x02248;</mo><mn>0,05</mn></mrow></math> à 0,1 pixel ;</li>
@@ -680,13 +680,13 @@ seg (480, 640, 2) int32 ids [-1, 0, 1] types [-1, 5]</code></pre>
 <tr>
 <td>N0.1 (37,5 cm)</td>
 <td>Caméra de tête simulée, 64 × 48, profondeur bruitée ; professeur sur carte de hauteurs, élève sur profondeur</td>
-<td>ESP32-CAM (8 g, 7,99 $ US), image envoyée par Wi-Fi à un ordinateur qui fait tourner le réseau</td>
+<td>ESP32-CAM (8 g, 7,99 $ US), image envoyée par Wi-Fi à un ordinateur qui fait tourner le réseau</td>
 <td>Le seul capteur qui tient dans sa masse et sa pile 4,8 V ; le calcul reste hors du robot. Latence Wi-Fi à mesurer</td>
 </tr>
 <tr>
 <td>G80 (80 cm)</td>
 <td>Même recette, plus une caméra par poignet pour le ramassage</td>
-<td>Raspberry Pi 5 et une caméra à obturateur global OV9281 (25,99 $ US) ; puis une OAK-D Lite (269 $ US) si la profondeur manque</td>
+<td>Raspberry Pi 5 et une caméra à obturateur global OV9281 (25,99 $ US) ; puis une OAK-D Lite (269 $ US) si la profondeur manque</td>
 <td>Obturateur global pour la marche ; l’OAK calcule la profondeur elle-même, donc pas de carte NVIDIA dans le robot</td>
 </tr>
 <tr>
@@ -697,7 +697,7 @@ seg (480, 640, 2) int32 ids [-1, 0, 1] types [-1, 5]</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>Ce que nous écartons pour l’instant : les ZED (il faut une carte NVIDIA à bord), le LiDAR (265 g et 6,5 W pour le Mid-360, trop pour nos tailles), la caméra événementielle (3 200 € et plus), le Jetson (399 $ US et épuisé).</p>
+<p>Ce que nous écartons pour l’instant : les ZED (il faut une carte NVIDIA à bord), le LiDAR (265 g et 6,5 W pour le Mid-360, trop pour nos tailles), la caméra événementielle (3 200 € et plus), le Jetson (399 $ US et épuisé).</p>
 <h2 id="10-ce-qui-nest-pas-établi">10. Ce qui n’est pas établi</h2>
 <ul>
 <li>Le nombre et la position des caméras d’Optimus, de Figure 02 et 03, et d’Atlas ; si Atlas a un capteur de profondeur.</li>
