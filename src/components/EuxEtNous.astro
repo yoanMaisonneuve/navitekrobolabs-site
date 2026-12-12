@@ -1,0 +1,556 @@
+---
+/**
+ * « Eux et nous » / « Them and us » (12.12.2026, le go du fondateur à 07:15) : les démos des grands fabricants d'humanoïdes, ce que
+ * chacune entraîne, les cinq épreuves que nous refaisons d'abord en simulation et nos règles de tournage. Rien n'est écrit ici : tout
+ * est lu dans src/data/benchmarks.json (clé « eux_et_nous »), qu'écrit navitek-recherche/exporter_exercices_web.py (dépôt dyad) à partir
+ * de communication/cmo/navitek/demos-fabricants.md.
+ * Les droits (le document, « Comment publier côte à côte ») : aucune vidéo d'un fabricant copiée, aucune image tirée de leurs vidéos,
+ * aucun logo. Côte à côte = leur lecteur officiel intégré (seulement un lien YouTube marqué « officiel », par youtube-nocookie.com) ou
+ * un lien texte ; un lien « article » ou « non confirmé » reste un lien texte ; aucun lien vers leurs fichiers .mp4.
+ */
+interface Props {
+	U: any;
+	lang: 'fr' | 'en';
+}
+const { U, lang } = Astro.props;
+const FR = lang === 'fr';
+const EX = FR ? '/exercices/' : '/en/exercices/';
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dateLongue = (iso: string) => {
+	const [a, m, j] = iso.split('-').map(Number);
+	return FR ? `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}` : `${MONTHS[m - 1]} ${j}, ${a}`;
+};
+const t = (s: string) =>
+	!FR
+		? s || ''
+		: (s || '')
+				.replace(/ ([:;?!»])/g, ' $1')
+				.replace(/« /g, '« ')
+				.replace(/([A-Za-zÀ-ÿ0-9])'(?=[A-Za-zÀ-ÿ])/g, '$1’')
+				.replace(/(\d) (?=(?:cm\/s|cm|mm|m\/s|m|kg|km|%|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1 ');
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// les numéros d'exercice qui existent (exercices_liens) deviennent des liens vers la page Exercices ; les autres restent du texte
+const avecLiens = (s: string, ids: string[]) =>
+	esc(t(s)).replace(/\b(E\d{2})\b/g, (m) => (ids.includes(m) ? `<a href="${EX}#${m}">${m}</a>` : m));
+const M = FR
+	? {
+			code: 'Eux et nous',
+			titre: 'Leurs démos, nos essais en simulation',
+			intro:
+				'Les grands fabricants d’humanoïdes publient des démos vidéo. Nous refaisons leurs épreuves en simulation, une à une, et nous mettons les deux côte à côte.',
+			honnete: 'Notre règle',
+			droits:
+				'Leurs vidéos leur appartiennent&nbsp;: nous n’en téléchargeons, n’en hébergeons et n’en montrons aucune image. À côté de notre essai, c’est leur lecteur officiel intégré, seulement quand le lien est celui du fabricant, ou un simple lien vers leur page. Les noms de marque servent seulement à identifier la démo&nbsp;: nous n’avons aucun lien avec ces fabricants.',
+			cinq: 'Les cinq épreuves que nous refaisons d’abord',
+			refait: 'Nous refaisons en simulation l’épreuve de',
+			pourquoi: 'Pourquoi',
+			eux: 'Eux · robot réel',
+			nous: 'Nous · simulé',
+			avenir: 'Notre essai&nbsp;: à venir.',
+			film: (d: string, id: string) =>
+				`Notre essai, simulé&nbsp;: le film du ${dateLongue(d)} (<a href="${EX}#${id}">${id}</a>), tourné avant les règles de tournage ci-dessous.`,
+			tournage: 'Comment nous tournons, pour que ce soit comparable',
+			catalogue: 'Le catalogue, fabricant par fabricant',
+			lire: 'Pour lire le catalogue',
+			marques:
+				'<b>officiel</b>&nbsp;: la page ou la chaîne du fabricant&nbsp;; <b>article</b>&nbsp;: un lien trouvé dans un article de presse&nbsp;; <b>non confirmé</b>&nbsp;: une chaîne qu’on n’a pas pu confirmer comme officielle. Seul un lien YouTube officiel est montré dans son lecteur&nbsp;; tous les autres sont des liens.',
+			faisab: 'Faisabilité pour nous, en simulation sur notre carte (RTX&nbsp;3060&nbsp;Ti)',
+			cols: ['Démo', 'Ce qu’elle entraîne', 'Méthode', 'Lien', 'Chez nous'],
+			demos: (n: number) => `${n} démo${n > 1 ? 's' : ''}`,
+			officiel: 'lecteur YouTube officiel',
+			autres: 'Les autres fabricants lus',
+			source: (v: number, d: string) => `Source&nbsp;: notre catalogue des démos, version ${v} du ${dateLongue(d)}.`,
+		}
+	: {
+			code: 'Them and us',
+			titre: 'Their demos, our attempts in simulation',
+			intro:
+				'The big humanoid makers publish video demos. We redo their tests in simulation, one by one, and we put the two side by side.',
+			honnete: 'Our rule',
+			droits:
+				'Their videos belong to them: we do not download them, host them or show any image from them. Next to our attempt is their official embedded player, only when the link is the maker’s own, or a plain link to their page. Brand names are used only to identify the demo: we have no connection with these makers.',
+			cinq: 'The five tests we redo first',
+			refait: 'We redo in simulation the test of',
+			pourquoi: 'Why',
+			eux: 'Them · real robot',
+			nous: 'Us · simulated',
+			avenir: 'Our attempt: coming.',
+			film: (d: string, id: string) =>
+				`Our attempt, simulated: the film of ${dateLongue(d)} (<a href="${EX}#${id}">${id}</a>), shot before the filming rules below.`,
+			tournage: 'How we film, so that it is comparable',
+			catalogue: 'The catalogue, maker by maker',
+			lire: 'How to read the catalogue',
+			marques:
+				'<b>official</b>: the maker’s page or channel; <b>article</b>: a link found in a press article; <b>not confirmed</b>: a channel we could not confirm as official. Only an official YouTube link is shown in its player; all the others are links.',
+			faisab: 'Feasibility for us, in simulation on our card (RTX 3060 Ti)',
+			cols: ['Demo', 'What it trains', 'Method', 'Link', 'On our side'],
+			demos: (n: number) => `${n} demo${n > 1 ? 's' : ''}`,
+			officiel: 'official YouTube player',
+			autres: 'The other makers we read',
+			source: (v: number, d: string) => `Source: our catalogue of demos, version ${v} of ${dateLongue(d)}.`,
+		};
+const lien = (d: any) =>
+	d.liens.length
+		? d.liens.map((l: any) => `<a href="${esc(l.url)}" rel="noopener nofollow">${esc(l.texte)}</a>`).join(' · ') +
+			(d.marque ? ` <span class="eu-marque">(${esc(t(d.marque))})</span>` : '')
+		: `<span class="eu-sans">${esc(t(d.sans_lien))}</span>`;
+const titreLecteur = (d: any) => `${d.demo}, ${d.fabricant}, ${d.date} (${M.officiel})`;
+---
+
+<section class="p-section eu" id="eux-et-nous">
+	<p class="p-code">{M.code}</p>
+	<h2>{M.titre}</h2>
+	<p>{M.intro}</p>
+	<p class="eu-regle"><strong>{M.honnete}&nbsp;:</strong> {t(U.honnetete)}</p>
+	<p class="p-note" set:html={M.droits} />
+
+	<h3 class="eu-h3">{M.cinq}</h3>
+	<ol class="eu-epreuves">
+		{
+			U.epreuves.map((e: any) => (
+				<li class="eu-epreuve">
+					<h4>
+						<span class="eu-n">{e.n}</span> <span set:html={avecLiens(e.titre, e.exercices_liens)} />{' '}
+						<span class="eu-d">{e.difficulte}</span>
+					</h4>
+					<p>
+						{M.refait}&nbsp;: {t(e.contre)}. <strong>{M.pourquoi}&nbsp;:</strong> {t(e.pourquoi)}
+					</p>
+					<div class="eu-cote">
+						<div class="eu-eux">
+							<p class="eu-tete">{M.eux}</p>
+							{e.eux.map((d: any) => (
+								<div class="eu-demo">
+									{d.integre && (
+										<div class="eu-lecteur">
+											<iframe src={d.integre} title={titreLecteur(d)} loading="lazy" width="560" height="315" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen />
+										</div>
+									)}
+									<p class="eu-cite">
+										<b>{t(d.demo)}</b> · {d.fabricant}
+										{d.robot && <> · {d.robot}</>} · {d.date}
+									</p>
+									<p class="eu-lien" set:html={lien(d)} />
+								</div>
+							))}
+						</div>
+						<div class="eu-nous">
+							<p class="eu-tete">{M.nous}</p>
+							{e.nous ? (
+								<figure>
+									<video controls preload="none" playsinline src={e.nous.film} poster={e.nous.affiche} width="640" height="360" />
+									<figcaption set:html={M.film(e.nous.date, e.nous.exercice)} />
+								</figure>
+							) : (
+								<p class="eu-avenir" set:html={M.avenir} />
+							)}
+						</div>
+					</div>
+				</li>
+			))
+		}
+	</ol>
+	{U.apres.map((a: string) => <p set:html={avecLiens(a, [])} />)}
+
+	<h3 class="eu-h3">{M.tournage}</h3>
+	<ul class="eu-tournage">
+		{
+			U.tournage.map((x: any) => (
+				<li>
+					<strong>{t(x.titre)}</strong>
+					{t(x.texte.slice(x.titre.length))}
+				</li>
+			))
+		}
+	</ul>
+
+	<h3 class="eu-h3">{M.catalogue}</h3>
+	<div class="eu-lire">
+		<p><strong>{M.lire}.</strong> <span set:html={M.marques} /></p>
+		<p>{M.faisab}&nbsp;:</p>
+		<ul class="eu-echelle">
+			{
+				U.faisabilite.map((f: any) => (
+					<li>
+						<span class="eu-d">{f.cle}</span> {t(f.texte)}
+					</li>
+				))
+			}
+		</ul>
+	</div>
+	{
+		U.fabricants.map((f: any) => (
+			<details class="eu-fab" id={f.id}>
+				<summary>
+					<span class="eu-fab-titre">{t(f.titre)}</span> <span class="eu-fab-n">{M.demos(f.demos.length)}</span>
+				</summary>
+				<div class="eu-tab">
+					<table>
+						<thead>
+							<tr>
+								{M.cols.map((c) => (
+									<th scope="col">{c}</th>
+								))}
+							</tr>
+						</thead>
+						<tbody>
+							{f.demos.map((d: any) => (
+								<tr>
+									<th scope="row">
+										<span class="eu-date">
+											{d.date}
+											{d.robot && <> · {d.robot}</>}
+										</span>
+										{t(d.demo)}
+									</th>
+									<td data-label={M.cols[1]}>{t(d.competence)}</td>
+									<td data-label={M.cols[2]}>{t(d.methode)}</td>
+									<td data-label={M.cols[3]} set:html={lien(d)} />
+									<td data-label={M.cols[4]}>
+										<span set:html={avecLiens(d.exercice, d.exercices_liens)} /> <span class="eu-d">{d.faisab}</span>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+				{f.notes.map((n: string) => (
+					<p class="eu-notef">{t(n)}</p>
+				))}
+				{f.demos
+					.filter((d: any) => d.integre)
+					.map((d: any) => (
+						<div class="eu-cote eu-cote-cat">
+							<div class="eu-eux">
+								<p class="eu-tete">{M.eux}</p>
+								<div class="eu-lecteur">
+									<iframe src={d.integre} title={titreLecteur(d)} loading="lazy" width="560" height="315" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen />
+								</div>
+								<p class="eu-cite">
+									<b>{t(d.demo)}</b> · {d.fabricant}
+									{d.robot && <> · {d.robot}</>} · {d.date}
+								</p>
+								<p class="eu-lien" set:html={lien(d)} />
+							</div>
+							<div class="eu-nous">
+								<p class="eu-tete">{M.nous}</p>
+								<p class="eu-avenir" set:html={M.avenir} />
+							</div>
+						</div>
+					))}
+			</details>
+		))
+	}
+	<h4 class="eu-h4">{M.autres}</h4>
+	<ul class="eu-autres">
+		{
+			U.autres.map((a: any) => (
+				<li>
+					<strong>{a.nom}</strong>&nbsp;: {t(a.texte)}
+				</li>
+			))
+		}
+	</ul>
+	<p class="p-note">
+		{t(U.sources)} <span set:html={M.source(U.version, U.lu_le)} />
+	</p>
+</section>
+
+<style>
+	.eu {
+		scroll-margin-top: 5rem;
+	}
+	.eu a {
+		color: var(--c-accent);
+		text-decoration: none;
+		border-bottom: 1px dotted currentColor;
+	}
+	.eu-regle {
+		font-family: var(--serif);
+		font-size: 1.05rem;
+		line-height: 1.55;
+	}
+	.eu-h3 {
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.3rem;
+		line-height: 1.2;
+		margin: 2rem 0 0.9rem;
+	}
+	.eu-h4 {
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.08rem;
+		margin: 1.6rem 0 0.6rem;
+	}
+	.eu-epreuves {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1rem;
+		display: grid;
+		gap: 1rem;
+	}
+	.eu-epreuve {
+		border: 1px solid var(--c-card-border);
+		background: var(--c-card);
+		border-radius: 14px;
+		padding: 1rem 1.1rem 1rem;
+		min-width: 0;
+	}
+	.eu-epreuve h4 {
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.15rem;
+		line-height: 1.3;
+		margin: 0 0 0.5rem;
+	}
+	.eu-epreuve > p {
+		margin: 0 0 0.8rem;
+		font-size: 0.95rem;
+		line-height: 1.55;
+	}
+	.eu-n {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		color: var(--c-accent);
+		border: 1px solid var(--c-card-border);
+		border-radius: 999px;
+		padding: 0.05rem 0.45rem;
+		vertical-align: 0.15em;
+	}
+	.eu-d {
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		color: var(--c-muted);
+		border: 1px dashed var(--c-rule);
+		border-radius: 4px;
+		padding: 0.02rem 0.3rem;
+		white-space: nowrap;
+		vertical-align: 0.1em;
+	}
+	.eu-cote {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		gap: 0.8rem;
+	}
+	.eu-cote-cat {
+		margin: 0.8rem 0 0.4rem;
+	}
+	.eu-eux,
+	.eu-nous {
+		border: 1px solid var(--c-rule);
+		border-radius: 10px;
+		padding: 0.7rem 0.8rem;
+		min-width: 0;
+	}
+	.eu-nous {
+		border-style: dashed;
+	}
+	.eu-tete {
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+		margin: 0 0 0.45rem;
+	}
+	.eu-demo + .eu-demo {
+		margin-top: 0.7rem;
+		padding-top: 0.7rem;
+		border-top: 1px solid var(--c-rule);
+	}
+	.eu-cite,
+	.eu-lien {
+		margin: 0;
+		font-size: 0.88rem;
+		line-height: 1.5;
+		overflow-wrap: anywhere;
+	}
+	.eu-lien {
+		font-family: var(--mono);
+		font-size: 0.76rem;
+		margin-top: 0.2rem;
+	}
+	.eu-marque,
+	.eu-sans {
+		color: var(--c-muted);
+	}
+	.eu-sans {
+		font-style: italic;
+	}
+	.eu-avenir {
+		margin: 0;
+		color: var(--c-muted);
+		font-size: 0.9rem;
+	}
+	.eu-lecteur {
+		margin: 0 0 0.5rem;
+	}
+	.eu-lecteur iframe,
+	.eu-nous video {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		border: 0;
+		border-radius: 8px;
+		background: #12151c;
+	}
+	.eu-nous figure {
+		margin: 0;
+	}
+	.eu-nous figcaption {
+		font-size: 0.84rem;
+		color: var(--c-muted);
+		margin-top: 0.45rem;
+		line-height: 1.5;
+	}
+	.eu-tournage,
+	.eu-autres,
+	.eu-echelle {
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.45rem;
+		margin: 0 0 1.1rem;
+		line-height: 1.55;
+	}
+	.eu-echelle {
+		list-style: none;
+		padding-left: 0;
+		gap: 0.25rem;
+		font-size: 0.92rem;
+	}
+	.eu-lire p {
+		margin: 0 0 0.6rem;
+		font-size: 0.92rem;
+		line-height: 1.55;
+	}
+	.eu-fab {
+		border: 1px solid var(--c-card-border);
+		background: var(--c-card);
+		border-radius: 12px;
+		margin: 0 0 0.6rem;
+		padding: 0 1rem;
+		scroll-margin-top: 5rem;
+	}
+	.eu-fab summary {
+		cursor: pointer;
+		padding: 0.8rem 0;
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.05rem;
+		line-height: 1.35;
+	}
+	.eu-fab[open] summary {
+		border-bottom: 1px solid var(--c-rule);
+		margin-bottom: 0.6rem;
+	}
+	.eu-fab-n {
+		font-family: var(--mono);
+		font-weight: 400;
+		font-size: 0.72rem;
+		color: var(--c-muted);
+		white-space: nowrap;
+	}
+	.eu-notef {
+		font-size: 0.88rem;
+		color: var(--c-muted);
+		margin: 0 0 0.8rem;
+	}
+	.eu-tab {
+		overflow-x: auto;
+		margin: 0 0 0.8rem;
+	}
+	.eu-tab table {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: 0.86rem;
+		line-height: 1.5;
+	}
+	.eu-tab th,
+	.eu-tab td {
+		text-align: left;
+		vertical-align: top;
+		padding: 0.55rem 0.55rem;
+		border-bottom: 1px solid var(--c-rule);
+		overflow-wrap: anywhere;
+	}
+	.eu-tab thead th {
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		font-weight: 400;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.eu-tab tbody th {
+		font-weight: 600;
+	}
+	.eu-date {
+		display: block;
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		font-weight: 400;
+		color: var(--c-muted);
+	}
+	@media (min-width: 960px) {
+		.eu-tab table {
+			table-layout: fixed;
+		}
+		.eu-tab thead th:nth-child(1) {
+			width: 24%;
+		}
+		.eu-tab thead th:nth-child(2) {
+			width: 22%;
+		}
+		.eu-tab thead th:nth-child(3) {
+			width: 22%;
+		}
+		.eu-tab thead th:nth-child(4) {
+			width: 17%;
+		}
+		.eu-tab thead th:nth-child(5) {
+			width: 15%;
+		}
+	}
+	@media (max-width: 959px) {
+		.eu-tab table,
+		.eu-tab tbody,
+		.eu-tab tr,
+		.eu-tab th,
+		.eu-tab td {
+			display: block;
+		}
+		.eu-tab thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+		}
+		.eu-tab tr {
+			border-bottom: 1px solid var(--c-rule);
+			padding: 0.7rem 0 0.8rem;
+		}
+		.eu-tab th,
+		.eu-tab td {
+			border: 0;
+			padding: 0.3rem 0 0;
+		}
+		.eu-tab tbody th {
+			font-family: var(--serif);
+			font-size: 1.02rem;
+			padding: 0;
+		}
+		.eu-tab td::before {
+			content: attr(data-label);
+			display: block;
+			font-family: var(--mono);
+			font-size: 0.68rem;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--c-muted);
+		}
+	}
+</style>

@@ -596,7 +596,1354 @@
     "titre": "Jeux mondiaux des robots humanoïdes 2025",
     "url": "https://english.beijing.gov.cn/latest/news/202508/t20250811_4170955.html"
    }
-  ]
+  ],
+  "eux_et_nous": {
+   "version": 1,
+   "lu_le": "2026-12-12",
+   "source": "demos-fabricants.md",
+   "honnetete": "leurs vidéos montrent un vrai robot ; les nôtres montrent une simulation. Chaque vidéo Navitek est étiquetée « Simulation » à l'écran, et le côte à côte ne prétend jamais que c'est le même niveau. Ce qu'on compare, c'est l'épreuve.",
+   "faisabilite": [
+    {
+     "cle": "D1",
+     "texte": "une nuit"
+    },
+    {
+     "cle": "D2",
+     "texte": "quelques nuits"
+    },
+    {
+     "cle": "D3",
+     "texte": "la carte prêtée (RTX 5070 Ti) ou une semaine"
+    },
+    {
+     "cle": "D4",
+     "texte": "curriculum par étapes"
+    },
+    {
+     "cle": "D5",
+     "texte": "hors de portée sans changer de méthode"
+    }
+   ],
+   "epreuves": [
+    {
+     "n": 1,
+     "difficulte": "D2",
+     "exercices_liens": [
+      "E04"
+     ],
+     "nous": null,
+     "titre": "Se relever après une chute (E04)",
+     "contre": "Booster K1 « Takes a Hit. Gets Back Up. » et DeepMind OP3",
+     "pourquoi": "les deux robots de référence sont à notre taille, le critère est un chrono (secondes jusqu'à debout), et c'est une épreuve RoboCup.",
+     "eux": [
+      {
+       "fabricant": "Booster Robotics",
+       "date": "oct. 2025+",
+       "robot": "K1",
+       "demo": "page produit : « Takes a Hit. Gets Back Up. », Soccer Agent, Dance Agent",
+       "competence": "relève après coup, poursuite et tir, danse, coup de pied tournant",
+       "methode": "code de simulation déployé tel quel ; « filmé à la caméra, sans IA »",
+       "exercice": "E04, E12, Nouveau (danse)",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E04",
+        "E12"
+       ],
+       "liens": [
+        {
+         "url": "https://www.booster.tech/booster-k1",
+         "texte": "booster.tech"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "ROBOTIS OP3",
+       "date": "avr. 2024",
+       "robot": "",
+       "demo": "Google DeepMind, soccer 1 contre 1 (Science Robotics)",
+       "competence": "marche, virage, botté, relève rapide, jeu 1 contre 1",
+       "methode": "RL profond en simulation, transfert direct au réel, dynamique randomisée. Mesuré contre des contrôleurs scriptés : marche +181 %, virage +302 %, botté +34 %, relève 63 % plus rapide",
+       "exercice": "E12, E13, E26, E04",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E12",
+        "E13",
+        "E26",
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://deepmind.google/research/publications/31284/",
+         "texte": "deepmind.google"
+        },
+        {
+         "url": "https://arxiv.org/abs/2304.13653v2",
+         "texte": "arxiv.org"
+        }
+       ],
+       "marque": "",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "difficulte": "D2",
+     "exercices_liens": [
+      "E03"
+     ],
+     "nous": {
+      "exercice": "E03",
+      "film": "/exercices/E03-2026-12-11-poussees-avant.mp4",
+      "affiche": "/exercices/E03-2026-12-11-poussees-avant-affiche.jpg",
+      "date": "2026-12-11"
+     },
+     "titre": "Récupération de poussée (E03)",
+     "contre": "Agility « Step Recovery Challenge »",
+     "pourquoi": "épreuve RoboCup A déjà décrite, mesure claire (impulsion encaissée par kg), vidéo parlante.",
+     "eux": [
+      {
+       "fabricant": "Agility Robotics",
+       "date": "juin 2025",
+       "robot": "",
+       "demo": "« Humanoid Robot: Step Recovery Challenge »",
+       "competence": "récupération de poussée par pas",
+       "methode": "non détaillée, sans vision",
+       "exercice": "E03",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E03"
+       ],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/humanoid-robot-step-recovery-challenge",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "difficulte": "D2-D3",
+     "exercices_liens": [
+      "E12",
+      "E13"
+     ],
+     "nous": null,
+     "titre": "Penalty et ballon en mouvement (E12, E13)",
+     "contre": "Booster K1 en RoboCup et DeepMind OP3",
+     "pourquoi": "la comparaison la plus juste de tout le catalogue (même catégorie de taille, même règlement), et le soccer se comprend sans explication.",
+     "eux": [
+      {
+       "fabricant": "Booster Robotics",
+       "date": "juil. 2026",
+       "robot": "K1, T2",
+       "demo": "RoboCup 2026 (K1 : 1er et 2e en division moyenne)",
+       "competence": "soccer en équipe",
+       "methode": "Booster Gym (RL), Booster Train (Isaac Lab), Booster Deploy, tout en code ouvert",
+       "exercice": "E12, E13, E26",
+       "faisab": "D2-D4",
+       "exercices_liens": [
+        "E12",
+        "E13",
+        "E26"
+       ],
+       "liens": [
+        {
+         "url": "https://www.booster.tech/robocup",
+         "texte": "booster.tech"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "ROBOTIS OP3",
+       "date": "avr. 2024",
+       "robot": "",
+       "demo": "Google DeepMind, soccer 1 contre 1 (Science Robotics)",
+       "competence": "marche, virage, botté, relève rapide, jeu 1 contre 1",
+       "methode": "RL profond en simulation, transfert direct au réel, dynamique randomisée. Mesuré contre des contrôleurs scriptés : marche +181 %, virage +302 %, botté +34 %, relève 63 % plus rapide",
+       "exercice": "E12, E13, E26, E04",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E12",
+        "E13",
+        "E26",
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://deepmind.google/research/publications/31284/",
+         "texte": "deepmind.google"
+        },
+        {
+         "url": "https://arxiv.org/abs/2304.13653v2",
+         "texte": "arxiv.org"
+        }
+       ],
+       "marque": "",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "difficulte": "D3",
+     "exercices_liens": [],
+     "nous": null,
+     "titre": "Imitation d'une danse ou d'un enchaînement de kung fu (E40)",
+     "contre": "Unitree « Kungfu Kid V6.0 » et Agility « Dancing »",
+     "pourquoi": "la vidéo la plus partagée ; la méthode qu'Unitree décrit (LAFAN1 retargeté, entraîné en simulation) est reproductible avec des données gratuites.",
+     "eux": [
+      {
+       "fabricant": "Unitree",
+       "date": "oct. 2025",
+       "robot": "G1",
+       "demo": "« Kungfu Kid V6.0 »",
+       "competence": "enchaînements de coups, coups de pied tournants, roulades",
+       "methode": "capture de mouvement (LAFAN1) retargetée, entraînée en simulation, puis réel",
+       "exercice": "Nouveau (imitation de mouvement)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=O5GphCrjx98",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "non confirmé",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Agility Robotics",
+       "date": "mars 2026",
+       "robot": "",
+       "demo": "« Innovation at Agility: Dancing »",
+       "competence": "danse",
+       "methode": "RL sim-réel depuis capture, animation et téléopération, entraîné « en une nuit »",
+       "exercice": "Nouveau (danse)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/innovation-at-agility-dancing",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "difficulte": "D2",
+     "exercices_liens": [],
+     "nous": null,
+     "titre": "Marche sur terrain inégal",
+     "contre": "Optimus sur paillis",
+     "pourquoi": "prolonge la marche déjà en cours sur le G80.",
+     "eux": [
+      {
+       "fabricant": "Tesla Optimus",
+       "date": "déc. 2024",
+       "robot": "",
+       "demo": "marche sur terrain inégal (buttes de paillis)",
+       "competence": "marche, glissades",
+       "methode": "réseaux de neurones, sans vision",
+       "exercice": "Nouveau (terrain inégal), proche E10",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E10"
+       ],
+       "liens": [
+        {
+         "url": "https://x.com/Tesla_Optimus/status/1866171391156113740",
+         "texte": "x.com"
+        }
+       ],
+       "marque": "article",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    }
+   ],
+   "apres": [
+    "Les saltos (E43) viennent après, une fois la relève et la poussée réussies."
+   ],
+   "tournage": [
+    {
+     "titre": "Même épreuve, mêmes conditions",
+     "texte": "Même épreuve, mêmes conditions : même départ (couché sur le dos, poussée de face, ballon à la même distance relative), distances mises à l'échelle de la hauteur du robot, et dites à l'écran."
+    },
+    {
+     "titre": "Même cadrage",
+     "texte": "Même cadrage : caméra fixe, de côté (90°) pour la poussée et la relève, de trois quarts pour le soccer, à hauteur de bassin. Même durée que leur clip, à 2 s près."
+    },
+    {
+     "titre": "Temps réel, sans coupe.",
+     "texte": "Temps réel, sans coupe. Si on accélère (endurance), l'écrire en gros (« ×20 »)."
+    },
+    {
+     "titre": "Bandeau fixe",
+     "texte": "Bandeau fixe : « SIMULATION · MuJoCo · robot G80 (80 cm) · essai n/30 · graine k »."
+    },
+    {
+     "titre": "Le taux, pas le meilleur essai",
+     "texte": "Le taux, pas le meilleur essai : à côté du film, le taux de réussite sur 30 essais et 3 graines. Leurs vidéos montrent une prise ; nous montrons une statistique. C'est notre avantage honnête."
+    },
+    {
+     "titre": "Une règle graduée",
+     "texte": "Une règle graduée dans le décor pour l'échelle."
+    }
+   ],
+   "fabricants": [
+    {
+     "titre": "Unitree (G1 132 cm, H1 180 cm, H2 182 cm, R1 123 cm)",
+     "nom": "Unitree",
+     "id": "demos-unitree",
+     "notes": [
+      "La page produit du G1 dit « imitation & reinforcement learning driven »."
+     ],
+     "demos": [
+      {
+       "fabricant": "Unitree",
+       "date": "oct. 2026",
+       "robot": "H2-X",
+       "demo": "« H2-X Kung Fu Legend Guardian »",
+       "competence": "saltos arrière, coups de pied sautés, chute de 4 m et relève",
+       "methode": "non dite",
+       "exercice": "Nouveau (arts martiaux)",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://x.com/UnitreeRobotics/status/2112819774573179175",
+         "texte": "x.com"
+        }
+       ],
+       "marque": "officiel, X",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "fév. 2026",
+       "robot": "G1 + H2",
+       "demo": "Gala du Nouvel An « Cyber Real Kung Fu »",
+       "competence": "kung fu de groupe, saut de table, course à 4 m/s",
+       "methode": "modèles de contrôle préentraînés affinés, localisation LiDAR",
+       "exercice": "Nouveau (arts martiaux), E28 (course)",
+       "faisab": "D3-D4",
+       "exercices_liens": [
+        "E28"
+       ],
+       "liens": [
+        {
+         "url": "https://www.unitree.com/cn/news/34",
+         "texte": "unitree.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "oct. 2025",
+       "robot": "G1",
+       "demo": "« Kungfu Kid V6.0 »",
+       "competence": "enchaînements de coups, coups de pied tournants, roulades",
+       "methode": "capture de mouvement (LAFAN1) retargetée, entraînée en simulation, puis réel",
+       "exercice": "Nouveau (imitation de mouvement)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=O5GphCrjx98",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "non confirmé",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "mai 2025",
+       "robot": "G1",
+       "demo": "« G1-Boxing Iron Fist King: Awakening! »",
+       "competence": "boxe, se relever après un coup",
+       "methode": "capture de mouvement",
+       "exercice": "E04 (relève) + Nouveau (boxe)",
+       "faisab": "D3",
+       "exercices_liens": [
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://www.unitree.com/boxing",
+         "texte": "unitree.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "mars 2025",
+       "robot": "G1",
+       "demo": "« World's First Side-Flipping Humanoid Robot »",
+       "competence": "salto latéral",
+       "methode": "apprentissage par renforcement (RL)",
+       "exercice": "Nouveau (salto)",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=29xLWhqME2Q",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "non confirmé",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "mars 2025",
+       "robot": "G1",
+       "demo": "kip-up (relève en ressort), tai-chi, coup de pied dans le dos",
+       "competence": "relève, poussée",
+       "methode": "non dite, « temps réel »",
+       "exercice": "E04, E03",
+       "faisab": "D2-D4",
+       "exercices_liens": [
+        "E04",
+        "E03"
+       ],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "aucun lien officiel trouvé"
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "juil. 2025",
+       "robot": "R1",
+       "demo": "lancement du R1",
+       "competence": "saltos latéraux, appui renversé, boxe, roue, course",
+       "methode": "non dite, télécommandé",
+       "exercice": "Nouveau",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/embed/v1Q4Su54iho",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "article",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "janv. 2025",
+       "robot": "H1 x16",
+       "demo": "Gala « 秧Bot » (danse yangge)",
+       "competence": "danse de groupe, mouchoirs qui tournent",
+       "methode": "non dite",
+       "exercice": "Nouveau (danse)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.unitree.com/cn/news/30",
+         "texte": "unitree.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "mars 2024",
+       "robot": "H1",
+       "demo": "salto arrière debout",
+       "competence": "salto",
+       "methode": "non dite",
+       "exercice": "Nouveau",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "aucun lien officiel"
+      }
+     ]
+    },
+    {
+     "titre": "Booster Robotics (K1 95 cm, T1 118 cm, T2 140 cm) : le plus proche du G80",
+     "nom": "Booster Robotics",
+     "id": "demos-booster-robotics",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "Booster Robotics",
+       "date": "juil. 2026",
+       "robot": "K1, T2",
+       "demo": "RoboCup 2026 (K1 : 1er et 2e en division moyenne)",
+       "competence": "soccer en équipe",
+       "methode": "Booster Gym (RL), Booster Train (Isaac Lab), Booster Deploy, tout en code ouvert",
+       "exercice": "E12, E13, E26",
+       "faisab": "D2-D4",
+       "exercices_liens": [
+        "E12",
+        "E13",
+        "E26"
+       ],
+       "liens": [
+        {
+         "url": "https://www.booster.tech/robocup",
+         "texte": "booster.tech"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Booster Robotics",
+       "date": "oct. 2025+",
+       "robot": "K1",
+       "demo": "page produit : « Takes a Hit. Gets Back Up. », Soccer Agent, Dance Agent",
+       "competence": "relève après coup, poursuite et tir, danse, coup de pied tournant",
+       "methode": "code de simulation déployé tel quel ; « filmé à la caméra, sans IA »",
+       "exercice": "E04, E12, Nouveau (danse)",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E04",
+        "E12"
+       ],
+       "liens": [
+        {
+         "url": "https://www.booster.tech/booster-k1",
+         "texte": "booster.tech"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Booster Robotics",
+       "date": "2024-25",
+       "robot": "T1",
+       "demo": "« The Booster T1 can get up in just 1 second after being pushed down! »",
+       "competence": "relève en 1 s après poussée",
+       "methode": "non dite",
+       "exercice": "E03 + E04",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E03",
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=3oRAX-p_Dhk",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "non confirmé",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Booster Robotics",
+       "date": "2024-25",
+       "robot": "T1",
+       "demo": "« Amazing! Booster T1 can do Kung Fu! » ; « Booster T1 replicates human movements! »",
+       "competence": "kung fu, imitation de mouvements humains",
+       "methode": "non dite",
+       "exercice": "Nouveau (imitation)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=8GDjUEC8axE",
+         "texte": "youtube.com"
+        },
+        {
+         "url": "https://www.youtube.com/watch?v=WXcz-4QBmTY",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "non confirmés",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "ROBOTIS OP3 (51 cm) : le plus proche du N0.1",
+     "nom": "ROBOTIS OP3",
+     "id": "demos-robotis-op3",
+     "notes": [
+      "C'est la seule démo de grand laboratoire à une taille proche du N0.1, avec un protocole chiffré. Elle vaut une ligne à elle seule dans le côte à côte."
+     ],
+     "demos": [
+      {
+       "fabricant": "ROBOTIS OP3",
+       "date": "avr. 2024",
+       "robot": "",
+       "demo": "Google DeepMind, soccer 1 contre 1 (Science Robotics)",
+       "competence": "marche, virage, botté, relève rapide, jeu 1 contre 1",
+       "methode": "RL profond en simulation, transfert direct au réel, dynamique randomisée. Mesuré contre des contrôleurs scriptés : marche +181 %, virage +302 %, botté +34 %, relève 63 % plus rapide",
+       "exercice": "E12, E13, E26, E04",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E12",
+        "E13",
+        "E26",
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://deepmind.google/research/publications/31284/",
+         "texte": "deepmind.google"
+        },
+        {
+         "url": "https://arxiv.org/abs/2304.13653v2",
+         "texte": "arxiv.org"
+        }
+       ],
+       "marque": "",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "Figure AI (Figure 02 et 03)",
+     "nom": "Figure AI",
+     "id": "demos-figure-ai",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "Figure AI",
+       "date": "sept. 2026",
+       "robot": "",
+       "demo": "« Helix 2.5: Zero-Shot 30-Home Generalization »",
+       "competence": "ranger des jouets dans un panier, plier des serviettes, faire un lit",
+       "methode": "préentraîné sur des vidéos de comportement humain, un seul modèle, 30 maisons jamais vues",
+       "exercice": "E17, E31",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E17",
+        "E31"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Figure AI",
+       "date": "mai 2026",
+       "robot": "",
+       "demo": "« Helix-02 Bedroom Tidy »",
+       "competence": "ouvrir une porte, suspendre des vêtements, sortir les poubelles, 2 robots font un lit",
+       "methode": "modèle vision-langage-action (VLA)",
+       "exercice": "E18, Nouveau (lit à deux)",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E18"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/helix-02-bedroom-tidy",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Figure AI",
+       "date": "janv. 2026",
+       "robot": "",
+       "demo": "« Introducing Helix 02: Full-Body Autonomy »",
+       "competence": "vider et remplir le lave-vaisselle, 61 actions, environ 4 min",
+       "methode": "contrôleur corps entier : 1 000+ h de mouvement humain retargeté, puis RL en simulation (200 000 environnements)",
+       "exercice": "E20",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E20"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/helix-02",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Figure AI",
+       "date": "juin 2025",
+       "robot": "",
+       "demo": "« Scaling Helix: … Humanoid Logistics »",
+       "competence": "trier des colis sur un convoyeur, étiquette vers le lecteur",
+       "methode": "imitation de démonstrations humaines (10 à 60 h)",
+       "exercice": "E08 (variante convoyeur)",
+       "faisab": "D3-D4",
+       "exercices_liens": [
+        "E08"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/scaling-helix-logistics",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Figure AI",
+       "date": "août 2025",
+       "robot": "",
+       "demo": "« Helix Learns to Fold Laundry »",
+       "competence": "plier des serviettes",
+       "methode": "VLA",
+       "exercice": "E31",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E31"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/helix-learns-to-fold-laundry",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Figure AI",
+       "date": "mars 2025",
+       "robot": "",
+       "demo": "« Natural Humanoid Walk Using Reinforcement Learning »",
+       "competence": "marche humaine, 10 robots, même politique",
+       "methode": "RL de bout en bout sur carte graphique, référence de marche humaine",
+       "exercice": "E02",
+       "faisab": "D1-D2",
+       "exercices_liens": [
+        "E02"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/reinforcement-learning-walking",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "Boston Dynamics (Atlas électrique)",
+     "nom": "Boston Dynamics",
+     "id": "demos-boston-dynamics",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "Boston Dynamics",
+       "date": "oct. 2026",
+       "robot": "",
+       "demo": "« Atlas Goes Hands On »",
+       "competence": "déplacer des pièces de bacs vers un chariot, réagir aux perturbations",
+       "methode": "modèle de vision + politique de prise, « aucun mouvement téléopéré »",
+       "exercice": "E08, E21",
+       "faisab": "D3-D4",
+       "exercices_liens": [
+        "E08",
+        "E21"
+       ],
+       "liens": [
+        {
+         "url": "https://bostondynamics.com/video/atlas-goes-hands-on/",
+         "texte": "bostondynamics.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Boston Dynamics",
+       "date": "mai 2026",
+       "robot": "",
+       "demo": "« Training a Humanoid Robot for Hard Work »",
+       "competence": "soulever et porter un mini-frigo, demi-tour, accroupi",
+       "methode": "RL sur carte graphique depuis une animation de référence, masse et forme randomisées",
+       "exercice": "E15 (port à deux mains), E21",
+       "faisab": "D3",
+       "exercices_liens": [
+        "E15",
+        "E21"
+       ],
+       "liens": [
+        {
+         "url": "https://bostondynamics.com/blog/training-a-humanoid-robot-for-hard-work/",
+         "texte": "bostondynamics.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Boston Dynamics",
+       "date": "fév. 2026",
+       "robot": "",
+       "demo": "« Atlas Airborne »",
+       "competence": "salto arrière depuis une roue, chutes et relèves",
+       "methode": "non dite",
+       "exercice": "Nouveau (salto), E04",
+       "faisab": "D4",
+       "exercices_liens": [
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://bostondynamics.com/video/atlas-airborne-boston-dynamics-rai-institute/",
+         "texte": "bostondynamics.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Boston Dynamics",
+       "date": "mars 2025",
+       "robot": "",
+       "demo": "« Walk, Run, Crawl, RL Fun »",
+       "competence": "marcher, courir, ramper, roue",
+       "methode": "RL avec références de capture de mouvement",
+       "exercice": "E02, E28, Nouveau (ramper)",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E02",
+        "E28"
+       ],
+       "liens": [
+        {
+         "url": "https://bostondynamics.com/video/walk-run-crawl-rl-fun/",
+         "texte": "bostondynamics.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "Agility Robotics (Digit)",
+     "nom": "Agility Robotics",
+     "id": "demos-agility-robotics",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "Agility Robotics",
+       "date": "mai 2026",
+       "robot": "",
+       "demo": "« Innovation at Agility: Running »",
+       "competence": "course",
+       "methode": "politiques simulées testées au réel",
+       "exercice": "E28",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E28"
+       ],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/innovation-at-agility-running",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Agility Robotics",
+       "date": "mars 2026",
+       "robot": "",
+       "demo": "« Innovation at Agility: Dancing »",
+       "competence": "danse",
+       "methode": "RL sim-réel depuis capture, animation et téléopération, entraîné « en une nuit »",
+       "exercice": "Nouveau (danse)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/innovation-at-agility-dancing",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Agility Robotics",
+       "date": "avr. 2026",
+       "robot": "",
+       "demo": "« … Balancing » ; « … Weight Lifting »",
+       "competence": "équilibre, soulever une charge",
+       "methode": "non lues",
+       "exercice": "E01, P19",
+       "faisab": "D1-D2",
+       "exercices_liens": [
+        "E01"
+       ],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/innovation-at-agility-balancing",
+         "texte": "agilityrobotics.com"
+        },
+        {
+         "url": "https://www.agilityrobotics.com/videos/innovation-at-agility-weight-lifting",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Agility Robotics",
+       "date": "juin 2025",
+       "robot": "",
+       "demo": "« Humanoid Robot: Step Recovery Challenge »",
+       "competence": "récupération de poussée par pas",
+       "methode": "non détaillée, sans vision",
+       "exercice": "E03",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E03"
+       ],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/humanoid-robot-step-recovery-challenge",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "officiel",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "Tesla Optimus (pas de page officielle lue ; publications sur X)",
+     "nom": "Tesla Optimus",
+     "id": "demos-tesla-optimus",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "Tesla Optimus",
+       "date": "déc. 2025",
+       "robot": "",
+       "demo": "« Just set a new PR in the lab »",
+       "competence": "course",
+       "methode": "non dite",
+       "exercice": "E28",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E28"
+       ],
+       "liens": [
+        {
+         "url": "https://x.com/Tesla_Optimus/status/1995973133770350924",
+         "texte": "x.com"
+        }
+       ],
+       "marque": "article",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Tesla Optimus",
+       "date": "oct. 2025",
+       "robot": "",
+       "demo": "kung fu avec un partenaire",
+       "competence": "arts martiaux",
+       "methode": "« IA, pas téléopéré » selon le PDG",
+       "exercice": "Nouveau",
+       "faisab": "D3-D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "publication sur X d'un compte personnel : pas de lien ici"
+      },
+      {
+       "fabricant": "Tesla Optimus",
+       "date": "mai 2025",
+       "robot": "",
+       "demo": "tâches ménagères (poubelle, aspirateur, armoire)",
+       "competence": "manipulation",
+       "methode": "vidéos humaines à la première personne",
+       "exercice": "E17, E19",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E17",
+        "E19"
+       ],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "publication sur X d'un compte personnel : pas de lien ici"
+      },
+      {
+       "fabricant": "Tesla Optimus",
+       "date": "déc. 2024",
+       "robot": "",
+       "demo": "marche sur terrain inégal (buttes de paillis)",
+       "competence": "marche, glissades",
+       "methode": "réseaux de neurones, sans vision",
+       "exercice": "Nouveau (terrain inégal), proche E10",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E10"
+       ],
+       "liens": [
+        {
+         "url": "https://x.com/Tesla_Optimus/status/1866171391156113740",
+         "texte": "x.com"
+        }
+       ],
+       "marque": "article",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "1X (NEO, 168 cm)",
+     "nom": "1X",
+     "id": "demos-1x",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "1X",
+       "date": "juin 2025",
+       "robot": "",
+       "demo": "« Redwood AI: Mobility »",
+       "competence": "marcher en tout sens, s'asseoir, s'agenouiller, se relever du sol, escaliers, dribble",
+       "methode": "RL en simulation, physique randomisée, capture retargetée",
+       "exercice": "E02, E04, E09, E13",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E02",
+        "E04",
+        "E09",
+        "E13"
+       ],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=Dp6sqx9BGZs",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "non confirmé",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "1X",
+       "date": "janv. 2026",
+       "robot": "",
+       "demo": "« 1X World Model, From Video to Action »",
+       "competence": "repasser, porte coulissante, verser des céréales",
+       "methode": "modèle vidéo 14B + 900 h de vidéo humaine",
+       "exercice": "E18, E20",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E18",
+        "E20"
+       ],
+       "liens": [
+        {
+         "url": "https://youtu.be/lS_z60kjVEk",
+         "texte": "youtu.be"
+        }
+       ],
+       "marque": "non confirmé",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "1X",
+       "date": "déc. 2026",
+       "robot": "",
+       "demo": "salto arrière (clip du PDG)",
+       "competence": "salto",
+       "methode": "non dite",
+       "exercice": "Nouveau",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "presse seulement"
+      }
+     ]
+    },
+    {
+     "titre": "UBTech (Walker S2, S3)",
+     "nom": "UBTech",
+     "id": "demos-ubtech",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "UBTech",
+       "date": "nov. 2026",
+       "robot": "",
+       "demo": "Walker S3 : rappel, sprint, ramper, saut d'obstacle",
+       "competence": "locomotion acrobatique",
+       "methode": "VLA « Thinker-RSI »",
+       "exercice": "Nouveau",
+       "faisab": "D5",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=OLpTkDL8pqE",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "attribué par la presse",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "UBTech",
+       "date": "déc. 2025",
+       "robot": "",
+       "demo": "« UBTECH Walker S2 Hits 1,000 Units! »",
+       "competence": "travail d'usine, flotte",
+       "methode": "non dite",
+       "exercice": "E08",
+       "faisab": "D3",
+       "exercices_liens": [
+        "E08"
+       ],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=lBW3YlbZ6tY",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "officiel, chaîne confirmée",
+       "integre": "https://www.youtube-nocookie.com/embed/lBW3YlbZ6tY",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "UBTech",
+       "date": "juil. 2025",
+       "robot": "",
+       "demo": "« Meet UBTECH New-Gen of Industrial Humanoid Robot——Walker S2 »",
+       "competence": "échange autonome de batterie, manutention",
+       "methode": "non dite",
+       "exercice": "Nouveau (échange de batterie)",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=TNryO2uasws",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "officiel, chaîne confirmée",
+       "integre": "https://www.youtube-nocookie.com/embed/TNryO2uasws",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "AgiBot (A2 169 cm, X2 131 cm)",
+     "nom": "AgiBot",
+     "id": "demos-agibot",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "AgiBot",
+       "date": "nov. 2025",
+       "robot": "",
+       "demo": "record Guinness : 106,286 km de marche, Suzhou à Shanghai, 56 h",
+       "competence": "endurance, navigation",
+       "methode": "non dite, pas télécommandé",
+       "exercice": "Nouveau (endurance)",
+       "faisab": "D1-D2",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/embed/WklXXH4vRiU",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "intégré à la page Guinness",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "AgiBot",
+       "date": "nov. 2026",
+       "robot": "",
+       "demo": "page X2 : équilibre sur une boule qui roule",
+       "competence": "équilibre",
+       "methode": "« LinkCraft » (vidéo vers mouvement), téléopération RV",
+       "exercice": "Nouveau",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "page produit agibot.com"
+      },
+      {
+       "fabricant": "AgiBot",
+       "date": "2025",
+       "robot": "",
+       "demo": "X2 : salto « Webster », vélo, trottinette",
+       "competence": "acrobatie",
+       "methode": "non dite",
+       "exercice": "Nouveau",
+       "faisab": "D4-D5",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "réseaux sociaux seulement"
+      }
+     ]
+    },
+    {
+     "titre": "EngineAI (PM01 140 cm, SE01, T800 173 cm)",
+     "nom": "EngineAI",
+     "id": "demos-engineai",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "EngineAI",
+       "date": "nov. 2025",
+       "robot": "",
+       "demo": "page PM01 : salto avant, course, danse",
+       "competence": "salto, course, danse",
+       "methode": "dite : simulation sur capture optique + apprentissage adversarial, RL en code ouvert",
+       "exercice": "Nouveau (salto)",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "fichier vidéo sur le serveur du fabricant : pas de lien direct"
+      },
+      {
+       "fabricant": "EngineAI",
+       "date": "nov. 2025",
+       "robot": "",
+       "demo": "page SE01 : marche, squats, pompes",
+       "competence": "marche, accroupi, pompes",
+       "methode": "réseau de bout en bout sur marche humaine",
+       "exercice": "P04 ; Nouveau (pompes)",
+       "faisab": "D2",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "fichier vidéo sur le serveur du fabricant : pas de lien direct"
+      },
+      {
+       "fabricant": "EngineAI",
+       "date": "déc. 2025",
+       "robot": "",
+       "demo": "page T800 : coup de poing, coup de pied sauté, capoeira",
+       "competence": "arts martiaux",
+       "methode": "non dite ; « pas d'images de synthèse, pas accéléré »",
+       "exercice": "Nouveau",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "page produit en.engineai.com.cn"
+      }
+     ]
+    }
+   ],
+   "autres": [
+    {
+     "nom": "Fourier",
+     "texte": "N1 (130 cm, code ouvert) court à 3 m/s, monte des pentes de 20°, se relève ; GR-2 et GR-3 montrent surtout mains et soins. Liens YouTube non confirmés."
+    },
+    {
+     "nom": "Sanctuary AI",
+     "texte": "main hydraulique qui tourne un cube lettré vers une cible, RL en simulation transféré directement. Pas de marche."
+    },
+    {
+     "nom": "Apptronik Apollo",
+     "texte": "démos de Google DeepMind (plier du linge, trier) ; vidéos appartenant à Google, pas au fabricant."
+    },
+    {
+     "nom": "Kepler K2, XPeng IRON",
+     "texte": "marche, défilé ; XPeng dit capture humaine + RL."
+    },
+    {
+     "nom": "Xiaomi CyberOne",
+     "texte": "rien de neuf depuis 2023."
+    },
+    {
+     "nom": "Noetix N2 (118 cm)",
+     "texte": "saltos arrière en série, 2e au semi-marathon de Pékin 2025. Pas de lien officiel lu."
+    }
+   ],
+   "sources": "Pages des fabricants citées dans les tableaux. Recherche faite le 2026-12-12 ; plusieurs dates sont des dates de mise à jour de page, pas de publication. Plusieurs chaînes YouTube n'ont pas pu être confirmées (blocage anti-robot de YouTube)."
+  }
  },
  "en": {
   "lu_le": "2026-12-11",
@@ -1195,6 +2542,1353 @@
     "titre": "World Humanoid Robot Games 2025",
     "url": "https://english.beijing.gov.cn/latest/news/202508/t20250811_4170955.html"
    }
-  ]
+  ],
+  "eux_et_nous": {
+   "version": 1,
+   "lu_le": "2026-12-12",
+   "source": "demos-fabricants.md",
+   "honnetete": "their videos show a real robot; ours show a simulation. Every Navitek video is labelled “Simulation” on screen, and the side by side never claims it is the same level. What we compare is the test.",
+   "faisabilite": [
+    {
+     "cle": "D1",
+     "texte": "one night"
+    },
+    {
+     "cle": "D2",
+     "texte": "a few nights"
+    },
+    {
+     "cle": "D3",
+     "texte": "the borrowed card (RTX 5070 Ti) or a week"
+    },
+    {
+     "cle": "D4",
+     "texte": "a staged curriculum"
+    },
+    {
+     "cle": "D5",
+     "texte": "out of reach without changing method"
+    }
+   ],
+   "epreuves": [
+    {
+     "n": 1,
+     "difficulte": "D2",
+     "exercices_liens": [
+      "E04"
+     ],
+     "nous": null,
+     "titre": "Getting up after a fall (E04)",
+     "contre": "Booster K1 “Takes a Hit. Gets Back Up.” and DeepMind OP3",
+     "pourquoi": "both reference robots are our size, the criterion is a stopwatch (seconds until standing), and it is a RoboCup test.",
+     "eux": [
+      {
+       "fabricant": "Booster Robotics",
+       "date": "Oct. 2025+",
+       "robot": "K1",
+       "demo": "product page: “Takes a Hit. Gets Back Up.”, Soccer Agent, Dance Agent",
+       "competence": "getting up after a hit, chasing and shooting, dance, spinning kick",
+       "methode": "simulation code deployed as is; “filmed on camera, no AI”",
+       "exercice": "E04, E12, New (dance)",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E04",
+        "E12"
+       ],
+       "liens": [
+        {
+         "url": "https://www.booster.tech/booster-k1",
+         "texte": "booster.tech"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "ROBOTIS OP3",
+       "date": "Apr. 2024",
+       "robot": "",
+       "demo": "Google DeepMind, 1-on-1 soccer (Science Robotics)",
+       "competence": "walking, turning, kicking, quick getting up, 1-on-1 play",
+       "methode": "deep RL in simulation, direct transfer to the real robot, randomised dynamics. Measured against scripted controllers: walking +181%, turning +302%, kicking +34%, getting up 63% faster",
+       "exercice": "E12, E13, E26, E04",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E12",
+        "E13",
+        "E26",
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://deepmind.google/research/publications/31284/",
+         "texte": "deepmind.google"
+        },
+        {
+         "url": "https://arxiv.org/abs/2304.13653v2",
+         "texte": "arxiv.org"
+        }
+       ],
+       "marque": "",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "difficulte": "D2",
+     "exercices_liens": [
+      "E03"
+     ],
+     "nous": {
+      "exercice": "E03",
+      "film": "/exercices/E03-2026-12-11-poussees-avant.mp4",
+      "affiche": "/exercices/E03-2026-12-11-poussees-avant-affiche.jpg",
+      "date": "2026-12-11"
+     },
+     "titre": "Push recovery (E03)",
+     "contre": "Agility “Step Recovery Challenge”",
+     "pourquoi": "a RoboCup test already described, a clear measure (impulse absorbed per kg), a video that speaks for itself.",
+     "eux": [
+      {
+       "fabricant": "Agility Robotics",
+       "date": "June 2025",
+       "robot": "",
+       "demo": "“Humanoid Robot: Step Recovery Challenge”",
+       "competence": "push recovery by stepping",
+       "methode": "not detailed, no vision",
+       "exercice": "E03",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E03"
+       ],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/humanoid-robot-step-recovery-challenge",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "difficulte": "D2-D3",
+     "exercices_liens": [
+      "E12",
+      "E13"
+     ],
+     "nous": null,
+     "titre": "Penalty and moving ball (E12, E13)",
+     "contre": "Booster K1 at RoboCup and DeepMind OP3",
+     "pourquoi": "the fairest comparison in the whole catalogue (same size category, same rules), and soccer needs no explanation.",
+     "eux": [
+      {
+       "fabricant": "Booster Robotics",
+       "date": "July 2026",
+       "robot": "K1, T2",
+       "demo": "RoboCup 2026 (K1: 1st and 2nd in the middle division)",
+       "competence": "team soccer",
+       "methode": "Booster Gym (RL), Booster Train (Isaac Lab), Booster Deploy, all open source",
+       "exercice": "E12, E13, E26",
+       "faisab": "D2-D4",
+       "exercices_liens": [
+        "E12",
+        "E13",
+        "E26"
+       ],
+       "liens": [
+        {
+         "url": "https://www.booster.tech/robocup",
+         "texte": "booster.tech"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "ROBOTIS OP3",
+       "date": "Apr. 2024",
+       "robot": "",
+       "demo": "Google DeepMind, 1-on-1 soccer (Science Robotics)",
+       "competence": "walking, turning, kicking, quick getting up, 1-on-1 play",
+       "methode": "deep RL in simulation, direct transfer to the real robot, randomised dynamics. Measured against scripted controllers: walking +181%, turning +302%, kicking +34%, getting up 63% faster",
+       "exercice": "E12, E13, E26, E04",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E12",
+        "E13",
+        "E26",
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://deepmind.google/research/publications/31284/",
+         "texte": "deepmind.google"
+        },
+        {
+         "url": "https://arxiv.org/abs/2304.13653v2",
+         "texte": "arxiv.org"
+        }
+       ],
+       "marque": "",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "difficulte": "D3",
+     "exercices_liens": [],
+     "nous": null,
+     "titre": "Imitating a dance or a kung fu sequence (E40)",
+     "contre": "Unitree “Kungfu Kid V6.0” and Agility “Dancing”",
+     "pourquoi": "the most shared video; the method Unitree describes (LAFAN1 retargeted, trained in simulation) can be reproduced with free data.",
+     "eux": [
+      {
+       "fabricant": "Unitree",
+       "date": "Oct. 2025",
+       "robot": "G1",
+       "demo": "“Kungfu Kid V6.0”",
+       "competence": "strike combinations, spinning kicks, rolls",
+       "methode": "motion capture (LAFAN1) retargeted, trained in simulation, then real",
+       "exercice": "New (motion imitation)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=O5GphCrjx98",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "not confirmed",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Agility Robotics",
+       "date": "Mar. 2026",
+       "robot": "",
+       "demo": "“Innovation at Agility: Dancing”",
+       "competence": "dance",
+       "methode": "sim-to-real RL from capture, animation and teleoperation, trained “overnight”",
+       "exercice": "New (dance)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/innovation-at-agility-dancing",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "difficulte": "D2",
+     "exercices_liens": [],
+     "nous": null,
+     "titre": "Walking on uneven ground",
+     "contre": "Optimus on mulch",
+     "pourquoi": "it extends the walking already under way on the G80.",
+     "eux": [
+      {
+       "fabricant": "Tesla Optimus",
+       "date": "Dec. 2024",
+       "robot": "",
+       "demo": "walking on uneven ground (mounds of mulch)",
+       "competence": "walking, slips",
+       "methode": "neural networks, no vision",
+       "exercice": "New (uneven ground), close to E10",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E10"
+       ],
+       "liens": [
+        {
+         "url": "https://x.com/Tesla_Optimus/status/1866171391156113740",
+         "texte": "x.com"
+        }
+       ],
+       "marque": "article",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    }
+   ],
+   "apres": [
+    "The flips (E43) come after, once getting up and push recovery succeed."
+   ],
+   "tournage": [
+    {
+     "titre": "Same test, same conditions",
+     "texte": "Same test, same conditions: same start (lying on the back, push from the front, ball at the same relative distance), distances scaled to the robot's height, and stated on screen."
+    },
+    {
+     "titre": "Same framing",
+     "texte": "Same framing: fixed camera, from the side (90°) for the push and the getting up, three-quarter view for soccer, at hip height. Same length as their clip, within 2 s."
+    },
+    {
+     "titre": "Real time, no cuts.",
+     "texte": "Real time, no cuts. If we speed it up (endurance), say so in large letters (“×20”)."
+    },
+    {
+     "titre": "Fixed banner",
+     "texte": "Fixed banner: “SIMULATION · MuJoCo · G80 robot (80 cm) · trial n/30 · seed k”."
+    },
+    {
+     "titre": "The rate, not the best trial",
+     "texte": "The rate, not the best trial: next to the film, the success rate over 30 trials and 3 seeds. Their videos show one take; we show a statistic. That is our honest advantage."
+    },
+    {
+     "titre": "A graduated ruler",
+     "texte": "A graduated ruler in the scene, for scale."
+    }
+   ],
+   "fabricants": [
+    {
+     "titre": "Unitree (G1 132 cm, H1 180 cm, H2 182 cm, R1 123 cm)",
+     "nom": "Unitree",
+     "id": "demos-unitree",
+     "notes": [
+      "The G1 product page says “imitation & reinforcement learning driven”."
+     ],
+     "demos": [
+      {
+       "fabricant": "Unitree",
+       "date": "Oct. 2026",
+       "robot": "H2-X",
+       "demo": "“H2-X Kung Fu Legend Guardian”",
+       "competence": "back flips, jumping kicks, a 4 m fall and getting back up",
+       "methode": "not stated",
+       "exercice": "New (martial arts)",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://x.com/UnitreeRobotics/status/2112819774573179175",
+         "texte": "x.com"
+        }
+       ],
+       "marque": "official, X",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "Feb. 2026",
+       "robot": "G1 + H2",
+       "demo": "New Year Gala “Cyber Real Kung Fu”",
+       "competence": "group kung fu, table vault, running at 4 m/s",
+       "methode": "fine-tuned pretrained control models, LiDAR localisation",
+       "exercice": "New (martial arts), E28 (running)",
+       "faisab": "D3-D4",
+       "exercices_liens": [
+        "E28"
+       ],
+       "liens": [
+        {
+         "url": "https://www.unitree.com/cn/news/34",
+         "texte": "unitree.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "Oct. 2025",
+       "robot": "G1",
+       "demo": "“Kungfu Kid V6.0”",
+       "competence": "strike combinations, spinning kicks, rolls",
+       "methode": "motion capture (LAFAN1) retargeted, trained in simulation, then real",
+       "exercice": "New (motion imitation)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=O5GphCrjx98",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "not confirmed",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "May 2025",
+       "robot": "G1",
+       "demo": "“G1-Boxing Iron Fist King: Awakening!”",
+       "competence": "boxing, getting back up after a hit",
+       "methode": "motion capture",
+       "exercice": "E04 (getting up) + New (boxing)",
+       "faisab": "D3",
+       "exercices_liens": [
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://www.unitree.com/boxing",
+         "texte": "unitree.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "Mar. 2025",
+       "robot": "G1",
+       "demo": "“World's First Side-Flipping Humanoid Robot”",
+       "competence": "side flip",
+       "methode": "reinforcement learning (RL)",
+       "exercice": "New (flip)",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=29xLWhqME2Q",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "not confirmed",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "Mar. 2025",
+       "robot": "G1",
+       "demo": "kip-up (spring to standing), tai chi, back kick",
+       "competence": "getting up, push",
+       "methode": "not stated, “real time”",
+       "exercice": "E04, E03",
+       "faisab": "D2-D4",
+       "exercices_liens": [
+        "E04",
+        "E03"
+       ],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "no official link found"
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "July 2025",
+       "robot": "R1",
+       "demo": "R1 launch",
+       "competence": "side flips, handstand, boxing, cartwheel, running",
+       "methode": "not stated, remote-controlled",
+       "exercice": "New",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/embed/v1Q4Su54iho",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "article",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "Jan. 2025",
+       "robot": "H1 x16",
+       "demo": "Gala “秧Bot” (yangge dance)",
+       "competence": "group dance, spinning handkerchiefs",
+       "methode": "not stated",
+       "exercice": "New (dance)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.unitree.com/cn/news/30",
+         "texte": "unitree.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Unitree",
+       "date": "Mar. 2024",
+       "robot": "H1",
+       "demo": "standing back flip",
+       "competence": "flip",
+       "methode": "not stated",
+       "exercice": "New",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "no official link"
+      }
+     ]
+    },
+    {
+     "titre": "Booster Robotics (K1 95 cm, T1 118 cm, T2 140 cm): the closest to the G80",
+     "nom": "Booster Robotics",
+     "id": "demos-booster-robotics",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "Booster Robotics",
+       "date": "July 2026",
+       "robot": "K1, T2",
+       "demo": "RoboCup 2026 (K1: 1st and 2nd in the middle division)",
+       "competence": "team soccer",
+       "methode": "Booster Gym (RL), Booster Train (Isaac Lab), Booster Deploy, all open source",
+       "exercice": "E12, E13, E26",
+       "faisab": "D2-D4",
+       "exercices_liens": [
+        "E12",
+        "E13",
+        "E26"
+       ],
+       "liens": [
+        {
+         "url": "https://www.booster.tech/robocup",
+         "texte": "booster.tech"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Booster Robotics",
+       "date": "Oct. 2025+",
+       "robot": "K1",
+       "demo": "product page: “Takes a Hit. Gets Back Up.”, Soccer Agent, Dance Agent",
+       "competence": "getting up after a hit, chasing and shooting, dance, spinning kick",
+       "methode": "simulation code deployed as is; “filmed on camera, no AI”",
+       "exercice": "E04, E12, New (dance)",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E04",
+        "E12"
+       ],
+       "liens": [
+        {
+         "url": "https://www.booster.tech/booster-k1",
+         "texte": "booster.tech"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Booster Robotics",
+       "date": "2024-25",
+       "robot": "T1",
+       "demo": "“The Booster T1 can get up in just 1 second after being pushed down!”",
+       "competence": "getting up in 1 s after a push",
+       "methode": "not stated",
+       "exercice": "E03 + E04",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E03",
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=3oRAX-p_Dhk",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "not confirmed",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Booster Robotics",
+       "date": "2024-25",
+       "robot": "T1",
+       "demo": "“Amazing! Booster T1 can do Kung Fu!” ; “Booster T1 replicates human movements!”",
+       "competence": "kung fu, imitation of human movements",
+       "methode": "not stated",
+       "exercice": "New (imitation)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=8GDjUEC8axE",
+         "texte": "youtube.com"
+        },
+        {
+         "url": "https://www.youtube.com/watch?v=WXcz-4QBmTY",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "not confirmed",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "ROBOTIS OP3 (51 cm): the closest to the N0.1",
+     "nom": "ROBOTIS OP3",
+     "id": "demos-robotis-op3",
+     "notes": [
+      "It is the only demo from a major lab at a size close to the N0.1, with a quantified protocol. It deserves its own line in the side by side."
+     ],
+     "demos": [
+      {
+       "fabricant": "ROBOTIS OP3",
+       "date": "Apr. 2024",
+       "robot": "",
+       "demo": "Google DeepMind, 1-on-1 soccer (Science Robotics)",
+       "competence": "walking, turning, kicking, quick getting up, 1-on-1 play",
+       "methode": "deep RL in simulation, direct transfer to the real robot, randomised dynamics. Measured against scripted controllers: walking +181%, turning +302%, kicking +34%, getting up 63% faster",
+       "exercice": "E12, E13, E26, E04",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E12",
+        "E13",
+        "E26",
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://deepmind.google/research/publications/31284/",
+         "texte": "deepmind.google"
+        },
+        {
+         "url": "https://arxiv.org/abs/2304.13653v2",
+         "texte": "arxiv.org"
+        }
+       ],
+       "marque": "",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "Figure AI (Figure 02 and 03)",
+     "nom": "Figure AI",
+     "id": "demos-figure-ai",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "Figure AI",
+       "date": "Sept. 2026",
+       "robot": "",
+       "demo": "“Helix 2.5: Zero-Shot 30-Home Generalization”",
+       "competence": "putting toys in a basket, folding towels, making a bed",
+       "methode": "pretrained on videos of human behaviour, a single model, 30 homes never seen before",
+       "exercice": "E17, E31",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E17",
+        "E31"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Figure AI",
+       "date": "May 2026",
+       "robot": "",
+       "demo": "“Helix-02 Bedroom Tidy”",
+       "competence": "opening a door, hanging clothes, taking out the trash, 2 robots make a bed",
+       "methode": "vision-language-action model (VLA)",
+       "exercice": "E18, New (making a bed with two robots)",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E18"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/helix-02-bedroom-tidy",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Figure AI",
+       "date": "Jan. 2026",
+       "robot": "",
+       "demo": "“Introducing Helix 02: Full-Body Autonomy”",
+       "competence": "emptying and loading the dishwasher, 61 actions, about 4 min",
+       "methode": "whole-body controller: 1,000+ h of retargeted human motion, then RL in simulation (200,000 environments)",
+       "exercice": "E20",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E20"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/helix-02",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Figure AI",
+       "date": "June 2025",
+       "robot": "",
+       "demo": "“Scaling Helix: … Humanoid Logistics”",
+       "competence": "sorting parcels on a conveyor, label towards the scanner",
+       "methode": "imitation of human demonstrations (10 to 60 h)",
+       "exercice": "E08 (conveyor variant)",
+       "faisab": "D3-D4",
+       "exercices_liens": [
+        "E08"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/scaling-helix-logistics",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Figure AI",
+       "date": "Aug. 2025",
+       "robot": "",
+       "demo": "“Helix Learns to Fold Laundry”",
+       "competence": "folding towels",
+       "methode": "VLA",
+       "exercice": "E31",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E31"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/helix-learns-to-fold-laundry",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Figure AI",
+       "date": "Mar. 2025",
+       "robot": "",
+       "demo": "“Natural Humanoid Walk Using Reinforcement Learning”",
+       "competence": "human-like walking, 10 robots, same policy",
+       "methode": "end-to-end RL on a graphics card, human walking reference",
+       "exercice": "E02",
+       "faisab": "D1-D2",
+       "exercices_liens": [
+        "E02"
+       ],
+       "liens": [
+        {
+         "url": "https://www.figure.ai/news/reinforcement-learning-walking",
+         "texte": "figure.ai"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "Boston Dynamics (electric Atlas)",
+     "nom": "Boston Dynamics",
+     "id": "demos-boston-dynamics",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "Boston Dynamics",
+       "date": "Oct. 2026",
+       "robot": "",
+       "demo": "“Atlas Goes Hands On”",
+       "competence": "moving parts from bins to a cart, reacting to disturbances",
+       "methode": "vision model + grasping policy, “no teleoperated motion”",
+       "exercice": "E08, E21",
+       "faisab": "D3-D4",
+       "exercices_liens": [
+        "E08",
+        "E21"
+       ],
+       "liens": [
+        {
+         "url": "https://bostondynamics.com/video/atlas-goes-hands-on/",
+         "texte": "bostondynamics.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Boston Dynamics",
+       "date": "May 2026",
+       "robot": "",
+       "demo": "“Training a Humanoid Robot for Hard Work”",
+       "competence": "lifting and carrying a mini fridge, turning around, crouching",
+       "methode": "RL on a graphics card from a reference animation, randomised mass and shape",
+       "exercice": "E15 (two-handed carrying), E21",
+       "faisab": "D3",
+       "exercices_liens": [
+        "E15",
+        "E21"
+       ],
+       "liens": [
+        {
+         "url": "https://bostondynamics.com/blog/training-a-humanoid-robot-for-hard-work/",
+         "texte": "bostondynamics.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Boston Dynamics",
+       "date": "Feb. 2026",
+       "robot": "",
+       "demo": "“Atlas Airborne”",
+       "competence": "back flip off a cartwheel, falls and getting back up",
+       "methode": "not stated",
+       "exercice": "New (flip), E04",
+       "faisab": "D4",
+       "exercices_liens": [
+        "E04"
+       ],
+       "liens": [
+        {
+         "url": "https://bostondynamics.com/video/atlas-airborne-boston-dynamics-rai-institute/",
+         "texte": "bostondynamics.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Boston Dynamics",
+       "date": "Mar. 2025",
+       "robot": "",
+       "demo": "“Walk, Run, Crawl, RL Fun”",
+       "competence": "walking, running, crawling, cartwheel",
+       "methode": "RL with motion-capture references",
+       "exercice": "E02, E28, New (crawling)",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E02",
+        "E28"
+       ],
+       "liens": [
+        {
+         "url": "https://bostondynamics.com/video/walk-run-crawl-rl-fun/",
+         "texte": "bostondynamics.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "Agility Robotics (Digit)",
+     "nom": "Agility Robotics",
+     "id": "demos-agility-robotics",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "Agility Robotics",
+       "date": "May 2026",
+       "robot": "",
+       "demo": "“Innovation at Agility: Running”",
+       "competence": "running",
+       "methode": "simulated policies tested on the real robot",
+       "exercice": "E28",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E28"
+       ],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/innovation-at-agility-running",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Agility Robotics",
+       "date": "Mar. 2026",
+       "robot": "",
+       "demo": "“Innovation at Agility: Dancing”",
+       "competence": "dance",
+       "methode": "sim-to-real RL from capture, animation and teleoperation, trained “overnight”",
+       "exercice": "New (dance)",
+       "faisab": "D3",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/innovation-at-agility-dancing",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Agility Robotics",
+       "date": "Apr. 2026",
+       "robot": "",
+       "demo": "“… Balancing” ; “… Weight Lifting”",
+       "competence": "balance, lifting a load",
+       "methode": "not read",
+       "exercice": "E01, P19",
+       "faisab": "D1-D2",
+       "exercices_liens": [
+        "E01"
+       ],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/innovation-at-agility-balancing",
+         "texte": "agilityrobotics.com"
+        },
+        {
+         "url": "https://www.agilityrobotics.com/videos/innovation-at-agility-weight-lifting",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Agility Robotics",
+       "date": "June 2025",
+       "robot": "",
+       "demo": "“Humanoid Robot: Step Recovery Challenge”",
+       "competence": "push recovery by stepping",
+       "methode": "not detailed, no vision",
+       "exercice": "E03",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E03"
+       ],
+       "liens": [
+        {
+         "url": "https://www.agilityrobotics.com/videos/humanoid-robot-step-recovery-challenge",
+         "texte": "agilityrobotics.com"
+        }
+       ],
+       "marque": "official",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "Tesla Optimus (no official page read; posts on X)",
+     "nom": "Tesla Optimus",
+     "id": "demos-tesla-optimus",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "Tesla Optimus",
+       "date": "Dec. 2025",
+       "robot": "",
+       "demo": "“Just set a new PR in the lab”",
+       "competence": "running",
+       "methode": "not stated",
+       "exercice": "E28",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E28"
+       ],
+       "liens": [
+        {
+         "url": "https://x.com/Tesla_Optimus/status/1995973133770350924",
+         "texte": "x.com"
+        }
+       ],
+       "marque": "article",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "Tesla Optimus",
+       "date": "Oct. 2025",
+       "robot": "",
+       "demo": "kung fu with a partner",
+       "competence": "martial arts",
+       "methode": "“AI, not teleoperated” according to the CEO",
+       "exercice": "New",
+       "faisab": "D3-D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "post on X from a personal account: not linked here"
+      },
+      {
+       "fabricant": "Tesla Optimus",
+       "date": "May 2025",
+       "robot": "",
+       "demo": "household chores (trash, vacuum, cupboard)",
+       "competence": "manipulation",
+       "methode": "first-person human videos",
+       "exercice": "E17, E19",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E17",
+        "E19"
+       ],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "post on X from a personal account: not linked here"
+      },
+      {
+       "fabricant": "Tesla Optimus",
+       "date": "Dec. 2024",
+       "robot": "",
+       "demo": "walking on uneven ground (mounds of mulch)",
+       "competence": "walking, slips",
+       "methode": "neural networks, no vision",
+       "exercice": "New (uneven ground), close to E10",
+       "faisab": "D2",
+       "exercices_liens": [
+        "E10"
+       ],
+       "liens": [
+        {
+         "url": "https://x.com/Tesla_Optimus/status/1866171391156113740",
+         "texte": "x.com"
+        }
+       ],
+       "marque": "article",
+       "integre": "",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "1X (NEO, 168 cm)",
+     "nom": "1X",
+     "id": "demos-1x",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "1X",
+       "date": "June 2025",
+       "robot": "",
+       "demo": "“Redwood AI: Mobility”",
+       "competence": "walking in every direction, sitting down, kneeling, getting up from the floor, stairs, dribbling",
+       "methode": "RL in simulation, randomised physics, retargeted capture",
+       "exercice": "E02, E04, E09, E13",
+       "faisab": "D2-D3",
+       "exercices_liens": [
+        "E02",
+        "E04",
+        "E09",
+        "E13"
+       ],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=Dp6sqx9BGZs",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "not confirmed",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "1X",
+       "date": "Jan. 2026",
+       "robot": "",
+       "demo": "“1X World Model, From Video to Action”",
+       "competence": "ironing, sliding door, pouring cereal",
+       "methode": "14B video model + 900 h of human video",
+       "exercice": "E18, E20",
+       "faisab": "D5",
+       "exercices_liens": [
+        "E18",
+        "E20"
+       ],
+       "liens": [
+        {
+         "url": "https://youtu.be/lS_z60kjVEk",
+         "texte": "youtu.be"
+        }
+       ],
+       "marque": "not confirmed",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "1X",
+       "date": "Dec. 2026",
+       "robot": "",
+       "demo": "back flip (the CEO's clip)",
+       "competence": "flip",
+       "methode": "not stated",
+       "exercice": "New",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "press only"
+      }
+     ]
+    },
+    {
+     "titre": "UBTech (Walker S2, S3)",
+     "nom": "UBTech",
+     "id": "demos-ubtech",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "UBTech",
+       "date": "Nov. 2026",
+       "robot": "",
+       "demo": "Walker S3: rappelling, sprint, crawling, obstacle jump",
+       "competence": "acrobatic locomotion",
+       "methode": "VLA “Thinker-RSI”",
+       "exercice": "New",
+       "faisab": "D5",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=OLpTkDL8pqE",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "attributed by the press",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "UBTech",
+       "date": "Dec. 2025",
+       "robot": "",
+       "demo": "“UBTECH Walker S2 Hits 1,000 Units!”",
+       "competence": "factory work, fleet",
+       "methode": "not stated",
+       "exercice": "E08",
+       "faisab": "D3",
+       "exercices_liens": [
+        "E08"
+       ],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=lBW3YlbZ6tY",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "official, confirmed channel",
+       "integre": "https://www.youtube-nocookie.com/embed/lBW3YlbZ6tY",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "UBTech",
+       "date": "July 2025",
+       "robot": "",
+       "demo": "“Meet UBTECH New-Gen of Industrial Humanoid Robot——Walker S2”",
+       "competence": "autonomous battery swap, material handling",
+       "methode": "not stated",
+       "exercice": "New (battery swap)",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/watch?v=TNryO2uasws",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "official, confirmed channel",
+       "integre": "https://www.youtube-nocookie.com/embed/TNryO2uasws",
+       "sans_lien": ""
+      }
+     ]
+    },
+    {
+     "titre": "AgiBot (A2 169 cm, X2 131 cm)",
+     "nom": "AgiBot",
+     "id": "demos-agibot",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "AgiBot",
+       "date": "Nov. 2025",
+       "robot": "",
+       "demo": "Guinness record: 106.286 km of walking, Suzhou to Shanghai, 56 h",
+       "competence": "endurance, navigation",
+       "methode": "not stated, not remote-controlled",
+       "exercice": "New (endurance)",
+       "faisab": "D1-D2",
+       "exercices_liens": [],
+       "liens": [
+        {
+         "url": "https://www.youtube.com/embed/WklXXH4vRiU",
+         "texte": "youtube.com"
+        }
+       ],
+       "marque": "embedded in the Guinness page",
+       "integre": "",
+       "sans_lien": ""
+      },
+      {
+       "fabricant": "AgiBot",
+       "date": "Nov. 2026",
+       "robot": "",
+       "demo": "X2 page: balancing on a rolling ball",
+       "competence": "balance",
+       "methode": "“LinkCraft” (video to motion), VR teleoperation",
+       "exercice": "New",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "product page agibot.com"
+      },
+      {
+       "fabricant": "AgiBot",
+       "date": "2025",
+       "robot": "",
+       "demo": "X2: “Webster” flip, bicycle, scooter",
+       "competence": "acrobatics",
+       "methode": "not stated",
+       "exercice": "New",
+       "faisab": "D4-D5",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "social media only"
+      }
+     ]
+    },
+    {
+     "titre": "EngineAI (PM01 140 cm, SE01, T800 173 cm)",
+     "nom": "EngineAI",
+     "id": "demos-engineai",
+     "notes": [],
+     "demos": [
+      {
+       "fabricant": "EngineAI",
+       "date": "Nov. 2025",
+       "robot": "",
+       "demo": "PM01 page: front flip, running, dance",
+       "competence": "flip, running, dance",
+       "methode": "stated: simulation on optical capture + adversarial learning, open-source RL",
+       "exercice": "New (flip)",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "video file on the maker's server: no direct link"
+      },
+      {
+       "fabricant": "EngineAI",
+       "date": "Nov. 2025",
+       "robot": "",
+       "demo": "SE01 page: walking, squats, push-ups",
+       "competence": "walking, crouching, push-ups",
+       "methode": "end-to-end network on human walking",
+       "exercice": "P04; New (push-ups)",
+       "faisab": "D2",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "video file on the maker's server: no direct link"
+      },
+      {
+       "fabricant": "EngineAI",
+       "date": "Dec. 2025",
+       "robot": "",
+       "demo": "T800 page: punch, jumping kick, capoeira",
+       "competence": "martial arts",
+       "methode": "not stated; “no CGI, not sped up”",
+       "exercice": "New",
+       "faisab": "D4",
+       "exercices_liens": [],
+       "liens": [],
+       "marque": "",
+       "integre": "",
+       "sans_lien": "product page en.engineai.com.cn"
+      }
+     ]
+    }
+   ],
+   "autres": [
+    {
+     "nom": "Fourier",
+     "texte": "N1 (130 cm, open source) runs at 3 m/s, climbs 20° slopes, gets back up; GR-2 and GR-3 mostly show hands and care. YouTube links not confirmed."
+    },
+    {
+     "nom": "Sanctuary AI",
+     "texte": "hydraulic hand that turns a lettered cube towards a target, RL in simulation transferred directly. No walking."
+    },
+    {
+     "nom": "Apptronik Apollo",
+     "texte": "Google DeepMind demos (folding laundry, sorting); videos owned by Google, not by the maker."
+    },
+    {
+     "nom": "Kepler K2, XPeng IRON",
+     "texte": "walking, parade; XPeng says human capture + RL."
+    },
+    {
+     "nom": "Xiaomi CyberOne",
+     "texte": "nothing new since 2023."
+    },
+    {
+     "nom": "Noetix N2 (118 cm)",
+     "texte": "back flips in a row, 2nd in the Beijing 2025 half marathon. No official link read."
+    }
+   ],
+   "sources": "Makers' pages cited in the tables. Research done on 2026-12-12; several dates are page update dates, not publication dates. Several YouTube channels could not be confirmed (YouTube's anti-bot blocking)."
+  }
  }
 }

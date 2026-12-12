@@ -12,6 +12,7 @@ import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
 import bancs from '../data/benchmarks.json';
 import page from '../data/exercices/page.json';
+import EuxEtNous from '../components/EuxEtNous.astro';
 
 const B = bancs.fr;
 const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
@@ -82,6 +83,7 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 	<nav class="bm-sommaire" aria-label="Sur cette page">
 		<a href="#catalogue">Les bancs publics</a>
 		<a href="#sport">Le sport</a>
+		<a href="#eux-et-nous">Eux et nous</a>
 		<a href="#navitek">Les Benchmarks Navitek</a>
 		<a href="#nos-mesures">Nos mesures</a>
 		<a href="#essayer">Essayer chez vous</a>
@@ -200,6 +202,8 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 			))
 		}
 	</section>
+
+	<EuxEtNous U={B.eux_et_nous} lang="fr" />
 
 	<section class="p-section" id="navitek">
 		<p class="p-code">Les Benchmarks Navitek</p>
