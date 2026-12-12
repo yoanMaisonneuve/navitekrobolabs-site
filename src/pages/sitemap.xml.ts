@@ -3,8 +3,8 @@
 // Les pages neuves (Participer, le projet en une page, les Benchmarks) n'y sont que si leur fichier existe à la construction.
 // Chaque page française qui a sa version anglaise l'ajoute, trouvée seule (29.11.2026, src/lib/langue.ts).
 // 11.12.2026 (revue du lot A) : le `lastmod` de chaque page est la date de sa dernière modification dans git : le dernier commit qui a
-// touché son fichier (src/pages/…astro, ou public/these/index.html pour la thèse) ou un fichier qu'elle importe (les données, les
-// composants) ; plus la date du site partout. Dans un clone sans historique (git « shallow », .github/workflows/deploy.yml doit
+// touché son fichier (src/pages/…astro, ou public/these/index.html pour la thèse) ou un fichier qu'elle importe (les données, les textes,
+// les composants ; pas le gabarit, Base.astro) ; plus la date du site partout. Dans un clone sans historique (git « shallow », .github/workflows/deploy.yml doit
 // garder fetch-depth: 0), on ne la connaît pas : la date du site, comme avant.
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -32,10 +32,10 @@ const fichiers = (p: string): string[] => {
 	const r = p.replace(/^\/+|\/+$/g, '');
 	const page = ['src/pages/' + (r ? r + '.astro' : 'index.astro'), 'src/pages/' + (r ? r + '/' : '') + 'index.astro'].find((f) => fs.existsSync(f));
 	if (!page) return [];
-	const deps = [...fs.readFileSync(page, 'utf8').matchAll(/from\s+'(\.{1,2}\/[^']+\.(?:json|astro))'/g)].map((m) =>
+	const deps = [...fs.readFileSync(page, 'utf8').matchAll(/from\s+'(\.{1,2}\/[^'?]+\.(?:json|astro|html))(?:\?raw)?'/g)].map((m) =>
 		path.posix.normalize(path.posix.join(path.posix.dirname(page), m[1])),
 	);
-	return [page, ...deps.filter((f) => fs.existsSync(f))];
+	return [page, ...deps.filter((f) => fs.existsSync(f) && !f.includes('/layouts/'))]; // le gabarit (menu, pied) n'est pas le contenu de la page
 };
 
 export function GET() {
