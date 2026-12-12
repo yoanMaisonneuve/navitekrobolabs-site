@@ -55,7 +55,7 @@ const M = FR
 			lire: 'Pour lire le catalogue',
 			marques:
 				'<b>officiel</b>&nbsp;: la page ou la chaîne du fabricant&nbsp;; <b>article</b>&nbsp;: un lien trouvé dans un article de presse&nbsp;; <b>non confirmé</b>&nbsp;: une chaîne qu’on n’a pas pu confirmer comme officielle. Seul un lien YouTube officiel est montré dans son lecteur&nbsp;; tous les autres sont des liens.',
-			faisab: 'Faisabilité pour nous, en simulation sur notre carte (RTX&nbsp;3060&nbsp;Ti)',
+			faisab: 'Faisabilité pour nous, en simulation sur notre carte (RTX 3060 Ti)',
 			cols: ['Démo', 'Ce qu’elle entraîne', 'Méthode', 'Lien', 'Chez nous'],
 			demos: (n: number) => `${n} démo${n > 1 ? 's' : ''}`,
 			officiel: 'lecteur YouTube officiel',
@@ -261,7 +261,8 @@ const titreLecteur = (d: any) => `${d.demo}, ${d.fabricant}, ${d.date} (${M.offi
 	.eu {
 		scroll-margin-top: 5rem;
 	}
-	.eu a {
+	/* les liens et les marques écrits par set:html (sans l’attribut de portée d’Astro) : en :global sous .eu */
+	.eu :global(a) {
 		color: var(--c-accent);
 		text-decoration: none;
 		border-bottom: 1px dotted currentColor;
@@ -372,11 +373,11 @@ const titreLecteur = (d: any) => `${d.demo}, ${d.fabricant}, ${d.date} (${M.offi
 		font-size: 0.76rem;
 		margin-top: 0.2rem;
 	}
-	.eu-marque,
-	.eu-sans {
+	.eu :global(.eu-marque),
+	.eu :global(.eu-sans) {
 		color: var(--c-muted);
 	}
-	.eu-sans {
+	.eu :global(.eu-sans) {
 		font-style: italic;
 	}
 	.eu-avenir {
