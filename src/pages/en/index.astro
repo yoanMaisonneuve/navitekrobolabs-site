@@ -54,7 +54,7 @@ const dateCat = (s: string) => {
 	return `2026-${m.padStart(2, '0')}-${j.padStart(2, '0')}`;
 };
 const HAND_DAY = '2026-12-06';
-if (!handNums[1].b_en.includes('December 6')) throw new Error('mains.json: the date of the hand's best number changed (HAND_DAY)');
+if (!handNums[1].b_en.includes('December 6')) throw new Error('mains.json: the date of the best number of the hand changed (HAND_DAY)');
 const g80 = etat.g80_tache;
 const night = etat.cette_nuit;
 const [, hour] = etat.ecrit.split(' ');
