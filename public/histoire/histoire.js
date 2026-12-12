@@ -37,9 +37,9 @@
 	var NB = ' ';
 	function typo(s) {
 		s = String(s);
-		if (LANG !== 'fr') return s.replace(/([A-Za-z0-9])'(?=[A-Za-z])/g, '$1’');
-		return s.replace(/([A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])/g, '$1’').replace(/ ([;:?!»])/g, NB + '$1')
-			.replace(/« /g, '«' + NB).replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB)
+		if (LANG !== 'fr') return s.replace(/(^|[\s(\[\u201c])'(?=[A-Za-z0-9])/g, '$1\u2018').replace(/'/g, '\u2019');
+		return s.replace(/'/g, '\u2019').replace(/ ([;:?!\u00bb])/g, NB + '$1')
+			.replace(/\u00ab /g, '\u00ab' + NB).replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB)
 			.replace(/(\d) (?=(?:\$|%|m|cm|mm|km|kg|g|W|kW|Wh|kWh|V|A|h|min|s|ms|Hz)(?![A-Za-zÀ-ÿ]))/g, '$1' + NB);
 	}
 	function tx(s) { return esc(typo(s)); }
@@ -301,8 +301,14 @@
 			} else a.removeAttribute('aria-current');
 		});
 	}
+	function eteindre(id) {
+		pastilles.forEach(function (a) { if (a.getAttribute('data-ere') === id) { a.classList.remove('on'); a.removeAttribute('aria-current'); } });
+	}
 	if ('IntersectionObserver' in window) {
-		var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) allumer(x.target.id.slice(4)); }); }, { rootMargin: '-30% 0px -60% 0px' });
+		// une ère qui quitte la bande s'éteint (vu le 12.12 : « Apprendre » restait allumée sur la méthode, où aucune ère n'est à l'écran)
+		var io = new IntersectionObserver(function (es) {
+			es.forEach(function (x) { var id = x.target.id.slice(4); if (x.isIntersecting) allumer(id); else eteindre(id); });
+		}, { rootMargin: '-30% 0px -60% 0px' });
 		sections.forEach(function (s) { io.observe(s); });
 	}
 	function mesurer() {
