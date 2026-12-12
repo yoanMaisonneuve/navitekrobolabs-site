@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-11 08:58",
+ "ecrit": "2026-12-11 19:24",
  "record": {
   "vitesse": 65.35,
   "commande": 90.0,
@@ -203,20 +203,20 @@
    "debout": 27
   }
  ],
- "cahiers": 277,
+ "cahiers": 278,
  "debut": "2026-10-06",
  "fin": "2026-12-11",
- "hypotheses": 1924,
+ "hypotheses": 1944,
  "verdicts": {
-  "partielle": 119,
-  "réfutée": 934,
-  "confirmée": 700,
+  "partielle": 120,
+  "réfutée": 937,
+  "confirmée": 702,
   "à revoir": 76,
-  "en attente": 95
+  "en attente": 109
  },
- "erreurs": 173,
- "apprentissages": 1968,
- "pas_simulation": 116613000000,
+ "erreurs": 175,
+ "apprentissages": 1996,
+ "pas_simulation": 117717000000,
  "en_cours": [
   {
    "id": "R-334",
@@ -224,71 +224,34 @@
    "titre": "E03, la récupération de poussée (N0.8 et N0.1, SIMULÉ)",
    "attente": [
     {
-     "code": "H1926",
-     "enonce": "Après 320 M, le témoin de N0.8 à 0,01 m/s reste sous 6/8 à au moins une graine du banc pour au moins 2 des 3 courses : les poussées n'apprennent pas à se tenir sur place, et la commande basse reste rare",
+     "code": "H1946",
+     "enonce": "Avec la rampe, les deux courses refaites atteignent un score E03 (à 0,01 m/s) d'au moins 0,25 N·s/kg",
      "credence": 0.6
     },
     {
-     "code": "H1927",
-     "enonce": "Au moins 2 des 3 courses atteignent un score E03 (à 0,01 m/s) d'au moins 0,10 N·s/kg",
-     "credence": 0.3
-    },
-    {
-     "code": "H1928",
-     "enonce": "Au banc de course (90 cm/s commandés, N0_POUSSEES=0, 0,5 ms), au moins 2 des 3 courses perdent plus de 5 cm/s contre le record (70,94) : R-324 § 8, les poussées défont ce qui était appris",
+     "code": "H1947",
+     "enonce": "Avec la rampe, les deux perdent au plus 5 cm/s contre 70,94 au banc de course à 90 cm/s commandés",
      "credence": 0.5
-    }
-   ],
-   "n_attente": 3
-  },
-  {
-   "id": "R-332",
-   "date": "2026-12-10",
-   "titre": "Le plafond de mémoire de la carte (N0.1, MuJoCo Warp)",
-   "attente": [
-    {
-     "code": "H1937",
-     "enonce": "À la minute où le témoin de la même graine a fini, 16 384 en 16 morceaux le dépasse (durée moyenne plus longue) aux deux graines",
-     "credence": 0.55
     },
     {
-     "code": "H1938",
-     "enonce": "Au pas 60 M, il reste derrière le témoin de la même graine aux deux graines (le § 7 se reproduit)",
-     "credence": 0.8
-    },
-    {
-     "code": "H1939",
-     "enonce": "Sa durée moyenne à 110 M dépasse 8,8 s en moyenne des deux graines (les témoins : 8,23 et 8,22 s à 60 M)",
-     "credence": 0.45
-    }
-   ],
-   "n_attente": 3
-  },
-  {
-   "id": "R-330",
-   "date": "2026-12-10",
-   "titre": "Deux astuces de Seo et al. (la symétrie gauche-droite, le curriculum des pénalités) font-elles tenir N0.1 plus tôt et courir plus vite ?",
-   "attente": [
-    {
-     "code": "H1940",
-     "enonce": "P atteint 7 s de durée moyenne (M7) dans ses 40 M à au moins 2 graines sur 3",
-     "credence": 0.55
-    },
-    {
-     "code": "H1941",
-     "enonce": "La médiane de M7 de P est au plus celle de T (30,47 M) : la perte miroir seule ne ralentit pas l'apprentissage",
-     "credence": 0.4
-    },
-    {
-     "code": "H1942",
-     "enonce": "Au banc, P − T vaut au moins −1 cm/s de v★ en médiane des trois paires",
-     "credence": 0.45
+     "code": "H1948",
+     "enonce": "Les deux reprises sans poussées (R276-K16a-150283, -150284) gardent un score E03 sous 0,10 : ce sont les poussées, pas les pas en plus, qui apprennent à encaisser",
+     "credence": 0.7
     }
    ],
    "n_attente": 3
   }
  ],
  "derniers": [
+  {
+   "id": "R-337",
+   "date": "2026-12-11",
+   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench sur le reste de la locomotion (crawl, hurdle, stair, slide, sit_simple, sit_hard), en combien de millions de pas et de minutes ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 1
+   }
+  },
   {
    "id": "R-336",
    "date": "2026-12-11",
@@ -302,8 +265,9 @@
    "date": "2026-12-10",
    "titre": "E03, la récupération de poussée (N0.8 et N0.1, SIMULÉ)",
    "verdicts": {
-    "réfutée": 5,
-    "à revoir": 1
+    "réfutée": 7,
+    "à revoir": 1,
+    "confirmée": 1
    }
   },
   {
@@ -333,26 +297,27 @@
     "réfutée": 7,
     "confirmée": 1
    }
-  },
-  {
-   "id": "R-329",
-   "date": "2026-12-10",
-   "titre": "FastSAC (holosoma, Amazon FAR) apprend-il à N0.1 à se tenir plus vite que notre PPO, en minutes sur la même carte ?",
-   "verdicts": {
-    "réfutée": 4,
-    "confirmée": 4
-   }
   }
  ],
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
+  {
+   "id": "R-337",
+   "date": "2026-12-11",
+   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench sur le reste de la locomotion (crawl, hurdle, stair, slide, sit_simple, sit_hard), en combien de millions de pas et de minutes ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 1,
+    "en attente": 11
+   }
+  },
   {
    "id": "R-336",
    "date": "2026-12-11",
    "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench stand (800) et run (700), en combien de millions de pas et de minutes ?",
    "verdicts": {
     "confirmée": 2,
-    "en attente": 6
+    "en attente": 9
    }
   },
   {
@@ -360,8 +325,9 @@
    "date": "2026-12-10",
    "titre": "E03, la récupération de poussée (N0.8 et N0.1, SIMULÉ)",
    "verdicts": {
-    "réfutée": 5,
+    "réfutée": 7,
     "à revoir": 1,
+    "confirmée": 1,
     "en attente": 3
    }
   },
@@ -417,7 +383,8 @@
    "date": "2026-12-10",
    "titre": "Notre PPO, de zéro, atteint-il le seuil de HumanoidBench walk (700 sur 1 000), en combien de millions de pas et de minutes sur la RTX 3060 Ti ?",
    "verdicts": {
-    "confirmée": 7
+    "confirmée": 6,
+    "partielle": 1
    }
   },
   {
