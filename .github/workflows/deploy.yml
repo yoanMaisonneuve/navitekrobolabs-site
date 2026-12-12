@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Le dépôt
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tout l historique : le plan du site date chaque page de son dernier commit (src/pages/sitemap.xml.ts)
       - name: Installer, construire et téléverser le site
         uses: withastro/action@v3
         with:
