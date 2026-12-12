@@ -12,6 +12,8 @@
 	if (!racine || !eD || !eT || !('URLSearchParams' in window)) return;
 	var D = JSON.parse(eD.textContent), C = JSON.parse(eT.textContent), T = C.t, LANG = C.lang;
 	var params = new URLSearchParams(location.search);
+	// le lien profond est lu tout de suite : appliquer() réécrit l'adresse (vu le 12.12 : lu après, le #e-<id> était déjà effacé)
+	var depart = location.hash.match(/^#e-(.+)$/);
 	// ?lang= du prototype : une route par langue, désormais
 	var pl = params.get('lang');
 	if ((pl === 'fr' || pl === 'en') && pl !== LANG) {
@@ -315,10 +317,9 @@
 	appliquer();
 	mesurer();
 	racine.classList.add('hi-pret');
-	var m = location.hash.match(/^#e-(.+)$/);
-	if (m && parId[m[1]]) {
-		var li = lis[m[1]];
+	if (depart && parId[depart[1]]) {
+		var li = lis[depart[1]];
 		if (li && !li.hidden) li.scrollIntoView({ block: 'center' });
-		ouvrir(m[1], li ? li.querySelector('.hi-ouvrir') : null);
+		ouvrir(depart[1], li ? li.querySelector('.hi-ouvrir') : null);
 	}
 })();
