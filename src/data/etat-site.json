@@ -1,17 +1,17 @@
 {
- "ecrit": "2026-12-11 08:58",
+ "ecrit": "2026-12-11 19:51",
  "regle": "écrit par navitek-sim/exporter_etat_site.py à chaque publication : la file locale de la tour, les cahiers de Navitek de recherche/journal (sans les paris sportifs, Syllabes, Defender ni les limites de session), les cahiers en ligne sur ymiaconseil.com (la branche poussée) ; jamais à la main",
  "en_cours": [
   {
    "cahier": "R-336",
    "en_cours": 1,
-   "en_attente": 7,
-   "millions": 650,
+   "en_attente": 0,
+   "millions": 100,
    "robots": [],
    "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench stand (800) et run (700), en combien de millions de pas et de minutes ?",
    "date": "2026-12-11",
-   "en_ligne": false,
-   "n_attente": 6,
+   "en_ligne": true,
+   "n_attente": 9,
    "predictions": [
     {
      "code": "H1931",
@@ -26,94 +26,73 @@
    ]
   },
   {
-   "cahier": "R-334",
+   "cahier": "R-337",
    "en_cours": 0,
-   "en_attente": 2,
-   "millions": 2,
+   "en_attente": 27,
+   "millions": 1950,
    "robots": [],
-   "titre": "E03, la récupération de poussée (N0.8 et N0.1, SIMULÉ)",
-   "date": "2026-12-10",
-   "en_ligne": false,
-   "n_attente": 3,
+   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench sur le reste de la locomotion (crawl, hurdle, stair, slide, sit_simple, sit_hard), en combien de millions de pas et de minutes ?",
+   "date": "2026-12-11",
+   "en_ligne": true,
+   "n_attente": 11,
    "predictions": [
     {
-     "code": "H1926",
-     "enonce": "Après 320 M, le témoin de N0.8 à 0,01 m/s reste sous 6/8 à au moins une graine du banc pour au moins 2 des 3 courses : les poussées n'apprennent pas à se tenir sur place, et la commande basse reste rare.",
+     "code": "H1952",
+     "enonce": "h1-crawl-v0 : au moins 2 graines sur 3 atteignent 700 en 50 M.",
      "credence": 0.6
     },
     {
-     "code": "H1927",
-     "enonce": "Au moins 2 des 3 courses atteignent un score E03 (à 0,01 m/s) d'au moins 0,10 N·s/kg.",
-     "credence": 0.3
+     "code": "H1953",
+     "enonce": "h1-sit_simple-v0 : au moins 2 graines sur 3 atteignent 750 en 50 M.",
+     "credence": 0.45
     }
    ]
   },
   {
-   "cahier": "R-332",
+   "cahier": "R-334",
    "en_cours": 0,
    "en_attente": 2,
-   "millions": 220,
-   "robots": [],
-   "titre": "Le plafond de mémoire de la carte (N0.1, MuJoCo Warp)",
+   "millions": 640,
+   "robots": [
+    "N0.8a"
+   ],
+   "nom_public": "le cahier écrit « N0.8 » ; ses courses n'ont pas la cheville inversée : N0.8a sur le site (E145)",
+   "titre": "E03, la récupération de poussée (N0.8a et N0.1, SIMULÉ)",
    "date": "2026-12-10",
-   "en_ligne": false,
+   "en_ligne": true,
    "n_attente": 3,
    "predictions": [
     {
-     "code": "H1937",
-     "enonce": "À la minute où le témoin de la même graine a fini, 16 384 en 16 morceaux le dépasse (durée moyenne plus longue) aux deux graines.",
-     "credence": 0.55
+     "code": "H1946",
+     "enonce": "Avec la rampe, les deux courses refaites atteignent un score E03 (à 0,01 m/s) d'au moins 0,25 N·s/kg.",
+     "credence": 0.6
     },
     {
-     "code": "H1938",
-     "enonce": "Au pas 60 M, il reste derrière le témoin de la même graine aux deux graines (le § 7 se reproduit).",
-     "credence": 0.8
-    }
-   ]
-  },
-  {
-   "cahier": "R-330",
-   "en_cours": 0,
-   "en_attente": 3,
-   "millions": 120,
-   "robots": [],
-   "titre": "Deux astuces de Seo et al. (la symétrie gauche-droite, le curriculum des pénalités) font-elles tenir N0.1 plus tôt et courir plus vite ?",
-   "date": "2026-12-10",
-   "en_ligne": false,
-   "n_attente": 3,
-   "predictions": [
-    {
-     "code": "H1940",
-     "enonce": "P atteint 7 s de durée moyenne (M7) dans ses 40 M à au moins 2 graines sur 3.",
-     "credence": 0.55
-    },
-    {
-     "code": "H1941",
-     "enonce": "La médiane de M7 de P est au plus celle de T (30,47 M) : la perte miroir seule ne ralentit pas l'apprentissage.",
-     "credence": 0.4
+     "code": "H1947",
+     "enonce": "Avec la rampe, les deux perdent au plus 5 cm/s contre 70,94 au banc de course à 90 cm/s commandés.",
+     "credence": 0.5
     }
    ]
   }
  ],
  "cette_nuit": {
-  "depuis": "2026-12-10 08:58",
-  "courses": 72,
-  "apprentissages": 62,
-  "bancs": 10,
-  "millions": 3980,
+  "depuis": "2026-12-10 19:51",
+  "courses": 90,
+  "apprentissages": 67,
+  "bancs": 23,
+  "millions": 4541,
   "cahiers": [
-   "R-321",
-   "R-324",
    "R-328",
    "R-329",
    "R-330",
    "R-332",
    "R-333",
    "R-334",
-   "R-336"
+   "R-336",
+   "R-337"
   ]
  },
- "dernier_cahier": "R-336",
+ "dernier_cahier": "R-337",
  "cahiers_en_ligne": [
   "R-007",
   "R-036",
@@ -356,7 +335,43 @@
   "R-291",
   "R-292",
   "R-294",
-  "R-326"
+  "R-295",
+  "R-296",
+  "R-297",
+  "R-299",
+  "R-300",
+  "R-301",
+  "R-304",
+  "R-305",
+  "R-306",
+  "R-307",
+  "R-308",
+  "R-309",
+  "R-310",
+  "R-311",
+  "R-312",
+  "R-313",
+  "R-314",
+  "R-316",
+  "R-317",
+  "R-318",
+  "R-319",
+  "R-320",
+  "R-321",
+  "R-322",
+  "R-323",
+  "R-324",
+  "R-326",
+  "R-327",
+  "R-328",
+  "R-329",
+  "R-330",
+  "R-331",
+  "R-332",
+  "R-333",
+  "R-334",
+  "R-336",
+  "R-337"
  ],
  "g80_tache": {
   "cahier": "R-323",
