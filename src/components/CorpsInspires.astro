@@ -1,0 +1,251 @@
+---
+/**
+ * « Corps inspirés » / « Inspired bodies » (12.12.2026, le go du fondateur à 07:15) : une carte par variante de simulation dont les
+ * proportions s'inspirent d'un humanoïde connu. Rien n'est écrit ici : tout est lu dans src/data/variantes.json, qu'écrit
+ * navitek-recherche/exporter_variantes_web.py (dépôt dyad) à partir de communication/cmo/navitek/variantes-inspirees.md.
+ * Noms neutres ; le fabricant seulement dans le crédit, avec la licence du modèle source ; « estimé » sur les segments. Les deux
+ * boutons sont grisés et inactifs (disabled, aria-disabled, sans lien) : aucun fichier de simulation ni fichier à imprimer n'existe encore.
+ */
+interface Props {
+	V: any;
+	lang: 'fr' | 'en';
+}
+const { V, lang } = Astro.props;
+const FR = lang === 'fr';
+const t = (s: string) =>
+	!FR
+		? s || ''
+		: (s || '')
+				.replace(/ ([:;?!»])/g, ' $1')
+				.replace(/« /g, '« ')
+				.replace(/([A-Za-zÀ-ÿ0-9])'(?=[A-Za-zÀ-ÿ])/g, '$1’')
+				.replace(/(\d) (?=(?:mm|cm|kg|N·m|%)(?![A-Za-zÀ-ÿ]))/g, '$1 ')
+				.replace(/(\d) (\d{3})\b/g, '$1 $2');
+const M = FR
+	? {
+			code: 'Corps inspirés',
+			titre: 'Corps inspirés : des proportions de robots connus, en simulation',
+			note: 'Rien n’est imprimable aujourd’hui&nbsp;: les fichiers n’existent pas encore, les boutons restent grisés.',
+			taille: 'Taille',
+			masse: 'Masse',
+			art: 'Articulations',
+			seg: 'Segments de jambe (estimés)',
+			genou: 'Couple au genou',
+			pointe: 'Couple de pointe',
+			interet: 'Intérêt',
+			parJambe: (n: number) => `${n} par jambe`,
+			parBras: (n: number) => `${n} par bras`,
+			membre: { Taille: 'taille', Tête: 'tête', Cou: 'cou' } as Record<string, string>,
+			sansTaille: 'pas de taille',
+			segNom: { cuisse: 'cuisse', jambe: 'jambe', cheville: 'hauteur de cheville' } as Record<string, string>,
+			origine: 'Modèle d’origine',
+			chiffres: 'Chiffres tirés de',
+			licence: 'Licence du modèle source',
+			sansModele: 'pas de modèle public',
+			forme: 'Forme et pièces Navitek.',
+			indispo: 'pas encore prêt',
+		}
+	: {
+			code: 'Inspired bodies',
+			titre: 'Inspired bodies: the proportions of well-known robots, in simulation',
+			note: 'Nothing can be printed today: the files do not exist yet, and the buttons stay greyed out.',
+			taille: 'Height',
+			masse: 'Mass',
+			art: 'Joints',
+			seg: 'Leg segments (estimated)',
+			genou: 'Knee torque',
+			pointe: 'Peak torque',
+			interet: 'Why it matters',
+			parJambe: (n: number) => `${n} per leg`,
+			parBras: (n: number) => `${n} per arm`,
+			membre: { Waist: 'waist', Head: 'head', Neck: 'neck' } as Record<string, string>,
+			sansTaille: 'no waist',
+			segNom: { cuisse: 'thigh', jambe: 'shank', cheville: 'ankle height' } as Record<string, string>,
+			origine: 'Original model',
+			chiffres: 'Figures taken from',
+			licence: 'Licence of the source model',
+			sansModele: 'no public model',
+			forme: 'Shape and parts by Navitek.',
+			indispo: 'not ready yet',
+		};
+const articulations = (x: any) =>
+	`${x.ddl} : ` +
+	x.membres
+		.map((m: any) =>
+			m.membre === 'Jambe' || m.membre === 'Leg'
+				? M.parJambe(m.n)
+				: m.membre === 'Bras' || m.membre === 'Arm'
+					? M.parBras(m.n)
+					: m.n === 0
+						? M.sansTaille
+						: `${M.membre[m.membre]} ${m.n}`,
+		)
+		.join(' · ');
+---
+
+<section class="p-section ci" id="corps-inspires">
+	<p class="p-code">{M.code}</p>
+	<h2>{t(M.titre)}</h2>
+	<p>{t(V.chapeau)}</p>
+	<p>{t(V.intro)}</p>
+	<p class="p-note" set:html={M.note} />
+	<div class="ci-grille">
+		{
+			V.variantes.map((x: any) => (
+				<article class="ci-carte" id={`variante-${x.lettre.toLowerCase()}`}>
+					<p class="ci-tete">
+						<span class="ci-nom">{x.titre}</span>
+						{x.remarque && <span class="ci-rem">{t(x.remarque)}</span>}
+					</p>
+					{x.ligne && <p class="ci-ligne">{t(x.ligne)}</p>}
+					<dl class="ci-chiffres">
+						<div>
+							<dt>{M.taille}</dt>
+							<dd>{t(x.taille)}</dd>
+						</div>
+						<div>
+							<dt>{M.masse}</dt>
+							<dd>{t(x.masse)}</dd>
+						</div>
+						<div class="ci-large">
+							<dt>{M.art}</dt>
+							<dd>{t(articulations(x))}</dd>
+						</div>
+						<div class="ci-large">
+							<dt>{M.seg}</dt>
+							<dd>{x.segments.map((s: any) => t(`${M.segNom[s.nom]} ${s.mm} mm`)).join(' · ')}</dd>
+						</div>
+						<div class="ci-large">
+							<dt>{x.genou ? M.genou : M.pointe}</dt>
+							<dd>{x.genou ? t(x.genou.valeur) + (x.genou.precision ? ` (${t(x.genou.precision)})` : '') : t(x.pointe)}</dd>
+						</div>
+					</dl>
+					{x.interet && (
+						<p class="ci-interet">
+							<b>{M.interet}&nbsp;:</b> {t(x.interet)}
+						</p>
+					)}
+					{x.notes.map((n: string) => (
+						<p class="ci-interet">{t(n)}</p>
+					))}
+					<p class="ci-statut">{t(V.statut)}</p>
+					<div class="ci-boutons">
+						{V.boutons.map((b: string) => (
+							<button type="button" class="ci-bouton" disabled aria-disabled="true" title={M.indispo}>
+								{b}
+							</button>
+						))}
+					</div>
+					<p class="ci-credit">
+						{M.origine}&nbsp;: {x.modele}. {M.chiffres}&nbsp;: {t(x.source)}. {M.licence}&nbsp;: {x.licence || M.sansModele}. {M.forme}
+					</p>
+				</article>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.ci {
+		scroll-margin-top: 5rem;
+	}
+	.ci-grille {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+		gap: 1rem;
+	}
+	.ci-carte {
+		border: 1px solid var(--c-card-border);
+		border-radius: 14px;
+		background: var(--c-card);
+		padding: 0.9rem 1rem 1rem;
+		display: grid;
+		gap: 0.55rem;
+		align-content: start;
+		min-width: 0;
+		scroll-margin-top: 5rem;
+	}
+	.ci-carte p {
+		margin: 0;
+	}
+	.ci-tete {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.3rem 0.6rem;
+	}
+	.ci-nom {
+		font: 700 1.2rem var(--serif, Georgia, serif);
+		color: var(--c-accent);
+	}
+	.ci-rem {
+		font: 600 0.72rem var(--sans);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.ci-ligne {
+		font-weight: 600;
+		line-height: 1.5;
+		padding-left: 0.7rem;
+		border-left: 3px solid var(--c-accent);
+	}
+	.ci-chiffres {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.45rem 1rem;
+		margin: 0;
+	}
+	.ci-chiffres .ci-large {
+		grid-column: 1 / -1;
+	}
+	.ci-chiffres dt {
+		font-family: var(--mono);
+		font-size: 0.66rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.ci-chiffres dd {
+		margin: 0.1rem 0 0;
+		font-size: 0.92rem;
+		line-height: 1.45;
+	}
+	.ci-interet {
+		font-size: 0.88rem;
+		line-height: 1.5;
+	}
+	.ci-statut {
+		font-family: var(--mono);
+		font-size: 0.74rem;
+		letter-spacing: 0.04em;
+		color: var(--c-accent);
+		border: 1px dashed var(--c-card-border);
+		border-radius: 6px;
+		padding: 0.3rem 0.5rem;
+		justify-self: start;
+	}
+	.ci-boutons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.ci-bouton {
+		font: 600 0.85rem var(--sans, system-ui, sans-serif);
+		padding: 0.45rem 0.8rem;
+		border-radius: 8px;
+		border: 1px solid var(--c-rule);
+		background: transparent;
+		color: var(--c-muted);
+		opacity: 0.6;
+		cursor: not-allowed;
+	}
+	.ci-credit {
+		font-size: 0.78rem;
+		line-height: 1.5;
+		color: var(--c-muted);
+		border-top: 1px solid var(--c-rule);
+		padding-top: 0.5rem;
+		overflow-wrap: anywhere;
+	}
+</style>

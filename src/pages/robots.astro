@@ -18,6 +18,8 @@ import Base from '../layouts/Base.astro';
 import '../styles/pages.css';
 import labo from '../data/labo.json';
 import records from '../data/derniers-records.json';
+import variantes from '../data/variantes.json';
+import CorpsInspires from '../components/CorpsInspires.astro';
 
 // 11.12.2026 (les recommandations du 11.12, rec. 6 : un seul chiffre par robot, avec son étiquette) : le record de chaque robot est lu dans
 // src/data/derniers-records.json (le même fichier que l'accueil et la page Moteurs), jamais recopié ; un chiffre d'une autre mesure dit ce qu'il est.
@@ -158,7 +160,7 @@ const fr = (s: string) =>
 	current="robots"
 >
 	<header class="p-tete">
-		<p class="p-sur">Navitek · tous nos robots · 28 novembre 2026, mis à jour le 11 décembre 2026</p>
+		<p class="p-sur">Navitek · tous nos robots · 28 novembre 2026, mis à jour le 12 décembre 2026</p>
 		<h1 class="p-titre">Nos robots, toutes les versions</h1>
 		<p class="p-chapeau">
 			Une seule idée, à plusieurs tailles&nbsp;: un humanoïde qu’on imprime soi-même. La lignée N0 est celle qu’on imprime, de 33&nbsp;cm
@@ -268,6 +270,7 @@ const fr = (s: string) =>
 			<a href="/these/">La thèse</a> · <a href="/films">Les films</a> · <a href="/build">Imprimer N0.1</a> · <a href="/recherche/le-palier">Le palier de 32&nbsp;cm/s</a>
 		</p>
 	</section>
+	<CorpsInspires V={variantes.fr} lang="fr" />
 </Base>
 
 <script>

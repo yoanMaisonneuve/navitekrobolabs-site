@@ -1,0 +1,1004 @@
+{
+ "fr": {
+  "version": 1,
+  "lu_le": "2026-12-12",
+  "source": "variantes-inspirees.md",
+  "chapeau": "Des corps de simulation dont les proportions et l'agencement des articulations s'inspirent des robots les plus populaires, pour entraîner plus de morphologies avec les méthodes Navitek (suite du « banc des corps », R-331) et nourrir le modèle de biomécanique.",
+  "intro": "On reprend des chiffres publiés : taille, masse, longueurs de segments, ordre et orientation des axes, couples. On ne reprend aucun fichier de forme (maillage, CAO), aucun nom de marque, aucun logo, aucune apparence distinctive. Chaque variante porte un nom neutre. Toutes les longueurs tirées des fichiers de modèle sont des estimations (calculées à partir des décalages entre articulations, pose zéro).",
+  "statut": "Simulation seulement. Pas encore imprimée.",
+  "boutons": [
+   "Fichier de simulation",
+   "Fichiers à imprimer"
+  ],
+  "variantes": [
+   {
+    "lettre": "A",
+    "cm": 132,
+    "titre": "Variante A · 132 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "1 320 mm",
+    "masse": "environ 35 kg",
+    "ddl": "29",
+    "membres": [
+     {
+      "membre": "Jambe",
+      "n": 6
+     },
+     {
+      "membre": "Taille",
+      "n": 3
+     },
+     {
+      "membre": "Bras",
+      "n": 7
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 337
+     },
+     {
+      "nom": "jambe",
+      "mm": 300
+     },
+     {
+      "nom": "cheville",
+      "mm": 35
+     }
+    ],
+    "genou": {
+     "valeur": "139 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Unitree G1",
+    "licence": "BSD-3",
+    "source": "modèles publics MuJoCo Menagerie unitree_g1 et unitree_ros g1_29dof.urdf (BSD-3) ; taille et masse officielles"
+   },
+   {
+    "lettre": "B",
+    "cm": 131,
+    "titre": "Variante B · 131 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [
+     "Fiche la plus fragile : à corriger si un modèle public paraît."
+    ],
+    "taille": "environ 1 310 mm",
+    "masse": "33 à 39 kg",
+    "ddl": "29 à 31",
+    "membres": [
+     {
+      "membre": "Jambe",
+      "n": 6
+     },
+     {
+      "membre": "Taille",
+      "n": 3
+     },
+     {
+      "membre": "Bras",
+      "n": 7
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 321
+     },
+     {
+      "nom": "jambe",
+      "mm": 322
+     }
+    ],
+    "genou": null,
+    "pointe": "120 N·m",
+    "modele": "AgiBot X2",
+    "licence": "",
+    "source": "documentation publique AgiBot X2 (taille, masse, DDL, couple). Aucun modèle de segments publié : longueurs estimées par les proportions humaines moyennes (cuisse 0,245 H, jambe 0,246 H, bras 0,186 H, avant-bras 0,146 H)"
+   },
+   {
+    "lettre": "C",
+    "cm": 180,
+    "titre": "Variante C · 180 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "jambe sans roulis de cheville ; le robot doit garder l'équilibre latéral par la hanche. Corps très différent du G80.",
+    "notes": [],
+    "taille": "environ 1 800 mm",
+    "masse": "environ 47 kg",
+    "ddl": "19",
+    "membres": [
+     {
+      "membre": "Jambe",
+      "n": 5
+     },
+     {
+      "membre": "Taille",
+      "n": 1
+     },
+     {
+      "membre": "Bras",
+      "n": 4
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 400
+     },
+     {
+      "nom": "jambe",
+      "mm": 400
+     },
+     {
+      "nom": "cheville",
+      "mm": 70
+     }
+    ],
+    "genou": {
+     "valeur": "360 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Unitree H1",
+    "licence": "BSD-3",
+    "source": "Menagerie unitree_h1 (BSD-3)"
+   },
+   {
+    "lettre": "D",
+    "cm": 118,
+    "titre": "Variante D · 118 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "environ 1 180 mm",
+    "masse": "environ 30 kg",
+    "ddl": "23",
+    "membres": [
+     {
+      "membre": "Jambe",
+      "n": 6
+     },
+     {
+      "membre": "Taille",
+      "n": 1
+     },
+     {
+      "membre": "Bras",
+      "n": 4
+     },
+     {
+      "membre": "Tête",
+      "n": 2
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 236
+     },
+     {
+      "nom": "jambe",
+      "mm": 280
+     },
+     {
+      "nom": "cheville",
+      "mm": 42
+     }
+    ],
+    "genou": {
+     "valeur": "130,5 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Booster T1",
+    "licence": "Apache-2.0 / BSD-3",
+    "source": "Menagerie booster_t1 (Apache-2.0), booster_assets (BSD-3)"
+   },
+   {
+    "lettre": "E",
+    "cm": 95,
+    "titre": "Variante E · 95 cm",
+    "remarque": "la plus proche du G80",
+    "ligne": "Proportions inspirées d'un robot de compétition RoboCup très répandu. 22 articulations, pas de taille.",
+    "interet": "même catégorie RoboCup que le G80, champion 2025. La comparaison la plus juste du catalogue. Robot très puissant pour sa taille : bon test de ce que le G80 gagnerait avec plus de couple.",
+    "notes": [],
+    "taille": "environ 950 mm",
+    "masse": "19,5 kg",
+    "ddl": "22",
+    "membres": [
+     {
+      "membre": "Jambe",
+      "n": 6
+     },
+     {
+      "membre": "Taille",
+      "n": 0
+     },
+     {
+      "membre": "Bras",
+      "n": 4
+     },
+     {
+      "membre": "Tête",
+      "n": 2
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 192
+     },
+     {
+      "nom": "jambe",
+      "mm": 245
+     }
+    ],
+    "genou": {
+     "valeur": "112 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Booster K1",
+    "licence": "BSD-3",
+    "source": "booster_assets (BSD-3) ; fiche technique officielle"
+   },
+   {
+    "lettre": "F",
+    "cm": 123,
+    "titre": "Variante F · 123 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "1 230 mm",
+    "masse": "environ 29 kg",
+    "ddl": "26",
+    "membres": [
+     {
+      "membre": "Jambe",
+      "n": 6
+     },
+     {
+      "membre": "Taille",
+      "n": 2
+     },
+     {
+      "membre": "Bras",
+      "n": 5
+     },
+     {
+      "membre": "Tête",
+      "n": 2
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 288
+     },
+     {
+      "nom": "jambe",
+      "mm": 309
+     }
+    ],
+    "genou": {
+     "valeur": "60 N·m",
+     "precision": "partout aux jambes"
+    },
+    "pointe": "",
+    "modele": "Unitree R1",
+    "licence": "BSD-3",
+    "source": "unitree_ros R1.urdf (BSD-3)"
+   },
+   {
+    "lettre": "G",
+    "cm": 182,
+    "titre": "Variante G · 182 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "1 820 mm",
+    "masse": "environ 70 kg",
+    "ddl": "31",
+    "membres": [
+     {
+      "membre": "Jambe",
+      "n": 6
+     },
+     {
+      "membre": "Taille",
+      "n": 3
+     },
+     {
+      "membre": "Bras",
+      "n": 7
+     },
+     {
+      "membre": "Tête",
+      "n": 2
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 442
+     },
+     {
+      "nom": "jambe",
+      "mm": 497
+     }
+    ],
+    "genou": {
+     "valeur": "360 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Unitree H2",
+    "licence": "BSD-3",
+    "source": "unitree_ros H2.urdf (BSD-3)"
+   },
+   {
+    "lettre": "H",
+    "cm": 130,
+    "titre": "Variante H · 130 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "1 300 mm",
+    "masse": "environ 38 kg",
+    "ddl": "23",
+    "membres": [
+     {
+      "membre": "Jambe",
+      "n": 6
+     },
+     {
+      "membre": "Taille",
+      "n": 1
+     },
+     {
+      "membre": "Bras",
+      "n": 5
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 308
+     },
+     {
+      "nom": "jambe",
+      "mm": 280
+     },
+     {
+      "nom": "cheville",
+      "mm": 45
+     }
+    ],
+    "genou": {
+     "valeur": "90 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Fourier N1",
+    "licence": "Apache-2.0",
+    "source": "Menagerie, Fourier N1 (Apache-2.0)"
+   },
+   {
+    "lettre": "J",
+    "cm": 172,
+    "titre": "Variante J · 172 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "1 720 mm",
+    "masse": "72,5 kg",
+    "ddl": "32",
+    "membres": [
+     {
+      "membre": "Jambe",
+      "n": 6
+     },
+     {
+      "membre": "Taille",
+      "n": 3
+     },
+     {
+      "membre": "Bras",
+      "n": 7
+     },
+     {
+      "membre": "Cou",
+      "n": 3
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 425
+     },
+     {
+      "nom": "jambe",
+      "mm": 425
+     },
+     {
+      "nom": "cheville",
+      "mm": 63
+     }
+    ],
+    "genou": {
+     "valeur": "336 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Apptronik Apollo",
+    "licence": "Apache-2.0",
+    "source": "Menagerie apptronik_apollo (Apache-2.0)"
+   },
+   {
+    "lettre": "I",
+    "cm": 51,
+    "titre": "Variante I · 51 cm",
+    "remarque": "la plus proche du N0.1",
+    "ligne": "",
+    "interet": "la démo soccer de DeepMind a été faite sur ce corps ; même taille que le N0.1 à 30 % près.",
+    "notes": [],
+    "taille": "environ 510 mm",
+    "masse": "environ 3,5 kg",
+    "ddl": "20",
+    "membres": [
+     {
+      "membre": "Jambe",
+      "n": 6
+     },
+     {
+      "membre": "Taille",
+      "n": 0
+     },
+     {
+      "membre": "Bras",
+      "n": 3
+     },
+     {
+      "membre": "Tête",
+      "n": 2
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 110
+     },
+     {
+      "nom": "jambe",
+      "mm": 110
+     },
+     {
+      "nom": "cheville",
+      "mm": 51
+     }
+    ],
+    "genou": {
+     "valeur": "4,1 N·m",
+     "precision": "au blocage, le même servo partout"
+    },
+    "pointe": "",
+    "modele": "ROBOTIS OP3",
+    "licence": "Apache-2.0",
+    "source": "Menagerie robotis_op3 (Apache-2.0) ; manuel officiel"
+   }
+  ]
+ },
+ "en": {
+  "version": 1,
+  "lu_le": "2026-12-12",
+  "source": "variantes-inspirees.md",
+  "chapeau": "Simulation bodies whose proportions and joint layout are inspired by the most popular robots, to train more morphologies with the Navitek methods (following the “bench of bodies”, R-331) and to feed the biomechanics model.",
+  "intro": "We take published figures: height, mass, segment lengths, order and orientation of the axes, torques. We take no shape file (mesh, CAD), no brand name, no logo, no distinctive appearance. Each variant has a neutral name. All lengths taken from model files are estimates (computed from the offsets between joints, zero pose).",
+  "statut": "Simulation only. Not printed yet.",
+  "boutons": [
+   "Simulation file",
+   "Files to print"
+  ],
+  "variantes": [
+   {
+    "lettre": "A",
+    "cm": 132,
+    "titre": "Variant A · 132 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "1,320 mm",
+    "masse": "about 35 kg",
+    "ddl": "29",
+    "membres": [
+     {
+      "membre": "Leg",
+      "n": 6
+     },
+     {
+      "membre": "Waist",
+      "n": 3
+     },
+     {
+      "membre": "Arm",
+      "n": 7
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 337
+     },
+     {
+      "nom": "jambe",
+      "mm": 300
+     },
+     {
+      "nom": "cheville",
+      "mm": 35
+     }
+    ],
+    "genou": {
+     "valeur": "139 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Unitree G1",
+    "licence": "BSD-3",
+    "source": "public models MuJoCo Menagerie unitree_g1 and unitree_ros g1_29dof.urdf (BSD-3); official height and mass"
+   },
+   {
+    "lettre": "B",
+    "cm": 131,
+    "titre": "Variant B · 131 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [
+     "The most fragile sheet: to be corrected if a public model comes out."
+    ],
+    "taille": "about 1,310 mm",
+    "masse": "33 to 39 kg",
+    "ddl": "29 to 31",
+    "membres": [
+     {
+      "membre": "Leg",
+      "n": 6
+     },
+     {
+      "membre": "Waist",
+      "n": 3
+     },
+     {
+      "membre": "Arm",
+      "n": 7
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 321
+     },
+     {
+      "nom": "jambe",
+      "mm": 322
+     }
+    ],
+    "genou": null,
+    "pointe": "120 N·m",
+    "modele": "AgiBot X2",
+    "licence": "",
+    "source": "public documentation of the AgiBot X2 (height, mass, DOF, torque). No segment model published: lengths estimated from average human proportions (thigh 0.245 H, shank 0.246 H, upper arm 0.186 H, forearm 0.146 H)"
+   },
+   {
+    "lettre": "C",
+    "cm": 180,
+    "titre": "Variant C · 180 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "a leg without ankle roll; the robot has to keep its side balance with the hip. A body very different from the G80.",
+    "notes": [],
+    "taille": "about 1,800 mm",
+    "masse": "about 47 kg",
+    "ddl": "19",
+    "membres": [
+     {
+      "membre": "Leg",
+      "n": 5
+     },
+     {
+      "membre": "Waist",
+      "n": 1
+     },
+     {
+      "membre": "Arm",
+      "n": 4
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 400
+     },
+     {
+      "nom": "jambe",
+      "mm": 400
+     },
+     {
+      "nom": "cheville",
+      "mm": 70
+     }
+    ],
+    "genou": {
+     "valeur": "360 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Unitree H1",
+    "licence": "BSD-3",
+    "source": "Menagerie unitree_h1 (BSD-3)"
+   },
+   {
+    "lettre": "D",
+    "cm": 118,
+    "titre": "Variant D · 118 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "about 1,180 mm",
+    "masse": "about 30 kg",
+    "ddl": "23",
+    "membres": [
+     {
+      "membre": "Leg",
+      "n": 6
+     },
+     {
+      "membre": "Waist",
+      "n": 1
+     },
+     {
+      "membre": "Arm",
+      "n": 4
+     },
+     {
+      "membre": "Head",
+      "n": 2
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 236
+     },
+     {
+      "nom": "jambe",
+      "mm": 280
+     },
+     {
+      "nom": "cheville",
+      "mm": 42
+     }
+    ],
+    "genou": {
+     "valeur": "130.5 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Booster T1",
+    "licence": "Apache-2.0 / BSD-3",
+    "source": "Menagerie booster_t1 (Apache-2.0), booster_assets (BSD-3)"
+   },
+   {
+    "lettre": "E",
+    "cm": 95,
+    "titre": "Variant E · 95 cm",
+    "remarque": "the closest to the G80",
+    "ligne": "Proportions inspired by a widespread RoboCup competition robot. 22 joints, no waist.",
+    "interet": "same RoboCup category as the G80, 2025 champion. The fairest comparison in the catalogue. A very strong robot for its size: a good test of what the G80 would gain with more torque.",
+    "notes": [],
+    "taille": "about 950 mm",
+    "masse": "19.5 kg",
+    "ddl": "22",
+    "membres": [
+     {
+      "membre": "Leg",
+      "n": 6
+     },
+     {
+      "membre": "Waist",
+      "n": 0
+     },
+     {
+      "membre": "Arm",
+      "n": 4
+     },
+     {
+      "membre": "Head",
+      "n": 2
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 192
+     },
+     {
+      "nom": "jambe",
+      "mm": 245
+     }
+    ],
+    "genou": {
+     "valeur": "112 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Booster K1",
+    "licence": "BSD-3",
+    "source": "booster_assets (BSD-3); official data sheet"
+   },
+   {
+    "lettre": "F",
+    "cm": 123,
+    "titre": "Variant F · 123 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "1,230 mm",
+    "masse": "about 29 kg",
+    "ddl": "26",
+    "membres": [
+     {
+      "membre": "Leg",
+      "n": 6
+     },
+     {
+      "membre": "Waist",
+      "n": 2
+     },
+     {
+      "membre": "Arm",
+      "n": 5
+     },
+     {
+      "membre": "Head",
+      "n": 2
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 288
+     },
+     {
+      "nom": "jambe",
+      "mm": 309
+     }
+    ],
+    "genou": {
+     "valeur": "60 N·m",
+     "precision": "everywhere in the legs"
+    },
+    "pointe": "",
+    "modele": "Unitree R1",
+    "licence": "BSD-3",
+    "source": "unitree_ros R1.urdf (BSD-3)"
+   },
+   {
+    "lettre": "G",
+    "cm": 182,
+    "titre": "Variant G · 182 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "1,820 mm",
+    "masse": "about 70 kg",
+    "ddl": "31",
+    "membres": [
+     {
+      "membre": "Leg",
+      "n": 6
+     },
+     {
+      "membre": "Waist",
+      "n": 3
+     },
+     {
+      "membre": "Arm",
+      "n": 7
+     },
+     {
+      "membre": "Head",
+      "n": 2
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 442
+     },
+     {
+      "nom": "jambe",
+      "mm": 497
+     }
+    ],
+    "genou": {
+     "valeur": "360 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Unitree H2",
+    "licence": "BSD-3",
+    "source": "unitree_ros H2.urdf (BSD-3)"
+   },
+   {
+    "lettre": "H",
+    "cm": 130,
+    "titre": "Variant H · 130 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "1,300 mm",
+    "masse": "about 38 kg",
+    "ddl": "23",
+    "membres": [
+     {
+      "membre": "Leg",
+      "n": 6
+     },
+     {
+      "membre": "Waist",
+      "n": 1
+     },
+     {
+      "membre": "Arm",
+      "n": 5
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 308
+     },
+     {
+      "nom": "jambe",
+      "mm": 280
+     },
+     {
+      "nom": "cheville",
+      "mm": 45
+     }
+    ],
+    "genou": {
+     "valeur": "90 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Fourier N1",
+    "licence": "Apache-2.0",
+    "source": "Menagerie, Fourier N1 (Apache-2.0)"
+   },
+   {
+    "lettre": "J",
+    "cm": 172,
+    "titre": "Variant J · 172 cm",
+    "remarque": "",
+    "ligne": "",
+    "interet": "",
+    "notes": [],
+    "taille": "1,720 mm",
+    "masse": "72.5 kg",
+    "ddl": "32",
+    "membres": [
+     {
+      "membre": "Leg",
+      "n": 6
+     },
+     {
+      "membre": "Waist",
+      "n": 3
+     },
+     {
+      "membre": "Arm",
+      "n": 7
+     },
+     {
+      "membre": "Neck",
+      "n": 3
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 425
+     },
+     {
+      "nom": "jambe",
+      "mm": 425
+     },
+     {
+      "nom": "cheville",
+      "mm": 63
+     }
+    ],
+    "genou": {
+     "valeur": "336 N·m",
+     "precision": ""
+    },
+    "pointe": "",
+    "modele": "Apptronik Apollo",
+    "licence": "Apache-2.0",
+    "source": "Menagerie apptronik_apollo (Apache-2.0)"
+   },
+   {
+    "lettre": "I",
+    "cm": 51,
+    "titre": "Variant I · 51 cm",
+    "remarque": "the closest to the N0.1",
+    "ligne": "",
+    "interet": "the DeepMind soccer demo was done on this body; the same size as the N0.1 within 30%.",
+    "notes": [],
+    "taille": "about 510 mm",
+    "masse": "about 3.5 kg",
+    "ddl": "20",
+    "membres": [
+     {
+      "membre": "Leg",
+      "n": 6
+     },
+     {
+      "membre": "Waist",
+      "n": 0
+     },
+     {
+      "membre": "Arm",
+      "n": 3
+     },
+     {
+      "membre": "Head",
+      "n": 2
+     }
+    ],
+    "segments": [
+     {
+      "nom": "cuisse",
+      "mm": 110
+     },
+     {
+      "nom": "jambe",
+      "mm": 110
+     },
+     {
+      "nom": "cheville",
+      "mm": 51
+     }
+    ],
+    "genou": {
+     "valeur": "4.1 N·m",
+     "precision": "at stall, the same servo everywhere"
+    },
+    "pointe": "",
+    "modele": "ROBOTIS OP3",
+    "licence": "Apache-2.0",
+    "source": "Menagerie robotis_op3 (Apache-2.0); official manual"
+   }
+  ]
+ }
+}

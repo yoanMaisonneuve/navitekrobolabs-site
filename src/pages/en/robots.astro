@@ -13,6 +13,8 @@ import Base from '../../layouts/Base.astro';
 import '../../styles/pages.css';
 import labo from '../../data/labo.json';
 import records from '../../data/derniers-records.json';
+import variantes from '../../data/variantes.json';
+import CorpsInspires from '../../components/CorpsInspires.astro';
 
 // December 11, 2026 (the recommendations of 11.12, rec. 6: one number per robot, with its label): each robot's record is read from
 // src/data/derniers-records.json (the same file as the home page and the Motors page), never copied; a number from another measurement says what it is.
@@ -151,7 +153,7 @@ const en = (s: string) =>
 	langue="en"
 >
 	<header class="p-tete">
-		<p class="p-sur">Navitek · all our robots · November 28, 2026, updated December 11, 2026</p>
+		<p class="p-sur">Navitek · all our robots · November 28, 2026, updated December 12, 2026</p>
 		<h1 class="p-titre">Our robots, every version</h1>
 		<p class="p-chapeau">
 			One idea, at several sizes: a humanoid you print yourself. The N0 line is the one we print, from 33&nbsp;cm (N0) to 37.5&nbsp;cm (N0.1), with servos that cost a few dollars each; N1, N2 and N3 are the designed sequels, from 62&nbsp;cm to 1.5&nbsp;m. Here is
@@ -257,6 +259,7 @@ const en = (s: string) =>
 			<a href="/these/" hreflang="fr">The thesis (in French)</a> · <a href="/en/films">The films</a> · <a href="/en/build">Print N0.1</a> · <a href="/en/recherche/le-palier">The 32&nbsp;cm/s plateau</a>
 		</p>
 	</section>
+	<CorpsInspires V={variantes.en} lang="en" />
 </Base>
 
 <script>
