@@ -12,6 +12,7 @@ interface Props {
 }
 const { V, lang } = Astro.props;
 const FR = lang === 'fr';
+const DP = FR ? ' :' : ':'; // le deux-points : insécable devant en français, collé en anglais
 const t = (s: string) =>
 	!FR
 		? s || ''
@@ -69,7 +70,7 @@ const M = FR
 			indispo: 'not ready yet',
 		};
 const articulations = (x: any) =>
-	`${x.ddl} : ` +
+	`${x.ddl}${DP} ` +
 	x.membres
 		.map((m: any) =>
 			m.membre === 'Jambe' || m.membre === 'Leg'
@@ -122,7 +123,7 @@ const articulations = (x: any) =>
 					</dl>
 					{x.interet && (
 						<p class="ci-interet">
-							<b>{M.interet}&nbsp;:</b> {t(x.interet)}
+							<b>{M.interet}{DP}</b> {t(x.interet)}
 						</p>
 					)}
 					{x.notes.map((n: string) => (
@@ -137,7 +138,7 @@ const articulations = (x: any) =>
 						))}
 					</div>
 					<p class="ci-credit">
-						{M.origine}&nbsp;: {x.modele}. {M.chiffres}&nbsp;: {t(x.source)}. {M.licence}&nbsp;: {x.licence || M.sansModele}. {M.forme}
+						{M.origine}{DP} {x.modele}. {M.chiffres}{DP} {t(x.source)}. {M.licence}{DP} {x.licence || M.sansModele}. {M.forme}
 					</p>
 				</article>
 			))
