@@ -1,0 +1,779 @@
+<h2 id="in-short">In short</h2>
+<ul>
+<li><strong>Two schools.</strong> Tesla, Figure, 1X, UBTech and Fourier rely mostly on colour cameras alone and end-to-end networks. Unitree, Agility and AgiBot add an active depth camera and a LiDAR. <span class="m-ref">[<a href="#s-1">1</a>–<a href="#s-17">17</a>]</span></li>
+<li><strong>Vision-language-action models see small.</strong> GR00T N1 reads 224 × 224 images, π0 takes 2 or 3 views, Helix one monocular image. Depth and LiDAR stay in navigation and safety. <span class="m-ref">[<a href="#s-18">18</a>–<a href="#s-21">21</a>]</span></li>
+<li><strong>Glass is invisible.</strong> Stereo, time of flight and LiDAR all fail on glass: holes, or worse, wrong distances with no warning. <span class="m-ref">[<a href="#s-26">26</a>, <a href="#s-34">34</a>, <a href="#s-35">35</a>]</span></li>
+<li><strong>A small robot can start with a US$8 camera.</strong> A depth camera with onboard compute costs US$269, a 360° LiDAR around US$980. <span class="m-ref">[<a href="#s-36">36</a>–<a href="#s-52">52</a>]</span></li>
+<li><strong>We will train in simulation first.</strong> A teacher that sees the terrain, then a student that sees only a 64 × 48 depth image, on our graphics card.</li>
+</ul>
+<p>All results on this site are simulated; none of our robots is printed yet.</p>
+<h2 id="1-what-our-robots-need">1. What our robots need</h2>
+<p>A walking robot sees while moving. Each step is a shock, the torso sways, the head pitches. So the camera must:</p>
+<ul>
+<li>freeze the image despite motion (global shutter, see § 2);</li>
+<li>give a distance accurate enough to place a foot, within two metres;</li>
+<li>be light, because it sits at the top, where every gram costs balance;</li>
+<li>draw little power and talk to a computer that fits in the torso.</li>
+</ul>
+<div class="m-tab" role="region" tabindex="0" aria-label="Table 1 (scrolls sideways)"><table style="min-width: 600px">
+<thead>
+<tr>
+<th>Robot</th>
+<th>Height</th>
+<th>What vision must do first</th>
+<th>Constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N0.1</td>
+<td>37.5 cm</td>
+<td>See a ball, a line, an obstacle ahead</td>
+<td>SG90 servos, 4 NiMH cells at 4.8 V, a Pico 2 W microcontroller: no onboard computer able to run a vision network yet</td>
+</tr>
+<tr>
+<td>G80</td>
+<td>80 cm</td>
+<td>See where to put a foot, find and pick up an object</td>
+<td>4S pack of 64.8 Wh, 127 W estimated for the motors (see <a href="/batteries/">/batteries/</a>, in French)</td>
+</tr>
+<tr>
+<td>Wheeled base</td>
+<td>n/a</td>
+<td>Navigate a room</td>
+<td>Raspberry Pi 5 planned</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-the-quantities-and-their-equations">2. The quantities, and their equations</h2>
+<p><strong>Pinhole model.</strong> A point <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>Y</mi><mo>&#x0002C;</mo><mi>Z</mi><mo stretchy="false">&#x00029;</mo></mrow></math> in front of the camera lands in the image at:</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>u</mi><mo>&#x0003D;</mo><mi>f</mi><mspace width="0.167em" /><mfrac><mrow><mi>X</mi></mrow><mrow><mi>Z</mi></mrow></mfrac><mo>&#x0002B;</mo><msub><mi>c</mi><mi>x</mi></msub><mspace width="2em" /><mi>v</mi><mo>&#x0003D;</mo><mi>f</mi><mspace width="0.167em" /><mfrac><mrow><mi>Y</mi></mrow><mrow><mi>Z</mi></mrow></mfrac><mo>&#x0002B;</mo><msub><mi>c</mi><mi>y</mi></msub></mrow></math></div>
+<p>where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> is the focal length in pixels. It comes from the image width <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> and the horizontal field of view <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math>:</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>W</mi><mo>&#x0002F;</mo><mn>2</mn></mrow><mrow><mi>tan</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<p>A wide field sees more but gives fewer pixels per degree, hence less precision. Beyond about 120°, a fisheye lens no longer follows this model and needs a distortion model. <span class="m-ref">[<a href="#s-22">22</a>]</span></p>
+<p><strong>Rolling or global shutter.</strong> A rolling shutter reads rows one after another, so the top and bottom of the image are not taken at the same instant. <span class="m-ref">[<a href="#s-23">23</a>]</span> On a walking robot, a foot strike bends the image within a single frame, which corrupts stereo and visual odometry. A global shutter takes the whole image at once. Serious depth cameras use it.</p>
+<p><strong>Passive stereo.</strong> Two cameras a baseline <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> apart see the same point shifted by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> pixels (the disparity):</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>f</mi><mspace width="0.167em" /><mi>B</mi></mrow><mrow><mi>d</mi></mrow></mfrac></mrow></math></div>
+<p>Differentiating:</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>Z</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>Z</mi><mn>2</mn></msup></mrow><mrow><mi>f</mi><mspace width="0.167em" /><mi>B</mi></mrow></mfrac><mspace width="0.167em" /><mi>&#x00394;</mi><mi>d</mi></mrow></math></div>
+<p>Error grows with the square of distance. Intel gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>d</mi><mo>&#x02248;</mo><mn>0.08</mn></mrow></math> pixel on a well-textured target. <span class="m-ref">[<a href="#s-24">24</a>]</span> Worked example: a D435 at 848 pixels wide and 87° field has f ≈ 447 pixels and B = 50 mm, so the error is about 3.6 mm at 1 m and 14 mm at 2 m. An independent measurement finds a log-log slope of 1.967, almost exactly the square. <span class="m-ref">[<a href="#s-25">25</a>]</span></p>
+<p>A textureless surface (white wall, clean glass) gives nothing to match: the depth map has holes.</p>
+<p><strong>Active stereo and structured light.</strong> An infrared projector (around 850 nm) draws dots on the scene to give it texture. In sunlight the pattern washes out, but active stereo keeps the scene’s natural texture: Intel notes its D415 and D435 work even better in bright light. <span class="m-ref">[<a href="#s-24">24</a>]</span> Pure structured light has no such fallback: a Kinect v1 returned no valid pixels above about 1 µW of ambient light in one test. <span class="m-ref">[<a href="#s-26">26</a>]</span></p>
+<p><strong>Indirect time of flight (iToF).</strong> The camera modulates its light at a frequency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></math> and measures the phase shift of the return. The unambiguous range is:</p>
+<div class="m-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>Z</mi><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mn>2</mn><mspace width="0.167em" /><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></mfrac></mrow></math></div>
+<p>Worked example: 20 MHz gives 7.5 m, 100 MHz gives 1.5 m, so several frequencies are combined to remove the ambiguity. <span class="m-ref">[<a href="#s-27">27</a>]</span> Depth noise falls as <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></math> rises. Weaknesses: multipath (light bounces and returns later, hence farther), interference between cameras, and sunlight, about 50 times stronger than the signal after filtering for a 1 m² scene. <span class="m-ref">[<a href="#s-28">28</a>]</span></p>
+<p><strong>Direct time of flight (dToF).</strong> The camera times a pulse: 667 ns round trip for 100 m (200 m at the speed of light). <span class="m-ref">[<a href="#s-28">28</a>]</span> Recent sensors count photons one by one and build a histogram per pixel.</p>
+<p><strong>LiDAR.</strong> A beam sweeps the scene and times each return. A spinning mechanical LiDAR repeats the same lines and keeps the same blind spots. Livox’s non-repetitive scan fills in the scene as points accumulate: in 100 ms a Mid unit equals a 32-line LiDAR. <span class="m-ref">[<a href="#s-29">29</a>]</span> Light from 400 to 1400 nm reaches the retina; above 1400 nm the cornea absorbs it. A 905 nm LiDAR must therefore cap its power to stay Class 1 (“safe under all conditions of normal use”), while a 1550 nm unit can fire harder and farther but costs more. <span class="m-ref">[<a href="#s-30">30</a>]</span></p>
+<p><strong>Event camera.</strong> Each pixel fires on its own when the logarithm of its brightness changes beyond a threshold. Events are time-stamped to the microsecond, the equivalent of 50,000 to 300,000 frames per second, with 120 dB of dynamic range (against 44.6 dB for a good still camera). <span class="m-ref">[<a href="#s-31">31</a>, <a href="#s-32">32</a>]</span> Limits: no colour, nothing when the scene is still, a flood of events when the camera moves, and resolutions of 0.1 to 1 megapixel.</p>
+<p><strong>Camera plus inertial unit.</strong> A single camera does not know scale. An inertial unit makes scale, roll and pitch observable. VINS-Mono fuses both by optimisation and corrects drift by recognising places already seen. <span class="m-ref">[<a href="#s-33">33</a>]</span> SLAM is that odometry, plus a kept map, plus loop closure.</p>
+<h2 id="3-the-families-compared">3. The families compared</h2>
+<div class="m-tab" role="region" tabindex="0" aria-label="Table 2 (scrolls sideways)"><table style="min-width: 600px">
+<thead>
+<tr>
+<th>Family</th>
+<th>What it measures</th>
+<th>Typical range</th>
+<th>Strengths</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mono colour</td>
+<td>Image, no distance</td>
+<td>Unlimited</td>
+<td>Cheap, light, what vision-language-action models read</td>
+<td>No scale without an inertial unit or learning</td>
+</tr>
+<tr>
+<td>Passive stereo</td>
+<td>Distance from disparity</td>
+<td>0.3 to 12 m (ZED 2i)</td>
+<td>Works in sunlight, emits nothing</td>
+<td>Holes on smooth surfaces, Z² error</td>
+</tr>
+<tr>
+<td>Active stereo</td>
+<td>Same, with an infrared pattern</td>
+<td>0.3 to 6 m (D435i, D455)</td>
+<td>Works indoors on a white wall</td>
+<td>Pattern washed out by sun (falls back to stereo)</td>
+</tr>
+<tr>
+<td>Structured light</td>
+<td>Distortion of a known pattern</td>
+<td>Short</td>
+<td>Precise up close</td>
+<td>Blinded by sun</td>
+</tr>
+<tr>
+<td>iToF</td>
+<td>Phase shift</td>
+<td>0.25 to 5.5 m (Femto Bolt)</td>
+<td>Dense, no disparity search</td>
+<td>Multipath, sun, range ambiguity</td>
+</tr>
+<tr>
+<td>dToF / LiDAR</td>
+<td>Round-trip time</td>
+<td>30 to 40 m (L2, Mid-360)</td>
+<td>Long range, sunlight, 360°</td>
+<td>Heavy for a small robot, sparse, sees through glass</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>Brightness changes</td>
+<td>n/a</td>
+<td>Microsecond latency, dynamic range</td>
+<td>Expensive, nothing on a still scene, young tools</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-glass-mirrors-metal-and-sunlight">4. Glass, mirrors, metal and sunlight</h2>
+<p>We come from a trade where glass is everywhere: windows, curtain walls, railings. For a robot, it is the hardest case.</p>
+<ul>
+<li><strong>Stereo and structured light on glass.</strong> These methods assume matte surfaces. Glass refracts and reflects: most points on a transparent object are invalid or noisy, and a bottle vanishes from a RealSense D415 depth map. Google’s ClearGrasp, which rebuilds depth from masks and surface normals, raised grasp success on transparent objects from 12% to 74%. <span class="m-ref">[<a href="#s-34">34</a>]</span></li>
+<li><strong>Mirrors and polished metal.</strong> Stereo matches the reflected scene: the robot sees a room behind the mirror.</li>
+<li><strong>Time of flight on translucent material.</strong> The most dangerous case: about 400 mm of error with no invalid flag on the pixel. Structured light at least reports its failures. On a very dark checkerboard at 1 m, a Kinect v2 stayed within 3 mm. <span class="m-ref">[<a href="#s-26">26</a>]</span></li>
+<li><strong>LiDAR on glass.</strong> Most of the beam passes through: under 10% returns at some angles, with the strongest return at normal incidence. <span class="m-ref">[<a href="#s-35">35</a>]</span> Reflections also create phantom points.</li>
+<li><strong>Sunlight.</strong> Passive stereo copes; active stereo falls back to passive; structured light and iToF suffer. A sun in the frame can also black out auto-exposure: Intel recommends a lens hood. <span class="m-ref">[<a href="#s-24">24</a>]</span></li>
+</ul>
+<p><strong>Our rule:</strong> glass is invisible to every depth sensor except head-on. A robot working near a glazed opening needs a learned glass detector, touch, or both.</p>
+<h2 id="5-what-exists-and-at-what-price">5. What exists, and at what price</h2>
+<p>Prices read on December 12, 2026, in the page’s currency, without conversion. “n/r”: not read on the page. Several items were out of stock.</p>
+<h3 id="depth-cameras">Depth cameras</h3>
+<div class="m-tab" role="region" tabindex="0" aria-label="Table 3 (scrolls sideways)"><table style="min-width: 1320px">
+<thead>
+<tr>
+<th>Product</th>
+<th>Technology</th>
+<th>Range</th>
+<th>Depth</th>
+<th>Field of view</th>
+<th>Shutter</th>
+<th>Mass</th>
+<th>Power</th>
+<th>Interface</th>
+<th>Price</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RealSense D405</td>
+<td>Stereo, very short range</td>
+<td>7 to 50 cm</td>
+<td>1280×720, 90 fps</td>
+<td>87°×58°</td>
+<td>Global</td>
+<td>60 g</td>
+<td>1.55 W</td>
+<td>USB 3.1</td>
+<td>US$325</td>
+<td><span class="m-ref">[<a href="#s-36">36</a>]</span></td>
+</tr>
+<tr>
+<td>RealSense D435i</td>
+<td>Active stereo + inertial unit</td>
+<td>0.3 to 3 m</td>
+<td>1280×720, 90 fps</td>
+<td>87°×58°</td>
+<td>Global (depth)</td>
+<td>n/r</td>
+<td>n/r</td>
+<td>USB-C 3.1</td>
+<td>US$399</td>
+<td><span class="m-ref">[<a href="#s-36">36</a>]</span></td>
+</tr>
+<tr>
+<td>RealSense D455</td>
+<td>Active stereo, 95 mm baseline</td>
+<td>0.6 to 6 m</td>
+<td>1280×720, 90 fps</td>
+<td>87°×58°</td>
+<td>Global</td>
+<td>n/r</td>
+<td>n/r</td>
+<td>USB</td>
+<td>US$499</td>
+<td><span class="m-ref">[<a href="#s-37">37</a>]</span></td>
+</tr>
+<tr>
+<td>Luxonis OAK-D Lite</td>
+<td>Passive stereo, onboard compute (4 TOPS)</td>
+<td>≈ 0.8 to 12 m</td>
+<td>640×480</td>
+<td>86° diag.</td>
+<td>Global (mono)</td>
+<td>n/r</td>
+<td>2.5 to 5 W</td>
+<td>USB</td>
+<td>US$269</td>
+<td><span class="m-ref">[<a href="#s-38">38</a>]</span></td>
+</tr>
+<tr>
+<td>Luxonis OAK-D Pro</td>
+<td>Active stereo, onboard compute</td>
+<td>n/r</td>
+<td>n/r</td>
+<td>Standard</td>
+<td>n/r</td>
+<td>n/r</td>
+<td>Over USB</td>
+<td>USB, IP66</td>
+<td>US$429</td>
+<td><span class="m-ref">[<a href="#s-39">39</a>]</span></td>
+</tr>
+<tr>
+<td>Stereolabs ZED Mini</td>
+<td>Passive stereo, 63 mm baseline</td>
+<td>0.1 to 9 m</td>
+<td>up to 100 fps</td>
+<td>102°×57°</td>
+<td>Rolling</td>
+<td>60 g</td>
+<td>≈ 1.9 W</td>
+<td>USB-C</td>
+<td>US$399</td>
+<td><span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+</tr>
+<tr>
+<td>Stereolabs ZED 2i</td>
+<td>Passive stereo, 120 mm baseline</td>
+<td>0.3 to 12 m</td>
+<td>up to 100 fps</td>
+<td>110°×70°</td>
+<td>Rolling</td>
+<td>230 g</td>
+<td>≈ 1.9 W</td>
+<td>USB-C</td>
+<td>US$499</td>
+<td><span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+</tr>
+<tr>
+<td>Stereolabs ZED X Mini</td>
+<td>Passive stereo, 50 mm baseline</td>
+<td>0.1 to 4 m</td>
+<td>1920×1200, 60 fps</td>
+<td>110°×80°</td>
+<td>Global</td>
+<td>150 g</td>
+<td>Over GMSL2</td>
+<td>GMSL2</td>
+<td>US$549</td>
+<td><span class="m-ref">[<a href="#s-40">40</a>]</span></td>
+</tr>
+<tr>
+<td>Orbbec Gemini 335L</td>
+<td>Active and passive stereo</td>
+<td>0.25 to 6 m</td>
+<td>1280×800, 30 fps</td>
+<td>90°×65°</td>
+<td>Global</td>
+<td>133 g</td>
+<td>&lt; 3 W</td>
+<td>USB-C</td>
+<td>US$359</td>
+<td><span class="m-ref">[<a href="#s-41">41</a>]</span></td>
+</tr>
+<tr>
+<td>Orbbec Gemini 2</td>
+<td>Active stereo</td>
+<td>0.2 to 5 m</td>
+<td>1280×800, 30 fps</td>
+<td>91°×66°</td>
+<td>n/r</td>
+<td>97 g</td>
+<td>2 W</td>
+<td>USB-C</td>
+<td>US$234 (reseller)</td>
+<td><span class="m-ref">[<a href="#s-42">42</a>]</span></td>
+</tr>
+<tr>
+<td>Orbbec Femto Bolt</td>
+<td>iToF</td>
+<td>0.25 to 5.5 m</td>
+<td>1024×1024, 15 fps</td>
+<td>120°×120°</td>
+<td>n/a</td>
+<td>348 g</td>
+<td>4.35 W</td>
+<td>USB-C</td>
+<td>US$418, sold out</td>
+<td><span class="m-ref">[<a href="#s-41">41</a>]</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>ZED cameras compute depth on the host computer’s graphics card, so they need an NVIDIA card. OAK cameras compute on the camera. Orbbec cameras compute on a dedicated chip. RealSense’s comparison page shows lower prices (D405 $272, D435i $334, D455 $419) than its family pages; we give the family-page prices. <span class="m-ref">[<a href="#s-36">36</a>, <a href="#s-37">37</a>]</span></p>
+<h3 id="lidar">LiDAR</h3>
+<div class="m-tab" role="region" tabindex="0" aria-label="Table 4 (scrolls sideways)"><table style="min-width: 960px">
+<thead>
+<tr>
+<th>Product</th>
+<th>Range</th>
+<th>Points/s</th>
+<th>Field of view</th>
+<th>Mass</th>
+<th>Power</th>
+<th>Price</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Livox Mid-360</td>
+<td>40 m at 10% reflectivity, min. 0.1 m</td>
+<td>200,000</td>
+<td>360°×59°</td>
+<td>≈ 265 g</td>
+<td>6.5 W</td>
+<td>≈ US$979 (press)</td>
+<td><span class="m-ref">[<a href="#s-43">43</a>]</span></td>
+</tr>
+<tr>
+<td>Unitree 4D LiDAR L2</td>
+<td>30 m</td>
+<td>64,000</td>
+<td>360°×96°</td>
+<td>n/r</td>
+<td>n/r</td>
+<td>US$419, backordered</td>
+<td><span class="m-ref">[<a href="#s-44">44</a>]</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="small-cameras">Small cameras</h3>
+<div class="m-tab" role="region" tabindex="0" aria-label="Table 5 (scrolls sideways)"><table style="min-width: 960px">
+<thead>
+<tr>
+<th>Product</th>
+<th>Sensor</th>
+<th>Image</th>
+<th>Field of view</th>
+<th>Shutter</th>
+<th>Mass</th>
+<th>Price</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32-CAM</td>
+<td>OV2640, 2 MP, Wi-Fi</td>
+<td>n/r</td>
+<td>n/r</td>
+<td>Rolling</td>
+<td>8 g</td>
+<td>US$7.99</td>
+<td><span class="m-ref">[<a href="#s-45">45</a>]</span></td>
+</tr>
+<tr>
+<td>Raspberry Pi Camera Module 3</td>
+<td>IMX708, 12 MP</td>
+<td>1080p at 50 fps</td>
+<td>75° diag.</td>
+<td>Rolling</td>
+<td>n/r</td>
+<td>from US$25</td>
+<td><span class="m-ref">[<a href="#s-46">46</a>]</span></td>
+</tr>
+<tr>
+<td>Raspberry Pi Global Shutter Camera</td>
+<td>IMX296, 1.6 MP</td>
+<td>1456×1088 at 60 fps</td>
+<td>Depends on lens</td>
+<td>Global</td>
+<td>34 g</td>
+<td>US$63.75 (reseller)</td>
+<td><span class="m-ref">[<a href="#s-47">47</a>]</span></td>
+</tr>
+<tr>
+<td>OV9281 mono (for Pi)</td>
+<td>1 MP</td>
+<td>1280×800</td>
+<td>110° diag.</td>
+<td>Global</td>
+<td>n/r</td>
+<td>US$25.99</td>
+<td><span class="m-ref">[<a href="#s-48">48</a>]</span></td>
+</tr>
+<tr>
+<td>Raspberry Pi AI Camera</td>
+<td>IMX500, network on the sensor</td>
+<td>2028×1520 at 30 fps</td>
+<td>78°</td>
+<td>n/r</td>
+<td>n/r</td>
+<td>US$70</td>
+<td><span class="m-ref">[<a href="#s-49">49</a>]</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="event-cameras">Event cameras</h3>
+<div class="m-tab" role="region" tabindex="0" aria-label="Table 6 (scrolls sideways)"><table style="min-width: 480px">
+<thead>
+<tr>
+<th>Product</th>
+<th>Image</th>
+<th>Price</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prophesee EVK4 HD (IMX636)</td>
+<td>1280×720</td>
+<td>€5,000 list (dated academic offer)</td>
+<td><span class="m-ref">[<a href="#s-50">50</a>]</span></td>
+</tr>
+<tr>
+<td>Prophesee EVK3 GenX320</td>
+<td>320×320</td>
+<td>€3,200 list</td>
+<td><span class="m-ref">[<a href="#s-50">50</a>]</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="computers">Computers</h3>
+<div class="m-tab" role="region" tabindex="0" aria-label="Table 7 (scrolls sideways)"><table style="min-width: 600px">
+<thead>
+<tr>
+<th>Product</th>
+<th>Compute</th>
+<th>Power</th>
+<th>Price</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raspberry Pi 5, 8 GB</td>
+<td>4 Cortex-A76 cores</td>
+<td>≈ 5 to 12 W</td>
+<td>≈ US$180 to 200 (resellers)</td>
+<td><span class="m-ref">[<a href="#s-51">51</a>]</span></td>
+</tr>
+<tr>
+<td>Jetson Orin Nano Super, kit</td>
+<td>67 TOPS</td>
+<td>7 to 25 W</td>
+<td>US$399, sold out</td>
+<td><span class="m-ref">[<a href="#s-52">52</a>]</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The Raspberry Pi 5 rose with memory prices in 2026, and NVIDIA raised its Jetson prices on July 22, 2026 (the Orin Nano Super kit went from $249 to US$399). <span class="m-ref">[<a href="#s-51">51</a>, <a href="#s-52">52</a>]</span></p>
+<h2 id="6-what-humanoid-makers-choose">6. What humanoid makers choose</h2>
+<p>“Maker”: published by the maker. “Reported”: read at an integrator, a reseller or in the press.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Table 8 (scrolls sideways)"><table style="min-width: 750px">
+<thead>
+<tr>
+<th>Robot</th>
+<th>Vision</th>
+<th>Compute</th>
+<th>Status of the information</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tesla Optimus</td>
+<td>Cameras only, networks inherited from Autopilot; count and placement never published</td>
+<td>FSD-derived computer</td>
+<td>Reported</td>
+<td><span class="m-ref">[<a href="#s-1">1</a>]</span></td>
+</tr>
+<tr>
+<td>Figure 03</td>
+<td>Head cameras (count not published) and one camera in each palm; 2× the frame rate, 1/4 of the latency, 60% wider field than Figure 02</td>
+<td>n/r</td>
+<td>Maker</td>
+<td><span class="m-ref">[<a href="#s-2">2</a>]</span></td>
+</tr>
+<tr>
+<td>Unitree G1</td>
+<td>Depth camera and 3D LiDAR; an integrator names the Livox Mid-360 and RealSense D435i</td>
+<td>Optional Jetson Orin NX</td>
+<td>Maker (types), reported (models)</td>
+<td><span class="m-ref">[<a href="#s-3">3</a>, <a href="#s-4">4</a>]</span></td>
+</tr>
+<tr>
+<td>Unitree H1 / H1-2</td>
+<td>3D LiDAR and depth camera, 360°</td>
+<td>i5 / i7, optional Orin NX</td>
+<td>Maker</td>
+<td><span class="m-ref">[<a href="#s-5">5</a>]</span></td>
+</tr>
+<tr>
+<td>Unitree R1</td>
+<td>Binocular camera (mono on the AIR version)</td>
+<td>Optional Orin</td>
+<td>Maker</td>
+<td><span class="m-ref">[<a href="#s-6">6</a>]</span></td>
+</tr>
+<tr>
+<td>Boston Dynamics Atlas (electric)</td>
+<td>Ring of cameras in the head, 360° view; depth not specified</td>
+<td>n/r</td>
+<td>Maker</td>
+<td><span class="m-ref">[<a href="#s-7">7</a>, <a href="#s-8">8</a>]</span></td>
+</tr>
+<tr>
+<td>Agility Digit</td>
+<td>Long-range LiDAR and stereo cameras; a RealSense D455 in the neck</td>
+<td>n/r</td>
+<td>Maker and supplier</td>
+<td><span class="m-ref">[<a href="#s-9">9</a>, <a href="#s-10">10</a>]</span></td>
+</tr>
+<tr>
+<td>1X NEO</td>
+<td>Two 8.85 MP stereo fisheye cameras at 90 Hz</td>
+<td>NVIDIA Jetson Thor</td>
+<td>Maker</td>
+<td><span class="m-ref">[<a href="#s-11">11</a>]</span></td>
+</tr>
+<tr>
+<td>Booster K1</td>
+<td>Stereo depth camera (model not named)</td>
+<td>48 to 200 TOPS</td>
+<td>Reseller sheet</td>
+<td><span class="m-ref">[<a href="#s-12">12</a>]</span></td>
+</tr>
+<tr>
+<td>UBTech Walker S2</td>
+<td>Colour stereo only, depth computed by a network</td>
+<td>n/r</td>
+<td>Maker</td>
+<td><span class="m-ref">[<a href="#s-13">13</a>]</span></td>
+</tr>
+<tr>
+<td>Fourier GR-1</td>
+<td>6 colour cameras in the head, 360°</td>
+<td>n/r</td>
+<td>Reported</td>
+<td><span class="m-ref">[<a href="#s-14">14</a>]</span></td>
+</tr>
+<tr>
+<td>Fourier GR-3</td>
+<td>One monocular camera in the head</td>
+<td>Ryzen 7 in the torso</td>
+<td>Maker</td>
+<td><span class="m-ref">[<a href="#s-15">15</a>]</span></td>
+</tr>
+<tr>
+<td>AgiBot X2 Ultra</td>
+<td>RoboSense E1R LiDAR, Orbbec Gemini 335 camera, 156° front colour stereo, rear camera</td>
+<td>n/r</td>
+<td>Maker (developer docs)</td>
+<td><span class="m-ref">[<a href="#s-16">16</a>]</span></td>
+</tr>
+<tr>
+<td>ROBOTIS OP3 (51 cm)</td>
+<td>Logitech C920 webcam, 1920×1080</td>
+<td>Intel NUC i3</td>
+<td>Maker</td>
+<td><span class="m-ref">[<a href="#s-17">17</a>]</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>What stands out: research and navigation platforms (Unitree, Digit, AgiBot) add active depth and LiDAR. Makers selling an “all-learned” humanoid (Tesla, Figure, 1X, UBTech, Fourier) mostly stay with cameras. The small humanoid closest to ours, the OP3, makes do with a webcam. Apptronik does not publish Apollo’s sensors.</p>
+<h2 id="7-vision-language-action-models">7. Vision-language-action models</h2>
+<div class="m-tab" role="region" tabindex="0" aria-label="Table 9 (scrolls sideways)"><table style="min-width: 480px">
+<thead>
+<tr>
+<th>Model</th>
+<th>What it sees</th>
+<th>Rate</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figure Helix</td>
+<td>Monocular robot images</td>
+<td>7 to 9 Hz (reasoning), 200 Hz (action)</td>
+<td><span class="m-ref">[<a href="#s-18">18</a>]</span></td>
+</tr>
+<tr>
+<td>Physical Intelligence π0</td>
+<td>2 or 3 images per robot</td>
+<td>Actions up to 50 Hz</td>
+<td><span class="m-ref">[<a href="#s-19">19</a>]</span></td>
+</tr>
+<tr>
+<td>NVIDIA GR00T N1</td>
+<td>224 × 224 pixels, 1 to 3 views (head, wrists)</td>
+<td>10 Hz and 120 Hz</td>
+<td><span class="m-ref">[<a href="#s-20">20</a>]</span></td>
+</tr>
+<tr>
+<td>Google Gemini Robotics</td>
+<td>A set of images plus text</td>
+<td>≈ 250 ms end to end, 50 Hz effective</td>
+<td><span class="m-ref">[<a href="#s-21">21</a>]</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>These models read small colour images. A camera’s resolution matters less than its placement (head, wrist, palm), its sharpness in motion and its latency.</p>
+<h2 id="8-simulating-the-camera-in-mujoco">8. Simulating the camera in MuJoCo</h2>
+<p><strong>Declaring the camera.</strong> In the MJCF file, put a <code>&lt;camera&gt;</code> element inside the head body so it moves with it. <code>fovy</code> is the vertical field of view in degrees, <code>resolution</code> the image size. This script ran with mujoco 3.8.0 (Python 3.14, on Windows 11) on December 12, 2026 and renders a colour image, a depth map in metres and a segmentation:</p>
+<pre class="m-code" aria-label="Script vision_camera_mujoco.py"><code>import mujoco
+
+XML = &quot;&quot;&quot;&lt;mujoco&gt;&lt;visual&gt;&lt;global offwidth=&quot;640&quot; offheight=&quot;480&quot;/&gt;&lt;/visual&gt;
+&lt;worldbody&gt;&lt;light pos=&quot;0 0 3&quot;/&gt;
+ &lt;geom type=&quot;plane&quot; size=&quot;2 2 .1&quot;/&gt;&lt;geom type=&quot;box&quot; pos=&quot;.6 0 .1&quot; size=&quot;.1 .1 .1&quot;/&gt;
+ &lt;body name=&quot;head&quot; pos=&quot;0 0 .35&quot;&gt;&lt;freejoint/&gt;&lt;geom type=&quot;sphere&quot; size=&quot;.04&quot; mass=&quot;.1&quot;/&gt;
+  &lt;camera name=&quot;head_cam&quot; pos=&quot;.04 0 0&quot; xyaxes=&quot;0 -1 0 0 0 1&quot; fovy=&quot;58&quot; resolution=&quot;640 480&quot;/&gt;
+ &lt;/body&gt;&lt;/worldbody&gt;&lt;/mujoco&gt;&quot;&quot;&quot;
+m = mujoco.MjModel.from_xml_string(XML); d = mujoco.MjData(m); mujoco.mj_forward(m, d)
+r = mujoco.Renderer(m, height=480, width=640)
+r.update_scene(d, camera=&quot;head_cam&quot;); rgb = r.render()
+r.enable_depth_rendering(); r.update_scene(d, camera=&quot;head_cam&quot;); depth = r.render()
+r.disable_depth_rendering()
+r.enable_segmentation_rendering(); r.update_scene(d, camera=&quot;head_cam&quot;); seg = r.render()
+r.disable_segmentation_rendering(); r.close()
+
+print(&quot;mujoco&quot;, mujoco.__version__)
+print(&quot;rgb&quot;, rgb.shape, rgb.dtype)
+print(&quot;depth&quot;, depth.shape, depth.dtype, &quot;min&quot;, round(float(depth.min()), 2), &quot;max&quot;, round(float(depth.max()), 1))
+print(&quot;seg&quot;, seg.shape, seg.dtype, &quot;ids&quot;, sorted(set(seg[..., 0].ravel().tolist())), &quot;types&quot;, sorted(set(seg[..., 1].ravel().tolist())))</code></pre>
+<p>What it printed:</p>
+<pre class="m-code m-sortie"><code>mujoco 3.8.0
+rgb (480, 640, 3) uint8
+depth (480, 640) float32 min 0.46 max 48.7
+seg (480, 640, 2) int32 ids [-1, 0, 1] types [-1, 5]</code></pre>
+<p>The colour image is 480 × 640 pixels of 3 bytes. Depth gives one distance in metres per pixel: 0.46 m on the face of the cube, the closest, and 48.7 m where the ray hits nothing (the far clipping distance: treat it as a hole). Segmentation gives two integers per pixel: the number of the object hit (−1 for the background, 0 for the floor, 1 for the cube) and its type (5 for a geom).</p>
+<p>Without a screen, on Linux, set <code>MUJOCO_GL=egl</code> (GPU) or <code>osmesa</code> (CPU). The classic renderer is a pinhole: no built-in rolling shutter or fisheye, as far as we know.</p>
+<p><strong>Thousands of cameras at once.</strong> MuJoCo Warp has a batched ray-cast renderer, “high throughput, low fidelity”, colour and depth, whose cost grows with the total pixel count. <span class="m-ref">[<a href="#s-53">53</a>]</span> MJX uses the same renderer. MuJoCo Playground trained a cube pick from 64 × 64 images in 10 minutes on a single RTX 4090, then succeeded 12 times out of 12 on the real robot with a RealSense D435. <span class="m-ref">[<a href="#s-54">54</a>]</span></p>
+<p><strong>What is realistic on our card (RTX 3060 Ti, 8 GB), estimate:</strong> a 64 × 48 float depth image is about 12 KB; 4,096 robots make about 50 MB per frame. Rendering is not the bottleneck. Physics memory for a humanoid times the number of worlds, and training the convolutional network, are.</p>
+<p><strong>Noise to add.</strong> Simulated depth is too perfect. What we plan to add:</p>
+<ul>
+<li>Gaussian noise with standard deviation <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>d</mi></msub><mspace width="0.167em" /><msup><mi>Z</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>f</mi><mspace width="0.167em" /><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>d</mi></msub><mo>&#x02248;</mo><mn>0.05</mn></mrow></math> to 0.1 pixel;</li>
+<li>disparity rounded to 1/8 pixel <span class="m-ref">[<a href="#s-25">25</a>]</span>;</li>
+<li>random holes, more holes at object edges, and clipping between the minimum distance and the range;</li>
+<li>glass, mirrors and black surfaces marked as holes or see-through, using segmentation;</li>
+<li>60 to 260 ms of depth latency, randomised camera pose and field of view. <span class="m-ref">[<a href="#s-55">55</a>–<a href="#s-57">57</a>]</span></li>
+</ul>
+<p><strong>The published recipe.</strong> Robot Parkour Learning, Extreme Parkour and Humanoid Parkour Learning follow the same path: a teacher that knows the terrain (height map) learns first by reinforcement, then a student learns to imitate it from a depth image reduced to about 48 × 64, refreshed at 10 Hz while control runs at 50 Hz. <span class="m-ref">[<a href="#s-55">55</a>–<a href="#s-57">57</a>]</span> The first two were trained on a single RTX 3090, in 18 to 20 hours.</p>
+<p><strong>What we keep for going to the real world:</strong></p>
+<ol>
+<li>Train blind or on a height map first, then distil to depth. Never start reinforcement from pixels.</li>
+<li>Small depth images.</li>
+<li>Model the latency, and make it constant on the robot.</li>
+<li>Randomise camera pose and field of view: a printed mount flexes.</li>
+<li>Apply the same filtering in simulation and on the robot.</li>
+<li>Glass is a hole, not a wall.</li>
+<li>Global shutter on a walking robot.</li>
+</ol>
+<h2 id="9-our-choice-robot-by-robot">9. Our choice, robot by robot</h2>
+<p>A plan, not a test: nothing is bought, nothing is built.</p>
+<div class="m-tab" role="region" tabindex="0" aria-label="Table 10 (scrolls sideways)"><table style="min-width: 600px">
+<thead>
+<tr>
+<th>Robot</th>
+<th>Phase 1 (simulation, now)</th>
+<th>Phase 2 (first hardware)</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N0.1 (37.5 cm)</td>
+<td>Simulated head camera, 64 × 48, noisy depth; height-map teacher, depth student</td>
+<td>ESP32-CAM (8 g, US$7.99), image sent over Wi-Fi to a computer that runs the network</td>
+<td>The only sensor that fits its mass and its 4.8 V pack; compute stays off the robot. Wi-Fi latency to be measured</td>
+</tr>
+<tr>
+<td>G80 (80 cm)</td>
+<td>Same recipe, plus one camera per wrist for picking</td>
+<td>Raspberry Pi 5 and an OV9281 global-shutter camera (US$25.99); then an OAK-D Lite (US$269) if depth is lacking</td>
+<td>Global shutter for walking; the OAK computes depth itself, so no NVIDIA card in the robot</td>
+</tr>
+<tr>
+<td>Wheeled base</td>
+<td>Simulated navigation with depth</td>
+<td>OAK-D Lite on the planned Raspberry Pi 5</td>
+<td>Navigate a room without a LiDAR</td>
+</tr>
+</tbody>
+</table></div>
+<p>What we set aside for now: ZED cameras (an NVIDIA card on board), LiDAR (265 g and 6.5 W for the Mid-360, too much at our sizes), event cameras (€3,200 and up), Jetson (US$399 and sold out).</p>
+<h2 id="10-what-is-not-established">10. What is not established</h2>
+<ul>
+<li>The number and placement of cameras on Optimus, Figure 02 and 03, and Atlas; whether Atlas has a depth sensor.</li>
+<li>Apptronik Apollo’s sensors; the camera models on the Booster T1 and K1.</li>
+<li>The exact Unitree sensor models, which unitree.com does not name (we cite an integrator).</li>
+<li>The Livox Mid-360 price, read in the press; the gap between RealSense’s two price lists.</li>
+<li>The mass of the cameras marked “n/r”, and the total mass of N0.1 and the G80.</li>
+<li>ESP32-CAM latency over Wi-Fi on our network: not measured.</li>
+<li>Real MuJoCo Warp rendering throughput on an RTX 3060 Ti: not measured.</li>
+</ul>
+<h2 id="the-files">The files on this page</h2>
+<p>Each file offered for download here, its license and its SHA-256 fingerprint (to check that the file you received is ours). The code under the <a href="https://opensource.org/license/mit" rel="license">MIT</a> license; the data, the registers and the films under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC BY 4.0</a>: share and adapt, for any use, crediting Navitek Robolabs.</p>
+<ul>
+<li><a href="/vision/vision_camera_mujoco.py">vision_camera_mujoco.py</a> · 1 KB · license <a href="https://opensource.org/license/mit" rel="license">MIT</a><br><span class="empreinte">SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all">62a0151838f049a9f4e5d697aa0851c38d8d6b1bb82c9040d3e9178dc163f911</code></span></li>
+<li><a href="/vision/vision_calculs.py">vision_calculs.py</a> · 2 KB · license <a href="https://opensource.org/license/mit" rel="license">MIT</a><br><span class="empreinte">SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all">9a1b1b6cf9375c0f602382a0bac1c806faa677d90c17b3cefa5acf6872614c64</code></span></li>
+<li><a href="/vision/vision-calculs.json">vision-calculs.json</a> · 1 KB · license <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC BY 4.0</a><br><span class="empreinte">SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all">be6cbe74b2452393f969386e4b1bffb347a42847f01094dfd522434fe2405f3d</code></span></li>
+<li><a href="/vision/VISION-sources.json">VISION-sources.json</a> · 15 KB · license <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC BY 4.0</a><br><span class="empreinte">SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all">161b89db00c67dc49c1df92121b7e90f61eef3379ff30a47fcfbe353b4dd89e7</code></span></li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>Read on December 12, 2026, unless noted.</p>
+<ol class="m-sources">
+<li id="s-1" value="1"><b>Tesla Optimus, cameras only</b> (press). <a href="https://www.engineering.com/tesla-ai-day-2022-tesla-is-not-a-car-company/" rel="noopener">engineering.com/tesla-ai-day-2022-tesla-is-not-a-car-company</a>; <a href="https://www.notateslaapp.com/news/1000/everything-we-know-about-optimus-the-tesla-robot" rel="noopener">notateslaapp.com/news/1000/everything-we-know-about-optimus-t…</a>; <a href="https://www.eweek.com/news/tesla-optimus-robot-training/" rel="noopener">eweek.com/news/tesla-optimus-robot-training</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-2" value="2"><b>Figure 03</b> (maker). <a href="https://www.figure.ai/news/introducing-figure-03" rel="noopener">figure.ai/news/introducing-figure-03</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-3" value="3"><b>Unitree G1</b> (maker). <a href="https://www.unitree.com/g1" rel="noopener">unitree.com/g1</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-4" value="4"><b>Unitree G1, sensor models</b> (integrator Weston Robot). <a href="https://westonrobot.github.io/docs-legacy/robot_user_guide/unitree/g1.html" rel="noopener">westonrobot.github.io/docs-legacy/robot_user_guide/unitree/g1…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-5" value="5"><b>Unitree H1</b> (maker). <a href="https://www.unitree.com/h1" rel="noopener">unitree.com/h1</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-6" value="6"><b>Unitree R1</b> (maker). <a href="https://www.unitree.com/R1" rel="noopener">unitree.com/R1</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-7" value="7"><b>Boston Dynamics Atlas</b> (maker). <a href="https://bostondynamics.com/products/atlas/" rel="noopener">bostondynamics.com/products/atlas</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-8" value="8"><b>Boston Dynamics, “Making Atlas see the world”</b> (maker). <a href="https://bostondynamics.com/blog/making-atlas-see-the-world/" rel="noopener">bostondynamics.com/blog/making-atlas-see-the-world</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-9" value="9"><b>Agility Robotics, Digit outdoors</b> (maker, 2021). <a href="https://www.agilityrobotics.com/content/just-another-outdoor-adventure-for-digit-thanks-to-full-stack-autonomy" rel="noopener">agilityrobotics.com/content/just-another-outdoor-adventure-fo…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-10" value="10"><b>RealSense, Digit and the D455</b> (supplier). <a href="https://www.realsenseai.com/?p=25482" rel="noopener">realsenseai.com?p=25482</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-11" value="11"><b>1X NEO</b> (maker). <a href="https://www.1x.tech/neo" rel="noopener">1x.tech/neo</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-12" value="12"><b>Booster K1, spec sheet</b> (reseller). <a href="https://a.storyblok.com/f/298593/x/b1cf8e0cc4/booster-k1_englisch.pdf" rel="noopener">a.storyblok.com/f/298593/x/b1cf8e0cc4/booster-k1_englisch.pdf</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-13" value="13"><b>UBTech Walker S2</b> (maker). <a href="https://www.ubtrobot.com/en/humanoid/products/WalkerS2" rel="noopener">ubtrobot.com/en/humanoid/products/WalkerS2</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-14" value="14"><b>Fourier GR-1, cameras only</b> (press). <a href="https://heise.de/en/news/Humanoid-GR-1-robot-only-perceives-environment-via-cameras-9777426.html" rel="noopener">heise.de/en/news/Humanoid-GR-1-robot-only-perceives-environme…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-15" value="15"><b>Fourier GR-3</b> (maker, documentation). <a href="https://support.fftai.com/en/docs/GR-X-Humanoid-Robot/GR3/GR-3_Introduction/" rel="noopener">support.fftai.com/en/docs/GR-X-Humanoid-Robot/GR3/GR-3_Introd…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-16" value="16"><b>AgiBot X2, sensors and fields of view</b> (maker, developer documentation). <a href="https://x2-aimdk.agibot.com/en/latest/about_agibot_X2/sensor_fov.html" rel="noopener">x2-aimdk.agibot.com/en/latest/about_agibot_X2/sensor_fov.html</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-17" value="17"><b>ROBOTIS OP3</b> (maker). <a href="https://emanual.robotis.com/docs/en/platform/op3/introduction/" rel="noopener">emanual.robotis.com/docs/en/platform/op3/introduction</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-18" value="18"><b>Figure Helix</b> (maker). <a href="https://www.figure.ai/news/helix" rel="noopener">figure.ai/news/helix</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-19" value="19"><b>π0, Physical Intelligence</b> (scientific paper). <a href="https://arxiv.org/html/2410.24164v3" rel="noopener">arxiv.org/html/2410.24164v3</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-20" value="20"><b>GR00T N1, NVIDIA</b> (scientific paper). <a href="https://arxiv.org/html/2503.14734v2" rel="noopener">arxiv.org/html/2503.14734v2</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-21" value="21"><b>Gemini Robotics, Google DeepMind</b> (scientific paper). <a href="https://arxiv.org/html/2503.20020v1" rel="noopener">arxiv.org/html/2503.20020v1</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-22" value="22"><b>Camera model and focal length, Intel D4xx guide</b> (maker). <a href="https://forums.intel.com/cipcp26785/attachments/cipcp26785/feeditem_no_topic/6364/1/BKMs_Tuning_RealSense_D4xx_Cam.pdf" rel="noopener">forums.intel.com/cipcp26785/attachments/cipcp26785/feeditem_n…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-23" value="23"><b>Rolling shutter</b> (encyclopedia). <a href="https://en.wikipedia.org/wiki/Rolling_shutter" rel="noopener">en.wikipedia.org/wiki/Rolling_shutter</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-24" value="24"><b>RealSense D4xx tuning guide</b> (maker, same document as <span class="m-ref">[<a href="#s-22">22</a>]</span>). <a href="https://forums.intel.com/cipcp26785/attachments/cipcp26785/feeditem_no_topic/6364/1/BKMs_Tuning_RealSense_D4xx_Cam.pdf" rel="noopener">forums.intel.com/cipcp26785/attachments/cipcp26785/feeditem_n…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-25" value="25"><b>Stereo depth error in Z²</b> (scientific paper). <a href="https://ar5iv.arxiv.org/html/1505.01936" rel="noopener">ar5iv.arxiv.org/html/1505.01936</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-26" value="26"><b>Kinect v1 and v2 compared</b> (scientific paper). <a href="https://arxiv.org/pdf/1505.05459" rel="noopener">arxiv.org/pdf/1505.05459</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-27" value="27"><b>Time-of-flight system design</b> (Analog Devices, component maker). <a href="https://www.analog.com/en/resources/analog-dialogue/articles/time-of-flight-system-design-part-1-system-overview.html" rel="noopener">analog.com/en/resources/analog-dialogue/articles/time-of-flig…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-28" value="28"><b>Time-of-flight camera</b> (encyclopedia). <a href="https://en.wikipedia.org/wiki/TOF-camera" rel="noopener">en.wikipedia.org/wiki/TOF-camera</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-29" value="29"><b>Livox non-repetitive scanning</b> (maker). <a href="https://livox-wiki-en.readthedocs.io/en/latest/introduction/livox_scanning_pattern.html" rel="noopener">livox-wiki-en.readthedocs.io/en/latest/introduction/livox_sca…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-30" value="30"><b>Laser safety, EN 60825</b> (encyclopedia; technical article). <a href="https://en.wikipedia.org/wiki/EN_60825" rel="noopener">en.wikipedia.org/wiki/EN_60825</a>; <a href="https://control.com/technical-articles/safety-considerations-for-lidar-sensors/" rel="noopener">control.com/technical-articles/safety-considerations-for-lida…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-31" value="31"><b>Event cameras, a survey</b> (scientific paper). <a href="https://arxiv.org/pdf/1904.08405" rel="noopener">arxiv.org/pdf/1904.08405</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-32" value="32"><b>Event camera</b> (encyclopedia). <a href="https://en.wikipedia.org/wiki/Event_camera" rel="noopener">en.wikipedia.org/wiki/Event_camera</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-33" value="33"><b>VINS-Mono</b> (scientific paper). <a href="https://ar5iv.labs.arxiv.org/html/1708.03852" rel="noopener">ar5iv.labs.arxiv.org/html/1708.03852</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-34" value="34"><b>ClearGrasp, transparent objects</b> (Google Research; scientific paper). <a href="https://research.google/blog/learning-to-see-transparent-objects/" rel="noopener">research.google/blog/learning-to-see-transparent-objects</a>; <a href="https://arxiv.org/abs/1910.02550" rel="noopener">arxiv.org/abs/1910.02550</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-35" value="35"><b>LiDAR and transparent obstacles</b> (scientific paper). <a href="https://arxiv.org/pdf/2408.05608" rel="noopener">arxiv.org/pdf/2408.05608</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-36" value="36"><b>RealSense 400 series and D405</b> (maker). <a href="https://www.realsenseai.com/product-family/430-series/" rel="noopener">realsenseai.com/product-family/430-series</a>; <a href="https://www.realsenseai.com/products/d405-series/" rel="noopener">realsenseai.com/products/d405-series</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-37" value="37"><b>RealSense 450 series</b> (maker). <a href="https://www.realsenseai.com/product-family/450-series/" rel="noopener">realsenseai.com/product-family/450-series</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-38" value="38"><b>Luxonis OAK-D Lite</b> (maker). <a href="https://shop.luxonis.com/products/oak-d-lite-1" rel="noopener">shop.luxonis.com/products/oak-d-lite-1</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-39" value="39"><b>Luxonis OAK-D Pro</b> (maker). <a href="https://shop.luxonis.com/products/oak-d-pro" rel="noopener">shop.luxonis.com/products/oak-d-pro</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-40" value="40"><b>Stereolabs, the store</b> (maker). <a href="https://www.stereolabs.com/en-us/store" rel="noopener">stereolabs.com/en-us/store</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-41" value="41"><b>Orbbec, Gemini 335L and Femto Bolt</b> (maker). <a href="https://store.orbbec.com/products/gemini-335l" rel="noopener">store.orbbec.com/products/gemini-335l</a>; <a href="https://store.orbbec.com/products/femto-bolt" rel="noopener">store.orbbec.com/products/femto-bolt</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-42" value="42"><b>Orbbec Gemini 2</b> (reseller B&amp;H). <a href="https://www.bhphotovideo.com/c/product/1826618-REG/orbbec_100100366_gemini_2_depth_camera.html" rel="noopener">bhphotovideo.com/c/product/1826618-REG/orbbec_100100366_gemin…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-43" value="43"><b>Livox Mid-360, the price</b> (press, article of September 21, 2026). <a href="https://dronexl.co/2026/09/21/livox-mid-360l-lidar-half-point-rate-robots/" rel="noopener">dronexl.co/2026/09/21/livox-mid-360l-lidar-half-point-rate-ro…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-44" value="44"><b>Unitree 4D LiDAR L2</b> (maker). <a href="https://shop.unitree.com/products/unitree-4d-lidar-l2" rel="noopener">shop.unitree.com/products/unitree-4d-lidar-l2</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-45" value="45"><b>ESP32-CAM</b> (reseller Waveshare, product marked discontinued). <a href="https://www.waveshare.com/ESP32-CAM.htm" rel="noopener">waveshare.com/ESP32-CAM.htm</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-46" value="46"><b>Raspberry Pi Camera Module 3</b> (maker). <a href="https://www.raspberrypi.com/products/camera-module-3/" rel="noopener">raspberrypi.com/products/camera-module-3</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-47" value="47"><b>Raspberry Pi Global Shutter Camera</b> (maker; price at the reseller SparkFun). <a href="https://www.raspberrypi.com/products/raspberry-pi-global-shutter-camera/" rel="noopener">raspberrypi.com/products/raspberry-pi-global-shutter-camera</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-48" value="48"><b>OV9281 110°</b> (reseller Waveshare). <a href="https://www.waveshare.com/ov9281-110-camera.htm" rel="noopener">waveshare.com/ov9281-110-camera.htm</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-49" value="49"><b>Raspberry Pi AI Camera</b> (maker). <a href="https://www.raspberrypi.com/products/ai-camera/" rel="noopener">raspberrypi.com/products/ai-camera</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-50" value="50"><b>Prophesee, kit prices</b> (maker, offer dated 2025). <a href="https://www.prophesee.ai/?p=95740" rel="noopener">prophesee.ai?p=95740</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-51" value="51"><b>Raspberry Pi 5, 8 GB; the price rises</b> (resellers SparkFun and Adafruit; rises: maker). <a href="https://www.sparkfun.com/raspberry-pi-5-8gb.html" rel="noopener">sparkfun.com/raspberry-pi-5-8gb.html</a>; <a href="https://www.adafruit.com/product/5813" rel="noopener">adafruit.com/product/5813</a>; <a href="https://www.raspberrypi.com/news/more-memory-driven-price-rises/" rel="noopener">raspberrypi.com/news/more-memory-driven-price-rises</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-52" value="52"><b>Jetson Orin Nano Super; the July 22, 2026 rise</b> (maker; rise: press). <a href="https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/jetson-orin-nano-super-developer-kit" rel="noopener">marketplace.nvidia.com/en-us/enterprise/robotics-edge/jetson-…</a>; <a href="https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/" rel="noopener">cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jet…</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-53" value="53"><b>MuJoCo Warp, batched rendering</b> (documentation). <a href="https://mujoco.readthedocs.io/en/stable/mjwarp" rel="noopener">mujoco.readthedocs.io/en/stable/mjwarp</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-54" value="54"><b>MuJoCo Playground</b> (scientific paper). <a href="https://arxiv.org/html/2502.08844v1" rel="noopener">arxiv.org/html/2502.08844v1</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-55" value="55"><b>Robot Parkour Learning</b> (scientific paper). <a href="https://ar5iv.labs.arxiv.org/html/2309.05665" rel="noopener">ar5iv.labs.arxiv.org/html/2309.05665</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-56" value="56"><b>Extreme Parkour</b> (scientific paper). <a href="https://ar5iv.labs.arxiv.org/html/2309.14341" rel="noopener">ar5iv.labs.arxiv.org/html/2309.14341</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+<li id="s-57" value="57"><b>Humanoid Parkour Learning</b> (scientific paper). <a href="https://arxiv.org/html/2406.10759v1" rel="noopener">arxiv.org/html/2406.10759v1</a>. <span class="m-lu">Read on December 12, 2026.</span></li>
+</ol>

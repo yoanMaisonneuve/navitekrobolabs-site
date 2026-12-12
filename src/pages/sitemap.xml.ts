@@ -12,7 +12,7 @@ import path from 'node:path';
 import etat from '../data/etat-site.json';
 import { existe, versAnglais } from '../lib/langue';
 
-const PAGES = ['/', '/en/', '/these/', '/questions/', '/robots/', '/bras/', '/mains/', '/moteurs/', '/batteries/', '/carte/', '/exercices/', '/recherche/', '/recherche/choix-des-moteurs/', '/recherche/le-palier/',
+const PAGES = ['/', '/en/', '/these/', '/questions/', '/robots/', '/bras/', '/mains/', '/moteurs/', '/batteries/', '/vision/', '/carte/', '/exercices/', '/recherche/', '/recherche/choix-des-moteurs/', '/recherche/le-palier/',
 	'/recherche/plusieurs-cartes/', '/recherche/reseau/', '/films/', '/build/', '/achat/', '/code/', '/journal/', '/pourquoi/',
 	...['/participer/', '/projet/', '/benchmarks/'].filter((p) => existe(p))];
 const EN = PAGES.filter((p) => p !== '/' && p !== '/en/')
