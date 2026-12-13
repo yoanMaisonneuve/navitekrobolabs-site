@@ -1,6 +1,6 @@
 {
- "version": 1,
- "updated": "2026-12-12",
+ "version": 2,
+ "updated": "2026-12-13",
  "lanes": [
   {
    "id": "auto",
@@ -254,8 +254,8 @@
     "en": "R.U.R.: the word 'robot' is born"
    },
    "why": {
-    "fr": "La pièce de Karel Čapek tire « robot » du tchèque robota, la corvée.",
-    "en": "Karel Čapek's play takes 'robot' from the Czech robota, forced labour."
+    "fr": "La pièce de Karel Čapek, publiée en 1920 et créée à Prague en 1921, tire « robot » du tchèque robota, la corvée.",
+    "en": "Karel Čapek's play, published in 1920 and first staged in Prague in 1921, takes 'robot' from the Czech robota, forced labour."
    },
    "source": "https://thereader.mitpress.mit.edu/origin-word-robot-rur",
    "confidence": "v",
@@ -396,6 +396,28 @@
    "era": "obeir"
   },
   {
+   "id": "harmonic-1957",
+   "sort": 1955.21,
+   "date": {
+    "fr": "mars 1955",
+    "en": "March 1955"
+   },
+   "lane": "act",
+   "title": {
+    "fr": "L'engrenage harmonique",
+    "en": "The harmonic drive"
+   },
+   "why": {
+    "fr": "C. W. Musser dépose le brevet du réducteur compact et sans jeu (délivré en 1959), devenu l'articulation type des bras robotiques.",
+    "en": "C. W. Musser files the patent for the compact, backlash-free reducer (granted 1959) that became the standard robot-arm joint."
+   },
+   "source": "https://patents.google.com/patent/US2906143A/en",
+   "confidence": "v",
+   "links": [],
+   "pivot": false,
+   "era": "obeir"
+  },
+  {
    "id": "dartmouth-1956",
    "sort": 1956.5,
    "date": {
@@ -416,28 +438,6 @@
    "links": [
     "turing-1950"
    ],
-   "pivot": false,
-   "era": "obeir"
-  },
-  {
-   "id": "harmonic-1957",
-   "sort": 1957,
-   "date": {
-    "fr": "1957",
-    "en": "1957"
-   },
-   "lane": "act",
-   "title": {
-    "fr": "L'engrenage harmonique",
-    "en": "The harmonic drive"
-   },
-   "why": {
-    "fr": "Un réducteur compact et sans jeu, devenu l'articulation type des bras robotiques.",
-    "en": "A compact, backlash-free reducer that became the standard robot-arm joint."
-   },
-   "source": "https://en.wikipedia.org/wiki/Harmonic_drive",
-   "confidence": "p",
-   "links": [],
    "pivot": false,
    "era": "obeir"
   },
@@ -533,10 +533,10 @@
   },
   {
    "id": "bldc-1962",
-   "sort": 1962.5,
+   "sort": 1962.77,
    "date": {
-    "fr": "1962",
-    "en": "1962"
+    "fr": "octobre 1962",
+    "en": "October 1962"
    },
    "lane": "act",
    "title": {
@@ -544,11 +544,11 @@
     "en": "The brushless motor"
    },
    "why": {
-    "fr": "L'électronique remplace les balais : le moteur des drones et des robots à pattes.",
-    "en": "Electronics replace the brushes: the motor of drones and legged robots."
+    "fr": "T. G. Wilson et P. H. Trickey remplacent les balais par l'électronique : le moteur des drones et des robots à pattes.",
+    "en": "T. G. Wilson and P. H. Trickey replace the brushes with electronics: the motor of drones and legged robots."
    },
    "source": "https://en.wikipedia.org/wiki/Brushless_DC_electric_motor",
-   "confidence": "p",
+   "confidence": "v",
    "links": [],
    "pivot": false,
    "era": "obeir"
@@ -613,7 +613,7 @@
     "fr": "Premier robot mobile qui perçoit, planifie un trajet et déplace des objets.",
     "en": "The first mobile robot that perceives, plans a route and moves objects."
    },
-   "source": "https://sri.com/hoi/shakey-the-robot",
+   "source": "https://www.computerhistory.org/timeline/ai-robotics/",
    "confidence": "v",
    "links": [
     "laser-1960",
@@ -3229,11 +3229,11 @@
     "en": "Yarbo, a yard robot with a snow blower"
    },
    "why": {
-    "fr": "Un robot modulaire tond, souffle la neige et ramasse les feuilles ; 60 000 intentions d'achat au CES.",
-    "en": "A modular robot mows, blows snow and clears leaves; 60,000 purchase intents at CES."
+    "fr": "Un robot modulaire tond, souffle la neige et souffle les feuilles ; 60 000 intentions d'achat au CES.",
+    "en": "A modular robot mows, blows snow and blows leaves; 60,000 purchase intents at CES."
    },
    "source": "https://fr.yarbo.com/en/blogs/all/yarbo-receives-over-60000-intent-orders-at-ces-2023",
-   "confidence": "p",
+   "confidence": "v",
    "links": [],
    "pivot": false,
    "era": "cohabiter"
