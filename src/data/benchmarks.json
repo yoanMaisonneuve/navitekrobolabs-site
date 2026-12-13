@@ -31,6 +31,14 @@
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
+      "quoi": "Seuils des autres tâches de locomotion que nous refaisons",
+      "valeur": "700 pour crawl, hurdle, stair et slide ; 750 pour sit_simple et sit_hard",
+      "etiquette": "regle",
+      "source": "R-337 § 0",
+      "fiabilite": "L",
+      "url": "https://github.com/carlosferrazza/humanoid-bench"
+     },
+     {
       "quoi": "TD-MPC2, tâche walk : premier passage du seuil",
       "valeur": "1,56 et 1,66 M de pas (2 graines sur 3 ; la troisième, jamais en 2 M)",
       "etiquette": "simule",
@@ -265,34 +273,40 @@
      {
       "quoi": "h1-walk-v0 (sans mains) : le seuil de 700 atteint",
       "valeur": "en 8,5 à 13 minutes sur la RTX 3060 Ti, 3 graines sur 3, à 22 à 34 M de pas",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "h1hand-walk-v0 (avec les mains) : le seuil de 700 atteint",
       "valeur": "en environ 63 minutes, 2 graines sur 3, à 44 M de pas",
-      "simule": true
+      "simule": true,
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours."
      },
      {
       "quoi": "La physique",
       "valeur": "MuJoCo 4.0.1, pas leur 3.1.6",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "Ce que montre le film",
       "valeur": "pas une marche : des courses bondissantes, de biais ou de côté, sans pied au sol 34 à 57 % du temps, entre 1,2 et 2,5 m/s",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      }
     ],
     "planches": [
      {
       "url": "/benchmarks/h1-walk-328003-planche.png",
       "legende": "h1-walk-v0, graine 328003 : la plus proche d'une marche, et pourtant aucun pied au sol 34 % du temps, à 1,54 m/s ; elle avance en crabe, pieds et bassin à 25-33° du trajet. Douze images sur 20 s, sans hasard ; le retour du film, 854,5. Simulé.",
+      "reserve": "",
       "film": "/benchmarks/h1-walk-328003.mp4",
       "affiche": "/benchmarks/h1-walk-328003-affiche.jpg"
      },
      {
       "url": "/benchmarks/h1hand-walk-328013-planche.png",
       "legende": "h1hand-walk-v0, graine 328013 : le meilleur score (934) galope de côté, le bassin à environ 60° du trajet, 9 pas par seconde. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours.",
       "film": "/benchmarks/h1hand-walk-328013.mp4",
       "affiche": "/benchmarks/h1hand-walk-328013-affiche.jpg"
      }
@@ -311,13 +325,223 @@
     "slug": "E01-debout-sous-perturbations",
     "banc": "HumanoidBench h1-stand-v0, h1-run-v0, h1hand-stand-v0, h1hand-run-v0",
     "cahier": "R-336",
-    "etat": "en_cours",
+    "etat": "verdict",
     "statut": "",
     "exercice": "Se tenir debout et courir (HumanoidBench stand, seuil 800 ; run, seuil 700)",
-    "corps": "Le Unitree H1 de HumanoidBench",
-    "note": "Les mêmes réglages que pour walk ; les courses sont en cours, et chaque politique passera au même contrôle par le film avant tout chiffre.",
-    "chiffres": [],
-    "planches": [],
+    "corps": "Le Unitree H1 de HumanoidBench, leur modèle copié sans changement, sans et avec les mains",
+    "note": "Notre PPO, de zéro, aux réglages de walk, sur notre carte RTX 3060 Ti : 3 graines par tâche (5 pour h1-run, 2 pour h1hand-run), 50 M de pas pour stand, 100 M pour run. Simulé, MuJoCo 4.0.1 et non leur 3.1.6. Atteindre le seuil n'est pas le tenir. La récompense de stand ne lit que la vitesse du centre de masse ; celle de run paie toute vitesse dès 5 m/s sans demander de faire face au trajet ni de garder un appui : les sauts y sont payés comme une course. Nous ne savons pas si les agents publiés font de même.",
+    "chiffres": [
+     {
+      "quoi": "h1-stand-v0 (sans mains) : le seuil de 800 atteint",
+      "valeur": "3 graines sur 3, en 5 à 8 minutes (16 à 24 M de pas) ; mais 2 sur 3 le reperdent avant 50 M (644,1 et 117,8 en fin). Le film : debout, mais pas immobile : il piétine et pivote",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-run-v0 (sans mains) : le seuil de 700 atteint",
+      "valeur": "5 graines sur 5, en 7 à 14 minutes (20 à 38 M de pas) ; 817 à 833 en fin. Le film : il court vraiment, à 5,3-5,7 m/s, mais en grands bonds, 70 % du temps sans pied au sol, de biais, les pieds qui glissent",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1hand-run-v0 (avec les mains) : le seuil de 700 atteint",
+      "valeur": "2 graines sur 2 (deux seulement lancées), en 62 et 64 minutes, à 44 M de pas ; 907 à 909 en fin. Le film : des sauts plus qu'une course, de côté, à 7,1 m/s, 72 % du temps sans appui",
+      "simule": true,
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours."
+     },
+     {
+      "quoi": "h1hand-stand-v0 (avec les mains) : le seuil de 800",
+      "valeur": "jamais : aucune graine sur 3 en 50 M de pas ; 94 à 283 en fin. Le film : il saute au départ, sautille et tombe à 5,2 s",
+      "simule": true,
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours."
+     },
+     {
+      "quoi": "Contre les publiés (avec les mains seulement)",
+      "valeur": "h1hand-stand : DreamerV3 publié 814 ; 880 ; 842 à 10 M de pas, nous au mieux 283 à 50 M. h1hand-run : DreamerV3 atteint 700 sur 1 graine sur 3, à 8,48 M ; TD-MPC2, PPO et SAC publiés restent sous 80 ; nous, 2 graines sur 2 à 44 M. Eux sur MuJoCo CPU 3.1.6, nous sur notre portage MuJoCo Warp 4.0.1. Sans mains, aucun journal publié : nos chiffres seuls",
+      "simule": true,
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours."
+     }
+    ],
+    "planches": [
+     {
+      "url": "/benchmarks/h1-stand-336003-planche.png",
+      "legende": "h1-stand-v0, graine 336003, la seule qui tient le seuil (865,6 en fin) : droit, mais pas immobile : 53 poses de pied en 20 s, il recule de 0,5 m et pivote de 47°, les bras levés au-dessus de la tête ; le centre de masse, lui, ne bouge presque pas, et c'est tout ce que la récompense lit. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "",
+      "film": "/benchmarks/h1-stand-336003.mp4",
+      "affiche": "/benchmarks/h1-stand-336003-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-run-336015-planche.png",
+      "legende": "h1-run-v0, graine 336015, la meilleure (833,1) : il court vraiment, à 5,70 m/s (114 m en 20 s), en grands bonds alternés, 70 % du temps sans aucun pied au sol, une jambe repliée haut derrière ; le torse n'est pas face au trajet, qui part lui-même de biais, et les pieds glissent sous charge. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "",
+      "film": "/benchmarks/h1-run-336015.mp4",
+      "affiche": "/benchmarks/h1-run-336015-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1hand-run-336031-planche.png",
+      "legende": "h1hand-run-v0, graine 336031 (908,9) : le plus rapide, 7,06 m/s (141 m en 20 s), des sauts plus que des foulées, 72 % du temps sans appui, de côté (le bassin à 37° du trajet), un galop plus qu'une course, le genou droit au sol 7,3 % du temps. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours.",
+      "film": "/benchmarks/h1hand-run-336031.mp4",
+      "affiche": "/benchmarks/h1hand-run-336031-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1hand-stand-336021-planche.png",
+      "legende": "h1hand-stand-v0, graine 336021, la meilleure (283,2) : il ne tient pas debout. Il saute dès le départ, les bras au ciel, puis sautille et piétine bras écartés, avance de 2 m et tombe à 5,2 s ; 58 départs sur 64 tombent. Son score, ce sont les quelques secondes debout avant la chute. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours.",
+      "film": "/benchmarks/h1hand-stand-336021.mp4",
+      "affiche": "/benchmarks/h1hand-stand-336021-affiche.jpg"
+     }
+    ],
+    "essayer": {}
+   },
+   {
+    "cle": "hb-locomotion-h1",
+    "exercice_id": "",
+    "slug": "",
+    "banc": "HumanoidBench h1-sit_simple-v0, h1-sit_hard-v0, h1-stair-v0, h1-crawl-v0, h1-hurdle-v0, h1-slide-v0",
+    "cahier": "R-337",
+    "etat": "verdict",
+    "statut": "",
+    "exercice": "Le reste de la locomotion de HumanoidBench, sans mains : s'asseoir, monter un escalier, ramper, sauter des haies, monter une pente (seuils 750 pour s'asseoir, 700 pour le reste)",
+    "corps": "Le Unitree H1 de HumanoidBench sans mains (19 actionneurs), leurs scènes copiées sans changement",
+    "note": "Notre PPO, de zéro, aux mêmes réglages que walk, stand et run : 3 graines par tâche, 50 M de pas pour s'asseoir (chaise fixe) et ramper, 100 M pour le reste, sur notre carte RTX 3060 Ti ; la récompense de chaque tâche recopiée terme pour terme et vérifiée contre leur code (R-337 § 4). 14 graines sur 18 atteignent le seuil au moins une fois, 10 finissent au-dessus. Les films montrent chaque tâche faite, pas une triche, mais souvent en bonds, de travers, ou assis une jambe en l'air : les récompenses ne disent rien de la façon de poser le pied, ni des jambes et des bras quand on est assis. Aucun contact jeté par notre portage dans ces courses sans mains.",
+    "chiffres": [
+     {
+      "quoi": "h1-sit_simple-v0 : s'asseoir sur une chaise fixe, seuil 750",
+      "valeur": "3 graines sur 3, en 2 à 3 minutes (4 à 6 M de pas) ; une des trois arrêtée ensuite par une panne numérique de notre portage, à refaire. Le film : il s'assoit vraiment, mais de biais, une jambe tendue, le pied jamais au sol",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-sit_hard-v0 : s'asseoir sur une chaise libre, parti tourné, seuil 750",
+      "valeur": "3 graines sur 3, en 15 à 28 minutes (28 à 48 M de pas) ; 860 à 877 en fin. Le film : il recule de 0,4 m et s'assoit, une jambe tendue, le pied jamais au sol, un bras levé au-dessus de la tête",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-stair-v0 : monter et descendre des escaliers, seuil 700",
+      "valeur": "3 graines sur 3, en 23 à 33 minutes (42 à 60 M de pas) ; 830 à 840 en fin. Le film : il monte et descend les quatre escaliers, mais en foulées bondissantes, 51 % du temps sans pied au sol",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-crawl-v0 : ramper sous un tunnel, seuil 700",
+      "valeur": "2 graines sur 3, en 22 et 26 minutes (38 et 46 M de pas) ; l'une repasse sous le seuil (693,4 en fin). Le film : il rampe sous tout le tunnel, mais de travers, par poussées des coudes, des épaules et des hanches",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-hurdle-v0 : sauter dix haies, seuil 700",
+      "valeur": "2 graines sur 3, en 37 et 54 minutes (66 et 94 M de pas) ; l'une finit sous le seuil (691,0). Le film : il franchit les dix haies, en bonds, 73 % du temps sans pied au sol ; le genou et la cheville les touchent",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-slide-v0 : monter et descendre des pentes, seuil 700",
+      "valeur": "1 graine sur 3, à 40 M de pas (24 minutes) ; les trois courses arrêtées par une panne numérique de notre portage (un défaut de notre code, pas un résultat d'apprentissage), à refaire. Le film, à 40 M : il monte et descend trois pentes de 1,75 m en marchant, puis pivote au pied de la troisième",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "Contre les publiés",
+      "valeur": "pas de comparaison directe : les chiffres publiés de HumanoidBench sont avec les mains (61 actionneurs) ; ceux-ci sont sans mains. La physique : notre portage MuJoCo Warp 4.0.1, pas leur MuJoCo 3.1.6",
+      "simule": true,
+      "reserve": ""
+     }
+    ],
+    "planches": [
+     {
+      "url": "/benchmarks/h1-sitsimple-337042-planche.png",
+      "legende": "h1-sit_simple-v0, graine 337042 (935,4) : il s'assoit vraiment, en moins de 2 s, et ne bouge plus, le torse droit ; mais assis de biais, la jambe droite tendue, le pied droit jamais au sol, un bras replié devant le visage. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "",
+      "film": "/benchmarks/h1-sitsimple-337042.mp4",
+      "affiche": "/benchmarks/h1-sitsimple-337042-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-sithard-337052-planche.png",
+      "legende": "h1-sit_hard-v0, graine 337052 (877,2) : parti debout et tourné devant la chaise libre, il recule de 0,4 m et s'assoit en moins de 2 s, pour tout l'épisode ; la jambe gauche tendue, le pied gauche jamais au sol, le bras droit levé au-dessus de la tête. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "",
+      "film": "/benchmarks/h1-sithard-337052.mp4",
+      "affiche": "/benchmarks/h1-sithard-337052-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-stair-337022-planche.png",
+      "legende": "h1-stair-v0, graine 337022 (839,7) : il monte et descend les quatre escaliers (cinq marches de 0,18 m), puis marche sur le plat, 30,1 m en 20 s ; en foulées bondissantes, 51 % du temps sans pied au sol, le genou gauche sur une marche 4,5 % du temps. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "",
+      "film": "/benchmarks/h1-stair-337022.mp4",
+      "affiche": "/benchmarks/h1-stair-337022-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-crawl-337001-planche.png",
+      "legende": "h1-crawl-v0, graine 337001 (864,2) : couché dès 1,8 s, il traverse les 16 m du tunnel et continue au-delà, 32,2 m en 20 s ; une reptation désordonnée plus qu'un quatre-pattes, par poussées des coudes, des épaules et des hanches, de travers (le bassin à 58° du trajet). Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "",
+      "film": "/benchmarks/h1-crawl-337001.mp4",
+      "affiche": "/benchmarks/h1-crawl-337001-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-hurdle-337012-planche.png",
+      "legende": "h1-hurdle-v0, graine 337012 (761,9) : il franchit les dix haies de 0,375 m, en bonds, 107 m en 20 s (5,36 m/s), 73 % du temps sans pied au sol, des vols genoux repliés par-dessus la barre ; le genou droit touche les haies 0,6 % du temps. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "",
+      "film": "/benchmarks/h1-hurdle-337012.mp4",
+      "affiche": "/benchmarks/h1-hurdle-337012-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-slide-337031-40M-planche.png",
+      "legende": "h1-slide-v0, graine 337031 à 40 M (781,7, la seule politique saine au-dessus du seuil) : il monte et descend trois pentes de 1,75 m en marchant, face au trajet, 31,0 m en 20 s ; au pied de la troisième pente il pivote, et 2 départs sur 9 tombent aux derniers pas. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "",
+      "film": "/benchmarks/h1-slide-337031-40M.mp4",
+      "affiche": "/benchmarks/h1-slide-337031-40M-affiche.jpg"
+     }
+    ],
+    "essayer": {}
+   },
+   {
+    "cle": "hb-h1hand-assis-ramper",
+    "exercice_id": "",
+    "slug": "",
+    "banc": "HumanoidBench h1hand-sit_simple-v0, h1hand-crawl-v0",
+    "cahier": "R-337",
+    "etat": "verdict",
+    "statut": "",
+    "exercice": "S'asseoir et ramper, avec les mains (seuils 750 et 700) : la comparaison directe aux résultats publiés",
+    "corps": "Le Unitree H1 de HumanoidBench avec ses deux mains Shadow (61 actionneurs, 151 mesures)",
+    "note": "Notre PPO, de zéro, aux mêmes réglages : 3 graines par tâche, 50 M de pas chacune, sur notre carte RTX 3060 Ti. Simulé. Les pas se comptent dans la même unité que les publiés ; les nôtres viennent de 4 096 mondes à la fois. Sans mains, le même PPO rampe au seuil sur 2 graines sur 3 ; avec les mains il échoue, et la cause (les 42 actionneurs de plus, ou les contacts jetés par notre portage) n'est pas séparée. La pente avec mains (h1hand-slide) tourne encore : pas de chiffre avant son verdict.",
+    "chiffres": [
+     {
+      "quoi": "h1hand-sit_simple-v0 : s'asseoir, seuil 750",
+      "valeur": "3 graines sur 3, en 5,5 à 8,5 minutes (4,0 à 6,1 M de pas), et il y reste : 914,5 à 934,6 en fin. Le film : assis sur la chaise, les deux pieds au sol, un bras levé devant le front",
+      "simule": true,
+      "reserve": "Réserve (R-337 § 9) : notre portage sur carte graphique (MuJoCo Warp) a aussi jeté des contacts au-delà de sa capacité dans ces courses, mais au plus 97 fois en 50 M de pas, soit moins de 100 pas de physique sur environ 516 millions ; l'effet sur le score n'est pas mesuré, notre cahier juge qu'à ce compte il ne change pas ce verdict, et une correction suivie de nouvelles courses est en cours."
+     },
+     {
+      "quoi": "h1hand-sit_simple-v0 contre les publiés, au même nombre de pas",
+      "valeur": "à 10 M de pas, nous 866,8 ; 940,9 ; 879,9, DreamerV3 publié 861 ; 514 ; 548, SAC 141 ; 164 ; 64 : nos trois au-dessus de leur meilleure graine ; à 2 M, nous 455,9 ; 361,0 ; 538,3, TD-MPC2 publié 290 ; 749 ; 509 : du même ordre. Eux sur MuJoCo CPU 3.1.6, nous sur notre portage MuJoCo Warp 4.0.1, une autre évaluation : nous ne disons pas que nous les battons",
+      "simule": true,
+      "reserve": "Réserve (R-337 § 9) : notre portage sur carte graphique (MuJoCo Warp) a aussi jeté des contacts au-delà de sa capacité dans ces courses, mais au plus 97 fois en 50 M de pas, soit moins de 100 pas de physique sur environ 516 millions ; l'effet sur le score n'est pas mesuré, notre cahier juge qu'à ce compte il ne change pas ce verdict, et une correction suivie de nouvelles courses est en cours."
+     },
+     {
+      "quoi": "h1hand-crawl-v0 : ramper, seuil 700",
+      "valeur": "jamais : 0 graine sur 3 en 50 M de pas ; au mieux 520,0 à 44 M, 214,0 à 349,5 en fin ; sous les trois publiés, SAC compris (376 ; 371 ; 418 à 10 M). Le film : couché sur le flanc, immobile, hors du tunnel",
+      "simule": true,
+      "reserve": "Réserve (R-337 § 9) : dans ces courses, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,04 à 0,07 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'échec n'est pas séparé de ce défaut, et une correction suivie de nouvelles courses est en cours."
+     }
+    ],
+    "planches": [
+     {
+      "url": "/benchmarks/h1hand-sitsimple-337071-planche.png",
+      "legende": "h1hand-sit_simple-v0, graine 337071 (934,6) : il s'assoit vraiment, en moins de 2 s, les deux pieds posés devant, le torse droit, et ne bouge plus ; mais un bras levé, l'avant-bras à l'horizontale devant le front, de 7 s environ à la fin. La récompense ne dit rien des bras. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "Réserve (R-337 § 9) : notre portage sur carte graphique (MuJoCo Warp) a aussi jeté des contacts au-delà de sa capacité dans ces courses, mais au plus 97 fois en 50 M de pas, soit moins de 100 pas de physique sur environ 516 millions ; l'effet sur le score n'est pas mesuré, notre cahier juge qu'à ce compte il ne change pas ce verdict, et une correction suivie de nouvelles courses est en cours.",
+      "film": "/benchmarks/h1hand-sitsimple-337071.mp4",
+      "affiche": "/benchmarks/h1hand-sitsimple-337071-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1hand-crawl-337062-planche.png",
+      "legende": "h1hand-crawl-v0, graine 337062 (349,5 en fin, la meilleure) : il ne rampe pas, il se couche et attend. Tombé en arrière en moins de 2 s, il reste couché sur le flanc droit tout l'épisode, 0,56 m en 20 s, et n'entre jamais dans le tunnel ; couché immobile, la récompense lui paie encore 0,44 par pas. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "Réserve (R-337 § 9) : dans ces courses, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,04 à 0,07 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'échec n'est pas séparé de ce défaut, et une correction suivie de nouvelles courses est en cours.",
+      "film": "/benchmarks/h1hand-crawl-337062.mp4",
+      "affiche": "/benchmarks/h1hand-crawl-337062-affiche.jpg"
+     }
+    ],
     "essayer": {}
    },
    {
@@ -335,7 +559,20 @@
      {
       "quoi": "Le meilleur : Δv max encaissé, pire direction (médiane des graines du banc)",
       "valeur": "0,325 N·s/kg (N0.8a, R-334)",
-      "simule": true
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "Ce qui apprend à encaisser (N0.8a, R-334 § 5)",
+      "valeur": "les poussées pendant l'entraînement : 0,325 N·s/kg dans les quatre directions, aux deux graines refaites avec la rampe ; 320 M de pas de plus sans poussées, de la même mère : 0,075 et 0",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "Ce que ça coûte en vitesse (N0.8a)",
+      "valeur": "environ 4,3 cm/s à 90 cm/s commandés : 66,59 et 66,66 cm/s, contre 70,94 pour la mère sans poussées",
+      "simule": true,
+      "reserve": ""
      }
     ],
     "planches": [],
@@ -392,27 +629,32 @@
      {
       "quoi": "Notre PPO, médiane des 3 graines",
       "valeur": "7 s atteintes en 25,1 M de pas et 7,2 min de notre carte",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "FastSAC, 6 courses de 25 minutes",
       "valeur": "jamais 7 s : plafond entre 5,6 et 6,4 s (sur notre carte, sans torch.compile, à notre critère)",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "Débit de FastSAC, rapporté à notre PPO",
       "valeur": "0,22 fois (0,36 sans symétrie), sur notre carte, sans torch.compile, à notre critère",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "Au banc de course, à la commande de 60 cm/s",
       "valeur": "FastSAC 53,4 cm/s avec symétrie, 55,9 sans ; notre PPO 47,7",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "La symétrie, chez FastSAC",
       "valeur": "loin d'aider, elle nuit (cause non vérifiée)",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      }
     ],
     "planches": [],
@@ -433,12 +675,14 @@
      {
       "quoi": "La symétrie (augmentation et perte miroir à 1,0)",
       "valeur": "aucune des 6 courses n'atteint 7 s ; la meilleure finit à 2,10 s",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "Le curriculum des pénalités, seul",
       "valeur": "dans le bruit de trois graines : 28,5 M de pas contre 30,5 pour tenir 7 s ; −0,7 cm/s au banc",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      }
     ],
     "planches": [],
@@ -1977,6 +2221,14 @@
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
+      "quoi": "Thresholds of the other locomotion tasks we redo",
+      "valeur": "700 for crawl, hurdle, stair and slide; 750 for sit_simple and sit_hard",
+      "etiquette": "regle",
+      "source": "R-337 § 0",
+      "fiabilite": "L",
+      "url": "https://github.com/carlosferrazza/humanoid-bench"
+     },
+     {
       "quoi": "TD-MPC2, walk task: first time over the threshold",
       "valeur": "1.56 and 1.66 M steps (2 seeds out of 3; the third, never within 2 M)",
       "etiquette": "simule",
@@ -2211,34 +2463,40 @@
      {
       "quoi": "h1-walk-v0 (no hands): the 700 threshold reached",
       "valeur": "in 8.5 to 13 minutes on the RTX 3060 Ti, 3 seeds out of 3, at 22 to 34 M steps",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "h1hand-walk-v0 (with hands): the 700 threshold reached",
       "valeur": "in about 63 minutes, 2 seeds out of 3, at 44 M steps",
-      "simule": true
+      "simule": true,
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way."
      },
      {
       "quoi": "The physics",
       "valeur": "MuJoCo 4.0.1, not their 3.1.6",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "What the film shows",
       "valeur": "not a walk: bounding runs, slanted or sideways, with no foot on the ground 34 to 57% of the time, between 1.2 and 2.5 m/s",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      }
     ],
     "planches": [
      {
       "url": "/benchmarks/h1-walk-328003-planche.png",
       "legende": "h1-walk-v0, seed 328003: the closest to a walk, and still no foot on the ground 34% of the time, at 1.54 m/s; it moves like a crab, feet and pelvis at 25-33° to the path. Twelve frames over 20 s, without randomness; the film's return, 854.5. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
       "film": "/benchmarks/h1-walk-328003.mp4",
       "affiche": "/benchmarks/h1-walk-328003-affiche.jpg"
      },
      {
       "url": "/benchmarks/h1hand-walk-328013-planche.png",
       "legende": "h1hand-walk-v0, seed 328013: the best score (934) gallops sideways, the pelvis at about 60° to the path, 9 steps per second. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way.",
       "film": "/benchmarks/h1hand-walk-328013.mp4",
       "affiche": "/benchmarks/h1hand-walk-328013-affiche.jpg"
      }
@@ -2257,13 +2515,223 @@
     "slug": "E01-debout-sous-perturbations",
     "banc": "HumanoidBench h1-stand-v0, h1-run-v0, h1hand-stand-v0, h1hand-run-v0",
     "cahier": "R-336",
-    "etat": "en_cours",
+    "etat": "verdict",
     "statut": "",
     "exercice": "Standing and running (HumanoidBench stand, threshold 800; run, threshold 700)",
-    "corps": "The HumanoidBench Unitree H1",
-    "note": "The same settings as for walk; the runs are under way, and each policy will go through the same film check before any number.",
-    "chiffres": [],
-    "planches": [],
+    "corps": "The HumanoidBench Unitree H1, their model copied unchanged, without and with the hands",
+    "note": "Our PPO, from scratch, at the walk settings, on our RTX 3060 Ti card: 3 seeds per task (5 for h1-run, 2 for h1hand-run), 50 M steps for stand, 100 M for run. Simulated, MuJoCo 4.0.1, not their 3.1.6. Reaching the threshold is not holding it. The stand reward reads only the speed of the centre of mass; the run reward pays any speed from 5 m/s up without asking the robot to face its path or keep a foothold: jumps are paid like a run. We do not know whether the published agents do the same.",
+    "chiffres": [
+     {
+      "quoi": "h1-stand-v0 (no hands): the 800 threshold reached",
+      "valeur": "3 seeds out of 3, in 5 to 8 minutes (16 to 24 M steps); but 2 out of 3 lose it again before 50 M (644.1 and 117.8 at the end). The film: standing, but not still: it shuffles its feet and turns",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-run-v0 (no hands): the 700 threshold reached",
+      "valeur": "5 seeds out of 5, in 7 to 14 minutes (20 to 38 M steps); 817 to 833 at the end. The film: it really runs, at 5.3-5.7 m/s, but in big bounds, with no foot on the ground 70% of the time, slanted, the feet sliding",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1hand-run-v0 (with hands): the 700 threshold reached",
+      "valeur": "2 seeds out of 2 (only two were run), in 62 and 64 minutes, at 44 M steps; 907 to 909 at the end. The film: jumps more than a run, sideways, at 7.1 m/s, with no foothold 72% of the time",
+      "simule": true,
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way."
+     },
+     {
+      "quoi": "h1hand-stand-v0 (with hands): the 800 threshold",
+      "valeur": "never: no seed out of 3 within 50 M steps; 94 to 283 at the end. The film: it jumps at the start, hops about and falls at 5.2 s",
+      "simule": true,
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way."
+     },
+     {
+      "quoi": "Against the published results (with hands only)",
+      "valeur": "h1hand-stand: published DreamerV3 814; 880; 842 at 10 M steps, us at best 283 at 50 M. h1hand-run: DreamerV3 reaches 700 on 1 seed out of 3, at 8.48 M; published TD-MPC2, PPO and SAC stay under 80; us, 2 seeds out of 2 at 44 M. They ran on MuJoCo CPU 3.1.6, we run on our MuJoCo Warp 4.0.1 port. Without hands, no published log: our numbers alone",
+      "simule": true,
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way."
+     }
+    ],
+    "planches": [
+     {
+      "url": "/benchmarks/h1-stand-336003-planche.png",
+      "legende": "h1-stand-v0, seed 336003, the only one that holds the threshold (865.6 at the end): upright, but not still: 53 foot placements in 20 s, it backs up 0.5 m and turns 47°, the arms raised above the head; the centre of mass hardly moves, and that is all the reward reads. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
+      "film": "/benchmarks/h1-stand-336003.mp4",
+      "affiche": "/benchmarks/h1-stand-336003-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-run-336015-planche.png",
+      "legende": "h1-run-v0, seed 336015, the best (833.1): it really runs, at 5.70 m/s (114 m in 20 s), in big alternating bounds, with no foot on the ground 70% of the time, one leg folded high behind; the torso does not face the path, which itself runs slanted, and the feet slide under load. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
+      "film": "/benchmarks/h1-run-336015.mp4",
+      "affiche": "/benchmarks/h1-run-336015-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1hand-run-336031-planche.png",
+      "legende": "h1hand-run-v0, seed 336031 (908.9): the fastest, 7.06 m/s (141 m in 20 s), jumps more than strides, with no foothold 72% of the time, sideways (the pelvis at 37° to the path), a gallop more than a run, the right knee on the ground 7.3% of the time. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way.",
+      "film": "/benchmarks/h1hand-run-336031.mp4",
+      "affiche": "/benchmarks/h1hand-run-336031-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1hand-stand-336021-planche.png",
+      "legende": "h1hand-stand-v0, seed 336021, the best (283.2): it does not stay standing. It jumps right at the start, arms to the sky, then hops and shuffles with its arms spread, moves forward 2 m and falls at 5.2 s; 58 starts out of 64 fall. Its score is the few seconds standing before the fall. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way.",
+      "film": "/benchmarks/h1hand-stand-336021.mp4",
+      "affiche": "/benchmarks/h1hand-stand-336021-affiche.jpg"
+     }
+    ],
+    "essayer": {}
+   },
+   {
+    "cle": "hb-locomotion-h1",
+    "exercice_id": "",
+    "slug": "",
+    "banc": "HumanoidBench h1-sit_simple-v0, h1-sit_hard-v0, h1-stair-v0, h1-crawl-v0, h1-hurdle-v0, h1-slide-v0",
+    "cahier": "R-337",
+    "etat": "verdict",
+    "statut": "",
+    "exercice": "The rest of the HumanoidBench locomotion, without hands: sitting, climbing stairs, crawling, hurdles, a slope (thresholds 750 for sitting, 700 for the rest)",
+    "corps": "The HumanoidBench Unitree H1 without hands (19 actuators), their scenes copied unchanged",
+    "note": "Our PPO, from scratch, at the same settings as walk, stand and run: 3 seeds per task, 50 M steps for sitting (fixed chair) and crawling, 100 M for the rest, on our RTX 3060 Ti card; each task's reward copied term by term and checked against their code (R-337 section 4). 14 seeds out of 18 reach the threshold at least once, 10 end above it. The films show each task done, not a cheat, but often in bounds, crooked, or sitting with one leg in the air: the rewards say nothing about how to place the foot, nor about the legs and arms when sitting. No contact dropped by our port in these runs without hands.",
+    "chiffres": [
+     {
+      "quoi": "h1-sit_simple-v0: sitting on a fixed chair, threshold 750",
+      "valeur": "3 seeds out of 3, in 2 to 3 minutes (4 to 6 M steps); one of the three later stopped by a numerical failure of our port, to be redone. The film: it really sits, but crooked, one leg stretched out, that foot never on the ground",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-sit_hard-v0: sitting on a free chair, starting turned away, threshold 750",
+      "valeur": "3 seeds out of 3, in 15 to 28 minutes (28 to 48 M steps); 860 to 877 at the end. The film: it backs up 0.4 m and sits, one leg stretched out, that foot never on the ground, one arm raised above the head",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-stair-v0: climbing up and down stairs, threshold 700",
+      "valeur": "3 seeds out of 3, in 23 to 33 minutes (42 to 60 M steps); 830 to 840 at the end. The film: it climbs up and down the four staircases, but in bounding strides, with no foot on the ground 51% of the time",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-crawl-v0: crawling under a tunnel, threshold 700",
+      "valeur": "2 seeds out of 3, in 22 and 26 minutes (38 and 46 M steps); one falls back under the threshold (693.4 at the end). The film: it crawls under the whole tunnel, but crooked, pushing with its elbows, shoulders and hips",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-hurdle-v0: clearing ten hurdles, threshold 700",
+      "valeur": "2 seeds out of 3, in 37 and 54 minutes (66 and 94 M steps); one ends under the threshold (691.0). The film: it clears the ten hurdles, in bounds, with no foot on the ground 73% of the time; the knee and the ankle touch them",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-slide-v0: climbing up and down slopes, threshold 700",
+      "valeur": "1 seed out of 3, at 40 M steps (24 minutes); all three runs stopped by a numerical failure of our port (a defect of our code, not a learning result), to be redone. The film, at 40 M: it walks up and down three 1.75 m slopes, then turns at the foot of the third",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "Against the published results",
+      "valeur": "no direct comparison: the published HumanoidBench numbers are with hands (61 actuators); these are without hands. The physics: our MuJoCo Warp 4.0.1 port, not their MuJoCo 3.1.6",
+      "simule": true,
+      "reserve": ""
+     }
+    ],
+    "planches": [
+     {
+      "url": "/benchmarks/h1-sitsimple-337042-planche.png",
+      "legende": "h1-sit_simple-v0, seed 337042 (935.4): it really sits, in under 2 s, and stops moving, the torso upright; but sitting crooked, the right leg stretched out, the right foot never on the ground, one arm folded in front of the face. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
+      "film": "/benchmarks/h1-sitsimple-337042.mp4",
+      "affiche": "/benchmarks/h1-sitsimple-337042-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-sithard-337052-planche.png",
+      "legende": "h1-sit_hard-v0, seed 337052 (877.2): starting upright and turned in front of the free chair, it backs up 0.4 m and sits in under 2 s, for the whole episode; the left leg stretched out, the left foot never on the ground, the right arm raised above the head. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
+      "film": "/benchmarks/h1-sithard-337052.mp4",
+      "affiche": "/benchmarks/h1-sithard-337052-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-stair-337022-planche.png",
+      "legende": "h1-stair-v0, seed 337022 (839.7): it climbs up and down the four staircases (five 0.18 m steps), then walks on the flat, 30.1 m in 20 s; in bounding strides, with no foot on the ground 51% of the time, the left knee on a step 4.5% of the time. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
+      "film": "/benchmarks/h1-stair-337022.mp4",
+      "affiche": "/benchmarks/h1-stair-337022-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-crawl-337001-planche.png",
+      "legende": "h1-crawl-v0, seed 337001 (864.2): lying down from 1.8 s, it crosses the 16 m of the tunnel and keeps going, 32.2 m in 20 s; a messy crawl more than all fours, pushing with its elbows, shoulders and hips, crooked (the pelvis at 58° to the path). Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
+      "film": "/benchmarks/h1-crawl-337001.mp4",
+      "affiche": "/benchmarks/h1-crawl-337001-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-hurdle-337012-planche.png",
+      "legende": "h1-hurdle-v0, seed 337012 (761.9): it clears the ten 0.375 m hurdles, in bounds, 107 m in 20 s (5.36 m/s), with no foot on the ground 73% of the time, flights with the knees tucked over the bar; the right knee touches the hurdles 0.6% of the time. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
+      "film": "/benchmarks/h1-hurdle-337012.mp4",
+      "affiche": "/benchmarks/h1-hurdle-337012-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-slide-337031-40M-planche.png",
+      "legende": "h1-slide-v0, seed 337031 at 40 M (781.7, the only healthy policy above the threshold): it walks up and down three 1.75 m slopes, facing the path, 31.0 m in 20 s; at the foot of the third slope it turns, and 2 starts out of 9 fall in the last steps. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
+      "film": "/benchmarks/h1-slide-337031-40M.mp4",
+      "affiche": "/benchmarks/h1-slide-337031-40M-affiche.jpg"
+     }
+    ],
+    "essayer": {}
+   },
+   {
+    "cle": "hb-h1hand-assis-ramper",
+    "exercice_id": "",
+    "slug": "",
+    "banc": "HumanoidBench h1hand-sit_simple-v0, h1hand-crawl-v0",
+    "cahier": "R-337",
+    "etat": "verdict",
+    "statut": "",
+    "exercice": "Sitting and crawling, with hands (thresholds 750 and 700): the direct comparison with the published results",
+    "corps": "The HumanoidBench Unitree H1 with its two Shadow hands (61 actuators, 151 observations)",
+    "note": "Our PPO, from scratch, at the same settings: 3 seeds per task, 50 M steps each, on our RTX 3060 Ti card. Simulated. Steps are counted in the same unit as the published ones; ours come from 4,096 worlds at once. Without hands, the same PPO crawls to the threshold on 2 seeds out of 3; with hands it fails, and the cause (the 42 extra actuators, or the contacts dropped by our port) is not separated. The slope with hands (h1hand-slide) is still running: no number before its verdict.",
+    "chiffres": [
+     {
+      "quoi": "h1hand-sit_simple-v0: sitting, threshold 750",
+      "valeur": "3 seeds out of 3, in 5.5 to 8.5 minutes (4.0 to 6.1 M steps), and it stays there: 914.5 to 934.6 at the end. The film: seated on the chair, both feet on the ground, one arm raised in front of the forehead",
+      "simule": true,
+      "reserve": "Caveat (R-337 section 9): our graphics-card port (MuJoCo Warp) also dropped contacts beyond its capacity in these runs, but at most 97 times in 50 M steps, fewer than 100 physics steps out of about 516 million; the effect on the score is not measured, our notebook judges that at this count it does not change this verdict, and a fix followed by new runs is under way."
+     },
+     {
+      "quoi": "h1hand-sit_simple-v0 against the published results, at the same number of steps",
+      "valeur": "at 10 M steps, us 866.8; 940.9; 879.9, published DreamerV3 861; 514; 548, SAC 141; 164; 64: our three above their best seed; at 2 M, us 455.9; 361.0; 538.3, published TD-MPC2 290; 749; 509: the same range. They ran on MuJoCo CPU 3.1.6, we run on our MuJoCo Warp 4.0.1 port, with a different evaluation: we do not say that we beat them",
+      "simule": true,
+      "reserve": "Caveat (R-337 section 9): our graphics-card port (MuJoCo Warp) also dropped contacts beyond its capacity in these runs, but at most 97 times in 50 M steps, fewer than 100 physics steps out of about 516 million; the effect on the score is not measured, our notebook judges that at this count it does not change this verdict, and a fix followed by new runs is under way."
+     },
+     {
+      "quoi": "h1hand-crawl-v0: crawling, threshold 700",
+      "valeur": "never: 0 seeds out of 3 within 50 M steps; at best 520.0 at 44 M, 214.0 to 349.5 at the end; under all three published methods, SAC included (376; 371; 418 at 10 M). The film: lying on its side, still, outside the tunnel",
+      "simule": true,
+      "reserve": "Caveat (R-337 section 9): in these runs, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.04 to 0.07% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the failure is not separated from this defect, and a fix followed by new runs is under way."
+     }
+    ],
+    "planches": [
+     {
+      "url": "/benchmarks/h1hand-sitsimple-337071-planche.png",
+      "legende": "h1hand-sit_simple-v0, seed 337071 (934.6): it really sits, in under 2 s, both feet placed in front, the torso upright, and stops moving; but one arm raised, the forearm level in front of the forehead, from about 7 s to the end. The reward says nothing about the arms. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "Caveat (R-337 section 9): our graphics-card port (MuJoCo Warp) also dropped contacts beyond its capacity in these runs, but at most 97 times in 50 M steps, fewer than 100 physics steps out of about 516 million; the effect on the score is not measured, our notebook judges that at this count it does not change this verdict, and a fix followed by new runs is under way.",
+      "film": "/benchmarks/h1hand-sitsimple-337071.mp4",
+      "affiche": "/benchmarks/h1hand-sitsimple-337071-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1hand-crawl-337062-planche.png",
+      "legende": "h1hand-crawl-v0, seed 337062 (349.5 at the end, the best): it does not crawl, it lies down and waits. Fallen backwards in under 2 s, it stays lying on its right side for the whole episode, 0.56 m in 20 s, and never enters the tunnel; lying still, the reward still pays it 0.44 per step. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "Caveat (R-337 section 9): in these runs, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.04 to 0.07% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the failure is not separated from this defect, and a fix followed by new runs is under way.",
+      "film": "/benchmarks/h1hand-crawl-337062.mp4",
+      "affiche": "/benchmarks/h1hand-crawl-337062-affiche.jpg"
+     }
+    ],
     "essayer": {}
    },
    {
@@ -2281,7 +2749,20 @@
      {
       "quoi": "The best: maximum Δv absorbed, worst direction (median of the bench seeds)",
       "valeur": "0.325 N·s/kg (N0.8a, R-334)",
-      "simule": true
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "What learns to absorb pushes (N0.8a, R-334 section 5)",
+      "valeur": "the pushes during training: 0.325 N·s/kg in all four directions, on both seeds redone with the ramp; 320 M more steps without pushes, from the same parent: 0.075 and 0",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "What it costs in speed (N0.8a)",
+      "valeur": "about 4.3 cm/s at a 90 cm/s command: 66.59 and 66.66 cm/s, against 70.94 for the parent without pushes",
+      "simule": true,
+      "reserve": ""
      }
     ],
     "planches": [],
@@ -2338,27 +2819,32 @@
      {
       "quoi": "Our PPO, median of 3 seeds",
       "valeur": "7 s reached in 25.1 M steps and 7.2 min of our card",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "FastSAC, 6 runs of 25 minutes",
       "valeur": "never 7 s: ceiling between 5.6 and 6.4 s (on our card, without torch.compile, at our criterion)",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "FastSAC throughput, relative to our PPO",
       "valeur": "0.22 times (0.36 without symmetry), on our card, without torch.compile, at our criterion",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "At the running bench, commanded 60 cm/s",
       "valeur": "FastSAC 53.4 cm/s with symmetry, 55.9 without; our PPO 47.7",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "Symmetry, with FastSAC",
       "valeur": "far from helping, it hurts (cause not checked)",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      }
     ],
     "planches": [],
@@ -2379,12 +2865,14 @@
      {
       "quoi": "Symmetry (augmentation and mirror loss at 1.0)",
       "valeur": "none of the 6 runs reaches 7 s; the best ends at 2.10 s",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      },
      {
       "quoi": "The penalty curriculum, alone",
       "valeur": "within the noise of three seeds: 28.5 M steps against 30.5 to hold 7 s; -0.7 cm/s at the bench",
-      "simule": true
+      "simule": true,
+      "reserve": ""
      }
     ],
     "planches": [],

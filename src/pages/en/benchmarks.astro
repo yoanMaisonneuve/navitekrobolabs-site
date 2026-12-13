@@ -286,6 +286,7 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 										<span class="bm-val">
 											{en(c.valeur)} <span class="bm-tag simule">simulated</span>
 										</span>
+										{c.reserve && <span class="bm-res">{en(c.reserve)}</span>}
 									</li>
 								))}
 							</ul>
@@ -301,6 +302,7 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 										)}
 										<figcaption>
 											{en(pl.legende)} <a href={pl.url}>The twelve frames</a>.
+											{pl.reserve && <span class="bm-res">{en(pl.reserve)}</span>}
 										</figcaption>
 									</figure>
 								))}
@@ -598,7 +600,9 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 	}
 	.bm-planches {
 		display: grid;
-		gap: 1rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+		gap: 1.1rem 1rem;
+		align-items: start;
 		margin: 0.4rem 0 0.4rem;
 	}
 	.bm-planches figure {
@@ -616,6 +620,16 @@ const maj = [B.lu_le, page.maj].sort().at(-1)!;
 		font-size: 0.88rem !important;
 		border-left: 2px solid var(--c-accent-bright);
 		padding-left: 0.7rem;
+	}
+	.bm-res {
+		grid-column: 1 / -1;
+		display: block;
+		font-size: 0.8rem;
+		line-height: 1.5;
+		color: var(--c-muted);
+		border-left: 2px solid var(--c-accent-bright);
+		padding-left: 0.6rem;
+		margin-top: 0.3rem;
 	}
 	.bm-planches img {
 		width: 100%;
