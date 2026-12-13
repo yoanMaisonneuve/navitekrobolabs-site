@@ -280,7 +280,7 @@
       "quoi": "h1hand-walk-v0 (avec les mains) : le seuil de 700 atteint",
       "valeur": "en environ 63 minutes, 2 graines sur 3, à 44 M de pas",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours."
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent."
      },
      {
       "quoi": "La physique",
@@ -292,7 +292,7 @@
       "quoi": "Ce que montre le film",
       "valeur": "pas une marche : des courses bondissantes, de biais ou de côté ; sans mains, sans pied au sol 34 à 57 % du temps, à 1,5 à 2,3 m/s ; avec mains, 36 et 37 % du temps, à 1,2 et 2,5 m/s",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours."
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent."
      }
     ],
     "planches": [
@@ -306,7 +306,7 @@
      {
       "url": "/benchmarks/h1hand-walk-328013-planche.png",
       "legende": "h1hand-walk-v0, graine 328013 : le meilleur score (934) galope de côté, le bassin à 49° du trajet, les pieds à 60 et 62°, 9 pas par seconde. Douze images sur 20 s, sans hasard. Simulé.",
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours.",
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent.",
       "film": "/benchmarks/h1hand-walk-328013.mp4",
       "affiche": "/benchmarks/h1hand-walk-328013-affiche.jpg"
      }
@@ -347,19 +347,19 @@
       "quoi": "h1hand-run-v0 (avec les mains) : le seuil de 700 atteint",
       "valeur": "2 graines sur 2 (deux seulement lancées), en 62 et 64 minutes, à 44 M de pas ; 907 à 909 en fin. Le film : des sauts plus qu'une course, de côté, à 7,1 m/s, 72 % du temps sans appui",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours."
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent."
      },
      {
       "quoi": "h1hand-stand-v0 (avec les mains) : le seuil de 800",
       "valeur": "jamais : aucune graine sur 3 en 50 M de pas ; 94 à 283 en fin. Le film : il saute au départ, sautille et tombe à 5,2 s",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours."
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent."
      },
      {
       "quoi": "Contre les publiés (avec les mains seulement)",
       "valeur": "h1hand-stand : DreamerV3 publié 814 ; 880 ; 842 à 10 M de pas, nous au mieux 283 à 50 M. h1hand-run : DreamerV3 atteint 700 sur 1 graine sur 3, à 8,48 M ; TD-MPC2 (publié jusqu'à 2 M), PPO et SAC (jusqu'à 10 M) restent sous 80 ; nous, 2 graines sur 2 au seuil, à 44 M. Eux sur MuJoCo CPU 3.1.6, nous sur notre portage MuJoCo Warp 4.0.1. Sans mains, aucun journal publié : nos chiffres seuls",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours."
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent."
      }
     ],
     "planches": [
@@ -380,14 +380,14 @@
      {
       "url": "/benchmarks/h1hand-run-336031-planche.png",
       "legende": "h1hand-run-v0, graine 336031 (908,9) : le plus rapide, 7,06 m/s (141 m en 20 s), des sauts plus que des foulées, 72 % du temps sans appui, de côté (le bassin à 37° du trajet), un galop plus qu'une course, le genou droit au sol 7,3 % du temps. Douze images sur 20 s, sans hasard. Simulé.",
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours.",
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent.",
       "film": "/benchmarks/h1hand-run-336031.mp4",
       "affiche": "/benchmarks/h1hand-run-336031-affiche.jpg"
      },
      {
       "url": "/benchmarks/h1hand-stand-336021-planche.png",
       "legende": "h1hand-stand-v0, graine 336021, la meilleure (283,2) : il ne tient pas debout. Il saute dès le départ, les bras au ciel, puis sautille et piétine bras écartés, avance de 2 m et tombe à 5,2 s ; 58 départs sur 64 tombent. Son score, ce sont les quelques secondes debout avant la chute. Douze images sur les 5,2 s de l'épisode, jusqu'à la chute, sans hasard. Simulé.",
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours.",
+      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent.",
       "film": "/benchmarks/h1hand-stand-336021.mp4",
       "affiche": "/benchmarks/h1hand-stand-336021-affiche.jpg"
      }
@@ -511,13 +511,13 @@
       "quoi": "h1hand-sit_simple-v0 : s'asseoir, seuil 750",
       "valeur": "3 graines sur 3, en 5,5 à 8,5 minutes (4,0 à 6,1 M de pas), et il y reste : 914,5 à 934,6 en fin. Le film : assis sur la chaise, les pieds posés devant qui effleurent le sol jusqu'à 10,7 s puis y restent (les deux au sol 49 % du temps, aucun appui 37 %), un bras levé devant le front",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : notre portage sur carte graphique (MuJoCo Warp) a aussi jeté des contacts au-delà de sa capacité dans ces courses : 28 à 97 lignes au journal par course, une borne basse (le journal peut en perdre), soit au moins 28 à 97 pas de physique d'un monde sur les quelque 516 millions de chaque course ; MuJoCo CPU, la physique de HumanoidBench, ne le fait jamais ; l'effet sur le score n'est pas mesuré, notre cahier juge qu'à ce compte il ne change pas ce verdict, et une correction suivie de nouvelles courses est en cours."
+      "reserve": "Réserve (R-337 § 9) : notre portage sur carte graphique (MuJoCo Warp) a aussi jeté des contacts au-delà de sa capacité dans ces courses : 28 à 97 lignes au journal par course, une borne basse (le journal peut en perdre), soit au moins 28 à 97 pas de physique d'un monde sur les quelque 516 millions de chaque course ; MuJoCo CPU, la physique de HumanoidBench, ne le fait jamais ; l'effet sur le score n'est pas mesuré, et notre cahier juge qu'à ce compte il ne change rien à ce verdict. Ces courses n'ont pas été refaites sur notre code corrigé, et aucune nouvelle course n'est en file."
      },
      {
       "quoi": "h1hand-sit_simple-v0 contre les publiés : le premier M au seuil, puis au même nombre de pas",
       "valeur": "au seuil de 750, au critère de nos lignes (le premier point d'évaluation au-dessus) : TD-MPC2 publié à 0,85 et 1,05 M de pas, DreamerV3 à 2,81 et 3,75 M, chacun sur 2 graines sur 3 ; nous à 4,0 à 6,1 M, sur 3 graines sur 3, sans redescendre jusqu'à 50 M : eux en moins de pas, nous sur les trois graines. À 10 M, nous 866,8 ; 940,9 ; 879,9, DreamerV3 publié 861 ; 514 ; 548, SAC 141 ; 164 ; 64 : nos trois au-dessus de leur meilleure graine à 10 M ; à 2 M, nous 455,9 ; 361,0 ; 538,3, TD-MPC2 publié 290 ; 749 ; 509 : du même ordre. Eux sur MuJoCo CPU 3.1.6, nous sur notre portage MuJoCo Warp 4.0.1, une autre évaluation : nous ne disons pas que nous les battons",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : notre portage sur carte graphique (MuJoCo Warp) a aussi jeté des contacts au-delà de sa capacité dans ces courses : 28 à 97 lignes au journal par course, une borne basse (le journal peut en perdre), soit au moins 28 à 97 pas de physique d'un monde sur les quelque 516 millions de chaque course ; MuJoCo CPU, la physique de HumanoidBench, ne le fait jamais ; l'effet sur le score n'est pas mesuré, notre cahier juge qu'à ce compte il ne change pas ce verdict, et une correction suivie de nouvelles courses est en cours."
+      "reserve": "Réserve (R-337 § 9) : notre portage sur carte graphique (MuJoCo Warp) a aussi jeté des contacts au-delà de sa capacité dans ces courses : 28 à 97 lignes au journal par course, une borne basse (le journal peut en perdre), soit au moins 28 à 97 pas de physique d'un monde sur les quelque 516 millions de chaque course ; MuJoCo CPU, la physique de HumanoidBench, ne le fait jamais ; l'effet sur le score n'est pas mesuré, et notre cahier juge qu'à ce compte il ne change rien à ce verdict. Ces courses n'ont pas été refaites sur notre code corrigé, et aucune nouvelle course n'est en file."
      },
      {
       "quoi": "h1hand-crawl-v0 : ramper, seuil 700",
@@ -527,7 +527,7 @@
      },
      {
       "quoi": "h1hand-crawl-v0 contre les publiés : le premier M au seuil, puis au même nombre de pas",
-      "valeur": "au seuil de 700, au critère de nos lignes (le premier point d'évaluation au-dessus) : DreamerV3 publié l'atteint entre 3,3 et 4,1 M de pas, TD-MPC2 entre 0,46 et 0,58 M, chacun sur 3 graines sur 3 ; SAC jamais en 10 M (au plus 472 à 492) ; nous jamais en 50 M (0 graine sur 6). À 2 M, nos relances 293,4 ; 345,5 ; 295,4, TD-MPC2 publié 972 ; 861 ; 856 (sa fin), DreamerV3 sur sa courbe 314,2 ; 353,4 ; 307,0 : du même ordre. À 10 M, nos relances 253,0 ; 230,6 ; 217,6, DreamerV3 publié 913 ; 932 ; 889, SAC 376 ; 371 ; 418. À 50 M, cinq fois les pas publiés de DreamerV3 et de SAC, vingt-cinq fois ceux de TD-MPC2, nos relances finissent à 397,1 ; 336,0 ; 408,1 : au niveau de SAC à 10 M, loin de DreamerV3 et de TD-MPC2. Eux sur MuJoCo CPU 3.1.6, nous sur notre portage MuJoCo Warp 4.0.1",
+      "valeur": "au seuil de 700, au critère de nos lignes (le premier point d'évaluation au-dessus) : DreamerV3 publié l'atteint entre 3,3 et 4,1 M de pas, TD-MPC2 entre 0,46 et 0,58 M, chacun sur 3 graines sur 3 ; SAC jamais en 10 M (au plus 472 à 492) ; nous jamais en 50 M (0 graine sur 6). À 2 M, nos relances 293,4 ; 345,5 ; 295,4, TD-MPC2 publié 972 ; 861 ; 856 (sa fin), DreamerV3 sur sa courbe 314,2 ; 353,4 ; 307,0 : du même ordre ; SAC sur sa courbe 420,5 ; 459,1 ; 439,7 : devant nos trois relances à 2 M, et même devant leurs finales à 50 M. À 10 M, nos relances 253,0 ; 230,6 ; 217,6, DreamerV3 publié 913 ; 932 ; 889, SAC 376 ; 371 ; 418. À 50 M, cinq fois les pas publiés de DreamerV3 et de SAC, vingt-cinq fois ceux de TD-MPC2, nos relances finissent à 397,1 ; 336,0 ; 408,1 : au niveau de SAC à 10 M, loin de DreamerV3 et de TD-MPC2 ; ces niveaux, leurs courbes les passent entre 0,48 et 0,70 M pour SAC, entre 1,9 et 2,9 M pour DreamerV3, entre 0,21 et 0,34 M pour TD-MPC2. Eux sur MuJoCo CPU 3.1.6, nous sur notre portage MuJoCo Warp 4.0.1",
       "simule": true,
       "reserve": "Réserve levée (R-337 § 15) : dans les trois premières courses, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,04 à 0,07 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais. Relancées sur notre code corrigé (une capacité de 1 024 lignes, les débordements comptés exactement), les trois suivantes en jettent encore, mais peu : 60, 45 et 26 pas de physique d'un monde à l'apprentissage, et 1 à une évaluation, sur quelque 500 millions par course ; et elles échouent de la même façon. Les contacts jetés ont peut-être coûté une part du score (notre cahier ne sépare pas cette cause du hasard des graines) ; ils n'expliquaient pas l'échec."
      },
@@ -548,7 +548,7 @@
      {
       "url": "/benchmarks/h1hand-sitsimple-337071-planche.png",
       "legende": "h1hand-sit_simple-v0, graine 337071 (934,6) : il s'assoit vraiment, en moins de 2 s, le torse droit, et le bassin ne bouge plus ; les pieds, posés devant, effleurent le sol jusqu'à 10,7 s, puis y restent : les deux au sol 49 % du temps, aucun appui 37 %. Et un bras levé, l'avant-bras à l'horizontale devant le front, de 7 s environ à la fin. La récompense ne dit rien des bras. Douze images sur 20 s, sans hasard. Simulé.",
-      "reserve": "Réserve (R-337 § 9) : notre portage sur carte graphique (MuJoCo Warp) a aussi jeté des contacts au-delà de sa capacité dans ces courses : 28 à 97 lignes au journal par course, une borne basse (le journal peut en perdre), soit au moins 28 à 97 pas de physique d'un monde sur les quelque 516 millions de chaque course ; MuJoCo CPU, la physique de HumanoidBench, ne le fait jamais ; l'effet sur le score n'est pas mesuré, notre cahier juge qu'à ce compte il ne change pas ce verdict, et une correction suivie de nouvelles courses est en cours.",
+      "reserve": "Réserve (R-337 § 9) : notre portage sur carte graphique (MuJoCo Warp) a aussi jeté des contacts au-delà de sa capacité dans ces courses : 28 à 97 lignes au journal par course, une borne basse (le journal peut en perdre), soit au moins 28 à 97 pas de physique d'un monde sur les quelque 516 millions de chaque course ; MuJoCo CPU, la physique de HumanoidBench, ne le fait jamais ; l'effet sur le score n'est pas mesuré, et notre cahier juge qu'à ce compte il ne change rien à ce verdict. Ces courses n'ont pas été refaites sur notre code corrigé, et aucune nouvelle course n'est en file.",
       "film": "/benchmarks/h1hand-sitsimple-337071.mp4",
       "affiche": "/benchmarks/h1hand-sitsimple-337071-affiche.jpg"
      },
@@ -2502,7 +2502,7 @@
       "quoi": "h1hand-walk-v0 (with hands): the 700 threshold reached",
       "valeur": "in about 63 minutes, 2 seeds out of 3, at 44 M steps",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way."
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change."
      },
      {
       "quoi": "The physics",
@@ -2514,7 +2514,7 @@
       "quoi": "What the film shows",
       "valeur": "not a walk: bounding runs, slanted or sideways; without hands, no foot on the ground 34 to 57% of the time, at 1.5 to 2.3 m/s; with hands, 36 and 37% of the time, at 1.2 and 2.5 m/s",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way."
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change."
      }
     ],
     "planches": [
@@ -2528,7 +2528,7 @@
      {
       "url": "/benchmarks/h1hand-walk-328013-planche.png",
       "legende": "h1hand-walk-v0, seed 328013: the best score (934) gallops sideways, the pelvis at 49° to the path, the feet at 60 and 62°, 9 steps per second. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way.",
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change.",
       "film": "/benchmarks/h1hand-walk-328013.mp4",
       "affiche": "/benchmarks/h1hand-walk-328013-affiche.jpg"
      }
@@ -2569,19 +2569,19 @@
       "quoi": "h1hand-run-v0 (with hands): the 700 threshold reached",
       "valeur": "2 seeds out of 2 (only two were run), in 62 and 64 minutes, at 44 M steps; 907 to 909 at the end. The film: jumps more than a run, sideways, at 7.1 m/s, with no foothold 72% of the time",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way."
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change."
      },
      {
       "quoi": "h1hand-stand-v0 (with hands): the 800 threshold",
       "valeur": "never: no seed out of 3 within 50 M steps; 94 to 283 at the end. The film: it jumps at the start, hops about and falls at 5.2 s",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way."
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change."
      },
      {
       "quoi": "Against the published results (with hands only)",
       "valeur": "h1hand-stand: published DreamerV3 814; 880; 842 at 10 M steps, us at best 283 at 50 M. h1hand-run: DreamerV3 reaches 700 on 1 seed out of 3, at 8.48 M; published TD-MPC2 (up to 2 M), PPO and SAC (up to 10 M) stay under 80; us, 2 seeds out of 2 at the threshold, at 44 M. They ran on MuJoCo CPU 3.1.6, we run on our MuJoCo Warp 4.0.1 port. Without hands, no published log: our numbers alone",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way."
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change."
      }
     ],
     "planches": [
@@ -2602,14 +2602,14 @@
      {
       "url": "/benchmarks/h1hand-run-336031-planche.png",
       "legende": "h1hand-run-v0, seed 336031 (908.9): the fastest, 7.06 m/s (141 m in 20 s), jumps more than strides, with no foothold 72% of the time, sideways (the pelvis at 37° to the path), a gallop more than a run, the right knee on the ground 7.3% of the time. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way.",
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change.",
       "film": "/benchmarks/h1hand-run-336031.mp4",
       "affiche": "/benchmarks/h1hand-run-336031-affiche.jpg"
      },
      {
       "url": "/benchmarks/h1hand-stand-336021-planche.png",
       "legende": "h1hand-stand-v0, seed 336021, the best (283.2): it does not stay standing. It jumps right at the start, arms to the sky, then hops and shuffles with its arms spread, moves forward 2 m and falls at 5.2 s; 58 starts out of 64 fall. Its score is the few seconds standing before the fall. Twelve frames over the 5.2 s of the episode, up to the fall, without randomness. Simulated. (The labels in the image are in French.)",
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way.",
+      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change.",
       "film": "/benchmarks/h1hand-stand-336021.mp4",
       "affiche": "/benchmarks/h1hand-stand-336021-affiche.jpg"
      }
@@ -2733,13 +2733,13 @@
       "quoi": "h1hand-sit_simple-v0: sitting, threshold 750",
       "valeur": "3 seeds out of 3, in 5.5 to 8.5 minutes (4.0 to 6.1 M steps), and it stays there: 914.5 to 934.6 at the end. The film: seated on the chair, the feet placed in front, skimming the ground until 10.7 s and then staying on it (both on the ground 49% of the time, no support 37%), one arm raised in front of the forehead",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): our graphics-card port (MuJoCo Warp) also dropped contacts beyond its capacity in these runs: 28 to 97 lines in the log per run, a lower bound (the log can lose some), so at least 28 to 97 physics steps of one world out of the roughly 516 million of each run; MuJoCo CPU, the HumanoidBench physics, never does this; the effect on the score is not measured, our notebook judges that at this count it does not change this verdict, and a fix followed by new runs is under way."
+      "reserve": "Caveat (R-337 section 9): our graphics-card port (MuJoCo Warp) also dropped contacts beyond its capacity in these runs: 28 to 97 lines in the log per run, a lower bound (the log can lose some), so at least 28 to 97 physics steps of one world out of the roughly 516 million of each run; MuJoCo CPU, the HumanoidBench physics, never does this; the effect on the score is not measured, and our notebook judges that at this count it changes nothing in this verdict. These runs have not been redone on our corrected code, and no new run is queued."
      },
      {
       "quoi": "h1hand-sit_simple-v0 against the published results: the first M at the threshold, then at the same number of steps",
       "valeur": "at the 750 threshold, by the criterion of our rows (the first evaluation point above it): published TD-MPC2 at 0.85 and 1.05 M steps, DreamerV3 at 2.81 and 3.75 M, each on 2 seeds out of 3; us at 4.0 to 6.1 M, on 3 seeds out of 3, without dropping back below it up to 50 M: they get there in fewer steps, we get there on all three seeds. At 10 M, us 866.8; 940.9; 879.9, published DreamerV3 861; 514; 548, SAC 141; 164; 64: our three above their best seed at 10 M; at 2 M, us 455.9; 361.0; 538.3, published TD-MPC2 290; 749; 509: the same range. They ran on MuJoCo CPU 3.1.6, we run on our MuJoCo Warp 4.0.1 port, with a different evaluation: we do not say that we beat them",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): our graphics-card port (MuJoCo Warp) also dropped contacts beyond its capacity in these runs: 28 to 97 lines in the log per run, a lower bound (the log can lose some), so at least 28 to 97 physics steps of one world out of the roughly 516 million of each run; MuJoCo CPU, the HumanoidBench physics, never does this; the effect on the score is not measured, our notebook judges that at this count it does not change this verdict, and a fix followed by new runs is under way."
+      "reserve": "Caveat (R-337 section 9): our graphics-card port (MuJoCo Warp) also dropped contacts beyond its capacity in these runs: 28 to 97 lines in the log per run, a lower bound (the log can lose some), so at least 28 to 97 physics steps of one world out of the roughly 516 million of each run; MuJoCo CPU, the HumanoidBench physics, never does this; the effect on the score is not measured, and our notebook judges that at this count it changes nothing in this verdict. These runs have not been redone on our corrected code, and no new run is queued."
      },
      {
       "quoi": "h1hand-crawl-v0: crawling, threshold 700",
@@ -2749,7 +2749,7 @@
      },
      {
       "quoi": "h1hand-crawl-v0 against the published results: the first M at the threshold, then at the same number of steps",
-      "valeur": "at the 700 threshold, by the criterion of our rows (the first evaluation point above it): published DreamerV3 reaches it between 3.3 and 4.1 M steps, TD-MPC2 between 0.46 and 0.58 M, each on 3 seeds out of 3; SAC never within 10 M (at most 472 to 492); us never within 50 M (0 seeds out of 6). At 2 M, our reruns 293.4; 345.5; 295.4, published TD-MPC2 972; 861; 856 (its end), DreamerV3 on its curve 314.2; 353.4; 307.0: the same range. At 10 M, our reruns 253.0; 230.6; 217.6, published DreamerV3 913; 932; 889, SAC 376; 371; 418. At 50 M, five times the published steps of DreamerV3 and SAC, twenty-five times those of TD-MPC2, our reruns end at 397.1; 336.0; 408.1: at the level of SAC at 10 M, far from DreamerV3 and TD-MPC2. They ran on MuJoCo CPU 3.1.6, we run on our MuJoCo Warp 4.0.1 port",
+      "valeur": "at the 700 threshold, by the criterion of our rows (the first evaluation point above it): published DreamerV3 reaches it between 3.3 and 4.1 M steps, TD-MPC2 between 0.46 and 0.58 M, each on 3 seeds out of 3; SAC never within 10 M (at most 472 to 492); us never within 50 M (0 seeds out of 6). At 2 M, our reruns 293.4; 345.5; 295.4, published TD-MPC2 972; 861; 856 (its end), DreamerV3 on its curve 314.2; 353.4; 307.0: the same range; SAC on its curve 420.5; 459.1; 439.7: ahead of our three reruns at 2 M, and even of their finals at 50 M. At 10 M, our reruns 253.0; 230.6; 217.6, published DreamerV3 913; 932; 889, SAC 376; 371; 418. At 50 M, five times the published steps of DreamerV3 and SAC, twenty-five times those of TD-MPC2, our reruns end at 397.1; 336.0; 408.1: at the level of SAC at 10 M, far from DreamerV3 and TD-MPC2; their curves pass these levels between 0.48 and 0.70 M for SAC, between 1.9 and 2.9 M for DreamerV3, between 0.21 and 0.34 M for TD-MPC2. They ran on MuJoCo CPU 3.1.6, we run on our MuJoCo Warp 4.0.1 port",
       "simule": true,
       "reserve": "Caveat lifted (R-337 section 15): in the first three runs, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.04 to 0.07% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does. Rerun on our corrected code (a capacity of 1,024 rows, the overflows counted exactly), the next three still drop some, but few: 60, 45 and 26 physics steps of one world during training, and 1 in one evaluation, out of roughly 500 million per run; and they fail in the same way. The dropped contacts may have cost part of the score (our notebook does not separate this cause from the luck of the seeds); they did not explain the failure."
      },
@@ -2770,7 +2770,7 @@
      {
       "url": "/benchmarks/h1hand-sitsimple-337071-planche.png",
       "legende": "h1hand-sit_simple-v0, seed 337071 (934.6): it really sits, in under 2 s, the torso upright, and the pelvis stops moving; the feet, placed in front, skim the ground until 10.7 s, then stay on it: both on the ground 49% of the time, no support 37%. And one arm raised, the forearm level in front of the forehead, from about 7 s to the end. The reward says nothing about the arms. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
-      "reserve": "Caveat (R-337 section 9): our graphics-card port (MuJoCo Warp) also dropped contacts beyond its capacity in these runs: 28 to 97 lines in the log per run, a lower bound (the log can lose some), so at least 28 to 97 physics steps of one world out of the roughly 516 million of each run; MuJoCo CPU, the HumanoidBench physics, never does this; the effect on the score is not measured, our notebook judges that at this count it does not change this verdict, and a fix followed by new runs is under way.",
+      "reserve": "Caveat (R-337 section 9): our graphics-card port (MuJoCo Warp) also dropped contacts beyond its capacity in these runs: 28 to 97 lines in the log per run, a lower bound (the log can lose some), so at least 28 to 97 physics steps of one world out of the roughly 516 million of each run; MuJoCo CPU, the HumanoidBench physics, never does this; the effect on the score is not measured, and our notebook judges that at this count it changes nothing in this verdict. These runs have not been redone on our corrected code, and no new run is queued.",
       "film": "/benchmarks/h1hand-sitsimple-337071.mp4",
       "affiche": "/benchmarks/h1hand-sitsimple-337071-affiche.jpg"
      },
