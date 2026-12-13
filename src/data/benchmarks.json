@@ -386,7 +386,7 @@
      },
      {
       "url": "/benchmarks/h1hand-stand-336021-planche.png",
-      "legende": "h1hand-stand-v0, graine 336021, la meilleure (283,2) : il ne tient pas debout. Il saute dès le départ, les bras au ciel, puis sautille et piétine bras écartés, avance de 2 m et tombe à 5,2 s ; 58 départs sur 64 tombent. Son score, ce sont les quelques secondes debout avant la chute. Douze images sur 20 s, sans hasard. Simulé.",
+      "legende": "h1hand-stand-v0, graine 336021, la meilleure (283,2) : il ne tient pas debout. Il saute dès le départ, les bras au ciel, puis sautille et piétine bras écartés, avance de 2 m et tombe à 5,2 s ; 58 départs sur 64 tombent. Son score, ce sont les quelques secondes debout avant la chute. Douze images sur les 5,2 s de l'épisode, jusqu'à la chute, sans hasard. Simulé.",
       "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré, et une correction suivie de nouvelles courses est en cours.",
       "film": "/benchmarks/h1hand-stand-336021.mp4",
       "affiche": "/benchmarks/h1hand-stand-336021-affiche.jpg"
@@ -420,7 +420,7 @@
      },
      {
       "quoi": "h1-stair-v0 : monter et descendre des escaliers, seuil 700",
-      "valeur": "3 graines sur 3, en 23 à 33 minutes (42 à 60 M de pas) ; 830 à 840 en fin. Le film : il monte et descend les quatre escaliers, mais en foulées bondissantes, 51 % du temps sans pied au sol",
+      "valeur": "3 graines sur 3, en 22,5 à 32,8 minutes (42 à 60 M de pas) ; 830,2 à 839,7 en fin. Le film : il monte et descend les quatre escaliers, mais en foulées bondissantes, 51 % du temps sans pied au sol",
       "simule": true,
       "reserve": ""
      },
@@ -563,7 +563,7 @@
       "reserve": ""
      },
      {
-      "quoi": "Ce qui apprend à encaisser (N0.8a, R-334 § 5)",
+      "quoi": "Ce qui apprend à encaisser (N0.8a)",
       "valeur": "les poussées pendant l'entraînement : 0,325 N·s/kg dans les quatre directions, aux deux graines refaites avec la rampe ; 320 M de pas de plus sans poussées, de la même mère : 0,075 et 0",
       "simule": true,
       "reserve": ""
@@ -2576,7 +2576,7 @@
      },
      {
       "url": "/benchmarks/h1hand-stand-336021-planche.png",
-      "legende": "h1hand-stand-v0, seed 336021, the best (283.2): it does not stay standing. It jumps right at the start, arms to the sky, then hops and shuffles with its arms spread, moves forward 2 m and falls at 5.2 s; 58 starts out of 64 fall. Its score is the few seconds standing before the fall. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "legende": "h1hand-stand-v0, seed 336021, the best (283.2): it does not stay standing. It jumps right at the start, arms to the sky, then hops and shuffles with its arms spread, moves forward 2 m and falls at 5.2 s; 58 starts out of 64 fall. Its score is the few seconds standing before the fall. Twelve frames over the 5.2 s of the episode, up to the fall, without randomness. Simulated. (The labels in the image are in French.)",
       "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured, and a fix followed by new runs is under way.",
       "film": "/benchmarks/h1hand-stand-336021.mp4",
       "affiche": "/benchmarks/h1hand-stand-336021-affiche.jpg"
@@ -2610,7 +2610,7 @@
      },
      {
       "quoi": "h1-stair-v0: climbing up and down stairs, threshold 700",
-      "valeur": "3 seeds out of 3, in 23 to 33 minutes (42 to 60 M steps); 830 to 840 at the end. The film: it climbs up and down the four staircases, but in bounding strides, with no foot on the ground 51% of the time",
+      "valeur": "3 seeds out of 3, in 22.5 to 32.8 minutes (42 to 60 M steps); 830.2 to 839.7 at the end. The film: it climbs up and down the four staircases, but in bounding strides, with no foot on the ground 51% of the time",
       "simule": true,
       "reserve": ""
      },
@@ -2753,7 +2753,7 @@
       "reserve": ""
      },
      {
-      "quoi": "What learns to absorb pushes (N0.8a, R-334 section 5)",
+      "quoi": "What learns to absorb pushes (N0.8a)",
       "valeur": "the pushes during training: 0.325 N·s/kg in all four directions, on both seeds redone with the ramp; 320 M more steps without pushes, from the same parent: 0.075 and 0",
       "simule": true,
       "reserve": ""
