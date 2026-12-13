@@ -1,7 +1,7 @@
 {
  "lecture": {
-  "fr": "environ 7 min",
-  "en": "about 7 min"
+  "fr": "environ 9 min",
+  "en": "about 9 min"
  },
  "familles": [
   {
@@ -814,13 +814,13 @@
    "id": "b01",
    "nom": "B0.1 à B0.3",
    "nom_en": "B0.1 to B0.3",
-   "etat_fr": "prévues",
-   "etat_en": "planned",
-   "cls": "attente",
+   "etat_fr": "B0.1 simulée",
+   "etat_en": "B0.1 simulated",
+   "cls": "part",
    "titre_fr": "Les mains à trois doigts du bras",
    "titre_en": "The arm’s three-finger hands",
-   "texte_fr": "La main imaginée par le fondateur (deux doigts face à face, le troisième à 45°), l’angle de ce doigt balayé, et trois doigts à 120° comme l’OpenHand de Yale. À modéliser ; leurs dessins de principe sont sur la page du bras.",
-   "texte_en": "The hand the founder imagined (two fingers facing each other, the third at 45°), that finger’s angle swept, and three fingers at 120° like Yale’s OpenHand. To be modelled; their schematic drawings are on the arm page.",
+   "texte_fr": "La main imaginée par le fondateur (deux doigts face à face, le troisième à 45°), l’angle de ce doigt balayé, et trois doigts à 120° comme l’OpenHand de Yale. B0.1 et l’angle du troisième doigt (30, 45 et 60°) sont simulés depuis le 13 décembre : leur banc est plus bas. B0.3 reste à modéliser ; leurs dessins de principe sont sur la page du bras.",
+   "texte_en": "The hand the founder imagined (two fingers facing each other, the third at 45°), that finger’s angle swept, and three fingers at 120° like Yale’s OpenHand. B0.1 and the third finger’s angle (30, 45 and 60°) have been simulated since December 13: their bench is below. B0.3 is still to be modelled; their schematic drawings are on the arm page.",
    "dessin": "b01",
    "film": null
   },
@@ -997,5 +997,339 @@
   "film2_texte_en": "The best seed of December 5, trial 19: 6.34 m in 10 seconds (63.4 cm/s), upright from start to finish, in real time, with no torque limit; its fingertips slid while they were down. The camera follows the hand; the red arrow on the ground shows the direction given at the start. This seed’s 30 trials range from 5.85 to 6.34 m.",
   "film2_alt_fr": "La LEAP Hand simulée, noire aux bouts des doigts blancs, retournée la paume vers le bas, debout sur ses quatre bouts de doigts sur un sol à carreaux gris et blancs",
   "film2_alt_en": "The simulated LEAP Hand, black with white fingertips, turned palm down, standing on its four fingertips on a grey and white checkered floor"
+ },
+ "trois_doigts": {
+  "cahier": "R-342",
+  "sur_fr": "La main à trois doigts · 13 décembre 2026",
+  "sur_en": "The three-finger hand · December 13, 2026",
+  "h2_fr": "La main à trois doigts : une analyse vérifiée en simulation",
+  "h2_en": "A three-finger hand: an analysis checked in simulation",
+  "nom_fr": "B0.1, corrigée",
+  "nom_en": "B0.1, corrected",
+  "etat_fr": "simulée au banc",
+  "etat_en": "simulated at the bench",
+  "cls": "ok",
+  "titre_fr": "Une seule main tient les six objets du banc, avec les mêmes réglages",
+  "titre_en": "One hand holds the bench’s six objects, with the same settings",
+  "regle_fr": "Tenu : encore dans la main après une levée de 80 mm et 2 s de secousse (± 2 m/s² sur les trois axes), déplacé de 10 mm au plus dans la main. Six objets, cinq placements chacun (au centre, puis décalé de 2 mm) : 30 essais par main. Les gestes sont écrits à la main, rien n’est appris.",
+  "regle_en": "Held: still in the hand after an 80 mm lift and 2 s of shaking (± 2 m/s² on all three axes), moved by 10 mm at most within the hand. Six objects, five placements each (centred, then offset by 2 mm): 30 trials per hand. The gestures are scripted; nothing is learned.",
+  "chiffres": [
+   {
+    "a_fr": "30 sur 30",
+    "b_fr": "essais tenus par la main corrigée, les six objets du banc, avec les mêmes réglages",
+    "a_en": "30 out of 30",
+    "b_en": "trials held by the corrected hand, the bench’s six objects, with the same settings"
+   },
+   {
+    "a_fr": "3 sur 6",
+    "b_fr": "objets tenus par la main telle qu’elle était cotée : ni le fil de 2 mm, ni les canettes",
+    "a_en": "3 out of 6",
+    "b_en": "objects held by the hand as it was specified: neither the 2 mm wire nor the cans"
+   },
+   {
+    "a_fr": "2,33 N",
+    "b_fr": "au bout de chaque doigt de la pince, chaque tendon tiré par un SG90 bloqué",
+    "a_en": "2.33 N",
+    "b_en": "at the tip of each pinching finger, each tendon pulled by a stalled SG90"
+   },
+   {
+    "a_fr": "104,6 g",
+    "b_fr": "en PLA plein, axes, vis et ressorts compris ; environ 76 g imprimée à 70 % de matière",
+    "a_en": "104.6 g",
+    "b_en": "in solid PLA, pins, screws and springs included; about 76 g printed at 70% material"
+   }
+  ],
+  "texte_fr": [
+   "Une analyse qu’on nous a soumise décrivait une « main minimum » à trois doigts : trois doigts identiques de 60 mm, deux face à face comme une pince, le troisième posé à côté du premier et tourné de 45° vers l’intérieur ; une paume de 38 × 44 × 16 mm ; cinq tendons tirés depuis l’avant-bras ; 75 à 90 g. Elle promettait une ouverture utile de 78 à 82 mm, des objets de moins de 2 mm à 72 mm, et « environ 90 % des prises sans pivot ». C’est la forme de B0.1, la main à trois doigts prévue pour le bras (plus haut), cotée en détail. Nous l’avons construite en simulation telle qu’elle était cotée, puis corrigée, au même banc.",
+   "Le banc : six objets posés sur une table, un fil d’acier de 2 mm couché, un stylo, une pièce de 25 cents à plat, une balle de ping-pong, une canette vide et une canette pleine. La main les prend par le dessus, les canettes par le côté, les lève de 80 mm, puis tout est secoué. Chaque tendon est tiré par un SG90, le petit servo de nos robots, sur une poulie de 5 mm : 35,3 N quand le servo bloque, 15,7 mm de course. Le poignet est un chariot fixe : pas encore de bras. Et tout est simulé (MuJoCo) : rien n’est imprimé."
+  ],
+  "texte_en": [
+   "An analysis submitted to us described a “minimum hand” with three fingers: three identical 60 mm fingers, two facing each other like a pinch, the third placed next to the first and turned 45° inward; a 38 × 44 × 16 mm palm; five tendons pulled from the forearm; 75 to 90 g. It promised a useful opening of 78 to 82 mm, objects from under 2 mm to 72 mm, and “about 90% of grasps without pivoting”. It is the shape of B0.1, the three-finger hand planned for the arm (above), specified in detail. We built it in simulation as specified, then corrected it, at the same bench.",
+   "The bench: six objects on a table, a 2 mm steel wire lying down, a pen, a 25-cent coin lying flat, a ping-pong ball, an empty can and a full can. The hand takes them from above, the cans from the side, lifts them by 80 mm, then everything is shaken. Each tendon is pulled by an SG90, the small servo of our robots, on a 5 mm pulley: 35.3 N when the servo stalls, 15.7 mm of travel. The wrist is a fixed carriage: no arm yet. And everything is simulated (MuJoCo): nothing is printed."
+  ],
+  "manche1_titre_fr": "La première manche : la main telle qu’elle était cotée",
+  "manche1_titre_en": "The first round: the hand as it was specified",
+  "manche1_fr": [
+   "Elle pince bien ce qui est petit et posé : le stylo, la pièce, prise par sa tranche, et la balle, 5 essais sur 5 chacun, secousse comprise, avec 2,38 N au bout de chaque doigt. Mais ses promesses ne tiennent pas, une à une. Avec ses propres cotes, elle s’ouvre de 55,2 mm entre les bouts, pas de 78 à 82 : les doigts se referment devant la canette de 66 mm sans la toucher, vide comme pleine (0 sur 5). Le fil de 2 mm lui échappe (0 sur 5) : deux doigts qui tournent chacun autour d’une charnière ne sont pas une pince parallèle, et leurs bouts se rejoignent juste au-dessus du fil. Le troisième doigt, à côté du premier et tourné de 45°, bute sur lui dès 2,1° de flexion. Deux doigts côte à côte demandent une paume de 27 mm d’épaisseur, pas 16 ; elle pèse alors 91,5 g en PLA plein. Et « environ 90 % des prises » devient 3 objets sur 6.",
+   "Ce qui est juste, mesuré au même banc : la pince entre les deux doigts face à face, sur les petits objets ; l’ordre de grandeur de la masse (66,5 g imprimée à 70 % de matière, 91,5 g pleine : les 75 à 90 g annoncés sont entre les deux) ; le berceau formé par le premier et le troisième doigt, le deuxième en face, qui est bien la prise d’une canette, une fois la main assez ouverte ; le deuxième doigt décalé en face du milieu des deux autres, qui fait moins tourner la balle quand le troisième doigt est libre (au deuxième banc : 3,0° contre 7,7°) ; trois doigts identiques et cinq tendons, qui suffisent à la pince comme à la prise."
+  ],
+  "manche1_en": [
+   "It pinches small objects lying flat well: the pen, the coin, taken by its edge, and the ball, 5 trials out of 5 each, shake included, with 2.38 N at each fingertip. But its promises do not hold, one by one. With its own dimensions, it opens 55.2 mm between the tips, not 78 to 82: the fingers close in front of the 66 mm can without touching it, empty or full (0 out of 5). The 2 mm wire escapes it (0 out of 5): two fingers each turning about a hinge are not a parallel gripper, and their tips meet just above the wire. The third finger, next to the first and turned 45°, runs into it from 2.1° of flexion. Two fingers side by side need a 27 mm thick palm, not 16; the hand then weighs 91.5 g in solid PLA. And “about 90% of grasps” becomes 3 objects out of 6.",
+   "What is right, measured at the same bench: the pinch between the two facing fingers, on small objects; the order of magnitude of the mass (66.5 g printed at 70% material, 91.5 g solid: the announced 75 to 90 g lie between the two); the cradle formed by the first and third fingers, the second facing them, which is indeed how to hold a can, once the hand opens wide enough; the second finger offset to face the middle of the other two, which makes the ball turn less when the third finger is free (at the second bench: 3.0° versus 7.7°); three identical fingers and five tendons, enough for the pinch and for the grasp."
+  ],
+  "planche1": {
+   "img": "/mains/main3-manche1.jpg",
+   "largeur": 1920,
+   "hauteur": 1196,
+   "alt_fr": "Six vues de la main simulée à trois doigts, un doigt bleu, un orange et un vert sous une paume grise : elle tient un fil, un stylo, une pièce et une balle au-dessus d’une table ; les deux canettes rouges restent sur la table.",
+   "alt_en": "Six views of the simulated three-finger hand, one blue, one orange and one green finger under a grey palm: it holds a wire, a pen, a coin and a ball above a table; the two red cans stay on the table.",
+   "texte_fr": "La première manche, 0,5 s après la levée de 80 mm, avant la secousse : pour chaque objet, la meilleure des six variantes essayées (le troisième doigt à 45° ou à 90°, le deuxième décalé ou non). Le fil n’est tenu, 3 fois sur 5, que par le troisième doigt posé sur son bout, de travers : pas par la pince. Les canettes ne sont jamais touchées. Les étiquettes de l’image sont celles du cahier.",
+   "texte_en": "The first round, 0.5 s after the 80 mm lift, before the shake: for each object, the best of the six variants tried (the third finger at 45° or at 90°, the second offset or not). The wire is held, 3 times out of 5, only by the third finger resting on its end, crooked: not by the pinch. The cans are never touched. The labels in the image are in French, as in the notebook."
+  },
+  "manche2_titre_fr": "La deuxième manche : une seule main, corrigée, pour les six objets",
+  "manche2_titre_en": "The second round: one hand, corrected, for all six objects",
+  "manche2_fr": [
+   "Nous l’avons corrigée une cote à la fois, puis toutes ensemble, avec une règle : une seule main, les mêmes réglages pour tous les objets. Les doigts reposent ouverts à -45° au lieu de -15° : 111,4 mm entre les bouts, assez pour faire le tour d’une canette. Le troisième doigt s’écarte à 21 mm du premier : il se ferme sans le toucher. Son angle, essayé à 30, 45 et 60° : à 60°, il pousse le long de la rangée des deux doigts, où rien ne lui répond, et la canette pleine tombe ; à 30 et 45°, presque jeu égal. Le deuxième doigt reste décalé de 7 mm.",
+   "Pour le fil, un calcul simple dit qu’aucun bout rigide ne suffit. Un point du doigt, à 60 mm de sa charnière, décrit un arc : il passe au plus bas avant d’arriver au fil, 2,2 mm plus bas qu’au moment où il le touche. Posée pour que ce plus bas passe à 0,5 mm de la table, la pince touche donc le fil à 2,7 mm de hauteur au moins, au-dessus d’un fil de 2 mm, quelle que soit la forme du bout. Ce qui y échappe, le plus simplement : un ongle qui recule. Une lame de PLA de 1 × 10 mm au bout des deux doigts de la pince, au ras de leur face intérieure, qui dépasse de 3 mm et recule de 3 mm au plus sur un ressort (0,3 N) : elle touche la table, recule, puis ressort en la suivant, et le fil se retrouve pincé entre les deux lames, à hauteur de son axe.",
+   "Douze mains au même banc (le troisième doigt à 30, 45 ou 60°, le deuxième décalé ou non, avec ou sans ongles) : 540 essais. Sans ongles, aucune ne prend le fil, 0 sur 5 pour toutes les six ; avec, 5 sur 5 pour toutes les six. La main retenue, par une règle écrite avant les essais (le plus d’objets tenus, puis le plus d’essais tenus, puis la secousse la plus forte, puis la plus petite rotation), a son troisième doigt à 30° : elle tient les six objets, 30 essais sur 30. La même à 45° aussi ; la rotation médiane des objets dans la main les départage, 1,26° contre 1,71°."
+  ],
+  "manche2_en": [
+   "We corrected it one dimension at a time, then all together, with one rule: a single hand, the same settings for every object. The fingers rest open at -45° instead of -15°: 111.4 mm between the tips, enough to go around a can. The third finger moves 21 mm away from the first: it closes without touching it. Its angle, tried at 30, 45 and 60°: at 60°, it pushes along the row of the two fingers, where nothing answers it, and the full can falls; at 30 and 45°, nearly a tie. The second finger stays offset by 7 mm.",
+   "For the wire, a simple calculation says no rigid tip is enough. A point of the finger, 60 mm from its hinge, moves on an arc: it is at its lowest before reaching the wire, 2.2 mm lower than when it touches it. Placed so that this lowest point passes 0.5 mm above the table, the pinch therefore touches the wire at a height of 2.7 mm at least, above a 2 mm wire, whatever the shape of the tip. The simplest way out: a nail that slides back. A 1 × 10 mm PLA blade at the tip of the two pinching fingers, flush with their inner face, which sticks out by 3 mm and slides back by 3 mm at most on a spring (0.3 N): it touches the table, slides back, then comes out again following it, and the wire ends up pinched between the two blades, at the height of its axis.",
+   "Twelve hands at the same bench (the third finger at 30, 45 or 60°, the second offset or not, with or without nails): 540 trials. Without nails, none takes the wire, 0 out of 5 for all six; with them, 5 out of 5 for all six. The selected hand, by a rule written before the trials (the most objects held, then the most trials held, then the strongest shake, then the smallest rotation), has its third finger at 30°: it holds the six objects, 30 trials out of 30. The same at 45° does too; the median rotation of the objects in the hand separates them, 1.26° versus 1.71°."
+  ],
+  "film": "main3-six-objets",
+  "film_en": "main3-six-objets-en",
+  "film_titre_fr": "La main corrigée prend les six objets, l’un après l’autre",
+  "film_titre_en": "The corrected hand takes the six objects, one after the other",
+  "film_texte_fr": "Les six essais du banc au placement du centre, en temps réel : l’approche, la fermeture, la levée de 80 mm, puis 2 s de secousse. Le fil est pincé entre les deux ongles ; la pièce, à plat, par sa tranche ; la balle, dans les trois doigts ; les canettes, prises par le côté, le premier et le troisième doigt en berceau, le deuxième en face, caché derrière la canette. La caméra monte avec la levée. Simulé : aucune vraie main n’a fait ce geste. Environ 40 secondes.",
+  "film_texte_en": "The bench’s six trials at the centre placement, in real time: the approach, the closing, the 80 mm lift, then 2 s of shaking. The wire is pinched between the two nails; the coin, flat, by its edge; the ball, in the three fingers; the cans, taken from the side, the first and third fingers as a cradle, the second facing them, hidden behind the can. The camera rises with the lift. Simulated: no real hand has made this movement. About 40 seconds.",
+  "film_alt_fr": "La main simulée à trois doigts, un doigt bleu, un orange et un vert sous une paume grise, prend tour à tour un fil, un stylo, une pièce, une balle blanche et deux canettes rouges sur un sol de studio clair, les lève et les secoue.",
+  "film_alt_en": "The simulated three-finger hand, one blue, one orange and one green finger under a grey palm, takes in turn a wire, a pen, a coin, a white ball and two red cans on a light studio floor, lifts them and shakes them.",
+  "tableau_titre_fr": "Ce qu’elle tient, objet par objet",
+  "tableau_titre_en": "What it holds, object by object",
+  "tableau_note_fr": "Tenus sur 5 après la levée et la secousse, avec le même geste dans les deux manches : la pince à deux doigts pour le fil, le stylo et la pièce, les trois doigts pour la balle et les canettes. Glissement et rotation : la médiane des essais tenus de la main corrigée, dans la main, à la fin. Lâché à : une seconde secousse, qui grandit de 2 à 20 m/s² en 6 s, sur les essais tenus de la balle et des canettes ; « jamais » : encore tenu à 20 m/s².",
+  "tableau_note_en": "Held out of 5 after the lift and the shake, with the same gesture in both rounds: the two-finger pinch for the wire, the pen and the coin, all three fingers for the ball and the cans. Slip and rotation: the median of the corrected hand’s held trials, within the hand, at the end. Let go at: a second shake, growing from 2 to 20 m/s² in 6 s, on the held trials of the ball and the cans; “never”: still held at 20 m/s².",
+  "planche2": {
+   "img": "/mains/main3-manche2.jpg",
+   "largeur": 1920,
+   "hauteur": 1248,
+   "alt_fr": "Six vues de la main corrigée : un fil pincé entre deux lames claires au bout des doigts, un stylo, une pièce, une balle dans les trois doigts, et deux canettes rouges levées, tenues par le côté.",
+   "alt_en": "Six views of the corrected hand: a wire pinched between two light blades at the fingertips, a pen, a coin, a ball in the three fingers, and two red cans lifted, held from the side.",
+   "texte_fr": "La deuxième manche : la main retenue, les six objets, 0,5 s après la levée de 80 mm. Sous chaque vue : tenu sur 5, le glissement et la rotation, la secousse croissante. Les étiquettes de l’image sont celles du cahier.",
+   "texte_en": "The second round: the selected hand, the six objects, 0.5 s after the 80 mm lift. Under each view: held out of 5, the slip and the rotation, the growing shake. The labels in the image are in French, as in the notebook."
+  },
+  "fiche_titre_fr": "Sa fiche",
+  "fiche_titre_en": "Its spec sheet",
+  "fiche": [
+   {
+    "k_fr": "La main",
+    "v_fr": "B0.1 corrigée : le troisième doigt à 30° et à 21 mm du premier, le deuxième décalé de 7 mm, un ongle coulissant au bout des deux doigts de la pince",
+    "k_en": "The hand",
+    "v_en": "B0.1 corrected: the third finger at 30° and 21 mm from the first, the second offset by 7 mm, a sliding nail at the tip of the two pinching fingers"
+   },
+   {
+    "k_fr": "Les cotes",
+    "v_fr": "une paume de 38 × 44 × 33 mm ; trois doigts identiques de 60 mm (phalanges de 25, 20 et 15 mm ; sections de 12, 11 et 10 mm) ; 98 mm de long, 101 avec l’ongle",
+    "k_en": "Dimensions",
+    "v_en": "a 38 × 44 × 33 mm palm; three identical 60 mm fingers (phalanges of 25, 20 and 15 mm; sections of 12, 11 and 10 mm); 98 mm long, 101 with the nail"
+   },
+   {
+    "k_fr": "Les articulations",
+    "v_fr": "trois par doigt : la première de -45° à 90°, la deuxième de 0 à 100°, la troisième de 0 à 80° ; des ressorts rouvrent la main",
+    "k_en": "Joints",
+    "v_en": "three per finger: the first from -45° to 90°, the second from 0 to 100°, the third from 0 to 80°; springs open the hand again"
+   },
+   {
+    "k_fr": "Les moteurs",
+    "v_fr": "5 tendons, 5 SG90 dans l’avant-bras, sur des poulies de 5 mm : 35,3 N et 15,7 mm de course chacun",
+    "k_en": "Motors",
+    "v_en": "5 tendons, 5 SG90s in the forearm, on 5 mm pulleys: 35.3 N and 15.7 mm of travel each"
+   },
+   {
+    "k_fr": "Les ongles",
+    "v_fr": "une lame de PLA de 1 × 10 × 11 mm, qui dépasse de 3 mm et recule de 3 mm, poussée à 0,3 N",
+    "k_en": "Nails",
+    "v_en": "a 1 × 10 × 11 mm PLA blade, which sticks out by 3 mm and slides back by 3 mm, pushed at 0.3 N"
+   },
+   {
+    "k_fr": "La masse",
+    "v_fr": "104,6 g en PLA plein, axes, vis et ressorts compris ; 75,8 g imprimée à 70 % de matière",
+    "k_en": "Mass",
+    "v_en": "104.6 g in solid PLA, pins, screws and springs included; 75.8 g printed at 70% material"
+   },
+   {
+    "k_fr": "La force",
+    "v_fr": "2,33 N au bout de chaque doigt de la pince ; serrant un cylindre de Ø 30 mm, 8,1, 6,3 et 7,6 N",
+    "k_en": "Force",
+    "v_en": "2.33 N at the tip of each pinching finger; squeezing a Ø 30 mm cylinder, 8.1, 6.3 and 7.6 N"
+   },
+   {
+    "k_fr": "L’ouverture",
+    "v_fr": "111,4 mm entre les bouts, au repos",
+    "k_en": "Opening",
+    "v_en": "111.4 mm between the tips, at rest"
+   },
+   {
+    "k_fr": "Le poignet de G80",
+    "v_fr": "0,593 N·m avec la canette pleine tenue : 31,0 % de son servo (STS3215, 1,912 N·m) ; 6,1 % sans la canette",
+    "k_en": "G80’s wrist",
+    "v_en": "0.593 N·m with the full can held: 31.0% of its servo (STS3215, 1.912 N·m); 6.1% without the can"
+   }
+  ],
+  "limites_titre_fr": "Ce qu’elle fait mal",
+  "limites_titre_en": "What it does badly",
+  "limites_fr": [
+   "Pour le fil, le troisième doigt doit rester ouvert : fermé dessus, il le met en travers et la main le lâche (0 sur 5).",
+   "En pince, ce troisième doigt reste ouvert à -45° et dépasse sur le côté : il heurtera ce qui est à côté de l’objet. Fermé seul, à 30°, il touche le deuxième doigt.",
+   "La canette pleine glisse entre 14,9 et 16,9 m/s² de secousse : au bout des doigts, l’ongle de PLA tient moins que le patin de TPU (17,8 m/s² en médiane sans ongles). Une balle sur cinq glisse dès 8,5 m/s².",
+   "La pièce, le troisième doigt fermé dessus : 4 sur 5 seulement.",
+   "Elle pèse 104,6 g en PLA plein, plus que la borne de 95 g que nous nous étions donnée : sa paume de 33 mm pèse à elle seule 71,8 g, et n’a besoin de cette épaisseur qu’à sa face avant.",
+   "L’ongle n’existe qu’en simulation : la lame imprimée, son ressort et son frottement dans sa fente restent à mesurer sur une vraie pièce."
+  ],
+  "limites_en": [
+   "For the wire, the third finger must stay open: closed on it, it turns it crosswise and the hand lets go (0 out of 5).",
+   "In the pinch, this third finger stays open at -45° and sticks out to the side: it will hit whatever is next to the object. Closed alone, at 30°, it touches the second finger.",
+   "The full can slips between 14.9 and 16.9 m/s² of shaking: at the fingertips, the PLA nail holds less than the TPU pad (17.8 m/s² median without nails). One ball in five slips from 8.5 m/s².",
+   "The coin, with the third finger closed on it: only 4 out of 5.",
+   "It weighs 104.6 g in solid PLA, more than the 95 g bound we had set ourselves: its 33 mm palm alone weighs 71.8 g, and only needs that thickness at its front face.",
+   "The nail exists only in simulation: the printed blade, its spring and its friction in its slot remain to be measured on a real part."
+  ],
+  "taille_fr": "Sa taille : c’est une main à l’échelle 1:2, celle de G80, notre robot de 80 cm (simulé). Son poignet la porte, la canette pleine tenue, à 31 % de son servo. N0.8, à l’échelle 1:4, ne peut pas la porter : sa main doit tenir dans environ 5 cm et peser 20 g au plus (plus haut).",
+  "taille_en": "Its size: this is a 1:2 scale hand, the one for G80, our 80 cm robot (simulated). Its wrist carries it, with the full can held, at 31% of its servo. N0.8, at 1:4 scale, cannot carry it: its hand must fit in about 5 cm and weigh 20 g at most (above).",
+  "suite_fr": "La suite : apprendre une prise sur cette main, l’objet tiré au hasard, ce banc comme juge et ses gestes écrits à la main comme la référence à battre ; la poser au bout du bras de G80 et mesurer ses servos ; amincir sa paume. Rien n’est imprimé ni acheté.",
+  "suite_en": "Next: learning a grasp on this hand, the object drawn at random, this bench as the judge and its scripted gestures as the reference to beat; mounting it at the end of G80’s arm and measuring its servos; thinning its palm. Nothing is printed or bought.",
+  "tableau": [
+   {
+    "id": "fil",
+    "cotee": 0,
+    "corrigee": 5,
+    "glissement_mm": 0.06,
+    "rotation_deg": 0.4,
+    "rampe": [],
+    "objet_fr": "Le fil, Ø 2 × 40 mm, 1 g",
+    "geste_fr": "la pince, deux doigts",
+    "cotee_fr": "0 sur 5",
+    "corrigee_fr": "5 sur 5",
+    "glissement_fr": "0,06 mm",
+    "rotation_fr": "0,4°",
+    "lache_fr": "—",
+    "objet_en": "The wire, Ø 2 × 40 mm, 1 g",
+    "geste_en": "the pinch, two fingers",
+    "cotee_en": "0 out of 5",
+    "corrigee_en": "5 out of 5",
+    "glissement_en": "0.06 mm",
+    "rotation_en": "0.4°",
+    "lache_en": "—"
+   },
+   {
+    "id": "stylo",
+    "cotee": 5,
+    "corrigee": 5,
+    "glissement_mm": 0.45,
+    "rotation_deg": 0.0,
+    "rampe": [],
+    "objet_fr": "Le stylo, Ø 8 × 140 mm, 10 g",
+    "geste_fr": "la pince, deux doigts",
+    "cotee_fr": "5 sur 5",
+    "corrigee_fr": "5 sur 5",
+    "glissement_fr": "0,45 mm",
+    "rotation_fr": "0,0°",
+    "lache_fr": "—",
+    "objet_en": "The pen, Ø 8 × 140 mm, 10 g",
+    "geste_en": "the pinch, two fingers",
+    "cotee_en": "5 out of 5",
+    "corrigee_en": "5 out of 5",
+    "glissement_en": "0.45 mm",
+    "rotation_en": "0.0°",
+    "lache_en": "—"
+   },
+   {
+    "id": "piece",
+    "cotee": 5,
+    "corrigee": 5,
+    "glissement_mm": 0.07,
+    "rotation_deg": 0.1,
+    "rampe": [],
+    "objet_fr": "La pièce, Ø 24 × 2 mm, 4,4 g, à plat",
+    "geste_fr": "la pince, deux doigts",
+    "cotee_fr": "5 sur 5",
+    "corrigee_fr": "5 sur 5",
+    "glissement_fr": "0,07 mm",
+    "rotation_fr": "0,1°",
+    "lache_fr": "—",
+    "objet_en": "The coin, Ø 24 × 2 mm, 4.4 g, flat",
+    "geste_en": "the pinch, two fingers",
+    "cotee_en": "5 out of 5",
+    "corrigee_en": "5 out of 5",
+    "glissement_en": "0.07 mm",
+    "rotation_en": "0.1°",
+    "lache_en": "—"
+   },
+   {
+    "id": "balle",
+    "cotee": 5,
+    "corrigee": 5,
+    "glissement_mm": 1.9,
+    "rotation_deg": 4.5,
+    "rampe": [
+     20.0,
+     8.48,
+     20.0,
+     20.0,
+     20.0
+    ],
+    "objet_fr": "La balle, Ø 40 mm, 2,7 g",
+    "geste_fr": "les trois doigts",
+    "cotee_fr": "5 sur 5",
+    "corrigee_fr": "5 sur 5",
+    "glissement_fr": "1,90 mm",
+    "rotation_fr": "4,5°",
+    "lache_fr": "8,5 m/s² pour 1 sur 5 ; jamais les 4 autres",
+    "objet_en": "The ball, Ø 40 mm, 2.7 g",
+    "geste_en": "all three fingers",
+    "cotee_en": "5 out of 5",
+    "corrigee_en": "5 out of 5",
+    "glissement_en": "1.90 mm",
+    "rotation_en": "4.5°",
+    "lache_en": "8.5 m/s² for 1 of 5; never the other 4"
+   },
+   {
+    "id": "canette-vide",
+    "cotee": 0,
+    "corrigee": 5,
+    "glissement_mm": 1.84,
+    "rotation_deg": 2.1,
+    "rampe": [
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0
+    ],
+    "objet_fr": "La canette vide, Ø 66 × 120 mm, 15 g",
+    "geste_fr": "les trois doigts",
+    "cotee_fr": "0 sur 5",
+    "corrigee_fr": "5 sur 5",
+    "glissement_fr": "1,84 mm",
+    "rotation_fr": "2,1°",
+    "lache_fr": "jamais",
+    "objet_en": "The empty can, Ø 66 × 120 mm, 15 g",
+    "geste_en": "all three fingers",
+    "cotee_en": "0 out of 5",
+    "corrigee_en": "5 out of 5",
+    "glissement_en": "1.84 mm",
+    "rotation_en": "2.1°",
+    "lache_en": "never"
+   },
+   {
+    "id": "canette-pleine",
+    "cotee": 0,
+    "corrigee": 5,
+    "glissement_mm": 1.48,
+    "rotation_deg": 3.2,
+    "rampe": [
+     14.98,
+     14.87,
+     16.92,
+     15.01,
+     14.95
+    ],
+    "objet_fr": "La canette pleine, la même, 350 g",
+    "geste_fr": "les trois doigts",
+    "cotee_fr": "0 sur 5",
+    "corrigee_fr": "5 sur 5",
+    "glissement_fr": "1,48 mm",
+    "rotation_fr": "3,2°",
+    "lache_fr": "de 14,9 à 16,9 m/s²",
+    "objet_en": "The full can, the same, 350 g",
+    "geste_en": "all three fingers",
+    "cotee_en": "0 out of 5",
+    "corrigee_en": "5 out of 5",
+    "glissement_en": "1.48 mm",
+    "rotation_en": "3.2°",
+    "lache_en": "from 14.9 to 16.9 m/s²"
+   }
+  ]
  }
 }

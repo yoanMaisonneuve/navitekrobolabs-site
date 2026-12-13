@@ -10,6 +10,7 @@
 import Base from '../layouts/Base.astro';
 import DessinBras from '../components/DessinBras.astro';
 import donnees from '../data/mains.json';
+import pageEx from '../data/exercices/page.json';
 import '../styles/pages.css';
 
 // Un nombre reste collé à son unité (une espace insécable) : un téléphone ne coupe jamais « 7,2 » de « g » (la règle de la page des robots).
@@ -17,8 +18,17 @@ const fr = (s: string) =>
 	(s || '')
 		.replace(/ ([:;?!»])/g, ' $1')
 		.replace(/« /g, '« ')
+		.replace(/Ø /g, 'Ø ')
 		.replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ') // les milliers restent ensemble : « 2 000 € » ne se coupe jamais en « 2 / 000 € »
-		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|W|A|Ω|%|\$|€|£|CHF|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1 ');
+		.replace(/(\d) (?=(?:V|°\/s|kg·cm|kg|g|cm\/s|cm|mm|m|N·m|N|W|A|Ω|%|\$|€|£|CHF|min|s|h)(?![A-Za-zÀ-ÿ]))/g, '$1 ');
+// 13.12.2026 : le newton (« 2,33 N ») et le diamètre (« Ø 30 ») restent aussi collés à leur nombre.
+// Les cahiers : un lien quand le cahier est en ligne (la liste que tient la page des exercices), sinon « pas encore en ligne ».
+const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
+const EN_LIGNE = new Set<string>(pageEx.cahiers_en_ligne);
+// La main à trois doigts (13.12.2026, R-342) : une analyse qu'on nous a soumise, vérifiée en simulation, puis la main corrigée qui
+// tient les six objets du banc (donnees.trois_doigts : navitek-recherche/mains/trois-doigts.json, son tableau calculé dans les
+// essais du banc par construire_mains.py).
+const T3 = donnees.trois_doigts;
 
 type Main = (typeof donnees.mains)[number];
 const familles = donnees.familles.map((f) => ({ ...f, mains: donnees.mains.filter((m: Main) => m.famille === f.id) }));
@@ -41,7 +51,7 @@ const exos = donnees.exercices.map((f) => {
 	current="mains"
 >
 	<header class="p-tete">
-		<p class="p-sur">Les mains · veille et plan · 3, 5 et 6 décembre 2026</p>
+		<p class="p-sur">Les mains · veille et plan · 3, 5, 6 et 13 décembre 2026</p>
 		<h1 class="p-titre">Vingt mains qu’on peut construire, et celle qu’il faut à N0.8</h1>
 		<p class="p-chapeau">
 			Nos robots n’ont pas encore de mains. Au bout du bras, N0.8 porte un bloc imprimé de 7&nbsp;grammes, sans doigts&nbsp;; le bras B0,
@@ -50,7 +60,9 @@ const exos = donnees.exercices.map((f) => {
 			leur licence. Puis nous avons calculé, sur le modèle de N0.8, ce que ses mains peuvent peser et ce qu’elles doivent être, mis nos
 			premières mains au studio de la simulation, et écrit le cahier de leurs exercices. Le 5&nbsp;décembre, la LEAP Hand, libre et la
 			paume vers le bas, a appris en simulation à avancer sur ses bouts de doigts, à petits pas qui glissaient&nbsp;; le 6, à la force de
-			ses vrais moteurs, à avancer presque sans glisser.
+			ses vrais moteurs, à avancer presque sans glisser. Le 13&nbsp;décembre, nous avons vérifié en simulation une main à trois doigts
+			qu’on nous avait proposée, puis nous l’avons corrigée&nbsp;: une seule main tient maintenant les six objets de son banc, du fil de
+			2&nbsp;mm à la canette pleine.
 		</p>
 	</header>
 
@@ -327,7 +339,117 @@ const exos = donnees.exercices.map((f) => {
 					</figcaption>
 				</figure>
 			)}
-			<p class="p-ref">le cahier&nbsp;: {donnees.marche.cahier} (pas encore en ligne)</p>
+			<p class="p-ref">
+				le cahier&nbsp;:{' '}
+				{EN_LIGNE.has(donnees.marche.cahier) ? (
+					<a href={RECHERCHE + donnees.marche.cahier} rel="noopener">{donnees.marche.cahier}</a>
+				) : (
+					`${donnees.marche.cahier} (pas encore en ligne)`
+				)}
+			</p>
+		</article>
+	</section>
+
+	<section class="p-section" id="trois-doigts">
+		<p class="p-code">{T3.sur_fr}</p>
+		<h2>{fr(T3.h2_fr)}</h2>
+		<article class="p-carte mn-carte mn-ma">
+			<p class="mn-ma-tete">
+				<span class="mn-ma-nom">{T3.nom_fr}</span><span class="mn-cache"> : </span>
+				<span class={`puce ${T3.cls}`}>{T3.etat_fr}</span>
+			</p>
+			<h3 class="mn-titre">{fr(T3.titre_fr)}</h3>
+			<p class="mn-ma-regle">{fr(T3.regle_fr)}</p>
+			<div class="mn-ma-chiffres">
+				{T3.chiffres.map((c) => (
+					<div>
+						<strong>{fr(c.a_fr)}</strong>
+						<span>{fr(c.b_fr)}</span>
+					</div>
+				))}
+			</div>
+			{T3.texte_fr.map((t) => (
+				<p>{fr(t)}</p>
+			))}
+			<h4 class="mn-sous">{fr(T3.manche1_titre_fr)}</h4>
+			{T3.manche1_fr.map((t) => (
+				<p>{fr(t)}</p>
+			))}
+			<figure class="p-image mn-planche">
+				<a href={T3.planche1.img}>
+					<img src={T3.planche1.img} alt={T3.planche1.alt_fr} width={T3.planche1.largeur} height={T3.planche1.hauteur} loading="lazy" />
+				</a>
+				<figcaption>{fr(T3.planche1.texte_fr)}</figcaption>
+			</figure>
+			<h4 class="mn-sous">{fr(T3.manche2_titre_fr)}</h4>
+			{T3.manche2_fr.map((t) => (
+				<p>{fr(t)}</p>
+			))}
+			<figure class="p-film">
+				<video
+					src={`/mains/${T3.film}.mp4`}
+					poster={`/mains/${T3.film}.jpg`}
+					controls
+					playsinline
+					muted
+					loop
+					preload="none"
+					aria-label={`${T3.film_titre_fr} : ${T3.film_alt_fr}`}
+				/>
+				<figcaption>
+					<b>{fr(T3.film_titre_fr)}</b>
+					<span>{fr(T3.film_texte_fr)}</span>
+				</figcaption>
+			</figure>
+			<h4 class="mn-sous">{fr(T3.tableau_titre_fr)}</h4>
+			<div class="mn-tab mn-tab-td" role="region" aria-label={T3.tableau_titre_fr} tabindex="0">
+				<table>
+					<thead>
+						<tr><th>L’objet</th><th>Le geste</th><th>Telle que cotée</th><th>Corrigée</th><th>Glissement</th><th>Rotation</th><th>Lâché à</th></tr>
+					</thead>
+					<tbody>
+						{T3.tableau.map((x) => (
+							<tr>
+								<td>{fr(x.objet_fr)}</td>
+								<td>{x.geste_fr}</td>
+								<td>{fr(x.cotee_fr)}</td>
+								<td><b>{fr(x.corrigee_fr)}</b></td>
+								<td>{fr(x.glissement_fr)}</td>
+								<td>{x.rotation_fr}</td>
+								<td>{fr(x.lache_fr)}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+			<p class="mn-ma-regle">{fr(T3.tableau_note_fr)}</p>
+			<figure class="p-image mn-planche">
+				<a href={T3.planche2.img}>
+					<img src={T3.planche2.img} alt={T3.planche2.alt_fr} width={T3.planche2.largeur} height={T3.planche2.hauteur} loading="lazy" />
+				</a>
+				<figcaption>{fr(T3.planche2.texte_fr)}</figcaption>
+			</figure>
+			<h4 class="mn-sous">{fr(T3.fiche_titre_fr)}</h4>
+			<dl class="mn-fiche">
+				{T3.fiche.map((f) => (
+					<div>
+						<dt>{f.k_fr}</dt>
+						<dd>{fr(f.v_fr)}</dd>
+					</div>
+				))}
+			</dl>
+			<h4 class="mn-sous">{fr(T3.limites_titre_fr)}</h4>
+			<ul class="mn-limites">
+				{T3.limites_fr.map((t) => (
+					<li>{fr(t)}</li>
+				))}
+			</ul>
+			<p>{fr(T3.taille_fr)}</p>
+			<p>{fr(T3.suite_fr)}</p>
+			<p class="p-ref">
+				le cahier&nbsp;:{' '}
+				{EN_LIGNE.has(T3.cahier) ? <a href={RECHERCHE + T3.cahier} rel="noopener">{T3.cahier}</a> : `${T3.cahier} (pas encore en ligne)`}
+			</p>
 		</article>
 	</section>
 
@@ -359,8 +481,9 @@ const exos = donnees.exercices.map((f) => {
 		<h2>Ce qui vient</h2>
 		<ol class="p-etapes">
 			<li>
-				<strong>Les mains du bras, en simulation.</strong> Les trois mains prévues pour le bras B0 (à deux, trois doigts, et trois doigts à
-				120°) seront départagées sur les exercices où l’on prend et pose un objet. <a href="/bras">La page du bras</a> les décrit.
+				<strong>Les mains du bras, en simulation.</strong> La main à trois doigts, corrigée, tient les six objets de son banc (plus
+				haut)&nbsp;; elle apprendra à prendre un objet, puis ira au bout du bras de G80. La main à trois doigts à 120° reste à modéliser.
+				<a href="/bras">La page du bras</a> les décrit.
 			</li>
 			<li>
 				<strong>Une main à l’échelle de N0.8.</strong> Un seul petit moteur, des doigts fermés par un tendon, essayée d’abord en
@@ -705,5 +828,72 @@ const exos = donnees.exercices.map((f) => {
 	.mn-chiffres {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		margin: 1.4rem 0;
+	}
+	/* 13.12.2026 : la main à trois doigts (R-342) : les intertitres de la fiche, les planches (un lien vers l'image entière), le tableau des
+	   six objets (il défile dans son cadre sur un téléphone, jamais la page), la fiche technique et ce qu'elle fait mal */
+	.mn-ma .p-ref a {
+		color: var(--c-accent);
+		text-decoration: underline;
+		text-decoration-color: var(--c-accent-bright);
+		text-underline-offset: 3px;
+	}
+	.mn-sous {
+		margin: 0.9rem 0 0;
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: 1.08rem;
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+	.mn-planche a {
+		display: block;
+		border: 1px solid var(--c-rule);
+		border-radius: 12px;
+		overflow: hidden;
+		background: #fff;
+	}
+	.mn-planche img {
+		border-radius: 0;
+	}
+	.mn-tab-td {
+		margin-top: 0.2rem;
+	}
+	.mn-tab-td table {
+		min-width: 720px;
+	}
+	.mn-tab-td td b {
+		font-weight: 700;
+		color: var(--c-accent);
+	}
+	.mn-fiche {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+		gap: 0.6rem 1rem;
+		margin: 0.1rem 0 0.2rem;
+	}
+	.mn-fiche div {
+		border-top: 2px solid var(--c-accent-bright);
+		padding-top: 0.35rem;
+		min-width: 0;
+	}
+	.mn-fiche dt {
+		font-size: 0.74rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--c-muted);
+	}
+	.mn-fiche dd {
+		margin: 0.15rem 0 0;
+		font-size: 0.92rem;
+		line-height: 1.4;
+		font-variant-numeric: tabular-nums;
+	}
+	.mn-limites {
+		margin: 0;
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.35rem;
+		font-size: 0.95rem;
+		line-height: 1.5;
 	}
 </style>
