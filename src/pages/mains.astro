@@ -405,15 +405,15 @@ const exos = donnees.exercices.map((f) => {
 			<div class="mn-tab mn-tab-td" role="region" aria-label={T3.tableau_titre_fr} tabindex="0">
 				<table>
 					<thead>
-						<tr><th>L’objet</th><th>Le geste</th><th>Telle que cotée</th><th>Corrigée</th><th>Glissement</th><th>Rotation</th><th>Lâché à</th></tr>
+						<tr><th>L’objet</th><th>Corrigée</th><th>Telle que cotée</th><th>Le geste</th><th>Glissement</th><th>Rotation</th><th>Lâché à</th></tr>
 					</thead>
 					<tbody>
 						{T3.tableau.map((x) => (
 							<tr>
 								<td>{fr(x.objet_fr)}</td>
-								<td>{x.geste_fr}</td>
-								<td>{fr(x.cotee_fr)}</td>
 								<td><b>{fr(x.corrigee_fr)}</b></td>
+								<td>{fr(x.cotee_fr)}</td>
+								<td>{x.geste_fr}</td>
 								<td>{fr(x.glissement_fr)}</td>
 								<td>{x.rotation_fr}</td>
 								<td>{fr(x.lache_fr)}</td>
@@ -859,7 +859,12 @@ const exos = donnees.exercices.map((f) => {
 		margin-top: 0.2rem;
 	}
 	.mn-tab-td table {
-		min-width: 720px;
+		min-width: 600px;
+		font-size: 0.86rem;
+	}
+	.mn-tab-td th,
+	.mn-tab-td td {
+		padding: 6px 8px;
 	}
 	.mn-tab-td td b {
 		font-weight: 700;
