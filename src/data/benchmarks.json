@@ -404,11 +404,17 @@
     "statut": "",
     "exercice": "Le reste de la locomotion de HumanoidBench, sans mains : s'asseoir, monter un escalier, ramper, sauter des haies, monter une pente (seuils 750 pour s'asseoir, 700 pour le reste)",
     "corps": "Le Unitree H1 de HumanoidBench sans mains (19 actionneurs), leurs scènes copiées sans changement",
-    "note": "Notre PPO, de zéro, aux mêmes réglages que walk, stand et run : 3 graines par tâche, 50 M de pas pour s'asseoir (chaise fixe) et ramper, 100 M pour le reste, sur notre carte RTX 3060 Ti ; la récompense de chaque tâche recopiée terme pour terme et vérifiée contre leur code (R-337 § 4). 14 graines sur 18 atteignent le seuil au moins une fois, 10 finissent au-dessus. Les films montrent chaque tâche faite, pas une triche, mais souvent en bonds, de travers, ou assis une jambe en l'air : les récompenses ne disent rien de la façon de poser le pied, ni des jambes et des bras quand on est assis. Aucun contact jeté par notre portage dans ces courses sans mains.",
+    "note": "Notre PPO, de zéro, aux mêmes réglages que walk, stand et run : 3 graines par tâche, 50 M de pas pour s'asseoir (chaise fixe) et ramper, 100 M pour le reste, sur notre carte RTX 3060 Ti ; la récompense de chaque tâche recopiée terme pour terme et vérifiée contre leur code (R-337 section 4). Aux premières courses (12 décembre 2026), 14 graines sur 18 atteignent le seuil au moins une fois, 10 finissent au-dessus ; quatre s'arrêtent sur une divergence numérique de notre portage (les trois de la pente, une pour s'asseoir). Le 13 décembre 2026, quatre relances avec une garde contre elle (trois pour la pente, une pour s'asseoir) vont au bout : les quatre atteignent le seuil et finissent au-dessus. Les films montrent chaque tâche faite, pas une triche, mais souvent en bonds, de travers, ou assis une jambe en l'air : les récompenses ne disent rien de la façon de poser le pied, ni des jambes et des bras quand on est assis. Aucun contact jeté par notre portage dans ces courses sans mains.",
     "chiffres": [
      {
       "quoi": "h1-sit_simple-v0 : s'asseoir sur une chaise fixe, seuil 750",
-      "valeur": "3 graines sur 3, en 2 à 3 minutes (4 à 6 M de pas) ; une des trois arrêtée ensuite par une panne numérique de notre portage, à refaire. Le film : il s'assoit vraiment, mais de biais, une jambe tendue, le pied jamais au sol",
+      "valeur": "3 graines sur 3, en 2 à 3 minutes (4 à 6 M de pas) ; l'une (337041) arrêtée ensuite à 16,7 M par une divergence numérique de notre portage. Sa relance (337044), après une garde contre la divergence numérique : 750 à 4,03 M de pas (1,7 minute), sans redescendre sous le seuil, 904,3 en fin, à 50 M ; la garde a remis au départ un monde non fini, sans arrêter la course. Les films : 337042 s'assoit vraiment, mais de biais, une jambe tendue, le pied jamais au sol ; 337044 s'assoit les deux pieds au sol 88 % du temps, mais les bras tenus à leur borne, un bras levé devant lui",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-sit_simple-v0 contre les publiés : des repères avec mains, pas un face-à-face",
+      "valeur": "aucun chiffre sans mains publié sur cette tâche ; les leurs sont avec mains (61 actionneurs), sur MuJoCo CPU 3.1.6 : pas le même robot. Au seuil de 750, au critère de nos lignes (le premier point d'évaluation au-dessus) : TD-MPC2 publié à 0,85 et 1,05 M de pas, DreamerV3 à 2,81 et 3,75 M, chacun sur 2 graines sur 3 ; nos quatre graines sans mains entre 4,0 et 6,1 M (la relance 337044 à 4,03 M) : eux en moins de pas. À 2 M, 337044 702,5, TD-MPC2 publié 290 ; 749 ; 509, DreamerV3 sur sa courbe 243 ; 180 ; 182 ; à 10 M, 337044 911,4, DreamerV3 publié 861 ; 514 ; 548. Nous sur notre portage MuJoCo Warp 4.0.1 : nous ne disons pas que nous les battons",
       "simule": true,
       "reserve": ""
      },
@@ -438,7 +444,13 @@
      },
      {
       "quoi": "h1-slide-v0 : monter et descendre des pentes, seuil 700",
-      "valeur": "1 graine sur 3, à 40 M de pas (24 minutes) ; les trois courses arrêtées par une panne numérique de notre portage (un défaut de notre code, pas un résultat d'apprentissage), à refaire. Le film, à 40 M : il monte et descend trois pentes de 1,75 m en marchant, puis pivote au pied de la troisième",
+      "valeur": "3 graines sur 3, à 62,0, 54,1 et 46,0 M de pas (38,8, 32,9 et 28,7 minutes), et elles y restent jusqu'à 100 M : 828,5, 847,7 et 847,6 en fin (médiane 847,6). Relancées après une garde contre la divergence numérique, un écart à leur protocole (leur MuJoCo CPU remet de lui-même un état non fini) : elle a remis au départ 0, 1 et 2 mondes non finis selon la course, à l'apprentissage, sans arrêter de course. Avant la garde, les trois premières courses : 1 graine sur 3 au seuil, à 40 M (24 minutes), et les trois arrêtées par une divergence numérique de notre portage (un défaut de notre code, pas un résultat d'apprentissage). Le film de la meilleure (337035, 847,7) : il monte et descend trois pentes de 1,75 m et gravit les deux tiers de la quatrième en 20 s, 33,7 m, sans chute ; mais le torse tourné de 59° du trajet, les bras écartés en balancier : la tâche faite, d'une démarche qui n'est pas humaine",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-slide-v0 contre les publiés : des repères avec mains, pas un face-à-face",
+      "valeur": "HumanoidBench ne publie aucun chiffre sans mains sur cette tâche ; ses chiffres sont ceux du H1 avec mains (61 actionneurs), sur MuJoCo CPU 3.1.6, DreamerV3 et SAC à 10 M de pas, TD-MPC2 à 2 M : ce n'est pas le même robot. Au seuil de 700, au critère de nos lignes (le premier point d'évaluation au-dessus) : personne de publié ; le plus haut point de toutes leurs courbes est 425,3 (DreamerV3, à 9,75 M), TD-MPC2 au plus 163,2, SAC 28,1. Nos trois courbes passent 425,3 à 42,1, 46,0 et 48,1 M, quatre à cinq fois les pas de DreamerV3, et le seuil entre 46,0 et 62,0 M. Aux mêmes pas, DreamerV3 et TD-MPC2 vont bien plus vite : à 2 M, nous 15,8 ; 24,4 ; 20,5, TD-MPC2 publié 132 ; 163 ; 128, DreamerV3 sur sa courbe 70,0 ; 54,5 ; 51,1 ; à 10 M, nous 45,3 ; 33,3 ; 48,2, DreamerV3 publié 363 ; 354 ; 322 (sept à onze fois plus), SAC 11 ; 15 ; 13 ; DreamerV3 passe nos niveaux de 10 M entre 1,1 et 1,8 M, TD-MPC2 entre 0,11 et 0,26 M. Nous sur notre portage MuJoCo Warp 4.0.1, sans mains (19 actionneurs) : nous ne disons pas que nous les battons",
       "simule": true,
       "reserve": ""
      },
@@ -456,6 +468,13 @@
       "reserve": "",
       "film": "/benchmarks/h1-sitsimple-337042.mp4",
       "affiche": "/benchmarks/h1-sitsimple-337042-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-sitsimple-337044-planche.png",
+      "legende": "h1-sit_simple-v0, graine 337044 (904,3, la relance après la garde) : il s'assoit en moins de 1,8 s et ne bouge plus, le torse droit, les jambes allongées devant lui, les deux pieds au sol 88 % du temps : mieux que 337042 ; mais les bras tenus à leur borne, un bras levé devant lui tout l'épisode ; la récompense ne dit rien des bras. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "",
+      "film": "/benchmarks/h1-sitsimple-337044.mp4",
+      "affiche": "/benchmarks/h1-sitsimple-337044-affiche.jpg"
      },
      {
       "url": "/benchmarks/h1-sithard-337052-planche.png",
@@ -486,8 +505,15 @@
       "affiche": "/benchmarks/h1-hurdle-337012-affiche.jpg"
      },
      {
+      "url": "/benchmarks/h1-slide-337035-planche.png",
+      "legende": "h1-slide-v0, graine 337035 à 100 M (847,7, la meilleure finale, relancée après la garde) : il monte et descend trois pentes de 1,75 m et gravit les deux tiers de la quatrième en 20 s, 33,7 m, sans chute ; à petites foulées courues, 6,2 pas par seconde, aucun pied au sol 38 % du temps ; le torse tourné de 59° du trajet, les bras écartés en balancier, les pieds qui glissent : une démarche qui n'est pas humaine. Ses 64 départs rejoués : aucune chute. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "",
+      "film": "/benchmarks/h1-slide-337035.mp4",
+      "affiche": "/benchmarks/h1-slide-337035-affiche.jpg"
+     },
+     {
       "url": "/benchmarks/h1-slide-337031-40M-planche.png",
-      "legende": "h1-slide-v0, graine 337031 à 40 M (781,7, la seule politique saine au-dessus du seuil) : il monte et descend trois pentes de 1,75 m en marchant, face au trajet, 31,0 m en 20 s ; au pied de la troisième pente il pivote, et 2 départs sur 9 tombent aux derniers pas. Douze images sur 20 s, sans hasard. Simulé.",
+      "legende": "h1-slide-v0, graine 337031 à 40 M (781,7), une des trois premières courses, avant la garde, et la seule saine au-dessus du seuil parmi elles : il monte et descend trois pentes de 1,75 m en marchant, face au trajet, 31,0 m en 20 s ; au pied de la troisième pente il pivote, et 2 départs sur 9 tombent aux derniers pas. Douze images sur 20 s, sans hasard. Simulé.",
       "reserve": "",
       "film": "/benchmarks/h1-slide-337031-40M.mp4",
       "affiche": "/benchmarks/h1-slide-337031-40M-affiche.jpg"
@@ -2626,11 +2652,17 @@
     "statut": "",
     "exercice": "The rest of the HumanoidBench locomotion, without hands: sitting, climbing stairs, crawling, hurdles, a slope (thresholds 750 for sitting, 700 for the rest)",
     "corps": "The HumanoidBench Unitree H1 without hands (19 actuators), their scenes copied unchanged",
-    "note": "Our PPO, from scratch, at the same settings as walk, stand and run: 3 seeds per task, 50 M steps for sitting (fixed chair) and crawling, 100 M for the rest, on our RTX 3060 Ti card; each task's reward copied term by term and checked against their code (R-337 section 4). 14 seeds out of 18 reach the threshold at least once, 10 end above it. The films show each task done, not a cheat, but often in bounds, crooked, or sitting with one leg in the air: the rewards say nothing about how to place the foot, nor about the legs and arms when sitting. No contact dropped by our port in these runs without hands.",
+    "note": "Our PPO, from scratch, at the same settings as walk, stand and run: 3 seeds per task, 50 M steps for sitting (fixed chair) and crawling, 100 M for the rest, on our RTX 3060 Ti card; each task's reward copied term by term and checked against their code (R-337 section 4). In the first runs (December 12, 2026), 14 seeds out of 18 reach the threshold at least once, 10 end above it; four stop on a numerical divergence of our port (the three slope runs, one for sitting). On December 13, 2026, four reruns with a guard against it (three for the slope, one for sitting) go to the end: all four reach the threshold and end above it. The films show each task done, not a cheat, but often in bounds, crooked, or sitting with one leg in the air: the rewards say nothing about how to place the foot, nor about the legs and arms when sitting. No contact dropped by our port in these runs without hands.",
     "chiffres": [
      {
       "quoi": "h1-sit_simple-v0: sitting on a fixed chair, threshold 750",
-      "valeur": "3 seeds out of 3, in 2 to 3 minutes (4 to 6 M steps); one of the three later stopped by a numerical failure of our port, to be redone. The film: it really sits, but crooked, one leg stretched out, that foot never on the ground",
+      "valeur": "3 seeds out of 3, in 2 to 3 minutes (4 to 6 M steps); one of them (337041) later stopped at 16.7 M by a numerical divergence of our port. Its rerun (337044), after a guard against numerical divergence: 750 at 4.03 M steps (1.7 minutes), without dropping back below the threshold, 904.3 at the end, at 50 M; the guard put one non-finite world back at the start, without stopping the run. The films: 337042 really sits, but crooked, one leg stretched out, that foot never on the ground; 337044 sits with both feet on the ground 88% of the time, but the arms held at their limit, one arm raised in front of it",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-sit_simple-v0 against the published results: reference points with hands, not a head-to-head",
+      "valeur": "no number without hands published on this task; theirs are with hands (61 actuators), on MuJoCo CPU 3.1.6: not the same robot. At the 750 threshold, by the criterion of our rows (the first evaluation point above it): published TD-MPC2 at 0.85 and 1.05 M steps, DreamerV3 at 2.81 and 3.75 M, each on 2 seeds out of 3; our four seeds without hands between 4.0 and 6.1 M (the rerun 337044 at 4.03 M): they get there in fewer steps. At 2 M, 337044 702.5, published TD-MPC2 290; 749; 509, DreamerV3 on its curve 243; 180; 182; at 10 M, 337044 911.4, published DreamerV3 861; 514; 548. We run on our MuJoCo Warp 4.0.1 port: we do not say that we beat them",
       "simule": true,
       "reserve": ""
      },
@@ -2660,7 +2692,13 @@
      },
      {
       "quoi": "h1-slide-v0: climbing up and down slopes, threshold 700",
-      "valeur": "1 seed out of 3, at 40 M steps (24 minutes); all three runs stopped by a numerical failure of our port (a defect of our code, not a learning result), to be redone. The film, at 40 M: it walks up and down three 1.75 m slopes, then turns at the foot of the third",
+      "valeur": "3 seeds out of 3, at 62.0, 54.1 and 46.0 M steps (38.8, 32.9 and 28.7 minutes), and they stay there up to 100 M: 828.5, 847.7 and 847.6 at the end (median 847.6). Rerun after a guard against numerical divergence, a departure from their protocol (their MuJoCo CPU resets a non-finite state by itself): it put 0, 1 and 2 non-finite worlds back at the start depending on the run, during training, without stopping any run. Before the guard, the first three runs: 1 seed out of 3 at the threshold, at 40 M (24 minutes), and all three stopped by a numerical divergence of our port (a defect of our code, not a learning result). The film of the best one (337035, 847.7): it climbs up and down three 1.75 m slopes and two thirds of the fourth in 20 s, 33.7 m, without falling; but the torso turned 59° from the path, the arms spread out swinging: the task done, in a gait that is not human",
+      "simule": true,
+      "reserve": ""
+     },
+     {
+      "quoi": "h1-slide-v0 against the published results: reference points with hands, not a head-to-head",
+      "valeur": "HumanoidBench publishes no number without hands on this task; its numbers are those of the H1 with hands (61 actuators), on MuJoCo CPU 3.1.6, DreamerV3 and SAC at 10 M steps, TD-MPC2 at 2 M: it is not the same robot. At the 700 threshold, by the criterion of our rows (the first evaluation point above it): no published method; the highest point of all their curves is 425.3 (DreamerV3, at 9.75 M), TD-MPC2 at most 163.2, SAC 28.1. Our three curves pass 425.3 at 42.1, 46.0 and 48.1 M, four to five times the steps of DreamerV3, and the threshold between 46.0 and 62.0 M. At the same steps, DreamerV3 and TD-MPC2 go much faster: at 2 M, us 15.8; 24.4; 20.5, published TD-MPC2 132; 163; 128, DreamerV3 on its curve 70.0; 54.5; 51.1; at 10 M, us 45.3; 33.3; 48.2, published DreamerV3 363; 354; 322 (seven to eleven times more), SAC 11; 15; 13; DreamerV3 passes our 10 M levels between 1.1 and 1.8 M, TD-MPC2 between 0.11 and 0.26 M. We run on our MuJoCo Warp 4.0.1 port, without hands (19 actuators): we do not say that we beat them",
       "simule": true,
       "reserve": ""
      },
@@ -2678,6 +2716,13 @@
       "reserve": "",
       "film": "/benchmarks/h1-sitsimple-337042.mp4",
       "affiche": "/benchmarks/h1-sitsimple-337042-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1-sitsimple-337044-planche.png",
+      "legende": "h1-sit_simple-v0, seed 337044 (904.3, the rerun after the guard): it sits in under 1.8 s and stops moving, the torso upright, the legs stretched out in front of it, both feet on the ground 88% of the time: better than 337042; but the arms held at their limit, one arm raised in front of it for the whole episode; the reward says nothing about the arms. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
+      "film": "/benchmarks/h1-sitsimple-337044.mp4",
+      "affiche": "/benchmarks/h1-sitsimple-337044-affiche.jpg"
      },
      {
       "url": "/benchmarks/h1-sithard-337052-planche.png",
@@ -2708,8 +2753,15 @@
       "affiche": "/benchmarks/h1-hurdle-337012-affiche.jpg"
      },
      {
+      "url": "/benchmarks/h1-slide-337035-planche.png",
+      "legende": "h1-slide-v0, seed 337035 at 100 M (847.7, the best final, rerun after the guard): it climbs up and down three 1.75 m slopes and two thirds of the fourth in 20 s, 33.7 m, without falling; in short running strides, 6.2 steps per second, with no foot on the ground 38% of the time; the torso turned 59° from the path, the arms spread out swinging, the feet sliding: a gait that is not human. Its 64 replayed starts: no fall. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "",
+      "film": "/benchmarks/h1-slide-337035.mp4",
+      "affiche": "/benchmarks/h1-slide-337035-affiche.jpg"
+     },
+     {
       "url": "/benchmarks/h1-slide-337031-40M-planche.png",
-      "legende": "h1-slide-v0, seed 337031 at 40 M (781.7, the only healthy policy above the threshold): it walks up and down three 1.75 m slopes, facing the path, 31.0 m in 20 s; at the foot of the third slope it turns, and 2 starts out of 9 fall in the last steps. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "legende": "h1-slide-v0, seed 337031 at 40 M (781.7), one of the first three runs, before the guard, and the only healthy one above the threshold among them: it walks up and down three 1.75 m slopes, facing the path, 31.0 m in 20 s; at the foot of the third slope it turns, and 2 starts out of 9 fall in the last steps. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
       "reserve": "",
       "film": "/benchmarks/h1-slide-337031-40M.mp4",
       "affiche": "/benchmarks/h1-slide-337031-40M-affiche.jpg"
