@@ -37,10 +37,10 @@
    "corps": "N0.8a",
    "politique": "N0.8-R275-K16-P64-150281",
    "graines": "3 bench seeds (334001-334003); a single training run per policy",
-   "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s, zero command",
+   "essais_eval": "8 robots per seed, direction and level; 3 pushes at 3, 5 and 7 s; zero command, or 0.01 m/s (the smallest command learned) when a seed keeps fewer than 6 robots out of 8 standing without a push: the witness guard, which the verdict flags",
    "valeur": 0.0,
    "par_direction": null,
-   "verdict": "falls without any push (59/96 standing at rest): not measurable, score 0",
+   "verdict": "falls without any push (59/96 standing at rest, 67/96 at 0.01 m/s): not measurable at either command, score 0",
    "film": false,
    "simule": true
   },
