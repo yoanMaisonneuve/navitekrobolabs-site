@@ -55,8 +55,8 @@
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "PPO (stable-baselines3), tâche walk, en 10 M de pas",
-      "valeur": "jamais au seuil : 36, 36 et 37 sur 1 000",
+      "quoi": "PPO (stable-baselines3), tâche walk : la courbe publiée",
+      "valeur": "non citée comme un résultat de walk : leur courbe PPO publiée est la même, aux trois graines, sur 17 de leurs 31 tâches, walk, run et stand compris (36, 36 et 37 sur 1 000 en fin, partout)",
       "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
@@ -268,7 +268,7 @@
     "statut": "",
     "exercice": "La tâche walk de HumanoidBench (seuil 700)",
     "corps": "Le Unitree H1 de HumanoidBench, leur modèle copié sans changement",
-    "note": "Notre PPO, de zéro, à nos réglages : trois graines par tâche, 50 M de pas chacune, sur notre carte RTX 3060 Ti ; le portage vérifié contre leur code (R-328 § 4). Le score ne prouve pas une marche : le film de chaque politique montre des courses bondissantes, de biais ou de côté, parce que la récompense de walk paie toute vitesse de 1 m/s et plus sans demander de faire face au trajet. Nous ne savons pas si les agents publiés courent aussi : leur démarche n'est pas mesurée ici.",
+    "note": "Notre PPO, de zéro, à nos réglages : trois graines par tâche, 50 M de pas chacune, sur notre carte RTX 3060 Ti, et trois graines de plus pour h1hand-walk-v0 sur notre code corrigé ; le portage vérifié contre leur code (R-328 § 4). Le score ne prouve pas une marche : le film de chaque politique montre des courses bondissantes, de biais ou de côté, parce que la récompense de walk paie toute vitesse de 1 m/s et plus sans demander de faire face au trajet. Nous ne savons pas si les agents publiés courent aussi : leur démarche n'est pas mesurée ici.",
     "chiffres": [
      {
       "quoi": "h1-walk-v0 (sans mains) : le seuil de 700 atteint",
@@ -278,9 +278,9 @@
      },
      {
       "quoi": "h1hand-walk-v0 (avec les mains) : le seuil de 700 atteint",
-      "valeur": "en environ 63 minutes, 2 graines sur 3, à 44 M de pas",
+      "valeur": "4 graines sur 6 : sur notre premier code, 2 sur 3, à 44 M de pas, en environ 63 minutes (928,5 et 934,1 en fin) ; sur notre code corrigé, 2 sur 3, à 48,1 et 50,0 M, en 72 et 75 minutes, la seconde à la dernière évaluation (879,0 et 904,0 en fin)",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent."
+      "reserve": "Réserve levée (R-341) : notre premier code jetait des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais. Refaites sur notre code corrigé (1 024 lignes de contraintes par monde à l'apprentissage, 2 048 à l'évaluation, les débordements comptés exactement), avec trois graines neuves, ces courses n'en jettent presque plus : aucun à l'évaluation ; à l'apprentissage, 4 pas de physique d'un monde sur quelque 500 millions dans une course, aucun dans les deux autres. Le nombre de graines au seuil et le score final tiennent ; les deux graines du code corrigé y arrivent plus tard que les deux premières (48 et 50 M contre 44) ; notre cahier ne sépare pas la correction du hasard des graines."
      },
      {
       "quoi": "La physique",
@@ -290,9 +290,9 @@
      },
      {
       "quoi": "Ce que montre le film",
-      "valeur": "pas une marche : des courses bondissantes, de biais ou de côté ; sans mains, sans pied au sol 34 à 57 % du temps, à 1,5 à 2,3 m/s ; avec mains, 36 et 37 % du temps, à 1,2 et 2,5 m/s",
+      "valeur": "pas une marche : des courses bondissantes, de biais ou de côté ; sans mains, sans pied au sol 34 à 57 % du temps, à 1,5 à 2,3 m/s ; avec mains, 36 et 37 % du temps, à 1,2 et 2,5 m/s sur notre premier code ; sur notre code corrigé, la meilleure graine (341011) galope de côté elle aussi, 47 % du temps sans pied au sol, à 2,3 m/s, et la seconde (341013, mesurée sans image) court en sautillant de biais, 30 % du temps sans pied au sol, à 1,2 m/s",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent."
+      "reserve": "Réserve levée (R-341) : les films 328012 et 328013 viennent de notre premier code, qui jetait des contacts ; le code corrigé, qui n'en jette presque plus, donne les mêmes deux démarches (341011 et 341013)."
      }
     ],
     "planches": [
@@ -305,10 +305,17 @@
      },
      {
       "url": "/benchmarks/h1hand-walk-328013-planche.png",
-      "legende": "h1hand-walk-v0, graine 328013 : le meilleur score (934) galope de côté, le bassin à 49° du trajet, les pieds à 60 et 62°, 9 pas par seconde. Douze images sur 20 s, sans hasard. Simulé.",
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent.",
+      "legende": "h1hand-walk-v0, graine 328013, sur notre premier code : le meilleur score (934) galope de côté, le bassin à 49° du trajet, les pieds à 60 et 62°, 9 pas par seconde. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "Réserve levée (R-341) : notre premier code jetait des contacts (environ 0,001 à 0,008 % des pas de physique) ; sur notre code corrigé, la meilleure graine (341011, planche suivante) galope de côté de la même façon.",
       "film": "/benchmarks/h1hand-walk-328013.mp4",
       "affiche": "/benchmarks/h1hand-walk-328013-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1hand-walk-341011-planche.png",
+      "legende": "h1hand-walk-v0, graine 341011, sur notre code corrigé (904,0) : elle galope de côté comme la meilleure du premier code, le bassin à 55° du trajet, les pieds à 57 et 75°, 47 % du temps sans aucun pied au sol, à 2,3 m/s (46 m en 20 s) ; le pied droit seul au sol 39 % du temps, le gauche 14 %, et près d'une pose sur quatre se fait sur le même pied que la précédente : des sautillements. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "Sur notre code corrigé (R-341) : aucun contact jeté dans cette course, à l'apprentissage comme à l'évaluation.",
+      "film": "/benchmarks/h1hand-walk-341011.mp4",
+      "affiche": "/benchmarks/h1hand-walk-341011-affiche.jpg"
      }
     ],
     "essayer": {
@@ -329,7 +336,7 @@
     "statut": "",
     "exercice": "Se tenir debout et courir (HumanoidBench stand, seuil 800 ; run, seuil 700)",
     "corps": "Le Unitree H1 de HumanoidBench, leur modèle copié sans changement, sans et avec les mains",
-    "note": "Notre PPO, de zéro, aux réglages de walk, sur notre carte RTX 3060 Ti : 3 graines par tâche (5 pour h1-run, 2 pour h1hand-run), 50 M de pas pour stand, 100 M pour run. Simulé, MuJoCo 4.0.1 et non leur 3.1.6. Atteindre le seuil n'est pas le tenir. La récompense de stand ne lit que la vitesse du centre de masse ; celle de run paie toute vitesse dès 5 m/s sans demander de faire face au trajet ni de garder un appui : les sauts y sont payés comme une course. Nous ne savons pas si les agents publiés font de même.",
+    "note": "Notre PPO, de zéro, aux réglages de walk, sur notre carte RTX 3060 Ti : 3 graines par tâche (5 pour h1-run, 2 pour h1hand-run), et, refaites sur notre code corrigé, 2 graines de plus pour h1hand-run et 1 pour h1hand-stand ; 50 M de pas pour stand, 100 M pour run. Simulé, MuJoCo 4.0.1 et non leur 3.1.6. Atteindre le seuil n'est pas le tenir. La récompense de stand ne lit que la vitesse du centre de masse ; celle de run paie toute vitesse dès 5 m/s sans demander de faire face au trajet ni de garder un appui : les sauts y sont payés comme une course. Nous ne savons pas si les agents publiés font de même.",
     "chiffres": [
      {
       "quoi": "h1-stand-v0 (sans mains) : le seuil de 800 atteint",
@@ -345,21 +352,21 @@
      },
      {
       "quoi": "h1hand-run-v0 (avec les mains) : le seuil de 700 atteint",
-      "valeur": "2 graines sur 2 (deux seulement lancées), en 62 et 64 minutes, à 44 M de pas ; 907 à 909 en fin. Le film : des sauts plus qu'une course, de côté, à 7,1 m/s, 72 % du temps sans appui",
+      "valeur": "4 graines sur 4 : sur notre code corrigé, 2 sur 2, à 62,0 et 70,1 M de pas, en 94 et 113 minutes ; 906,7 et 899,5 en fin. Sur notre premier code, qui jetait des contacts : 2 sur 2, à 44 M, en 62 et 64 minutes ; 909 et 907 en fin. Le film (premier code) : des sauts plus qu'une course, de côté, à 7,1 m/s, 72 % du temps sans appui",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent."
+      "reserve": "Réserve levée (R-341) : notre premier code jetait des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais. Refaites sur notre code corrigé avec deux graines neuves, ces courses n'en jettent presque plus : aucun à l'évaluation ; à l'apprentissage, 1 pas de physique d'un monde sur quelque 1 000 millions dans une course, aucun dans l'autre. Les deux atteignent le seuil et y restent, au même score final, mais à 62 et 70 M au lieu de 44 : le chiffre change, celui du code corrigé d'abord. Notre cahier ne sépare pas la correction du hasard des graines."
      },
      {
       "quoi": "h1hand-stand-v0 (avec les mains) : le seuil de 800",
-      "valeur": "jamais : aucune graine sur 3 en 50 M de pas ; 94 à 283 en fin. Le film : il saute au départ, sautille et tombe à 5,2 s",
+      "valeur": "jamais : aucune graine sur 4 en 50 M de pas ; sur notre premier code, 0 sur 3, 94 à 283 en fin ; le témoin refait sur notre code corrigé (une graine), 162,5 en fin. Le film (premier code) : il saute au départ, sautille et tombe à 5,2 s",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent."
+      "reserve": "Réserve levée (R-341) : notre premier code jetait des contacts (environ 0,001 à 0,008 % des pas de physique) ; le témoin refait sur notre code corrigé n'en a jeté aucun, et n'atteint pas le seuil non plus. Une graine est un témoin, pas une mesure."
      },
      {
       "quoi": "Contre les publiés (avec les mains seulement)",
-      "valeur": "h1hand-stand : DreamerV3 publié 814 ; 880 ; 842 à 10 M de pas, nous au mieux 283 à 50 M. h1hand-run : DreamerV3 atteint 700 sur 1 graine sur 3, à 8,48 M ; TD-MPC2 (publié jusqu'à 2 M), PPO et SAC (jusqu'à 10 M) restent sous 80 ; nous, 2 graines sur 2 au seuil, à 44 M. Eux sur MuJoCo CPU 3.1.6, nous sur notre portage MuJoCo Warp 4.0.1. Sans mains, aucun journal publié : nos chiffres seuls",
+      "valeur": "h1hand-stand : DreamerV3 publié 814 ; 880 ; 842 à 10 M de pas, nous au mieux 283 à 50 M. h1hand-run : DreamerV3 atteint 700 sur 1 graine sur 3, à 8,48 M ; TD-MPC2 (publié jusqu'à 2 M) et SAC (jusqu'à 10 M) restent sous 80 ; nous, 4 graines sur 4 au seuil, à 62,0 et 70,1 M sur notre code corrigé (44 M sur le premier). La courbe PPO publiée est la même, aux trois graines, sur 17 de leurs 31 tâches, run et stand compris : nous ne la citons pas. Eux sur MuJoCo CPU 3.1.6, nous sur notre portage MuJoCo Warp 4.0.1. Sans mains, aucun journal publié : nos chiffres seuls",
       "simule": true,
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent."
+      "reserve": "Réserve levée (R-341) : refaites sur notre code corrigé, qui ne jette presque plus de contacts (aucun à l'évaluation ; 1 pas de physique d'un monde sur quelque 1 000 millions dans une course de run, aucun dans les deux autres), run atteint le seuil sur ses deux graines neuves, plus tard (62 et 70 M), et le témoin de stand ne l'atteint pas."
      }
     ],
     "planches": [
@@ -379,15 +386,15 @@
      },
      {
       "url": "/benchmarks/h1hand-run-336031-planche.png",
-      "legende": "h1hand-run-v0, graine 336031 (908,9) : le plus rapide, 7,06 m/s (141 m en 20 s), des sauts plus que des foulées, 72 % du temps sans appui, de côté (le bassin à 37° du trajet), un galop plus qu'une course, le genou droit au sol 7,3 % du temps. Douze images sur 20 s, sans hasard. Simulé.",
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent.",
+      "legende": "h1hand-run-v0, graine 336031, sur notre premier code (908,9) : le plus rapide, 7,06 m/s (141 m en 20 s), des sauts plus que des foulées, 72 % du temps sans appui, de côté (le bassin à 37° du trajet), un galop plus qu'une course, le genou droit au sol 7,3 % du temps. Douze images sur 20 s, sans hasard. Simulé.",
+      "reserve": "Réserve levée (R-341) : notre premier code jetait des contacts (environ 0,001 à 0,008 % des pas de physique) ; les deux graines refaites sur le code corrigé atteignent le même score final (906,7 et 899,5), plus tard ; leur démarche n'est pas filmée.",
       "film": "/benchmarks/h1hand-run-336031.mp4",
       "affiche": "/benchmarks/h1hand-run-336031-affiche.jpg"
      },
      {
       "url": "/benchmarks/h1hand-stand-336021-planche.png",
-      "legende": "h1hand-stand-v0, graine 336021, la meilleure (283,2) : il ne tient pas debout. Il saute dès le départ, les bras au ciel, puis sautille et piétine bras écartés, avance de 2 m et tombe à 5,2 s ; 58 départs sur 64 tombent. Son score, ce sont les quelques secondes debout avant la chute. Douze images sur les 5,2 s de l'épisode, jusqu'à la chute, sans hasard. Simulé.",
-      "reserve": "Réserve (R-337 § 9) : dans les courses avec mains, notre portage sur carte graphique (MuJoCo Warp) a jeté des contacts au-delà de sa capacité dans environ 0,001 à 0,008 % des pas de physique, ce que MuJoCo CPU, la physique de HumanoidBench, ne fait jamais ; l'effet sur le score n'est pas mesuré. R-341 refait ces courses sur notre code corrigé, avec de nouvelles graines (trois pour walk, deux pour run, une pour stand, mises en file le 13 décembre 2026) ; son verdict dira si ces chiffres changent.",
+      "legende": "h1hand-stand-v0, graine 336021, sur notre premier code, la meilleure (283,2) : il ne tient pas debout. Il saute dès le départ, les bras au ciel, puis sautille et piétine bras écartés, avance de 2 m et tombe à 5,2 s ; 58 départs sur 64 tombent. Son score, ce sont les quelques secondes debout avant la chute. Douze images sur les 5,2 s de l'épisode, jusqu'à la chute, sans hasard. Simulé.",
+      "reserve": "Réserve levée (R-341) : notre premier code jetait des contacts (environ 0,001 à 0,008 % des pas de physique) ; le témoin refait sur le code corrigé ne tient pas debout non plus (162,5 en fin) ; il n'est pas filmé.",
       "film": "/benchmarks/h1hand-stand-336021.mp4",
       "affiche": "/benchmarks/h1hand-stand-336021-affiche.jpg"
      }
@@ -404,11 +411,11 @@
     "statut": "",
     "exercice": "Le reste de la locomotion de HumanoidBench, sans mains : s'asseoir, monter un escalier, ramper, sauter des haies, monter une pente (seuils 750 pour s'asseoir, 700 pour le reste)",
     "corps": "Le Unitree H1 de HumanoidBench sans mains (19 actionneurs), leurs scènes copiées sans changement",
-    "note": "Notre PPO, de zéro, aux mêmes réglages que walk, stand et run : 3 graines par tâche, 50 M de pas pour s'asseoir (chaise fixe) et ramper, 100 M pour le reste, sur notre carte RTX 3060 Ti ; la récompense de chaque tâche recopiée terme pour terme et vérifiée contre leur code (R-337 section 4). Aux premières courses (12 décembre 2026), 14 graines sur 18 atteignent le seuil au moins une fois, 10 finissent au-dessus ; quatre s'arrêtent sur une divergence numérique de notre portage (les trois de la pente, une pour s'asseoir). Le 13 décembre 2026, quatre relances avec une garde contre elle (trois pour la pente, une pour s'asseoir) vont au bout : les quatre atteignent le seuil et finissent au-dessus. Les films montrent chaque tâche faite, pas une triche, mais souvent en bonds, de travers, ou assis une jambe en l'air : les récompenses ne disent rien de la façon de poser le pied, ni des jambes et des bras quand on est assis. Aucun contact jeté par notre portage dans ces courses sans mains.",
+    "note": "Notre PPO, de zéro, aux mêmes réglages que walk, stand et run : 3 graines par tâche, 50 M de pas pour s'asseoir (chaise fixe) et ramper, 100 M pour le reste, sur notre carte RTX 3060 Ti ; la récompense de chaque tâche recopiée terme pour terme et vérifiée contre leur code (R-337 section 4). Aux premières courses (12 décembre 2026), 14 graines sur 18 atteignent le seuil au moins une fois, 10 finissent au-dessus ; quatre s'arrêtent sur une divergence numérique de notre portage (les trois de la pente, une pour s'asseoir). Le 13 décembre 2026, quatre relances sur de nouvelles graines (337034 à 337036 pour la pente, 337044 pour s'asseoir), avec une garde contre elle, un écart à leur protocole (leur MuJoCo CPU remet de lui-même un état non fini), vont au bout : les quatre atteignent le seuil et finissent au-dessus. Les films montrent chaque tâche faite, pas une triche, mais souvent en bonds, de travers, ou assis une jambe en l'air : les récompenses ne disent rien de la façon de poser le pied, ni des jambes et des bras quand on est assis. Aucun contact jeté par notre portage dans ces courses sans mains.",
     "chiffres": [
      {
       "quoi": "h1-sit_simple-v0 : s'asseoir sur une chaise fixe, seuil 750",
-      "valeur": "3 graines sur 3, en 2 à 3 minutes (4 à 6 M de pas) ; l'une (337041) arrêtée ensuite à 16,7 M par une divergence numérique de notre portage. Sa relance (337044), après une garde contre la divergence numérique : 750 à 4,03 M de pas (1,7 minute), sans redescendre sous le seuil, 904,3 en fin, à 50 M ; la garde a remis au départ un monde non fini, sans arrêter la course. Les films : 337042 s'assoit vraiment, mais de biais, une jambe tendue, le pied jamais au sol ; 337044 s'assoit les deux pieds au sol 88 % du temps, mais les bras tenus à leur borne, un bras levé devant lui",
+      "valeur": "3 graines sur 3, en 2 à 3 minutes (4 à 6 M de pas) ; l'une (337041) arrêtée ensuite à 16,7 M par une divergence numérique de notre portage. Sa relance, sur une nouvelle graine (337044), après une garde contre la divergence numérique, un écart à leur protocole (leur MuJoCo CPU remet de lui-même un état non fini) : 750 à 4,03 M de pas (1,7 minute), sans redescendre sous le seuil, 904,3 en fin, à 50 M ; la garde a remis au départ un monde non fini, sans arrêter la course. Les films : 337042 s'assoit vraiment, mais de biais, une jambe tendue, le pied jamais au sol ; 337044 s'assoit les deux pieds au sol 88 % du temps, mais les bras tenus à leur borne, un bras levé devant lui",
       "simule": true,
       "reserve": ""
      },
@@ -444,7 +451,7 @@
      },
      {
       "quoi": "h1-slide-v0 : monter et descendre des pentes, seuil 700",
-      "valeur": "3 graines sur 3, à 62,0, 54,1 et 46,0 M de pas (38,8, 32,9 et 28,7 minutes), et elles y restent jusqu'à 100 M : 828,5, 847,7 et 847,6 en fin (médiane 847,6). Relancées après une garde contre la divergence numérique, un écart à leur protocole (leur MuJoCo CPU remet de lui-même un état non fini) : elle a remis au départ 0, 1 et 2 mondes non finis selon la course, à l'apprentissage, sans arrêter de course. Avant la garde, les trois premières courses : 1 graine sur 3 au seuil, à 40 M (24 minutes), et les trois arrêtées par une divergence numérique de notre portage (un défaut de notre code, pas un résultat d'apprentissage). Le film de la meilleure (337035, 847,7) : il monte et descend trois pentes de 1,75 m et gravit les deux tiers de la quatrième en 20 s, 33,7 m, sans chute ; mais le torse tourné de 59° du trajet, les bras écartés en balancier : la tâche faite, d'une démarche qui n'est pas humaine",
+      "valeur": "3 graines sur 3, à 62,0, 54,1 et 46,0 M de pas (38,8, 32,9 et 28,7 minutes), et elles y restent jusqu'à 100 M : 828,5, 847,7 et 847,6 en fin (médiane 847,6). Relancées sur trois nouvelles graines (337034 à 337036), après une garde contre la divergence numérique, un écart à leur protocole (leur MuJoCo CPU remet de lui-même un état non fini) : elle a remis au départ 0, 1 et 2 mondes non finis selon la course, à l'apprentissage, sans arrêter de course. Avant la garde, les trois premières courses : 1 graine sur 3 au seuil, à 40 M (24 minutes), et les trois arrêtées par une divergence numérique de notre portage (un défaut de notre code, pas un résultat d'apprentissage). Le film de la meilleure (337035, 847,7) : il monte et descend trois pentes de 1,75 m et gravit les deux tiers de la quatrième en 20 s, 33,7 m, sans chute ; mais le torse tourné de 59° du trajet, les bras écartés en balancier : la tâche faite, d'une démarche qui n'est pas humaine",
       "simule": true,
       "reserve": ""
      },
@@ -531,7 +538,7 @@
     "statut": "",
     "exercice": "S'asseoir, ramper et monter une pente, avec les mains (seuils 750 et 700) : la comparaison directe aux résultats publiés",
     "corps": "Le Unitree H1 de HumanoidBench avec ses deux mains Shadow (61 actionneurs, 151 mesures)",
-    "note": "Notre PPO, de zéro, aux mêmes réglages : 3 graines par tâche, 50 M de pas chacune, sur notre carte RTX 3060 Ti, et pour ramper 3 graines de plus sur notre code corrigé. Simulé. Les pas se comptent dans la même unité que les publiés ; les nôtres viennent de 4 096 mondes à la fois. Sans mains, le même PPO rampe au seuil sur 2 graines sur 3 et monte la pente au seuil sur 1 graine sur 3 ; avec les mains il échoue aux deux. Pour ramper, les relances sur notre code corrigé, qui ne jette presque plus de contacts, échouent comme les premières : les contacts jetés n'expliquaient pas l'échec. À nos réglages, notre PPO trouve un optimum au sol, pas la reptation ; la cause qui reste (les 42 actionneurs des mains, nos réglages) n'est pas séparée.",
+    "note": "Notre PPO, de zéro, aux mêmes réglages : 3 graines par tâche, 50 M de pas chacune, sur notre carte RTX 3060 Ti, et pour ramper 3 graines de plus sur notre code corrigé. Simulé. Les pas se comptent dans la même unité que les publiés ; les nôtres viennent de 4 096 mondes à la fois. Sans mains, à 50 M, le même PPO rampe au seuil sur 2 graines sur 3 et monte la pente au seuil sur 1 graine sur 3 (relancée après la garde : 461,2 ; 521,0 ; 794,1 à 50 M, puis 3 sur 3 à 100 M) ; avec les mains, à 50 M, il échoue aux deux. Pour ramper, les relances sur notre code corrigé, qui ne jette presque plus de contacts, échouent comme les premières : les contacts jetés n'expliquaient pas l'échec. À nos réglages, notre PPO trouve un optimum au sol, pas la reptation ; la cause qui reste (les 42 actionneurs des mains, nos réglages) n'est pas séparée.",
     "chiffres": [
      {
       "quoi": "h1hand-sit_simple-v0 : s'asseoir, seuil 750",
@@ -2303,8 +2310,8 @@
       "url": "https://github.com/carlosferrazza/humanoid-bench"
      },
      {
-      "quoi": "PPO (stable-baselines3), walk task, within 10 M steps",
-      "valeur": "never at the threshold: 36, 36 and 37 out of 1,000",
+      "quoi": "PPO (stable-baselines3), walk task: the published curve",
+      "valeur": "not cited as a walk result: their published PPO curve is the same, for all three seeds, on 17 of their 31 tasks, walk, run and stand included (36, 36 and 37 out of 1,000 at the end, everywhere)",
       "etiquette": "simule",
       "source": "R-327 § 2.1",
       "fiabilite": "L",
@@ -2516,7 +2523,7 @@
     "statut": "",
     "exercice": "The HumanoidBench walk task (threshold 700)",
     "corps": "The HumanoidBench Unitree H1, their model copied unchanged",
-    "note": "Our PPO, from scratch, at our settings: three seeds per task, 50 M steps each, on our RTX 3060 Ti card; the port checked against their code (R-328 section 4). The score does not prove a walk: the film of each policy shows bounding runs, sideways or slanted, because the walk reward pays any speed of 1 m/s or more without asking the robot to face its path. We do not know whether the published agents run too: their gait is not measured here.",
+    "note": "Our PPO, from scratch, at our settings: three seeds per task, 50 M steps each, on our RTX 3060 Ti card, and three more seeds for h1hand-walk-v0 on our corrected code; the port checked against their code (R-328 section 4). The score does not prove a walk: the film of each policy shows bounding runs, sideways or slanted, because the walk reward pays any speed of 1 m/s or more without asking the robot to face its path. We do not know whether the published agents run too: their gait is not measured here.",
     "chiffres": [
      {
       "quoi": "h1-walk-v0 (no hands): the 700 threshold reached",
@@ -2526,9 +2533,9 @@
      },
      {
       "quoi": "h1hand-walk-v0 (with hands): the 700 threshold reached",
-      "valeur": "in about 63 minutes, 2 seeds out of 3, at 44 M steps",
+      "valeur": "4 seeds out of 6: on our first code, 2 out of 3, at 44 M steps, in about 63 minutes (928.5 and 934.1 at the end); on our corrected code, 2 out of 3, at 48.1 and 50.0 M, in 72 and 75 minutes, the second one at the last evaluation (879.0 and 904.0 at the end)",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change."
+      "reserve": "Caveat lifted (R-341): our first code dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does. Redone on our corrected code (1,024 constraint rows per world in training, 2,048 in evaluation, the overflows counted exactly), with three new seeds, these runs drop almost none any more: none in evaluation; in training, 4 physics steps of one world out of some 500 million in one run, none in the other two. The number of seeds at the threshold and the final score hold; the two seeds of the corrected code get there later than the first two (48 and 50 M against 44); our notebook does not separate the correction from the luck of the seeds."
      },
      {
       "quoi": "The physics",
@@ -2538,9 +2545,9 @@
      },
      {
       "quoi": "What the film shows",
-      "valeur": "not a walk: bounding runs, slanted or sideways; without hands, no foot on the ground 34 to 57% of the time, at 1.5 to 2.3 m/s; with hands, 36 and 37% of the time, at 1.2 and 2.5 m/s",
+      "valeur": "not a walk: bounding runs, slanted or sideways; without hands, no foot on the ground 34 to 57% of the time, at 1.5 to 2.3 m/s; with hands, 36 and 37% of the time, at 1.2 and 2.5 m/s on our first code; on our corrected code, the best seed (341011) gallops sideways too, with no foot on the ground 47% of the time, at 2.3 m/s, and the second one (341013, measured without images) runs hopping slantwise, with no foot on the ground 30% of the time, at 1.2 m/s",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change."
+      "reserve": "Caveat lifted (R-341): the films 328012 and 328013 come from our first code, which dropped contacts; the corrected code, which drops almost none any more, gives the same two gaits (341011 and 341013)."
      }
     ],
     "planches": [
@@ -2553,10 +2560,17 @@
      },
      {
       "url": "/benchmarks/h1hand-walk-328013-planche.png",
-      "legende": "h1hand-walk-v0, seed 328013: the best score (934) gallops sideways, the pelvis at 49° to the path, the feet at 60 and 62°, 9 steps per second. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change.",
+      "legende": "h1hand-walk-v0, seed 328013, on our first code: the best score (934) gallops sideways, the pelvis at 49° to the path, the feet at 60 and 62°, 9 steps per second. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "Caveat lifted (R-341): our first code dropped contacts (about 0.001 to 0.008% of physics steps); on our corrected code, the best seed (341011, next image) gallops sideways in the same way.",
       "film": "/benchmarks/h1hand-walk-328013.mp4",
       "affiche": "/benchmarks/h1hand-walk-328013-affiche.jpg"
+     },
+     {
+      "url": "/benchmarks/h1hand-walk-341011-planche.png",
+      "legende": "h1hand-walk-v0, seed 341011, on our corrected code (904.0): it gallops sideways like the best one of the first code, the pelvis at 55° to the path, the feet at 57 and 75°, with no foot on the ground 47% of the time, at 2.3 m/s (46 m in 20 s); the right foot alone on the ground 39% of the time, the left 14%, and nearly one foot placement in four lands on the same foot as the previous one: hops. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "On our corrected code (R-341): no contact dropped in this run, in training as in evaluation.",
+      "film": "/benchmarks/h1hand-walk-341011.mp4",
+      "affiche": "/benchmarks/h1hand-walk-341011-affiche.jpg"
      }
     ],
     "essayer": {
@@ -2577,7 +2591,7 @@
     "statut": "",
     "exercice": "Standing and running (HumanoidBench stand, threshold 800; run, threshold 700)",
     "corps": "The HumanoidBench Unitree H1, their model copied unchanged, without and with the hands",
-    "note": "Our PPO, from scratch, at the walk settings, on our RTX 3060 Ti card: 3 seeds per task (5 for h1-run, 2 for h1hand-run), 50 M steps for stand, 100 M for run. Simulated, MuJoCo 4.0.1, not their 3.1.6. Reaching the threshold is not holding it. The stand reward reads only the speed of the centre of mass; the run reward pays any speed from 5 m/s up without asking the robot to face its path or keep a foothold: jumps are paid like a run. We do not know whether the published agents do the same.",
+    "note": "Our PPO, from scratch, at the walk settings, on our RTX 3060 Ti card: 3 seeds per task (5 for h1-run, 2 for h1hand-run), and, redone on our corrected code, 2 more seeds for h1hand-run and 1 for h1hand-stand; 50 M steps for stand, 100 M for run. Simulated, MuJoCo 4.0.1, not their 3.1.6. Reaching the threshold is not holding it. The stand reward reads only the speed of the centre of mass; the run reward pays any speed from 5 m/s up without asking the robot to face its path or keep a foothold: jumps are paid like a run. We do not know whether the published agents do the same.",
     "chiffres": [
      {
       "quoi": "h1-stand-v0 (no hands): the 800 threshold reached",
@@ -2593,21 +2607,21 @@
      },
      {
       "quoi": "h1hand-run-v0 (with hands): the 700 threshold reached",
-      "valeur": "2 seeds out of 2 (only two were run), in 62 and 64 minutes, at 44 M steps; 907 to 909 at the end. The film: jumps more than a run, sideways, at 7.1 m/s, with no foothold 72% of the time",
+      "valeur": "4 seeds out of 4: on our corrected code, 2 out of 2, at 62.0 and 70.1 M steps, in 94 and 113 minutes; 906.7 and 899.5 at the end. On our first code, which dropped contacts: 2 out of 2, at 44 M, in 62 and 64 minutes; 909 and 907 at the end. The film (first code): jumps more than a run, sideways, at 7.1 m/s, with no foothold 72% of the time",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change."
+      "reserve": "Caveat lifted (R-341): our first code dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does. Redone on our corrected code with two new seeds, these runs drop almost none any more: none in evaluation; in training, 1 physics step of one world out of some 1,000 million in one run, none in the other. Both reach the threshold and stay there, at the same final score, but at 62 and 70 M instead of 44: the number changes, the corrected code's first. Our notebook does not separate the correction from the luck of the seeds."
      },
      {
       "quoi": "h1hand-stand-v0 (with hands): the 800 threshold",
-      "valeur": "never: no seed out of 3 within 50 M steps; 94 to 283 at the end. The film: it jumps at the start, hops about and falls at 5.2 s",
+      "valeur": "never: no seed out of 4 within 50 M steps; on our first code, 0 out of 3, 94 to 283 at the end; the control seed redone on our corrected code (one seed), 162.5 at the end. The film (first code): it jumps at the start, hops about and falls at 5.2 s",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change."
+      "reserve": "Caveat lifted (R-341): our first code dropped contacts (about 0.001 to 0.008% of physics steps); the control seed redone on our corrected code dropped none, and does not reach the threshold either. One seed is a control, not a measurement."
      },
      {
       "quoi": "Against the published results (with hands only)",
-      "valeur": "h1hand-stand: published DreamerV3 814; 880; 842 at 10 M steps, us at best 283 at 50 M. h1hand-run: DreamerV3 reaches 700 on 1 seed out of 3, at 8.48 M; published TD-MPC2 (up to 2 M), PPO and SAC (up to 10 M) stay under 80; us, 2 seeds out of 2 at the threshold, at 44 M. They ran on MuJoCo CPU 3.1.6, we run on our MuJoCo Warp 4.0.1 port. Without hands, no published log: our numbers alone",
+      "valeur": "h1hand-stand: published DreamerV3 814; 880; 842 at 10 M steps, us at best 283 at 50 M. h1hand-run: DreamerV3 reaches 700 on 1 seed out of 3, at 8.48 M; published TD-MPC2 (up to 2 M) and SAC (up to 10 M) stay under 80; us, 4 seeds out of 4 at the threshold, at 62.0 and 70.1 M on our corrected code (44 M on the first one). The published PPO curve is the same, for all three seeds, on 17 of their 31 tasks, run and stand included: we do not cite it. They ran on MuJoCo CPU 3.1.6, we run on our MuJoCo Warp 4.0.1 port. Without hands, no published log: our numbers alone",
       "simule": true,
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change."
+      "reserve": "Caveat lifted (R-341): redone on our corrected code, which drops almost no contacts any more (none in evaluation; 1 physics step of one world out of some 1,000 million in one run of run, none in the other two), run reaches the threshold on its two new seeds, later (62 and 70 M), and the stand control seed does not."
      }
     ],
     "planches": [
@@ -2627,15 +2641,15 @@
      },
      {
       "url": "/benchmarks/h1hand-run-336031-planche.png",
-      "legende": "h1hand-run-v0, seed 336031 (908.9): the fastest, 7.06 m/s (141 m in 20 s), jumps more than strides, with no foothold 72% of the time, sideways (the pelvis at 37° to the path), a gallop more than a run, the right knee on the ground 7.3% of the time. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change.",
+      "legende": "h1hand-run-v0, seed 336031, on our first code (908.9): the fastest, 7.06 m/s (141 m in 20 s), jumps more than strides, with no foothold 72% of the time, sideways (the pelvis at 37° to the path), a gallop more than a run, the right knee on the ground 7.3% of the time. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "Caveat lifted (R-341): our first code dropped contacts (about 0.001 to 0.008% of physics steps); the two seeds redone on the corrected code reach the same final score (906.7 and 899.5), later; their gait is not filmed.",
       "film": "/benchmarks/h1hand-run-336031.mp4",
       "affiche": "/benchmarks/h1hand-run-336031-affiche.jpg"
      },
      {
       "url": "/benchmarks/h1hand-stand-336021-planche.png",
-      "legende": "h1hand-stand-v0, seed 336021, the best (283.2): it does not stay standing. It jumps right at the start, arms to the sky, then hops and shuffles with its arms spread, moves forward 2 m and falls at 5.2 s; 58 starts out of 64 fall. Its score is the few seconds standing before the fall. Twelve frames over the 5.2 s of the episode, up to the fall, without randomness. Simulated. (The labels in the image are in French.)",
-      "reserve": "Caveat (R-337 section 9): in the runs with hands, our graphics-card port (MuJoCo Warp) dropped contacts beyond its capacity in about 0.001 to 0.008% of physics steps, which MuJoCo CPU, the HumanoidBench physics, never does; the effect on the score is not measured. R-341 redoes these runs on our corrected code, with new seeds (three for walk, two for run, one for stand, queued on December 13, 2026); its verdict will say whether these numbers change.",
+      "legende": "h1hand-stand-v0, seed 336021, on our first code, the best (283.2): it does not stay standing. It jumps right at the start, arms to the sky, then hops and shuffles with its arms spread, moves forward 2 m and falls at 5.2 s; 58 starts out of 64 fall. Its score is the few seconds standing before the fall. Twelve frames over the 5.2 s of the episode, up to the fall, without randomness. Simulated. (The labels in the image are in French.)",
+      "reserve": "Caveat lifted (R-341): our first code dropped contacts (about 0.001 to 0.008% of physics steps); the control seed redone on the corrected code does not stay standing either (162.5 at the end); it is not filmed.",
       "film": "/benchmarks/h1hand-stand-336021.mp4",
       "affiche": "/benchmarks/h1hand-stand-336021-affiche.jpg"
      }
@@ -2652,11 +2666,11 @@
     "statut": "",
     "exercice": "The rest of the HumanoidBench locomotion, without hands: sitting, climbing stairs, crawling, hurdles, a slope (thresholds 750 for sitting, 700 for the rest)",
     "corps": "The HumanoidBench Unitree H1 without hands (19 actuators), their scenes copied unchanged",
-    "note": "Our PPO, from scratch, at the same settings as walk, stand and run: 3 seeds per task, 50 M steps for sitting (fixed chair) and crawling, 100 M for the rest, on our RTX 3060 Ti card; each task's reward copied term by term and checked against their code (R-337 section 4). In the first runs (December 12, 2026), 14 seeds out of 18 reach the threshold at least once, 10 end above it; four stop on a numerical divergence of our port (the three slope runs, one for sitting). On December 13, 2026, four reruns with a guard against it (three for the slope, one for sitting) go to the end: all four reach the threshold and end above it. The films show each task done, not a cheat, but often in bounds, crooked, or sitting with one leg in the air: the rewards say nothing about how to place the foot, nor about the legs and arms when sitting. No contact dropped by our port in these runs without hands.",
+    "note": "Our PPO, from scratch, at the same settings as walk, stand and run: 3 seeds per task, 50 M steps for sitting (fixed chair) and crawling, 100 M for the rest, on our RTX 3060 Ti card; each task's reward copied term by term and checked against their code (R-337 section 4). In the first runs (December 12, 2026), 14 seeds out of 18 reach the threshold at least once, 10 end above it; four stop on a numerical divergence of our port (the three slope runs, one for sitting). On December 13, 2026, four reruns on new seeds (337034 to 337036 for the slope, 337044 for sitting), with a guard against it, a departure from their protocol (their MuJoCo CPU resets a non-finite state by itself), go to the end: all four reach the threshold and end above it. The films show each task done, not a cheat, but often in bounds, crooked, or sitting with one leg in the air: the rewards say nothing about how to place the foot, nor about the legs and arms when sitting. No contact dropped by our port in these runs without hands.",
     "chiffres": [
      {
       "quoi": "h1-sit_simple-v0: sitting on a fixed chair, threshold 750",
-      "valeur": "3 seeds out of 3, in 2 to 3 minutes (4 to 6 M steps); one of them (337041) later stopped at 16.7 M by a numerical divergence of our port. Its rerun (337044), after a guard against numerical divergence: 750 at 4.03 M steps (1.7 minutes), without dropping back below the threshold, 904.3 at the end, at 50 M; the guard put one non-finite world back at the start, without stopping the run. The films: 337042 really sits, but crooked, one leg stretched out, that foot never on the ground; 337044 sits with both feet on the ground 88% of the time, but the arms held at their limit, one arm raised in front of it",
+      "valeur": "3 seeds out of 3, in 2 to 3 minutes (4 to 6 M steps); one of them (337041) later stopped at 16.7 M by a numerical divergence of our port. Its rerun, on a new seed (337044), after a guard against numerical divergence, a departure from their protocol (their MuJoCo CPU resets a non-finite state by itself): 750 at 4.03 M steps (1.7 minutes), without dropping back below the threshold, 904.3 at the end, at 50 M; the guard put one non-finite world back at the start, without stopping the run. The films: 337042 really sits, but crooked, one leg stretched out, that foot never on the ground; 337044 sits with both feet on the ground 88% of the time, but the arms held at their limit, one arm raised in front of it",
       "simule": true,
       "reserve": ""
      },
@@ -2692,7 +2706,7 @@
      },
      {
       "quoi": "h1-slide-v0: climbing up and down slopes, threshold 700",
-      "valeur": "3 seeds out of 3, at 62.0, 54.1 and 46.0 M steps (38.8, 32.9 and 28.7 minutes), and they stay there up to 100 M: 828.5, 847.7 and 847.6 at the end (median 847.6). Rerun after a guard against numerical divergence, a departure from their protocol (their MuJoCo CPU resets a non-finite state by itself): it put 0, 1 and 2 non-finite worlds back at the start depending on the run, during training, without stopping any run. Before the guard, the first three runs: 1 seed out of 3 at the threshold, at 40 M (24 minutes), and all three stopped by a numerical divergence of our port (a defect of our code, not a learning result). The film of the best one (337035, 847.7): it climbs up and down three 1.75 m slopes and two thirds of the fourth in 20 s, 33.7 m, without falling; but the torso turned 59° from the path, the arms spread out swinging: the task done, in a gait that is not human",
+      "valeur": "3 seeds out of 3, at 62.0, 54.1 and 46.0 M steps (38.8, 32.9 and 28.7 minutes), and they stay there up to 100 M: 828.5, 847.7 and 847.6 at the end (median 847.6). Rerun on three new seeds (337034 to 337036), after a guard against numerical divergence, a departure from their protocol (their MuJoCo CPU resets a non-finite state by itself): it put 0, 1 and 2 non-finite worlds back at the start depending on the run, during training, without stopping any run. Before the guard, the first three runs: 1 seed out of 3 at the threshold, at 40 M (24 minutes), and all three stopped by a numerical divergence of our port (a defect of our code, not a learning result). The film of the best one (337035, 847.7): it climbs up and down three 1.75 m slopes and two thirds of the fourth in 20 s, 33.7 m, without falling; but the torso turned 59° from the path, the arms spread out swinging: the task done, in a gait that is not human",
       "simule": true,
       "reserve": ""
      },
@@ -2779,7 +2793,7 @@
     "statut": "",
     "exercice": "Sitting, crawling and climbing a slope, with hands (thresholds 750 and 700): the direct comparison with the published results",
     "corps": "The HumanoidBench Unitree H1 with its two Shadow hands (61 actuators, 151 observations)",
-    "note": "Our PPO, from scratch, at the same settings: 3 seeds per task, 50 M steps each, on our RTX 3060 Ti card, and for crawling 3 more seeds on our corrected code. Simulated. Steps are counted in the same unit as the published ones; ours come from 4,096 worlds at once. Without hands, the same PPO crawls to the threshold on 2 seeds out of 3 and climbs the slope to the threshold on 1 seed out of 3; with hands it fails at both. For crawling, the reruns on our corrected code, which drops almost no contacts any more, fail like the first ones: the dropped contacts did not explain the failure. At our settings, our PPO finds an optimum on the ground, not crawling; the remaining cause (the 42 actuators of the hands, our settings) is not separated.",
+    "note": "Our PPO, from scratch, at the same settings: 3 seeds per task, 50 M steps each, on our RTX 3060 Ti card, and for crawling 3 more seeds on our corrected code. Simulated. Steps are counted in the same unit as the published ones; ours come from 4,096 worlds at once. Without hands, at 50 M, the same PPO crawls to the threshold on 2 seeds out of 3 and climbs the slope to the threshold on 1 seed out of 3 (rerun after the guard: 461.2; 521.0; 794.1 at 50 M, then 3 out of 3 at 100 M); with hands, at 50 M, it fails at both. For crawling, the reruns on our corrected code, which drops almost no contacts any more, fail like the first ones: the dropped contacts did not explain the failure. At our settings, our PPO finds an optimum on the ground, not crawling; the remaining cause (the 42 actuators of the hands, our settings) is not separated.",
     "chiffres": [
      {
       "quoi": "h1hand-sit_simple-v0: sitting, threshold 750",
