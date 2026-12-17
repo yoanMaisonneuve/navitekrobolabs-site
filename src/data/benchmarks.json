@@ -1,6 +1,7 @@
 {
  "fr": {
   "lu_le": "2026-12-11",
+  "maj": "2026-12-16",
   "publics": [
    {
     "cle": "humanoidbench",
@@ -366,7 +367,7 @@
       "quoi": "Contre les publiés (avec les mains seulement)",
       "valeur": "h1hand-stand : DreamerV3 publié 814 ; 880 ; 842 à 10 M de pas, nous au mieux 283 à 50 M. h1hand-run : DreamerV3 atteint 700 sur 1 graine sur 3, à 8,48 M ; TD-MPC2 (publié jusqu'à 2 M) et SAC (jusqu'à 10 M) restent sous 80 ; nous, 4 graines sur 4 au seuil, à 62,0 et 70,1 M sur notre code corrigé (44 M sur le premier). La courbe PPO publiée est la même, aux trois graines, sur 17 de leurs 31 tâches, run et stand compris : nous ne la citons pas. Eux sur MuJoCo CPU 3.1.6, nous sur notre portage MuJoCo Warp 4.0.1. Sans mains, aucun journal publié : nos chiffres seuls",
       "simule": true,
-      "reserve": "Réserve levée (R-341) : refaites sur notre code corrigé, qui ne jette presque plus de contacts (aucun à l'évaluation ; 1 pas de physique d'un monde sur quelque 1 000 millions dans une course de run, aucun dans les deux autres), run atteint le seuil sur ses deux graines neuves, plus tard (62 et 70 M), et le témoin de stand ne l'atteint pas."
+      "reserve": "Réserve levée (R-341) : refaites sur notre code corrigé, qui ne jette presque plus de contacts (aucun à l'évaluation ; 1 pas de physique d'un monde sur quelque 1 000 millions dans une course de run, aucun dans les deux autres), run atteint le seuil sur ses deux graines neuves, plus tard (62 et 70 M) ; notre cahier ne sépare pas la correction du hasard des graines ; et le témoin de stand ne l'atteint pas."
      }
     ],
     "planches": [
@@ -387,7 +388,7 @@
      {
       "url": "/benchmarks/h1hand-run-336031-planche.png",
       "legende": "h1hand-run-v0, graine 336031, sur notre premier code (908,9) : le plus rapide, 7,06 m/s (141 m en 20 s), des sauts plus que des foulées, 72 % du temps sans appui, de côté (le bassin à 37° du trajet), un galop plus qu'une course, le genou droit au sol 7,3 % du temps. Douze images sur 20 s, sans hasard. Simulé.",
-      "reserve": "Réserve levée (R-341) : notre premier code jetait des contacts (environ 0,001 à 0,008 % des pas de physique) ; les deux graines refaites sur le code corrigé atteignent le même score final (906,7 et 899,5), plus tard ; leur démarche n'est pas filmée.",
+      "reserve": "Réserve levée (R-341) : notre premier code jetait des contacts (environ 0,001 à 0,008 % des pas de physique) ; les deux graines refaites sur le code corrigé atteignent le même score final (906,7 et 899,5), plus tard, ce que notre cahier ne sépare pas du hasard des graines ; leur démarche n'est pas filmée.",
       "film": "/benchmarks/h1hand-run-336031.mp4",
       "affiche": "/benchmarks/h1hand-run-336031-affiche.jpg"
      },
@@ -2256,6 +2257,7 @@
  },
  "en": {
   "lu_le": "2026-12-11",
+  "maj": "2026-12-16",
   "publics": [
    {
     "cle": "humanoidbench",
@@ -2621,7 +2623,7 @@
       "quoi": "Against the published results (with hands only)",
       "valeur": "h1hand-stand: published DreamerV3 814; 880; 842 at 10 M steps, us at best 283 at 50 M. h1hand-run: DreamerV3 reaches 700 on 1 seed out of 3, at 8.48 M; published TD-MPC2 (up to 2 M) and SAC (up to 10 M) stay under 80; us, 4 seeds out of 4 at the threshold, at 62.0 and 70.1 M on our corrected code (44 M on the first one). The published PPO curve is the same, for all three seeds, on 17 of their 31 tasks, run and stand included: we do not cite it. They ran on MuJoCo CPU 3.1.6, we run on our MuJoCo Warp 4.0.1 port. Without hands, no published log: our numbers alone",
       "simule": true,
-      "reserve": "Caveat lifted (R-341): redone on our corrected code, which drops almost no contacts any more (none in evaluation; 1 physics step of one world out of some 1,000 million in one run of run, none in the other two), run reaches the threshold on its two new seeds, later (62 and 70 M), and the stand control seed does not."
+      "reserve": "Caveat lifted (R-341): redone on our corrected code, which drops almost no contacts any more (none in evaluation; 1 physics step of one world out of some 1,000 million in one run of run, none in the other two), run reaches the threshold on its two new seeds, later (62 and 70 M); our notebook does not separate the correction from the luck of the seeds; and the stand control seed does not reach the threshold."
      }
     ],
     "planches": [
@@ -2642,7 +2644,7 @@
      {
       "url": "/benchmarks/h1hand-run-336031-planche.png",
       "legende": "h1hand-run-v0, seed 336031, on our first code (908.9): the fastest, 7.06 m/s (141 m in 20 s), jumps more than strides, with no foothold 72% of the time, sideways (the pelvis at 37° to the path), a gallop more than a run, the right knee on the ground 7.3% of the time. Twelve frames over 20 s, without randomness. Simulated. (The labels in the image are in French.)",
-      "reserve": "Caveat lifted (R-341): our first code dropped contacts (about 0.001 to 0.008% of physics steps); the two seeds redone on the corrected code reach the same final score (906.7 and 899.5), later; their gait is not filmed.",
+      "reserve": "Caveat lifted (R-341): our first code dropped contacts (about 0.001 to 0.008% of physics steps); the two seeds redone on the corrected code reach the same final score (906.7 and 899.5), later, which our notebook does not separate from the luck of the seeds; their gait is not filmed.",
       "film": "/benchmarks/h1hand-run-336031.mp4",
       "affiche": "/benchmarks/h1hand-run-336031-affiche.jpg"
      },

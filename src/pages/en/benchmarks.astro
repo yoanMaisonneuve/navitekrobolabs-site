@@ -48,7 +48,9 @@ const catalogue = B.publics.filter((p: any) => p.section === 'catalogue');
 const sport = B.publics.filter((p: any) => p.section === 'sport');
 const essayer = B.navitek.filter((l: any) => l.essayer && Object.keys(l.essayer).length);
 const STATUT_EX: Record<string, string> = { pas_commence: 'not started', en_cours: 'in progress', reussi: 'done' };
-const maj = [B.lu_le, page.maj].sort().at(-1)!;
+// the page's date: the latest of the public benches reread (lu_le), of our lines (maj, written by the export: the day they last
+// changed; judge 2001) and of the exercises
+const maj = [B.lu_le, B.maj, page.maj].filter(Boolean).sort().at(-1)!;
 ---
 
 <Base
