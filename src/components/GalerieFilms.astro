@@ -33,7 +33,7 @@ const premier = films[0];
 	<div class="gf-scene">
 		<video class="gf-video" src={premier.src} poster={premier.affiche} muted playsinline preload="metadata" aria-label={aria ?? premier.titre}></video>
 		<span class="gf-note">{L.note}</span>
-		<span class="gf-pos">1 {L.sur} {films.length}</span>
+		<span class="gf-pos">{`1 ${L.sur} ${films.length}`}</span>
 	</div>
 	<div class="gf-barre">
 		<div class="gf-nav">

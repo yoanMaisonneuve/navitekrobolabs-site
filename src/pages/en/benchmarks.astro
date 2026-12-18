@@ -257,7 +257,9 @@ const maj = [B.lu_le, B.maj, page.maj].filter(Boolean).sort().at(-1)!;
 		<p class="p-code">Our measurements</p>
 		<h2>The Navitek table</h2>
 		<p>One line per measurement, filled in as the verdicts are written in our notebooks. Until a verdict is written, the line shows no number. Everything is simulated.</p>
+		<h3>Without hands</h3>
 		<GalerieFilms films={galeries['hb-h1'].en} langue="en" aria="HumanoidBench films without hands (H1)" />
+		<h3>With hands</h3>
 		<GalerieFilms films={galeries['hb-h1hand'].en} langue="en" aria="HumanoidBench films with hands (H1 with its Shadow hands)" />
 		<div class="bm-lignes">
 			{

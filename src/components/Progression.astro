@@ -8,6 +8,7 @@
  */
 import P from '../data/progression.json';
 import CourbeRecords from './CourbeRecords.astro';
+import pageEx from '../data/exercices/page.json';
 
 interface Props { langue?: 'fr' | 'en' }
 const { langue = 'fr' } = Astro.props;
@@ -26,7 +27,7 @@ const jour = (iso: string) => {
 	return en ? `${MOIS[m - 1]} ${j}` : `${j === 1 ? '1er' : j} ${MOIS[m - 1]}`;
 };
 const coupe = (s: string, n = 260) => {
-	s = (s || '').replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim();
+	s = (s || '').replace(/\*\*|`|\\(?=\*)/g, '').replace(/\s+/g, ' ').trim();
 	if (s.length <= n) return s;
 	const c = s.slice(0, n);
 	const p = Math.max(c.lastIndexOf(' ; '), c.lastIndexOf('. '), c.lastIndexOf(', '));
@@ -40,6 +41,10 @@ const hb2 = P.humanoidbench.filter((h: any) => h.corps === 'h1hand');
 const atteintes = (l: any[]) => l.filter((h) => h.au_seuil > 0).length;
 const V = P.totaux.verdicts as Record<string, number>;
 const premier = P.records[0];
+// les jours comptés comme la courbe des records (CourbeRecords.astro) : du jour du premier record au jour du dernier, compris (le juge 2247)
+const duree = Math.round((Date.parse(R.date.slice(0, 10)) - Date.parse(premier.date.slice(0, 10))) / 86400000) + 1;
+// le dernier cahier en ligne (la liste que tient la page des exercices) : la page ne dit « public » que de ceux-là (le juge 2247)
+const enLigne = [...(pageEx.cahiers_en_ligne as string[])].sort((a, b) => +a.slice(2) - +b.slice(2)).at(-1);
 const semaine = [...P.jours].slice(-7).reverse().filter((j: any) => tranchees(j.verdicts_ecrits) || j.phrases.length || j.cahiers.length);
 const NOMS: Record<string, [string, string]> = {
 	walk: ['marcher', 'walk'], stand: ['se tenir debout', 'stand'], run: ['courir', 'run'], crawl: ['ramper', 'crawl'],
@@ -51,11 +56,11 @@ const pre = en ? '/en' : '';
 
 <header class="p-tete">
 	<p class="p-sur">{t('Progression · où en est le projet', 'Progress · where the project stands')}</p>
-	<h1 class="p-titre">{t(`De ${nf(premier.vitesse, 1)} à ${nf(R.vitesse, 1)} cm/s en ${Math.round((Date.parse(R.date) - Date.parse(premier.date)) / 86400000)} jours, en simulation`, `From ${nf(premier.vitesse, 1)} to ${nf(R.vitesse, 1)} cm/s in ${Math.round((Date.parse(R.date) - Date.parse(premier.date)) / 86400000)} days, in simulation`)}</h1>
+	<h1 class="p-titre">{t(`De ${nf(premier.vitesse, 1)} à ${nf(R.vitesse, 1)} cm/s en ${duree} jours, tous robots confondus, en simulation`, `From ${nf(premier.vitesse, 1)} to ${nf(R.vitesse, 1)} cm/s in ${duree} days, all robots together, in simulation`)}</h1>
 	<p class="p-chapeau">
 		{t(
-			`Cette page montre ce que le projet a fait jour après jour, à quelle vitesse il progresse et ce qui reste à prouver. Chaque chiffre vient d’un cahier de recherche public, où la prédiction est écrite avant l’essai. Tout est encore simulé : aucun robot n’est imprimé.`,
-			`This page shows what the project did day by day, how fast it is improving and what is still unproven. Every number comes from a public research notebook, where the prediction is written before the test. Everything is still simulated: no robot has been printed yet.`
+			`Cette page montre ce que le projet a fait jour après jour, à quelle vitesse il progresse et ce qui reste à prouver. Chaque chiffre vient d’un de nos cahiers de recherche (en ligne jusqu’à ${enLigne}), où la prédiction est écrite avant l’essai. Tout est encore simulé : aucun robot n’est imprimé.`,
+			`This page shows what the project did day by day, how fast it is improving and what is still unproven. Every number comes from one of our research notebooks (online up to ${enLigne}), where the prediction is written before the test. Everything is still simulated: no robot has been printed yet.`
 		)}
 	</p>
 </header>
@@ -64,7 +69,7 @@ const pre = en ? '/en' : '';
 	<div class="p-chiffres">
 		<div><b>{nf(R.vitesse, 1)}&nbsp;cm/s</b><span>{t(`record de course (${R.robot}, ${jour(R.date)}), ${nf(100 * R.part_objectif)} % de l’objectif de ${nf(O.vitesse)} cm/s. Simulé.`, `running record (${R.robot}, ${jour(R.date)}), ${nf(100 * R.part_objectif)}% of the ${nf(O.vitesse)} cm/s goal. Simulated.`)}</span></div>
 		<div><b>{nf(R.kmh_humain, 1)}&nbsp;km/h</b><span>{t('la même allure ramenée à la taille d’un humain (même nombre de Froude)', 'the same gait scaled to human size (same Froude number)')}</span></div>
-		<div><b>{nf(tranchees(V))}</b><span>{t(`prédictions tranchées : ${nf(V['confirmée'])} confirmées, ${nf(V['réfutée'])} réfutées, publiées aussi`, `predictions settled: ${nf(V['confirmée'])} confirmed, ${nf(V['réfutée'])} refuted, published too`)}</span></div>
+		<div><b>{nf(tranchees(V))}</b><span>{t(`prédictions tranchées : ${nf(V['confirmée'])} confirmées, ${nf(V['réfutée'])} réfutées, ${nf(V['partielle'] || 0)} partielles. Les réfutées restent au cahier, comme les autres.`, `predictions settled: ${nf(V['confirmée'])} confirmed, ${nf(V['réfutée'])} refuted, ${nf(V['partielle'] || 0)} partial. The refuted ones stay in the notebook, like the others.`)}</span></div>
 		<div><b>{atteintes(hb1)}&nbsp;/&nbsp;{hb1.length}</b><span>{t(`tâches HumanoidBench atteintes sans mains, de zéro, sur une carte de jeu (${atteintes(hb2)} sur ${hb2.length} avec mains). Simulé.`, `HumanoidBench tasks reached without hands, from scratch, on a gaming GPU (${atteintes(hb2)} of ${hb2.length} with hands). Simulated.`)}</span></div>
 	</div>
 </section>
@@ -74,7 +79,7 @@ const pre = en ? '/en' : '';
 	<h2>{t('Chaque record bat tous les précédents', 'Each record beats all the previous ones')}</h2>
 	<CourbeRecords langue={langue} />
 	<p class="p-note">{P.jours_depuis_record >= 4
-		? t(`Pas de nouveau record depuis ${P.jours_depuis_record} jours. On le dit : la course plafonne, et le travail est passé aux bancs publics.`, `No new record for ${P.jours_depuis_record} days. We say it plainly: running has plateaued, and the work moved to public benchmarks.`)
+		? t(`Pas de nouveau record depuis ${P.jours_depuis_record} jours. On le dit : la course plafonne, et elle n’est plus le but (la direction, plus bas).`, `No new record for ${P.jours_depuis_record} days. We say it plainly: running has plateaued, and it is no longer the goal (the direction, below).`)
 		: t(`Dernier record il y a ${P.jours_depuis_record} jour(s).`, `Last record ${P.jours_depuis_record} day(s) ago.`)}</p>
 </section>
 
@@ -109,7 +114,7 @@ const pre = en ? '/en' : '';
 			))}
 		</div>
 	))}
-	<p class="p-note">{t('Les chiffres publiés des autres, avec leurs sources, sont sur la page ', 'Published numbers from others, with their sources, are on the ')}<a href={`${pre}/benchmarks/`}>Benchmarks</a>.</p>
+	<p class="p-note">{t('Les chiffres publiés des autres, avec leurs sources, sont sur la page ', 'Published numbers from others, with their sources, are on the ')}<a href={`${pre}/benchmarks/`}>Benchmarks</a>{t('', ' page')}.</p>
 </section>
 
 <section class="p-section">
@@ -131,11 +136,11 @@ const pre = en ? '/en' : '';
 <section class="p-section" id="soutenir">
 	<p class="p-code">{t('Soutenir le projet', 'Support the project')}</p>
 	<h2>{t('Trois façons d’aider', 'Three ways to help')}</h2>
-	<p>{t('Navitek avance sans salaire et sans budget : une carte graphique de bureau, des cahiers publics, et du temps. De la plus simple à la plus engageante :', 'Navitek runs with no salary and no budget: a desktop graphics card, public notebooks, and time. From the simplest to the most involved:')}</p>
+	<p>{t('Navitek avance sans salaire et sans budget : notre carte graphique de bureau et une seconde, prêtée, des cahiers de recherche, et du temps. De la plus simple à la plus engageante :', 'Navitek runs with no salary and no budget: our desktop graphics card and a second one, on loan, research notebooks, and time. From the simplest to the most involved:')}</p>
 	<ul>
 		<li>{t('Refaire une mesure chez vous et nous dire si vous trouvez la même chose : la page ', 'Redo a measurement at home and tell us whether you find the same thing: the ')}<a href={`${pre}/benchmarks/`}>Benchmarks</a>{t(' explique comment.', ' page explains how.')}</li>
 		<li>{t('Donner du temps : impression 3D, électronique, simulation, relecture des cahiers.', 'Give time: 3D printing, electronics, simulation, reviewing the notebooks.')}</li>
-		<li>{t('Financer du matériel (pièces, servos, une deuxième carte graphique) ou du calcul. Pour en parler : ', 'Fund hardware (parts, servos, a second graphics card) or compute. To talk about it: ')}<a href={`${pre}/participer/`}>{t('Participer', 'Get involved')}</a>.</li>
+		<li>{t('Financer du matériel (pièces, servos, une carte graphique à nous) ou du calcul. Pour en parler : ', 'Fund hardware (parts, servos, a graphics card of our own) or compute. To talk about it: ')}<a href={`${pre}/participer/`}>{t('Participer', 'Get involved')}</a>.</li>
 	</ul>
 </section>
 

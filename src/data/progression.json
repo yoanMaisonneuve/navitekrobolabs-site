@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-17 22:43",
+ "ecrit": "2026-12-17 23:03",
  "regle": "écrit par exporter_progression.py à partir des exports du dépôt et du site ; seul progression-direction.json est écrit à la main",
  "donnees_jusqua": "2026-12-17",
  "debut": "2026-10-06",
@@ -1762,10 +1762,6 @@
     {
      "id": "R-341",
      "titre": "Sans contacts jetés (E179), les chiffres `h1hand` publiés de HumanoidBench tiennent-ils ? `walk` (2 graines sur 3 au seuil à 44 M, 63 min), `run` (2 sur 2 à 44 M, 62 et 64 min) et `stand` (0 sur 3), refaits sur `hb_walk.py` corrigé, graines neuves"
-    },
-    {
-     "id": "R-342",
-     "titre": "La main à trois doigts de Gemini (deux face à face, le troisième à 45°) tient-elle, en simulation, ce qu'elle promet : un fil de 2 mm, une canette de 66 mm, une secousse ; et pour quelle masse et quelle force au bout, avec des SG90 ?"
     }
    ],
    "hypotheses": 35,
@@ -1799,10 +1795,6 @@
     {
      "cahier": "R-341",
      "phrase": "Sur le code corrigé, le nombre de graines au seuil et le retour final tiennent (`walk` 2 graines sur 3, la seconde à la dernière évaluation ; `run` 2 sur 2, 906,7 et 899,5 en fin ; `stand` 0 sur 1), **mais les quatre graines au seuil y arrivent toutes plus tard que les quatre anciennes : `walk` à 48,1 et 50,0 M, `run` à 62,0 et 70,1 M, contre 44,0 M pour les quatre** ; le M de `run` sort de sa bande et le chiffre publié change. Il ne reste que **5 mondes-pas** de contacts jetés sur les six courses (4 et 1, à l'apprentissage), aucun à l'évaluation, aucun d'un autre type. Le film de la meilleure"
-    },
-    {
-     "cahier": "R-342",
-     "phrase": "la main de Gemini, telle qu'il la cote, **pince bien ce qui est petit et posé à plat** (un stylo, une pièce, une balle : 5 sur 5, secousse comprise) avec **2,4 N au bout** de chaque doigt ; **mais elle ne prend ni le fil de 2 mm ni la canette**, son D3 à 45° **bute sur D1 dès 2°** et n'aide jamais les petits objets, et elle pèse **91,5 g** en PLA plein. Deux corrections, essayées après coup (§ 7), la rendent bien meilleure en simulation : les doigts qui s'ouvrent à -45° (la canette pleine tenue 5 sur 5), D3 à 21 mm de D1 (D3 libre, et alors le décalage de D2 réduit la rotation) ; le fil demand"
     },
     {
      "cahier": "R-342",
@@ -2149,53 +2141,53 @@
   "source": "recherche/journal/R-323-2026-12-10-poser-table.md, § 6"
  },
  "direction": {
-  "ecrit": "2026-12-14",
+  "ecrit": "2026-12-17",
   "but": {
-   "fr": "Un petit humanoïde imprimable, entraîné d'abord en simulation, qui court, encaisse une poussée et manipule, puis passe au réel.",
-   "en": "A small printable humanoid, trained first in simulation, that runs, takes a push and handles objects, then moves to the real world."
+   "fr": "Une méthode d'entraînement générale pour les robots : tous les corps, toutes les tâches, et plusieurs robots ensemble. Le premier corps à fabriquer : N2, petit, peu coûteux, imprimable, avec deux bras.",
+   "en": "A general training method for robots: every body, every task, and several robots together. The first body to build: N2, small, low-cost, printable, with two arms."
   },
   "cap": [
    {
-    "cle": "course",
-    "fr": "La course : 90 cm/s tenus, 20 robots debout sur 30 au moins.",
-    "en": "Running: 90 cm/s held, with at least 20 of 30 robots standing.",
-    "mesure": "record"
+    "cle": "methode",
+    "fr": "La méthode se juge sur une courbe : chaque nouveau couple robot × tâche doit coûter moins d'heures de calcul que le précédent.",
+    "en": "The method is judged on one curve: each new robot × task pair must cost fewer compute hours than the one before.",
+    "mesure": null
+   },
+   {
+    "cle": "bras",
+    "fr": "Les bras d'abord, sur une base fixe : atteindre, saisir, et lancer une petite balle dans un mini-panier, aussi fluide qu'un humain (l'allure et le jerk d'abord dans la plage humaine, puis au niveau de l'humain médian).",
+    "en": "Arms first, on a fixed base: reach, grasp, and throw a small ball into a mini-hoop, as smooth as a human (form and jerk first within the human range, then at the median human's level).",
+    "mesure": null
+   },
+   {
+    "cle": "coordination",
+    "fr": "Plusieurs bras et plusieurs robots ensemble : l'écart au temps optimal, mesuré contre une borne de recherche opérationnelle.",
+    "en": "Several arms and several robots together: the gap to the optimal time, measured against an operations-research bound.",
+    "mesure": null
    },
    {
     "cle": "bancs",
     "fr": "Se mesurer aux bancs publics : les tâches de HumanoidBench, de zéro, sur une carte de jeu.",
     "en": "Measure ourselves on public benchmarks: the HumanoidBench tasks, from scratch, on a gaming GPU.",
     "mesure": "humanoidbench"
-   },
-   {
-    "cle": "poussee",
-    "fr": "Encaisser une poussée (l'épreuve E03 de la RoboCup) : N0.1 tient 0,10 N·s/kg vers l'avant, N0.8 encore 0 (R-334).",
-    "en": "Take a push (RoboCup test E03): N0.1 holds 0.10 N·s/kg forward, N0.8 still 0 (R-334).",
-    "mesure": null
-   },
-   {
-    "cle": "grand",
-    "fr": "Le grand robot de 80 cm : ramasser un cube, le porter et le poser sur une table, 83 essais sur 90 (R-323).",
-    "en": "The 80 cm robot: pick up a cube, carry it and put it on a table, 83 tries out of 90 (R-323).",
-    "mesure": "g80"
    }
   ],
   "demain": [
    {
-    "fr": "R-339 : 16 384 mondes contre 4 096, à minute égale, pour N0.1. Prédictions écrites, courses en file.",
-    "en": "R-339: 16,384 worlds against 4,096, at equal minutes, for N0.1. Predictions written, runs queued."
+    "fr": "R-362 : le mini-lancer sur bras fixe, sur deux bras (celui de N2 et le SO-ARM100), une balle de ping-pong dans un mini-panier à 50 cm.",
+    "en": "R-362: the mini-throw on a fixed arm, on two arms (N2's and the SO-ARM100), a ping-pong ball into a mini-hoop at 50 cm."
    },
    {
-    "fr": "R-337 : finir les relances avec mains (crawl) et écrire leur verdict.",
-    "en": "R-337: finish the reruns with hands (crawl) and write their verdict."
+    "fr": "R-363 : un corps est-il déjà un monde ? Deux bras sur un même robot contre deux robots à un bras, sur le même tri : l'écart au temps optimal suit-il la même courbe ?",
+    "en": "R-363: is a body already a world? Two arms on one robot against two one-armed robots, on the same sorting task: does the gap to the optimal time follow the same curve?"
    },
    {
-    "fr": "R-334 : refaire les deux courses de poussée avec la rampe.",
-    "en": "R-334: rerun the two push runs with the ramp."
+    "fr": "R-358 et R-359 : la posture du H1 à mains, et une règle d'apprentissage qui ne pénalise plus les corps à beaucoup de moteurs.",
+    "en": "R-358 and R-359: the posture of the H1 with hands, and a learning rule that no longer penalizes bodies with many motors."
    },
    {
-    "fr": "Trouver pourquoi la pente sans mains diverge (NaN) sur ses trois courses.",
-    "en": "Find why the slope task without hands diverges (NaN) on all three runs."
+    "fr": "R-361 : vérifier que la tour mesure comme avant (la même marche avec l'ancien code et le nouveau).",
+    "en": "R-361: check that the tower measures as before (the same walk with the old code and the new one)."
    }
   ],
   "ecart_public": [
@@ -2204,12 +2196,16 @@
     "en": "Everything is simulated. No part is printed yet and no motor has been measured on a real robot."
    },
    {
-    "fr": "La simulation rapide sur carte graphique (MuJoCo Warp) ne donne pas tout à fait les mêmes chutes que la simulation de référence sur processeur (R-324) : c'est le premier écart à fermer avant le réel.",
-    "en": "The fast GPU simulation (MuJoCo Warp) does not give quite the same falls as the reference CPU simulation (R-324): it is the first gap to close before the real world."
+    "fr": "Nos robots n'avaient pas encore de bras capables de saisir ou de lancer : le bras de N2 est conçu (six servos, R-360), pas encore construit.",
+    "en": "Our robots did not yet have arms able to grasp or throw: N2's arm is designed (six servos, R-360), not built yet."
    },
    {
-    "fr": "La course plafonne depuis le 6 décembre ; le travail est passé aux bancs publics pour savoir où nous en sommes face aux autres.",
-    "en": "Running has plateaued since December 6; the work moved to public benchmarks to see where we stand against others."
+    "fr": "La simulation sur carte graphique et la simulation de référence sur processeur diffèrent à de rares instants de contact (R-361) : un écart à mesurer avant le réel.",
+    "en": "The GPU simulation and the reference CPU simulation differ at rare contact instants (R-361): a gap to measure before the real world."
+   },
+   {
+    "fr": "La course ne progresse plus (66 cm/s pour N0.1, R-345) ; elle n'est plus le but.",
+    "en": "Running no longer improves (66 cm/s for N0.1, R-345); it is no longer the goal."
    }
   ]
  }
