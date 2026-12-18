@@ -1,7 +1,7 @@
 {
- "ecrit": "2026-12-14 03:09",
+ "ecrit": "2026-12-17 22:43",
  "regle": "écrit par exporter_progression.py à partir des exports du dépôt et du site ; seul progression-direction.json est écrit à la main",
- "donnees_jusqua": "2026-12-13",
+ "donnees_jusqua": "2026-12-17",
  "debut": "2026-10-06",
  "objectif": {
   "vitesse": 90.0,
@@ -19,7 +19,7 @@
   "part_objectif": 0.837
  },
  "dernier_record": "2026-12-06",
- "jours_depuis_record": 7,
+ "jours_depuis_record": 11,
  "records": [
   {
    "date": "2026-11-15",
@@ -299,307 +299,18 @@
   }
  ],
  "totaux": {
-  "cahiers": 279,
-  "hypotheses": 1949,
+  "cahiers": 300,
+  "hypotheses": 2122,
   "verdicts": {
-   "confirmée": 702,
+   "confirmée": 761,
    "partielle": 120,
-   "réfutée": 937,
+   "réfutée": 984,
    "à revoir": 76,
-   "en attente": 114
+   "en attente": 181
   },
   "pas_simulation": 117717000000
  },
  "jours": [
-  {
-   "date": "2026-11-14",
-   "cahiers": [
-    {
-     "id": "R-141",
-     "titre": "Courir : une phase de vol permise, la cadence choisie par le réseau, et le penché de la course"
-    },
-    {
-     "id": "R-143",
-     "titre": "La marche « high knee » : monter le genou à la hauteur de la hanche"
-    },
-    {
-     "id": "R-144",
-     "titre": "La marche militaire : le torse droit, le genou qui monte, les bras tendus qui balancent à l'opposé, au pas"
-    },
-    {
-     "id": "R-145",
-     "titre": "Le nombre de pas juste assez : où l'apprentissage cesse de payer"
-    },
-    {
-     "id": "R-146",
-     "titre": "Les départs du sprint : debout, à 3 appuis, à 4 appuis, sur 1,5 m"
-    },
-    {
-     "id": "R-147",
-     "titre": "Le saut en longueur repensé pour un robot : l'appel derrière la ligne, la réception tenue debout"
-    },
-    {
-     "id": "R-148",
-     "titre": "L'athlétisme de N0 avec ses vrais moteurs (SG90) : le saut et le départ existent-ils ?"
-    },
-    {
-     "id": "R-149",
-     "titre": "Les vrais moteurs de N3 : ce qui tient encore"
-    },
-    {
-     "id": "R-150",
-     "titre": "N0 apprend à marcher avec ses SG90, et la latence du Wi-Fi"
-    },
-    {
-     "id": "R-151",
-     "titre": "DS3240 contre MG996R : la force, la vitesse, le poids, le courant"
-    },
-    {
-     "id": "R-152",
-     "titre": "Le moteur pour qu'un robot de 30 cm saute de 5 cm"
-    },
-    {
-     "id": "R-153",
-     "titre": "Les postures du sprint : le genou haut, le penché, l'enjambée ; la loi du penché"
-    },
-    {
-     "id": "R-154",
-     "titre": "La marche genou haut, bras en avion, en fente avant, au ralenti (N3 aux vrais moteurs)"
-    },
-    {
-     "id": "R-156",
-     "titre": "L'exercice genou haut et fente sur N0, le robot qu'on imprime"
-    },
-    {
-     "id": "R-157",
-     "titre": "Tout réapprendre sur N0 avec ses vrais SG90 : la file de la carte graphique"
-    },
-    {
-     "id": "R-158",
-     "titre": "Le pistol squat de N0 : assez fort pour se relever sur une jambe ?"
-    },
-    {
-     "id": "R-159",
-     "titre": "N0 monte un escalier : 5 marches de 3 cm"
-    },
-    {
-     "id": "R-160",
-     "titre": "La cheville de botte de ski : la semelle attachée avec un angle, et la semelle arrondie"
-    }
-   ],
-   "hypotheses": 116,
-   "verdicts": {
-    "confirmée": 36,
-    "partielle": 13,
-    "réfutée": 44,
-    "à revoir": 16,
-    "en attente": 7
-   },
-   "verdicts_ecrits": {},
-   "meilleure_vitesse": null,
-   "phrases": []
-  },
-  {
-   "date": "2026-11-15",
-   "cahiers": [
-    {
-     "id": "R-161",
-     "titre": "La marche économe : ce que coûte la marche de N0, et payer l'économie"
-    },
-    {
-     "id": "R-162",
-     "titre": "N0 avec la hanche et l'épaule en deux servos croisés (l'inverse de N3), et la nouvelle semelle"
-    },
-    {
-     "id": "R-163",
-     "titre": "N0.1 : tout réapprendre depuis le début, ce qui a marché seulement, puis le T-test"
-    },
-    {
-     "id": "R-164",
-     "titre": "N0.1 apprend son corps : debout, jouer, la musique, danser au sol"
-    },
-    {
-     "id": "R-166",
-     "titre": "N0.1 et l'escalier : de plus grands pas"
-    },
-    {
-     "id": "R-167",
-     "titre": "N0.1 et les grands pas : sur le plat, sur une pente, dans l'escalier ; ce qui change dans les angles"
-    },
-    {
-     "id": "R-168",
-     "titre": "N0.1 refait les exercices de la liste : le genou haut, les poussées, le squat, le plié et le rebond"
-    },
-    {
-     "id": "R-169",
-     "titre": "La marche du mannequin : les bras fixes, le tronc qui ne tourne pas, plusieurs vitesses et grandeurs de pas"
-    },
-    {
-     "id": "R-170",
-     "titre": "Le flow : une marche fluide, sans accélération brusque, tout le corps ensemble"
-    },
-    {
-     "id": "R-171",
-     "titre": "La pointe des pieds, et la fente du sprinteur"
-    },
-    {
-     "id": "R-172",
-     "titre": "La marche talon-pointe : le pied avant posé sur le talon, la jambe tendue ; le talon arrière levé"
-    },
-    {
-     "id": "R-173",
-     "titre": "Des orteils pour N0.1 : une charnière passive à la racine des orteils, pour tenir sur la pointe"
-    },
-    {
-     "id": "R-174",
-     "titre": "Le balancement talon-orteils : un mouvement continu et doux, des talons aux orteils"
-    },
-    {
-     "id": "R-175",
-     "titre": "L'opposition : les jambes qui alternent, les bras qui contrebalancent"
-    },
-    {
-     "id": "R-176",
-     "titre": "Marcher sur une ligne, un pied devant l'autre, la pointe d'abord"
-    },
-    {
-     "id": "R-177",
-     "titre": "La lignée : un seul modèle qui additionne ses apprentissages (et un tronc ferme)"
-    },
-    {
-     "id": "R-178",
-     "titre": "Une marche athlétique : chaque pas sous la projection du centre de gravité ; un jour, le sol imparfait"
-    },
-    {
-     "id": "R-179",
-     "titre": "La marche humanoïde ouverte en novembre 2026 : ce qui existe, et ce qui peut servir à N0.1"
-    },
-    {
-     "id": "R-180",
-     "titre": "Les contraintes à prix duaux : « roulis du tronc ≤ 5° », et son poids se règle tout seul"
-    },
-    {
-     "id": "R-181",
-     "titre": "Imiter une marche de référence : une seule règle, « ressembler à cette marche-là »"
-    },
-    {
-     "id": "R-182",
-     "titre": "Le sol imparfait : l'adhérence, le sol mou, les bosses (L6)"
-    },
-    {
-     "id": "R-183",
-     "titre": "La géométrie seule : la marche dessinée, rejouée sans apprentissage dans la vraie physique"
-    }
-   ],
-   "hypotheses": 142,
-   "verdicts": {
-    "confirmée": 39,
-    "réfutée": 61,
-    "à revoir": 8,
-    "en attente": 20,
-    "partielle": 14
-   },
-   "verdicts_ecrits": {},
-   "meilleure_vitesse": {
-    "vitesse": 13.91,
-    "debout": 30,
-    "course": "N0.1-L2c-contraintes"
-   },
-   "phrases": []
-  },
-  {
-   "date": "2026-11-16",
-   "cahiers": [
-    {
-     "id": "R-184",
-     "titre": "Le verre d'eau dans chaque main, les poignets barrés, la semelle en caoutchouc"
-    },
-    {
-     "id": "R-185",
-     "titre": "La boiterie, et le miroir : chaque pas le reflet de l'autre"
-    },
-    {
-     "id": "R-186",
-     "titre": "L'escalier par la géométrie : le geste existe-t-il sur des SG90, et une référence à imiter"
-    },
-    {
-     "id": "R-187",
-     "titre": "La marche de référence est-elle faisable sur des SG90 ? Le bassin qui monte sur la jambe d'appui"
-    },
-    {
-     "id": "R-188",
-     "titre": "Le sprint de N0.1 : ce qui borne sa vitesse, c'est l'inertie de ses servos"
-    },
-    {
-     "id": "R-189",
-     "titre": "Une marche qui obéit : ralentir quand on le demande"
-    },
-    {
-     "id": "R-190",
-     "titre": "Marcher comme la photo, sans les bras"
-    },
-    {
-     "id": "R-191",
-     "titre": "Le balancier : le haut du corps d'avant en arrière, en fente talon-orteils"
-    },
-    {
-     "id": "R-192",
-     "titre": "L'équation d'une jambe : ce que chaque moteur, seul, fait au centre de gravité"
-    },
-    {
-     "id": "R-193",
-     "titre": "Le drop box : tomber de 6 cm, amortir en squat, se relever"
-    },
-    {
-     "id": "R-194",
-     "titre": "La marche image par image : un cycle humain dessiné, à porter sur N0.1"
-    },
-    {
-     "id": "R-195",
-     "titre": "La file des 24 heures : ce que la tour apprend seule"
-    }
-   ],
-   "hypotheses": 95,
-   "verdicts": {
-    "confirmée": 28,
-    "réfutée": 56,
-    "en attente": 4,
-    "partielle": 4,
-    "à revoir": 3
-   },
-   "verdicts_ecrits": {},
-   "meilleure_vitesse": {
-    "vitesse": 11.16,
-    "debout": 30,
-    "course": "N0.1-L2c2-osc"
-   },
-   "phrases": []
-  },
-  {
-   "date": "2026-11-17",
-   "cahiers": [
-    {
-     "id": "R-197",
-     "titre": "Le pivot : la chute transformée en propulsion"
-    },
-    {
-     "id": "R-198",
-     "titre": "La cible : les angles et les vitesses visés"
-    }
-   ],
-   "hypotheses": 5,
-   "verdicts": {
-    "partielle": 2,
-    "réfutée": 3
-   },
-   "verdicts_ecrits": {},
-   "meilleure_vitesse": {
-    "vitesse": 11.36,
-    "debout": 30,
-    "course": "N0.1-mannequin-d"
-   },
-   "phrases": []
-  },
   {
    "date": "2026-11-18",
    "cahiers": [
@@ -798,7 +509,10 @@
     "réfutée": 17,
     "à revoir": 2
    },
-   "verdicts_ecrits": {},
+   "verdicts_ecrits": {
+    "confirmée": 2,
+    "réfutée": 8
+   },
    "meilleure_vitesse": {
     "vitesse": 32.71,
     "debout": 25,
@@ -932,9 +646,9 @@
     "à revoir": 3
    },
    "verdicts_ecrits": {
-    "confirmée": 3,
-    "partielle": 4,
-    "réfutée": 9
+    "confirmée": 12,
+    "partielle": 5,
+    "réfutée": 11
    },
    "meilleure_vitesse": {
     "vitesse": 32.65,
@@ -1090,8 +804,8 @@
     "en attente": 5
    },
    "verdicts_ecrits": {
-    "réfutée": 15,
-    "confirmée": 24
+    "réfutée": 17,
+    "confirmée": 27
    },
    "meilleure_vitesse": {
     "vitesse": 57.85,
@@ -1318,8 +1032,8 @@
     "à revoir": 1
    },
    "verdicts_ecrits": {
-    "confirmée": 13,
-    "réfutée": 21
+    "confirmée": 14,
+    "réfutée": 22
    },
    "meilleure_vitesse": {
     "vitesse": 64.54,
@@ -1664,8 +1378,8 @@
     "partielle": 1
    },
    "verdicts_ecrits": {
-    "confirmée": 33,
-    "réfutée": 12
+    "confirmée": 36,
+    "réfutée": 22
    },
    "meilleure_vitesse": null,
    "phrases": [
@@ -1958,8 +1672,8 @@
     "à revoir": 6
    },
    "verdicts_ecrits": {
-    "réfutée": 16,
-    "confirmée": 25
+    "réfutée": 29,
+    "confirmée": 32
    },
    "meilleure_vitesse": {
     "vitesse": 57.98,
@@ -1992,9 +1706,9 @@
     "réfutée": 1
    },
    "verdicts_ecrits": {
-    "confirmée": 14,
-    "partielle": 1,
-    "réfutée": 1
+    "confirmée": 28,
+    "réfutée": 7,
+    "partielle": 1
    },
    "meilleure_vitesse": {
     "vitesse": 55.9,
@@ -2020,13 +1734,15 @@
      "titre": "À minute égale, 16 384 mondes en 16 morceaux font-ils un coureur au moins aussi rapide au banc que 4 096 ? (N0.1, de zéro, recette J1, SIMULÉ)"
     }
    ],
-   "hypotheses": 5,
+   "hypotheses": 13,
    "verdicts": {
+    "confirmée": 4,
+    "réfutée": 4,
     "en attente": 5
    },
    "verdicts_ecrits": {
-    "confirmée": 7,
-    "réfutée": 2
+    "confirmée": 9,
+    "réfutée": 6
    },
    "meilleure_vitesse": null,
    "phrases": [
@@ -2042,20 +1758,204 @@
   },
   {
    "date": "2026-12-13",
-   "cahiers": [],
-   "hypotheses": 0,
-   "verdicts": {},
-   "verdicts_ecrits": {
-    "réfutée": 1,
-    "confirmée": 1
+   "cahiers": [
+    {
+     "id": "R-341",
+     "titre": "Sans contacts jetés (E179), les chiffres `h1hand` publiés de HumanoidBench tiennent-ils ? `walk` (2 graines sur 3 au seuil à 44 M, 63 min), `run` (2 sur 2 à 44 M, 62 et 64 min) et `stand` (0 sur 3), refaits sur `hb_walk.py` corrigé, graines neuves"
+    },
+    {
+     "id": "R-342",
+     "titre": "La main à trois doigts de Gemini (deux face à face, le troisième à 45°) tient-elle, en simulation, ce qu'elle promet : un fil de 2 mm, une canette de 66 mm, une secousse ; et pour quelle masse et quelle force au bout, avec des SG90 ?"
+    }
+   ],
+   "hypotheses": 35,
+   "verdicts": {
+    "confirmée": 19,
+    "réfutée": 12,
+    "en attente": 4
    },
-   "meilleure_vitesse": null,
+   "verdicts_ecrits": {
+    "réfutée": 18,
+    "confirmée": 33
+   },
+   "meilleure_vitesse": {
+    "vitesse": 64.74,
+    "debout": 20,
+    "course": "N0.1-R339-RQ-150346"
+   },
    "phrases": [
     {
      "cahier": "R-337",
      "phrase": "Avec mains, sur la pente, notre PPO reste loin : **aucune graine n'atteint 700, et la médiane des trois retours finaux est 89,8** (69,4 ; 198,7 ; 89,8), sous les 363 de DreamerV3 publié à 10 M ; même la meilleure (198,7) reste sous la plus basse graine de DreamerV3 (322). **Le film dit pourquoi : il monte la pente accroupi, de travers, à petits pas frappés, les bras en moulinet, et tombe** (la meilleure graine, sur ses 64 départs, avant 6 s), ou se couche contre la pente et n'y gagne plus rien. Deux anomalies, vues en lisant les journaux par type d'avertissement : **un second type de contacts "
+    },
+    {
+     "cahier": "R-337",
+     "phrase": "À 1 024 lignes, les contacts jetés tombent d'au moins 3 000 fois (26 à 61 mondes-pas par course, contre 186 976 à 338 747 lignes de journal au § 9), **sans tomber à zéro** ; **aucune graine n'atteint 700** (au mieux 483,7, 337064 à 46 M ; en fin 397,1, 336,0, 408,1) ; la médiane finale monte de 236,3 à 397,1 (+160,8), et **le film dit ce que ce gain achète : il ne rampe toujours pas. Tombé en moins de 2 s, il se débat sur le dos et sur le flanc, les jambes battant en l'air, et n'entre pas dans le tunnel** (0,9 m en 20 s)."
+    },
+    {
+     "cahier": "R-337",
+     "phrase": "Avec la garde, les quatre courses vont au bout : elle a remis **4 mondes non finis** (0, 1 et 2 dans les trois `slide`, 1 dans `sit_simple`), à l'apprentissage, un à la fois, sans arrêter la course ; **sur la pente, sans mains, 3 graines sur 3 atteignent 700, à 46,0, 54,1 et 62,0 M (29 à 39 minutes), et y restent jusqu'à 100 M** (828,5 ; 847,7 ; 847,6 ; les 64 mondes de l'évaluation finale encore debout au 1 000e pas) ; `sit_simple` 337044 passe 750 à 4,0 M (1,7 min) et finit à 904,3. **Le film : il monte et descend trois pentes de 1,75 m et gravit les deux tiers de la quatrième en 20 s, sans "
+    },
+    {
+     "cahier": "R-341",
+     "phrase": "Sur le code corrigé, le nombre de graines au seuil et le retour final tiennent (`walk` 2 graines sur 3, la seconde à la dernière évaluation ; `run` 2 sur 2, 906,7 et 899,5 en fin ; `stand` 0 sur 1), **mais les quatre graines au seuil y arrivent toutes plus tard que les quatre anciennes : `walk` à 48,1 et 50,0 M, `run` à 62,0 et 70,1 M, contre 44,0 M pour les quatre** ; le M de `run` sort de sa bande et le chiffre publié change. Il ne reste que **5 mondes-pas** de contacts jetés sur les six courses (4 et 1, à l'apprentissage), aucun à l'évaluation, aucun d'un autre type. Le film de la meilleure"
+    },
+    {
+     "cahier": "R-342",
+     "phrase": "la main de Gemini, telle qu'il la cote, **pince bien ce qui est petit et posé à plat** (un stylo, une pièce, une balle : 5 sur 5, secousse comprise) avec **2,4 N au bout** de chaque doigt ; **mais elle ne prend ni le fil de 2 mm ni la canette**, son D3 à 45° **bute sur D1 dès 2°** et n'aide jamais les petits objets, et elle pèse **91,5 g** en PLA plein. Deux corrections, essayées après coup (§ 7), la rendent bien meilleure en simulation : les doigts qui s'ouvrent à -45° (la canette pleine tenue 5 sur 5), D3 à 21 mm de D1 (D3 libre, et alors le décalage de D2 réduit la rotation) ; le fil demand"
+    },
+    {
+     "cahier": "R-342",
+     "phrase": "**une seule main, avec les mêmes réglages, tient les six objets du banc, 30 essais sur 30, secousse comprise** : ouverte à -45°, D3 à 30° et à 21 mm de D1, D2 décalé de 7 mm, et **un ongle plat qui recule sur un ressort** au bout de D1 et D2 ; c'est l'ongle qui prend le fil de 2 mm (5 sur 5), qu'aucune main sans lui ne prend (0 sur 5 partout). Elle a 2,33 N au bout et 111 mm d'ouverture, et pèse **104,6 g en PLA plein** (75,8 g imprimée à 70 %) : au-dessus de la borne de 95 g."
     }
    ]
+  },
+  {
+   "date": "2026-12-14",
+   "cahiers": [],
+   "hypotheses": 0,
+   "verdicts": {},
+   "verdicts_ecrits": {},
+   "meilleure_vitesse": {
+    "vitesse": 65.73,
+    "debout": 21,
+    "course": "N0.1-R339-R-150348"
+   },
+   "phrases": []
+  },
+  {
+   "date": "2026-12-15",
+   "cahiers": [
+    {
+     "id": "R-343",
+     "titre": "N0.1 de zéro, au programme du record : une seule course rejoint-elle la lignée en une heure de carte, et 16 384 mondes y font-ils mieux que 4 096 quand le programme compte en itérations ? (SIMULÉ)"
+    }
+   ],
+   "hypotheses": 6,
+   "verdicts": {
+    "réfutée": 1,
+    "en attente": 5
+   },
+   "verdicts_ecrits": {
+    "confirmée": 2,
+    "réfutée": 3
+   },
+   "meilleure_vitesse": {
+    "vitesse": 65.14,
+    "debout": 27,
+    "course": "N0.1-R339-RQ-150351"
+   },
+   "phrases": []
+  },
+  {
+   "date": "2026-12-16",
+   "cahiers": [
+    {
+     "id": "R-345",
+     "titre": "Le programme des commandes compté en pas plutôt qu'en itérations : la reprise du record à 16 384 mondes passe-t-elle le plateau de 64-66 cm/s de N0.1 à minute égale ? (SIMULÉ)"
+    },
+    {
+     "id": "R-346",
+     "titre": "La famille neuve de N0.1, reprise comme la lignée l'a été : une génération de reprise (4 096 mondes, 80 M, la ligne du record) porte-t-elle les mères nées de zéro au-delà de 65,73 cm/s, à minute égale d'un témoin repris de la mère du record ? (SIMULÉ)"
+    },
+    {
+     "id": "R-347",
+     "titre": "Plus de géométrie, moins de réseau : des références dessinées à 50 ms pour chaque tâche"
+    },
+    {
+     "id": "R-348",
+     "titre": "Qu'est-ce que le seuil de HumanoidBench ne voit pas dans nos films « confirmés », et pourquoi nos humanoïdes ont-ils tous les bras en l'air ?"
+    }
+   ],
+   "hypotheses": 24,
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 1,
+    "en attente": 21
+   },
+   "verdicts_ecrits": {
+    "réfutée": 5,
+    "confirmée": 6
+   },
+   "meilleure_vitesse": {
+    "vitesse": 66.31,
+    "debout": 26,
+    "course": "N0.1-R345-RP-150364"
+   },
+   "phrases": []
+  },
+  {
+   "date": "2026-12-17",
+   "cahiers": [
+    {
+     "id": "R-349",
+     "titre": "Atteindre et saisir dans notre chaîne : quelle tâche de main de HumanoidBench isole chaque geste, que coûte de la porter, et que faut-il pour la fiche de E08 ?"
+    },
+    {
+     "id": "R-350",
+     "titre": "E35 en simulation à événements discrets : la première courbe g(N) — où N robots qui trient 100 objets en 10 bacs perdent-ils du temps contre la borne de la recherche opérationnelle ?"
+    },
+    {
+     "id": "R-351",
+     "titre": "E35 : l'ordonnanceur qui anticipe — un déroulé joué dans le simulateur ferme-t-il l'écart g au croisement N\\*, et ce qui reste vient-il de la variance des durées ?"
+    },
+    {
+     "id": "R-353",
+     "titre": "La bande de bruit des sentinelles, H1 et N0.8 : nos graines la donnent-elles déjà, et que reste-t-il à demander à la tour ?"
+    },
+    {
+     "id": "R-354",
+     "titre": "La base de durées des micro-gestes, par robot et par vitesse : que valent, en secondes et en dispersion, les gestes déjà appris chez nous, et que devient E35 quand il lit des durées mesurées au lieu de ses lois provisoires ?"
+    },
+    {
+     "id": "R-355",
+     "titre": "N2 minimal : quel est le plus petit corps d'enfant d'environ 1 m qui puisse faire les gestes d'E08 avec une pince de 5 cm, et tient-il debout, plie-t-il ses articulations sans se cogner et soulève-t-il un cube, au processeur, avant d'entrer dans la chaîne de la tour ?"
+    },
+    {
+     "id": "R-356",
+     "titre": "Le basketball sur N2 et H1 : un lancer franc, un tir en suspension, une passe et un tir à deux, fluides comme un humain, sont-ils à notre portée, et dans quel ordre ?"
+    },
+    {
+     "id": "R-357",
+     "titre": "N2 minimal dans la chaîne de la tour : rl_n0.py peut-il porter N2 sans rien changer pour N0, et quelle fiche scellée met sa Posture et sa Locomotion en réserve, avec un seuil que la physique de N2 permet ?"
+    },
+    {
+     "id": "R-358",
+     "titre": "Les cellules de h1hand : Atteindre et Saisir au seuil de HumanoidBench sont-ils faisables, à quelle chance, et la Posture de h1hand s'obtient-elle en partant de la politique `stand` de h1 ?"
+    },
+    {
+     "id": "R-359",
+     "titre": "La KL par action : rapporter la KL de contrôle de notre PPO au nombre d'actions rend-il à h1hand (61 actions) sa Posture et sa marche, sans rien changer aux corps où la règle d'aujourd'hui marche (h1, N2, N0.8) ?"
+    },
+    {
+     "id": "R-360",
+     "titre": "Le bras de N2 : quel est le bras le plus petit, le moins cher et imprimable qui, sur une base fixe, prend un cube et lance une balle de ping-pong dans un mini-panier à 50 cm, et quels moteurs lui faut-il ?"
+    },
+    {
+     "id": "R-361",
+     "titre": "Les deux non de 18 h : la tour apprend-elle plus vite, et l'écart de reach est-il un défaut ou la précision de la carte ?"
+    },
+    {
+     "id": "R-362",
+     "titre": "Le mini-lancer sur bras fixe peut-il entrer à la tour : B0 marque-t-il aussi, un humain qui lance donne-t-il une forme que nos bras peuvent jouer en marquant, et quel environnement apprend le geste sous les seuils de fluidité de R-356 ?"
+    },
+    {
+     "id": "R-363",
+     "titre": "Un corps est-il déjà un monde : l'écart au temps optimal suit-il la même courbe avec deux bras sur un même robot qu'avec deux robots à un bras chacun ?"
+    }
+   ],
+   "hypotheses": 100,
+   "verdicts": {
+    "confirmée": 34,
+    "réfutée": 29,
+    "en attente": 37
+   },
+   "verdicts_ecrits": {
+    "confirmée": 30,
+    "réfutée": 26
+   },
+   "meilleure_vitesse": null,
+   "phrases": []
   }
  ],
  "humanoidbench": [
@@ -2111,9 +2011,9 @@
    "corps": "h1",
    "tache": "sitsimple",
    "seuil": 750,
-   "graines": 3,
-   "au_seuil": 3,
-   "mediane_finale": 874.2,
+   "graines": 4,
+   "au_seuil": 4,
+   "mediane_finale": 889.2,
    "meilleure_finale": 935.4,
    "premier_M_median": 4.0,
    "arrets_nan": 1,
@@ -2123,11 +2023,11 @@
    "corps": "h1",
    "tache": "slide",
    "seuil": 700,
-   "graines": 3,
-   "au_seuil": 1,
-   "mediane_finale": 288.9,
-   "meilleure_finale": 811.2,
-   "premier_M_median": 40.0,
+   "graines": 6,
+   "au_seuil": 4,
+   "mediane_finale": 819.9,
+   "meilleure_finale": 847.7,
+   "premier_M_median": 50.0,
    "arrets_nan": 3,
    "cahier": "R-337"
   },
@@ -2171,10 +2071,10 @@
    "corps": "h1hand",
    "tache": "crawl",
    "seuil": 700,
-   "graines": 3,
+   "graines": 6,
    "au_seuil": 0,
-   "mediane_finale": 236.3,
-   "meilleure_finale": 349.5,
+   "mediane_finale": 342.8,
+   "meilleure_finale": 408.1,
    "premier_M_median": null,
    "arrets_nan": 0,
    "cahier": "R-337"
@@ -2183,11 +2083,11 @@
    "corps": "h1hand",
    "tache": "run",
    "seuil": 700,
-   "graines": 2,
-   "au_seuil": 2,
-   "mediane_finale": 907.8,
+   "graines": 4,
+   "au_seuil": 4,
+   "mediane_finale": 906.7,
    "meilleure_finale": 908.9,
-   "premier_M_median": 44.0,
+   "premier_M_median": 53.0,
    "arrets_nan": 0,
    "cahier": "R-336"
   },
@@ -2219,9 +2119,9 @@
    "corps": "h1hand",
    "tache": "stand",
    "seuil": 800,
-   "graines": 3,
+   "graines": 4,
    "au_seuil": 0,
-   "mediane_finale": 166.2,
+   "mediane_finale": 164.3,
    "meilleure_finale": 283.2,
    "premier_M_median": null,
    "arrets_nan": 0,
@@ -2231,11 +2131,11 @@
    "corps": "h1hand",
    "tache": "walk",
    "seuil": 700,
-   "graines": 3,
-   "au_seuil": 2,
-   "mediane_finale": 928.5,
+   "graines": 6,
+   "au_seuil": 4,
+   "mediane_finale": 891.5,
    "meilleure_finale": 934.1,
-   "premier_M_median": 44.0,
+   "premier_M_median": 46.1,
    "arrets_nan": 0,
    "cahier": "R-328"
   }
