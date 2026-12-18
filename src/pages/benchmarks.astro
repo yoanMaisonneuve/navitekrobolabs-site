@@ -13,6 +13,8 @@ import '../styles/pages.css';
 import bancs from '../data/benchmarks.json';
 import page from '../data/exercices/page.json';
 import EuxEtNous from '../components/EuxEtNous.astro';
+import galeries from '../data/galeries.json';
+import GalerieFilms from '../components/GalerieFilms.astro';
 
 const B = bancs.fr;
 const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
@@ -267,6 +269,8 @@ const maj = [B.lu_le, B.maj, page.maj].filter(Boolean).sort().at(-1)!;
 			Une ligne par mesure, remplie à mesure que les verdicts s’écrivent dans nos cahiers. Tant qu’un verdict n’est pas écrit, la ligne ne
 			montre aucun chiffre. Tout est simulé.
 		</p>
+		<GalerieFilms films={galeries['hb-h1'].fr} aria="Les films HumanoidBench sans mains (H1)" />
+		<GalerieFilms films={galeries['hb-h1hand'].fr} aria="Les films HumanoidBench avec mains (H1 et ses mains Shadow)" />
 		<div class="bm-lignes">
 			{
 				B.navitek.map((l: any) => (

@@ -1,0 +1,16 @@
+---
+/** Progression (14.12.2026) : voir src/components/Progression.astro. */
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+import Progression from '../components/Progression.astro';
+import P from '../data/progression.json';
+---
+
+<Base
+	title="Progression · Navitek Robolabs"
+	description="Où en est Navitek, jour par jour : le record de course contre l'objectif, les prédictions tranchées, les scores HumanoidBench, la direction et l'écart entre la simulation et le réel. Tout est simulé."
+	current="progression"
+	maj={P.donnees_jusqua}
+>
+	<Progression langue="fr" />
+</Base>

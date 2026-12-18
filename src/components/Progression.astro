@@ -1,0 +1,154 @@
+---
+/**
+ * La page « Progression » (14.12.2026, demandée par Yoan : voir en un coup d'œil ce qu'on a fait, la direction, comment ça s'améliore ;
+ * une page du site pour les investisseurs ou les donateurs). Aucun chiffre n'est écrit ici : tout est lu dans src/data/progression.json,
+ * écrit par navitek/progression/exporter_progression.py puis publique.py (la version publique : rien de privé, aucun nom de personne).
+ * La direction (but, cap, suite, écarts) vient du seul fichier écrit à la main, progression-direction.json. En français ou en anglais.
+ * Pas de bouton ni de lien de don ici : la question est posée à part.
+ */
+import P from '../data/progression.json';
+import CourbeRecords from './CourbeRecords.astro';
+
+interface Props { langue?: 'fr' | 'en' }
+const { langue = 'fr' } = Astro.props;
+const en = langue === 'en';
+const t = (fr: string, anglais: string) => (en ? anglais : fr);
+const nf = (x: number | null | undefined, d = 0) => {
+	if (x == null) return 'n/a';
+	const [e, f] = x.toFixed(d).split('.');
+	return e.replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : ' ') + (f ? (en ? '.' : ',') + f : '');
+};
+const MOIS = en
+	? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+	: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const jour = (iso: string) => {
+	const [, m, j] = iso.slice(0, 10).split('-').map(Number);
+	return en ? `${MOIS[m - 1]} ${j}` : `${j === 1 ? '1er' : j} ${MOIS[m - 1]}`;
+};
+const coupe = (s: string, n = 260) => {
+	s = (s || '').replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim();
+	if (s.length <= n) return s;
+	const c = s.slice(0, n);
+	const p = Math.max(c.lastIndexOf(' ; '), c.lastIndexOf('. '), c.lastIndexOf(', '));
+	return (p > 100 ? c.slice(0, p) : c) + '…';
+};
+const tranchees = (v: Record<string, number> = {}) => (v['confirmée'] || 0) + (v['réfutée'] || 0) + (v['partielle'] || 0);
+
+const R = P.record, O = P.objectif, D = P.direction as any;
+const hb1 = P.humanoidbench.filter((h: any) => h.corps === 'h1');
+const hb2 = P.humanoidbench.filter((h: any) => h.corps === 'h1hand');
+const atteintes = (l: any[]) => l.filter((h) => h.au_seuil > 0).length;
+const V = P.totaux.verdicts as Record<string, number>;
+const premier = P.records[0];
+const semaine = [...P.jours].slice(-7).reverse().filter((j: any) => tranchees(j.verdicts_ecrits) || j.phrases.length || j.cahiers.length);
+const NOMS: Record<string, [string, string]> = {
+	walk: ['marcher', 'walk'], stand: ['se tenir debout', 'stand'], run: ['courir', 'run'], crawl: ['ramper', 'crawl'],
+	hurdle: ['haies', 'hurdle'], stair: ['escalier', 'stair'], slide: ['pente', 'slide'], sitsimple: ['s’asseoir', 'sit (simple)'], sithard: ['chaise dure', 'sit (hard)'],
+};
+const nom = (k: string) => (NOMS[k] ? NOMS[k][en ? 1 : 0] : k);
+const pre = en ? '/en' : '';
+---
+
+<header class="p-tete">
+	<p class="p-sur">{t('Progression · où en est le projet', 'Progress · where the project stands')}</p>
+	<h1 class="p-titre">{t(`De ${nf(premier.vitesse, 1)} à ${nf(R.vitesse, 1)} cm/s en ${Math.round((Date.parse(R.date) - Date.parse(premier.date)) / 86400000)} jours, en simulation`, `From ${nf(premier.vitesse, 1)} to ${nf(R.vitesse, 1)} cm/s in ${Math.round((Date.parse(R.date) - Date.parse(premier.date)) / 86400000)} days, in simulation`)}</h1>
+	<p class="p-chapeau">
+		{t(
+			`Cette page montre ce que le projet a fait jour après jour, à quelle vitesse il progresse et ce qui reste à prouver. Chaque chiffre vient d’un cahier de recherche public, où la prédiction est écrite avant l’essai. Tout est encore simulé : aucun robot n’est imprimé.`,
+			`This page shows what the project did day by day, how fast it is improving and what is still unproven. Every number comes from a public research notebook, where the prediction is written before the test. Everything is still simulated: no robot has been printed yet.`
+		)}
+	</p>
+</header>
+
+<section class="p-section">
+	<div class="p-chiffres">
+		<div><b>{nf(R.vitesse, 1)}&nbsp;cm/s</b><span>{t(`record de course (${R.robot}, ${jour(R.date)}), ${nf(100 * R.part_objectif)} % de l’objectif de ${nf(O.vitesse)} cm/s. Simulé.`, `running record (${R.robot}, ${jour(R.date)}), ${nf(100 * R.part_objectif)}% of the ${nf(O.vitesse)} cm/s goal. Simulated.`)}</span></div>
+		<div><b>{nf(R.kmh_humain, 1)}&nbsp;km/h</b><span>{t('la même allure ramenée à la taille d’un humain (même nombre de Froude)', 'the same gait scaled to human size (same Froude number)')}</span></div>
+		<div><b>{nf(tranchees(V))}</b><span>{t(`prédictions tranchées : ${nf(V['confirmée'])} confirmées, ${nf(V['réfutée'])} réfutées, publiées aussi`, `predictions settled: ${nf(V['confirmée'])} confirmed, ${nf(V['réfutée'])} refuted, published too`)}</span></div>
+		<div><b>{atteintes(hb1)}&nbsp;/&nbsp;{hb1.length}</b><span>{t(`tâches HumanoidBench atteintes sans mains, de zéro, sur une carte de jeu (${atteintes(hb2)} sur ${hb2.length} avec mains). Simulé.`, `HumanoidBench tasks reached without hands, from scratch, on a gaming GPU (${atteintes(hb2)} of ${hb2.length} with hands). Simulated.`)}</span></div>
+	</div>
+</section>
+
+<section class="p-section">
+	<p class="p-code">{t('La trajectoire', 'The trajectory')}</p>
+	<h2>{t('Chaque record bat tous les précédents', 'Each record beats all the previous ones')}</h2>
+	<CourbeRecords langue={langue} />
+	<p class="p-note">{P.jours_depuis_record >= 4
+		? t(`Pas de nouveau record depuis ${P.jours_depuis_record} jours. On le dit : la course plafonne, et le travail est passé aux bancs publics.`, `No new record for ${P.jours_depuis_record} days. We say it plainly: running has plateaued, and the work moved to public benchmarks.`)
+		: t(`Dernier record il y a ${P.jours_depuis_record} jour(s).`, `Last record ${P.jours_depuis_record} day(s) ago.`)}</p>
+</section>
+
+<section class="p-section">
+	<p class="p-code">{t('Les derniers jours', 'The last days')}</p>
+	<h2>{t('Ce qui a été tranché, jour par jour', 'What was settled, day by day')}</h2>
+	{en && <p class="p-note">The notebooks are written in French; the result lines below are quoted from them.</p>}
+	<ul class="pg-jours">
+		{semaine.map((j: any) => (
+			<li>
+				<p class="pg-date"><b>{jour(j.date)}</b> · {t(`${tranchees(j.verdicts_ecrits)} prédiction(s) tranchée(s)`, `${tranchees(j.verdicts_ecrits)} prediction(s) settled`)}</p>
+				{j.phrases.slice(0, 2).map((s: any) => <p><span class="pj-ref">{s.cahier}</span> {coupe(s.phrase)}</p>)}
+				{j.cahiers.slice(0, 2).map((c: any) => <p><span class="pj-ref">{c.id}</span> {t('ouvert', 'opened')} : {coupe(c.titre, 160)}</p>)}
+			</li>
+		))}
+	</ul>
+</section>
+
+<section class="p-section">
+	<p class="p-code">{t('Face aux bancs publics', 'Against public benchmarks')}</p>
+	<h2>{t('HumanoidBench, notre PPO de zéro', 'HumanoidBench, our PPO from scratch')}</h2>
+	<p>{t('La barre : le score final médian de nos graines ; le trait : le seuil publié par le banc ; à droite : les graines qui ont atteint le seuil au moins une fois. Atteindre n’est pas tenir.', 'The bar: the median final score of our seeds; the line: the threshold published by the benchmark; on the right: seeds that reached it at least once. Reaching is not holding.')}</p>
+	{[[t('Sans mains', 'Without hands'), hb1], [t('Avec mains', 'With hands'), hb2]].map(([titre, l]: any) => (
+		<div class="pg-bancs">
+			<p class="p-code">{titre}</p>
+			{l.map((h: any) => (
+				<div class="pg-ligne">
+					<span>{nom(h.tache)}</span>
+					<span class="pg-piste"><i class={h.au_seuil ? 'ok' : ''} style={`width:${(100 * (h.mediane_finale || 0)) / 1000}%`}></i><em style={`left:${h.seuil / 10}%`}></em></span>
+					<span>{h.au_seuil}/{h.graines}</span>
+				</div>
+			))}
+		</div>
+	))}
+	<p class="p-note">{t('Les chiffres publiés des autres, avec leurs sources, sont sur la page ', 'Published numbers from others, with their sources, are on the ')}<a href={`${pre}/benchmarks/`}>Benchmarks</a>.</p>
+</section>
+
+<section class="p-section">
+	<p class="p-code">{t('La direction', 'The direction')}</p>
+	<h2>{t(D.but.fr, D.but.en)}</h2>
+	<ul>{D.cap.map((c: any) => <li>{t(c.fr, c.en)}</li>)}</ul>
+	<h3>{t('La suite', 'Next')}</h3>
+	<ul>{D.demain.map((c: any) => <li>{t(c.fr, c.en)}</li>)}</ul>
+</section>
+
+<section class="p-section">
+	<p class="p-code">{t('Ce qui reste à prouver', 'What is still unproven')}</p>
+	<h2>{t('L’écart entre la simulation et le réel', 'The gap between simulation and reality')}</h2>
+	<ul>{D.ecart_public.map((c: any) => <li>{t(c.fr, c.en)}</li>)}</ul>
+	<p>{t('Pour suivre le projet, y contribuer ou le financer : ', 'To follow the project, contribute or fund it: ')}<a href={`${pre}/participer/`}>{t('Participer', 'Get involved')}</a>.</p>
+	<p class="p-note">{t(`Données jusqu’au ${jour(P.donnees_jusqua)}. ${P.totaux.cahiers} cahiers depuis le ${jour(P.debut)}.`, `Data up to ${jour(P.donnees_jusqua)}. ${P.totaux.cahiers} notebooks since ${jour(P.debut)}.`)}</p>
+</section>
+
+<section class="p-section" id="soutenir">
+	<p class="p-code">{t('Soutenir le projet', 'Support the project')}</p>
+	<h2>{t('Trois façons d’aider', 'Three ways to help')}</h2>
+	<p>{t('Navitek avance sans salaire et sans budget : une carte graphique de bureau, des cahiers publics, et du temps. De la plus simple à la plus engageante :', 'Navitek runs with no salary and no budget: a desktop graphics card, public notebooks, and time. From the simplest to the most involved:')}</p>
+	<ul>
+		<li>{t('Refaire une mesure chez vous et nous dire si vous trouvez la même chose : la page ', 'Redo a measurement at home and tell us whether you find the same thing: the ')}<a href={`${pre}/benchmarks/`}>Benchmarks</a>{t(' explique comment.', ' page explains how.')}</li>
+		<li>{t('Donner du temps : impression 3D, électronique, simulation, relecture des cahiers.', 'Give time: 3D printing, electronics, simulation, reviewing the notebooks.')}</li>
+		<li>{t('Financer du matériel (pièces, servos, une deuxième carte graphique) ou du calcul. Pour en parler : ', 'Fund hardware (parts, servos, a second graphics card) or compute. To talk about it: ')}<a href={`${pre}/participer/`}>{t('Participer', 'Get involved')}</a>.</li>
+	</ul>
+</section>
+
+<style>
+	.pg-jours { list-style: none; padding: 0; margin: 0; }
+	.pg-jours li { border-left: 3px solid var(--or, #a8841f); padding: 0.2rem 0 0.2rem 0.9rem; margin-bottom: 1.1rem; }
+	.pg-jours p { margin: 0.25rem 0; }
+	.pg-date { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+	.pg-bancs { margin: 1rem 0; }
+	.pg-ligne { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 3rem; gap: 0.6rem; align-items: center; margin: 0.35rem 0; font-size: 0.92rem; }
+	.pg-ligne > span:last-child { font-family: 'JetBrains Mono', monospace; text-align: right; }
+	.pg-piste { position: relative; height: 0.8rem; background: rgba(11, 31, 58, 0.1); border-radius: 3px; }
+	.pg-piste i { position: absolute; left: 0; top: 0; bottom: 0; background: #6f8fbd; border-radius: 3px; }
+	.pg-piste i.ok { background: #a8841f; }
+	.pg-piste em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #0b1f3a; }
+</style>

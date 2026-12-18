@@ -18,6 +18,8 @@
 import Base from '../../layouts/Base.astro';
 import DessinBras from '../../components/DessinBras.astro';
 import '../../styles/pages.css';
+import galeries from '../../data/galeries.json';
+import GalerieFilms from '../../components/GalerieFilms.astro';
 
 const RECHERCHE = 'https://ymiaconseil.com/navitek/recherche/#';
 // A number stays glued to its unit (a non-breaking space): a phone never splits "0.13" from "cm" (the rule of the robots page).
@@ -231,6 +233,8 @@ const exercices = [
 			We have not yet managed to gather its movements into a single model. Here is what it is, what it knows, what it fails.
 		</p>
 	</header>
+
+	<GalerieFilms films={galeries.bras.en} langue="en" aria="The B0 arm films" />
 
 	<div class="lh" role="region" aria-label="Read aloud">
 		<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"></path></svg><span id="lh-lbl">Read aloud</span></button>
