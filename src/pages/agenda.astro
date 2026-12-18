@@ -1,0 +1,132 @@
+---
+/**
+ * L'agenda (18.12.2026, demande du 18.12 à 16:56) : chaque jour, ce que Navitek a fait, comme une feuille de temps. Tiré de
+ * src/data/agenda.json, écrit le soir même ; publié d'abord, corrigé après (le juge passe après). Aucun nom ni détail personnel.
+ */
+import Base from '../layouts/Base.astro';
+import '../styles/pages.css';
+import agenda from '../data/agenda.json';
+
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const dateLongue = (iso: string) => {
+	const [a, m, j] = iso.split('-').map(Number);
+	const js = new Date(Date.UTC(a, m - 1, j)).getUTCDay();
+	return `${JOURS[js]} ${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}`;
+};
+const jours = [...agenda.jours].sort((x, y) => (x.date < y.date ? 1 : -1));
+---
+
+<Base
+	title="L'agenda — Navitek Robolabs"
+	description="Chaque jour, ce que Navitek a fait : les essais, les verdicts, les erreurs, comme une feuille de temps."
+	current="agenda"
+>
+	<header class="p-tete">
+		<p class="p-sur">L'agenda · {jours.length} {jours.length > 1 ? 'jours' : 'jour'}</p>
+		<h1 class="p-titre">Ce qu'on a fait, jour après jour</h1>
+		<p class="p-chapeau">
+			{agenda.note} Le détail de chaque essai est dans <a href="/journal/">le journal</a>.
+		</p>
+	</header>
+
+	{
+		jours.map((d) => (
+			<section class="p-section ag-jour" id={d.date}>
+				<h2>
+					<time datetime={d.date}>{dateLongue(d.date)}</time>
+				</h2>
+				<p class="ag-titre">{d.titre}</p>
+				<ul class="ag-chiffres">
+					{d.chiffres.map((c) => (
+						<li>
+							<strong>{c.n}</strong> {c.quoi}
+						</li>
+					))}
+				</ul>
+				<h3>La feuille de temps</h3>
+				<ol class="ag-feuille">
+					{d.feuille.map((f) => (
+						<li>
+							<span class="ag-heures">{f.heures}</span>
+							<span>{f.fait}</span>
+						</li>
+					))}
+				</ol>
+				<h3>Ce qu'on a appris</h3>
+				<ul>
+					{d.appris.map((t) => (
+						<li>{t}</li>
+					))}
+				</ul>
+				<h3>Ce qui a changé dans la méthode</h3>
+				<ul>
+					{d.methode.map((t) => (
+						<li>{t}</li>
+					))}
+				</ul>
+				<h3>Nos erreurs du jour</h3>
+				<ul>
+					{d.erreurs.map((t) => (
+						<li>{t}</li>
+					))}
+				</ul>
+				<p class="ag-ensuite">
+					<strong>Ensuite&nbsp;:</strong> {d.ensuite}
+				</p>
+			</section>
+		))
+	}
+</Base>
+
+<style>
+	.ag-titre {
+		font-size: 1.15rem;
+		font-weight: 600;
+		margin: 0.2rem 0 0.8rem;
+	}
+	.ag-chiffres {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+		gap: 0.6rem;
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1rem;
+	}
+	.ag-chiffres li {
+		border: 1px solid var(--ligne, #e3ddd1);
+		border-radius: 10px;
+		padding: 0.6rem 0.8rem;
+		line-height: 1.35;
+	}
+	.ag-chiffres strong {
+		display: block;
+		font-size: 1.4rem;
+	}
+	.ag-feuille {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1rem;
+	}
+	.ag-feuille li {
+		display: grid;
+		grid-template-columns: 8.5rem 1fr;
+		gap: 0.8rem;
+		padding: 0.5rem 0;
+		border-bottom: 1px solid var(--ligne, #e3ddd1);
+	}
+	.ag-heures {
+		font-variant-numeric: tabular-nums;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	@media (max-width: 560px) {
+		.ag-feuille li {
+			grid-template-columns: 1fr;
+			gap: 0.2rem;
+		}
+	}
+	.ag-ensuite {
+		margin-top: 1rem;
+	}
+</style>

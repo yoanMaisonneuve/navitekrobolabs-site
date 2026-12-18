@@ -1,0 +1,43 @@
+{
+  "note": "L'agenda : chaque jour, ce que Navitek a fait (une feuille de temps). Écrit le soir même, publié d'abord, corrigé après. Les heures sont celles de Montréal. Tout est simulé : aucun robot n'est encore imprimé.",
+  "jours": [
+    {
+      "date": "2026-12-18",
+      "titre": "Une journée de verdicts, et une nouvelle façon de ne pas s'acharner",
+      "chiffres": [
+        { "n": "80", "quoi": "courses d'apprentissage sur la carte graphique, de minuit à 17 h" },
+        { "n": "16,3 h", "quoi": "de calcul sur cette carte, presque sans trou" },
+        { "n": "6", "quoi": "études jugées (dont une « ronde à froid » de six pistes)" },
+        { "n": "1", "quoi": "piste débloquée après avoir été mise de côté" }
+      ],
+      "feuille": [
+        { "heures": "0 h – 2 h", "fait": "Fin du mini-lancer sur bras fixe : une petite balle dans un panier à 50 cm. Le bras de N2 et un bras de référence passent le premier niveau de fluidité (au moins aussi fluide que le moins fluide de quatre lancers humains)." },
+        { "heures": "1 h 40 – 4 h 55", "fait": "Deux bras qui trient des cubes : un seul cerveau pour les deux, contre deux cerveaux qui ne se parlent pas. Trois courses plantent (un cas où les deux bras se cèdent le même cube sans fin) ; la règle de comptage est écrite avant de relancer ; verdict : les deux cerveaux perdent environ une fois le temps minimal, un seul cerveau 15 à 26 %." },
+        { "heures": "2 h – 6 h 15", "fait": "Transfert de la marche et de la course d'un humanoïde sans mains vers le même avec mains. La marche tient ; la course s'effondre juste après la reprise de l'apprentissage, puis se répare (toutes les courses finissent au-dessus du seuil). Verdict : non, la recette défait un temps ce qu'elle reçoit." },
+        { "heures": "6 h 15 – 6 h 45", "fait": "Mini-lancer, deuxième niveau de fluidité (l'humain médian) : le bras de N2 le passe, le bras de référence non." },
+        { "heures": "6 h 20 – 8 h 55", "fait": "La coordination reprise en boucle continue : regarder les essais pendant qu'ils roulent, les couper court, corriger une règle à la fois. Une règle où chaque bras annonce sa zone en quatre fenêtres de temps rattrape 69 à 77 % de l'écart, jugée une seule fois sur des essais jamais vus pendant les réglages." },
+        { "heures": "7 h 23 – 8 h", "fait": "Une erreur : une clause d'arrêt automatique retire neuf courses d'une étude dont la première course venait pourtant de réussir. La clause était mal posée ; elle est corrigée, les courses remises en file." },
+        { "heures": "8 h – en cours", "fait": "Une règle d'apprentissage qui mesure le changement de la politique moteur par moteur : la posture de l'humanoïde à mains, appris de zéro, passe de moins de 300 à 940 sur la première course. Neuf autres courses suivent, une par heure environ." },
+        { "heures": "9 h – 11 h 35", "fait": "Première « ronde à froid » : six pistes bloquées retentées chacune en un essai court, sans relire l'essai raté. Une débloque : les bras de l'humanoïde H1 qui suivent les angles de notre petit robot N0.1 font marcher H1 mieux, en moins de la moitié du calcul, et de façon moins étrange." },
+        { "heures": "9 h 30 – 10 h 40", "fait": "Six manières de consolider ce qu'on apprend (en continu, par lots « de nuit », avec rejeu, en planifiant puis en « siestes », en cherchant dans un modèle, en recombinant des morceaux de gestes) écrites, scellées et mises en file pour ce soir." },
+        { "heures": "13 h 40 – 16 h 50", "fait": "Trois études préparées pour la réserve (les jambes de H1 sur la démarche de N0.1, la coordination rejouée en physique, la recette de transfert), et deux fermées avant même de tourner : le troisième niveau de fluidité du lancer est hors de portée dans cette famille de gestes (plus le tir porte loin, plus le bras secoue)." }
+      ],
+      "appris": [
+        "Deux bras qui ne partagent que ce qu'ils voient perdent beaucoup ; leur dire où ils seront, et quand, en rattrape les trois quarts.",
+        "Une piste mise de côté peut se débloquer quand on la reprend sans ses vieilles hypothèses : c'est arrivé à la première tentative.",
+        "Une règle d'arrêt automatique doit juger un résultat, jamais une fenêtre devinée : la seule fois où elle a jugé un mécanisme, elle s'est trompée."
+      ],
+      "methode": [
+        "La liste des bloqués : une piste qui ne débloque rien au premier essai sort de la file ; on la retente « à froid », en un essai court, chaque fois qu'une pièce neuve entre dans la bibliothèque des gestes. Un détecteur sonne si on fait du surplace (il a sonné à 15 h).",
+        "Chaque clause d'arrêt d'une étude a maintenant sa veille automatique, armée au moment où les courses entrent en file.",
+        "Au plus trois agents en même temps, et l'état de chaque tâche écrit avant chaque étape, pour qu'une coupure ne fasse rien perdre."
+      ],
+      "erreurs": [
+        "Une clause d'arrêt que rien ne surveillait : environ 40 minutes de calcul de trop.",
+        "Une clause d'arrêt mal posée : neuf courses retirées, puis remises ; la carte est restée vide cinq minutes.",
+        "Un chiffre faux dans un verdict (des « abandons » qui étaient un compteur), corrigé deux heures plus tard."
+      ],
+      "ensuite": "Ce soir, de 19 h à 1 h environ : les six manières de consolider, l'une après l'autre, sur le bras de N2."
+    }
+  ]
+}
