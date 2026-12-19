@@ -1,0 +1,56 @@
+---
+/**
+ * Des barres groupées pour l'agenda (18.12.2026) : un groupe par condition, une barre par série (couleurs fixes, dans l'ordre des séries),
+ * la valeur écrite au-dessus de chaque barre. La légende est en HTML, dans la page. Deux dessins (large 720, étroit 360).
+ */
+import { nf, graduations } from './echelle';
+
+interface Props {
+	g: { series: { nom: string }[]; groupes: { nom: string; valeurs: number[] }[]; unite?: string; axe_y?: string; titre?: string };
+	W: number;
+}
+const { g, W } = Astro.props;
+const etroit = W < 500;
+const H = etroit ? 250 : 280;
+const M = { g: etroit ? 34 : 44, d: 6, h: 18, b: 30 };
+const vmax = Math.max(...g.groupes.flatMap((x) => x.valeurs));
+const gy = graduations(0, vmax, 4);
+const top = gy.marques[gy.marques.length - 1] < vmax ? gy.marques[gy.marques.length - 1] + gy.pas : gy.marques[gy.marques.length - 1];
+const Y = (v: number) => H - M.b - (v / top) * (H - M.b - M.h);
+const n = g.series.length;
+const larg = (W - M.g - M.d) / g.groupes.length;
+const bw = Math.min(etroit ? 22 : 44, (larg * 0.78) / n - 2);
+const unite = g.unite ?? '';
+---
+
+<svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} class="ag-svg" role="img" aria-label={g.titre ?? 'barres'}>
+	{gy.marques.concat(top > gy.marques[gy.marques.length - 1] ? [top] : []).map((v) => (
+		<g>
+			<line x1={M.g} x2={W - M.d} y1={Y(v)} y2={Y(v)} class="ag-grille" />
+			<text x={M.g - 6} y={Y(v) + 4} class="ag-axe" text-anchor="end">{nf(v)}</text>
+		</g>
+	))}
+	{
+		g.groupes.map((gr, j) => {
+			const cx = M.g + larg * (j + 0.5);
+			const x0 = cx - (n * (bw + 2) - 2) / 2;
+			return (
+				<g>
+					{gr.valeurs.map((v, i) => (
+						<g class={`s-${i + 1}`}>
+							<path
+								d={`M${x0 + i * (bw + 2)},${Y(0)}V${Y(v) + 4}q0,-4 4,-4h${bw - 8}q4,0 4,4V${Y(0)}Z`}
+								class="ag-barre"
+							>
+								<title>{`${gr.nom} · ${g.series[i].nom} : ${nf(v)}${unite}`}</title>
+							</path>
+							<text x={x0 + i * (bw + 2) + bw / 2} y={Y(v) - 5} class="ag-val-petit" text-anchor="middle">{nf(v)}</text>
+						</g>
+					))}
+					<text x={cx} y={H - 10} class="ag-axe" text-anchor="middle">{gr.nom}</text>
+				</g>
+			);
+		})
+	}
+	<line x1={M.g} x2={W - M.d} y1={Y(0)} y2={Y(0)} class="ag-base" />
+</svg>

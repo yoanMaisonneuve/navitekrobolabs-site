@@ -1,0 +1,65 @@
+---
+/**
+ * Une courbe de l'agenda (18.12.2026) : une ou plusieurs séries [x, y] ; les séries d'un même « groupe » (les graines d'un même essai)
+ * partagent une couleur et une entrée de légende (la légende est en HTML, dans la page). La dernière valeur d'une série seule est écrite
+ * au bout de la courbe. Deux dessins (large 720, étroit 360).
+ */
+import { nf, graduations } from './echelle';
+
+interface Serie { nom: string; groupe: string; points: number[][] }
+interface Props {
+	g: { series: Serie[]; groupes: string[]; axe_x?: string; axe_y?: string; y_min?: number; y_max?: number; titre?: string };
+	W: number;
+}
+const { g, W } = Astro.props;
+const etroit = W < 500;
+const H = etroit ? 250 : 290;
+const M = { g: etroit ? 38 : 46, d: etroit ? 34 : 44, h: 14, b: 40 };
+const tous = g.series.flatMap((s) => s.points);
+const xmax = Math.max(...tous.map((p) => p[0]));
+const ymin = g.y_min ?? Math.min(...tous.map((p) => p[1]));
+const ymax = g.y_max ?? Math.max(...tous.map((p) => p[1]));
+const X = (v: number) => M.g + (v / xmax) * (W - M.g - M.d);
+const Y = (v: number) => H - M.b - ((v - ymin) / (ymax - ymin)) * (H - M.b - M.h);
+const gx = graduations(0, xmax, etroit ? 4 : 6).marques;
+const gy = graduations(ymin, ymax, etroit ? 4 : 5).marques;
+const seul = g.series.length === 1;
+const plusieurs = g.series.length > g.groupes.length;
+const chemin = (pts: number[][]) => pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(Math.max(ymin, p[1])).toFixed(1)}`).join('');
+const dernier = g.series[0].points[g.series[0].points.length - 1];
+---
+
+<svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} class="ag-svg" role="img" aria-label={g.titre ?? 'courbe'}>
+	{gy.map((v) => (
+		<g>
+			<line x1={M.g} x2={W - M.d} y1={Y(v)} y2={Y(v)} class="ag-grille" />
+			<text x={M.g - 6} y={Y(v) + 4} class="ag-axe" text-anchor="end">{nf(v)}</text>
+		</g>
+	))}
+	{gx.map((v) => <text x={X(v)} y={H - M.b + 16} class="ag-axe" text-anchor="middle">{nf(v)}</text>)}
+	{g.axe_x && <text x={W - M.d} y={H - 6} class="ag-axe" text-anchor="end">{g.axe_x}</text>}
+	{
+		g.series.map((s) => {
+			const k = g.groupes.indexOf(s.groupe) + 1;
+			return (
+				<g class={`s-${k}`}>
+					<path d={chemin(s.points)} class={`ag-ligne${plusieurs ? ' ag-ligne-fine' : ''}`} />
+					{!plusieurs &&
+						s.points.length < 40 &&
+						s.points.map((p) => <circle cx={X(p[0])} cy={Y(p[1])} r={3} class="ag-point" />)}
+					{s.points.map((p) => (
+						<circle cx={X(p[0])} cy={Y(Math.max(ymin, p[1]))} r={7} class="ag-cible">
+							<title>{`${s.nom} · ${nf(p[0], 1)} M · ${nf(p[1])}`}</title>
+						</circle>
+					))}
+				</g>
+			);
+		})
+	}
+	{seul && (
+		<g class="s-1">
+			<circle cx={X(dernier[0])} cy={Y(dernier[1])} r={4.5} class="ag-point ag-bout" />
+			<text x={X(dernier[0])} y={Y(dernier[1]) - 10} class="ag-val" text-anchor="end">{nf(dernier[1])}</text>
+		</g>
+	)}
+</svg>

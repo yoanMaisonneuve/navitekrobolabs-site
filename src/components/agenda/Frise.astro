@@ -1,0 +1,59 @@
+---
+/**
+ * La frise d'une journée de la carte graphique (agenda, 18.12.2026) : une rangée par étude, une barre par course d'apprentissage, de minuit
+ * à minuit ; le trait « maintenant » quand la journée est publiée avant sa fin. Données : agenda.json, « frise » (construire_agenda.py).
+ * Deux dessins (large 720, étroit 360) pour que le texte reste à sa vraie taille sur un téléphone.
+ */
+import { nf } from './echelle';
+
+interface Course { d: number; f: number; e: string; nom: string; ok: boolean }
+interface Etude { id: string; nom: string; n: number; heures: number; couleur: number }
+interface Props { frise: { fin: number; courses: Course[]; etudes: Etude[] }; W: number }
+const { frise, W } = Astro.props;
+const etroit = W < 500;
+const G = 8, D = 8;
+const LIGNE = etroit ? 34 : 38, ETIQ = etroit ? 15 : 17, BARRE = 12;
+const H = frise.etudes.length * LIGNE + 30;
+const x = (m: number) => G + (m / 1440) * (W - G - D);
+const rang = Object.fromEntries(frise.etudes.map((e, i) => [e.id, i]));
+const coul = Object.fromEntries(frise.etudes.map((e) => [e.id, e.couleur]));
+const heures = etroit ? [0, 6, 12, 18, 24] : [0, 3, 6, 9, 12, 15, 18, 21, 24];
+const hm = (m: number) => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')}`;
+const finJour = frise.fin < 1440;
+---
+
+<svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} class="ag-svg" role="img"
+	aria-label={`La journée de la carte graphique : ${frise.courses.length} courses, ${frise.etudes.length} études`}>
+	{heures.map((h) => <line x1={x(h * 60)} x2={x(h * 60)} y1={4} y2={H - 22} class="ag-grille" />)}
+	{finJour && <rect x={x(frise.fin)} y={4} width={x(1440) - x(frise.fin)} height={H - 26} class="ag-avenir" />}
+	{
+		frise.etudes.map((e, i) => (
+			<g>
+				<text x={G} y={i * LIGNE + ETIQ} class="ag-etiq">
+					<tspan class="ag-etiq-nom">{e.nom}</tspan>
+					<tspan class="ag-etiq-sec">{etroit ? ` · ${nf(e.heures, 1)} h` : `  ·  ${e.n} ${e.n > 1 ? 'courses' : 'course'} · ${nf(e.heures, 1)} h`}</tspan>
+				</text>
+				<rect x={G} y={i * LIGNE + ETIQ + 4} width={W - G - D} height={BARRE} rx={3} class="ag-piste" />
+			</g>
+		))
+	}
+	{
+		frise.courses.map((c) => {
+			const i = rang[c.e];
+			const x0 = x(c.d);
+			const l = Math.max(2, x(c.f) - x0 - 1);
+			return (
+				<rect x={x0} y={i * LIGNE + ETIQ + 4} width={l} height={BARRE} rx={2} class={`ag-course s-${coul[c.e]}${c.ok ? '' : ' ag-rate'}`}>
+					<title>{`${c.nom} · ${hm(c.d)} → ${hm(c.f)}${c.ok ? '' : ' · en échec'}`}</title>
+				</rect>
+			);
+		})
+	}
+	{finJour && <line x1={x(frise.fin)} x2={x(frise.fin)} y1={2} y2={H - 22} class="ag-maint" />}
+	{heures.map((h) => <text x={x(h * 60)} y={H - 6} class="ag-axe" text-anchor={h === 0 ? 'start' : h === 24 ? 'end' : 'middle'}>{h} h</text>)}
+	{finJour && (
+		<text x={frise.fin > 1200 ? x(frise.fin) - 5 : x(frise.fin) + 5} y={etroit ? 11 : 13} class="ag-maint-t" text-anchor={frise.fin > 1200 ? 'end' : 'start'}>
+			{etroit ? hm(frise.fin) : `publié à ${hm(frise.fin)}`}
+		</text>
+	)}
+</svg>
