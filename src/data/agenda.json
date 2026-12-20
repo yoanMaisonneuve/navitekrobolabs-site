@@ -790,24 +790,24 @@
   },
   {
    "date": "2026-12-19",
-   "titre": "Les premiers lancers vérifiés image par image",
-   "ecrit": "2026-12-19 14:09",
+   "titre": "Des lancers vérifiés, un jumeau qui apprend, quatre bras qui s'évitent",
+   "ecrit": "2026-12-19 23:17",
    "chiffres": [
     {
-     "n": "44",
+     "n": "65",
      "quoi": "courses sur la carte graphique"
     },
     {
-     "n": "14,1 h",
-     "quoi": "de calcul sur 14,2 h"
+     "n": "21,5 h",
+     "quoi": "de calcul sur 23,3 h"
     },
     {
-     "n": "9",
+     "n": "11",
      "quoi": "verdicts confirmés par la forme, image par image"
     }
    ],
    "frise": {
-    "fin": 849,
+    "fin": 1397,
     "courses": [
      {
       "d": 0.0,
@@ -1112,9 +1112,156 @@
      },
      {
       "d": 847.0,
-      "f": 849.0,
+      "f": 864.0,
       "e": "R-384",
       "nom": "HB-h1-walk-CA-328003",
+      "ok": true
+     },
+     {
+      "d": 917.0,
+      "f": 923.0,
+      "e": "R-387",
+      "nom": "CJ-fumee-387000",
+      "ok": true
+     },
+     {
+      "d": 923.0,
+      "f": 946.0,
+      "e": "R-387",
+      "nom": "CJ-DJ-370001",
+      "ok": true
+     },
+     {
+      "d": 946.0,
+      "f": 960.0,
+      "e": "R-387",
+      "nom": "CJ-DF-370001",
+      "ok": true
+     },
+     {
+      "d": 960.0,
+      "f": 981.0,
+      "e": "R-387",
+      "nom": "CJ-DJ-370002",
+      "ok": true
+     },
+     {
+      "d": 981.0,
+      "f": 995.0,
+      "e": "R-387",
+      "nom": "CJ-DF-370002",
+      "ok": true
+     },
+     {
+      "d": 995.0,
+      "f": 1024.0,
+      "e": "R-387",
+      "nom": "CJ-DJ-370003",
+      "ok": true
+     },
+     {
+      "d": 1024.0,
+      "f": 1037.0,
+      "e": "R-387",
+      "nom": "CJ-DF-370003",
+      "ok": true
+     },
+     {
+      "d": 1037.0,
+      "f": 1037.0,
+      "e": "R-387",
+      "nom": "CJ-DJ-banc-370001",
+      "ok": true
+     },
+     {
+      "d": 1037.0,
+      "f": 1037.0,
+      "e": "R-387",
+      "nom": "CJ-DJ-banc-370002",
+      "ok": true
+     },
+     {
+      "d": 1037.0,
+      "f": 1038.0,
+      "e": "R-387",
+      "nom": "CJ-DJ-banc-370003",
+      "ok": true
+     },
+     {
+      "d": 1038.0,
+      "f": 1042.0,
+      "e": "R-389",
+      "nom": "UCM-quatre-fumee-389001",
+      "ok": true
+     },
+     {
+      "d": 1042.0,
+      "f": 1044.0,
+      "e": "R-389",
+      "nom": "UCM-quatre-N2-K4-389002",
+      "ok": true
+     },
+     {
+      "d": 1044.0,
+      "f": 1055.0,
+      "e": "R-389",
+      "nom": "UCM-quatre-N4-K4-389003",
+      "ok": true
+     },
+     {
+      "d": 1055.0,
+      "f": 1059.0,
+      "e": "R-389",
+      "nom": "UCM-quatre-N2-K8-389004",
+      "ok": true
+     },
+     {
+      "d": 1059.0,
+      "f": 1078.0,
+      "e": "R-389",
+      "nom": "UCM-quatre-N4-K8-389005",
+      "ok": true
+     },
+     {
+      "d": 1130.0,
+      "f": 1135.0,
+      "e": "R-358",
+      "nom": "HB-h1hand-reach-fumee-349901",
+      "ok": true
+     },
+     {
+      "d": 1135.0,
+      "f": 1139.0,
+      "e": "R-358",
+      "nom": "HB-h1hand-cube-fumee-349911",
+      "ok": true
+     },
+     {
+      "d": 1139.0,
+      "f": 1226.0,
+      "e": "R-358",
+      "nom": "HB-h1hand-reach-349001",
+      "ok": true
+     },
+     {
+      "d": 1226.0,
+      "f": 1308.0,
+      "e": "R-358",
+      "nom": "HB-h1hand-cube-349011",
+      "ok": true
+     },
+     {
+      "d": 1308.0,
+      "f": 1395.0,
+      "e": "R-358",
+      "nom": "HB-h1hand-reach-349002",
+      "ok": true
+     },
+     {
+      "d": 1395.0,
+      "f": 1397.0,
+      "e": "R-358",
+      "nom": "HB-h1hand-cube-349012",
       "ok": true
      }
     ],
@@ -1179,15 +1326,36 @@
       "id": "R-384",
       "nom": "Le coach : couper après le décollage",
       "n": 3,
-      "heures": 0.7,
+      "heures": 0.9,
       "couleur": 9
+     },
+     {
+      "id": "R-387",
+      "nom": "Le jumeau numérique",
+      "n": 10,
+      "heures": 2.0,
+      "couleur": 10
+     },
+     {
+      "id": "R-389",
+      "nom": "Quatre bras qui s'évitent",
+      "n": 5,
+      "heures": 0.7,
+      "couleur": 11
+     },
+     {
+      "id": "R-358",
+      "nom": "Atteindre et saisir",
+      "n": 6,
+      "heures": 4.5,
+      "couleur": 12
      },
      {
       "id": "autres",
       "nom": "Autres essais",
       "n": 5,
       "heures": 1.3,
-      "couleur": 10
+      "couleur": 13
      }
     ]
    },
@@ -1236,6 +1404,89 @@
        ]
       }
      ]
+    },
+    {
+     "type": "barres",
+     "titre": "Apprendre sept positions : le coût",
+     "legende": "Millions de pas d'essai pour tout tenir. Un simulateur faux de 10 % ne sert à rien ; recalé sur quelques essais, il vaut presque le vrai.",
+     "axe_y": "millions de pas",
+     "unite": " M",
+     "series": [
+      {
+       "nom": "graine 1"
+      },
+      {
+       "nom": "graine 2"
+      },
+      {
+       "nom": "graine 3"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "sans planifier",
+       "valeurs": [
+        27.3,
+        31.7,
+        26.0
+       ]
+      },
+      {
+       "nom": "jumeau faux",
+       "valeurs": [
+        51.9,
+        34.3,
+        49.0
+       ]
+      },
+      {
+       "nom": "jumeau recalé",
+       "valeurs": [
+        3.9,
+        5.9,
+        4.9
+       ]
+      },
+      {
+       "nom": "vrai simulateur",
+       "valeurs": [
+        3.4,
+        3.4,
+        3.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Plus de bras, pas plus cher",
+     "legende": "Le temps pour trier avec deux cerveaux, divisé par le temps avec un seul. Il ne monte pas avec le nombre de bras.",
+     "axe_y": "prix de la coordination",
+     "unite": "",
+     "series": [
+      {
+       "nom": "4 cubes par table"
+      },
+      {
+       "nom": "8 cubes par table"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "2 bras",
+       "valeurs": [
+        1.25,
+        1.25
+       ]
+      },
+      {
+       "nom": "4 bras",
+       "valeurs": [
+        1.16,
+        1.14
+       ]
+      }
+     ]
     }
    ],
    "films": [
@@ -1246,8 +1497,8 @@
      "affiche": "/agenda/2026-12-19/lancer-n2-b0-cote-a-cote-affiche.jpg"
     }
    ],
-   "erreurs": "Trois règles d'hier sont tombées devant les images : une référence de bras faisait marcher l'humanoïde en crabe, une sieste d'apprentissage lâchait la balle trop tôt, nos petits robots penchaient le tronc.",
-   "ensuite": "Cet après-midi : l'humanoïde H1 apprend à marcher avec une coupe sur faute de bassin après le décollage ; puis une récompense faite de relations entre les parties du corps, testée sur trois corps."
+   "erreurs": "Nos marches d'humanoïde boitaient ou galopaient : la grille lit maintenant la symétrie des pas, et aucune n'est confirmée. Trois règles d'hier sont tombées devant les images.",
+   "ensuite": "Cette nuit et demain : les mains de l'humanoïde apprennent à atteindre et à saisir ; notre robot N2 apprend à marcher."
   }
  ]
 }
