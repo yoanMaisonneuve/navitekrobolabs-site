@@ -16,7 +16,8 @@ const LIGNE = etroit ? 34 : 38, ETIQ = etroit ? 15 : 17, BARRE = 12;
 const H = frise.etudes.length * LIGNE + 30;
 const x = (m: number) => G + (m / 1440) * (W - G - D);
 const rang = Object.fromEntries(frise.etudes.map((e, i) => [e.id, i]));
-const coul = Object.fromEntries(frise.etudes.map((e) => [e.id, e.couleur]));
+// huit teintes : au-delà de huit études, on reprend du début (chaque rangée porte son nom, la couleur ne sert pas à la reconnaître)
+const coul = Object.fromEntries(frise.etudes.map((e) => [e.id, ((e.couleur - 1) % 8) + 1]));
 const heures = etroit ? [0, 6, 12, 18, 24] : [0, 3, 6, 9, 12, 15, 18, 21, 24];
 const hm = (m: number) => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')}`;
 const finJour = frise.fin < 1440;
