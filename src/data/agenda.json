@@ -1887,24 +1887,24 @@
   },
   {
    "date": "2026-12-23",
-   "titre": "Notre humanoïde marche comme un humain",
-   "ecrit": "2026-12-23 08:45",
+   "titre": "Notre humanoïde marche comme un humain, et un petit bras apprend sept lancers huit fois plus vite",
+   "ecrit": "2026-12-23 12:35",
    "chiffres": [
     {
-     "n": "28",
+     "n": "39",
      "quoi": "courses sur la carte graphique"
     },
     {
-     "n": "8,8 h",
-     "quoi": "de calcul sur 8,8 h"
+     "n": "12,6 h",
+     "quoi": "de calcul sur 12,6 h"
     },
     {
-     "n": "1",
-     "quoi": "verdict confirmé par la forme, image par image"
+     "n": "3",
+     "quoi": "verdicts confirmés par la forme, image par image"
     }
    ],
    "frise": {
-    "fin": 525,
+    "fin": 755,
     "courses": [
      {
       "d": 0.0,
@@ -2097,9 +2097,86 @@
      },
      {
       "d": 521.0,
-      "f": 525.0,
+      "f": 600.0,
       "e": "R-399",
       "nom": "UCM-huit-N8-K8-399003",
+      "ok": true
+     },
+     {
+      "d": 600.0,
+      "f": 601.0,
+      "e": "R-401",
+      "nom": "N2J6-R401-FUMEE-401001",
+      "ok": true
+     },
+     {
+      "d": 601.0,
+      "f": 604.0,
+      "e": "R-401",
+      "nom": "N2-R401-T-401101",
+      "ok": true
+     },
+     {
+      "d": 604.0,
+      "f": 606.0,
+      "e": "R-402",
+      "nom": "CBJ-fumee-402000",
+      "ok": true
+     },
+     {
+      "d": 606.0,
+      "f": 634.0,
+      "e": "R-402",
+      "nom": "CBJ-DJB-370001",
+      "ok": true
+     },
+     {
+      "d": 634.0,
+      "f": 668.0,
+      "e": "R-402",
+      "nom": "CBJ-DJB-370002",
+      "ok": true
+     },
+     {
+      "d": 668.0,
+      "f": 732.0,
+      "e": "R-402",
+      "nom": "CBJ-DJB-370003",
+      "ok": true
+     },
+     {
+      "d": 732.0,
+      "f": 732.0,
+      "e": "R-402",
+      "nom": "CBJ-DJB-banc-370001",
+      "ok": true
+     },
+     {
+      "d": 732.0,
+      "f": 732.0,
+      "e": "R-402",
+      "nom": "CBJ-DJB-banc-370002",
+      "ok": true
+     },
+     {
+      "d": 732.0,
+      "f": 732.0,
+      "e": "R-402",
+      "nom": "CBJ-DJB-banc-370003",
+      "ok": true
+     },
+     {
+      "d": 732.0,
+      "f": 733.0,
+      "e": "autres",
+      "nom": "HB-h1-stair-SR-fumee-403000",
+      "ok": true
+     },
+     {
+      "d": 733.0,
+      "f": 755.0,
+      "e": "autres",
+      "nom": "HB-h1-stair-SR-337021",
       "ok": true
      }
     ],
@@ -2129,8 +2206,29 @@
       "id": "R-399",
       "nom": "Huit bras qui s'évitent",
       "n": 3,
-      "heures": 0.8,
+      "heures": 2.1,
       "couleur": 4
+     },
+     {
+      "id": "R-401",
+      "nom": "N2 se tient debout",
+      "n": 2,
+      "heures": 0.1,
+      "couleur": 5
+     },
+     {
+      "id": "R-402",
+      "nom": "Un bras qui vise juste",
+      "n": 7,
+      "heures": 2.1,
+      "couleur": 6
+     },
+     {
+      "id": "autres",
+      "nom": "Autres essais",
+      "n": 2,
+      "heures": 0.4,
+      "couleur": 7
      }
     ]
    },
@@ -2171,6 +2269,50 @@
        ]
       }
      ]
+    },
+    {
+     "type": "barres",
+     "titre": "Le prix d'apprendre sept lancers",
+     "legende": "Le bras s'entraîne dans son jumeau numérique sur des départs bousculés : 4 à 6 M de pas au lieu de 32 à 48. L'essai 2 pousse la balle au lieu de la lancer : il ne compte pas.",
+     "axe_y": "pas d'apprentissage (millions)",
+     "unite": " M",
+     "series": [
+      {
+       "nom": "essai 1"
+      },
+      {
+       "nom": "essai 2"
+      },
+      {
+       "nom": "essai 3"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "sans jumeau",
+       "valeurs": [
+        32.0,
+        46.4,
+        48.0
+       ]
+      },
+      {
+       "nom": "jumeau, départs parfaits",
+       "valeurs": [
+        18.9,
+        25.0,
+        4.4
+       ]
+      },
+      {
+       "nom": "jumeau, départs bousculés",
+       "valeurs": [
+        3.9,
+        3.9,
+        6.4
+       ]
+      }
+     ]
     }
    ],
    "films": [
@@ -2179,9 +2321,15 @@
      "legende": "Il reçoit la marche humaine en entrée et apprend seulement à la corriger pour tenir l'équilibre. Simulé.",
      "src": "/agenda/2026-12-23/HB-h1-walk-SR-328002.mp4",
      "affiche": "/agenda/2026-12-23/HB-h1-walk-SR-328002-affiche.jpg"
+    },
+    {
+     "titre": "Un petit bras qui vise juste",
+     "legende": "Sept positions de panier, apprises en planifiant dans son jumeau numérique. 64 paniers sur 64. Simulé.",
+     "src": "/agenda/2026-12-23/R402-DJB-370001-P7.mp4",
+     "affiche": "/agenda/2026-12-23/R402-DJB-370001-P7-affiche.jpg"
     }
    ],
-   "erreurs": "Notre juge comptait le rebond du talon comme un pas de plus : la marche passait à l'œil, pas au chiffre. On corrige le juge.",
+   "erreurs": "Notre juge comptait le rebond du talon comme un pas de plus : la marche passait à l'œil, pas au chiffre. On corrige le juge. Et un bras a appris à pousser la balle au lieu de la lancer : le juge comptait ses paniers. Un panier exige maintenant la balle tenue jusqu'au lâcher.",
    "ensuite": "Le même principe dans l'escalier, puis sur notre petit robot N0.1."
   }
  ]
