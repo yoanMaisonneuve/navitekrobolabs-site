@@ -167,7 +167,8 @@ const svgEn = (svg: string) =>
 		<h1 class="p-titre">Why this network? How many layers, how many parameters</h1>
 		<p class="p-chapeau">
 			N0.1's brain is a neural network of 2 layers of 256 neurons. We had chosen it without a study. The founder asked us to justify it, as a
-			researcher would: here is what we tested, what we found, and our verdict.
+			researcher would: here is what we tested, what we found, and our verdict. Reading the shapes: 2 × 256 means 2 layers of 256
+			neurons; 4 × 256, 4 layers of 256; 1,024 × 2, 2 layers of 1,024.
 		</p>
 		<p class="rr-verdict">
 			<b>The verdict, November 28:</b> to learn from scratch with today's reward, <b>4 layers of 256</b>: they learn to walk in a third
@@ -186,12 +187,12 @@ const svgEn = (svg: string) =>
 	<section class="p-section">
 		<p class="p-code">In brief</p>
 		<ol class="rr-bref">
-			<li><b>Our network had never been put to the test.</b> It dates from November 13, when we wrote the training code by hand. The field mostly uses 3 layers (512, 256, 128), about twice as many parameters, without having studied it either.</li>
+			<li><b>Our network had never been put to the test.</b> It dates from November 13, when we wrote the training code by hand. The field (the major public training codebases for robots, see the table below) mostly uses 3 layers (512, 256, 128), about twice as many parameters, without having studied it either.</li>
 			<li><b>Started from scratch, the networks learn to stand, not to walk</b>, even in 200 million steps. The field's network and a 4-layer network learn to stand twice as fast as ours.</li>
-			<li><b>A bigger network cannot take over our settings as they are.</b> Grown without changing anything it computes, it walks like ours; but at the first training update, it collapses. The cause is the learning rate, tuned for 2 × 256.</li>
-			<li><b>With a start ten times gentler, the big networks hold, and go a little faster</b>: 1,024 × 2 +2.2 cm/s, 4 layers +1.9, over six pairs. At 6 and 10 layers, everything still collapses. <b>On twelve new seeds, that gain vanishes</b>: it was the noise of six pairs.</li>
-			<li><b>What really holds the speed back is the reward</b>: it mostly pays for posture, speed counts for only 8 to 10%, and a fall is expensive. Standing still, a robot already collects almost everything.</li>
-			<li><b>Paid for progress rather than for staying up (the founder's idea), walking emerges from scratch in five minutes</b>, on every seed: 25 to 28 cm/s with 28 requested, every robot standing.</li>
+			<li><b>A bigger network cannot take over our settings as they are.</b> Grown without changing anything it computes, it walks like ours; but at the first training update, it collapses. The cause is the learning rate (the size of each correction to the weights), tuned for 2 × 256.</li>
+			<li><b>With a start ten times gentler, the big networks hold, and go a little faster</b>: the first learning rate is ten times smaller. 1,024 × 2 then gains 2.2 cm/s, and 4 layers 1.9 cm/s, over six pairs. At 6 and 10 layers, everything still collapses. <b>On twelve new seeds, that gain vanishes</b>: it was the noise of six pairs.</li>
+			<li><b>What really holds the speed back is the reward</b>: it mostly pays for posture. Speed counts for only 8 to 10% of it, and a fall is expensive. Standing still, a robot already collects almost the whole reward.</li>
+			<li><b>When the reward pays for progress rather than for staying up (the founder's idea), walking emerges from scratch in five minutes</b>, on every seed: 25 to 28 cm/s for 28 requested, every robot standing.</li>
 			<li><b>Our test bench is not perfectly repeatable</b>: the same robot, judged ten times, keeps 19 to 26 robots standing out of 30. A gap on a single seed proves nothing.</li>
 			<li><b>The verdict: 4 × 256.</b> With today's reward, started from scratch, 4 layers of 256 learn to walk in a third less compute time than our network, without losing anything on the bench. To resume the earlier lineages, our 2 × 256 is enough.</li>
 		</ol>
