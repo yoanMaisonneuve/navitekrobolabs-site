@@ -163,8 +163,8 @@ const fr = (s: string) =>
 		<p class="p-sur">Navitek · tous nos robots · 28 novembre 2026, mis à jour le 12 décembre 2026</p>
 		<h1 class="p-titre">Nos robots, toutes les versions</h1>
 		<p class="p-chapeau">
-			Une seule idée, à plusieurs tailles&nbsp;: un humanoïde qu’on imprime soi-même. La lignée N0 est celle qu’on imprime, de 33&nbsp;cm
-			(N0) à 37,5&nbsp;cm (N0.1), avec des servos à quelques dollars&nbsp;; N1, N2 et N3 sont les suites dessinées, de 62&nbsp;cm à
+			Une seule idée, à plusieurs tailles&nbsp;: un humanoïde qu’on pourra imprimer soi-même. La lignée N0 est la lignée à imprimer, de
+			33&nbsp;cm (N0) à 37,5&nbsp;cm (N0.1), avec des servos à quelques dollars. N1, N2 et N3 sont les suites dessinées, de 62&nbsp;cm à
 			1,5&nbsp;m. Voici chacun&nbsp;: ce qu’il est, ce qui change, où il en est. Tout résultat de cette page est simulé&nbsp;: aucun de ces robots
 			n’est encore imprimé.
 		</p>
@@ -173,7 +173,7 @@ const fr = (s: string) =>
 			E145&nbsp;: une erreur inscrite à notre registre des erreurs. Q-150332&nbsp;: une course d’entraînement, sa lettre dans son cahier et le
 			numéro de sa graine. Le banc&nbsp;: le test qui juge une marche, trente robots pendant dix secondes à chaque vitesse demandée&nbsp;; son
 			chiffre est la vitesse tenue, en médiane, par ceux qui restent debout, là où au moins 20 sur 30 tiennent. Une reprise&nbsp;: un
-			entraînement qui repart d’une politique déjà apprise, sa mère.
+			entraînement qui repart d’une politique déjà apprise (le réseau qui commande le robot), sa mère.
 		</p>
 	</header>
 
@@ -190,7 +190,7 @@ const fr = (s: string) =>
 	</figure>
 
 	<section class="p-section">
-		<p class="p-code">La lignée N0, le robot qu’on imprime</p>
+		<p class="p-code">La lignée N0, le robot à imprimer</p>
 		<div class="ro-grille">
 			{lignee.map((r) => (
 				<article class={`ro-fiche${r.fort ? ' ro-fort' : ''}`}>
@@ -225,11 +225,11 @@ const fr = (s: string) =>
 	<section class="p-section">
 		<p class="p-code">La suite de la lignée : N0.3 à N0.8</p>
 		<p>
-			Six idées du fondateur, devenues six versions. Les quatre premières datent du 28&nbsp;novembre au soir, en regardant les films de N0.1&nbsp;: dessinées dans le
-			modèle le 29&nbsp;novembre, puis essayées. Les deux suivantes, du 29&nbsp;novembre, après une recherche sur <a href="/recherche/choix-des-moteurs">le choix des
-			moteurs</a>&nbsp;: des ressorts, puis des servos plus forts. Toutes sont maintenant simulées et entraînées à la recette de nos records, chacune avec son
-			verdict&nbsp;; rien n’est encore imprimé. Chaque image est un rendu du modèle de simulation de N0.1, changé de ce que la version change, à la même posture et
-			sous la même caméra que son portrait&nbsp;: un cadre doré entoure ce qui change. Une variante qui s’écarte de la définition du fondateur prend un autre nom&nbsp;:
+			Six idées du fondateur, devenues six versions. Les quatre premières sont venues le 28&nbsp;novembre au soir, en regardant les films de N0.1&nbsp;;
+			elles ont été dessinées dans le modèle le 29&nbsp;novembre, puis essayées. Les deux suivantes datent du 29&nbsp;novembre, après une recherche sur <a href="/recherche/choix-des-moteurs">le choix des
+			moteurs</a>&nbsp;: des ressorts, puis des servos plus forts. Toutes sont maintenant simulées et entraînées avec la recette de nos records, chacune avec son
+			verdict&nbsp;; rien n’est encore imprimé. Chaque image est un rendu du modèle de simulation de N0.1, modifié seulement là où la version change, avec la même
+			posture et la même caméra que son portrait. Un cadre doré entoure ce qui change. Une variante qui s’écarte de la définition du fondateur prend un autre nom&nbsp;:
 			N0.8a n’est pas N0.8.
 		</p>
 		<div class="ro-grille ro-versions">
