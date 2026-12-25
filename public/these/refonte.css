@@ -1,7 +1,7 @@
 /* La thèse dans l'habit du site (refonte du 24.12.2026). La page /these/ est écrite par construire_these.py puis
    exporter_these_navitek.py (dépôt de recherche) ; cette feuille, chargée après ses styles, lui donne les polices, la palette,
    le menu et le pied du reste du site, en clair et en sombre, sans changer un mot ni une balise. */
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap');
 
 :root {
 	--navy: #121317;
@@ -15,7 +15,8 @@
 	--tint: #f3f3f1;
 	--orange: #ea580c;
 	--orange-texte: #c2410c;
-	--display: 'Geist', -apple-system, 'Segoe UI', Roboto, sans-serif;
+	/* passe typographique du 25.12.2026 : les grands titres en Newsreader, comme le reste du site ; le texte en Geist */
+	--display: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 	--body: 'Geist', -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--mono: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;
 	--n-surface: #ffffff;
@@ -74,22 +75,50 @@ body {
 	color: #fff;
 }
 h1 {
-	font-weight: 600;
-	letter-spacing: -0.038em;
-	line-height: 1.02;
-	font-size: clamp(34px, 6vw, 54px);
+	font-weight: 500;
+	font-optical-sizing: auto;
+	letter-spacing: -0.022em;
+	line-height: 1.03;
+	font-size: clamp(38px, 1.5rem + 3.3vw, 62px);
 }
 h1 em {
-	font-style: normal;
+	font-style: italic;
+	letter-spacing: -0.01em;
 }
 h2 {
-	font-weight: 600;
-	letter-spacing: -0.028em;
-	line-height: 1.12;
+	font-weight: 500;
+	font-optical-sizing: auto;
+	letter-spacing: -0.016em;
+	line-height: 1.1;
+	font-size: clamp(27px, 1.3rem + 1.35vw, 38px);
 }
 h3 {
+	font-family: var(--body);
 	font-weight: 600;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.018em;
+	line-height: 1.25;
+	font-size: clamp(18px, 1.05rem + 0.4vw, 22px);
+}
+p,
+li,
+dd,
+figcaption {
+	text-wrap: pretty;
+	hyphens: auto;
+	-webkit-hyphens: auto;
+	hyphenate-limit-chars: 10 4 4;
+}
+@media (max-width: 640px) {
+	p,
+	li,
+	dd,
+	figcaption {
+		hyphenate-limit-chars: 8 3 3;
+	}
+}
+.bar a.logo,
+.chiffres b {
+	font-family: var(--body);
 }
 .code,
 h2 .n {

@@ -32,3 +32,27 @@ main .m-texte .m-tab:focus-visible {
 	outline: 2px solid var(--c-accent-bright);
 	outline-offset: 2px;
 }
+
+/* ---------- la voix d'affichage dans les pages écrites par script (passe typographique du 25.12.2026) ---------- */
+/* leurs titres de section prennent Newsreader, comme les H2 du reste du site (systeme.css) ; les petits titres et les chiffres
+   restent en Geist */
+main .m-texte h2,
+main .q-these h2,
+main .hi-ere h2,
+main .hi-boite h2,
+main .hi-pan h2 {
+	font-family: var(--display);
+	font-weight: 500;
+	font-optical-sizing: auto;
+	font-variant-numeric: lining-nums proportional-nums;
+	letter-spacing: var(--ls-titre);
+	line-height: 1.1;
+}
+main .m-texte h2,
+main .q-these h2 {
+	font-size: var(--t-h2-s);
+}
+main .m-texte h3,
+main .q-these h3 {
+	letter-spacing: -0.015em;
+}
