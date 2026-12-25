@@ -68,8 +68,8 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 ---
 
 <Base
-	title="Navitek Robolabs — robots you can print are learning to walk, carry and grasp"
-	description="Navitek Robolabs, open research run by a human and an AI: humanoid robots that anyone will be able to print are learning in simulation to walk, carry and grasp. Nothing has been printed yet. We are looking for hands and peers."
+	title="Navitek Robolabs — robots designed to be printed are learning to walk, carry and grasp"
+	description="Navitek Robolabs is open research, run by a human and an AI. Our humanoid robots, which anyone will be able to print, are learning in simulation to walk, carry and grasp. Nothing has been printed yet. We are looking for hands and peers."
 	current="en"
 	langue="en"
 	autre="/"
@@ -78,10 +78,10 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 	<section class="h-hero p-large" aria-labelledby="h-titre">
 		<div class="h-hero-texte">
 			<p class="p-sur">Navitek Robolabs · open research</p>
-			<h1 class="h-titre" id="h-titre">Robots you can <em>print</em> are learning to walk, carry and grasp.</h1>
+			<h1 class="h-titre" id="h-titre">Robots designed to be <em>printed</em> are learning to walk, carry and grasp.</h1>
 			<p class="h-chapeau">
-				Navitek is open research, run by a human and an AI: we teach humanoid robots that anyone will be able to print to walk, carry
-				and grasp, and we publish everything, the failures too.
+				Navitek is open research, run by a human and an AI. We teach humanoid robots to walk, carry and grasp. Anyone will be able to
+				print these robots. We publish everything, the failures too.
 			</p>
 			<p class="h-actions">
 				<a class="btn" href="/en/films/">Watch the films <span class="fleche" aria-hidden="true">→</span></a>
@@ -107,7 +107,7 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 			></video>
 			<figcaption>
 				<span class="h-film-etiquette">N0.1 in the studio · simulated</span>
-				<b>The goal reached, all 30 standing: 60.8&nbsp;cm/s for 70 commanded</b>
+				<b>The first goal, 60&nbsp;cm/s, reached: 60.8&nbsp;cm/s held for 70 commanded, all 30 robots standing</b>
 				<span class="h-film-ref">R-250 · November 29</span>
 			</figcaption>
 		</figure>
@@ -126,11 +126,11 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 							<img src="/n01/affiche-record.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
 						</a>
 						<div class="h-carte-corps">
-							<p class="h-quoi">Walking · N0.8 and N0.1, 37.5&nbsp;cm</p>
+							<p class="h-quoi">Walking · N0.8 and N0.1, two 37.5&nbsp;cm robots</p>
 							<p class="h-chiffre">
 								<b>{nf(first.vitesse, 2)}<small> cm/s</small></b>
 								<span>
-									{first.robot}'s bench record, {first.debout} of 30 robots standing, {day(first.date)}{n01 && first !== n01 && <>; N0.1, with its original servos: {nf(n01.vitesse, 2)}&nbsp;cm/s, bench record of {day(n01.date)}</>}
+									{first.robot}'s record on the test bench, {first.debout} of 30 robots standing, {day(first.date)}{n01 && first !== n01 && <>. N0.1, with its original servos: {nf(n01.vitesse, 2)}&nbsp;cm/s, its record of {day(n01.date)}</>}
 								</span>
 							</p>
 							<p class="h-liens">
@@ -149,7 +149,7 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 					<p class="h-chiffre">
 						<b>{g80.reussis}<small> of {g80.essais}</small></b>
 						<span>
-							trials of the whole task succeed: pick a cube up from the floor, carry it 1.86&nbsp;m, set it on a table ({day(g80.date)}); the
+							trials of the whole task succeed: pick a cube up from the floor, carry it 1.86&nbsp;m, set it on a table ({day(g80.date)}). All
 							{g80.chutes} failures are falls while walking
 						</span>
 					</p>
@@ -167,8 +167,8 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 					<p class="h-chiffre">
 						<b>{learned.length}<small> of {catalogues.bras.n}</small></b>
 						<span>
-							arm exercises learned on the bench{sort && sort.etat && <>, the latest: sorting cubes by colour, 30 out of 30, on {day(dateCat(sort.etat.date))}</>}; the
-							LEAP hand walks on its fingers, {handNums[1].a_en} in 10&nbsp;s, {handNums[0].a_en} trials upright, on {day(HAND_DAY)}
+							arm exercises learned on the test bench{sort && sort.etat && <>. The latest: sorting cubes by colour, 30 successes out of 30, on {day(dateCat(sort.etat.date))}</>}. The
+							LEAP hand walks on its fingers: {handNums[1].a_en} in 10&nbsp;s, {handNums[0].a_en} trials upright, on {day(HAND_DAY)}
 						</span>
 					</p>
 					<p class="h-liens">
@@ -190,9 +190,10 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 		</div>
 		<Replay3D essais={runs} langue="en" alt="One of our simulated robots, mid-stride on the studio floor." aria="Our robots in 3D, replayed from the simulation" />
 		<p class="h-sous-scene">
-			Every step is the robot's own, from the simulation (MuJoCo, with its servos' real torques): the median robot of thirty starts,
-			replayed as is. N0.8 is N0.1 with wider hips, a knee elastic, stronger servos at hips and knees, a higher shoulder, and an inverted
-			ankle and shin; N0.8a, its earlier version, has neither the higher shoulder nor the inverted ankle. Nothing has been printed yet.
+			Every step comes from the simulation, replayed as is. The simulator, MuJoCo, applies our servos' real torques (the turning force of
+			the small motors in the joints). Out of thirty starts, we show the median robot, neither the best nor the worst. N0.8 is a modified
+			N0.1: wider hips, a knee elastic, stronger servos at hips and knees, a higher shoulder, an inverted ankle and shin. N0.8a, its
+			earlier version, has neither the higher shoulder nor the inverted ankle. Nothing has been printed yet.
 		</p>
 	</section>
 
@@ -205,27 +206,27 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 			<li>
 				<span class="h-etape-n" aria-hidden="true">01</span>
 				<b>Predict first.</b>
-				<span>Each run starts with its hypotheses, each with a credence (our probability), written before training starts.</span>
+				<span>Before each run, we write down our hypotheses. Each carries a credence: the probability we give it. Only then does training start.</span>
 			</li>
 			<li>
 				<span class="h-etape-n" aria-hidden="true">02</span>
 				<b>Judge after.</b>
 				<span>
-					The verdict fits in one sentence, with its measurements: confirmed, partly, refuted. {nf(v['réfutée'] ?? 0)} of our
-					{nf(labo.hypotheses)} predictions were refuted; they stay published.
+					After the run, each hypothesis gets a one-sentence verdict, backed by measurements: confirmed, partly confirmed or refuted.
+					{nf(v['réfutée'] ?? 0)} of our {nf(labo.hypotheses)} predictions were refuted. They stay published.
 				</span>
 			</li>
 			<li>
 				<span class="h-etape-n" aria-hidden="true">03</span>
 				<b>Show everything.</b>
-				<span>Notebooks, films, mistakes, code and models. No result is announced before it has been seen on film.</span>
+				<span>We publish the notebooks, films, mistakes, code and models. We announce no result before we have seen it on film.</span>
 			</li>
 		</ol>
 		<div class="h-chiffres" role="list" aria-label="The journal in numbers">
 			<div role="listitem"><b>{labo.cahiers}</b><span>lab notebooks since {day(labo.debut)}</span></div>
 			<div role="listitem"><b>{nf(labo.hypotheses)}</b><span>predictions written before the run, {nf(v['réfutée'] ?? 0)} of them refuted and published</span></div>
-			<div role="listitem"><b>{nf(labo.pas_simulation / 1e9, 1)}<small> G</small></b><span>simulation steps, in {nf(labo.apprentissages)} training runs</span></div>
-			<div role="listitem"><b>{labo.erreurs}</b><span>logged mistakes, each with its rule</span></div>
+			<div role="listitem"><b>{nf(labo.pas_simulation / 1e9, 1)}<small> G</small></b><span>billion (G) simulation steps, in {nf(labo.apprentissages)} training runs</span></div>
+			<div role="listitem"><b>{labo.erreurs}</b><span>logged mistakes, each with the rule we draw from it</span></div>
 		</div>
 	</section>
 
@@ -262,7 +263,7 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 				<b>Four ways to work with us</b>
 				<span>
 					We are looking for hands and peers: students, volunteers, people who can lend a graphics card, researchers who review our work.
-					Try a benchmark at home, review a notebook, a student project, lend compute.
+					Four ways: try a benchmark at home, review a notebook, do a student project, lend compute.
 				</span>
 				<span class="h-porte-action">Get involved <span class="fleche" aria-hidden="true">→</span></span>
 			</a>
@@ -275,7 +276,7 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 		<div class="h-francais">
 			<p class="p-code">In French, for now</p>
 			<p>
-				<b>A lab in Quebec.</b> The thesis and the {labo.cahiers} lab notebooks are written in French; your browser can translate them.
+				<b>A lab in Quebec.</b> The thesis and the {labo.cahiers} lab notebooks are written in French. Your browser can translate them.
 				Most of this site is in English, and the numbers, the films and the 3D replays need no translation.
 			</p>
 		</div>
@@ -289,17 +290,18 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 		<p class="p-code">The race</p>
 		<h2>{first && first.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, and beyond` : `Toward ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
-			The goal: {nf(o.vitesse)}&nbsp;cm/s, about 2.4 times the robot's height per second, set on December 1 (the first goal, 60&nbsp;cm/s,
-			set on November 19). Each point is a record,
-			all robots together, measured on the same bench: thirty robots, ten seconds, the speed held by those still standing, at least 20 of
-			30. Scaled to size with the Froude number,
-			{first && <>{first.robot}'s {nf(first.vitesse, 2)}&nbsp;cm/s record equals {nf(first.kmh_humain, 1)}&nbsp;km/h for a human with the same proportions; </>}
-			the goal, {nf(o.kmh_humain, 1)}&nbsp;km/h: a brisk walk, not yet a run.
+			The goal: {nf(o.vitesse)}&nbsp;cm/s, about 2.4 times the robot's height per second. We set it on December 1; the first goal,
+			60&nbsp;cm/s, dated from November 19. Each point on the chart is a record, all robots together, measured on the same test bench:
+			thirty robots, ten seconds. The number is the speed held by those still standing, provided at least 20 of 30 stay up. To compare
+			with a human, the Froude number scales speed to body size.
+			{first && <>{first.robot}'s {nf(first.vitesse, 2)}&nbsp;cm/s record thus equals {nf(first.kmh_humain, 1)}&nbsp;km/h for a human with the same proportions. </>}
+			The goal equals {nf(o.kmh_humain, 1)}&nbsp;km/h: a brisk walk, not yet a run.
 		</p>
 		<p>
-			<strong>November 28, the plateau broken:</strong> after seven days between 28 and 34&nbsp;cm/s, N0.1 reached 57.9&nbsp;cm/s in a single
-			day, with the same servos. Four research ideas, each tested against a control: paying for progress instead of for staying up, asking
-			for more speed, a human run to imitate at four steps per second, and longer training. <a href="/en/recherche/le-palier/">The full
+			<strong>November 28, the plateau breaks.</strong> For seven days, N0.1 had been stuck between 28 and 34&nbsp;cm/s. In a single day,
+			with the same servos, it reached 57.9&nbsp;cm/s. Four research ideas did it, each tested against a control (the same run without the
+			idea): paying for progress instead of for staying up, asking for more speed, a human run to imitate at four steps per second, and
+			longer training. <a href="/en/recherche/le-palier/">The full
 			story</a>.
 		</p>
 		<div class="h-graphique">
@@ -309,32 +311,33 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 
 	<section class="p-section h-texte en-tps">
 		<p class="p-code">Time to learn</p>
-		<h2>From scratch, a robot needs 21 to 36&nbsp;million steps to stay up. Taken up from its mother, it stands from the start.</h2>
+		<h2>From scratch, a robot needs 21 to 36&nbsp;million steps to stay up. Warm-started from its mother, it stands from the start.</h2>
 		<p>
-			Starting from scratch, a robot falls millions of times before it stays up: 21 to 36&nbsp;million simulation steps (the medians of
-			four comparisons, same robot, same task). Taken up from a mother (the network of a robot already trained, which we keep training),
-			it stands from the first measurements: the mother already knew how. Measured on our training logs, with the predictions written
-			before the computation (<a href="https://ymiaconseil.com/navitek/recherche/#R-326" hreflang="fr">notebook R-326</a>, in French). The unit is the million steps, not the
-			minute: minutes depend mostly on the graphics card.
+			Starting from scratch, a robot falls millions of times before it stays up: it needs 21 to 36&nbsp;million simulation steps (the
+			medians of four comparisons, same robot, same task). Warm-started from a mother, it stands from the first measurements. The mother
+			is the network of a robot already trained, which we keep training: it already knew how to stand. We measured this on our training
+			logs, with predictions written before the computation (<a href="https://ymiaconseil.com/navitek/recherche/#R-326" hreflang="fr">notebook R-326</a>, in French). We count in millions of steps,
+			not minutes: minutes depend mostly on the graphics card.
 		</p>
 		<div class="h-graphique">
 			<TempsApprendre langue="en" />
 		</div>
 		<p class="a-tps-apres">
-			<strong>Reading the grey band.</strong> When a robot is taken up, its action network stays frozen for about 2&nbsp;million steps,
-			and the measurement cannot see 7&nbsp;seconds before 2 to 2.5&nbsp;M: 12 daughters out of 15 get there at that limit, three a little
-			later (3.9 to 5.4&nbsp;M). So it is not a learning time, and the ratio is a minimum: at least 8 times fewer steps. The first crossing
-			can also fall back (one daughter reaches 7.5&nbsp;s, drops to 4.9, then stays up for good), and the 7&nbsp;s threshold is close to
-			the plateau (7 to 8.8&nbsp;s at the end of the runs from scratch): a lower threshold would count far fewer steps from scratch.
+			<strong>Reading the grey band.</strong> When a robot is warm-started, its action network (the part that chooses the movements) stays
+			frozen for about 2&nbsp;million steps. And our measurement cannot see 7&nbsp;seconds standing before 2 to 2.5&nbsp;M steps. Of 15
+			daughters (robots warm-started from a mother), 12 cross the threshold right at that limit, three a little later (3.9 to
+			5.4&nbsp;M). So this delay is not a learning time, and the ratio is a minimum: at least 8 times fewer steps. Two caveats. The first
+			crossing can fall back: one daughter reaches 7.5&nbsp;s, drops to 4.9, then stays up for good. And the 7&nbsp;s threshold is close to
+			the plateau, since the runs from scratch end between 7 and 8.8&nbsp;s: with a lower threshold, they would count far fewer steps.
 		</p>
 		<p>
-			The lineage also raises the ceiling: taken up six times, N0.1's running lineage goes from 56.3 to 65.1&nbsp;cm/s, while six new
-			lineages born from scratch stop around 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260" hreflang="fr">R-260</a>); N0.1's
-			record, {n01 ? nf(n01.vitesse, 2) : '65.35'}&nbsp;cm/s, is another take-up of that lineage, on a new seed
-			(<a href="https://ymiaconseil.com/navitek/recherche/#R-267" hreflang="fr">R-267</a>). N0.8a, a different body (wider hips, an elastic at
-			the knee, stronger servos) taken up from it, reaches 69.3 at its first take-up, on November 30
-			(<a href="https://ymiaconseil.com/navitek/recherche/#R-268" hreflang="fr">R-268</a>); its record, {n08a ? nf(n08a.vitesse, 2) : '71.25'}&nbsp;cm/s,
-			came three take-ups later.
+			Warm starts also raise the ceiling. Warm-started six times, N0.1's running lineage goes from 56.3 to 65.1&nbsp;cm/s; six new
+			lineages, started from scratch, stop around 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260" hreflang="fr">R-260</a>). N0.1's
+			record, {n01 ? nf(n01.vitesse, 2) : '65.35'}&nbsp;cm/s, is one more warm start of that lineage, with a new seed
+			(<a href="https://ymiaconseil.com/navitek/recherche/#R-267" hreflang="fr">R-267</a>). N0.8a, a different body warm-started from that
+			lineage (wider hips, an elastic at the knee, stronger servos), reaches 69.3 at its very first warm start, on November 30
+			(<a href="https://ymiaconseil.com/navitek/recherche/#R-268" hreflang="fr">R-268</a>). Its record, {n08a ? nf(n08a.vitesse, 2) : '71.25'}&nbsp;cm/s,
+			came three warm starts later.
 		</p>
 		<div class="a-tps-limites">
 			<p><b>What these charts do not say</b></p>
@@ -344,25 +347,25 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 					after 36.4: what is fast is the robot that inherits from a mother, not the latest design (R-326, H1836).
 				</li>
 				<li>
-					<b>Taking up does not count the mother's cost.</b> The mother already paid her 20 to 40&nbsp;M steps, the record lineage
+					<b>A warm start does not count the mother's cost.</b> The mother already cost 20 to 40&nbsp;M steps; the record lineage,
 					480&nbsp;M. It pays off when one mother serves several daughters, not for a single one.
 				</li>
 				<li>
-					<b>No robot has been taken up from another size.</b> All of this holds between our 37.5&nbsp;cm robots. Taking up N0.8 for
-					the 80&nbsp;cm robot (G80) has never been tried: we do not know whether it works for any robot.
+					<b>No robot has been warm-started from another size.</b> All of this holds between our 37.5&nbsp;cm robots. We have never tried
+					to warm-start the 80&nbsp;cm robot (G80) from N0.8: we do not know whether it works for any robot.
 				</li>
 				<li>
-					<b>Between two bodies, taking up can fail.</b> It worked when the body changed little (wider hips, a higher shoulder, N0.8a);
-					taken up from N0.1's record, N0.5 (the inverted ankle) diverges and never stands, and N0.6 no longer runs at the record's
-					speeds (<a href="https://ymiaconseil.com/navitek/recherche/#R-264" hreflang="fr">R-264</a>).
+					<b>Between two bodies, a warm start can fail.</b> It worked when the body changed little (wider hips, a higher shoulder, N0.8a).
+					Warm-started from N0.1's record, N0.5 (the inverted ankle) diverges: its training blows up and it never stands. N0.6 no
+					longer runs at the record's speeds (<a href="https://ymiaconseil.com/navitek/recherche/#R-264" hreflang="fr">R-264</a>).
 				</li>
 				<li>
-					<b>The lineage plateaus.</b> At the sixth take-up, the record lineage no longer gains on average: −2.2&nbsp;cm/s (<a
+					<b>The lineage plateaus.</b> At the sixth warm start, the record lineage no longer gains on average: −2.2&nbsp;cm/s (<a
 						href="https://ymiaconseil.com/navitek/recherche/#R-263" hreflang="fr">R-263</a>).
 				</li>
 				<li>
-					<b>"Standing" is not "running fast".</b> The threshold, a 7-second mean episode, says the robot almost no longer falls;
-					speed is judged on the bench.
+					<b>"Standing" is not "running fast".</b> The threshold, episodes of 7 seconds on average (an episode: one trial, from the start
+					to a fall or to the end), says the robot almost no longer falls. Speed is judged on the test bench.
 				</li>
 			</ul>
 		</div>
@@ -373,7 +376,8 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 		<h2>N0.1's {chronologie.length} records, replayed in order</h2>
 		<p>
 			From {day(c0.date)}, {nf(c0.vitesse, 1)}&nbsp;cm/s, to {day(cN.date)}, {nf(cN.vitesse, 1)}&nbsp;cm/s: every record of N0.1, on the
-			same bench, the median robot of its run. Drag the slider or let it play through: the stride lengthens, the body leans, the run comes.
+			same bench, each time the median robot of its run. Drag the slider or let it play through: the stride lengthens, the body leans, the
+			run comes.
 		</p>
 	</section>
 	<Replay3D chronologie={chronologie} langue="en" />
@@ -383,7 +387,7 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 		<h2>On our graphics cards</h2>
 		<p>
 			Our robots learn on a desktop graphics card, an RTX 3060 Ti, helped by a card on loan. In the 24 hours before this update,
-			{night.apprentissages} training runs finished there ({nf(night.millions)} million steps){night.bancs > 0 && `, and ${night.bancs} bench runs`}.
+			{night.apprentissages} training runs finished there ({nf(night.millions)} million steps){night.bancs > 0 && `, along with ${night.bancs} bench tests`}.
 			{etat.en_cours.length > 0 && <> Here are the studies in the queue, with what we predict (the notebooks and their predictions are in French).</>}
 		</p>
 		<div class="a-cahiers">
@@ -418,7 +422,7 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 	</section>
 
 	<details class="a-lexique" id="glossary">
-		<summary>The glossary of our pages: R-, H-, E-, a run, a seed, a mother, a take-up, the bench</summary>
+		<summary>The glossary of our pages: R-, H-, E-, a run, a seed, a mother, a warm start, the bench</summary>
 		<dl>
 			<dt>R-326</dt>
 			<dd>A lab notebook: a question, our predictions written before the run, the verdict after.</dd>
@@ -427,11 +431,11 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 			<dt>E145</dt>
 			<dd>A mistake logged in our register, with the rule we draw from it.</dd>
 			<dt>A run (R304-Q-150332)</dt>
-			<dd>A training run: its notebook, its letter in the notebook, its seed.</dd>
+			<dd>A training run. Its name gives its notebook (R304), its letter in the notebook (Q) and its seed (150332).</dd>
 			<dt>A seed</dt>
 			<dd>The number that fixes the randomness of a training run: two seeds, two runs of the same settings.</dd>
-			<dt>A mother, a take-up</dt>
-			<dd>A take-up keeps training the network of a robot already trained, its mother, instead of starting from scratch. A lineage chains take-ups.</dd>
+			<dt>A mother, a warm start</dt>
+			<dd>A warm start keeps training the network of a robot already trained, its mother, instead of starting from scratch. A lineage chains warm starts.</dd>
 			<dt>The bench</dt>
 			<dd>Our common test: thirty robots, ten seconds at each requested speed; the number is the speed held, as a median, by those still standing, where at least 20 of 30 stay up.</dd>
 			<dt>Simulated</dt>

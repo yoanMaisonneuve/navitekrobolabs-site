@@ -83,8 +83,8 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 ---
 
 <Base
-	title="Navitek Robolabs — des robots qu'on imprime apprennent à marcher, à porter, à saisir"
-	description="Navitek Robolabs, une recherche ouverte menée par un humain et une IA : des robots humanoïdes qu'on pourra imprimer soi-même apprennent en simulation à marcher, à porter et à saisir. Rien n'est encore imprimé. Nous cherchons des mains et des pairs."
+	title="Navitek Robolabs — des robots à imprimer apprennent à marcher, à porter, à saisir"
+	description="Navitek Robolabs est une recherche ouverte, menée par un humain et une IA. Nos robots humanoïdes, qu'on pourra imprimer soi-même, apprennent en simulation à marcher, à porter et à saisir. Rien n'est encore imprimé. Nous cherchons des mains et des pairs."
 	current="home"
 	autre="/en/"
 	pageClass="accueil"
@@ -92,10 +92,10 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 	<section class="h-hero p-large" aria-labelledby="h-titre">
 		<div class="h-hero-texte">
 			<p class="p-sur">Navitek Robolabs · recherche ouverte</p>
-			<h1 class="h-titre" id="h-titre">Des robots qu'on <em>imprime</em> apprennent à&nbsp;marcher, à&nbsp;porter, à&nbsp;saisir.</h1>
+			<h1 class="h-titre" id="h-titre">Des robots à <em>imprimer</em> apprennent à&nbsp;marcher, à&nbsp;porter, à&nbsp;saisir.</h1>
 			<p class="h-chapeau">
-				Navitek est une recherche ouverte, menée par un humain et une IA&nbsp;: nous apprenons à des robots humanoïdes qu'on pourra
-				imprimer soi-même à marcher, à porter et à saisir, et nous publions tout, les ratés aussi.
+				Navitek est une recherche ouverte, menée par un humain et une IA. Nous apprenons à des robots humanoïdes à marcher, à porter
+				et à saisir. Ce sont des robots qu'on pourra imprimer soi-même. Nous publions tout, les ratés aussi.
 			</p>
 			<p class="h-actions">
 				<a class="btn" href="/films/">Voir les films <span class="fleche" aria-hidden="true">→</span></a>
@@ -121,7 +121,7 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 			></video>
 			<figcaption>
 				<span class="h-film-etiquette">N0.1 au studio · simulé</span>
-				<b>L’objectif atteint, les 30 debout&nbsp;: 60,8&nbsp;cm/s pour 70 demandés</b>
+				<b>Le premier objectif, 60&nbsp;cm/s, atteint&nbsp;: 60,8&nbsp;cm/s tenus pour 70 demandés, les 30 robots debout</b>
 				<span class="h-film-ref">R-250 · le 29 novembre</span>
 			</figcaption>
 		</figure>
@@ -140,11 +140,11 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 							<img src="/n01/affiche-record.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
 						</a>
 						<div class="h-carte-corps">
-							<p class="h-quoi">La marche · N0.8 et N0.1, 37,5&nbsp;cm</p>
+							<p class="h-quoi">La marche · N0.8 et N0.1, deux robots de 37,5&nbsp;cm</p>
 							<p class="h-chiffre">
 								<b>{nf(premier.vitesse, 2)}<small> cm/s</small></b>
 								<span>
-									le record au banc de {premier.robot}, {premier.debout} robots sur 30 debout, le {jour(premier.date)}{n01 && premier !== n01 && <>&nbsp;; N0.1, aux servos d'origine&nbsp;: {nf(n01.vitesse, 2)}&nbsp;cm/s, record au banc du {jour(n01.date)}</>}
+									le record de {premier.robot} au banc d'essai, {premier.debout} robots sur 30 debout, le {jour(premier.date)}{n01 && premier !== n01 && <>&nbsp;; N0.1, avec ses servos d'origine&nbsp;: {nf(n01.vitesse, 2)}&nbsp;cm/s, son record du {jour(n01.date)}</>}
 								</span>
 							</p>
 							<p class="h-liens">
@@ -163,8 +163,8 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 					<p class="h-chiffre">
 						<b>{g80.reussis}<small> sur {g80.essais}</small></b>
 						<span>
-							essais réussis de la tâche entière&nbsp;: ramasser un cube au sol, le porter 1,86&nbsp;m, le poser sur une table (le
-							{jour(g80.date)})&nbsp;; les {g80.chutes} ratés sont des chutes en marchant
+							essais réussis de la tâche complète&nbsp;: ramasser un cube au sol, le porter sur 1,86&nbsp;m, le poser sur une table (le
+							{jour(g80.date)}). Les {g80.chutes} ratés sont tous des chutes en marchant
 						</span>
 					</p>
 					<p class="h-liens">
@@ -181,8 +181,8 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 					<p class="h-chiffre">
 						<b>{appris.length}<small> sur {catalogues.bras.n}</small></b>
 						<span>
-							exercices du bras appris au banc{tri && tri.etat && <>, le dernier&nbsp;: trier des cubes par couleur, 30 sur 30, le {jour(dateCat(tri.etat.date))}</>}&nbsp;;
-							la main LEAP marche sur ses doigts, {mainCh[1].a_fr} en 10&nbsp;s, {mainCh[0].a_fr} essais debout, le {jour(MAIN_JOUR)}
+							exercices du bras appris au banc d'essai{tri && tri.etat && <>. Le dernier&nbsp;: trier des cubes par couleur, réussi 30 fois sur 30, le {jour(dateCat(tri.etat.date))}</>}&nbsp;;
+							la main LEAP marche sur ses doigts&nbsp;: {mainCh[1].a_fr} en 10&nbsp;s, {mainCh[0].a_fr} essais debout, le {jour(MAIN_JOUR)}
 						</span>
 					</p>
 					<p class="h-liens">
@@ -204,10 +204,11 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 		</div>
 		<Replay3D essais={essais} alt="Un de nos robots simulés, en pleine course sur le sol du studio." aria="Nos robots en trois dimensions, rejoués depuis la simulation" />
 		<p class="h-sous-scene">
-			Chaque pas est celui du robot en simulation (MuJoCo, aux couples réels de ses servos)&nbsp;: le robot du milieu de trente départs,
-			rejoué tel quel. N0.8, c'est N0.1 aux hanches plus larges, avec un élastique au genou, des servos plus forts aux hanches et aux genoux,
-			l'épaule plus haute, la cheville et le tibia inversés&nbsp;; N0.8a, sa version d'avant, n'a ni l'épaule plus haute ni la cheville
-			inversée. Rien n'est encore imprimé.
+			Chaque pas vient de la simulation, rejoué tel quel. Le simulateur, MuJoCo, applique les couples réels de nos servos (la force de
+			rotation des petits moteurs des articulations). Sur trente départs, nous montrons le robot du milieu, ni le meilleur ni le pire.
+			N0.8 est un N0.1 modifié&nbsp;: hanches plus larges, élastique au genou, servos plus forts aux hanches et aux genoux, épaule plus
+			haute, cheville et tibia inversés. N0.8a, sa version d'avant, n'a ni l'épaule plus haute ni la cheville inversée. Rien n'est encore
+			imprimé.
 		</p>
 	</section>
 
@@ -221,29 +222,29 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 				<span class="h-etape-n" aria-hidden="true">01</span>
 				<b>Prédire avant.</b>
 				<span>
-					Chaque essai commence par ses hypothèses, chacune avec sa crédence (notre probabilité), écrites avant de lancer
-					l'apprentissage.
+					Avant chaque essai, nous écrivons nos hypothèses. Chacune porte sa crédence&nbsp;: la probabilité que nous lui donnons.
+					Ensuite seulement, l'apprentissage commence.
 				</span>
 			</li>
 			<li>
 				<span class="h-etape-n" aria-hidden="true">02</span>
 				<b>Juger après.</b>
 				<span>
-					Le verdict tient en une phrase, avec ses mesures&nbsp;: confirmée, en partie, réfutée. {nf(v['réfutée'] ?? 0)} de nos
-					{nf(labo.hypotheses)} prédictions ont été réfutées&nbsp;; elles restent publiées.
+					Après l'essai, chaque hypothèse reçoit un verdict d'une phrase, mesures à l'appui&nbsp;: confirmée, confirmée en partie ou
+					réfutée. {nf(v['réfutée'] ?? 0)} de nos {nf(labo.hypotheses)} prédictions ont été réfutées. Elles restent publiées.
 				</span>
 			</li>
 			<li>
 				<span class="h-etape-n" aria-hidden="true">03</span>
 				<b>Tout montrer.</b>
-				<span>Les cahiers, les films, les erreurs, le code et les modèles. Aucun résultat n'est annoncé avant d'avoir été vu en film.</span>
+				<span>Nous publions les cahiers, les films, les erreurs, le code et les modèles. Nous n'annonçons aucun résultat avant de l'avoir vu en film.</span>
 			</li>
 		</ol>
 		<div class="h-chiffres" role="list" aria-label="Le journal en chiffres">
 			<div role="listitem"><b>{labo.cahiers}</b><span>cahiers de recherche depuis le {jour(labo.debut)}</span></div>
 			<div role="listitem"><b>{nf(labo.hypotheses)}</b><span>prédictions écrites avant l'essai, dont {nf(v['réfutée'] ?? 0)} réfutées et publiées</span></div>
-			<div role="listitem"><b>{nf(labo.pas_simulation / 1e9, 1)}<small> G</small></b><span>pas de simulation, en {nf(labo.apprentissages)} apprentissages</span></div>
-			<div role="listitem"><b>{labo.erreurs}</b><span>erreurs notées, chacune avec sa règle</span></div>
+			<div role="listitem"><b>{nf(labo.pas_simulation / 1e9, 1)}<small> G</small></b><span>milliards (G) de pas de simulation, en {nf(labo.apprentissages)} apprentissages</span></div>
+			<div role="listitem"><b>{labo.erreurs}</b><span>erreurs notées, chacune avec la règle que nous en tirons</span></div>
 		</div>
 	</section>
 
@@ -279,8 +280,8 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 				<span class="p-code">Participer</span>
 				<b>Quatre façons de travailler avec nous</b>
 				<span>
-					Nous cherchons des mains et des pairs&nbsp;: des étudiants, des bénévoles, des prêteurs de carte graphique, des chercheurs qui
-					jugent notre travail. Essayer un banc d'essai chez vous, juger un cahier, un projet d'études, prêter du calcul.
+					Nous cherchons des mains et des pairs&nbsp;: étudiants, bénévoles, prêteurs de carte graphique, chercheurs prêts à juger notre
+					travail. Quatre façons&nbsp;: essayer un banc d'essai chez vous, juger un cahier, faire un projet d'études, prêter du calcul.
 				</span>
 				<span class="h-porte-action">Participer <span class="fleche" aria-hidden="true">→</span></span>
 			</a>
@@ -300,17 +301,18 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 		<p class="p-code">La course</p>
 		<h2>{premier && premier.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, et au-delà` : `Vers ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
-			Le but&nbsp;: {nf(o.vitesse)}&nbsp;cm/s, environ 2,4 fois la taille du robot par seconde, posé le 1er&nbsp;décembre (le premier but,
-			60&nbsp;cm/s, posé le 19 novembre).
-			Chaque point est un record, tous robots confondus, mesuré au même banc&nbsp;: trente robots, dix secondes, la vitesse tenue par ceux
-			qui restent debout, au moins 20 sur 30. Rapporté à la taille par le nombre de Froude,
-			{premier && <>le record de {premier.robot}, {nf(premier.vitesse, 2)}&nbsp;cm/s, vaut {nf(premier.kmh_humain, 1)}&nbsp;km/h pour un humain de mêmes proportions&nbsp;; </>}
-			l'objectif, {nf(o.kmh_humain, 1)}&nbsp;km/h&nbsp;: une marche rapide, pas encore une course.
+			Le but&nbsp;: {nf(o.vitesse)}&nbsp;cm/s, environ 2,4 fois la taille du robot par seconde. Nous l'avons posé le 1er&nbsp;décembre&nbsp;;
+			le premier but, 60&nbsp;cm/s, datait du 19 novembre.
+			Chaque point du graphique est un record, tous robots confondus, mesuré au même banc d'essai&nbsp;: trente robots, dix secondes. Le
+			chiffre est la vitesse tenue par ceux qui restent debout, à condition qu'au moins 20 sur 30 tiennent. Pour comparer avec un humain,
+			le nombre de Froude ramène la vitesse à la taille.
+			{premier && <>Le record de {premier.robot}, {nf(premier.vitesse, 2)}&nbsp;cm/s, équivaut ainsi à {nf(premier.kmh_humain, 1)}&nbsp;km/h pour un humain de mêmes proportions. </>}
+			L'objectif équivaut à {nf(o.kmh_humain, 1)}&nbsp;km/h&nbsp;: une marche rapide, pas encore une course.
 		</p>
 		<p>
-			<strong>Le 28 novembre, le palier débloqué&nbsp;:</strong> après sept jours entre 28 et 34&nbsp;cm/s, N0.1 passe à 57,9&nbsp;cm/s en
-			une journée, avec les mêmes servos. <a href="/recherche/le-palier">Ce qui l’a débloqué</a>&nbsp;: quatre idées de recherche, chacune
-			testée contre un témoin.
+			<strong>Le 28 novembre, le palier cède.</strong> Pendant sept jours, N0.1 plafonnait entre 28 et 34&nbsp;cm/s. En une journée, avec
+			les mêmes servos, il passe à 57,9&nbsp;cm/s. <a href="/recherche/le-palier">Ce qui l’a débloqué</a>&nbsp;: quatre idées de recherche,
+			chacune testée contre un témoin, le même essai sans l'idée.
 		</p>
 		<div class="h-graphique">
 			<CourbeRecords langue="fr" />
@@ -321,30 +323,31 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 		<p class="p-code">Le temps pour apprendre</p>
 		<h2>De zéro, un robot met 21 à 36&nbsp;millions de pas à tenir debout. Repris de sa mère, il tient dès le départ.</h2>
 		<p>
-			Parti de zéro, un robot tombe des millions de fois avant de tenir debout&nbsp;: 21 à 36&nbsp;millions de pas de simulation (les
-			médianes de quatre comparaisons, même robot, même tâche). Repris d'une mère (le réseau d'un robot déjà entraîné, qu'on continue
-			d'entraîner), il tient dès les premières mesures&nbsp;: la mère savait déjà. Mesuré sur nos journaux d'apprentissage, les prédictions
-			écrites avant le calcul (<a href="https://ymiaconseil.com/navitek/recherche/#R-326">cahier R-326</a>). L'unité est le million de pas, pas la minute&nbsp;: les minutes
-			dépendent surtout de la carte graphique.
+			Parti de zéro, un robot tombe des millions de fois avant de tenir debout&nbsp;: il lui faut 21 à 36&nbsp;millions de pas de simulation
+			(les médianes de quatre comparaisons, même robot, même tâche). Repris d'une mère, il tient dès les premières mesures. La mère est le
+			réseau d'un robot déjà entraîné, qu'on continue d'entraîner&nbsp;: elle savait déjà tenir. Nous l'avons mesuré sur nos journaux
+			d'apprentissage, avec des prédictions écrites avant le calcul (<a href="https://ymiaconseil.com/navitek/recherche/#R-326">cahier R-326</a>). Nous comptons en millions de pas, pas en minutes&nbsp;:
+			les minutes dépendent surtout de la carte graphique.
 		</p>
 		<div class="h-graphique">
 			<TempsApprendre langue="fr" />
 		</div>
 		<p class="a-tps-apres">
-			<strong>Lire la bande grise.</strong> Au début d'une reprise, le réseau d'action reste gelé environ 2&nbsp;millions de pas, et la
-			mesure ne peut pas voir 7&nbsp;secondes avant 2 à 2,5&nbsp;M&nbsp;: 12 filles sur 15 y arrivent à cette limite, trois un peu plus tard
-			(3,9 à 5,4&nbsp;M). Ce n'est donc pas un temps d'apprentissage, et le rapport est un minimum&nbsp;: au moins 8 fois moins de pas. Le
-			premier passage peut aussi retomber (une fille passe 7,5&nbsp;s puis redescend à 4,9 avant de tenir pour de bon), et le seuil de
-			7&nbsp;s est près du plateau (7 à 8,8&nbsp;s à la fin des courses de zéro)&nbsp;: un seuil plus bas compterait bien moins de pas de
-			zéro.
+			<strong>Lire la bande grise.</strong> Au début d'une reprise, le réseau d'action (la partie qui choisit les gestes) reste gelé
+			environ 2&nbsp;millions de pas. Et notre mesure ne peut pas voir 7&nbsp;secondes debout avant 2 à 2,5&nbsp;M de pas. Sur 15 filles
+			(des robots repris d'une mère), 12 franchissent le seuil dès cette limite, trois un peu plus tard (3,9 à 5,4&nbsp;M). Ce délai
+			n'est donc pas un temps d'apprentissage, et le rapport est un minimum&nbsp;: au moins 8 fois moins de pas. Deux réserves. Le premier
+			passage peut retomber&nbsp;: une fille atteint 7,5&nbsp;s, redescend à 4,9, puis tient pour de bon. Et le seuil de 7&nbsp;s est proche
+			du plateau, car les courses parties de zéro finissent entre 7 et 8,8&nbsp;s&nbsp;: avec un seuil plus bas, elles compteraient bien moins
+			de pas.
 		</p>
 		<p>
-			La lignée fait aussi monter le plafond&nbsp;: reprise six fois, la lignée de la course de N0.1 passe de 56,3 à 65,1&nbsp;cm/s, quand six
-			lignées neuves nées de zéro s'arrêtent vers 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260">R-260</a>)&nbsp;; le record
-			de N0.1, {n01 ? nf(n01.vitesse, 2) : '65,35'}&nbsp;cm/s, est une autre reprise de cette lignée, sur une graine neuve
-			(<a href="https://ymiaconseil.com/navitek/recherche/#R-267">R-267</a>). N0.8a, un autre corps (les hanches plus larges, un élastique
-			au genou, des servos plus forts) repris d'elle, fait 69,3 à sa première reprise, le 30 novembre (<a href="https://ymiaconseil.com/navitek/recherche/#R-268">R-268</a>)&nbsp;;
-			son record, {n08a ? nf(n08a.vitesse, 2) : '71,25'}&nbsp;cm/s, viendra trois reprises plus tard.
+			Les reprises font aussi monter le plafond. Reprise six fois, la lignée de la course de N0.1 passe de 56,3 à 65,1&nbsp;cm/s&nbsp;; six
+			lignées neuves, parties de zéro, s'arrêtent vers 50 (<a href="https://ymiaconseil.com/navitek/recherche/#R-260">R-260</a>). Le record
+			de N0.1, {n01 ? nf(n01.vitesse, 2) : '65,35'}&nbsp;cm/s, est une reprise de plus de cette lignée, avec une graine neuve
+			(<a href="https://ymiaconseil.com/navitek/recherche/#R-267">R-267</a>). N0.8a, un autre corps repris de cette lignée (hanches plus
+			larges, élastique au genou, servos plus forts), fait 69,3 dès sa première reprise, le 30 novembre (<a href="https://ymiaconseil.com/navitek/recherche/#R-268">R-268</a>).
+			Son record, {n08a ? nf(n08a.vitesse, 2) : '71,25'}&nbsp;cm/s, viendra trois reprises plus tard.
 		</p>
 		<div class="a-tps-limites">
 			<p><b>Ce que ces graphiques ne disent pas</b></p>
@@ -354,25 +357,25 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 					en 36,4&nbsp;: ce qui va vite, c'est le robot qui hérite d'une mère, pas le dernier dessiné (R-326, H1836).
 				</li>
 				<li>
-					<b>La reprise ne compte pas le coût de la mère.</b> La mère a déjà payé ses 20 à 40&nbsp;M de pas, la lignée du record
+					<b>La reprise ne compte pas le coût de la mère.</b> La mère a déjà coûté 20 à 40&nbsp;M de pas&nbsp;; la lignée du record,
 					480&nbsp;M. On y gagne quand une mère sert plusieurs filles, pas pour une seule.
 				</li>
 				<li>
-					<b>Aucun robot n'a été repris d'une autre taille.</b> Tout ceci vaut entre nos robots de 37,5&nbsp;cm. Reprendre N0.8 pour le
-					grand robot de 80&nbsp;cm (G80) n'a jamais été essayé&nbsp;: nous ne savons pas si ça marche pour n'importe quel robot.
+					<b>Aucun robot n'a été repris d'une autre taille.</b> Tout ceci vaut entre nos robots de 37,5&nbsp;cm. Nous n'avons jamais essayé
+					de reprendre N0.8 pour le grand robot de 80&nbsp;cm (G80)&nbsp;: nous ne savons pas si ça marche pour n'importe quel robot.
 				</li>
 				<li>
 					<b>Entre deux corps, la reprise peut échouer.</b> Elle a marché quand le corps changeait peu (des hanches plus larges, l'épaule
-					plus haute, N0.8a)&nbsp;; repris du record de N0.1, N0.5 (la cheville inversée) diverge et ne se tient jamais, et N0.6 ne court
-					plus aux vitesses du record (<a href="https://ymiaconseil.com/navitek/recherche/#R-264">R-264</a>).
+					plus haute, N0.8a). Repris du record de N0.1, N0.5 (la cheville inversée) diverge&nbsp;: son apprentissage s'emballe et il ne
+					tient jamais debout. N0.6, lui, ne court plus aux vitesses du record (<a href="https://ymiaconseil.com/navitek/recherche/#R-264">R-264</a>).
 				</li>
 				<li>
 					<b>La lignée plafonne.</b> À la sixième reprise, celle du record ne gagne plus en moyenne&nbsp;: −2,2&nbsp;cm/s (<a
 						href="https://ymiaconseil.com/navitek/recherche/#R-263">R-263</a>).
 				</li>
 				<li>
-					<b>« Se tenir » n'est pas « courir vite ».</b> Le seuil, 7&nbsp;secondes d'épisode en moyenne, dit que le robot ne tombe presque
-					plus&nbsp;; la vitesse, elle, se juge au banc.
+					<b>« Se tenir » n'est pas « courir vite ».</b> Le seuil, des épisodes de 7&nbsp;secondes en moyenne (un épisode&nbsp;: un essai,
+					du départ à la chute ou à la fin), dit que le robot ne tombe presque plus. La vitesse, elle, se juge au banc d'essai.
 				</li>
 			</ul>
 		</div>
@@ -383,8 +386,8 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 		<h2>Les {chronologie.length} records de N0.1, rejoués dans l'ordre</h2>
 		<p>
 			Du {jour(chronologie[0].date)}, {nf(chronologie[0].vitesse, 1)}&nbsp;cm/s, au {jour(chronologie[chronologie.length - 1].date)},
-			{nf(chronologie[chronologie.length - 1].vitesse, 1)}&nbsp;cm/s&nbsp;: chaque record de N0.1, au même banc, le robot du milieu de
-			son essai. Glissez le curseur, ou laissez-le dérouler&nbsp;: le pas s'allonge, le corps se penche, la course vient.
+			{nf(chronologie[chronologie.length - 1].vitesse, 1)}&nbsp;cm/s&nbsp;: chaque record de N0.1, au même banc, avec chaque fois le robot du
+			milieu de son essai. Glissez le curseur, ou laissez-le dérouler&nbsp;: le pas s'allonge, le corps se penche, la course vient.
 		</p>
 	</section>
 	<Replay3D chronologie={chronologie} affiche="/n01/affiche-record.jpg" />
@@ -394,8 +397,8 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 		<h2>Sur nos cartes graphiques</h2>
 		<p>
 			Nos robots apprennent sur une carte graphique de bureau, une RTX 3060 Ti, aidée d'une carte prêtée. Dans les 24 heures avant cette
-			mise à jour, {nuit.apprentissages} apprentissages y ont fini ({nf(nuit.millions)} millions de pas){nuit.bancs > 0 && `, et ${nuit.bancs} bancs d'essai`}.
-			Voici les études en file, avec ce que nous prédisons.
+			mise à jour, {nuit.apprentissages} apprentissages s'y sont terminés ({nf(nuit.millions)} millions de pas){nuit.bancs > 0 && `, ainsi que ${nuit.bancs} bancs d'essai`}.
+			Voici les études en file d'attente, avec nos prédictions.
 		</p>
 		<div class="a-cahiers">
 			{
@@ -430,7 +433,7 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 
 	<section class="p-section h-texte">
 		<p class="p-code">Les derniers verdicts</p>
-		<h2>Ce que la tour a tranché</h2>
+		<h2>Ce que nos derniers essais ont tranché</h2>
 		<ul class="a-verdicts">
 			{
 				labo.derniers.slice(0, 5).map((c) => (
@@ -462,7 +465,7 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 			<dt>E145</dt>
 			<dd>Une erreur notée à notre registre, avec la règle que nous en tirons.</dd>
 			<dt>Une course (R304-Q-150332)</dt>
-			<dd>Un apprentissage&nbsp;: son cahier, sa lettre dans le cahier, sa graine.</dd>
+			<dd>Un apprentissage. Son nom donne son cahier (R304), sa lettre dans le cahier (Q) et sa graine (150332).</dd>
 			<dt>Une graine</dt>
 			<dd>Le nombre qui fixe le hasard d'un apprentissage&nbsp;: deux graines, deux apprentissages du même réglage.</dd>
 			<dt>Une mère, une reprise</dt>
