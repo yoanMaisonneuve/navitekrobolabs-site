@@ -70,7 +70,7 @@ const pre = en ? '/en' : '';
 		<div><b>{nf(R.vitesse, 1)}&nbsp;cm/s</b><span>{t(`record de course (${R.robot}, ${jour(R.date)}), ${nf(100 * R.part_objectif)} % de l’objectif de ${nf(O.vitesse)} cm/s. Simulé.`, `running record (${R.robot}, ${jour(R.date)}), ${nf(100 * R.part_objectif)}% of the ${nf(O.vitesse)} cm/s goal. Simulated.`)}</span></div>
 		<div><b>{nf(R.kmh_humain, 1)}&nbsp;km/h</b><span>{t('la même allure ramenée à la taille d’un humain (même nombre de Froude)', 'the same gait scaled to human size (same Froude number)')}</span></div>
 		<div><b>{nf(tranchees(V))}</b><span>{t(`prédictions tranchées : ${nf(V['confirmée'])} confirmées, ${nf(V['réfutée'])} réfutées, ${nf(V['partielle'] || 0)} partielles. Les réfutées restent au cahier, comme les autres.`, `predictions settled: ${nf(V['confirmée'])} confirmed, ${nf(V['réfutée'])} refuted, ${nf(V['partielle'] || 0)} partial. The refuted ones stay in the notebook, like the others.`)}</span></div>
-		<div><b>{atteintes(hb1)}&nbsp;/&nbsp;{hb1.length}</b><span>{t(`tâches HumanoidBench atteintes sans mains, de zéro, sur une carte de jeu (${atteintes(hb2)} sur ${hb2.length} avec mains). Simulé.`, `HumanoidBench tasks reached without hands, from scratch, on a gaming GPU (${atteintes(hb2)} of ${hb2.length} with hands). Simulated.`)}</span></div>
+		<div><b>{atteintes(hb1)}&nbsp;/&nbsp;{hb1.length}</b><span>{t(`tâches du banc public HumanoidBench atteintes sans mains, en partant de zéro, sur une carte graphique de jeu (${atteintes(hb2)} sur ${hb2.length} avec mains). Simulé.`, `tasks of the public HumanoidBench benchmark reached without hands, from scratch, on a gaming graphics card (${atteintes(hb2)} of ${hb2.length} with hands). Simulated.`)}</span></div>
 	</div>
 </section>
 
