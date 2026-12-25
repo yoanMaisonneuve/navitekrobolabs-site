@@ -114,17 +114,18 @@ const fichiers = [
 		<h2>What is missing, and what is left to do</h2>
 		<ol class="p-etapes">
 			<li>
-				<b>Missing: the measurement of a real SG90 on the jig.</b> The first measurement, before anything else: the simulation assumes its torques; they
-				must be checked.
+				<b>Missing: the measurement of a real SG90 on the jig.</b> This is the first measurement to make, before anything else. The
+				simulation assumes the servo's torques (its turning force); they must be checked.
 			</li>
 			<li>
-				<b>A walk that reads only what N0.1 will measure.</b> The simulation’s walk reads measurements the real robot will not have
-				(the SG90 does not report its position); deprived of them, it falls. It will be learned by imitating the walk that sees
-				everything, with an inertial measurement unit that costs a few dollars.
+				<b>Missing: a walk that reads only what N0.1 will measure.</b> In simulation, the walk reads measurements the real robot will not
+				have: the SG90 does not report its position. Deprived of them, the walk falls. The new walk will be learned by imitating the one
+				that sees everything, with an inertial measurement unit that costs a few dollars (a chip that measures tilt and acceleration).
 			</li>
 			<li>
-				<b>Missing: the Pico’s program and the wiring diagram.</b> Not written yet. Seventeen servos, the seventeenth driven by a PIO
-				state machine; those of N0, the previous version, are the starting point. The wiring described in words and the pin map are on
+				<b>Missing: the Pico’s program and the wiring diagram.</b> They are not written yet. The Pico will drive seventeen servos; the
+				seventeenth will go through a PIO state machine (a small programmable input-output circuit on the Pico). The program and diagram
+				of N0, the previous version, are the starting point. The wiring described in words and the pin map are on
 				N0.1’s page.
 			</li>
 			<li>

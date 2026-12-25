@@ -114,18 +114,19 @@ const fichiers = [
 		<h2>Ce qui manque, et ce qui reste à faire</h2>
 		<ol class="p-etapes">
 			<li>
-				<b>Manque&nbsp;: la mesure d'un vrai SG90 sur le gabarit.</b> La première mesure, avant tout le reste&nbsp;: la simulation suppose ses couples, il
-				faut les vérifier.
+				<b>Manque&nbsp;: la mesure d'un vrai SG90 sur le gabarit.</b> C'est la première mesure à faire, avant tout le reste. La simulation
+				suppose les couples du servo (sa force de rotation)&nbsp;; il faut les vérifier.
 			</li>
 			<li>
-				<b>Une marche qui ne lit que ce que N0.1 mesurera.</b> Celle de la simulation lit des mesures que le vrai robot n'aura pas (le
-				SG90 ne renvoie pas sa position)&nbsp;; privée d'elles, elle tombe. Elle s'apprendra en imitant la marche qui voit tout, avec
-				une centrale inertielle de quelques dollars.
+				<b>Manque&nbsp;: une marche qui ne lit que ce que N0.1 mesurera.</b> En simulation, la marche lit des mesures que le vrai robot
+				n'aura pas&nbsp;: le SG90 ne renvoie pas sa position. Privée de ces mesures, elle tombe. La nouvelle marche s'apprendra en imitant
+				celle qui voit tout, avec une centrale inertielle de quelques dollars (une puce qui mesure l'inclinaison et les accélérations).
 			</li>
 			<li>
-				<b>Manquent&nbsp;: le programme du Pico et le schéma électrique.</b> Pas encore écrits. Dix-sept servos, le dix-septième par une
-				machine PIO&nbsp;; ceux de N0, la version précédente, servent de base. Le câblage décrit en mots et le plan des broches, eux, sont
-				sur la page de N0.1.
+				<b>Manquent&nbsp;: le programme du Pico et le schéma électrique.</b> Ils ne sont pas encore écrits. Le Pico pilotera dix-sept
+				servos&nbsp;; le dix-septième passera par une machine PIO (un petit circuit d'entrées-sorties programmable du Pico). Le programme et
+				le schéma de N0, la version précédente, servent de base. Le câblage décrit en mots et le plan des broches, eux, sont sur la page
+				de N0.1.
 			</li>
 			<li>
 				<b>Manquent&nbsp;: les prix des pièces.</b> À relever, avec leur source et leur date.

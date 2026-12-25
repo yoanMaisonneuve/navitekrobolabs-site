@@ -44,18 +44,18 @@ const read = `${date(labo.ecrit)}, ${labo.ecrit.slice(11, 16)}`;
 		<h2>The problem</h2>
 		<p>
 			Humanoids that can work are expensive (<a href="/en/achat">the ones on the market</a>), and the most advanced keep their brains
-			closed. We start from the other end: the simplest robot one can print, driven by off-the-shelf hobby servos, with all the
-			difficulty moved into learning. And everything is published as it is done: the parts, the code, the research notebooks, the films
-			and the mistakes.
+			closed: their software is not published. We start from the other end: the simplest robot one can print, driven by off-the-shelf
+			hobby servos. All the difficulty moves into learning. And we publish everything as it is done: the parts, the code, the research
+			notebooks, the films and the mistakes.
 		</p>
 	</section>
 
 	<section class="p-section">
 		<h2>Our approach</h2>
 		<ol class="p-etapes">
-			<li><b>Simulate first.</b> Every robot has a twin in MuJoCo, with the real masses and torques of its servos; a result obtained on a robot other than the one we will print does not count.</li>
-			<li><b>Learn.</b> By reinforcement learning (PPO), thousands of simulated robots at once, on desktop graphics cards (ours and a borrowed one).</li>
-			<li><b>A public lab notebook.</b> Every trial writes its prediction before it runs and its verdict after; an isolated judge reviews before every publication; every mistake is published with the rule it leaves behind.</li>
+			<li><b>Simulate first.</b> Every robot has a twin in the MuJoCo simulator, with the real masses and torques of its servos. A result obtained on a robot other than the one we will print does not count.</li>
+			<li><b>Learn.</b> Our robots learn by reinforcement: they try, and a reward steers their attempts. The algorithm, PPO, trains thousands of simulated robots at once, on desktop graphics cards (ours and a borrowed one).</li>
+			<li><b>A public lab notebook.</b> Every trial has its prediction, written before it runs, and its verdict, written after. An isolated judge reviews before every publication. Every mistake is published with the rule we draw from it.</li>
 			<li><b>A human and an AI.</b> The founder chooses the questions and decides what is done and published; Claude, a model by Anthropic, writes the code, runs the trials and keeps the notebooks (<a href="/these/#declaration" hreflang="fr">who does what</a>, in French).</li>
 		</ol>
 	</section>
@@ -68,12 +68,12 @@ const read = `${date(labo.ecrit)}, ${labo.ecrit.slice(11, 16)}`;
 			<div><b>83 of 90</b><span>The 80&nbsp;cm robot picks up a cube, carries it 1.86&nbsp;m and sets it on a table (<span class="pj-ref">R-323</span>). Simulated.</span></div>
 			<div><b>{labo.cahiers}</b><span>public research notebooks, from {date(labo.debut)} to {date(labo.fin)}</span></div>
 			<div><b>{nf(labo.hypotheses, 0)}</b><span>predictions written before the trial; {nf(v['réfutée'], 0)} refuted, published too</span></div>
-			<div><b>{labo.erreurs}</b><span>mistakes recorded, each with the rule it leaves</span></div>
+			<div><b>{labo.erreurs}</b><span>mistakes recorded, each with the rule we draw from it</span></div>
 		</div>
 		<p class="p-note">
-			A record is the median speed of the robots still standing after ten seconds, out of 30 starts, on the reference bench;
-			{billions}&nbsp;billion simulation steps in all. Nothing has been printed and no real servo has been measured yet: moving to the
-			real robot comes next.
+			A record is the median speed of the robots still standing after ten seconds, out of 30 starts, on our reference test bench. In
+			all: {billions}&nbsp;billion simulation steps. Nothing has been printed and no real servo has been measured yet: moving to the
+			real robot is the next step.
 		</p>
 		<div class="p-grille pj-films">
 			<figure class="p-image">
@@ -90,7 +90,7 @@ const read = `${date(labo.ecrit)}, ${labo.ecrit.slice(11, 16)}`;
 	<section class="p-section">
 		<h2>What we need</h2>
 		<ul class="p-etapes">
-			<li><b>Hands and peers</b>: rerun our benches on your machine, review a notebook and tell us about a mistake, make it a student project.</li>
+			<li><b>Hands and peers</b>: rerun our test benches on your machine, review a notebook and tell us about a mistake, turn our work into a student project.</li>
 			<li><b>Compute time</b>, lent on a graphics card.</li>
 			<li><b>Next</b>, hands to print and assemble the first robot, and to measure its servos.</li>
 		</ul>
