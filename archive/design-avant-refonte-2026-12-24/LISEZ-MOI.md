@@ -17,6 +17,7 @@ retiré du contenu ni des adresses ; seule la présentation a changé. On ne sup
 | `src/components/Replay3D.astro`, `GalerieFilms.astro` | les mêmes, seule la teinte d'accent (bronze vers orange) change |
 | `src/pages/index.astro`, `src/pages/en/index.astro` | les accueils, réordonnés (mêmes textes, mêmes chiffres lus des données) |
 | `public/these/index.html` | la thèse ; la nouvelle version ajoute une feuille `/these/refonte.css` |
+| `public/favicon.svg`, `public/favicon.ico` | l'icône d'Astro par défaut, remplacée le 24.12 par la marque (le N et le point orange) ; l'ico porte 16, 32 et 48 px |
 
 L'ancien design : Newsreader (titres), Inter (texte), JetBrains Mono ; le papier crème `#fafaf7` et le bronze `#8a6d3b` ; une
 constellation animée en fond et une barre de défilement en haut.
@@ -32,6 +33,7 @@ cp archive/design-avant-refonte-2026-12-24/src/styles/*.css src/styles/
 cp archive/design-avant-refonte-2026-12-24/src/pages/index.astro src/pages/index.astro
 cp archive/design-avant-refonte-2026-12-24/src/pages/en/index.astro src/pages/en/index.astro
 cp archive/design-avant-refonte-2026-12-24/public/these/index.html public/these/index.html
+cp archive/design-avant-refonte-2026-12-24/public/favicon.* public/
 npx astro build
 ```
 
