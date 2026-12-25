@@ -4,17 +4,21 @@
  * entrées au lieu de dix-sept, Projet, Robots, Exercices, Films, Journal, Participer, plus la langue. Toute page qui était au menu le reste,
  * dans un groupe. « Achat » devient « Marché » (la page compare les humanoïdes du marché ; l'adresse /achat/ ne change pas).
  * Une page neuve s'ajoute seule si son fichier existe (src/lib/langue.ts) : « Le projet en une page » (/projet), les Benchmarks.
- * À l'ordinateur : des menus déroulants (au clic, au clavier, Échap ferme). Sous 700 px : un bouton « Menu » ouvre tout le menu, groupes
- * dépliés ; l'en-tête ne reste plus collé en haut (Base.astro). Sans JavaScript, tout reste atteignable (la classe « js » de <html>,
- * posée par Base.astro, cache ce qui ne s'ouvre qu'avec lui).
+ * À l'ordinateur : des menus déroulants (au clic, au clavier, Échap ferme). Sous 1024 px (refonte du 24.12.2026) : un bouton « Menu » ouvre
+ * un panneau plein écran, groupes dépliés ; l'en-tête reste en haut, sur une seule ligne de 56 px. Sans JavaScript, tout reste atteignable
+ * (la classe « js » de <html>, posée par Base.astro, cache ce qui ne s'ouvre qu'avec lui).
  * En anglais, chaque lien mène à la version anglaise de sa page quand elle existe ; une page qui n'existe qu'en français le dit, « (FR) ».
+ * 24.12.2026 : le même composant dessine aussi les colonnes du pied de page (partie="pied"), pour que le menu et le pied lisent les
+ * mêmes listes. Les listes ci-dessous (projet, robots, entrees) gardent leur forme exacte : exporter_these_navitek.py (dépôt de recherche)
+ * les lit pour le menu de la thèse.
  */
 import { existe, versAnglais } from '../lib/langue';
 
-const { current, langue = 'fr', autre } = Astro.props as {
+const { current, langue = 'fr', autre, partie = 'menu' } = Astro.props as {
 	current: string; // l'identifiant de la page (Base.astro) : 'home', 'robots', 'participer'…
 	langue?: 'fr' | 'en';
 	autre?: string; // la même page dans l'autre langue, quand elle existe (Base.astro, src/lib/langue.ts)
+	partie?: 'menu' | 'pied';
 };
 const en = langue === 'en';
 
@@ -70,101 +74,198 @@ const menu = entrees.map((e) => ({
 	liens: e.liens?.map((l) => ({ ...l, label: en ? l.en : l.fr, actif: l.id === current, ...vu(l.href) })),
 }));
 const T = en
-	? { nav: 'Main navigation', menu: 'Menu', accueil: 'Navitek Robolabs home', autre: autre ? 'Cette page en français' : 'Le site en français' }
-	: { nav: 'Navigation principale', menu: 'Menu', accueil: 'Accueil Navitek Robolabs', autre: autre ? 'This page in English' : 'Navitek Robolabs in English' };
+	? { nav: 'Main navigation', menu: 'Menu', fermer: 'Close', accueil: 'Navitek Robolabs home', autre: autre ? 'Cette page en français' : 'Le site en français', labo: 'The lab', ecrire: 'Write to us', rss: 'Research journal (RSS, in French)', pied: 'Site map' }
+	: { nav: 'Navigation principale', menu: 'Menu', fermer: 'Fermer', accueil: 'Accueil Navitek Robolabs', autre: autre ? 'This page in English' : 'Navitek Robolabs in English', labo: 'Le labo', ecrire: 'Nous écrire', rss: 'Le journal de recherche (RSS)', pied: 'Plan du site' };
+
+// le pied : les deux groupes, puis le labo (les exercices, les films, l'agenda, le journal), puis le contact
+const pliees = menu.filter((e) => e.liens);
+const labo = [
+	...menu.filter((e) => e.liens && e.id === 'exercices').flatMap((e) => e.liens!),
+	...menu.filter((e) => !e.liens && e.id !== 'participer').map((e) => ({ id: e.id, label: e.label, actif: e.actif, ...e.lien! })),
+];
+const participer = menu.find((e) => e.id === 'participer')!;
 ---
 
-<nav class="site-nav" aria-label={T.nav}>
-	<a href={en ? '/en/' : '/'} class={`nav-brand${current === 'home' || current === 'en' ? ' active' : ''}`} aria-label={T.accueil}>
-		Navitek<span class="dot">·</span>
-	</a>
-	<button type="button" class="nav-bouton" aria-expanded="false" aria-controls="nav-menu">
-		<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>
-		{T.menu}
-	</button>
-	<ul class="nav-links" id="nav-menu">
-		{
-			menu.map((e) =>
-				e.liens ? (
-					<li class={`nav-groupe${e.actif ? ' actif' : ''}`}>
-						<button type="button" class="nav-tete" aria-expanded="false" aria-controls={`nav-g-${e.id}`}>
-							{e.label}
-							<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
-						</button>
-						<span class="nav-etiquette">{e.label}</span>
-						<ul class="nav-sous" id={`nav-g-${e.id}`}>
-							{e.liens.map((l) => (
-								<li>
-									<a href={l.href} class={l.actif ? 'active' : undefined} aria-current={l.actif ? 'page' : undefined} hreflang={l.fr ? 'fr' : undefined}>
-										{l.label}
-										{l.fr && <span class="nav-fr" lang="fr"> (FR)</span>}
-									</a>
-								</li>
-							))}
-						</ul>
+{
+	partie === 'menu' ? (
+		<header class="site-tete">
+			<nav class="site-nav" aria-label={T.nav}>
+				<a href={en ? '/en/' : '/'} class={`nav-brand${current === 'home' || current === 'en' ? ' active' : ''}`} aria-label={T.accueil}>
+					<svg class="nav-marque" viewBox="0 0 26 26" aria-hidden="true">
+						<rect width="26" height="26" rx="7" fill="currentColor" />
+						<path d="M8 18.5V8.2l9.6 10.3V11" fill="none" stroke="var(--c-paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+						<circle cx="17.6" cy="7.4" r="2.1" fill="var(--c-accent-bright)" />
+					</svg>
+					<span>Navitek <span class="nav-labs">Robolabs</span></span>
+				</a>
+				<button type="button" class="nav-bouton" aria-expanded="false" aria-controls="nav-menu">
+					<svg class="ico-ouvrir" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 5.5h13M2.5 12.5h13" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" /></svg>
+					<svg class="ico-fermer" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" /></svg>
+					<span class="nav-bouton-txt" data-ouvrir={T.menu} data-fermer={T.fermer}>{T.menu}</span>
+				</button>
+				<ul class="nav-links" id="nav-menu">
+					{menu.map((e) =>
+						e.liens ? (
+							<li class={`nav-groupe${e.actif ? ' actif' : ''}`}>
+								<button type="button" class="nav-tete" aria-expanded="false" aria-controls={`nav-g-${e.id}`}>
+									{e.label}
+									<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" /></svg>
+								</button>
+								<span class="nav-etiquette">{e.label}</span>
+								<ul class="nav-sous" id={`nav-g-${e.id}`}>
+									{e.liens.map((l) => (
+										<li>
+											<a href={l.href} class={l.actif ? 'active' : undefined} aria-current={l.actif ? 'page' : undefined} hreflang={l.fr ? 'fr' : undefined}>
+												{l.label}
+												{l.fr && <span class="nav-fr" lang="fr"> (FR)</span>}
+											</a>
+										</li>
+									))}
+								</ul>
+							</li>
+						) : (
+							<li class={`nav-simple${e.id === 'participer' ? ' nav-participer' : ''}`}>
+								<a href={e.lien!.href} class={`${e.actif ? 'active' : ''}${e.id === 'participer' ? ' nav-participer' : ''}`.trim() || undefined} aria-current={e.actif ? 'page' : undefined} hreflang={e.lien!.fr ? 'fr' : undefined}>
+									{e.label}
+									{e.lien!.fr && <span class="nav-fr" lang="fr"> (FR)</span>}
+								</a>
+							</li>
+						)
+					)}
+				</ul>
+				<span class="nav-langue">
+					{en ? (
+						<a href={autre ?? '/'} hreflang="fr" lang="fr" aria-label={T.autre}>FR</a>
+					) : (
+						<a href={autre ?? '/en/'} hreflang="en" lang="en" aria-label={T.autre}>EN</a>
+					)}
+				</span>
+			</nav>
+		</header>
+	) : (
+		<nav class="pied-haut-nav" aria-label={T.pied}>
+			{pliees.filter((e) => e.id !== 'exercices').map((e) => (
+				<div class="pied-col">
+					<h2>{e.label}</h2>
+					<ul>
+						{e.liens!.map((l) => (
+							<li>
+								<a href={l.href} hreflang={l.fr ? 'fr' : undefined}>
+									{l.label}
+									{l.fr && <span class="nav-fr" lang="fr">&nbsp;(FR)</span>}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+			<div class="pied-col">
+				<h2>{T.labo}</h2>
+				<ul>
+					{labo.map((l) => (
+						<li>
+							<a href={l.href} hreflang={l.fr ? 'fr' : undefined}>
+								{l.label}
+								{l.fr && <span class="nav-fr" lang="fr">&nbsp;(FR)</span>}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+			<div class="pied-col">
+				<h2>{participer.label}</h2>
+				<ul>
+					<li>
+						<a href={participer.lien!.href} hreflang={participer.lien!.fr ? 'fr' : undefined}>{participer.label}</a>
 					</li>
-				) : (
-					<li class="nav-simple">
-						<a href={e.lien!.href} class={`${e.actif ? 'active' : ''}${e.id === 'participer' ? ' nav-participer' : ''}`.trim() || undefined} aria-current={e.actif ? 'page' : undefined} hreflang={e.lien!.fr ? 'fr' : undefined}>
-							{e.label}
-							{e.lien!.fr && <span class="nav-fr" lang="fr"> (FR)</span>}
-						</a>
+					<li>
+						<a href="mailto:contact@navitekrobolabs.com" title="contact@navitekrobolabs.com">{T.ecrire}</a>
 					</li>
-				)
-			)
-		}
-	</ul>
-	<span class="nav-langue">
-		{en ? (
-			<a href={autre ?? '/'} hreflang="fr" lang="fr" aria-label={T.autre}>FR</a>
-		) : (
-			<a href={autre ?? '/en/'} hreflang="en" lang="en" aria-label={T.autre}>EN</a>
-		)}
-	</span>
-</nav>
+					<li>
+						<a href="/rss.xml">{T.rss}</a>
+					</li>
+					<li>
+						{en ? (
+							<a href={autre ?? '/'} hreflang="fr" lang="fr">Français</a>
+						) : (
+							<a href={autre ?? '/en/'} hreflang="en" lang="en">English</a>
+						)}
+					</li>
+				</ul>
+			</div>
+		</nav>
+	)
+}
 
-<script is:inline>
-	(function () {
-		var nav = document.querySelector('.site-nav');
-		if (!nav) return;
-		var bouton = nav.querySelector('.nav-bouton');
-		var tetes = nav.querySelectorAll('.nav-tete');
-		function fermerGroupes(sauf) {
-			tetes.forEach(function (t) {
-				if (t !== sauf) t.setAttribute('aria-expanded', 'false');
-			});
-		}
-		tetes.forEach(function (t) {
-			t.addEventListener('click', function () {
-				var ouvert = t.getAttribute('aria-expanded') === 'true';
-				fermerGroupes(t);
-				t.setAttribute('aria-expanded', String(!ouvert));
-			});
-		});
-		if (bouton)
-			bouton.addEventListener('click', function () {
-				bouton.setAttribute('aria-expanded', String(bouton.getAttribute('aria-expanded') !== 'true'));
-			});
-		document.addEventListener('click', function (ev) {
-			if (!nav.contains(ev.target)) fermerGroupes(null);
-		});
-		nav.addEventListener('focusout', function (ev) {
-			var g = ev.target.closest && ev.target.closest('.nav-groupe');
-			if (g && ev.relatedTarget && !g.contains(ev.relatedTarget)) {
-				var t = g.querySelector('.nav-tete');
-				if (t) t.setAttribute('aria-expanded', 'false');
-			}
-		});
-		document.addEventListener('keydown', function (ev) {
-			if (ev.key !== 'Escape') return;
-			var ouvert = nav.querySelector('.nav-tete[aria-expanded="true"]');
-			if (ouvert) {
-				ouvert.setAttribute('aria-expanded', 'false');
-				ouvert.focus();
-			} else if (bouton && bouton.getAttribute('aria-expanded') === 'true') {
-				bouton.setAttribute('aria-expanded', 'false');
-				bouton.focus();
-			}
-		});
-	})();
-</script>
+{
+	partie === 'menu' && (
+		<script is:inline>
+			(function () {
+				var tete = document.querySelector('.site-tete');
+				var nav = document.querySelector('.site-nav');
+				if (!nav) return;
+				var bouton = nav.querySelector('.nav-bouton');
+				var txt = nav.querySelector('.nav-bouton-txt');
+				var tetes = nav.querySelectorAll('.nav-tete');
+				var racine = document.documentElement;
+				function fermerGroupes(sauf) {
+					tetes.forEach(function (t) {
+						if (t !== sauf) t.setAttribute('aria-expanded', 'false');
+					});
+				}
+				function panneau(ouvert) {
+					if (!bouton) return;
+					bouton.setAttribute('aria-expanded', String(ouvert));
+					racine.classList.toggle('menu-ouvert', ouvert);
+					if (txt) txt.textContent = ouvert ? txt.getAttribute('data-fermer') : txt.getAttribute('data-ouvrir');
+				}
+				tetes.forEach(function (t) {
+					t.addEventListener('click', function () {
+						var ouvert = t.getAttribute('aria-expanded') === 'true';
+						fermerGroupes(t);
+						t.setAttribute('aria-expanded', String(!ouvert));
+					});
+				});
+				if (bouton)
+					bouton.addEventListener('click', function () {
+						panneau(bouton.getAttribute('aria-expanded') !== 'true');
+					});
+				document.addEventListener('click', function (ev) {
+					if (!nav.contains(ev.target)) fermerGroupes(null);
+				});
+				nav.addEventListener('focusout', function (ev) {
+					var g = ev.target.closest && ev.target.closest('.nav-groupe');
+					if (g && ev.relatedTarget && !g.contains(ev.relatedTarget)) {
+						var t = g.querySelector('.nav-tete');
+						if (t) t.setAttribute('aria-expanded', 'false');
+					}
+				});
+				document.addEventListener('keydown', function (ev) {
+					if (ev.key !== 'Escape') return;
+					var ouvert = nav.querySelector('.nav-tete[aria-expanded="true"]');
+					if (ouvert) {
+						ouvert.setAttribute('aria-expanded', 'false');
+						ouvert.focus();
+					} else if (bouton && bouton.getAttribute('aria-expanded') === 'true') {
+						panneau(false);
+						bouton.focus();
+					}
+				});
+				// le panneau se referme si l'écran s'élargit au-delà du téléphone
+				var large = window.matchMedia('(min-width: 1024px)');
+				var surLarge = function () {
+					if (large.matches) panneau(false);
+				};
+				if (large.addEventListener) large.addEventListener('change', surLarge);
+				// le filet sous l'en-tête n'apparaît qu'une fois la page défilée
+				if (tete) {
+					var marque = function () {
+						tete.classList.toggle('defile', window.scrollY > 8);
+					};
+					window.addEventListener('scroll', marque, { passive: true });
+					marque();
+				}
+			})();
+		</script>
+	)
+}

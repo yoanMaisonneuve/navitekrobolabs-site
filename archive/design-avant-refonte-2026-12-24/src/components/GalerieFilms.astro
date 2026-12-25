@@ -1,0 +1,155 @@
+---
+/**
+ * Plusieurs films dans un seul lecteur (14.12.2026, Yoan, devant la frise des 31 records de l'accueil : « un composant avec 31 vidéos, ça
+ * parle directement ; on peut faire ça pour chaque robot et chaque benchmark », puis « pour les bras aussi et les mains aussi »). Le même
+ * geste que Replay3D en mode chronologie (le précédent, le suivant, Dérouler, la vitesse), mais pour des films MP4 déjà rendus : les bancs
+ * HumanoidBench, le bras, les mains, le grand robot. Les films et leurs légendes sont lus dans src/data/galeries.json, écrit par
+ * navitek/progression/construire_galeries.py à partir des données que les pages affichent déjà (jamais à la main).
+ * Une bande de vignettes sous le lecteur montre tout d'un coup d'œil ; « Dérouler » les enchaîne dans l'ordre, en boucle.
+ */
+interface Film {
+	src: string;
+	affiche?: string;
+	titre: string;
+	detail?: string;
+}
+interface Props {
+	films: Film[];
+	aria?: string;
+	langue?: 'fr' | 'en';
+}
+const { films, aria, langue = 'fr' } = Astro.props;
+const L = {
+	fr: { note: 'Simulation MuJoCo, film rendu', prec: 'Le film précédent', suiv: 'Le film suivant', derouler: 'Dérouler', arreter: 'Arrêter',
+		temps: 'Le temps du film', vitesse: 'Vitesse de lecture', pause: 'Pause', lecture: 'Lecture', tous: 'Tous les films', sur: 'sur' },
+	en: { note: 'MuJoCo simulation, rendered film', prec: 'Previous film', suiv: 'Next film', derouler: 'Play through', arreter: 'Stop',
+		temps: 'Film time', vitesse: 'Playback speed', pause: 'Pause', lecture: 'Play', tous: 'All films', sur: 'of' },
+}[langue];
+const premier = films[0];
+---
+
+{films.length > 0 && (
+<figure class="gf" data-films={JSON.stringify(films)} data-t={JSON.stringify({ derouler: L.derouler, arreter: L.arreter, pause: L.pause, lecture: L.lecture, sur: L.sur })}>
+	<div class="gf-scene">
+		<video class="gf-video" src={premier.src} poster={premier.affiche} muted playsinline preload="metadata" aria-label={aria ?? premier.titre}></video>
+		<span class="gf-note">{L.note}</span>
+		<span class="gf-pos">{`1 ${L.sur} ${films.length}`}</span>
+	</div>
+	<div class="gf-barre">
+		<div class="gf-nav">
+			<button type="button" class="gf-prec" aria-label={L.prec}>‹</button>
+			<div class="gf-legende">
+				<p class="gf-titre">{premier.titre}</p>
+				<p class="gf-detail">{premier.detail}</p>
+			</div>
+			<button type="button" class="gf-suiv" aria-label={L.suiv}>›</button>
+			<button type="button" class="gf-derouler">{L.derouler}</button>
+		</div>
+		<input class="gf-temps" type="range" min="0" max="1000" value="0" aria-label={L.temps} />
+		<div class="gf-ctrl">
+			<button type="button" class="gf-jouer" aria-label={L.lecture}>▶</button>
+			<div class="gf-vit" role="group" aria-label={L.vitesse}>
+				<button type="button" data-v="1" class="on">1×</button><button type="button" data-v="0.5">½×</button><button type="button" data-v="0.25">¼×</button>
+			</div>
+		</div>
+		<div class="gf-bande" role="list" aria-label={L.tous}>
+			{films.map((f, i) => (
+				<button type="button" role="listitem" class={i === 0 ? 'on' : ''} data-i={i} title={f.titre}>
+					{f.affiche ? <img src={f.affiche} alt="" loading="lazy" /> : <span>{i + 1}</span>}
+				</button>
+			))}
+		</div>
+	</div>
+</figure>
+)}
+
+<script>
+	for (const fig of document.querySelectorAll<HTMLElement>('.gf')) {
+		const films = JSON.parse(fig.dataset.films || '[]');
+		const T = JSON.parse(fig.dataset.t || '{}');
+		const v = fig.querySelector<HTMLVideoElement>('.gf-video')!;
+		const titre = fig.querySelector('.gf-titre')!, detail = fig.querySelector('.gf-detail')!, pos = fig.querySelector('.gf-pos')!;
+		const temps = fig.querySelector<HTMLInputElement>('.gf-temps')!, jouer = fig.querySelector<HTMLButtonElement>('.gf-jouer')!;
+		const derouler = fig.querySelector<HTMLButtonElement>('.gf-derouler')!;
+		const vignettes = [...fig.querySelectorAll<HTMLButtonElement>('.gf-bande button')];
+		let i = 0, enchaine = false, vitesse = 1;
+		const montrer = (k: number, lire: boolean) => {
+			i = (k + films.length) % films.length;
+			const f = films[i];
+			v.src = f.src;
+			if (f.affiche) v.poster = f.affiche; else v.removeAttribute('poster');
+			v.playbackRate = vitesse;
+			titre.textContent = f.titre;
+			detail.textContent = f.detail || '';
+			pos.textContent = `${i + 1} ${T.sur} ${films.length}`;
+			vignettes.forEach((b, j) => b.classList.toggle('on', j === i));
+			vignettes[i]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+			if (lire) v.play().catch(() => {});
+		};
+		fig.querySelector('.gf-prec')!.addEventListener('click', () => montrer(i - 1, !v.paused || enchaine));
+		fig.querySelector('.gf-suiv')!.addEventListener('click', () => montrer(i + 1, !v.paused || enchaine));
+		vignettes.forEach((b) => b.addEventListener('click', () => montrer(+b.dataset.i!, true)));
+		jouer.addEventListener('click', () => (v.paused ? v.play().catch(() => {}) : v.pause()));
+		v.addEventListener('play', () => { jouer.textContent = '❚❚'; jouer.setAttribute('aria-label', T.pause); });
+		v.addEventListener('pause', () => { jouer.textContent = '▶'; jouer.setAttribute('aria-label', T.lecture); });
+		v.addEventListener('timeupdate', () => { if (v.duration) temps.value = String(Math.round((1000 * v.currentTime) / v.duration)); });
+		temps.addEventListener('input', () => { if (v.duration) v.currentTime = (+temps.value / 1000) * v.duration; });
+		v.addEventListener('ended', () => { if (enchaine) montrer(i + 1, true); });
+		derouler.addEventListener('click', () => {
+			enchaine = !enchaine;
+			derouler.textContent = enchaine ? T.arreter : T.derouler;
+			derouler.classList.toggle('on', enchaine);
+			if (enchaine) { if (v.ended || v.paused) montrer(v.ended ? i + 1 : i, true); }
+		});
+		fig.querySelectorAll<HTMLButtonElement>('.gf-vit button').forEach((b) => b.addEventListener('click', () => {
+			vitesse = +b.dataset.v!; v.playbackRate = vitesse;
+			fig.querySelectorAll('.gf-vit button').forEach((o) => o.classList.toggle('on', o === b));
+		}));
+		v.addEventListener('click', () => (v.paused ? v.play().catch(() => {}) : v.pause()));
+	}
+</script>
+
+<style>
+	.gf {
+		--gf-fond: #12151c; --gf-barre: #171b24; --gf-trait: rgba(212, 176, 120, 0.22); --gf-texte: #e9e6df; --gf-doux: #9aa1ae; --gf-or: #d4b078;
+		width: min(1200px, calc(100vw - 32px));
+		margin: 2rem 0 2rem calc(50% - min(600px, 50vw - 16px));
+		border-radius: 18px; overflow: hidden; background: var(--gf-fond); color: var(--gf-texte);
+		box-shadow: 0 30px 80px -40px rgba(10, 12, 18, 0.65);
+	}
+	.gf-scene { position: relative; background: #0d1016; }
+	.gf-video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 72vh; object-fit: contain; background: #0d1016; cursor: pointer; }
+	.gf-note, .gf-pos {
+		position: absolute; font: 500 0.82rem/1 'JetBrains Mono', ui-monospace, monospace; color: var(--gf-texte);
+		background: rgba(14, 17, 23, 0.6); border-radius: 999px; padding: 0.45rem 0.8rem; pointer-events: none;
+	}
+	.gf-note { left: 1rem; bottom: 1rem; }
+	.gf-pos { right: 1rem; top: 1rem; }
+	.gf-barre { background: var(--gf-barre); padding: 1rem 1.1rem 1.1rem; display: grid; gap: 0.9rem; }
+	.gf-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.7rem; align-items: center; }
+	.gf-legende p { margin: 0; }
+	.gf-titre { font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
+	.gf-detail { font: 0.85rem/1.45 'JetBrains Mono', ui-monospace, monospace; color: var(--gf-doux); margin-top: 0.25rem !important;
+		display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+	.gf button { font: inherit; color: var(--gf-texte); background: transparent; border: 1px solid var(--gf-trait); border-radius: 999px; cursor: pointer; }
+	.gf-prec, .gf-suiv { width: 46px; height: 46px; font-size: 1.4rem !important; }
+	.gf-derouler { padding: 0 1.1rem; height: 46px; border-color: var(--gf-or) !important; }
+	.gf-derouler.on { background: rgba(212, 176, 120, 0.16) !important; }
+	.gf-temps { width: 100%; accent-color: var(--gf-or); }
+	.gf-ctrl { display: flex; gap: 0.7rem; align-items: center; }
+	.gf-jouer { width: 52px; height: 52px; background: var(--gf-or) !important; color: #12151c !important; border: 0 !important; font-size: 1.1rem !important; }
+	.gf-vit { display: flex; border: 1px solid var(--gf-trait); border-radius: 999px; overflow: hidden; }
+	.gf-vit button { border: 0; border-radius: 0; padding: 0 0.9rem; height: 44px; font-family: 'JetBrains Mono', monospace; }
+	.gf-vit button.on { background: rgba(212, 176, 120, 0.16); }
+	.gf-bande { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0.3rem; }
+	.gf-bande button { flex: none; width: 96px; height: 54px; border-radius: 8px; padding: 0; overflow: hidden; scroll-snap-align: center; opacity: 0.6; }
+	.gf-bande button.on { opacity: 1; border-color: var(--gf-or); border-width: 2px; }
+	.gf-bande img { width: 100%; height: 100%; object-fit: cover; display: block; }
+	.gf-bande span { font-family: 'JetBrains Mono', monospace; color: var(--gf-doux); }
+	.gf button:focus-visible { outline: 2px solid var(--gf-or); outline-offset: 2px; }
+	@media (max-width: 600px) {
+		.gf-nav { grid-template-columns: auto minmax(0, 1fr) auto; }
+		.gf-derouler { grid-column: 1 / -1; justify-self: start; }
+	}
+	@media (prefers-reduced-motion: reduce) { .gf-bande { scroll-behavior: auto; } }
+</style>

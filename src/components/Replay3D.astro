@@ -568,10 +568,10 @@ const chrono = chronologie?.map((r) => {
 	.r3d {
 		--r3d-fond: #12151c;
 		--r3d-barre: #171b24;
-		--r3d-trait: rgba(212, 176, 120, 0.22);
+		--r3d-trait: rgba(255, 138, 76, 0.22);
 		--r3d-texte: #e9e6df;
 		--r3d-doux: #9aa1ae;
-		--r3d-or: #d4b078;
+		--r3d-or: #ff8a4c;
 		/* plus large que la colonne de texte, centré par la marge (une translation laisserait la boîte déborder à droite) */
 		width: min(1200px, calc(100vw - 32px));
 		margin: 0 0 0 calc(50% - min(600px, 50vw - 16px));
@@ -678,7 +678,7 @@ const chrono = chronologie?.map((r) => {
 	}
 	.r3d-essai[aria-pressed='true'] {
 		border-color: var(--r3d-or);
-		background: rgba(212, 176, 120, 0.08);
+		background: rgba(255, 138, 76, 0.08);
 	}
 	.r3d-essai:focus-visible,
 	.r3d-commandes button:focus-visible,
@@ -728,7 +728,7 @@ const chrono = chronologie?.map((r) => {
 		cursor: pointer;
 	}
 	.r3d-vitesses button[aria-pressed='true'] {
-		background: rgba(212, 176, 120, 0.16);
+		background: rgba(255, 138, 76, 0.16);
 		color: var(--r3d-texte);
 	}
 	.r3d-tourner {
@@ -788,7 +788,7 @@ const chrono = chronologie?.map((r) => {
 		grid-column: 4;
 		border: 1px solid var(--r3d-or);
 		border-radius: 999px;
-		background: rgba(212, 176, 120, 0.1);
+		background: rgba(255, 138, 76, 0.1);
 		color: var(--r3d-texte);
 		font: 600 13px/1 var(--sans, 'Inter', system-ui, sans-serif);
 		padding: 10px 14px;

@@ -16,6 +16,8 @@ import catalogues from '../../data/catalogues.json';
 import mains from '../../data/mains.json';
 import chronologie from '../../../public/n01/chronologie.json';
 import '../../styles/pages.css';
+import '../../styles/accueil.css';
+import agenda from '../../data/agenda.json';
 
 const nf = (x: number, d = 0) => {
 	const [e, f] = x.toFixed(d).split('.');
@@ -60,6 +62,9 @@ const night = etat.cette_nuit;
 const [, hour] = etat.ecrit.split(' ');
 const c0 = chronologie[0];
 const cN = chronologie[chronologie.length - 1];
+// 24.12.2026 (the redesign): the latest day of the diary (agenda.json, construire_agenda.py), for the diary's door; the diary is in French
+const lastDay = [...agenda.jours].sort((x: any, y: any) => (x.date < y.date ? 1 : -1))[0] as any;
+const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n01/affiche-record.jpg';
 ---
 
 <Base
@@ -70,83 +75,217 @@ const cN = chronologie[chronologie.length - 1];
 	autre="/"
 	pageClass="accueil"
 >
-	<header class="p-tete">
-		<p class="p-sur">Navitek Robolabs · Greater Montreal, Quebec · open research</p>
-		<h1 class="p-titre en-titre">Robots you can <em>print</em> are learning to walk, carry and grasp.</h1>
-		<p class="p-chapeau">
-			Navitek is open research, run by a human and an AI: we teach humanoid robots that anyone will be able to print to walk, carry and
-			grasp, and we publish everything, the failures too. Everything you see here is simulated: none of our robots has been printed yet.
-			We are looking for hands and peers: students, volunteers, people who can lend a graphics card, researchers who review our work.
-		</p>
-		<p class="en-actions">
-			<a class="button" href="/en/participer/">Get involved</a>
-			<a class="button button-ghost" href="#where-we-stand">Where we stand</a>
-		</p>
-	</header>
+	<section class="h-hero p-large" aria-labelledby="h-titre">
+		<div class="h-hero-texte">
+			<p class="p-sur">Navitek Robolabs · open research</p>
+			<h1 class="h-titre" id="h-titre">Robots you can <em>print</em> are learning to walk, carry and grasp.</h1>
+			<p class="h-chapeau">
+				Navitek is open research, run by a human and an AI: we teach humanoid robots that anyone will be able to print to walk, carry
+				and grasp, and we publish everything, the failures too.
+			</p>
+			<p class="h-actions">
+				<a class="btn" href="/en/films/">Watch the films <span class="fleche" aria-hidden="true">→</span></a>
+				<a class="btn second" href="/en/participer/">Get involved</a>
+			</p>
+			<p class="h-simule">
+				<span class="pastille-simule">Simulated</span>
+				<span>Everything you see here is simulated: none of our robots has been printed yet.</span>
+			</p>
+		</div>
+		<figure class="h-hero-film studio">
+			<video
+				src="/films/n01-objectif-60cms.mp4"
+				poster="/films/n01-objectif-60cms.jpg"
+				autoplay
+				muted
+				loop
+				playsinline
+				preload="metadata"
+				width="1280"
+				height="720"
+				aria-label="N0.1 running in the studio, all thirty robots standing, simulation"
+			></video>
+			<figcaption>
+				<span class="h-film-etiquette">N0.1 in the studio · simulated</span>
+				<b>The goal reached, all 30 standing: 60.8&nbsp;cm/s for 70 commanded</b>
+				<span class="h-film-ref">R-250 · November 29</span>
+			</figcaption>
+		</figure>
+	</section>
 
-	<section class="p-section en-etat" id="where-we-stand" aria-labelledby="where-title">
-		<p class="p-code">Where we stand · all simulated</p>
-		<h2 id="where-title">Three projects, one number each</h2>
-		<ol class="en-lignes">
+	<section class="h-bloc p-large" id="where-we-stand" aria-labelledby="where-title">
+		<div class="h-entete">
+			<p class="p-code">Where we stand · all simulated</p>
+			<h2 id="where-title">Three projects, one number each</h2>
+		</div>
+		<ol class="h-cartes">
 			{
 				first && (
-					<li>
-						<p class="en-quoi">Walking · N0.8 and N0.1, 37.5&nbsp;cm</p>
-						<p class="en-chiffre">
-							<b>{nf(first.vitesse, 2)}<small> cm/s</small></b>
-							<span>
-								{first.robot}'s bench record, {first.debout} of 30 robots standing, {day(first.date)}{n01 && first !== n01 && <>; N0.1, with its original servos: {nf(n01.vitesse, 2)}&nbsp;cm/s, bench record of {day(n01.date)}</>}
-							</span>
-						</p>
-						<a class="en-film" href="#replay">The run, replayed in 3D</a>
+					<li class="h-carte">
+						<a class="h-carte-image" href="#replay" tabindex="-1" aria-hidden="true">
+							<img src="/n01/affiche-record.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+						</a>
+						<div class="h-carte-corps">
+							<p class="h-quoi">Walking · N0.8 and N0.1, 37.5&nbsp;cm</p>
+							<p class="h-chiffre">
+								<b>{nf(first.vitesse, 2)}<small> cm/s</small></b>
+								<span>
+									{first.robot}'s bench record, {first.debout} of 30 robots standing, {day(first.date)}{n01 && first !== n01 && <>; N0.1, with its original servos: {nf(n01.vitesse, 2)}&nbsp;cm/s, bench record of {day(n01.date)}</>}
+								</span>
+							</p>
+							<p class="h-liens">
+								<a href="#replay">The run, replayed in 3D <span class="fleche" aria-hidden="true">→</span></a>
+							</p>
+						</div>
 					</li>
 				)
 			}
-			<li>
-				<p class="en-quoi">The large robot · G80, 80&nbsp;cm</p>
-				<p class="en-chiffre">
-					<b>{g80.reussis}<small> of {g80.essais}</small></b>
-					<span>
-						trials of the whole task succeed: pick a cube up from the floor, carry it 1.86&nbsp;m, set it on a table ({day(g80.date)}); the
-						{g80.chutes} failures are falls while walking
-					</span>
-				</p>
-				<a class="en-film" href="/en/films/#grand">The film</a>
+			<li class="h-carte">
+				<a class="h-carte-image" href="/en/films/#grand" tabindex="-1" aria-hidden="true">
+					<img src="/films/grand-robot/R-323-tache-entiere.jpg" alt="" width="1080" height="608" loading="lazy" decoding="async" />
+				</a>
+				<div class="h-carte-corps">
+					<p class="h-quoi">The large robot · G80, 80&nbsp;cm</p>
+					<p class="h-chiffre">
+						<b>{g80.reussis}<small> of {g80.essais}</small></b>
+						<span>
+							trials of the whole task succeed: pick a cube up from the floor, carry it 1.86&nbsp;m, set it on a table ({day(g80.date)}); the
+							{g80.chutes} failures are falls while walking
+						</span>
+					</p>
+					<p class="h-liens">
+						<a href="/en/films/#grand">The film <span class="fleche" aria-hidden="true">→</span></a>
+					</p>
+				</div>
 			</li>
-			<li>
-				<p class="en-quoi">The arm and the hands</p>
-				<p class="en-chiffre">
-					<b>{learned.length}<small> of {catalogues.bras.n}</small></b>
-					<span>
-						arm exercises learned on the bench{sort && sort.etat && <>, the latest: sorting cubes by colour, 30 out of 30, on {day(dateCat(sort.etat.date))}</>}; the
-						LEAP hand walks on its fingers, {handNums[1].a_en} in 10&nbsp;s, {handNums[0].a_en} trials upright, on {day(HAND_DAY)}
-					</span>
-				</p>
-				<span class="en-films">
-					<a class="en-film" href="/en/bras/#exercice-11">The arm's film</a>
-					<a class="en-film" href="/en/mains/#marche">The hand's film</a>
-				</span>
+			<li class="h-carte">
+				<a class="h-carte-image" href="/en/bras/#exercice-11" tabindex="-1" aria-hidden="true">
+					<img src="/bras/trier-choix-meilleur.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+				</a>
+				<div class="h-carte-corps">
+					<p class="h-quoi">The arm and the hands</p>
+					<p class="h-chiffre">
+						<b>{learned.length}<small> of {catalogues.bras.n}</small></b>
+						<span>
+							arm exercises learned on the bench{sort && sort.etat && <>, the latest: sorting cubes by colour, 30 out of 30, on {day(dateCat(sort.etat.date))}</>}; the
+							LEAP hand walks on its fingers, {handNums[1].a_en} in 10&nbsp;s, {handNums[0].a_en} trials upright, on {day(HAND_DAY)}
+						</span>
+					</p>
+					<p class="h-liens">
+						<a href="/en/bras/#exercice-11">The arm's film <span class="fleche" aria-hidden="true">→</span></a>
+						<a href="/en/mains/#marche">The hand's film <span class="fleche" aria-hidden="true">→</span></a>
+					</p>
+				</div>
 			</li>
 		</ol>
 	</section>
 
-	<div id="replay" class="en-rejeu">
+	<section class="h-bloc h-scene p-large" id="replay" aria-labelledby="replay-title">
+		<div class="h-entete h-entete-ligne">
+			<div>
+				<p class="p-code">The demo · in 3D, in your browser</p>
+				<h2 id="replay-title">Our robots, replayed step by step from the simulation</h2>
+			</div>
+			<p class="h-entete-note">Choose the run below the scene, slow it down, orbit around it.</p>
+		</div>
 		<Replay3D essais={runs} langue="en" alt="One of our simulated robots, mid-stride on the studio floor." aria="Our robots in 3D, replayed from the simulation" />
-	</div>
-	<p class="en-sous-scene">
-		Every step is the robot's own, from the simulation (MuJoCo, with its servos' real torques): the median robot of thirty starts,
-		replayed as is. N0.8 is N0.1 with wider hips, a knee elastic, stronger servos at hips and knees, a higher shoulder, and an inverted
-		ankle and shin; N0.8a, its earlier version, has neither the higher shoulder nor the inverted ankle. Nothing has been printed yet.
-	</p>
-
-	<section class="p-chiffres" aria-label="The journal in numbers">
-		<div><b>{labo.cahiers}</b><span>lab notebooks since {day(labo.debut)}</span></div>
-		<div><b>{nf(labo.hypotheses)}</b><span>predictions written before the run, {nf(v['réfutée'] ?? 0)} of them refuted and published</span></div>
-		<div><b>{nf(labo.pas_simulation / 1e9, 1)} G</b><span>simulation steps, in {nf(labo.apprentissages)} training runs</span></div>
-		<div><b>{labo.erreurs}</b><span>logged mistakes, each with its rule</span></div>
+		<p class="h-sous-scene">
+			Every step is the robot's own, from the simulation (MuJoCo, with its servos' real torques): the median robot of thirty starts,
+			replayed as is. N0.8 is N0.1 with wider hips, a knee elastic, stronger servos at hips and knees, a higher shoulder, and an inverted
+			ankle and shin; N0.8a, its earlier version, has neither the higher shoulder nor the inverted ankle. Nothing has been printed yet.
+		</p>
 	</section>
 
-	<section class="p-section">
+	<section class="h-bloc p-large" aria-labelledby="method-title">
+		<div class="h-entete">
+			<p class="p-code">The method</p>
+			<h2 id="method-title">Research done in the open</h2>
+		</div>
+		<ol class="h-etapes">
+			<li>
+				<span class="h-etape-n" aria-hidden="true">01</span>
+				<b>Predict first.</b>
+				<span>Each run starts with its hypotheses, each with a credence (our probability), written before training starts.</span>
+			</li>
+			<li>
+				<span class="h-etape-n" aria-hidden="true">02</span>
+				<b>Judge after.</b>
+				<span>
+					The verdict fits in one sentence, with its measurements: confirmed, partly, refuted. {nf(v['réfutée'] ?? 0)} of our
+					{nf(labo.hypotheses)} predictions were refuted; they stay published.
+				</span>
+			</li>
+			<li>
+				<span class="h-etape-n" aria-hidden="true">03</span>
+				<b>Show everything.</b>
+				<span>Notebooks, films, mistakes, code and models. No result is announced before it has been seen on film.</span>
+			</li>
+		</ol>
+		<div class="h-chiffres" role="list" aria-label="The journal in numbers">
+			<div role="listitem"><b>{labo.cahiers}</b><span>lab notebooks since {day(labo.debut)}</span></div>
+			<div role="listitem"><b>{nf(labo.hypotheses)}</b><span>predictions written before the run, {nf(v['réfutée'] ?? 0)} of them refuted and published</span></div>
+			<div role="listitem"><b>{nf(labo.pas_simulation / 1e9, 1)}<small> G</small></b><span>simulation steps, in {nf(labo.apprentissages)} training runs</span></div>
+			<div role="listitem"><b>{labo.erreurs}</b><span>logged mistakes, each with its rule</span></div>
+		</div>
+	</section>
+
+	<section class="h-bloc p-large" aria-labelledby="doors-title">
+		<div class="h-entete">
+			<p class="p-code">Where to go next</p>
+			<h2 id="doors-title">Watch, read, come and work with us</h2>
+		</div>
+		<div class="h-portes">
+			<a class="h-porte h-porte-image" href="/en/films/">
+				<img src="/these/film/n01-record-65cms.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+				<span class="p-code">The films</span>
+				<b>Our robots in motion</b>
+				<span>The large robot picking up and setting down a cube, the runs, the arm, the hand.</span>
+			</a>
+			<a class="h-porte h-porte-image" href="/these/" hreflang="fr">
+				<img src="/these/fig/n01-quatre-moments-studio.jpg" alt="" loading="lazy" decoding="async" />
+				<span class="p-code">The thesis · in French</span>
+				<b>Teaching a printed humanoid to walk</b>
+				<span>The method, the results, the films and the mistakes.</span>
+			</a>
+			{
+				lastDay && (
+					<a class="h-porte h-porte-image" href={`/agenda/#${lastDay.date}`} hreflang="fr">
+						<img src={diaryPoster} alt="" loading="lazy" decoding="async" />
+						<span class="p-code">The diary · in French</span>
+						<b>What we did, day by day</b>
+						<span>Every day, what Navitek did, in pictures.</span>
+					</a>
+				)
+			}
+			<a class="h-porte h-porte-forte" href="/en/participer/">
+				<span class="p-code">Get involved</span>
+				<b>Four ways to work with us</b>
+				<span>
+					We are looking for hands and peers: students, volunteers, people who can lend a graphics card, researchers who review our work.
+					Try a benchmark at home, review a notebook, a student project, lend compute.
+				</span>
+				<span class="h-porte-action">Get involved <span class="fleche" aria-hidden="true">→</span></span>
+			</a>
+			<a class="h-porte" href="/en/pourquoi/">
+				<span class="p-code">Why</span>
+				<b>Robotics, a programmed peace protocol</b>
+				<span>Why we build: the physical intelligence that automates fundamental needs.</span>
+			</a>
+		</div>
+		<div class="h-francais">
+			<p class="p-code">In French, for now</p>
+			<p>
+				<b>A lab in Quebec.</b> The thesis and the {labo.cahiers} lab notebooks are written in French; your browser can translate them.
+				Most of this site is in English, and the numbers, the films and the 3D replays need no translation.
+			</p>
+		</div>
+	</section>
+
+	<div class="h-detail p-large" aria-hidden="true">
+		<span>In detail</span>
+	</div>
+
+	<section class="p-section h-texte">
 		<p class="p-code">The race</p>
 		<h2>{first && first.vitesse >= o.vitesse ? `${nf(o.vitesse)} cm/s, and beyond` : `Toward ${nf(o.vitesse)} cm/s`}</h2>
 		<p>
@@ -163,10 +302,12 @@ const cN = chronologie[chronologie.length - 1];
 			for more speed, a human run to imitate at four steps per second, and longer training. <a href="/en/recherche/le-palier/">The full
 			story</a>.
 		</p>
-		<CourbeRecords langue="en" />
+		<div class="h-graphique">
+			<CourbeRecords langue="en" />
+		</div>
 	</section>
 
-	<section class="p-section en-tps">
+	<section class="p-section h-texte en-tps">
 		<p class="p-code">Time to learn</p>
 		<h2>From scratch, a robot needs 21 to 36&nbsp;million steps to stay up. Taken up from its mother, it stands from the start.</h2>
 		<p>
@@ -176,8 +317,10 @@ const cN = chronologie[chronologie.length - 1];
 			before the computation (<a href="https://ymiaconseil.com/navitek/recherche/#R-326" hreflang="fr">notebook R-326</a>, in French). The unit is the million steps, not the
 			minute: minutes depend mostly on the graphics card.
 		</p>
-		<TempsApprendre langue="en" />
-		<p class="en-tps-apres">
+		<div class="h-graphique">
+			<TempsApprendre langue="en" />
+		</div>
+		<p class="a-tps-apres">
 			<strong>Reading the grey band.</strong> When a robot is taken up, its action network stays frozen for about 2&nbsp;million steps,
 			and the measurement cannot see 7&nbsp;seconds before 2 to 2.5&nbsp;M: 12 daughters out of 15 get there at that limit, three a little
 			later (3.9 to 5.4&nbsp;M). So it is not a learning time, and the ratio is a minimum: at least 8 times fewer steps. The first crossing
@@ -193,7 +336,7 @@ const cN = chronologie[chronologie.length - 1];
 			(<a href="https://ymiaconseil.com/navitek/recherche/#R-268" hreflang="fr">R-268</a>); its record, {n08a ? nf(n08a.vitesse, 2) : '71.25'}&nbsp;cm/s,
 			came three take-ups later.
 		</p>
-		<div class="en-tps-limites">
+		<div class="a-tps-limites">
 			<p><b>What these charts do not say</b></p>
 			<ul>
 				<li>
@@ -225,7 +368,7 @@ const cN = chronologie[chronologie.length - 1];
 		</div>
 	</section>
 
-	<section class="p-section en-avant-scene">
+	<section class="p-section h-texte">
 		<p class="p-code">Watch it learn</p>
 		<h2>N0.1's {chronologie.length} records, replayed in order</h2>
 		<p>
@@ -235,20 +378,7 @@ const cN = chronologie[chronologie.length - 1];
 	</section>
 	<Replay3D chronologie={chronologie} langue="en" />
 
-	<section class="p-section">
-		<p class="p-code">The method</p>
-		<h2>Research done in the open</h2>
-		<ol class="p-etapes">
-			<li><b>Predict first.</b> Each run starts with its hypotheses, each with a credence (our probability), written before training starts.</li>
-			<li>
-				<b>Judge after.</b> The verdict fits in one sentence, with its measurements: confirmed, partly, refuted. {nf(v['réfutée'] ?? 0)} of
-				our {nf(labo.hypotheses)} predictions were refuted; they stay published.
-			</li>
-			<li><b>Show everything.</b> Notebooks, films, mistakes, code and models. No result is announced before it has been seen on film.</li>
-		</ol>
-	</section>
-
-	<section class="p-section">
+	<section class="p-section h-texte">
 		<p class="p-code">Right now · {day(etat.ecrit)}, {hour}</p>
 		<h2>On our graphics cards</h2>
 		<p>
@@ -256,11 +386,11 @@ const cN = chronologie[chronologie.length - 1];
 			{night.apprentissages} training runs finished there ({nf(night.millions)} million steps){night.bancs > 0 && `, and ${night.bancs} bench runs`}.
 			{etat.en_cours.length > 0 && <> Here are the studies in the queue, with what we predict (the notebooks and their predictions are in French).</>}
 		</p>
-		<div class="en-cahiers">
+		<div class="a-cahiers">
 			{
 				etat.en_cours.map((c) => (
-					<article class="en-cahier">
-						<p class="en-cahier-id">
+					<article class="a-cahier">
+						<p class="a-cahier-id">
 							{c.en_ligne ? <a href={`https://ymiaconseil.com/navitek/recherche/#${c.cahier}`} hreflang="fr">{c.cahier}</a> : c.cahier}
 							{' · '}
 							{day(c.date)}
@@ -273,7 +403,7 @@ const cN = chronologie[chronologie.length - 1];
 							<ul>
 								{c.predictions.map((h) => (
 									<li>
-										<span class="en-credence" title="credence: our probability, written before the run">
+										<span class="a-credence" title="credence: our probability, written before the run">
 											{h.credence !== null ? nf(h.credence * 100) + '%' : '?'}
 										</span>
 										<span lang="fr">{h.enonce}</span>
@@ -287,36 +417,7 @@ const cN = chronologie[chronologie.length - 1];
 		</div>
 	</section>
 
-	<section class="p-section">
-		<p class="p-code">In French, for now</p>
-		<h2>A lab in Quebec</h2>
-		<p>
-			The thesis and the {labo.cahiers} lab notebooks are written in French; your browser can translate them. Most of this site is in
-			English, and the numbers, the films and the 3D replays need no translation.
-		</p>
-	</section>
-
-	<section class="p-section p-large">
-		<div class="p-grille">
-			<a class="p-carte en-carte-forte" href="/en/participer/">
-				<span class="p-code">Get involved</span>
-				<b>Four ways to work with us</b>
-				<span>Try a benchmark at home, review a notebook, a student project, lend compute.</span>
-			</a>
-			<a class="p-carte" href="/en/films/">
-				<span class="p-code">The films</span>
-				<b>Our robots in motion</b>
-				<span>The large robot picking up and setting down a cube, the runs, the arm, the hand.</span>
-			</a>
-			<a class="p-carte" href="/these/" hreflang="fr">
-				<span class="p-code">The thesis · in French</span>
-				<b>Teaching a printed humanoid to walk</b>
-				<span>The method, the results, the films and the mistakes.</span>
-			</a>
-		</div>
-	</section>
-
-	<details class="en-lexique" id="glossary">
+	<details class="a-lexique" id="glossary">
 		<summary>The glossary of our pages: R-, H-, E-, a run, a seed, a mother, a take-up, the bench</summary>
 		<dl>
 			<dt>R-326</dt>
@@ -338,241 +439,3 @@ const cN = chronologie[chronologie.length - 1];
 		</dl>
 	</details>
 </Base>
-
-<style>
-	.en-titre em {
-		font-style: italic;
-		color: #d9622b;
-	}
-	.en-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.7rem;
-		margin: 1.4rem 0 0;
-	}
-	.en-actions a.button {
-		min-height: 44px;
-		padding: 0.6em 1.3em;
-		font-size: 0.98rem;
-		color: var(--c-paper);
-		text-decoration: none;
-	}
-	.en-actions a.button.button-ghost {
-		color: var(--c-accent);
-	}
-	.en-actions a.button.button-ghost:hover {
-		color: var(--c-paper);
-	}
-	.en-cahiers {
-		display: grid;
-		gap: 1rem;
-	}
-	.en-cahier {
-		border: 1px solid var(--c-card-border);
-		background: var(--c-card);
-		border-radius: 14px;
-		padding: 1.1rem 1.2rem 0.6rem;
-		min-width: 0;
-	}
-	.en-cahier-id {
-		font-family: var(--mono);
-		font-size: 0.74rem;
-		color: var(--c-accent);
-		margin: 0 0 0.35rem;
-		letter-spacing: 0.04em;
-	}
-	.en-cahier-id a {
-		color: var(--c-ink);
-		text-decoration: underline;
-		text-decoration-color: var(--c-accent-bright);
-		text-underline-offset: 3px;
-	}
-	.en-cahier h3 {
-		font-family: var(--serif);
-		font-size: 1.12rem;
-		font-weight: 600;
-		line-height: 1.3;
-		margin: 0 0 0.6rem;
-	}
-	.en-cahier ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-	.en-cahier li {
-		display: grid;
-		grid-template-columns: 3.4rem 1fr;
-		gap: 0.7rem;
-		align-items: baseline;
-		font-size: 0.92rem;
-		line-height: 1.5;
-		padding: 0.55rem 0;
-		border-top: 1px solid var(--c-rule);
-	}
-	.en-credence {
-		font-family: var(--mono);
-		font-size: 0.78rem;
-		font-weight: 500;
-		text-align: center;
-		padding: 0.15rem 0;
-		border-radius: 999px;
-		border: 1px solid var(--c-card-border);
-		color: var(--c-accent);
-		font-variant-numeric: tabular-nums;
-	}
-	.en-lignes {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-	.en-lignes > li {
-		display: grid;
-		grid-template-columns: 11rem minmax(0, 1fr) auto;
-		gap: 0.3rem 1.2rem;
-		align-items: baseline;
-		padding: 1rem 0;
-		border-top: 1px solid var(--c-rule);
-	}
-	.en-lignes > li:last-child {
-		border-bottom: 1px solid var(--c-rule);
-	}
-	.en-quoi {
-		margin: 0;
-		font-weight: 600;
-		font-size: 0.95rem;
-		line-height: 1.35;
-	}
-	.en-chiffre {
-		margin: 0;
-		font-size: 0.92rem;
-		line-height: 1.5;
-		color: var(--c-muted);
-	}
-	.en-chiffre b {
-		display: block;
-		font-family: var(--serif);
-		font-size: clamp(1.6rem, 3.6vw, 2rem);
-		font-weight: 600;
-		line-height: 1.1;
-		color: var(--c-ink);
-		font-variant-numeric: tabular-nums;
-	}
-	.en-chiffre small {
-		font-size: 0.55em;
-		font-weight: 500;
-		color: var(--c-muted);
-	}
-	.en-films {
-		display: flex;
-		flex-direction: column;
-		gap: 0.3rem;
-	}
-	.en-film {
-		font-size: 0.88rem;
-		color: var(--c-ink);
-		text-decoration: underline;
-		text-decoration-color: var(--c-accent-bright);
-		text-underline-offset: 3px;
-		white-space: nowrap;
-	}
-	.en-film:hover {
-		color: var(--c-accent);
-	}
-	.en-rejeu {
-		scroll-margin-top: 5rem;
-	}
-	.en-sous-scene {
-		font-size: 0.86rem;
-		color: var(--c-muted);
-		margin: 0.9rem 0 0;
-		text-align: center;
-	}
-	.en-avant-scene {
-		margin-bottom: 1.4rem;
-	}
-	.p-chiffres {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-	.en-tps a {
-		color: var(--c-ink);
-		text-decoration: underline;
-		text-decoration-color: var(--c-accent-bright);
-		text-underline-offset: 3px;
-	}
-	.en-tps a:hover {
-		color: var(--c-accent);
-	}
-	.en-tps-apres {
-		margin-top: 1.4rem;
-	}
-	.en-tps-limites {
-		border-left: 3px solid var(--c-accent-bright);
-		padding: 0.2rem 0 0.2rem 1rem;
-		font-size: 0.94rem;
-	}
-	.en-tps-limites p {
-		margin: 0 0 0.5rem;
-	}
-	.en-tps-limites ul {
-		margin: 0;
-		padding-left: 1.1rem;
-		display: grid;
-		gap: 0.55rem;
-	}
-	.en-carte-forte {
-		border-color: var(--c-accent) !important;
-	}
-	.en-lexique {
-		margin: 2.5rem 0 1rem;
-		border-top: 1px solid var(--c-rule);
-		padding-top: 1rem;
-		font-size: 0.92rem;
-		scroll-margin-top: 5rem;
-	}
-	.en-lexique summary {
-		cursor: pointer;
-		color: var(--c-muted);
-		line-height: 1.45;
-	}
-	.en-lexique dl {
-		display: grid;
-		grid-template-columns: 11rem minmax(0, 1fr);
-		gap: 0.5rem 1rem;
-		margin: 1rem 0 0;
-	}
-	.en-lexique dt {
-		font-family: var(--mono);
-		font-size: 0.8rem;
-		color: var(--c-accent);
-		padding-top: 0.1rem;
-	}
-	.en-lexique dd {
-		margin: 0;
-		line-height: 1.5;
-	}
-	@media (max-width: 720px) {
-		.p-chiffres {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.en-lignes > li {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		.en-films {
-			flex-direction: row;
-			flex-wrap: wrap;
-			gap: 0.3rem 1rem;
-		}
-		.en-lexique dl {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 0.15rem;
-		}
-		.en-lexique dd {
-			margin-bottom: 0.5rem;
-		}
-	}
-	@media (prefers-color-scheme: dark) {
-		.en-titre em {
-			color: #f07a3e;
-		}
-	}
-</style>

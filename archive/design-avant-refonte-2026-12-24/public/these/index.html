@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navitek, la thèse : apprendre à marcher à un humanoïde imprimé</title>
+<meta name="description" content="Une recherche ouverte : apprendre à N0.1, un humanoïde imprimé de 37 cm à dix-sept servos SG90, à marcher comme un humain, en simulation, sur une seule carte graphique. Les cahiers, les données, les films et les erreurs.">
+
+
+
+<link rel="canonical" href="https://navitekrobolabs.com/these/">
+<meta name="citation_title" content="Apprendre à marcher à un humanoïde imprimé : N0.1, 37,5 cm, dix-sept servos SG90">
+<meta name="citation_author" content="Navitek Robolabs">
+<meta name="citation_author" content="Claude">
+<meta name="citation_publication_date" content="2026/12/11">
+<meta name="citation_technical_report_institution" content="Navitek Robolabs">
+<meta name="citation_language" content="fr">
+<meta name="citation_fulltext_html_url" content="https://navitekrobolabs.com/these/">
+<meta name="citation_keywords" content="robot humanoïde; marche bipède; apprentissage par renforcement; PPO; MuJoCo; servo SG90; impression 3D">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Navitek Robolabs">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Apprendre à marcher à un humanoïde imprimé">
+<meta property="og:description" content="N0.1, 37,5 cm, dix-sept servos SG90 et des cartes graphiques de bureau : une recherche ouverte, ses données, ses films et ses erreurs, publiés au fur et à mesure.">
+<meta property="og:url" content="https://navitekrobolabs.com/these/">
+<meta property="og:image" content="https://navitekrobolabs.com/these/fig/these-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="N0.1, le robot simulé, au moment où le talon touche, avec ses angles ; le titre de la thèse.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Apprendre à marcher à un humanoïde imprimé : N0.1, 37,5 cm, dix-sept servos SG90", "name": "Apprendre à marcher à un humanoïde imprimé : N0.1, 37,5 cm, dix-sept servos SG90", "description": "Une recherche ouverte : apprendre à N0.1, un humanoïde imprimé de 37,5 cm à dix-sept servos SG90, à marcher comme un humain, en simulation, sur des cartes graphiques de bureau. Les cahiers, les données, les films et les erreurs.", "inLanguage": "fr", "url": "https://navitekrobolabs.com/these/", "datePublished": "2026-11-18", "dateModified": "2026-12-11", "author": [{"@type": "Organization", "name": "Navitek Robolabs", "url": "https://navitekrobolabs.com/"}], "creditText": "L'équipe Navitek (le fondateur et Claude) (2026). Apprendre à marcher à un humanoïde imprimé : N0.1, 37,5 cm, dix-sept servos SG90. Navitek Robolabs, thèse ouverte.", "publisher": {"@type": "Organization", "name": "Navitek Robolabs", "url": "https://navitekrobolabs.com/"}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "image": "https://navitekrobolabs.com/these/fig/these-partage.jpg", "keywords": ["robot humanoïde", "marche bipède", "apprentissage par renforcement", "PPO", "MuJoCo", "servo SG90", "impression 3D"], "isPartOf": {"@type": "WebSite", "name": "Navitek Robolabs", "url": "https://navitekrobolabs.com/"}, "citation": [{"@type": "CreativeWork", "name": "The gaits of bipedal and quadrupedal animals", "url": "https://doi.org/10.1177/027836498400300205"}, {"@type": "CreativeWork", "name": "On the analysis of movement smoothness", "url": "https://doi.org/10.1186/s12984-015-0090-9"}, {"@type": "CreativeWork", "name": "CMU Graphics Lab Motion Capture Database", "url": "http://mocap.cs.cmu.edu/"}, {"@type": "CreativeWork", "name": "Energetic consequences of walking like an inverted pendulum: step-to-step transitions", "url": "https://doi.org/10.1097/00003677-200504000-00006"}, {"@type": "CreativeWork", "name": "Animal Locomotion", "url": "https://archive.org/details/animallocomotion00muyb"}, {"@type": "CreativeWork", "name": "DeepMimic: Example-guided deep reinforcement learning of physics-based character skills", "url": "https://doi.org/10.1145/3197517.3201311"}, {"@type": "CreativeWork", "name": "Proximal Policy Optimization Algorithms", "url": "https://arxiv.org/abs/1707.06347"}, {"@type": "CreativeWork", "name": "MuJoCo: A physics engine for model-based control", "url": "https://doi.org/10.1109/IROS.2012.6386109"}, {"@type": "CreativeWork", "name": "MuJoCo Playground", "url": "https://arxiv.org/abs/2502.08844"}, {"@type": "CreativeWork", "name": "Open Duck Mini", "url": "https://github.com/apirrone/Open_Duck_Mini"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&family=Lora:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy-3:#16355e;--gold:#d4a843;--gold-small:#8a6b18;--ink-body:#2a2620;--dim:#5c5c5c;--line:#e4e2dd;--paper:#fff;
+--tint:#f6f4f0;--orange:#f26b1d;--orange-texte:#b5490c;--display:'Newsreader',Georgia,serif;--body:'Lora',Georgia,serif;
+--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink-body);font-family:var(--body);font-size:17px;line-height:1.66}
+.bar{background:var(--navy);border-bottom:3px solid var(--gold);padding:16px 20px}
+.bar .in{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.bar a.logo{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-decoration:none}
+.bar a.logo span{color:var(--gold)}
+.bar a.autre{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#a8bad0;text-decoration:none;border-bottom:1px solid rgba(212,168,67,.45);white-space:nowrap}
+main{padding:40px 20px 96px}
+.wrap{max-width:700px;margin:0 auto;width:100%}
+.titre{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:30px}
+.code{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-small);margin:0 0 14px}
+h1{font-family:var(--display);font-weight:600;color:var(--navy);font-size:clamp(31px,7vw,48px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--orange-texte)}
+.sous-titre{font-size:19px;color:#3c3830;margin:0 0 18px;text-wrap:pretty}
+.titre .lh{position:static;margin:0 0 22px;border:1px solid var(--lh-bord);border-radius:14px;--lh-fond:#f6f4f0;--lh-bord:#e4e2dd;--lh-btn:#0b1f3a;--lh-btn-txt:#fff;--lh-txt:#2a2620;--lh-txt2:#5c5c5c}
+.auteurs{font-family:var(--mono);font-size:13px;color:var(--dim);margin:0 0 22px;letter-spacing:.02em}
+h2{font-family:var(--display);font-weight:600;color:var(--navy);font-size:clamp(25px,5vw,32px);line-height:1.15;margin:52px 0 12px;text-wrap:balance;scroll-margin-top:16px}
+h2 .n{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--gold-small);display:block;margin-bottom:6px;text-transform:uppercase}
+h3{font-family:var(--display);font-weight:600;color:var(--navy-3);font-size:21px;margin:30px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--orange-texte)}
+figure{margin:22px 0;display:grid;gap:8px}
+figure img,figure video{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);background:#000}
+figcaption{font-size:14.5px;color:var(--dim)}
+figcaption b{color:var(--navy)}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:20px 0 8px}
+.chiffres div{border-top:3px solid var(--gold);padding-top:8px;min-width:0}
+.chiffres b{display:block;font-family:var(--display);font-size:27px;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.chiffres span{font-size:13.5px;color:var(--dim)}
+.resume{background:var(--tint);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 6px 6px 0;margin:8px 0 20px}
+.resume p:last-child{margin-bottom:0}
+.motscles{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin:6px 0 0}
+.toc{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.toc a{text-decoration:none;color:var(--navy);display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.toc a span{font-family:var(--mono);font-size:12.5px;color:var(--gold-small);min-width:2.6em;padding-top:3px}
+.note{font-size:14.5px;color:var(--dim)}
+.encadre{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:18px 0;background:#fffdf8}
+.encadre h3{margin-top:0}
+ol.lecons,ul.liste{padding-left:1.2em;margin:0 0 14px;display:grid;gap:6px}
+.tab{overflow-x:auto;margin:16px 0;-webkit-overflow-scrolling:touch;
+background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)),linear-gradient(to right,rgba(255,255,255,0),#fff 70%) 100% 0,
+radial-gradient(farthest-side at 0 50%,rgba(11,31,58,.22),rgba(11,31,58,0)),radial-gradient(farthest-side at 100% 50%,rgba(11,31,58,.22),rgba(11,31,58,0)) 100% 0;
+background-repeat:no-repeat;background-size:40px 100%,40px 100%,14px 100%,14px 100%;background-attachment:local,local,scroll,scroll}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tab-note{display:none;font-family:var(--mono);font-size:11.5px;color:var(--dim);margin:14px 0 -10px}
+@media (max-width:620px){.tab-note{display:block}table{font-size:13.5px}th,td{padding:6px 7px}}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+td{font-variant-numeric:tabular-nums}
+.ref{font-size:14.5px;padding-left:1.2em}
+.ref li{margin-bottom:6px}
+.roles{display:grid;gap:12px;margin:14px 0 18px}.roles div{border-left:3px solid var(--gold);padding:2px 0 2px 12px}.roles dt{font-weight:600;color:var(--navy)}.roles dd{margin:2px 0 0}
+.citer{font-family:var(--mono);font-size:12.5px;background:var(--tint);padding:12px 14px;border-radius:6px;overflow-x:auto;white-space:pre-wrap}
+.bouton{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border-radius:6px;padding:9px 14px;font-family:var(--mono);font-size:13px;margin:0 6px 6px 0}
+.bouton.b2{background:var(--tint);color:var(--navy);border:1px solid var(--line)}
+code.empreinte{font-family:var(--mono);font-size:11.5px;overflow-wrap:anywhere;word-break:break-all}
+footer{border-top:1px solid var(--line);padding:22px 20px 90px;font-size:14px;color:var(--dim)}
+footer .in{max-width:700px;margin:0 auto}
+nav.plan{font-size:13.5px;margin-bottom:8px}
+nav.plan a{color:var(--navy)}
+
+.nvr-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:14px clamp(18px,4vw,32px);
+  background:linear-gradient(to bottom,#fafaf7 65%,rgba(250,250,247,.85));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #e0ddd6}
+.nvr-brand{font-family:'Newsreader',Georgia,serif;font-size:19px;font-weight:600;color:#1a1a1a;text-decoration:none}
+.nvr-brand span{color:#8a6d3b;margin-left:2px}
+.nvr-menu{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(12px,2.5vw,26px)}
+.nvr-menu li{position:relative;margin:0}
+.nvr-nav a:not(.nvr-brand),.nvr-nav summary{font-family:'Inter',system-ui,sans-serif;font-size:14.5px;color:#6b6b6b;text-decoration:none;cursor:pointer}
+.nvr-nav summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.nvr-nav summary::-webkit-details-marker{display:none}
+.nvr-nav summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.nvr-groupe.actif summary,.nvr-nav a[aria-current]{color:#1a1a1a}
+.nvr-groupe.actif summary{border-bottom:1px solid #8a6d3b}
+.nvr-menu details ul{list-style:none;margin:0;padding:8px 0;position:absolute;top:calc(100% + 6px);left:-12px;min-width:220px;background:#fafaf7;border:1px solid #e0ddd6;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.08);z-index:60}
+.nvr-menu details li a{display:block;padding:8px 14px}
+.nvr-menu details a[aria-current]{border-left:2px solid #8a6d3b}
+.nvr-nav a.nvr-participer{color:#8a6d3b;font-weight:600}
+.nvr-langue{font-family:'Inter',system-ui,sans-serif;font-size:13px;letter-spacing:.06em}
+.nvr-pied{margin-top:40px;padding:3rem clamp(18px,4vw,32px) 2rem;border-top:1px solid #e0ddd6;background:#fafaf7;font-family:'Inter',system-ui,sans-serif;font-size:14px;color:#6b6b6b;text-align:center}
+.nvr-pied p{margin:4px auto;max-width:none}.nvr-pied .nvr-simule{font-size:13px;opacity:.85}
+.nvr-pied a{color:#8a6d3b;text-decoration:none;border-bottom:1px solid transparent}.nvr-pied a:hover{border-bottom-color:#8a6d3b}
+@media (max-width:700px){.nvr-nav{position:static}.nvr-menu details ul{position:static;box-shadow:none;margin-top:4px}}
+</style>
+</head>
+<body>
+<nav class="nvr-nav" aria-label="Navigation principale"><a class="nvr-brand" href="/" aria-label="Accueil Navitek Robolabs">Navitek<span>·</span></a><ul class="nvr-menu"><li class="nvr-groupe actif"><details><summary>Projet</summary><ul><li><a href="/these/" aria-current="page">La thèse</a></li><li><a href="/questions/">Questions</a></li><li><a href="/pourquoi/">Pourquoi</a></li><li><a href="/projet/">Le projet en une page</a></li><li><a href="/recherche/">Recherche</a></li><li><a href="/carte/">La carte graphique</a></li><li><a href="/code/">Code</a></li></ul></details></li><li class="nvr-groupe"><details><summary>Robots</summary><ul><li><a href="/robots/">Les robots</a></li><li><a href="/bras/">Bras</a></li><li><a href="/mains/">Mains</a></li><li><a href="/moteurs/">Moteurs</a></li><li><a href="/batteries/">Batteries</a></li><li><a href="/achat/">Marché</a></li><li><a href="/build/">Imprimer</a></li></ul></details></li><li class="nvr-groupe"><details><summary>Exercices</summary><ul><li><a href="/exercices/">Les exercices</a></li><li><a href="/benchmarks/">Benchmarks</a></li></ul></details></li><li><a href="/films/">Films</a></li><li><a href="/journal/">Journal</a></li><li><a href="/participer/" class="nvr-participer">Participer</a></li></ul><a class="nvr-langue" href="/en/" hreflang="en" lang="en" aria-label="Navitek Robolabs in English">EN</a></nav>
+<main><article class="wrap">
+<header class="titre">
+  <p class="code">Navitek Robolabs &middot; une thèse ouverte &middot; version du 11 décembre 2026</p>
+  <h1>Apprendre à marcher à un humanoïde <em>imprimé</em></h1>
+  <p class="sous-titre">N0.1, 37,5&nbsp;cm, dix-sept servos SG90 et une carte graphique de bureau (deux depuis le 28 novembre, la seconde
+  prêtée)&nbsp;: la recherche, ses données, ses films et ses erreurs, publiés au fur et à mesure.</p>
+  <p class="auteurs">L'équipe Navitek (le fondateur et Claude) &middot; Navitek Robolabs, Grand Montréal &middot; travail en cours, en simulation</p>
+  <!-- lecture-haute-ici -->
+<!-- lecture-haute -->
+<style>
+.lh{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--lh-fond);border-bottom:1px solid var(--lh-bord);font:600 16px/1.2 system-ui,sans-serif}
+.lh button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--lh-btn);color:var(--lh-btn-txt);font:inherit;cursor:pointer}
+.lh select{min-height:40px;border-radius:8px;border:1px solid var(--lh-bord);background:var(--lh-fond);color:var(--lh-txt);font:inherit;padding:0 8px}
+.lh span{color:var(--lh-txt2);font-weight:400;font-size:14px}
+:root{--lh-fond:#f4f1ea;--lh-bord:#d8d2c4;--lh-btn:#0b1f3a;--lh-btn-txt:#ffffff;--lh-txt:#1f2430;--lh-txt2:#5d6270}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lh-fond:#1a2029;--lh-bord:#2c3440;--lh-btn:#e0b44a;--lh-btn-txt:#11151c;--lh-txt:#e8e6e1;--lh-txt2:#a3a8b3}}
+:root[data-theme="dark"]{--lh-fond:#1a2029;--lh-bord:#2c3440;--lh-btn:#e0b44a;--lh-btn-txt:#11151c;--lh-txt:#e8e6e1;--lh-txt2:#a3a8b3}
+</style>
+<div class="lh" role="region" aria-label="Lecture à voix haute">
+<button id="lh-btn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="lh-ico" d="M4 2l12 7-12 7z" fill="currentColor"/></svg><span id="lh-lbl" style="color:inherit;font-weight:600;font-size:16px">Lecture à voix haute</span></button>
+<select id="lh-vit" aria-label="Vitesse"><option value="1">1 ×</option><option value="1.25">1,25 ×</option><option value="1.5">1,5 ×</option><option value="1.75">1,75 ×</option></select>
+<span id="lh-temps">environ 4 min</span>
+<audio id="lh-audio" src="index-lecture.mp3" preload="none"></audio>
+</div>
+<script>
+(function(){var a=document.getElementById('lh-audio'),b=document.getElementById('lh-btn'),l=document.getElementById('lh-lbl'),i=document.getElementById('lh-ico'),v=document.getElementById('lh-vit'),t=document.getElementById('lh-temps');
+function m(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+' min '+('0'+s%60).slice(-2)+' s';}
+b.addEventListener('click',function(){if(a.paused){a.playbackRate=parseFloat(v.value);a.play().catch(function(){l.textContent='Touchez encore pour lire';});}else{a.pause();}});
+a.addEventListener('play',function(){l.textContent='Pause';i.setAttribute('d','M4 2h4v14H4zM10 2h4v14h-4z');});
+a.addEventListener('pause',function(){l.textContent='Reprendre la lecture';i.setAttribute('d','M4 2l12 7-12 7z');});
+a.addEventListener('ended',function(){l.textContent='Lecture à voix haute';i.setAttribute('d','M4 2l12 7-12 7z');});
+a.addEventListener('timeupdate',function(){t.textContent=m(a.currentTime)+' sur '+m(a.duration);});
+v.addEventListener('change',function(){a.playbackRate=parseFloat(v.value);});})();
+</script>
+<!-- lecture-haute-fin -->
+
+  <figure>
+    <img src="fig/n01-pose-du-talon-studio.jpg" alt="Le robot N0.1 simulé, au moment où le talon de devant touche le sol : la jambe de devant presque droite, 33 degrés entre les jambes, le talon arrière levé." width="1080" height="1050">
+    <figcaption><b>Figure 1.</b> N0.1 dans la pose visée, au moment où le talon touche&nbsp;: le genou de devant à 3°, 33° entre les jambes,
+    la pointe relevée, le talon arrière levé (la référence refaite le 18 novembre, R-198). Simulé dans MuJoCo, aux couples réels des SG90.</figcaption>
+  </figure>
+  <div class="chiffres">
+    <div><b>278</b><span>cahiers de recherche, du 6 octobre au 11 décembre 2026</span></div>
+    <div><b>1 944</b><span>prédictions écrites avant l'essai</span></div>
+    <div><b>937</b><span>réfutées : on les publie aussi</span></div>
+    <div><b>117,7&nbsp;G</b><span>pas de simulation (1 996 apprentissages)</span></div>
+    <div><b>175</b><span>erreurs notées, chacune avec sa règle</span></div>
+  </div>
+  <p class="note">Les comptes du 11 décembre 2026 à 19&nbsp;h&nbsp;35 (le même instantané que <a href="https://navitekrobolabs.com/projet/">le projet en une page</a>).</p>
+  <div class='encadre' style='margin-top:18px'><h3>Télécharger, pour s'en servir</h3><p>La dernière version publiée du modèle de marche de N0.1 (version 2026.11.29, R263-T-MK2J3-150261) et ses données&nbsp;: les poids, le même réseau en ONNX, le robot pour MuJoCo, le code et tous les départs de son banc. Licences&nbsp;: <a href='https://creativecommons.org/licenses/by/4.0/deed.fr'>CC&nbsp;BY&nbsp;4.0</a> (modèles, données, textes)&nbsp;; <a href='https://opensource.org/license/mit'>MIT</a> (code).</p><p><a class='bouton' href='https://ymiaconseil.com/navitek/telechargements/2026.11.29/navitek-n0.1-marche-2026.11.29-modele.zip'>Le modèle (2,65&nbsp;Mo)</a> <a class='bouton b2' href='https://ymiaconseil.com/navitek/telechargements/2026.11.29/navitek-n0.1-marche-2026.11.29-donnees.zip'>Les données (7,29&nbsp;Mo)</a> <a href='https://ymiaconseil.com/navitek/telechargements/'>toutes les versions</a> (dont celles de ses variantes N0.8a et N0.8, nommées dans le manifeste)</p><p class='note'>Les empreintes SHA-256, pour vérifier un fichier reçu&nbsp;: le modèle, <code class='empreinte'>29a7cb3021b744330b58ac7ba22a51c837c1eb113b92d76b9e2ec0d68e626726</code>&nbsp;; les données, <code class='empreinte'>fbd4a77a4584ad9083e51f9332c7e75e2de491dd55a3b319766518feca4d3edc</code>.</p></div>
+</header>
+<nav aria-label='Table des matières'><p class='code' style='margin-top:4px'>Table des matières</p><ol class='toc'><li><a href='#resume'><span>·</span>Résumé</a></li><li><a href='#ch1'><span>1</span>Introduction</a></li><li><a href='#ch2'><span>2</span>Ce qui existe</a></li><li><a href='#ch3'><span>3</span>Le robot</a></li><li><a href='#ch4'><span>4</span>La méthode</a></li><li><a href='#ch5'><span>5</span>Les résultats</a></li><li><a href='#ch6'><span>6</span>Discussion</a></li><li><a href='#ch7'><span>7</span>Conclusion et suite</a></li><li><a href='#annexes'><span>·</span>Annexes</a></li><li><a href='#declaration'><span>·</span>Déclaration d'usage de l'IA</a></li><li><a href='#references'><span>·</span>Références</a></li></ol></nav><h2 id='resume' data-chapitre="Résumé"><span class='n' aria-hidden='true'>Résumé</span>Résumé</h2><div class="resume">
+<p>Peut-on apprendre à un humanoïde de 37,5&nbsp;cm, imprimé en plastique et mû par dix-sept servomoteurs de modélisme de 9&nbsp;g (des SG90,
+0,18&nbsp;N·m chacun), à marcher comme un humain&nbsp;: de grands pas, la jambe tendue quand le talon touche, le corps qui bascule par-dessus
+le pied&nbsp;? Nous l'apprenons en simulation (MuJoCo), sur une carte graphique de bureau (une deuxième, prêtée, depuis le 28 novembre),
+par apprentissage par renforcement (PPO), en imitant une marche de référence tirée d'une photo d'un pas humain (R-190), puis, pour la
+course, une course humaine de la base de capture de mouvement de Carnegie Mellon (R-246).</p>
+<p>La méthode est celle d'un cahier de laboratoire tenu en public&nbsp;: chaque essai écrit sa prédiction avant de tourner et son verdict
+après (1 944 prédictions dans 278 cahiers&nbsp;: 702 confirmées, 120 en partie, 937 réfutées)&nbsp;; toute mesure
+nouvelle passe d'abord sur un cas dont on connaît la réponse&nbsp;; aucun résultat n'est annoncé avant d'avoir été vu en film. Un score de
+la marche, de 0 à 1, pèse quatre niveaux débloqués dans l'ordre&nbsp;: les grands pas, la vitesse, la fluidité, la sûreté.</p>
+<p>Résultats, à ce jour et en simulation&nbsp;: une marche droite qui obéit à 2, 5 et 10&nbsp;cm/s, un saut amorti depuis 6&nbsp;cm, un
+escalier de cinq marches de 1&nbsp;cm, et une marche qui atteint la cible&nbsp;: 44° entre les jambes et la jambe de devant posée tendue
+(le genou à 4,7°) à 10&nbsp;cm/s, à la vitesse demandée, partie lancée dans le grand pas (score 0,95)&nbsp;; elle marche aussi à 15 et
+20&nbsp;cm/s. Nous
+montrons aussi pourquoi notre première référence ne posait pas le talon jambe tendue (la cheville de N0.1 est près de l'avant de son
+pied) et comment la corriger. Vers la course, en imitant une course humaine ramenée à sa taille, avec une récompense qui paie l'avance
+plutôt que la tenue&nbsp;: le record de N0.1 est de 65,35&nbsp;cm/s, 27 robots debout sur 30 à 90&nbsp;cm/s demandés (R-267,
+le 29 novembre 2026)&nbsp;; avec les 30 robots debout, 65,1&nbsp;cm/s (R-263). C'est au-delà de notre premier objectif, 60&nbsp;cm/s
+(109&nbsp;%)&nbsp;; le suivant, 75&nbsp;cm/s depuis le 29 novembre (deux fois sa taille par seconde), puis 90&nbsp;cm/s depuis le 1er
+décembre (environ 2,4 fois sa taille par seconde&nbsp;; 73&nbsp;%). Il ne vole pas encore (au record des 30 debout, aucun pied ne
+quitte le sol, R-263)&nbsp;; rapporté à sa taille par le nombre de Froude (0,20), c'est une marche vive, 4,8&nbsp;km/h pour un
+humain de mêmes proportions. Avant, quand on lui laissait monter la cadence, son pas raccourcissait d'autant&nbsp;; en imitant la course,
+il prend 4 pas par seconde et allonge même son pas (16,8&nbsp;cm au record des 30 debout, R-263). Ses variantes aux servos plus forts,
+N0.8a et N0.8 (les hanches à 4,4&nbsp;cm, un élastique au genou, des MG92B à 6&nbsp;V aux hanches et aux genoux), vont à 71,25 et
+75,29&nbsp;cm/s (R-276, R-304)&nbsp;: hors du sujet de cette thèse, qui reste N0.1 aux SG90. Rien n'est encore imprimé&nbsp;: c'est la
+suite.</p>
+<p class="motscles">Mots-clés&nbsp;: humanoïde imprimé, marche bipède, apprentissage par renforcement, imitation, MuJoCo, servomoteurs SG90,
+science ouverte.</p>
+</div><h2 id='ch1' data-chapitre="1. Introduction"><span class='n'>Chapitre 1</span>Introduction</h2><p><strong>La question.</strong> Un humanoïde qu'on imprime chez soi, avec les servos les moins chers du commerce, peut-il
+apprendre une vraie marche, et pas seulement un pas traîné&nbsp;? Les grands humanoïdes apprennent à marcher avec des moteurs puissants et
+des capteurs coûteux&nbsp;; nous partons de l'autre bout&nbsp;: le robot le plus simple qu'on puisse imprimer, et toute la difficulté reportée
+dans l'apprentissage.</p>
+<p><strong>Pourquoi ouvert.</strong> Tout est publié au moment où c'est fait&nbsp;: les fichiers à imprimer, le code, les cahiers, les
+films, les erreurs. Un robot que tout le monde peut imprimer, refaire et vérifier ne reste dans l'ombre de personne.</p>
+<p><strong>Ce que cette thèse apporte.</strong></p>
+<ol class="lecons">
+<li>Un humanoïde de 37,5&nbsp;cm dessiné par code (chaque pièce générée, vérifiée, tranchée), et son jumeau simulé aux masses et aux couples
+réels de ses servos.</li>
+<li>Une méthode pour apprendre la marche sur une carte graphique de bureau&nbsp;: l'imitation légère d'une référence tirée d'une photo, des
+récompenses données au moment précis du pas, un départ déjà lancé.</li>
+<li>Un protocole de chercheur tenu en public&nbsp;: la prédiction avant, le verdict après, le cas connu, le film avant l'annonce, et un
+score unique de la marche.</li>
+<li>Des résultats négatifs autant que positifs, et un registre des erreurs&nbsp;: ce qui ne marche pas est une donnée.</li>
+</ol>
+<p class="note">Statut&nbsp;: tout ce qui suit est simulé. Le premier gabarit imprimé et le premier vrai servo sont la prochaine étape.</p><h2 id='ch2' data-chapitre="2. Ce qui existe"><span class='n'>Chapitre 2</span>Ce qui existe</h2><p><strong>Les humanoïdes ouverts.</strong> Une part de la robotique humanoïde se publie ouverte&nbsp;: les bibliothèques
+d'apprentissage d'Unitree, MuJoCo Playground de Google DeepMind (sur MuJoCo Warp, comme notre tour), Open Duck Mini (un robot d'environ 42&nbsp;cm
+à servos du commerce, qui apprend à marcher en imitant une marche de référence), ToddlerBot (Stanford). Les plus avancés (Tesla, Boston
+Dynamics, Figure) restent fermés. Notre revue&nbsp;: <a href="https://ymiaconseil.com/navitek/recherche/#R-179">R-179</a>.</p>
+<p><strong>Apprendre un geste en l'imitant.</strong> DeepMimic a montré qu'un personnage simulé apprend un geste en suivant une référence,
+et qu'il apprend plus vite s'il commence au milieu du geste plutôt qu'au début (l'initialisation dans l'état de la référence). Nous
+reprenons les deux idées, et nous les poussons&nbsp;: un départ lancé, déjà à la vitesse de la marche (R-201).</p>
+<p><strong>La marche humaine.</strong> Les planches de Muybridge (1887) découpent un pas en images (une lecture de fond&nbsp;; nos
+références viennent d'ailleurs&nbsp;: la marche imitée, d'une photo d'un homme qui marche, mesurée puis redessinée à la taille de N0.1,
+R-190 et R-198&nbsp;; la course imitée et la marche d'adulte qui sert de comparaison, de la base de capture de mouvement de Carnegie Mellon,
+le sujet 35, R-246 et R-239)&nbsp;; la mécanique de la marche le décrit comme un pendule inversé, où le corps bascule par-dessus la jambe d'appui, et le nombre de Froude dit quand deux marches de tailles
+différentes se ressemblent. À 5&nbsp;cm/s, N0.1 marche environ 150 fois plus lentement qu'un humain au même nombre de Froude&nbsp;: un
+ralenti, où rien ne porte le corps sauf ses servos (R-194).</p><h2 id='ch3' data-chapitre="3. Le robot"><span class='n'>Chapitre 3</span>Le robot</h2><figure>
+  <img src="https://ymiaconseil.com/navitek/n0-vues.png" alt="Le robot Navitek N0 de face, de côté et de dos." loading="lazy">
+  <figcaption><b>Figure 2.</b> N0, la version 0 (33,1&nbsp;cm, 13 servos), dessinée par code, vérifiée sans collision et tranchée
+  pour une imprimante de bureau. <a href="https://ymiaconseil.com/navitek/">Les pièces, le montage et le programme</a>.</figcaption>
+</figure>
+<p><strong>De N0 à N0.1.</strong> N0.1, décidé le 15 novembre, croise ses hanches et ses épaules en deux servos, pose ses pieds sur
+une semelle arrondie à 15° et ne porte que des SG90&nbsp;: dix-sept servos de 9&nbsp;g, 0,18&nbsp;N·m chacun. Son jumeau simulé pèse chaque
+pièce, semelle comprise&nbsp;; un résultat sur un robot qui n'est pas celui qu'on imprime ne compte pas.</p>
+<p><strong>Ce que la géométrie impose.</strong> La cheville de N0.1 est à 11&nbsp;mm devant le centre de son pied. Posé sur le talon la
+pointe relevée, le pied de devant soulève sa cheville de 10&nbsp;mm&nbsp;; roulé sur sa pointe, le pied arrière ne soulève presque pas la
+sienne. C'est ce qui faisait plier le genou à la pose du talon, et c'est par le placement du pied qu'on l'a corrigé (chapitre 5).</p><h2 id='ch4' data-chapitre="4. La méthode"><span class='n'>Chapitre 4</span>La méthode</h2><h3>4.1 La simulation</h3>
+<p>MuJoCo Warp sur une carte RTX 3060 Ti&nbsp;: 4&nbsp;096 robots simulés en même temps, de 85 à 90 millions de pas par heure. Depuis le
+28 novembre, une deuxième carte, une RTX 5070 Ti prêtée par un proche, fait tourner d'autres essais (R-242 §&nbsp;10.1). Les servos y
+ont leur couple réel (0,1766&nbsp;N·m), un retard de commande tiré au hasard et un filtre de 80&nbsp;ms&nbsp;; le sol, son adhérence. La file
+de la tour tourne jour et nuit, surveillée toutes les cinq minutes, toujours remplie pour plusieurs jours.</p>
+<h3>4.2 L'apprentissage</h3>
+<p>Un réseau de neurones de deux couches de 256 reçoit l'état du robot (ses angles, ses vitesses, la commande) et rend la consigne de ses
+servos, cinquante fois par seconde&nbsp;; il apprend par PPO. Il imite une marche de référence tirée d'une photo d'un pas humain (R-190),
+refaite pour que N0.1 pose le talon jambe tendue (R-198), et il est payé au moment précis du pas&nbsp;: la pose de la photo à chaque pose du
+talon, la bascule par-dessus le pied (le pivot, R-197), la douceur des commandes, le tronc droit, la vitesse demandée.</p>
+<h3>4.3 Le protocole du chercheur</h3>
+<ol class="lecons">
+<li>La question et la prédiction écrites avant, dans un cahier numéroté (le numéro réservé par un script).</li>
+<li>Le cas connu&nbsp;: toute mesure ou récompense nouvelle passe d'abord sur un cas dont on connaît la réponse.</li>
+<li>L'essai court sur la tour&nbsp;: rien ne plante, et le monde simulé est bien celui qu'on croit.</li>
+<li>Le banc final&nbsp;: 30 départs à 2, 5 et 10&nbsp;cm/s, le même juge pour tous, le verdict contre la prédiction.</li>
+<li>Le film regardé avant toute annonce.</li>
+<li>Tout publié&nbsp;: le cahier, le film, la recette de la marche mise à jour.</li>
+</ol>
+<p class="note">Le détail&nbsp;: les outils, les réglages de PPO, les 80 réglages de l'entraîneur et le nombre de pas de chaque test sont
+dans <a href="https://ymiaconseil.com/navitek/entrainement/">la méthode d'entraînement</a>. Qui fait quoi entre le fondateur et Claude, et ce que nous
+vérifions&nbsp;: <a href="#declaration">la déclaration d'usage de l'IA</a>.</p>
+<h3>4.4 Le score de la marche</h3>
+<p>Un seul nombre de 0 à 1 par marche apprise, la somme de quatre niveaux pondérés, débloqués dans l'ordre&nbsp;: <strong>les grands
+pas</strong> (λ&nbsp;0,40&nbsp;: 33° entre les jambes et le genou sous 10° quand le talon touche), <strong>la vitesse</strong> (0,25&nbsp;:
+de 0,9 à 1,1 fois la vitesse demandée), <strong>la fluidité</strong> (0,20&nbsp;: les à-coups des articulations et la régularité du bassin,
+mesurée par le SPARC), <strong>la sûreté</strong> (0,15&nbsp;: 28 départs sur 30 debout). À côté du score, son coût&nbsp;: les millions de
+pas de simulation qu'il a fallu depuis zéro.</p><h2 id='ch5' data-chapitre="5. Les résultats"><span class='n'>Chapitre 5</span>Les résultats</h2><h3>5.1 Le score de chaque marche</h3><p class='tab-note' aria-hidden='true'>Le tableau défile de côté.</p><div class='tab' role='region' aria-label='Tableau 5.1, le score de chaque marche (défile de côté)' tabindex='0'><table><thead><tr><th>La marche</th><th>N1 grands pas</th><th>N2 vitesse</th><th>N3 fluidité</th><th>N4 sûreté</th><th>Score</th><th>Millions de pas</th></tr></thead><tbody><tr><td>L20c-elan</td><td>1,00</td><td>1,00</td><td>0,75</td><td>1,00</td><td><b>0,95</b></td><td>620</td></tr><tr><td>L21c-court-vite</td><td>1,00</td><td>1,00</td><td>0,71</td><td>0,93</td><td><b>0,93</b></td><td>740</td></tr><tr><td>L22a-vite-30</td><td>1,00</td><td>1,00</td><td>0,76</td><td>0,82</td><td><b>0,93</b></td><td>860</td></tr><tr><td>L27b-rebond-moins-imiter</td><td>0,99</td><td>1,00</td><td>0,73</td><td>0,82</td><td><b>0,92</b></td><td>1 020</td></tr><tr><td>L26a-temps-en-l-air</td><td>1,00</td><td>1,00</td><td>0,74</td><td>0,75</td><td><b>0,91</b></td><td>940</td></tr><tr><td>L27a-rebond</td><td>0,98</td><td>1,00</td><td>0,71</td><td>0,82</td><td><b>0,91</b></td><td>940</td></tr><tr><td>L22b-cadence-30</td><td>1,00</td><td>1,00</td><td>0,72</td><td>0,75</td><td><b>0,91</b></td><td>940</td></tr><tr><td>L21d-court-sans-appuis</td><td>1,00</td><td>0,94</td><td>0,60</td><td>0,96</td><td><b>0,90</b></td><td>740</td></tr><tr><td>L25a-pousser-appui-simple</td><td>1,00</td><td>0,92</td><td>0,68</td><td>0,86</td><td><b>0,90</b></td><td>820</td></tr><tr><td>L21a-court</td><td>1,00</td><td>0,74</td><td>0,71</td><td>1,00</td><td><b>0,88</b></td><td>700</td></tr><tr><td>L25b-pousser-moins-imiter</td><td>0,93</td><td>0,80</td><td>0,63</td><td>0,96</td><td><b>0,84</b></td><td>900</td></tr><tr><td>L18-suite-400</td><td>0,87</td><td>0,74</td><td>0,70</td><td>0,86</td><td><b>0,80</b></td><td>540</td></tr><tr><td>L24a-tomber-en-avant</td><td>1,00</td><td>0,68</td><td>0,68</td><td>0,25</td><td><b>0,74</b></td><td>860</td></tr><tr><td>L20a-pose</td><td>0,73</td><td>0,91</td><td>0,44</td><td>0,79</td><td><b>0,73</b></td><td>620</td></tr><tr><td>ref-c-zero</td><td>0,53</td><td>1,00</td><td>0,46</td><td>1,00</td><td><b>0,70</b></td><td>120</td></tr><tr><td>PZ-zero-400</td><td>0,44</td><td>0,98</td><td>0,58</td><td>1,00</td><td><b>0,69</b></td><td>400</td></tr><tr><td>L23a-vrais-pieds</td><td>1,00</td><td>0,77</td><td>0,00</td><td>0,57</td><td><b>0,68</b></td><td>820</td></tr><tr><td>PZ-tendu</td><td>0,44</td><td>0,78</td><td>0,70</td><td>1,00</td><td><b>0,66</b></td><td>100</td></tr><tr><td>tendu-zero-400</td><td>0,41</td><td>1,00</td><td>0,46</td><td>1,00</td><td><b>0,66</b></td><td>400</td></tr><tr><td>L19-pivot</td><td>0,75</td><td>0,41</td><td>0,46</td><td>1,00</td><td><b>0,65</b></td><td>220</td></tr><tr><td>photo-zero-genou</td><td>0,44</td><td>0,97</td><td>0,34</td><td>1,00</td><td><b>0,64</b></td><td>60</td></tr><tr><td>cible-zero</td><td>0,41</td><td>0,98</td><td>0,38</td><td>1,00</td><td><b>0,63</b></td><td>120</td></tr><tr><td>L20b-pose-ref</td><td>0,61</td><td>0,76</td><td>0,38</td><td>0,82</td><td><b>0,63</b></td><td>620</td></tr><tr><td>pivot-zero</td><td>0,38</td><td>0,96</td><td>0,34</td><td>1,00</td><td><b>0,61</b></td><td>120</td></tr><tr><td>L18b-tendue6</td><td>0,58</td><td>0,33</td><td>0,71</td><td>1,00</td><td><b>0,61</b></td><td>140</td></tr><tr><td>ref-b-zero</td><td>0,32</td><td>1,00</td><td>0,37</td><td>1,00</td><td><b>0,60</b></td><td>120</td></tr><tr><td>elan-zero</td><td>0,24</td><td>1,00</td><td>0,38</td><td>1,00</td><td><b>0,57</b></td><td>120</td></tr><tr><td>tendue-zero</td><td>0,28</td><td>0,88</td><td>0,31</td><td>1,00</td><td><b>0,54</b></td><td>120</td></tr><tr><td>cible-PZ</td><td>0,34</td><td>0,38</td><td>0,76</td><td>1,00</td><td><b>0,53</b></td><td>480</td></tr></tbody></table></div><p class='note'>Un niveau est franchi quand il vaut 1. Les grands pas sont franchis par L20c-elan et L21c-court-vite et L22a-vite-30 et L26a-temps-en-l-air et L22b-cadence-30 et L21d-court-sans-appuis et L25a-pousser-appui-simple et L21a-court et L24a-tomber-en-avant et L23a-vrais-pieds, la première fois le 18 novembre. Les millions de pas comptent toute la lignée d'apprentissages.</p><h3>5.2 La marche droite, apprise de zéro</h3>
+<figure><video src="https://ymiaconseil.com/navitek/recherche/film/n3-r150-N0.1-photo-zero-genou-final-5cms.mp4" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 3.</b> La première marche droite de N0.1 (R-190), apprise de zéro en imitant la photo&nbsp;: le tronc à +2°, la vitesse
+obéie à 2, 5 et 10&nbsp;cm/s, 30 départs sur 30 debout. Simulé.</figcaption></figure>
+<h3>5.3 Encaisser une chute, monter un escalier</h3>
+<figure><video src="https://ymiaconseil.com/navitek/recherche/film/n01-r193-drop-box.mp4" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 4.</b> Le saut d'une boîte de 6&nbsp;cm (R-193)&nbsp;: il encaisse, amortit en squat et se relève. Simulé.</figcaption></figure>
+<figure><img src="https://ymiaconseil.com/navitek/recherche/fig/n01-r186-gp-esc-escalier.png" alt="N0.1 simulé sur un escalier de marches de 1 centimètre." loading="lazy">
+<figcaption><b>Figure 5.</b> Le premier vrai escalier (R-186)&nbsp;: quatre marches de 1&nbsp;cm, puis cinq (en haut 23 départs sur 30).
+Rien encore à 2&nbsp;cm. Simulé.</figcaption></figure>
+<h3>5.4 Du glisseur au marcheur&nbsp;: le pivot</h3>
+<figure><video src="film/these-pivot-5cms.mp4" poster="film/these-pivot-5cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 6.</b> Payer la bascule par-dessus le pied d'appui (R-197) a fait marcher un robot qui glissait sur ses deux pieds
+92&nbsp;% du temps&nbsp;: sur un seul pied 58&nbsp;% du temps, deux pas par seconde, 0,94 fois la vitesse demandée. Mais il pose le genou
+plié&nbsp;: il imitait une référence fausse. Simulé&nbsp;; le robot du milieu des trente départs.</figcaption></figure>
+<h3>5.5 La référence refaite&nbsp;: la jambe tendue à la pose</h3>
+<figure><img src="fig/n01-quatre-moments-studio.jpg" alt="Les quatre moments du pas de la référence refaite : le talon touche, le pivot, le vol, la poussée." loading="lazy">
+<figcaption><b>Figure 7.</b> Les quatre moments du pas visé (R-198)&nbsp;: le talon touche (le genou à 3°, 33° entre les jambes), le pivot,
+le vol, la poussée. Notre première référence posait le talon le genou plié à 45°&nbsp;; poser le pied plus loin devant le bassin et
+relever moins la pointe l'a corrigée. Sans le genou qui se dépliait d'un coup après la pose, le plafond des SG90 passe de 13 à
+29&nbsp;cm/s.</figcaption></figure>
+<h3>5.6 Tourner&nbsp;: la vrille sur un pied et le T-test</h3>
+<figure><video src="https://ymiaconseil.com/navitek/recherche/film/n3-vrille-complete.mp4" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 8.</b> La vrille (R-128), sur N3, le grand robot simulé&nbsp;: la tête mène, les bras s'ouvrent, la jambe libre part
+en avion et le pied d'appui pivote, la tête se fixe sur la nouvelle direction, le corps se réaligne, les genoux fléchissent, un petit
+saut&nbsp;: 154° dans cet épisode. Simulé.</figcaption></figure>
+<figure><video src="https://ymiaconseil.com/navitek/recherche/film/n3-r163-N0.1-sg90-cap-final-ttest.mp4" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 9.</b> N0.1 réussit le T-test (R-163), vu d'en haut, accéléré deux fois&nbsp;: la ligne de droite, un vrai
+demi-tour, la ligne de gauche, un demi-tour, le retour au centre. 30 départs sur 30, en 27&nbsp;s à 10&nbsp;cm/s demandés, aux SG90.
+Simulé.</figcaption></figure>
+<h3>5.7 La cible atteinte&nbsp;: partir lancé</h3>
+<p>Payer la pose visée ouvrait le pas, mais pliait le genou (L20a&nbsp;: 38,8° et le genou à 18°&nbsp;; L20b, avec la référence refaite&nbsp;:
+le genou à 28°). L'idée du fondateur (R-201)&nbsp;: lancer une partie des départs déjà dans le grand pas, à la vitesse de la marche, «&nbsp;au
+lieu que le robot ait peur de tomber et ne fasse pas le pas assez loin&nbsp;». Sur L18-suite-400, 80 millions de pas de plus&nbsp;:
+<strong>L20c-elan</strong>, à 10&nbsp;cm/s, 44° entre les jambes et le genou à 4,7° quand le talon touche, 0,93 fois la vitesse, 29
+départs sur 30 debout, 77&nbsp;% du temps sur un seul pied&nbsp;; à 5&nbsp;cm/s, 41° et 4,9°. Au banc rapide&nbsp;: 0,90 fois la vitesse
+à 15&nbsp;cm/s, 0,83 fois à 20&nbsp;cm/s, et le temps sur les deux pieds qui raccourcit avec la vitesse (de 260 à 80&nbsp;ms), comme chez
+l'humain. De zéro, l'élan ne suffit pas (elan-zero reste à petits pas)&nbsp;: il sert une marche qui fait déjà des pas.</p>
+<figure><video src="film/these-l20c-elan-10cms.mp4" poster="film/these-l20c-elan-10cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 10.</b> L20c-elan à 10&nbsp;cm/s demandés&nbsp;: la jambe de devant posée tendue, la pointe relevée, 44° entre les
+jambes, le tronc droit. La première marche qui atteint la cible (33° et le genou sous 10°, ensemble). Simulé, aux SG90&nbsp;; le robot du milieu des trente départs.</figcaption></figure>
+<figure><video src="film/these-l18-suite-400-10cms.mp4" poster="film/these-l18-suite-400-10cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 11.</b> Sa marche de départ, L18-suite-400 (540 millions de pas)&nbsp;: à 10&nbsp;cm/s, 31,5° entre les jambes et le
+genou à 11° quand le talon touche, 0,67 fois la vitesse. Simulé&nbsp;; le robot du milieu des trente départs.</figcaption></figure><h3>5.8 La course&nbsp;: de 21,8 à 34,2&nbsp;cm/s, et ce qui la plafonne</h3>
+<p>Le but posé par le fondateur le 19 novembre&nbsp;: courir à deux fois sa taille par seconde (R-217). Le départ, L22a, tenait 21,8&nbsp;cm/s.
+Trois jours et une cinquantaine d'apprentissages plus tard, le meilleur coureur propre, <strong>L41t</strong>, tient 28,8&nbsp;cm/s pour
+28 demandés, 28 départs sur 30 debout, en ligne droite (0,32&nbsp;m de dérive en 10&nbsp;s)&nbsp;: 0,77 fois sa taille par seconde. Le plus
+droit, <strong>L42d</strong>, tient 27,8&nbsp;cm/s, 29 sur 30, avec 6&nbsp;cm de dérive.</p>
+<figure><video src="film/these-l42d-28cms.mp4" poster="film/these-l42d-28cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 12.</b> L42d à 28&nbsp;cm/s demandés&nbsp;: 27,8&nbsp;cm/s, 6&nbsp;cm de dérive en 10&nbsp;secondes, le coureur le plus droit
+de la course. Simulé, aux SG90&nbsp;; le robot du milieu des trente départs.</figcaption></figure>
+<p><strong>La fiche de l'athlète.</strong> Découpée comme un entraîneur découpe une course (R-217 §&nbsp;35)&nbsp;: à 28&nbsp;cm/s, 2,5 pas
+par seconde, des pas de 12&nbsp;cm, 451&nbsp;ms au sol, 335 en l'air, jamais les deux pieds en l'air. La marche d'un humain mise à
+l'échelle de sa jambe (le même nombre de Froude) demanderait, à 60&nbsp;cm/s, 3,8 pas par seconde et des pas de 16&nbsp;cm&nbsp;: une
+marche, pas encore une course.</p>
+<p><strong>L'horloge.</strong> Le robot suit la cadence de sa marche de référence au pour cent près, à toutes les vitesses, et choisit
+lui-même la longueur de son pas (R-217 §&nbsp;37). Une horloge plus rapide est suivie (jusqu'à 3,2 pas par seconde&nbsp;: les SG90 le
+peuvent), mais le pas raccourcit d'autant, jusqu'à piétiner (3,7&nbsp;cm par pas à 35&nbsp;cm/s, figure&nbsp;13). Ce qui plafonne la
+course n'est ni la cadence ni la foulée de la référence&nbsp;: c'est la longueur du pas que l'apprentissage trouve.</p>
+<figure><video src="film/these-l42d-piege-35cms.mp4" poster="film/these-l42d-piege-35cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 13.</b> Le piège de l'horloge&nbsp;: à 35&nbsp;cm/s demandés, il suit une cadence de 3,24 pas par seconde avec des
+pas de 3,7&nbsp;cm, piétine, tourne et quitte sa ligne&nbsp;; 4 robots sur 30 restent debout. Simulé&nbsp;; le robot du milieu des
+quatre, filmé de plus haut pour le garder dans l'image.</figcaption></figure>
+<p><strong>Corriger par le vecteur, pas par la direction.</strong> Le principe du fondateur (R-217 §&nbsp;34)&nbsp;: ne pas payer le robot
+d'être sur la ligne, mais de la vitesse de côté qui l'y ramène. Mal codé (une cloche étroite, plate loin de la bonne correction), il n'a
+rien corrigé&nbsp;; bien codé (une pente partout), il a tenu sa ligne et couru à 32,7&nbsp;cm/s, notre record d'alors (le 21 novembre). Refait sur deux autres
+graines, ce record ne s'est pas refait&nbsp;: une chance sur trois (§&nbsp;43.1). Le principe tient&nbsp;; sa preuve, pas encore.</p>
+<p><strong>Le penché.</strong> Pencher le tronc plus en avant ne l'a pas fait courir plus vite en régime (deux départs)&nbsp;; au plafond,
+à 30&nbsp;cm/s, le plus penché restait le plus souvent debout. Un penché qui grandit avec l'accélération demandée rend la marche lente
+qu'un penché fixe enlevait (§&nbsp;38.1).</p>
+<p><strong>Penché comme l'avion, et des chasses neuves.</strong> L'idée du fondateur (R-217 §&nbsp;60)&nbsp;: courir le tronc incliné vers
+l'avant, comme un avion qui décolle. Repris tel quel, notre meilleur coureur perdait sa course&nbsp;; penché, il la gardait. La
+nuit du 24 au 25 novembre a donné 33,25&nbsp;cm/s tenus pour 28 demandés, 26 robots debout sur 30 (L73-avion-150109, §&nbsp;61.1). La
+bonne usine s'est révélée être la chasse neuve&nbsp;: quatre minutes d'apprentissage par graine, la moitié des graines à 20 robots
+debout ou plus, aucune perdue sur 48. Elle a donné le record d'alors, <strong>34,19&nbsp;cm/s pour 27 demandés, 26 debout sur 30</strong>
+(L76-chasse-150150, §&nbsp;62.1), encore fragile (11 debout seulement à 28). Et une règle&nbsp;: ne pas continuer une course qui a trouvé
+son grand pas. Au deuxième tour, l'apprentissage la ramène vers un petit pas sûr (de 13,8 à 8,1&nbsp;cm).</p>
+<figure><video src="film/n01-record-34cms.mp4" poster="film/n01-record-34cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 14.</b> Le record d'alors (jusqu'au 28 novembre), 34,2&nbsp;cm/s (L76-chasse-150150, 27&nbsp;cm/s demandés), au studio&nbsp;: le robot du milieu des
+trente départs. Simulé, aux SG90.</figcaption></figure>
+<p><strong>À l'échelle humaine.</strong> Personne ne publie la vitesse d'un humanoïde rapportée à sa taille. La règle des animaux à
+pattes est le nombre de Froude, v²&nbsp;/&nbsp;(g&nbsp;×&nbsp;jambe)&nbsp;; la jambe de N0.1 mesure 21,8&nbsp;cm, celle d'un humain de
+mêmes proportions, 90&nbsp;cm (R-217 §&nbsp;64).</p>
+<p class='tab-note' aria-hidden='true'>Le tableau défile de côté.</p><div class='tab' role='region' aria-label='La vitesse de N0.1 à l&#39;échelle humaine (défile de côté)' tabindex='0'><table><thead><tr><th></th><th>N0.1</th><th>Froude</th><th>Humain à l'échelle</th></tr></thead><tbody>
+<tr><td>Le 25 novembre (L76-chasse-150150)</td><td>34,2&nbsp;cm/s</td><td>0,055</td><td>2,5&nbsp;km/h</td></tr>
+<tr><td>Le matin du 28 novembre (R245-Z3-150203)</td><td>39,1&nbsp;cm/s</td><td>0,072</td><td>2,9&nbsp;km/h</td></tr>
+<tr><td>L'après-midi du 28 novembre (R246-C2-150204)</td><td>52,2&nbsp;cm/s</td><td>0,127</td><td>3,8&nbsp;km/h</td></tr>
+<tr><td>Le soir du 28 novembre (R248-J3-512-256-128-150210)</td><td>56,3&nbsp;cm/s</td><td>0,148</td><td>4,1&nbsp;km/h</td></tr>
+<tr><td>Jugé plus haut, le 28 au soir (R248-J2-256x4-150207)</td><td>57,9&nbsp;cm/s</td><td>0,156</td><td>4,2&nbsp;km/h</td></tr>
+<tr><td>La lignée, la nuit du 29 novembre (R249-K2-J3-512-256-128-150210)</td><td>59,9&nbsp;cm/s</td><td>0,168</td><td>4,4&nbsp;km/h</td></tr>
+<tr><td>L'objectif (le fondateur, 19 novembre)</td><td>60&nbsp;cm/s</td><td>0,168</td><td>4,4&nbsp;km/h</td></tr>
+<tr><td>Les 30 robots debout, avant l'aube du 29 novembre (R250-D-K2J3)</td><td>60,8&nbsp;cm/s</td><td>0,173</td><td>4,4&nbsp;km/h</td></tr>
+<tr><td>Les bras débloqués, avant l'aube du 29 novembre (R250-D-K2J6)</td><td>61,9&nbsp;cm/s</td><td>0,179</td><td>4,5&nbsp;km/h</td></tr>
+<tr><td>La plus économe, au petit matin du 29 novembre (R254-D-K2J3, 100&nbsp;cm/s demandés)</td><td>63,2&nbsp;cm/s</td><td>0,187</td><td>4,6&nbsp;km/h</td></tr>
+<tr><td>Avant midi le 29 novembre (R260-A-R258-T-MK2J3, 90&nbsp;cm/s demandés&nbsp;; sa sœur, les 30 debout)</td><td>64,3&nbsp;cm/s</td><td>0,193</td><td>4,7&nbsp;km/h</td></tr>
+<tr><td>Les 30 robots debout, l'après-midi du 29 novembre (R263-T-MK2J3-150261, 80&nbsp;cm/s demandés)</td><td>65,1&nbsp;cm/s</td><td>0,198</td><td>4,8&nbsp;km/h</td></tr>
+<tr><td>Le record de N0.1, le 29 novembre 2026 à 22&nbsp;h&nbsp;36 (R267-T-150267, 90&nbsp;cm/s demandés, 27 debout, R-267)</td><td>65,35&nbsp;cm/s</td><td>0,20</td><td>4,8&nbsp;km/h</td></tr>
+<tr><td>Le deuxième objectif (le fondateur, 29 novembre&nbsp;: deux fois sa taille par seconde)</td><td>75&nbsp;cm/s</td><td>0,263</td><td>5,5&nbsp;km/h</td></tr>
+<tr><td>L'objectif depuis le 1er décembre (le fondateur&nbsp;: environ 2,4 fois sa taille par seconde)</td><td>90&nbsp;cm/s</td><td>0,379</td><td>6,6&nbsp;km/h</td></tr>
+<tr><td>Là où un humain se met à courir</td><td>103&nbsp;cm/s</td><td>0,5</td><td>7,6&nbsp;km/h</td></tr>
+</tbody></table></div>
+<p>La règle le dit sans détour&nbsp;: 60&nbsp;cm/s n'est pas une course, c'est une marche normale. Le pas y est presque (13,8&nbsp;cm,
+contre environ 16,5 pour la marche humaine mise à l'échelle)&nbsp;; c'est la cadence qui manque (2,4 pas par seconde, contre environ
+3,7).</p>
+<p><strong>Ce qui plafonne maintenant.</strong> Desserrer peu à peu la borne de l'horloge (R-217 §&nbsp;63 et 64) apprend au robot à
+rester debout sous une commande plus haute, et sa cadence monte (2,87 pas par seconde contre 2,5 au record), mais son pas raccourcit
+d'autant (10,1&nbsp;cm contre 13)&nbsp;: il tient 28&nbsp;cm/s, pas plus. Ce n'était pas l'horloge&nbsp;; c'est probablement la
+puissance des SG90. Et le pied se pose trop loin (R-234)&nbsp;: 22&nbsp;% au-delà du point de capture chez les records, 54&nbsp;% sous
+l'horloge en rampe, si bien que chaque pas freine&nbsp;; une gravité plus basse, essayée de 1 à 10&nbsp;m/s², n'allonge pas le pas.</p>
+<p><strong>Le goulot, mesuré (le 26 novembre).</strong> Avec 25&nbsp;% de couple en plus (le SG90 à 6&nbsp;V), 18 à 24 robots sur 30 tiennent à 32&nbsp;cm/s demandés, contre 0 ou 1 à 4,8&nbsp;V (R-217 §&nbsp;65.1)&nbsp;: le moteur bloque entre 28 et 32&nbsp;cm/s. Lequel, et pourquoi&nbsp;: le genou, quand la jambe est en l'air. Nos coureurs le plient de 58° à chaque pas et le font tourner à 380-410°/s, là où le SG90, sur sa droite couple-vitesse, n'a plus que 19 à 25&nbsp;% de son couple (R-239 §&nbsp;6.1)&nbsp;; la hanche et la cheville ont de la marge. Une vraie marche d'adulte (la base de capture de mouvement de Carnegie Mellon), mise à l'échelle de N0.1 au Froude de 60&nbsp;cm/s, demanderait au genou 680-700°/s, plus que la vitesse à vide du servo (R-239 §&nbsp;4)&nbsp;: N0.1 ne marchera pas comme un humain à 60&nbsp;cm/s avec des SG90. Deux pistes en cours&nbsp;: un pas qui plie moins le genou (le pied lève 3 à 4&nbsp;cm de plus qu'il ne faut, R-239 §&nbsp;6.2) et deux SG90 en série au genou (l'idée du fondateur&nbsp;: la vitesse double, mais l'articulation devient deux fois plus molle, et la marche héritée tombe, R-239 §&nbsp;5.1). Et un premier gain, à confirmer&nbsp;: les coudes tenus pliés à 45° (une autre idée du fondateur) donnent +2,8&nbsp;cm/s à 28&nbsp;cm/s demandés en médiane de onze paires de graines, et plus de robots debout (R-217 §&nbsp;68.1)&nbsp;; sur douze graines neuves, puis sur les 24 ensemble, le gain se confirme plus petit (§&nbsp;5.9).</p><h3>5.9 Le 27 novembre&nbsp;: une jambe neuve, le hasard, la référence, le réseau</h3>
+<p><strong>N0.2, la jambe allongée (R-240).</strong> Le tibia allongé de 3,6&nbsp;cm, la cheville plus basse, amenés peu à peu depuis les
+politiques de N0.1&nbsp;: avec le hasard d'exploration de nos chasses (0,042), 9 graines sur 12 tombent&nbsp;; avec plus de hasard (0,12),
+toutes tiennent, jusqu'à 36&nbsp;cm/s demandés, mais à 26-32&nbsp;cm/s. N0.2 garde la marche de N0.1 (le genou plié de 59° en
+l'air)&nbsp;: la jambe a changé, pas la façon de s'en servir.</p>
+<p><strong>Le hasard d'exploration (R-217 §&nbsp;70 et 71).</strong> À 0,12 au lieu de 0,042, presque deux fois plus de robots tiennent
+(360 debout à 28&nbsp;cm/s contre 205), mais la marche se fait prudente (3&nbsp;cm/s de moins)&nbsp;; un hasard qui redescend au fil de
+l'apprentissage rend presque toute la vitesse et garde la tenue à 28&nbsp;cm/s.</p>
+<p><strong>Les coudes pliés (R-217 §&nbsp;69.1).</strong> Sur douze graines neuves, +1,7&nbsp;cm/s (le premier essai en donnait +2,8,
+§&nbsp;68.1)&nbsp;; sur les 24 graines ensemble, +2,0&nbsp;cm/s et +1,2&nbsp;cm de pas en médiane des paires, la tenue égale&nbsp;: un gain
+probable, pas établi au seuil de 5&nbsp;% (Wilcoxon, p&nbsp;=&nbsp;0,13&nbsp;; le pas, au test du signe, p&nbsp;=&nbsp;0,035). Adoptés dans
+la recette.</p>
+<p><strong>La marche de référence (R-243).</strong> Notre référence ne dépassait jamais 31&nbsp;cm/s (sa foulée s'arrêtait à 22&nbsp;cm).
+Prolongée jusqu'à la marche humaine au nombre de Froude de 60&nbsp;cm/s, avec des commandes jusqu'à 60&nbsp;cm/s, elle a rendu les robots
+plus lents (2&nbsp;cm/s de moins à 28)&nbsp;: des commandes hors de portée apprennent la prudence. La suite&nbsp;: une commande qui ne
+monte que lorsque le robot la suit.</p>
+<p><strong>Ce que la récompense ne change plus (R-240 §&nbsp;8).</strong> Payer trois fois moins l'imitation ne change pas la
+marche&nbsp;: elle vient du robot de départ, et un apprentissage de 15 millions de pas l'affine sans la réinventer.</p>
+<p><strong>Le réseau (R-242).</strong> Notre réseau de 2 couches de 256 neurones n'avait jamais été étudié. Partis de zéro, les réseaux
+apprennent à tenir debout, pas à marcher, en 60 millions de pas&nbsp;; un réseau plus gros, agrandi sans rien changer à ce qu'il calcule,
+s'effondre à la première mise à jour&nbsp;: nos réglages d'apprentissage ne se transportent pas d'une taille à l'autre. Et le banc n'est
+pas parfaitement répétable (la même politique&nbsp;: 19, 23 ou 21 robots debout sur 30). Le rapport complet&nbsp;:
+<a href="https://navitekrobolabs.com/recherche/reseau">Pourquoi ce réseau&nbsp;?</a></p>
+<h3>5.10 La nuit du 28 novembre&nbsp;: ce que paie la récompense, la commande qui suit, le départ doux</h3>
+<p><strong>La commande qui suit le robot (R-243 §&nbsp;6.1).</strong> La commande la plus haute ne monte que lorsque les robots la
+suivent&nbsp;: plus de prudence, 2&nbsp;cm/s de plus à 28&nbsp;cm/s demandés et un pas plus long d'un centimètre. Mais elle n'est montée
+que de 30 à 33&nbsp;cm/s, et les robots, jamais commandés plus haut, tombent à 32 et 36&nbsp;cm/s. Elle mesure surtout la vitesse que la
+lignée sait vraiment tenir&nbsp;: environ 28&nbsp;cm/s pour N0.2.</p>
+<p><strong>Ce que paie la récompense (R-243 §&nbsp;8).</strong> Le compte, terme par terme&nbsp;: la posture (le tronc penché, le centre
+de masse bas, l'imitation, les bras) peut payer jusqu'à 19 par pas, la vitesse 3 au plus, et mesurée, 8 à 10&nbsp;% de la
+récompense&nbsp;; une chute coûte environ 1&nbsp;600, tout ce qui restait à gagner. À 36&nbsp;cm/s demandés, aller 4&nbsp;cm/s plus vite
+ne rapporte que 0,33 par pas&nbsp;: ça ne vaut le risque que si la chute ne devient pas plus probable d'un pour cent par seconde. La
+prudence de nos robots est le calcul juste de cette récompense. Payée trois fois plus, la vitesse ne change presque rien (R-243
+§&nbsp;8.1&nbsp;: +0,5&nbsp;cm/s à 28, rien à 32)&nbsp;: une marche apprise reste la même. L'essai suivant, l'idée du fondateur (R-245)&nbsp;: ne
+plus payer la tenue mais l'avance, et une première chute qui ne coûte rien, seule la chute qui se répète coûte.</p>
+<p><strong>Payer l'avance, pas la tenue (R-245, l'idée du fondateur).</strong> Tout ce qui n'est pas la vitesse est payé au prorata de
+l'avance (immobile, un robot ne touche plus rien), et une première chute ne coûte rien&nbsp;: seule la chute qui se répète coûte
+l'avenir. Partie de zéro, <strong>la marche naît dans les six graines sur six, en 20 millions de pas</strong> (cinq minutes et demie de
+carte chacune)&nbsp;: à 28&nbsp;cm/s demandés, les 30 robots marchent à 27,6&nbsp;cm/s en médiane, là où le témoin reste immobile. Ils
+tombent pourtant bien plus en apprenant (la moitié des épisodes)&nbsp;: la tenue n'était pas la bonne mesure&nbsp;; on suit désormais la
+vitesse sur la commande. Avec une commande qui monte à mesure qu'ils la suivent (60 millions de pas), <strong>le record du matin&nbsp;:
+39,1&nbsp;cm/s, les 30 robots debout</strong> (R245-Z3-150203, 36&nbsp;cm/s demandés). Sur douze graines, la recette se répète (toutes
+tiennent 36&nbsp;cm/s demandés, trois au-delà de 39&nbsp;cm/s)&nbsp;; à un banc plus haut, la meilleure tient 48,9&nbsp;cm/s, les 30 debout,
+à 56&nbsp;cm/s demandés (R-245 §&nbsp;5.1). La commande la plus haute atteinte en apprenant annonce la vitesse au banc (une corrélation
+de rang de 0,91 sur les douze graines).</p>
+<p><strong>Une course à imiter (R-246, la demande du fondateur).</strong> Une course humaine (deux courses de la base de Carnegie Mellon,
+le sujet 35, essais 35_17 et 35_18, à 3,2&nbsp;m/s), ramenée à la taille et aux servos de N0.1&nbsp;: quatre pas par seconde à toutes les vitesses, et deux temps de vol par
+foulée. Imitée depuis zéro, avec la même paie de l'avance, elle fait aller N0.1 bien plus vite que la marche à imiter (+6,9&nbsp;cm/s à
+42&nbsp;cm/s demandés, en médiane de six paires de graines), et elle donne <strong>le record de N0.1&nbsp;: 52,2&nbsp;cm/s, 27 robots
+debout sur 30</strong> (R246-C2-150204, 50&nbsp;cm/s demandés, 40 millions de pas, dix-huit minutes de carte), au tempo exact de la
+référence&nbsp;: quatre pas par seconde, des pas de 13,5&nbsp;cm. Elle ne transmet pas son vol&nbsp;: dans les 18 courses, aucun robot ne
+quitte le sol. C'est une marche très rapide, pas encore une course&nbsp;; le vol n'y était pas payé en soi, c'est la prochaine question.
+Une graine sur six fait le record (la deuxième va à 49,1&nbsp;cm/s)&nbsp;: d'autres graines diront si c'est la recette.</p>
+<figure><video src="film/n01-record-52cms.mp4" poster="film/n01-record-52cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 15.</b> Le record de l'après-midi, 52,2&nbsp;cm/s (R246-C2-150204, 50&nbsp;cm/s demandés), au studio&nbsp;: le robot du milieu des
+27 restés debout, 5,2&nbsp;m en 10&nbsp;s. Né de zéro, il imite la course de référence&nbsp;; ses deux pieds ne quittent jamais le sol
+ensemble. Simulé, aux SG90.</figcaption></figure>
+<p><strong>Le même soir (R-248).</strong> La même recette, refaite sur six graines neuves et avec deux autres réseaux&nbsp;: avec le
+réseau 512-256-128, <strong>56,3&nbsp;cm/s, les 30 robots debout</strong> (R248-J3-512-256-128-150210, 60&nbsp;cm/s demandés, 40 millions
+de pas, onze minutes de carte)&nbsp;; avec 4&nbsp;×&nbsp;256, 54,0&nbsp;cm/s, les 30 debout. Toujours sans vol, au même tempo de quatre
+pas par seconde, le pas allongé à 14,5&nbsp;cm. Le verdict (R-248 §&nbsp;3)&nbsp;: <strong>la recette se répète</strong> (six
+graines neuves, 46,1&nbsp;cm/s en médiane de leur vitesse tenue la plus haute, toutes à 29 ou 30 robots debout à 60&nbsp;cm/s
+demandés)&nbsp;; <strong>le réseau ne change presque rien en médiane</strong> (+1,3 et +1,6&nbsp;cm/s, dans le bruit&nbsp;: le record
+est la meilleure de dix-huit graines, pas la preuve qu'une forme gagne)&nbsp;; et <strong>apprendre plus longtemps est le levier le
+plus net</strong>&nbsp;: reprises pour 40 millions de pas de plus, les six courses de l'après-midi gagnent 5,3&nbsp;cm/s en
+médiane.</p>
+<figure><video src="film/n01-record-56cms.mp4" poster="film/n01-record-56cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 16.</b> Le record du soir, 56,3&nbsp;cm/s (R248-J3-512-256-128-150210, 60&nbsp;cm/s demandés), au studio&nbsp;: le robot du
+milieu des 30, 5,6&nbsp;m en 10&nbsp;s. Simulé, aux SG90.</figcaption></figure>
+<p><strong>Jugée plus haut.</strong> Notre banc s'arrêtait à 60&nbsp;cm/s demandés. Rejugée à 50, 60, 70 et 80 (R-249, pour comparer ses
+reprises), la course de 54,0&nbsp;cm/s en 4&nbsp;×&nbsp;256 tient 56,6&nbsp;cm/s à 70 demandés, les 30 robots debout, et <strong>57,9&nbsp;cm/s à
+80, 23 robots debout sur 30&nbsp;: le record de N0.1</strong>, 96&nbsp;% de l'objectif. Comme pour la marche (R-245), il savait aller plus
+vite que ce que notre banc lui demandait.</p>
+<figure><video src="film/n01-record-58cms.mp4" poster="film/n01-record-58cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 17.</b> Le record jugé plus haut, 57,9&nbsp;cm/s (R248-J2-256x4-150207, 80&nbsp;cm/s demandés), au studio&nbsp;: le robot du milieu
+des 23 restés debout, 5,7&nbsp;m en 10&nbsp;s. Simulé, aux SG90.</figcaption></figure>
+<p><strong>La lignée (R-249, la nuit du 28 au 29).</strong> Reprise pour 40 millions de pas de plus, avec la course de référence
+prolongée jusqu'à 90&nbsp;cm/s, la politique du record de 56,3 tient <strong>59,9&nbsp;cm/s à 70 demandés, 24 robots debout sur 30</strong>
+(57,1 à 60, les 30 debout)&nbsp;: à un dixième de l'objectif. Demander jusqu'à 90 n'a presque rien changé (la commande qui suit le robot
+n'a pas monté au-delà de 61)&nbsp;; ce qui paie, c'est d'apprendre encore en partant des meilleures (les reprises&nbsp;: +3,1&nbsp;cm/s en
+médiane&nbsp;; depuis zéro, deux fois plus de pas n'y arrivent pas). Toujours sans vol.</p>
+<figure><video src="film/n01-record-60cms.mp4" poster="film/n01-record-60cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 18.</b> La lignée, 59,9&nbsp;cm/s (R249-K2-J3-512-256-128-150210, 70&nbsp;cm/s demandés), au studio&nbsp;: le robot du
+milieu des 24 restés debout, 6,0&nbsp;m en 10&nbsp;s. Simulé, aux SG90.</figcaption></figure>
+<p><strong>L'objectif dépassé (R-250, avant l'aube du 29).</strong> Au seuil de 85&nbsp;%, la commande qui suit le robot ne montait
+pas&nbsp;; abaissé à 75&nbsp;%, elle monte enfin (0,73 à 0,79&nbsp;m/s à la fin des courses, contre 0,63 à 0,68), et la lignée passe
+60. Celle du record de 56,3, reprise une deuxième fois, tient <strong>60,8&nbsp;cm/s à 70 demandés, les 30 robots debout</strong>. Celle
+des bras débloqués (les épaules et les coudes libres, R-248), reprise deux fois, tient <strong>61,9&nbsp;cm/s à 80 demandés, 25 robots
+debout sur 30&nbsp;: le record de N0.1</strong>, 103&nbsp;% de l'objectif fixé le 19 novembre. Toujours 4 pas par seconde, des pas de
+15,9&nbsp;cm et aucun vol&nbsp;: une marche très rapide. Ses bras balancent large (84°), et il dépense plus&nbsp;: 26&nbsp;W, un coût de
+transport de 8,0 contre 5,0 au record de 59,9.</p>
+<figure><video src="film/n01-record-62cms.mp4" poster="film/n01-record-62cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 19.</b> Les bras débloqués, 61,9&nbsp;cm/s (R250-D-K2J6, 80&nbsp;cm/s demandés), au studio&nbsp;: le robot du milieu des 25
+restés debout, 6,2&nbsp;m en 10&nbsp;s. Simulé, aux SG90.</figcaption></figure>
+<p><strong>Demander toujours plus (R-253 et R-254, au petit matin du 29).</strong> Reprise une deuxième fois au même seuil (75&nbsp;%), la
+lignée ne gagne plus de vitesse (−1,0&nbsp;cm/s en médiane de six), mais elle tient mieux debout en haut&nbsp;: deux lignées sur six gardent
+29 robots debout à 90&nbsp;cm/s demandés. Au seuil de 65&nbsp;%, la commande monte jusqu'au plafond de 90&nbsp;cm/s, et la vitesse avec elle.
+La lignée du record de 56,3, reprise une troisième fois, tient <strong>61,9&nbsp;cm/s à 90 demandés avec les 30 robots debout</strong>&nbsp;;
+jugée plus haut, <strong>63,2&nbsp;cm/s à 100 demandés, 29 debout sur 30&nbsp;: le record de N0.1</strong>, 105&nbsp;% de l'objectif. Les
+bras bornés, toujours 4 pas par seconde et des pas de 16,4&nbsp;cm, sans vol&nbsp;; et la plus économe des courses rapides&nbsp;: 15&nbsp;W,
+un coût de transport de 4,4, contre 26&nbsp;W et 8,0 pour la lignée des bras débloqués. Le levier n'est pas le temps d'apprentissage
+seul&nbsp;: c'est ce qu'on lui demande.</p>
+<figure><video src="film/n01-record-63cms.mp4" poster="film/n01-record-63cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 20.</b> La plus économe, 63,2&nbsp;cm/s (R254-D-K2J3, 100&nbsp;cm/s demandés), au studio&nbsp;: le robot du milieu des 29
+restés debout, 6,3&nbsp;m en 10&nbsp;s. Simulé, aux SG90.</figcaption></figure>
+<p><strong>La lignée qui gagne encore (R-253 à R-260, le matin du 29).</strong> Reprises au-delà, trois lignées sur quatre reculent (R-253,
+R-256, R-258). Ce qui n'était pas le mur, mesuré&nbsp;: le plafond de la commande (relevé à 100&nbsp;cm/s, la commande s'arrête d'elle-même
+vers 91), la cadence (forcée à 4,9 pas par seconde, le pas raccourcit d'autant) et la course de référence au-dessus de 60 (arrêtée à 60,
+rien ne change&nbsp;: la question du fondateur). Une seule lignée gagne à chaque reprise, celle du record de 56,3 reprise par la commande au
+seuil 0,85 puis 0,65&nbsp;: reprise une cinquième fois et jugée plus haut (jusqu'à 110&nbsp;cm/s), elle tient <strong>64,3&nbsp;cm/s à 90
+demandés avec les 30 robots debout</strong>, et sa sœur 64,30 avec 24 debout&nbsp;: le record de N0.1, 107&nbsp;% du premier objectif et 86&nbsp;%
+du deuxième (75&nbsp;cm/s, deux fois sa taille par seconde, posé ce matin-là&nbsp;; 71&nbsp;% des 90&nbsp;cm/s visés depuis le 1er décembre). 16&nbsp;W, un coût de transport de 4,7&nbsp;; toujours 4 pas par seconde, sans vol.</p>
+<figure><video src="film/n01-record-64cms.mp4" poster="film/n01-record-64cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 21.</b> 64,3&nbsp;cm/s avec les 30 robots debout (R260-A-R258-P-MK2J3, 90&nbsp;cm/s demandés), au studio&nbsp;:
+le robot du milieu des 30, 6,4&nbsp;m en 10&nbsp;s. Simulé, aux SG90.</figcaption></figure>
+<p><strong>Le mur, mesuré (R-262 et R-263, l'après-midi du 29).</strong> Des servos 25&nbsp;% plus forts et plus rapides (le SG90 nourri en
+6&nbsp;V, un diagnostic qui ne compte jamais comme record) n'achètent qu'un centimètre par seconde en médiane, pour des bobinages qui
+chauffent davantage&nbsp;; la paie du vol ne fait pas voler. La lignée, reprise une sixième fois, ne gagne plus en moyenne (−2,2&nbsp;cm/s)&nbsp;;
+mais une graine neuve tient <strong>65,1&nbsp;cm/s avec les 30 robots debout</strong>&nbsp;: le record de N0.1, 108&nbsp;% du premier objectif et
+87&nbsp;% du suivant. La prochaine marche ne viendra pas de reprises de plus, mais d'un changement de forme ou de mouvement&nbsp;: des
+élastiques (N0.7), le vol, une autre cadence. Le soir même, le témoin d'une autre étude (R-267, R267-T-150267, sans élastique, aux SG90) a porté le record de N0.1 à 65,35&nbsp;cm/s, 27 robots debout sur 30 à 90&nbsp;cm/s demandés.</p>
+<figure><video src="film/n01-record-65cms.mp4" poster="film/n01-record-65cms.jpg" controls playsinline preload="metadata"></video>
+<figcaption><b>Figure 22.</b> 65,1&nbsp;cm/s avec les 30 robots debout (R263-T-MK2J3-150261, 80&nbsp;cm/s demandés), au studio&nbsp;:
+le robot du milieu des 30, 6,5&nbsp;m en 10&nbsp;s. Simulé, aux SG90.</figcaption></figure>
+<p><strong>Le réseau, suite (R-242 §&nbsp;7.1 à §&nbsp;9.1).</strong> Avec un premier pas d'apprentissage dix fois plus petit, les réseaux
+plus larges (1&nbsp;024 neurones) et à 3 ou 4 couches ne s'effondrent plus&nbsp;; à 6 et 10 couches, tout s'effondre encore. Les plus
+gros semblaient aller un peu plus vite que le nôtre (+2,2 et +1,9&nbsp;cm/s, sur six paires)&nbsp;; <strong>sur douze graines neuves
+(B3), ce gain s'efface</strong>&nbsp;: +0,4 et −1,0&nbsp;cm/s, et sur les 18 graines, le test de Wilcoxon ne voit rien (p = 0,14 et
+0,30). Pour reprendre une lignée, 2&nbsp;×&nbsp;256 suffit. Partis de zéro sur 200 millions de pas avec l'ancienne récompense, aucun réseau
+n'apprenait à marcher&nbsp;; 4 couches de 256 apprenaient l'équilibre deux fois plus vite que le nôtre. Le premier frein de la vitesse
+n'était pas le réseau, c'était la récompense. <strong>Avec la nouvelle (N1, §&nbsp;10.2)</strong>, partis de zéro, 4 couches de 256
+apprennent à marcher en un tiers de temps de calcul de moins que le nôtre (le suivi de la commande à 8 dixièmes en 7,9 millions de pas
+contre 11,9), sans rien perdre au banc&nbsp;: c'est le meilleur réseau pour l'entraînement. La forme du domaine (512-256-128) va le plus
+vite au banc (+2,6&nbsp;cm/s) ; 1&nbsp;024&nbsp;×&nbsp;2 est le pire (−6,3). Et un pas coûte le même temps pour les trois petites
+formes&nbsp;: ce qui coûte, c'est la chaîne des petits calculs de la récompense, pas le réseau. Les 24 essais ont tourné sur une deuxième
+carte, prêtée (<a href="https://navitekrobolabs.com/recherche/plusieurs-cartes/">la méthode des deux cartes</a>).</p>
+<h2 id='ch6' data-chapitre="6. Discussion"><span class='n'>Chapitre 6</span>Discussion</h2><h3>6.1 Ce que nous avons appris</h3>
+<ol class="lecons">
+<li><strong>Une mesure se prend au moment que la question nomme.</strong> Notre «&nbsp;genou tendu à 3°&nbsp;» était la médiane sur tout
+l'appui&nbsp;; à l'instant où le talon touche, il était plié à 17°.</li>
+<li><strong>La référence doit être juste avant d'entraîner.</strong> Un départ de zéro garde la forme de sa référence, défauts compris.</li>
+<li><strong>Calculer avant de chercher au hasard.</strong> La hauteur de chaque jambe, calculée, a trouvé en une minute pourquoi le genou
+pliait&nbsp;; trente-deux variantes à l'aveugle ne l'avaient pas trouvé.</li>
+<li><strong>Une récompense par pied s'additionne sur deux pieds</strong> et paie le piétinement&nbsp;: une récompense de marche se donne en
+appui simple, et se vérifie sur un cas connu avant de partir.</li>
+<li><strong>La peur de tomber était le verrou.</strong> Les récompenses de la pose ouvraient le pas en pliant le genou&nbsp;; un
+départ lancé dans le grand pas l'a fait poser tendu, à la vitesse demandée (R-201). Lancer sert une marche qui fait déjà des pas, pas un
+départ de zéro.</li>
+<li><strong>Le temps d'apprentissage compte.</strong> La même lignée passe de 21° à 31,5° entre les jambes entre 140 et 540 millions de
+pas.</li>
+<li><strong>Une règle écrite en phrases ne protège pas&nbsp;; un contrôle en code, oui.</strong> Notre propre méditation de nuit l'a
+montré sur nos erreurs de numérotation.</li>
+<li><strong>Le robot obéit à l'horloge et choisit son pas.</strong> Accélérer la cadence de la référence ne fait pas courir plus
+vite&nbsp;: ça fait piétiner. Pour la course, c'est la longueur du pas qu'il faut obtenir (R-217 §&nbsp;37.2, §&nbsp;40.1).</li>
+<li><strong>Un seul départ ne fait pas une loi.</strong> La même recette, sur trois graines, a donné un record, un effondrement et un
+coureur ordinaire&nbsp;: l'écart entre deux apprentissages est aussi grand que les effets cherchés. Deux ou trois graines par idée avant
+de conclure, et, pour changer la chance en méthode, la sélection (R-217 §&nbsp;43.1, §&nbsp;44).</li>
+<li><strong>Corriger par le vecteur, pas par la direction.</strong> Payer la poussée qui ramène vers le but, à la mesure de l'écart,
+plutôt que l'état visé&nbsp;: le principe du fondateur, devenu une règle de conception de nos récompenses (R-217 §&nbsp;34, §&nbsp;36).</li>
+</ol>
+<h3>6.2 Les limites</h3>
+<p>Tout est simulé&nbsp;: le passage au vrai robot reste à faire, et le vrai SG90 a du jeu, des à-coups et une vitesse sous charge que
+la simulation ne connaît qu'à moitié. La marche visée demande à la cheville jusqu'à 133&nbsp;% du couple d'un SG90 un dixième du
+cycle&nbsp;; l'inertie de ses rotors n'est pas mesurée. Et à 5&nbsp;cm/s, la marche n'est pas encore dynamique&nbsp;: l'élan seul ne
+porterait le corps par-dessus le pied qu'à 39&nbsp;cm/s.</p>
+<h3>6.3 Les erreurs, comme des données</h3>
+<p>Nous en avons noté 175, chacune avec la règle qu'elle a laissée. Quelques-unes&nbsp;: un saut de 25&nbsp;cm qui était un robot
+tombant à travers le sol (E85)&nbsp;; un escalier annoncé sans escalier dans la physique (E101)&nbsp;; un genou «&nbsp;tendu&nbsp;» mesuré
+au mauvais instant (E102)&nbsp;; des numéros de cahier pris deux fois (E103). Une erreur publiée coûte moins qu'une erreur cachée.</p><h2 id='ch7' data-chapitre="7. Conclusion et suite"><span class='n'>Chapitre 7</span>Conclusion et suite</h2><p>Un humanoïde de 37,5&nbsp;cm aux servos de 9&nbsp;g apprend, en simulation, une marche droite, encaisse une chute, monte de
+petites marches et pose le talon comme un vrai pas humain&nbsp;: 44° entre les jambes, la jambe de devant tendue (le genou à 4,7°), à la
+vitesse demandée. La cible (33° et le genou sous 10°, ensemble) est atteinte à 5 et 10&nbsp;cm/s (L20c-elan, R-201), et la même marche
+tient jusqu'à 20&nbsp;cm/s. Vers la course, son record est de 65,35&nbsp;cm/s, 27 robots debout sur 30 (R-267, le 29 novembre 2026)&nbsp;:
+1,74 fois sa taille par seconde, 4,8&nbsp;km/h à l'échelle humaine, une marche très rapide, sans vol. Le 25 novembre, il
+plafonnait à 34,2&nbsp;cm/s&nbsp;; ce qui lui a fait passer les 60&nbsp;cm/s n'est pas une reprise de plus, mais la récompense (payer
+l'avance, R-245), la course à imiter (R-246) et ce qu'on lui demande (la commande qui suit le robot, R-243 et R-245, et son seuil, R-250 à
+R-254). Des servos 25&nbsp;% plus forts
+n'achètent qu'un centimètre par seconde en médiane (R-262)&nbsp;: la suite passe par un changement de forme ou de mouvement (R-263).
+C'est la voie de ses variantes N0.8a et N0.8 (71,25 et 75,29&nbsp;cm/s, R-276 et R-304), hors du cadre de cette thèse.</p>
+<p><strong>Ensuite</strong>&nbsp;: imprimer le premier gabarit, mesurer un vrai SG90, et passer du jumeau simulé au robot sur la table.
+Rien n'est encore imprimé.</p><h2 id='annexes' data-chapitre="Annexes"><span class='n' aria-hidden='true'>Annexes</span>Annexes</h2><div class="encadre"><h3>A. Le cahier de recherche</h3>
+<p>278 cahiers et 1 944 prédictions&nbsp;: 702 confirmées, 120 en partie, 937 réfutées, 76 à revoir, 109 en
+attente. Chacun&nbsp;: la question, la prédiction avec sa crédence, le dispositif, le verdict, les films. <a href="https://ymiaconseil.com/navitek/recherche/">Le
+cahier de recherche</a>.</p></div>
+<div class="encadre"><h3>B. Les films</h3>
+<p>Les meilleures courses de N0.1, filmées au studio&nbsp;: <a href="https://ymiaconseil.com/navitek/reseaux/">les films de N0.1</a>.</p></div>
+<div class="encadre"><h3>C. Les fichiers et le code</h3>
+<p><strong>Le modèle de marche et ses données</strong>, par version et par date (les poids en PyTorch et en ONNX, le robot pour MuJoCo,
+l'entraîneur, la configuration, tous les départs de son banc), et tous les cahiers en JSON et en CSV&nbsp;: <a href="https://ymiaconseil.com/navitek/telechargements/">les
+téléchargements</a>. Les pièces à imprimer (STL, plateaux 3MF), le schéma électrique et le programme du robot&nbsp;: <a href="https://ymiaconseil.com/navitek/#fichiers">sur
+la page du robot</a>.</p></div>
+<div class="encadre"><h3>D. Les autres robots</h3>
+<p><a href="https://ymiaconseil.com/navitek/n1/">N1</a> (62&nbsp;cm), <a href="https://ymiaconseil.com/navitek/n2/">N2</a> (un mètre, des actionneurs imprimés) et
+<a href="https://ymiaconseil.com/navitek/n3/">N3</a> (1,5&nbsp;m)&nbsp;: les suites dessinées.</p></div>
+<div class="encadre"><h3>E. Les tests et les exercices</h3>
+<p>Les 26 tests qui nous ont le plus appris, classés par catégorie et par bénéfice pour l'apprentissage, avec ce qu'ils ont donné et
+comment les refaire&nbsp;; puis tous les exercices essayés sur nos cinq robots&nbsp;: <a href="https://ymiaconseil.com/navitek/tests/">les tests</a>.</p></div>
+<div class="encadre"><h3>F. La méthode d'entraînement en détail</h3>
+<p>Les outils, la boucle d'un essai, les réglages de PPO, les 80 réglages de l'entraîneur et les valeurs essayées, le nombre de pas de
+chaque test&nbsp;: <a href="https://ymiaconseil.com/navitek/entrainement/">l'entraînement</a>.</p></div>
+<div class="encadre"><h3>G. Toutes les figures</h3>
+<p>Chaque figure des cahiers, dans l'ordre, avec sa légende&nbsp;: <a href="https://ymiaconseil.com/navitek/figures/">les figures</a>.</p></div>
+<div class="encadre"><h3>H. Comment citer ce travail</h3>
+<p class="citer">L'équipe Navitek (le fondateur et Claude) (2026). Apprendre à marcher à un humanoïde imprimé : N0.1, 37,5 cm, dix-sept servos SG90.
+Navitek Robolabs, thèse ouverte, version du 2026-12-11. https://navitekrobolabs.com/these/</p>
+<p class="note">En BibTeX&nbsp;:</p>
+<pre class="citer">@misc{navitek2026,
+  author = {{Équipe Navitek (le fondateur)} and Claude},
+  title = {Apprendre à marcher à un humanoïde imprimé : N0.1, 37,5 cm, dix-sept servos SG90},
+  howpublished = {Navitek Robolabs, thèse ouverte},
+  year = {2026},
+  note = {Version du 2026-12-11},
+  url = {https://navitekrobolabs.com/these/}
+}</pre></div><h2 id='declaration' data-chapitre="Déclaration d'usage de l'IA"><span class='n' aria-hidden='true'>Déclaration</span>Déclaration d'usage de l'IA</h2><p>Ce travail est fait par un humain et une IA. Nous disons qui fait quoi, comme le demandent les éditeurs et les universités
+(<a href="https://group.springernature.com/gp/group/ai/ai-guidance-for-our-researchers-and-communities">Springer Nature</a>,
+<a href="https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html">l'ICMJE</a>,
+<a href="https://neurips.cc/Conferences/2025/LLM">NeurIPS</a>,
+<a href="https://www.sgs.utoronto.ca/about/guidance-on-the-use-of-generative-artificial-intelligence/">l'Université de Toronto</a>), du
+premier cahier (06.10.2026) à aujourd'hui.</p>
+<dl class="roles">
+<div><dt>Le fondateur, humain, responsable du travail</dt><dd>Choisit les questions et les cibles (33° entre les jambes et le genou
+sous 10°, ensemble&nbsp;; le départ déjà lancé dans le grand pas)&nbsp;; décide des dépenses, de la conception du robot à imprimer et de ce
+qui se publie&nbsp;; regarde les films et questionne les résultats. Une de ses questions a fait trouver une erreur de mesure (E102&nbsp;: le
+genou «&nbsp;tendu&nbsp;» mesuré au mauvais instant).</dd></div>
+<div><dt>Claude, un modèle de langage d'Anthropic, dans Claude Code</dt><dd>Écrit le code (le robot dessiné en code, l'entraîneur, le
+juge, le banc, ces pages)&nbsp;; conçoit et lance les essais sur la carte graphique&nbsp;; écrit chaque prédiction et sa crédence avant
+l'essai, puis le verdict&nbsp;; tient les cahiers et rédige cette thèse.</dd></div>
+<div><dt>Des agents de recherche, d'autres instances de Claude</dt><dd>Cherchent sur le web, sans aucune donnée personnelle&nbsp;: les
+robots ouverts, la marche humaine, l'usage de l'IA en recherche.</dd></div>
+<div><dt>La méditation, une séance de Claude chaque nuit</dt><dd>Relit les cahiers et le registre des erreurs, et signale ce qui cloche
+(elle a relevé les restes d'un numéro de cahier pris deux fois, E103).</dd></div>
+</dl>
+<h3>Ce que nous vérifions</h3>
+<ol class="lecons">
+<li>Chaque nombre de ces pages est calculé des données par un script, à chaque construction&nbsp;; rien n'est retouché à la main.</li>
+<li>Chaque prédiction est écrite avant l'essai, avec sa crédence&nbsp;; chaque verdict après, réfutations comprises.</li>
+<li>Chaque mesure ou récompense nouvelle passe d'abord sur un cas connu&nbsp;; chaque résultat se regarde en film avant d'être annoncé.</li>
+<li>Chaque erreur est publiée avec la règle qu'elle laisse&nbsp;: 175 à ce jour.</li>
+<li>Chaque référence est vérifiée à sa source&nbsp;: le DOI ou le numéro arXiv mène à l'article cité, avec les auteurs, le volume et
+les pages écrits ici (le 18 novembre 2026, puis toutes revérifiées le 11 décembre 2026).</li>
+<li>Aucune image n'est produite par un modèle génératif&nbsp;: les figures et les films sont des rendus de la simulation ou des graphiques
+tirés des données&nbsp;; aucune photo de personne n'est publiée, seulement des squelettes mesurés.</li>
+</ol>
+<p class="note">Les traces sont publiques&nbsp;: les cahiers (la date de chaque prédiction), le registre des erreurs et les fichiers de
+chaque version. Elles tiennent lieu des brouillons et des requêtes que des universités demandent de garder (<a
+href="https://www.auckland.ac.nz/en/about-us/about-the-university/policy-hub/research-innovation/doctoral-study/undertaking-research/generative-artificial-intelligence-in-doctoral-research-guidelines.html">Auckland</a>).</p><h2 id='references' data-chapitre="Références"><span class='n' aria-hidden='true'>Références</span>Références</h2><ol class="ref">
+<li>Alexander, R. McN. (1984). The gaits of bipedal and quadrupedal animals. <i>The International Journal of Robotics Research</i>, 3(2), 49–59. <a href="https://doi.org/10.1177/027836498400300205">doi:10.1177/027836498400300205</a></li>
+<li>Balasubramanian, S., Melendez-Calderon, A., Roby-Brami, A. et Burdet, E. (2015). On the analysis of movement smoothness. <i>Journal of NeuroEngineering and Rehabilitation</i>, 12, 112. <a href="https://doi.org/10.1186/s12984-015-0090-9">doi:10.1186/s12984-015-0090-9</a></li>
+<li>Carnegie Mellon University Graphics Lab Motion Capture Database (la collecte financée par la NSF, subvention 0196217&nbsp;; libre pour tous les usages). Le sujet 35&nbsp;: les marches 35_01 et 35_02 (R-239), les courses 35_17 et 35_18 (R-246), téléchargées les 26 et 28 novembre 2026&nbsp;: <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a></li>
+<li>Kuo, A. D., Donelan, J. M. et Ruina, A. (2005). Energetic consequences of walking like an inverted pendulum: step-to-step transitions. <i>Exercise and Sport Sciences Reviews</i>, 33(2), 88–97. <a href="https://doi.org/10.1097/00003677-200504000-00006">doi:10.1097/00003677-200504000-00006</a></li>
+<li>Muybridge, E. (1887). <i>Animal Locomotion: An Electro-Photographic Investigation of Consecutive Phases of Animal Movements</i>. Philadelphie&nbsp;: University of Pennsylvania. Le prospectus et le catalogue des planches&nbsp;: <a href="https://archive.org/details/animallocomotion00muyb">archive.org</a></li>
+<li>Peng, X. B., Abbeel, P., Levine, S. et van de Panne, M. (2018). DeepMimic: Example-guided deep reinforcement learning of physics-based character skills. <i>ACM Transactions on Graphics</i>, 37(4). <a href="https://doi.org/10.1145/3197517.3201311">doi:10.1145/3197517.3201311</a></li>
+<li>Schulman, J., Wolski, F., Dhariwal, P., Radford, A. et Klimov, O. (2017). Proximal Policy Optimization Algorithms. <a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a></li>
+<li>Todorov, E., Erez, T. et Tassa, Y. (2012). MuJoCo: A physics engine for model-based control. <i>2012 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</i>, 5026–5033. <a href="https://doi.org/10.1109/IROS.2012.6386109">doi:10.1109/IROS.2012.6386109</a></li>
+<li>Zakka, K., Tabanpour, B., Liao, Q., Haiderbhai, M., Holt, S., Luo, J. Y. et al. (2025). MuJoCo Playground. <a href="https://arxiv.org/abs/2502.08844">arXiv:2502.08844</a></li>
+<li>Open Duck Mini, un petit robot bipède ouvert, environ 42&nbsp;cm jambes tendues, sous licence Apache 2.0 (consulté le 11 décembre 2026)&nbsp;: <a href="https://github.com/apirrone/Open_Duck_Mini">github.com/apirrone/Open_Duck_Mini</a></li>
+</ol>
+</article></main>
+<footer class="nvr-pied"><p>Navitek Robolabs · Grand Montréal, Québec · site mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></p><p class="nvr-simule">Tous les résultats de ce site sont simulés ; aucun de nos robots n’est encore imprimé.</p><p><a href="/participer/">Participer</a> · <a href="mailto:contact@navitekrobolabs.com" title="contact@navitekrobolabs.com">Contact</a></p></footer>
+
+<script>(function(){var g=[].slice.call(document.querySelectorAll('.nvr-menu details'));
+g.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)g.forEach(function(o){if(o!==d)o.open=false;});});});
+document.addEventListener('click',function(e){g.forEach(function(d){if(!d.contains(e.target))d.open=false;});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus();}});});})();</script>
+<script data-goatcounter="https://navitek.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
