@@ -493,7 +493,9 @@ html:not(.js) .nav-groupe:focus-within .nav-sous {
 		box-shadow: none;
 		background: none;
 		opacity: 1;
-		visibility: visible;
+		/* inherit, pas visible : un enfant « visible » dans le panneau caché restait cliquable, transparent, par-dessus la page (les films ne se
+		   lançaient plus, un toucher ouvrait une page du menu ; 24.12, signalé par le fondateur) */
+		visibility: inherit;
 		transform: none;
 	}
 	.nav-links a,
