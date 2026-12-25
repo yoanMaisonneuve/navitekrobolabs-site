@@ -359,3 +359,14 @@ figure video {
 		color: var(--paper) !important;
 	}
 }
+
+/* passe typographique du 25.12.2026 : les légendes des chiffres en bloc, à l'interligne des légendes (elles héritaient des 1,65 du texte) */
+.chiffres span {
+	display: block;
+	margin-top: 4px;
+	font-size: 13px;
+	line-height: 1.45;
+}
+.chiffres b {
+	font-variant-numeric: tabular-nums lining-nums;
+}
