@@ -1,0 +1,34 @@
+/* Les accords : ce qui ajuste au système (systeme.css) les pages écrites par des scripts du dépôt de recherche (l'histoire, la vision,
+   les moteurs, les batteries, la carte graphique, les questions). Ces pages et leurs feuilles se réécrivent à chaque construction : on
+   ne les retouche pas, on les accorde ici, chargé par Base.astro après le système. Refonte du 24.12.2026. */
+
+/* ---------- l'histoire des robots (src/styles/histoire.css, construire_histoire.py) ---------- */
+/* la barre de recherche colle sous l'en-tête du site (le script mesurait l'ancien menu, .site-nav, qui ne colle plus lui-même) */
+main .hi {
+	--hi-gout: var(--gouttiere);
+}
+html.js main .hi-barre {
+	top: var(--tete);
+}
+main .hi-ere {
+	scroll-margin-top: calc(var(--hi-decalage, 0px) + var(--tete) + 8px);
+}
+main .hi-j,
+main ol.hi-sources li {
+	scroll-margin-top: calc(var(--hi-decalage, 0px) + var(--tete) + 14px);
+}
+
+/* ---------- les tableaux qui défilent de côté (les pages de revue : .m-tab) ---------- */
+/* une ombre douce au bord qui cache encore des colonnes ; elle disparaît quand on arrive au bout */
+main .m-texte .m-tab {
+	background:
+		linear-gradient(to right, var(--c-card) 30%, transparent) left center / 40px 100% no-repeat local,
+		linear-gradient(to left, var(--c-card) 30%, transparent) right center / 40px 100% no-repeat local,
+		radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--c-ink) 16%, transparent), transparent) left center / 14px 100% no-repeat scroll,
+		radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--c-ink) 16%, transparent), transparent) right center / 14px 100% no-repeat scroll,
+		var(--c-card);
+}
+main .m-texte .m-tab:focus-visible {
+	outline: 2px solid var(--c-accent-bright);
+	outline-offset: 2px;
+}

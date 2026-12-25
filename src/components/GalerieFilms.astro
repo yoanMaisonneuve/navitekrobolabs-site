@@ -128,8 +128,8 @@ const premier = films[0];
 	.gf-barre { background: var(--gf-barre); padding: 1rem 1.1rem 1.1rem; display: grid; gap: 0.9rem; }
 	.gf-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.7rem; align-items: center; }
 	.gf-legende p { margin: 0; }
-	.gf-titre { font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
-	.gf-detail { font: 0.85rem/1.45 'JetBrains Mono', ui-monospace, monospace; color: var(--gf-doux); margin-top: 0.25rem !important;
+	.gf-titre { font-family: var(--sans); font-size: 1.12rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+	.gf-detail { font: 0.82rem/1.5 var(--sans); color: var(--gf-doux); margin-top: 0.25rem !important;
 		display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 	.gf button { font: inherit; color: var(--gf-texte); background: transparent; border: 1px solid var(--gf-trait); border-radius: 999px; cursor: pointer; }
 	.gf-prec, .gf-suiv { width: 46px; height: 46px; font-size: 1.4rem !important; }
@@ -139,7 +139,7 @@ const premier = films[0];
 	.gf-ctrl { display: flex; gap: 0.7rem; align-items: center; }
 	.gf-jouer { width: 52px; height: 52px; background: var(--gf-or) !important; color: #12151c !important; border: 0 !important; font-size: 1.1rem !important; }
 	.gf-vit { display: flex; border: 1px solid var(--gf-trait); border-radius: 999px; overflow: hidden; }
-	.gf-vit button { border: 0; border-radius: 0; padding: 0 0.9rem; height: 44px; font-family: 'JetBrains Mono', monospace; }
+	.gf-vit button { border: 0; border-radius: 0; padding: 0 0.9rem; height: 44px; font-family: var(--mono); }
 	.gf-vit button.on { background: rgba(255, 138, 76, 0.16); }
 	.gf-bande { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0.3rem; }
 	.gf-bande button { flex: none; width: 96px; height: 54px; border-radius: 8px; padding: 0; overflow: hidden; scroll-snap-align: center; opacity: 0.6; }

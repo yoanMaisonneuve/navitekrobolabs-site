@@ -204,10 +204,10 @@ import Base from '../../layouts/Base.astro';
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const isDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
 		const colors = {
-			sphereLight: 0x8a6d3b,
-			sphereDark: 0xd4b078,
-			pointLight: 0xb8884a,
-			pointDark: 0xe7c997,
+			sphereLight: 0x5c6068,
+			sphereDark: 0x9aa0a8,
+			pointLight: 0xea580c,
+			pointDark: 0xff7a33,
 		};
 		const size = 200;
 		const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -399,10 +399,10 @@ import Base from '../../layouts/Base.astro';
 	}
 
 	.pullquote {
-		font-family: var(--serif);
-		font-size: clamp(1.5rem, 3.5vw, 2.05rem);
+		font-family: var(--lecture, var(--serif));
+		font-size: clamp(1.6rem, 3.8vw, 2.2rem);
 		font-style: italic;
-		font-weight: 500;
+		font-weight: 400;
 		text-align: center;
 		margin: 3rem 0 1rem;
 		padding: 2.25rem 1rem;
