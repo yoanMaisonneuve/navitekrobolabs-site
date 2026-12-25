@@ -2837,16 +2837,16 @@
   },
   {
    "date": "2026-12-24",
-   "titre": "Un humanoïde apprend à s'arrêter, et notre robot de 33 cm entre dans la méthode des grands",
-   "ecrit": "2026-12-24 22:39",
+   "titre": "Un humanoïde apprend à s'arrêter, trois fois sur trois, et notre robot de 33 cm entre dans la méthode des grands",
+   "ecrit": "2026-12-24 23:47",
    "chiffres": [
     {
-     "n": "53",
+     "n": "57",
      "quoi": "courses sur la carte graphique"
     },
     {
-     "n": "14,0 h",
-     "quoi": "de calcul sur 22,6 h"
+     "n": "15,2 h",
+     "quoi": "de calcul sur 23,8 h"
     },
     {
      "n": "5",
@@ -2854,7 +2854,7 @@
     }
    ],
    "frise": {
-    "fin": 1359,
+    "fin": 1427,
     "courses": [
      {
       "d": 0.0,
@@ -3222,9 +3222,37 @@
      },
      {
       "d": 1346.0,
-      "f": 1359.0,
+      "f": 1366.0,
       "e": "R-428",
       "nom": "HB-h1-stand-AL-428003",
+      "ok": true
+     },
+     {
+      "d": 1366.0,
+      "f": 1384.0,
+      "e": "R-428",
+      "nom": "HB-h1-stand-AT-428003",
+      "ok": true
+     },
+     {
+      "d": 1384.0,
+      "f": 1384.0,
+      "e": "R-429",
+      "nom": "HB-n01-run-CZ-429000",
+      "ok": true
+     },
+     {
+      "d": 1384.0,
+      "f": 1414.0,
+      "e": "R-429",
+      "nom": "HB-n01-run-CZ-429001",
+      "ok": true
+     },
+     {
+      "d": 1414.0,
+      "f": 1427.0,
+      "e": "R-429",
+      "nom": "HB-n01-run-CZ-429002",
       "ok": true
      }
     ],
@@ -3273,10 +3301,17 @@
      },
      {
       "id": "R-428",
-      "nom": "L'arrêt choisi au bon moment",
-      "n": 5,
-      "heures": 1.5,
+      "nom": "L'arrêt gardé au bon moment",
+      "n": 6,
+      "heures": 1.9,
       "couleur": 7
+     },
+     {
+      "id": "R-429",
+      "nom": "N0.1 essaie de courir",
+      "n": 3,
+      "heures": 0.7,
+      "couleur": 8
      }
     ]
    },
@@ -3285,7 +3320,7 @@
     {
      "type": "barres",
      "titre": "Apprendre à s'arrêter",
-     "legende": "Un humanoïde marche à 1 m/s, puis on lui demande de s'arrêter. Sans apprentissage, 4 à 6 robots sur 32 y arrivent. Appris avec des départs en pleine marche, deux essais sur trois en arrêtent 32 sur 32 à 40 M de pas, puis l'arrêt se perd avant la fin. Le témoin, entraîné sans départs en marche, ne l'apprend pas.",
+     "legende": "Un humanoïde marche à 1 m/s, puis on lui demande de s'arrêter. Sans apprentissage, 4 à 6 robots sur 32 y arrivent. Appris avec des départs en pleine marche, en gardant la meilleure étape de l'apprentissage, trois essais neufs en arrêtent 32, 31 et 32 sur 32. Le témoin, appris sans départs en marche : 12, 10 et 15.",
      "axe_y": "robots arrêtés (sur 32)",
      "unite": "",
      "series": [
@@ -3301,27 +3336,19 @@
      ],
      "groupes": [
       {
-       "nom": "à 40 M",
+       "nom": "départs en marche",
        "valeurs": [
         32,
-        22,
+        31,
         32
        ]
       },
       {
-       "nom": "à la fin, 60 M",
+       "nom": "témoin",
        "valeurs": [
-        11,
-        3,
-        27
-       ]
-      },
-      {
-       "nom": "témoin, 60 M",
-       "valeurs": [
-        11,
-        9,
-        2
+        12,
+        10,
+        15
        ]
       }
      ]
@@ -3424,7 +3451,7 @@
      "affiche": "/agenda/2026-12-24/marche-n01-r426-affiche.jpg"
     }
    ],
-   "erreurs": "Nos fautes du jour : des heures écrites de mémoire au lieu de l'horloge, trois fois ; le statut d'une étude recopié sous une autre dans notre journal (corrigé par une ligne ajoutée, le journal ne se réécrit pas). Et le lanceur de la carte graphique pouvait oublier la fin d'une course quand on lisait la file au même instant : réparé, et prouvé avant de le poser.",
+   "erreurs": "Nos fautes du jour : des heures écrites de mémoire au lieu de l'horloge, trois fois ; le statut d'une étude recopié sous une autre dans notre journal (corrigé par une ligne ajoutée, le journal ne se réécrit pas). Et le lanceur de la carte graphique pouvait oublier la fin d'une course quand on lisait la file au même instant : réparé, et prouvé avant de le poser. Enfin, 12 Mo de fichiers de travail ont failli entrer dans notre dépôt : rattrapé avant l'envoi.",
    "ensuite": "Faire courir notre robot de 33 cm, et voir lequel de nos deux modèles prédit le prix. Lui donner la forme d'une marche humaine. Garder l'arrêt appris jusqu'à la fin de l'apprentissage."
   }
  ]
