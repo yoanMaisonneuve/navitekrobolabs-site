@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-25 09:30",
+  "mis_a_jour": "2026-12-25 18:23",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -146,15 +146,17 @@
       "ce_qu_on_sait": [
         "N0.1 (37,5 cm, 0,65 kg) puis N2 (0,94 m, 12 kg) entrent dans la chaîne de H1 par leur seule description, sans une ligne de code propre à eux (R-426, R-431).",
         "La règle mesure la taille par la hauteur de la tête. Pour N2, dont les jambes sont courtes, la marche humaine copiée angle pour angle va 26 % trop lentement (R-435).",
-        "La règle ne voit ni la force ni la vitesse réelles des servos ; N0.1 plafonne en course dans deux chaînes, pour une raison qu'on n'a pas encore isolée (R-429)."
+        "La règle ne voit ni la force ni la vitesse réelles des servos ; N0.1 plafonne en course dans deux chaînes, pour une raison qu'on n'a pas encore isolée (R-429).",
+        "Il lui manque aussi la force des servos sous le poids du corps : c'est elle qui borne la course de N0.1 (R-438)."
       ],
-      "en_cours": "R-435 et R-436, sur N2.",
+      "en_cours": null,
       "prochaine_attaque": "Mesurer chaque corps au lieu de le déclarer : un examen physique dans le simulateur (la hauteur de hanche, le temps de chute, la vitesse des articulations sous charge, le couple pour tenir).",
       "etudes": [
         "R-426",
         "R-429",
         "R-431",
-        "R-435"
+        "R-435",
+        "R-438"
       ],
       "pistes": [
         {
@@ -206,16 +208,20 @@
       "ce_qu_on_sait": [
         "La marche coûte à peu près le même nombre de pas sur trois corps très différents : 24,1 M pour H1, 24,1 pour N0.1, 18,1 pour N2. C'était prédit avant la mesure (R-431).",
         "Le prix d'une variante se prédit par la tâche voisine sur le même corps : 22 % d'écart sur la marche de N0.1 guidée par la marche humaine (R-430), 0,25 % sur H1 avec mains (R-423).",
-        "Prédire à partir du seul fait de tenir debout rate d'un facteur 3, deux fois (R-426, R-431)."
+        "Prédire à partir du seul fait de tenir debout rate d'un facteur 3, deux fois (R-426, R-431).",
+        "L'invariance vaut pour la marche, pas pour la course : la course de N2 coûte 70 M de pas, 2,7 fois celle de H1 (R-436).",
+        "Le prix de la marche avec la forme de N2 se lit sur le corps mesuré le plus proche, N0.1, à 0,5 % près (R-435)."
       ],
-      "en_cours": "R-435 et R-436 éprouvent ces modèles sur N2 (la forme, la course).",
+      "en_cours": null,
       "prochaine_attaque": "Éprouver l'invariance sur un geste qui n'est pas de la locomotion.",
       "etudes": [
         "R-423",
         "R-426",
         "R-429",
         "R-430",
-        "R-431"
+        "R-431",
+        "R-435",
+        "R-436"
       ],
       "pistes": [
         {
@@ -270,12 +276,13 @@
       "pourquoi": "Un robot qui bouge comme un humain est plus sûr à côtoyer, plus facile à lire et à corriger, et ses gestes passent mieux d'un corps à l'autre.",
       "statut": "partiel",
       "ce_qu_on_sait": [
-        "La marche a la forme d'un humain sur trois corps : H1, H1 avec mains et N0.1, par la même recette (la marche humaine en entrée, l'apprentissage en correction) (R-396, R-423, R-430).",
+        "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2, par la même recette (la marche humaine en entrée, l'apprentissage en correction) (R-396, R-423, R-430, R-435).",
         "Sans cette référence, N2 marche de biais, le tronc tourné de 30 à 40°, parce que la tâche ne paie que l'avance (le film de R-431).",
+        "Avec la référence, N2 marche avec la forme : 16 robots sur 16 debout, 0,79 m/s, le cap droit, à 0,04 rad de la marche humaine (R-435).",
         "La forme n'existe encore que pour la marche."
       ],
-      "en_cours": "R-435 : la forme humaine sur N2.",
-      "prochaine_attaque": "La forme sur un deuxième geste (se lever, courir).",
+      "en_cours": null,
+      "prochaine_attaque": "La forme sur un deuxième geste (se lever, porter une boîte).",
       "etudes": [
         "R-396",
         "R-423",
@@ -324,17 +331,21 @@
       "titre": "Faire courir un petit robot",
       "enonce": "À sa taille, N0.1 devrait courir à 2,2 m/s pour imiter un humain qui court à 5 m/s. Le problème : qu'un robot de 37,5 cm aux servos bon marché coure vraiment, avec une phase en l'air.",
       "pourquoi": "La course demande la vitesse, la force et l'équilibre en même temps : c'est l'épreuve la plus dure pour un petit corps.",
-      "statut": "attaque",
+      "statut": "partiel",
       "ce_qu_on_sait": [
         "N0.1 plafonne à 0,60 m/s, le quart de la vitesse demandée, dans deux chaînes différentes (0,66 m/s dans notre simulateur du robot imprimé) (R-429).",
-        "Ce plafond n'est pas expliqué. Dans la chaîne de HumanoidBench, ses servos sont bornés en couple, pas en vitesse ; au record de N0.1 dans notre simulateur, aucune articulation de jambe ne dépasse 349 °/s pour 506 permis (R-265). L'équilibre et la propulsion n'ont jamais été séparés."
+        "Ce plafond n'est pas expliqué. Dans la chaîne de HumanoidBench, ses servos sont bornés en couple, pas en vitesse ; au record de N0.1 dans notre simulateur, aucune articulation de jambe ne dépasse 349 °/s pour 506 permis (R-265). L'équilibre et la propulsion n'ont jamais été séparés.",
+        "N2 court : ses trois graines atteignent 700 et filent à 3,2 à 3,6 m/s, 85 à 95 % de sa vitesse d'échelle (R-436).",
+        "La cause du plafond de N0.1 est la force de ses servos sous le poids : des servos 1,6 fois plus forts le font courir 55 % plus vite à 40 M, déjà au-delà de son ancien plafond ; la même puissance sans la force n'y change rien (R-438)."
       ],
-      "en_cours": "R-436 : N2 court-il ? S'il bute à la même fraction de sa vitesse, c'est notre règle qui est en cause, pas un servo.",
-      "prochaine_attaque": "Séparer l'équilibre de la propulsion : une aide de côté qui s'efface peu à peu (la « main du parent »).",
+      "en_cours": "R-439 : ces servos plus forts, refaits sur deux graines neuves jusqu'à 100 M.",
+      "prochaine_attaque": "La force aux seuls roulis de hanche et de cheville (quatre servos sur dix-sept), puis la mesure d'un vrai servo.",
       "etudes": [
         "R-265",
         "R-429",
-        "R-436"
+        "R-436",
+        "R-438",
+        "R-439"
       ],
       "pistes": [
         {
@@ -442,7 +453,7 @@
         "Quatre gestes sur treize n'ont jamais été essayés : sauter, pousser, suivre une surface, attraper en vol. Transporter ne l'a été qu'une fois, hors de la méthode générale : G80, notre grand robot de 80 cm, ramasse un cube, le porte sur 1,86 m et le pose, 83 fois sur 90 (R-316).",
         "Sur un bras fixe, le lancer est appris, avec un geste fluide aux deux premiers niveaux de notre grille."
       ],
-      "en_cours": null,
+      "en_cours": "Le parcours de N0.8 : tenir une boîte entre ses deux bras, comme une pince à deux doigts, la ramasser, la porter, la poser, puis une seule marche, puis l'escalier, la difficulté montée par blocs (en préparation).",
       "prochaine_attaque": "Un premier essai de chaque geste vide, au processeur d'abord.",
       "etudes": [
         "R-316"

@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-25 09:30",
+  "mis_a_jour": "2026-12-25 18:23",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -146,9 +146,10 @@
       "ce_qu_on_sait": [
         "N0.1 (37.5 cm, 0.65 kg), then N2 (0.94 m, 12 kg), enter H1's pipeline through their description alone, without a single line of code of their own (R-426, R-431).",
         "The rule measures size by the height of the head. For N2, whose legs are short, human walking copied angle for angle goes 26% too slowly (R-435).",
-        "The rule sees neither the real strength nor the real speed of the servos; N0.1 tops out when running, in two pipelines, for a reason we have not isolated yet (R-429)."
+        "The rule sees neither the real strength nor the real speed of the servos; N0.1 tops out when running, in two pipelines, for a reason we have not isolated yet (R-429).",
+        "It also lacks the strength of the servos under the body's weight: that is what limits N0.1's run (R-438)."
       ],
-      "en_cours": "R-435 and R-436, on N2.",
+      "en_cours": null,
       "prochaine_attaque": "Measure each body instead of declaring it: a physical exam in the simulator (hip height, fall time, joint speed under load, the torque needed to stand).",
       "etudes": [
         "R-426",
@@ -205,9 +206,11 @@
       "ce_qu_on_sait": [
         "Walking costs about the same number of steps on three very different bodies: 24.1 M for H1, 24.1 for N0.1, 18.1 for N2. This was predicted before the measurement (R-431).",
         "The cost of a variant is predicted from the neighbouring task on the same body: a 22% gap on N0.1's walk guided by human walking (R-430), 0.25% on H1 with hands (R-423).",
-        "Predicting from standing up alone misses by a factor of 3, twice (R-426, R-431)."
+        "Predicting from standing up alone misses by a factor of 3, twice (R-426, R-431).",
+        "The invariance holds for walking, not for running: N2's run costs 70 M steps, 2.7 times H1's (R-436).",
+        "The price of N2's walk with the form can be read on the closest body already measured, N0.1, within 0.5 % (R-435)."
       ],
-      "en_cours": "R-435 and R-436 put these models to the test on N2 (the form, the run).",
+      "en_cours": null,
       "prochaine_attaque": "Test the invariance on a movement that is not locomotion.",
       "etudes": [
         "R-423",
@@ -267,12 +270,13 @@
       "pourquoi": "A robot that moves like a human is safer to be around, easier to read and to correct, and its movements carry over better from one body to another.",
       "statut": "partiel",
       "ce_qu_on_sait": [
-        "Walking has a human form on three bodies: H1, H1 with hands and N0.1, with the same recipe (human walking as the input, learning as the correction) (R-396, R-423, R-430).",
+        "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2, by the same recipe (the human walk as input, learning as a correction) (R-396, R-423, R-430, R-435).",
         "Without this reference, N2 walks at an angle, its torso turned 30 to 40°, because the task pays only for moving forward (the film of R-431).",
+        "With the reference, N2 walks with the form: 16 robots out of 16 standing, 0.79 m/s, heading straight, within 0.04 rad of the human walk (R-435).",
         "So far the form exists only for walking."
       ],
-      "en_cours": "R-435: the human form on N2.",
-      "prochaine_attaque": "The form on a second movement (getting up, running).",
+      "en_cours": null,
+      "prochaine_attaque": "The form on a second movement (standing up, carrying a box).",
       "etudes": [
         "R-396",
         "R-423",
@@ -324,10 +328,12 @@
       "statut": "attaque",
       "ce_qu_on_sait": [
         "N0.1 tops out at 0.60 m/s, a quarter of the speed asked for, in two different pipelines (0.66 m/s in our simulator of the printed robot) (R-429).",
-        "This ceiling is not explained. In the HumanoidBench pipeline, its servos are limited in torque, not in speed; at N0.1's record in our simulator, no leg joint goes above 349°/s out of the 506 allowed (R-265). Balance and propulsion have never been separated."
+        "This ceiling is not explained. In the HumanoidBench pipeline, its servos are limited in torque, not in speed; at N0.1's record in our simulator, no leg joint goes above 349°/s out of the 506 allowed (R-265). Balance and propulsion have never been separated.",
+        "N2 runs: its three seeds reach 700 and go 3.2 to 3.6 m/s, 85 to 95 % of its scaled speed (R-436).",
+        "The cause of N0.1's ceiling is the strength of its servos under the body's weight: servos 1.6 times stronger make it run 55 % faster at 40 M, already past its old ceiling; the same power without the strength changes nothing (R-438)."
       ],
-      "en_cours": "R-436: does N2 run? If it stalls at the same fraction of its speed, our rule is to blame, not a servo.",
-      "prochaine_attaque": "Separate balance from propulsion: a helping hand at the sides that fades away bit by bit (the “parent's hand”).",
+      "en_cours": "R-439: these stronger servos, redone on two new seeds up to 100 M.",
+      "prochaine_attaque": "The extra strength on the hip and ankle roll joints only (four servos out of seventeen), then measuring a real servo.",
       "etudes": [
         "R-265",
         "R-429",
@@ -438,7 +444,7 @@
         "Four of the thirteen movements have never been tried: jumping, pushing, following a surface, catching in flight. Carrying has been tried only once, outside the general method: G80, our large 80 cm robot, picks up a cube, carries it 1.86 m and sets it down, 83 times out of 90 (R-316).",
         "On a fixed arm, throwing is learned, with a fluid movement at the first two levels of our grid."
       ],
-      "en_cours": null,
+      "en_cours": "N0.8's course: holding a box between its two arms, like a two-finger gripper, picking it up, carrying it, putting it down, then a single step, then the stairs, the difficulty raised block by block (in preparation).",
       "prochaine_attaque": "A first trial of each untried movement, on the processor first.",
       "etudes": [
         "R-316"
