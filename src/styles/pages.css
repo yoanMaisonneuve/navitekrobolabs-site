@@ -87,7 +87,7 @@ p.p-code.p-large::before {
 /* ---------- les grilles et les cartes ---------- */
 .p-grille {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 	gap: 2rem 1.5rem;
 }
 .p-carte {
@@ -346,4 +346,16 @@ a.p-carte:hover::after {
 .p-large {
 	width: min(var(--large), calc(100vw - 2 * var(--gouttiere)));
 	margin-left: calc(50% - min(var(--large) / 2, 50vw - var(--gouttiere)));
+}
+/* dans une section large, le texte garde sa longueur de ligne */
+.p-large > p:not(.p-code):not(.p-sur),
+.p-large > h2 {
+	max-width: 46rem;
+}
+.p-grille + .p-note,
+.p-grille + .p-boutons {
+	margin-top: 1.75rem;
+}
+.p-tete > * + .p-chapeau {
+	margin-top: 1.1rem;
 }

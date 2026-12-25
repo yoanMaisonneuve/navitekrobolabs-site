@@ -368,17 +368,25 @@ const fr = (t: string) => t.replace(/ ([:;?!])/g, '\u00a0$1');
 	.f-sommaire {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.3rem 1.2rem;
-		margin-top: 1rem;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
 		font-family: var(--mono);
-		font-size: 0.8rem;
+		font-size: 0.76rem;
 	}
 	.f-sommaire a {
-		color: var(--c-accent);
+		color: var(--c-ink-2);
 		text-decoration: none;
 		min-height: 36px;
 		display: inline-flex;
 		align-items: center;
+		padding: 0 0.9rem;
+		border: 1px solid var(--c-rule-fort);
+		border-radius: 999px;
+		transition: border-color 0.2s, color 0.2s;
+	}
+	.f-sommaire a:hover {
+		color: var(--c-ink);
+		border-color: var(--c-ink);
 	}
 	.f-note {
 		font-size: 0.92rem;

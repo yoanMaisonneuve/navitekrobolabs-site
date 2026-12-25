@@ -1,0 +1,332 @@
+/* La thèse dans l'habit du site (refonte du 24.12.2026). La page /these/ est écrite par construire_these.py puis
+   exporter_these_navitek.py (dépôt de recherche) ; cette feuille, chargée après ses styles, lui donne les polices, la palette,
+   le menu et le pied du reste du site, en clair et en sombre, sans changer un mot ni une balise. */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap');
+
+:root {
+	--navy: #121317;
+	--navy-3: #34373e;
+	--gold: #ea580c;
+	--gold-small: #c2410c;
+	--ink-body: #34373e;
+	--dim: #5c6068;
+	--line: #e6e6e2;
+	--paper: #fbfbfa;
+	--tint: #f3f3f1;
+	--orange: #ea580c;
+	--orange-texte: #c2410c;
+	--display: 'Geist', -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--body: 'Geist', -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--mono: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;
+	--n-surface: #ffffff;
+	--n-sunken: #f3f3f1;
+	--n-rule-fort: #d3d3ce;
+	--n-ombre: 0 2px 6px rgba(16, 18, 24, 0.05), 0 24px 48px -24px rgba(16, 18, 24, 0.28);
+	color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--navy: #ecedef;
+		--navy-3: #c6c9ce;
+		--gold: #ff7a33;
+		--gold-small: #ff8a4c;
+		--ink-body: #c6c9ce;
+		--dim: #9aa0a8;
+		--line: #1f2226;
+		--paper: #0b0c0e;
+		--tint: #121418;
+		--orange: #ff7a33;
+		--orange-texte: #ff8a4c;
+		--n-surface: #121418;
+		--n-sunken: #0f1114;
+		--n-rule-fort: #2c3036;
+		--n-ombre: 0 2px 6px rgba(0, 0, 0, 0.35), 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+	}
+	.encadre {
+		background: var(--n-surface) !important;
+	}
+	.tab {
+		background: none !important;
+	}
+	.titre .lh {
+		--lh-fond: #121418;
+		--lh-bord: #23262b;
+		--lh-btn: #ecedef;
+		--lh-btn-txt: #0b0c0e;
+		--lh-txt: #c6c9ce;
+		--lh-txt2: #9aa0a8;
+	}
+	.sous-titre {
+		color: var(--ink-body) !important;
+	}
+}
+
+body {
+	background: var(--paper);
+	color: var(--ink-body);
+	font-family: var(--body);
+	-webkit-font-smoothing: antialiased;
+	font-size: 17px;
+	line-height: 1.65;
+}
+::selection {
+	background: #ea580c;
+	color: #fff;
+}
+h1 {
+	font-weight: 600;
+	letter-spacing: -0.038em;
+	line-height: 1.02;
+	font-size: clamp(34px, 6vw, 54px);
+}
+h1 em {
+	font-style: normal;
+}
+h2 {
+	font-weight: 600;
+	letter-spacing: -0.028em;
+	line-height: 1.12;
+}
+h3 {
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+.code,
+h2 .n {
+	letter-spacing: 0.08em;
+	font-weight: 500;
+}
+.sous-titre {
+	color: var(--navy-3);
+	letter-spacing: -0.008em;
+}
+a {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+figure img,
+figure video {
+	border-radius: 14px;
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	background: #0d0f13;
+}
+.chiffres div {
+	border-top-width: 1px;
+	border-top-color: var(--n-rule-fort);
+	padding-top: 12px;
+}
+.chiffres b {
+	font-weight: 600;
+	letter-spacing: -0.035em;
+}
+.resume {
+	border-left: 0;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--tint);
+}
+.encadre {
+	border-radius: 14px;
+	background: var(--n-surface);
+}
+.bouton {
+	border-radius: 999px;
+	padding: 10px 18px;
+	font-family: var(--body);
+	font-weight: 500;
+	font-size: 14px;
+	background: var(--navy);
+	color: var(--paper);
+}
+.bouton.b2 {
+	background: transparent;
+	color: var(--navy);
+	border: 1px solid var(--n-rule-fort);
+}
+.citer {
+	border-radius: 10px;
+}
+.roles div {
+	border-left-width: 2px;
+}
+
+/* ---------- le menu, comme sur le reste du site ---------- */
+.nvr-nav {
+	position: sticky;
+	top: 0;
+	z-index: 80;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	min-height: 64px;
+	padding: 0 max(20px, calc((100vw - 1200px) / 2));
+	background: color-mix(in srgb, var(--paper) 86%, transparent);
+	-webkit-backdrop-filter: saturate(1.6) blur(14px);
+	backdrop-filter: saturate(1.6) blur(14px);
+	border-bottom: 1px solid var(--line);
+}
+.nvr-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-right: auto;
+	font: 600 16px/1 var(--body);
+	letter-spacing: -0.02em;
+	color: var(--navy);
+	text-decoration: none;
+}
+.nvr-brand::before {
+	content: '';
+	width: 26px;
+	height: 26px;
+	flex: none;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='7' fill='%23121317'/%3E%3Cpath d='M8 18.5V8.2l9.6 10.3V11' fill='none' stroke='%23fbfbfa' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='17.6' cy='7.4' r='2.1' fill='%23ea580c'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.nvr-brand span {
+	display: none;
+}
+.nvr-brand::after {
+	content: 'Robolabs';
+	color: var(--dim);
+	font-weight: 500;
+	margin-left: -4px;
+}
+.nvr-menu {
+	gap: 2px;
+}
+.nvr-nav a:not(.nvr-brand),
+.nvr-nav summary {
+	font: 500 14.5px/1 var(--body);
+	color: var(--navy-3);
+	height: 36px;
+	padding: 0 12px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	transition: background 0.2s, color 0.2s;
+}
+.nvr-nav a:not(.nvr-brand):hover,
+.nvr-nav summary:hover,
+.nvr-nav details[open] > summary {
+	background: var(--n-sunken);
+	color: var(--navy);
+}
+.nvr-groupe.actif summary {
+	border-bottom: 0;
+	color: var(--navy);
+}
+.nvr-groupe.actif summary::before {
+	content: '';
+	order: 2;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--gold);
+}
+.nvr-menu details ul {
+	background: var(--n-surface);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	box-shadow: var(--n-ombre);
+	padding: 6px;
+	min-width: 240px;
+}
+.nvr-menu details li a {
+	display: flex !important;
+	height: auto !important;
+	min-height: 38px;
+	padding: 8px 12px !important;
+	border-radius: 10px !important;
+}
+.nvr-menu details a[aria-current] {
+	border-left: 0;
+	background: rgba(234, 88, 12, 0.08);
+	color: var(--navy);
+}
+.nvr-nav a.nvr-participer {
+	background: var(--navy);
+	color: var(--paper) !important;
+	margin-left: 6px;
+	padding: 0 16px;
+}
+.nvr-nav a.nvr-participer:hover {
+	background: var(--orange-texte);
+	color: #fff !important;
+}
+.nvr-nav a.nvr-langue {
+	height: 32px;
+	min-width: 40px;
+	justify-content: center;
+	border: 1px solid var(--n-rule-fort);
+	font: 500 11.5px/1 var(--mono);
+	letter-spacing: 0.08em;
+}
+@media (prefers-color-scheme: dark) {
+	.nvr-brand::before {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='7' fill='%23ecedef'/%3E%3Cpath d='M8 18.5V8.2l9.6 10.3V11' fill='none' stroke='%230b0c0e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='17.6' cy='7.4' r='2.1' fill='%23ff7a33'/%3E%3C/svg%3E");
+	}
+}
+@media (max-width: 900px) {
+	.nvr-nav {
+		position: static;
+		padding: 10px 16px 12px;
+	}
+	.nvr-brand {
+		height: 40px;
+	}
+	.nvr-menu {
+		order: 3;
+		width: 100%;
+		flex-wrap: wrap;
+		gap: 4px;
+		padding-top: 8px;
+		border-top: 1px solid var(--line);
+	}
+	.nvr-nav a:not(.nvr-brand),
+	.nvr-nav summary {
+		height: 40px;
+		padding: 0 12px;
+		background: var(--n-sunken);
+	}
+	.nvr-menu details[open] {
+		flex-basis: 100%;
+	}
+	.nvr-menu details ul {
+		box-shadow: none;
+		min-width: 0;
+		margin-top: 6px;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.nvr-menu details li a {
+		background: none !important;
+	}
+}
+
+/* ---------- le pied ---------- */
+.nvr-pied {
+	background: var(--n-sunken);
+	border-top: 1px solid var(--line);
+	color: var(--dim);
+	font: 400 14px/1.6 var(--body);
+	padding: 40px 20px 48px;
+}
+.nvr-pied p:first-child {
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.02em;
+}
+.nvr-pied a {
+	color: var(--navy-3);
+	border-bottom: 0;
+}
+.nvr-pied a:hover {
+	color: var(--orange-texte);
+}
+@media (max-width: 900px) {
+	.nvr-nav a.nvr-participer {
+		background: var(--navy);
+		color: var(--paper) !important;
+	}
+}

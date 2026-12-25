@@ -191,11 +191,21 @@ main {
 	position: sticky;
 	top: 0;
 	z-index: 80;
+	border-bottom: 1px solid transparent;
+	transition: border-color 0.25s;
+}
+/* le flou sur un calque à part : un backdrop-filter sur l'en-tête même deviendrait le cadre du panneau fixe du téléphone */
+.site-tete::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
 	background: color-mix(in srgb, var(--c-paper) 84%, transparent);
 	-webkit-backdrop-filter: saturate(1.6) blur(14px);
 	backdrop-filter: saturate(1.6) blur(14px);
-	border-bottom: 1px solid transparent;
-	transition: border-color 0.25s, background 0.25s;
+}
+html.menu-ouvert .site-tete::before {
+	background: var(--c-paper);
 }
 .site-tete.defile {
 	border-bottom-color: var(--c-rule);
