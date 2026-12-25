@@ -33,7 +33,7 @@ const vedette = {
 	affiche: '/these/film/n01-record-65cms.jpg',
 	titre: '65.1 cm/s, all 30 robots standing',
 	texte:
-		'65.1 cm/s for 80 commanded, and all thirty robots stay standing: N0.1’s fastest with all its robots standing. The lineage of the 56.3 record, resumed a sixth time, on a fresh seed: on average this resumption no longer gained, but this seed gets through. Still four steps per second, no flight phase, 21 W.',
+		'65.1 cm/s for 80 commanded, and all thirty robots stay standing: N0.1’s fastest run without a single fall. It is the lineage of the 56.3 cm/s record, resumed a sixth time with a fresh seed. On average, this sixth resumption no longer gained anything; this particular seed gets through. Still four steps per second, with no flight phase (never both feet in the air). It spends 21 W.',
 	ref: 'R-263 · R263-T-MK2J3-150261 · November 29',
 };
 const tous = [
@@ -41,28 +41,28 @@ const tous = [
 		src: '/these/film/n01-record-64cms.mp4',
 		affiche: '/these/film/n01-record-64cms.jpg',
 		titre: 'Before noon: 64.3 cm/s, all 30 standing',
-		texte: '64.3 cm/s for 90 commanded, all thirty robots standing (its sister run does 64.30 with 24 standing): the lineage of the 56.3 record, arms bounded, resumed five times; 16 W.',
+		texte: '64.3 cm/s for 90 commanded, all thirty robots standing (its sister run does 64.30 with 24 standing). It is the lineage of the 56.3 cm/s record, resumed five times, arms bounded (their range limited). It spends 16 W.',
 		ref: 'R-260 · R260-A-R258-P-MK2J3 · November 29',
 	},
 	{
 		src: '/these/film/n01-record-63cms.mp4',
 		affiche: '/these/film/n01-record-63cms.jpg',
 		titre: 'The most economical: 63.2 cm/s',
-		texte: '63.2 cm/s for 100 commanded, 29 robots standing out of 30, in the early hours of November 29: the same lineage, resumed three times; 15 W.',
+		texte: '63.2 cm/s for 100 commanded, 29 robots standing out of 30, in the early hours of November 29. The same lineage, resumed three times. It spends 15 W.',
 		ref: 'R-254 · R254-D-K2J3 · November 29',
 	},
 	{
 		src: '/these/film/n01-record-62cms.mp4',
 		affiche: '/these/film/n01-record-62cms.jpg',
 		titre: 'Arms unlocked: 61.9 cm/s',
-		texte: '61.9 cm/s for 80 commanded, 25 robots standing out of 30: the goal passed for the first time, shoulders and elbows free. Its arms swing wide, and it spends 26 W.',
+		texte: '61.9 cm/s for 80 commanded, 25 robots standing out of 30: the 60 cm/s goal passed for the first time, shoulders and elbows free. Its arms swing wide, and it spends 26 W.',
 		ref: 'R-250 · R250-D-K2J6 · November 29',
 	},
 	{
 		src: '/films/n01-objectif-60cms.mp4',
 		affiche: '/films/n01-objectif-60cms.jpg',
-		titre: 'The goal reached, all 30 standing',
-		texte: '60.8 cm/s for 70 commanded, and all thirty robots stay standing. The lineage of the 56.3 record, resumed twice, arms bounded: it spends 16 W, against 26 for the arms-unlocked record.',
+		titre: 'The first goal reached, all 30 standing',
+		texte: '60.8 cm/s for 70 commanded, and all thirty robots stay standing. It is the lineage of the 56.3 cm/s record, resumed twice, arms bounded. It spends 16 W, against 26 W for the arms-unlocked run at 61.9 cm/s.',
 		ref: 'R-250 · R250-D-K2J3 · November 29',
 	},
 	{
@@ -83,7 +83,7 @@ const tous = [
 		src: '/these/film/these-l20c-elan-10cms.mp4',
 		affiche: '/these/film/these-l20c-elan-10cms.jpg',
 		titre: 'The leg landing straight',
-		texte: 'The first walk to reach the target: 44° between the legs, the knee at 4.7° when the heel touches down, at the commanded speed.',
+		texte: 'The first walk to reach the target: 44° between the legs, the knee almost straight (4.7°) when the heel touches down, at the commanded speed.',
 		ref: 'R-201 · L20c-elan · 10 cm/s',
 	},
 	{
@@ -97,21 +97,21 @@ const tous = [
 		src: '/these/film/these-pivot-5cms.mp4',
 		affiche: '/these/film/these-pivot-5cms.jpg',
 		titre: 'The pivot',
-		texte: 'Rewarding the tip over the supporting foot makes a robot walk that used to slide on both feet: two steps per second.',
+		texte: 'A robot used to slide on both feet. Rewarding the tip over the supporting foot makes it walk: two steps per second.',
 		ref: 'R-197 · pivot-zero · 5 cm/s',
 	},
 	{
 		src: '/these/film/these-l18-suite-400-10cms.mp4',
 		affiche: '/these/film/these-l18-suite-400-10cms.jpg',
 		titre: 'The starting walk',
-		texte: '540 million steps: 31.5° between the legs, the knee at 11° when the heel touches down, 0.67 times the commanded speed.',
+		texte: 'After 540 million training steps: 31.5° between the legs, the knee bent at 11° when the heel touches down, 0.67 times the commanded speed.',
 		ref: 'L18-suite-400 · 10 cm/s',
 	},
 	{
 		src: '/these/film/these-l42d-piege-35cms.mp4',
 		affiche: '/these/film/these-l42d-piege-35cms.jpg',
 		titre: 'The clock trap',
-		texte: 'Forced to 35 cm/s, it keeps a cadence of 3.24 steps per second with 3.7 cm strides, shuffles in place, turns and leaves its line: 4 robots standing out of 30.',
+		texte: 'Forced to 35 cm/s, it keeps a cadence of 3.24 steps per second, but with 3.7 cm strides: it shuffles in place, turns and leaves its line. 4 robots standing out of 30.',
 		ref: 'R-217 § 37 · L42d · a failure, shown too',
 	},
 ];
@@ -125,11 +125,11 @@ const echec = ['piege-35cms'].map(parSrc);
 
 // The B0 arm: one film per exercise, the caption taken from the arm page (src/pages/en/bras.astro, on 11.12), with its notebook
 const bras = [
-	{ ex: 'Reaching a point', src: 'atteindre-meilleur', titre: 'the best of the 30 trials', texte: 'The repeat with another seed, trial 24: the gripper ends 0.05 cm from the target; the worst trial: 0.32 cm. Two seconds of simulation.', ref: 'R-282 · December 2' },
+	{ ex: 'Reaching a point', src: 'atteindre-meilleur', titre: 'the best of the 30 trials', texte: 'Trial 24, in the repeat with another seed: the gripper ends 0.05 cm from the target. The worst trial ends 0.32 cm away. Two seconds of simulation.', ref: 'R-282 · December 2' },
 	{ ex: 'Following a target', src: 'suivre-meilleur', titre: 'the best of the 30 trials', texte: 'The target travels a figure eight; from 1.5 to 5 seconds, the gripper’s average gap is 0.15 cm. In the worst of the 30 trials, on a circle: 0.35 cm.', ref: 'R-285 · December 2' },
-	{ ex: 'Holding against a push', src: 'tenir-plus-grand-ecart', titre: 'the learned arm, under the push that moves it most', texte: 'Trial 26, the one of the 30 where the gripper is pushed farthest: a 47.1-newton push on the jaw, for 0.16 s, moves it up to 47.7 cm from its pose. It is back within 1 cm 0.78 s after the push ends, and ends 0.18 cm away.', ref: 'R-287 · R-300 · December 3' },
+	{ ex: 'Holding against a push', src: 'tenir-plus-grand-ecart', titre: 'the learned arm, under the push that moves it most', texte: 'Trial 26, the one of the 30 where the gripper is pushed farthest: a 47.1-newton push on the jaw, for 0.16 s, moves it up to 47.7 cm from its pose. Once the push ends, it takes 0.78 s to come back within 1 cm. It ends 0.18 cm away.', ref: 'R-287 · R-300 · December 3' },
 	{ ex: 'Tracing', src: 'tracer-carre', titre: 'a 10 cm square', texte: 'A demonstration from the bench, not the worst trial: the 10 cm square, traced in 6 seconds, at a 0.33 cm average gap.', ref: 'R-288 · December 2' },
-	{ ex: 'Picking up a cube', src: 'prendre-decale-meilleur', titre: 'the best of the 30 trials, reference offset by 1.5 cm', texte: 'The same seed, trial 5: the motion is drawn for a cube seen 1.5 cm from where it really is; the arm, which sees the real cube, corrects, and lifts it 11.1 cm at the lowest point of the last 3 seconds.', ref: 'R-308 · December 5' },
+	{ ex: 'Picking up a cube', src: 'prendre-decale-meilleur', titre: 'the best of the 30 trials, reference offset by 1.5 cm', texte: 'Trial 5, same seed: the reference motion aims at a cube placed 1.5 cm away from where it really is. The arm sees the real cube and corrects. It holds the cube at least 11.1 cm up throughout the last 3 seconds.', ref: 'R-308 · December 5' },
 	{ ex: 'Sorting by colour', src: 'trier-choix-meilleur', titre: 'the best of the 30 trials, the bin chosen by the arm', texte: 'On December 6 (R-311), the best seed, trial 12: the arm itself chooses the red bin for the red cube, and places it there 0.06 cm from its centre, released, at rest.', ref: 'R-310 · R-311 · December 6' },
 ];
 // The LEAP hand: the captions read from mains.json (the hands page)
@@ -149,9 +149,10 @@ const minus = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 		<p class="p-sur">The films · up to December 10, 2026 · page reread on December 11, 2026</p>
 		<h1 class="p-titre">Our robots in motion</h1>
 		<p class="p-chapeau">
-			All simulated: none of these robots has been printed or built yet. Sorted by robot, then by exercise. For N0.1, the small printed
-			robot (MuJoCo, with the SG90’s real torques), each film shows the median robot of thirty starts, never the single best one; and one
-			failure, because failures are what we learn from most. For the others, each caption says how the trial was chosen.
+			All these films are simulated: none of these robots has been printed or built yet. They are sorted by robot, then by exercise.
+			For N0.1, the small robot designed to be printed, each film shows the median robot of thirty starts, never the single best one. The
+			simulation (MuJoCo) applies the real torques of its SG90 servos. We also show one failure, because failures are what we learn from
+			most. For the other robots, each caption says how the trial was chosen.
 		</p>
 		<nav class="f-sommaire" aria-label="The robots">
 			<a href="#grand">The large robot</a>
@@ -165,16 +166,17 @@ const minus = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 		<p class="p-code">The 80 cm robot · simulated</p>
 		<h2>Pick up a cube, carry it, put it on a table</h2>
 		<p>
-			Our current task, in simulation only (no large robot has been built yet): pick up a cube from the floor, stand up, carry it
-			1.86&nbsp;m, stop at the mark and put it on a table. The pick-up and the walk are learned; standing up and placing are programmed
-			motions. Out of 90 trials of the whole task, 83 succeed; the 7 failures are falls during the walk. The whole task is replayed in the
-			placing's physics engine, not the one the walk learned in: there the walk falls 7.8% of the time, against 1.1% in its own. That gap is the main reason it falls; we are working on it.
+			Out of 90 trials of the whole task, 83 succeed; the 7 failures are falls during the walk. This is our current task, in simulation
+			only (no large robot has been built yet): pick up a cube from the floor, stand up, carry it 1.86&nbsp;m, stop at the mark and put it
+			on a table. The pick-up and the walk are learned; standing up and placing are programmed motions. Why does the walk fall? The whole
+			task is replayed in the placing's physics engine, not the one the walk learned in. In that engine, the walk falls 7.8% of the time,
+			against 1.1% in its own. That gap is the main reason it falls; we are working on it.
 		</p>
 		<figure class="p-film">
 			<video src="/films/grand-robot/R-323-tache-entiere.mp4" poster="/films/grand-robot/R-323-tache-entiere.jpg" controls muted playsinline preload="none" aria-label="The large robot picks up a cube, carries it and puts it on a table, simulation"></video>
 			<figcaption>
 				<b>Pick up, carry, place: the whole task, in one piece</b>
-				<span>Each step starts from the exact state the previous one left. In this trial it stops less than a millimetre from the mark and places the cube 3&nbsp;mm from its target. A representative success chosen by hand, not drawn at random. Picking up, standing up and stopping at real speed; the walk sped up 2.5 times, the standing wait 6 times, the placing 1.5 times; the table did not exist in the simulation of the pick-up and the walk, it is added to the film. (Captions in the film are in French.)</span>
+				<span>Each step starts from the exact state the previous one left. In this trial, the robot stops less than a millimetre from the mark and places the cube 3&nbsp;mm from its target. It is a representative success, chosen by hand, not drawn at random. Film speed: real time for picking up, standing up and stopping; sped up 2.5 times for the walk, 6 times for the standing wait, 1.5 times for the placing. The table did not exist in the simulation of the pick-up and the walk: it is added to the film. (Captions in the film are in French.)</span>
 				<span class="p-ref">R-322 · R-323 · December 10</span>
 			</figcaption>
 		</figure>
@@ -183,7 +185,7 @@ const minus = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 				<video src="/films/grand-robot/R-319-prise-au-sol.mp4" poster="/films/grand-robot/R-319-prise-au-sol.jpg" controls muted playsinline preload="none"></video>
 				<figcaption>
 					<b>Picking up: the grasp from the floor</b>
-					<span>The cube sits 2&nbsp;cm from where it is expected; the robot crouches, clamps it against two small stops that centre it, lifts it and stands up with it. 30 trials out of 30, with the cube in place or shifted by 1 or 2&nbsp;cm. The middle trial (its lift height is the median of the 30). Crouching sped up 1.5 times, the grasp in slow motion (half speed), standing up sped up 1.2 times.</span>
+					<span>30 successes out of 30 trials, with the cube in place or shifted by 1 or 2&nbsp;cm. Here, the cube sits 2&nbsp;cm from where it is expected. The robot crouches, clamps the cube against two small stops that centre it, lifts it and stands up with it. We show the middle trial: its lift height is the median of the 30. Film speed: crouching sped up 1.5 times, the grasp slowed to half speed, standing up sped up 1.2 times.</span>
 					<span class="p-ref">R-319 · December 9</span>
 				</figcaption>
 			</figure>
@@ -191,7 +193,7 @@ const minus = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 				<video src="/films/grand-robot/R-320-derive-pilote.mp4" poster="/films/grand-robot/R-320-derive-pilote.jpg" controls muted playsinline preload="none"></video>
 				<figcaption>
 					<b>Carrying while walking straight</b>
-					<span>Without correction the robot slowly slides to its right as it walks and stops 7.8&nbsp;cm off its line (red trace). With a heading pilot aiming at the line, the same start ends 1.2&nbsp;cm off (blue trace). The trial with the clearest gap among those that stayed up, chosen to show it; on the R-320 bench this walk stops correctly 12 times out of 30 without the pilot, about 21 with it (the average of seven identical benches). Sped up 4 times, each arrival held 2.5 s.</span>
+					<span>Without correction the robot slowly slides to its right as it walks and stops 7.8&nbsp;cm off its line (red trace). With a heading pilot, which steers it back toward the line, the same start ends 1.2&nbsp;cm off (blue trace). To show the effect, we chose the trial with the clearest gap among those that stayed up. On the R-320 bench, this walk stops correctly 12 times out of 30 without the pilot, and about 21 times with it (the average of seven identical benches). Film sped up 4 times; each arrival is held on screen for 2.5&nbsp;s.</span>
 					<span class="p-ref">R-320 · R-321 · the film’s bench replayed on December 10</span>
 				</figcaption>
 			</figure>
@@ -210,7 +212,7 @@ const minus = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 		<Replay3D essais={runs} langue="en" />
 		<p class="f-note">
 			N0.1’s record is {n01.vitesse.toFixed(2)}&nbsp;cm/s with {n01.debout} robots out of 30 standing ({n01.cahier}, {day(n01.date)}); the
-			studio film below shows its fastest with all 30 robots standing.
+			studio film below shows its fastest run with all 30 robots standing.
 		</p>
 	</section>
 
@@ -281,8 +283,8 @@ const minus = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 		<p class="p-code">The B0 arm · simulated</p>
 		<h2>One exercise at a time</h2>
 		<p>
-			The SO-ARM100 arm and its two-finger gripper, in simulation. One film per exercise; each has its rule, its figures and its other
-			films on <a href="/en/bras">the arm page</a>.
+			The SO-ARM100 arm and its two-finger gripper, in simulation. One film per exercise. Each exercise has its rule, its figures and
+			more films on <a href="/en/bras">the arm page</a>.
 		</p>
 		<div class="p-grille">
 			{
@@ -304,8 +306,8 @@ const minus = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 		<p class="p-code">The LEAP hand · simulated</p>
 		<h2>Opening, touching each finger, walking on its fingers</h2>
 		<p>
-			Carnegie Mellon University’s hand, as the MuJoCo Menagerie describes it (16 joints, 16 motors), studied on its own: it is not
-			mounted on any of our robots. The details on <a href="/en/mains">the hands page</a>.
+			The LEAP hand comes from Carnegie Mellon University. We use its model from the MuJoCo Menagerie, the simulator's collection of
+			robots (16 joints, 16 motors). We study it on its own: it is not mounted on any of our robots. The details on <a href="/en/mains">the hands page</a>.
 		</p>
 		<div class="p-grille">
 			<figure class="p-film">
@@ -320,7 +322,7 @@ const minus = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 				<video src="/films/grand-robot/R-317-main-opposition.mp4" poster="/films/grand-robot/R-317-main-opposition.jpg" controls muted playsinline preload="none" aria-label="The LEAP hand touches each finger with its thumb, simulation"></video>
 				<figcaption>
 					<b>Opposition: thumb to each finger</b>
-					<span>A learned robot hand touches the tip of its ring finger, index and middle finger with its thumb tip, even when its commands are shaken at random: 30 trials out of 30. The trial with the most precise contact. Slowed down three times.</span>
+					<span>The hand has learned to touch, with its thumb tip, the tip of its ring finger, index and middle finger: 30 trials out of 30, even when its commands are shaken at random. We show the trial with the most precise contact. Slowed down three times.</span>
 					<span class="p-ref">R-317 · December 7</span>
 				</figcaption>
 			</figure>
