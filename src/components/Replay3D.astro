@@ -418,7 +418,7 @@ const chrono = chronologie?.map((r) => {
 			renderer.setSize(w, h, false);
 			camera.aspect = w / h;
 			// plus étroit que haut (un téléphone) : reculer pour garder le robot et un peu de chemin dans l'image
-			const recul = camera.aspect < 1 ? 1.25 : camera.aspect < 1.4 ? 1.1 : 1;
+			const recul = 1.5 * (camera.aspect < 1 ? 1.25 : camera.aspect < 1.4 ? 1.1 : 1);   // 24.12 : 1,5 fois plus loin, le robot entier dans le cadre (il sortait par le haut)
 			decalage.set(0.1, 0.06, 0.9).multiplyScalar(recul);
 			camera.updateProjectionMatrix();
 		}
