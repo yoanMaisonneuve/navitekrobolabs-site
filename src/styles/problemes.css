@@ -1,0 +1,837 @@
+/* Le registre des problèmes ouverts (25.12.2026) : la pastille de statut, le compte par statut, la liste en une ligne par problème
+   (l'accueil et la page), la fiche de chaque problème (/problemes/, /en/problems/). Les jetons du site : src/styles/systeme.css.
+   Quatre statuts, quatre couleurs sobres et une forme chacune (IconeStatut.astro) : jamais la couleur seule, le mot est toujours écrit.
+   Ouvert : le gris de l'encre douce ; attaqué : l'orange du site (une étude tourne) ; résolu en partie : un bleu ; résolu : le vert. */
+
+:root {
+	--pr-ouvert: #5f636b;
+	--pr-attaque: #c2410c;
+	--pr-partiel: #2c5aa3;
+	--pr-resolu: #2f7a47;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--pr-ouvert: #a3a9b2;
+		--pr-attaque: #ff8a4c;
+		--pr-partiel: #8fb6f2;
+		--pr-resolu: #7cc492;
+	}
+}
+.pr-s-ouvert {
+	--s: var(--pr-ouvert);
+}
+.pr-s-attaque {
+	--s: var(--pr-attaque);
+}
+.pr-s-partiel {
+	--s: var(--pr-partiel);
+}
+.pr-s-resolu {
+	--s: var(--pr-resolu);
+}
+
+/* ---------- l'icône et la pastille ---------- */
+.pr-ico {
+	width: 12px;
+	height: 12px;
+	flex: none;
+	display: block;
+	overflow: visible;
+}
+.pr-onde {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: pr-onde 2.6s var(--ease) infinite;
+}
+@keyframes pr-onde {
+	0% {
+		opacity: 0.6;
+		transform: scale(0.55);
+	}
+	75%,
+	100% {
+		opacity: 0;
+		transform: scale(1.12);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.pr-onde {
+		animation: none;
+		opacity: 0.45;
+		transform: none;
+	}
+}
+.pr-pastille {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	padding: 0.4em 0.72em 0.4em 0.55em;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, var(--s) 42%, transparent);
+	background: color-mix(in srgb, var(--s) 9%, transparent);
+	color: var(--s);
+	font: 500 0.6875rem/1 var(--mono);
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.pr-pastille.pr-s-ouvert {
+	background: transparent;
+	border-color: var(--c-rule-fort);
+}
+
+/* ---------- le registre : le compte et la liste ---------- */
+.pr-registre {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
+	gap: clamp(1.25rem, 3vw, 2.5rem);
+	align-items: start;
+}
+.pr-compte {
+	padding: 1.5rem 1.5rem 1.25rem;
+	border-radius: var(--rayon-l);
+	background: var(--c-sunken);
+	border: 1px solid var(--c-rule);
+	min-width: 0;
+}
+/* la barre : une case par problème, rangées du plus avancé au moins avancé */
+.pr-barre {
+	display: flex;
+	gap: 3px;
+	margin: 0 0 1.25rem;
+}
+.pr-case {
+	flex: 1 1 0;
+	height: 10px;
+	border-radius: 3px;
+	background: var(--s);
+}
+.pr-case.pr-s-partiel {
+	background: color-mix(in srgb, var(--s) 78%, transparent);
+}
+.pr-case.pr-s-ouvert {
+	background: transparent;
+	box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--s) 70%, transparent);
+}
+.pr-comptes {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.pr-c {
+	display: grid;
+	grid-template-columns: 2.6rem minmax(0, 1fr);
+	align-items: baseline;
+	column-gap: 0.75rem;
+	padding: 0.55rem 0;
+	border-top: 1px solid var(--c-rule);
+}
+.pr-c b {
+	font-size: 1.5rem;
+	font-weight: 560;
+	letter-spacing: -0.03em;
+	line-height: 1;
+	font-variant-numeric: tabular-nums lining-nums;
+	color: var(--c-ink);
+}
+.pr-c b small {
+	font-size: 0.42em;
+	font-weight: 500;
+	letter-spacing: -0.005em;
+	margin-left: 0.15em;
+	color: var(--c-muted);
+}
+.pr-c-mot {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--c-ink-2);
+	font-size: var(--t-petit);
+	line-height: 1.35;
+}
+.pr-c-mot .pr-ico {
+	color: var(--s);
+}
+.pr-c-def {
+	grid-column: 2;
+	font-size: var(--t-note);
+	line-height: 1.45;
+	color: var(--c-muted);
+	margin-top: 0.3rem;
+}
+/* le grand compte de l'accueil : combien sont résolus */
+.pr-accueil .pr-c.pr-s-resolu {
+	display: block;
+	border-top: 0;
+	padding: 0 0 1.1rem;
+}
+.pr-accueil .pr-c.pr-s-resolu b {
+	display: block;
+	font-size: var(--t-chiffre);
+	letter-spacing: -0.04em;
+	margin-bottom: 0.55rem;
+}
+.pr-accueil .pr-c.pr-s-resolu b small {
+	font-size: 0.4em;
+	letter-spacing: -0.01em;
+	margin-left: 0.2em;
+	color: var(--c-ink-2);
+}
+.pr-accueil .pr-c.pr-s-resolu .pr-c-def {
+	display: block;
+	max-width: 22rem;
+}
+.pr-tout {
+	margin: 0.9rem 0 0;
+	padding-top: 0.9rem;
+	border-top: 1px solid var(--c-rule);
+}
+.pr-tout a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 32px;
+	color: var(--c-ink);
+	font-weight: 500;
+	font-size: var(--t-petit);
+	letter-spacing: -0.008em;
+	text-decoration: none;
+}
+.pr-tout a:hover {
+	color: var(--c-accent);
+}
+
+/* la liste : un problème par ligne, toute la ligne est le lien */
+.pr-liste {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border-top: 1px solid var(--c-rule-fort);
+	min-width: 0;
+}
+.pr-liste > li {
+	border-bottom: 1px solid var(--c-rule);
+}
+.pr-ligne {
+	display: grid;
+	grid-template-columns: 2.6rem minmax(0, 1fr) auto 1rem;
+	align-items: center;
+	column-gap: 1rem;
+	min-height: 3.35rem;
+	padding: 0.7rem 0.75rem;
+	color: var(--c-ink);
+	text-decoration: none;
+	transition: background 0.2s;
+}
+.pr-ligne:hover {
+	background: var(--c-sunken);
+}
+.pr-n {
+	font: 500 0.78rem/1 var(--mono);
+	letter-spacing: 0.02em;
+	font-variant-numeric: tabular-nums;
+	color: var(--c-muted);
+}
+.pr-nobr {
+	white-space: nowrap;
+}
+.pr-t {
+	font-size: 1rem;
+	font-weight: 500;
+	letter-spacing: -0.012em;
+	line-height: 1.35;
+	text-wrap: pretty;
+}
+.pr-ligne:hover .pr-t {
+	color: var(--c-accent);
+}
+.pr-ligne .pr-pastille {
+	justify-self: end;
+}
+.pr-va {
+	color: var(--c-muted);
+	font-size: 0.95rem;
+	justify-self: end;
+}
+.pr-ligne:hover .pr-va {
+	color: var(--c-accent);
+}
+
+/* la variante de la page : le compte en quatre cases, avec les définitions ; la liste dessous */
+.pr-page {
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(2rem, 4vw, 2.75rem);
+}
+.pr-page .pr-compte {
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 0;
+}
+.pr-page .pr-barre {
+	margin-bottom: 0;
+}
+.pr-page .pr-comptes {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin-top: 1rem;
+	border-top: 1px solid var(--c-rule-fort);
+}
+.pr-page .pr-c {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	padding: 1rem 1rem 0 0;
+	border-top: 0;
+	min-width: 0;
+}
+.pr-page .pr-c + .pr-c {
+	padding-left: 1rem;
+	border-left: 1px solid var(--c-rule);
+}
+.pr-page .pr-c b {
+	font-size: var(--t-chiffre-s);
+	letter-spacing: -0.035em;
+}
+.pr-page .pr-c-def {
+	margin-top: 0.1rem;
+}
+
+/* ---------- les fiches ---------- */
+.pb-liste {
+	margin-top: clamp(3rem, 7vw, 4.5rem);
+}
+.pb {
+	display: grid;
+	grid-template-columns: 4.75rem minmax(0, 1fr);
+	grid-template-areas:
+		'n statut'
+		'n titre'
+		'. enonce'
+		'. fiche'
+		'. pistes';
+	column-gap: 1.25rem;
+	padding: clamp(2.25rem, 5vw, 3.25rem) 0;
+	border-top: 1px solid var(--c-rule-fort);
+}
+.pb-n {
+	grid-area: n;
+	align-self: start;
+	font-family: var(--display);
+	font-weight: 500;
+	font-size: clamp(2.4rem, 1.8rem + 1.8vw, 3.25rem);
+	line-height: 0.9;
+	letter-spacing: -0.035em;
+	font-variant-numeric: lining-nums;
+	color: var(--c-muted);
+	text-decoration: none;
+	transition: color 0.2s;
+}
+.pb-n:hover,
+.pb:target .pb-n {
+	color: var(--s);
+}
+.pb-statut {
+	grid-area: statut;
+	margin: 0 0 0.85rem;
+	line-height: 1;
+}
+.pb-titre {
+	grid-area: titre;
+	margin: 0;
+	font-family: var(--display);
+	font-weight: 500;
+	font-optical-sizing: auto;
+	font-size: var(--t-h2-s);
+	line-height: 1.1;
+	letter-spacing: var(--ls-titre);
+	font-variant-numeric: lining-nums proportional-nums;
+	text-wrap: balance;
+}
+.pb-enonce {
+	grid-area: enonce;
+	margin: 1rem 0 1.6rem;
+	font-size: 1.125rem;
+	line-height: 1.6;
+	letter-spacing: -0.008em;
+	color: var(--c-ink);
+	max-width: var(--mesure);
+}
+.pb-fiche {
+	grid-area: fiche;
+	margin: 0;
+	border-top: 1px solid var(--c-rule);
+}
+.pb-fiche > div {
+	display: grid;
+	grid-template-columns: 8.75rem minmax(0, 1fr);
+	column-gap: 1.25rem;
+	padding: 0.95rem 0;
+	border-bottom: 1px solid var(--c-rule);
+}
+.pb-fiche > div:last-child {
+	border-bottom: 0;
+}
+.pb-fiche dt {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	align-self: start;
+	padding-top: 0.28rem;
+	font: 500 0.6875rem/1.35 var(--mono);
+	letter-spacing: var(--ls-sur);
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+.pb-fiche dd {
+	margin: 0;
+	min-width: 0;
+	font-size: var(--t-petit);
+	line-height: 1.6;
+	color: var(--c-ink-2);
+}
+.pb-fiche ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.55rem;
+}
+.pb-fiche li:not(.pb-piste) {
+	position: relative;
+	padding-left: 1.05rem;
+}
+.pb-fiche li:not(.pb-piste)::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0.72em;
+	width: 0.42rem;
+	height: 1.5px;
+	border-radius: 1px;
+	background: var(--c-rule-fort);
+}
+/* les références d'études : en petit, jamais coupées au trait d'union */
+.pr-ref {
+	font-family: var(--mono);
+	font-size: 0.78em;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	color: var(--c-muted);
+}
+a.pr-ref {
+	color: var(--c-accent);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--c-accent-bright) 55%, transparent);
+	text-underline-offset: 3px;
+}
+/* l'étude en cours : un point qui bat, dans la couleur des problèmes attaqués */
+.pb-direct {
+	position: relative;
+	width: 7px;
+	height: 7px;
+	flex: none;
+	border-radius: 50%;
+	background: var(--pr-attaque);
+}
+.pb-direct::after {
+	content: '';
+	position: absolute;
+	inset: -4px;
+	border-radius: 50%;
+	border: 1.2px solid var(--pr-attaque);
+	animation: pr-onde 2.6s var(--ease) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+	.pb-direct::after {
+		animation: none;
+		opacity: 0;
+	}
+}
+.pb-encours dt {
+	color: var(--pr-attaque);
+}
+.pb-encours dd {
+	color: var(--c-ink);
+}
+.pb-prochaine dd {
+	color: var(--c-ink);
+	font-weight: 500;
+	letter-spacing: -0.006em;
+}
+.pb-etudes dd {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.2rem 0.9rem;
+	padding-top: 0.12rem;
+}
+.pb-etudes .pr-ref {
+	font-size: 0.78rem;
+}
+.pb-fr {
+	font-size: var(--t-note);
+	color: var(--c-muted);
+}
+
+/* les pistes : la recommandation en tête (la piste à essayer en premier), puis chaque piste numérotée, son titre et son idée en clair,
+   sa pastille (divergente : elle sort de ce qu'on fait déjà ; plus de la même chose : elle le prolonge), le reste dans un détail repliable */
+.pb-pistes {
+	grid-area: pistes;
+	margin-top: 2rem;
+	min-width: 0;
+}
+.pb-pistes-titre {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.35rem 0.75rem;
+	margin: 0 0 0.85rem;
+	font: 500 0.6875rem/1.35 var(--mono);
+	letter-spacing: var(--ls-sur);
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+.pb-pistes-compte {
+	color: var(--c-muted);
+}
+.pb-pistes-compte::before {
+	content: '·';
+	margin-right: 0.75rem;
+}
+.pb-reco {
+	display: grid;
+	gap: 0.3rem;
+	margin: 0 0 1.1rem;
+	padding: 0.9rem 1.1rem 1rem;
+	border-radius: var(--rayon);
+	border: 1px solid color-mix(in srgb, var(--c-accent-bright) 28%, transparent);
+	background: var(--c-accent-doux);
+	color: var(--c-ink);
+	font-size: var(--t-petit);
+	line-height: 1.6;
+	max-width: 44rem;
+}
+.pb-reco b {
+	font: 500 0.6875rem/1.35 var(--mono);
+	letter-spacing: var(--ls-sur);
+	text-transform: uppercase;
+	color: var(--c-accent);
+}
+.pb-pistes-liste {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border-top: 1px solid var(--c-rule);
+}
+.pb-piste {
+	display: grid;
+	grid-template-columns: 2rem minmax(0, 1fr);
+	column-gap: 0.75rem;
+	padding: 0.95rem 0 0.85rem;
+	border-bottom: 1px solid var(--c-rule);
+}
+.pb-piste-n {
+	padding-top: 0.42rem;
+	font: 500 0.72rem/1 var(--mono);
+	font-variant-numeric: tabular-nums;
+	color: var(--c-muted);
+}
+.pb-piste-corps {
+	min-width: 0;
+}
+.pb-piste-tete {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem 0.6rem;
+	margin: 0 0 0.35rem;
+}
+.pb-piste-tete b {
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: -0.012em;
+	line-height: 1.35;
+	color: var(--c-ink);
+}
+.pb-idee {
+	margin: 0;
+	font-size: var(--t-petit);
+	line-height: 1.6;
+	color: var(--c-ink-2);
+	max-width: var(--mesure);
+}
+.pb-plus {
+	margin-top: 0.35rem;
+}
+.pb-plus summary {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 40px;
+	list-style: none;
+	cursor: pointer;
+	font-size: var(--t-note);
+	color: var(--c-muted);
+	transition: color 0.2s;
+}
+.pb-plus summary::-webkit-details-marker {
+	display: none;
+}
+.pb-plus summary::before {
+	content: '+';
+	display: inline-grid;
+	place-items: center;
+	width: 1.15rem;
+	height: 1.15rem;
+	border-radius: 50%;
+	border: 1px solid var(--c-rule-fort);
+	font: 500 0.8rem/1 var(--mono);
+	color: var(--c-accent);
+	transition: transform 0.25s var(--ease);
+}
+.pb-plus[open] summary::before {
+	transform: rotate(45deg);
+}
+.pb-plus summary:hover {
+	color: var(--c-ink);
+}
+.pb-plus dl {
+	display: grid;
+	gap: 0.7rem;
+	margin: 0.2rem 0 0.35rem;
+	padding: 0.85rem 1rem 0.9rem;
+	border-radius: var(--rayon-s);
+	border: 1px solid var(--c-rule);
+	background: var(--c-sunken);
+}
+.pb-plus dl > div {
+	display: grid;
+	grid-template-columns: 7.75rem minmax(0, 1fr);
+	gap: 0.2rem 1rem;
+}
+.pb-plus dt {
+	padding-top: 0.2rem;
+	font: 500 0.64rem/1.4 var(--mono);
+	letter-spacing: var(--ls-sur);
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+.pb-plus dd {
+	margin: 0;
+	min-width: 0;
+	font-size: var(--t-note);
+	line-height: 1.55;
+	color: var(--c-ink-2);
+}
+.pr-adresse {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--c-accent-bright) 55%, transparent);
+	text-underline-offset: 3px;
+	overflow-wrap: anywhere;
+}
+.pr-adresse:hover {
+	color: var(--c-accent);
+}
+.pr-marque {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	padding: 0.36em 0.65em 0.36em 0.5em;
+	border-radius: 999px;
+	font: 500 0.64rem/1 var(--mono);
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.pr-marque svg {
+	width: 11px;
+	height: 11px;
+	flex: none;
+}
+.pr-marque-div {
+	color: var(--c-ink);
+	border: 1px solid var(--c-ink-2);
+}
+.pr-marque-meme {
+	color: var(--c-muted);
+	border: 1px dashed var(--c-rule-fort);
+}
+/* l'essai d'une piste (champ facultatif) : une pastille à côté du titre, la phrase sous l'idée ; la couleur suit le verdict, le mot est écrit */
+.pr-essai {
+	--v: var(--c-muted);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	padding: 0.36em 0.65em 0.36em 0.5em;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, var(--v) 42%, transparent);
+	background: color-mix(in srgb, var(--v) 9%, transparent);
+	color: var(--v);
+	font: 500 0.64rem/1 var(--mono);
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.pr-essai svg {
+	width: 11px;
+	height: 11px;
+	flex: none;
+}
+.pr-essai-tient {
+	--v: var(--pr-resolu);
+}
+.pr-essai-non {
+	--v: var(--c-non);
+}
+.pr-essai-moitie {
+	--v: var(--pr-partiel);
+}
+.pr-essai-cours {
+	--v: var(--pr-attaque);
+}
+.pb-essai-resume {
+	margin: 0.45rem 0 0;
+	padding-left: 0.75rem;
+	border-left: 2px solid var(--c-rule-fort);
+	font-size: var(--t-note);
+	line-height: 1.55;
+	color: var(--c-ink);
+	max-width: var(--mesure);
+}
+
+/* ---------- la tablette et le téléphone ---------- */
+@media (max-width: 1023.98px) {
+	.pr-accueil {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.pr-accueil .pr-compte {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: 2rem;
+	}
+	.pr-accueil .pr-barre {
+		grid-column: 1 / -1;
+	}
+	.pr-accueil .pr-comptes {
+		display: contents;
+	}
+	.pr-accueil .pr-c.pr-s-resolu {
+		grid-column: 1;
+		grid-row: 2 / span 3;
+	}
+	.pr-accueil .pr-c:not(.pr-s-resolu) {
+		grid-column: 2;
+	}
+	.pr-accueil .pr-tout {
+		grid-column: 1 / -1;
+	}
+}
+@media (max-width: 640px) {
+	.pr-compte {
+		padding: 1.15rem 1.1rem 1rem;
+	}
+	.pr-accueil .pr-compte {
+		display: block;
+	}
+	/* au téléphone, les trois autres comptes sur une ligne */
+	.pr-accueil .pr-comptes {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.pr-accueil .pr-c.pr-s-resolu {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+	.pr-accueil .pr-c:not(.pr-s-resolu) {
+		grid-column: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding: 0.75rem 0.6rem 0.15rem 0;
+		border-top: 1px solid var(--c-rule);
+	}
+	.pr-accueil .pr-c:not(.pr-s-resolu) + .pr-c {
+		padding-left: 0.75rem;
+		border-left: 1px solid var(--c-rule);
+	}
+	.pr-accueil .pr-c:not(.pr-s-resolu) .pr-c-mot {
+		font-size: var(--t-note);
+		align-items: flex-start;
+		gap: 0.4rem;
+	}
+	.pr-accueil .pr-c:not(.pr-s-resolu) .pr-c-mot .pr-ico {
+		margin-top: 0.15rem;
+	}
+	.pr-ligne {
+		grid-template-columns: 2.25rem minmax(0, 1fr);
+		row-gap: 0.45rem;
+		column-gap: 0.6rem;
+		padding: 0.85rem 0.25rem;
+		align-items: start;
+	}
+	.pr-n {
+		padding-top: 0.22rem;
+	}
+	.pr-ligne .pr-pastille {
+		grid-column: 2;
+		justify-self: start;
+	}
+	.pr-va {
+		display: none;
+	}
+	.pr-page .pr-comptes {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.pr-page .pr-c {
+		padding: 0.9rem 0.9rem 0.9rem 0;
+		border-bottom: 1px solid var(--c-rule);
+	}
+	.pr-page .pr-c + .pr-c {
+		padding-left: 0;
+		border-left: 0;
+	}
+	.pr-page .pr-c:nth-child(even) {
+		padding-left: 0.9rem;
+		border-left: 1px solid var(--c-rule);
+	}
+	.pb {
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-areas:
+			'n statut'
+			'titre titre'
+			'enonce enonce'
+			'fiche fiche'
+			'pistes pistes';
+		column-gap: 0.85rem;
+		align-items: center;
+	}
+	.pb-n {
+		font-size: 2rem;
+		align-self: center;
+		margin-bottom: 0.85rem;
+	}
+	.pb-statut {
+		justify-self: start;
+	}
+	.pb-enonce {
+		font-size: 1.0625rem;
+	}
+	.pb-fiche > div {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0.4rem;
+	}
+	.pb-fiche dt {
+		padding-top: 0;
+	}
+	.pb-piste {
+		grid-template-columns: 1.7rem minmax(0, 1fr);
+		column-gap: 0.5rem;
+	}
+	.pb-plus dl > div {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

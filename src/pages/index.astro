@@ -6,6 +6,8 @@
  * « Où on en est » en trois lignes, un chiffre lu des données et un film chacune ; le film 3D par défaut est celui du robot nommé en premier
  * (N0.8) ; les codes internes descendent dans les sections de détail, avec un lexique en bas de page ; la courbe des records de tous nos
  * robots ; « En ce moment » lu de src/data/etat-site.json (navitek-sim/exporter_etat_site.py, la file de la tour).
+ * 25.12.2026 : « Nos problèmes ouverts, par ordre d'importance » (RegistreProblemes.astro, lu de src/data/problemes.json), juste après « Où on
+ * en est » : ce qui marche d'abord, ce qui bloque encore ensuite, avant la démo 3D. Les fiches entières : /problemes/.
  * Les chiffres, jamais à la main : derniers-records.json (exporter_derniers_records.py), etat-site.json (exporter_etat_site.py, dont la
  * tâche du grand robot lue de R-323 § 6), catalogues.json (le bras), mains.json (la main), labo.json (les compteurs du journal,
  * exporter_labo_navitek.py), temps-pour-tenir.json (R-326). Le contrat du juge : pilotage/juges/2026-12-11-0632-site-a-structure-accueil
@@ -15,6 +17,8 @@ import Base from '../layouts/Base.astro';
 import Replay3D from '../components/Replay3D.astro';
 import CourbeRecords from '../components/CourbeRecords.astro';
 import TempsApprendre from '../components/TempsApprendre.astro';
+import RegistreProblemes from '../components/RegistreProblemes.astro';
+import { miseAJour } from '../lib/problemes';
 import labo from '../data/labo.json';
 import derniers from '../data/derniers-records.json';
 import etat from '../data/etat-site.json';
@@ -192,6 +196,20 @@ const afficheAgenda = dernierJour?.films?.find((f: any) => f.affiche)?.affiche ?
 				</div>
 			</li>
 		</ol>
+	</section>
+
+	<section class="h-bloc p-large" id="problemes" aria-labelledby="problemes-titre">
+		<div class="h-entete h-entete-ligne">
+			<div>
+				<p class="p-code">Le registre · mis à jour le {jour(miseAJour())} · tout est simulé</p>
+				<h2 id="problemes-titre">Nos problèmes ouverts, par ordre d'importance</h2>
+			</div>
+			<p class="h-entete-note">
+				Ce qui nous bloque encore, chacun énoncé simplement avec son statut, comme les problèmes du millénaire. Nous les publions pour que
+				d'autres s'y attaquent aussi.
+			</p>
+		</div>
+		<RegistreProblemes langue="fr" />
 	</section>
 
 	<section class="h-bloc h-scene p-large" id="rejeu" aria-labelledby="rejeu-titre">

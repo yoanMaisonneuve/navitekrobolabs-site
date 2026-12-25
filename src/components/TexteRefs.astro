@@ -1,0 +1,20 @@
+---
+/**
+ * Un texte du registre des problèmes, ses références d'études (R-NNN) montrées en petit et jamais coupées, liées quand le cahier est en
+ * ligne, et ses adresses web (les sources des pistes) liées (src/lib/problemes.ts, morceaux). Le texte n'est pas changé.
+ */
+import { morceaux } from '../lib/problemes';
+const { t, hreflang } = Astro.props as { t: string; hreflang?: string };
+---
+
+{
+	morceaux(t).map((m) =>
+		m.adresse ? (
+			<a class="pr-adresse" href={m.adresse} rel="noopener">{m.t}</a>
+		) : m.ref ? (
+			m.lien ? <a class="pr-ref" href={m.lien} hreflang={hreflang}>{m.t}</a> : <span class="pr-ref">{m.t}</span>
+		) : (
+			m.t
+		)
+	)
+}

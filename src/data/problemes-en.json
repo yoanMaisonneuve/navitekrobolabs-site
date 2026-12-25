@@ -1,0 +1,601 @@
+{
+  "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
+  "mis_a_jour": "2026-12-25 09:30",
+  "statuts": {
+    "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
+    "attaque": "A study is running on it right now.",
+    "partiel": "Solved for some of the bodies or cases; the rest is open.",
+    "resolu": "Solved, with the proof published and redone on new seeds."
+  },
+  "problemes": [
+    {
+      "id": "P1",
+      "titre": "Does a policy learned in simulation hold up on a real robot?",
+      "enonce": "Everything our robots can do, they learned in a simulator. A real servo has play, delay, and a force that drops as it heats up. The problem: a movement learned in simulation that works on the printed robot, on the first try or nearly.",
+      "pourquoi": "It is the difference between a demonstration and a robot. As long as it stays open, no other result leaves the screen.",
+      "statut": "ouvert",
+      "ce_qu_on_sait": [
+        "A robot trained in a copy of the simulator whose settings have been re-fitted does as well, replayed in the original, as a robot trained in the original (R-413).",
+        "An unknown dead zone can be learned completely: 128 robots out of 128 stay standing with ±0.5° and ±1° of play (R-422).",
+        "N2 holds its posture despite sensor noise when a filter cleans its measurements, but not with 20 ms of delay (R-418).",
+        "No real servo has been measured yet: the play, the delay and the force-speed curve of an SG90 are assumed, not measured."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "Measure a real SG90 on a bench (a known load, a video) and put its numbers into the simulator.",
+      "etudes": [
+        "R-413",
+        "R-418",
+        "R-422"
+      ],
+      "pistes": [
+        {
+          "titre": "Removing the play with an elastic band, instead of learning it",
+          "idee": "An elastic band stretched across each joint keeps the gear teeth always pressed against the same side: the play is never crossed. Instead of modelling the dead zone, we remove it from the body, for a few cents. It is the principle of anti-backlash gears in mechanics.",
+          "source": "The classic principle of anti-backlash gears with a preload spring (for example Design News, “Torsion spring assembly fights backlash”, https://www.designnews.com/assembly/torsion-spring-assembly-fights-backlash). For an SG90: the agent's own idea, with no source.",
+          "difference": "Everything we have done learns or re-fits the defect (the twin of R-413, the dead zone of R-422). Here we change the body so that the defect no longer exists. The elastics of N0.7 and N0.8 (R-265, R-270) were there for strength, never for play.",
+          "premier_essai": "On the laptop, 5 min: the R-422 bench (a ±1° dead zone), plus a constant torque of 10 to 20% of the maximum torque on each leg servo, in the direction gravity already pushes; count the robots standing out of 128 starts, with and without. Then, on a real SG90 with an office rubber band: the play of the horn measured by hand and with a phone, with and without (10 min, $0). The risk to state: the preload eats torque in one direction, and the leg servos are already at their maximum force part of the time.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "From slow to brisk: the gap measured as a speed",
+          "idee": "A toddler cruises along the furniture before walking alone. On the real robot, we first play the reference walk four times slower, almost static, where errors in the dynamics hardly count, then twice as slow, then at normal speed. The speed at which the real robot falls, compared with the speed at which the simulated one falls, measures the gap in a single number.",
+          "source": "Adolph, Berger & Leo (2011), “Developmental continuity? Crawling, cruising, and walking”, Developmental Science 14(2):306-318.",
+          "difference": "The plan was to measure a servo on a bench before any trial of the whole robot. Here the first real trial can hardly fail, and the gap is read on the whole robot, not part by part.",
+          "premier_essai": "On the laptop, 5 min: in rl_n0.py, N0.1's reference walk played open-loop, with no policy, at ×0.25, ×0.5 and ×1; at what speed does the simulated N0.1 fall? If ×0.25 holds, it is the first trial of the printed robot, with no network at all.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Choosing the policy by its margin, not its score",
+          "idee": "A child learning to walk has very imprecise muscles and senses; it walks anyway because its gait leaves a margin. Instead of making the simulator more faithful, we choose, among the policies already learned, the one that tolerates the widest range of defects: delay, play, torque that drops.",
+          "source": "Adolph et al. (2012), “How do you learn to walk? Thousands of steps and dozens of falls per day”, Psychological Science 23(11):1387-1394.",
+          "difference": "Our studies test one defect at a time on one policy (R-418, R-422). Here we measure an envelope for each policy, and the margin becomes the criterion for choosing.",
+          "premier_essai": "On the laptop, 5 min: 3 to 5 walking policies of N0.1 already trained, 32 starts each, a coarse grid (delay 0, 20, 40 ms; play 0, 1, 2°; full torque or −30%); is the policy with the largest standing volume the one with the best score?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Predicting the delay, as the brain does",
+          "idee": "Our nerves have 100 ms of delay and we walk anyway: the brain predicts the present state from the old state and the commands it has sent. The Smith predictor does the same in control engineering. We give N2's policy the state predicted 20 ms ahead instead of the measured state.",
+          "source": "Wolpert, Ghahramani & Jordan (1995), “An internal model for sensorimotor integration”, Science 269:1880-1882; Smith (1957), “Closer control of loops with dead time”, Chemical Engineering Progress 53:217-219.",
+          "difference": "R-418 showed that 20 ms of delay breaks N2's posture behind the observer, which does not compensate for delay. R-220 predicted the inertial unit to correct a changing world, not to cancel a delay: a neighbour, not the same thing.",
+          "premier_essai": "On the laptop, 5 min: the R-418 bench (noise and a 20 ms delay, 128 starts), the observer pushed 20 ms ahead by the linear model already written (calcul_r418.py); how many cells come back above 116 standing?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "A network that imitates the servo, and randomization",
+          "idee": "The state of the art: record a real actuator (command, angle, torque), learn a small network that reproduces it, put it in the simulator, and draw masses, friction and delays at random during training.",
+          "source": "Hwangbo et al. (2019), “Learning agile and dynamic motor skills for legged robots”, Science Robotics 4(26):eaau5872; Tobin et al. (2017), “Domain randomization for transferring deep neural networks from simulation to the real world”, IROS.",
+          "difference": "It is the family of our re-fitted twin (R-413) and of the dead zone (R-422), in a more complete form; it needs a real, instrumented servo.",
+          "premier_essai": "The SG90 bench already planned (a known load, a video at 240 frames per second), 30 min, then the servo network learned on the laptop in a few minutes.",
+          "plus_de_la_meme_chose": true
+        }
+      ],
+      "recommandation": "The elastic preload first: it can be tested on the laptop in 5 minutes on the R-422 bench and on a real SG90 for $0, and it removes a term from the gap instead of learning it. At the same time it gives the first measurement of a real servo, which everything else is missing."
+    },
+    {
+      "id": "P2",
+      "titre": "Going from one movement to the next without falling",
+      "enonce": "Knowing how to walk and how to stand is not enough: the robot has to go from one to the other. Stop in mid-walk, start again, change pace. Every transition is a moment when the robot falls.",
+      "pourquoi": "A useful robot chains movements together. Without the transitions, each movement stays an isolated demonstration.",
+      "statut": "attaque",
+      "ce_qu_on_sait": [
+        "Starting to walk from standing costs nothing on H1 (R-424).",
+        "H1 learns to stop from 1 m/s: 32, 31 and 32 robots out of 32, on three new seeds (R-425, R-428).",
+        "From 2.2 m/s it does not learn it, even with starts drawn only from fast walks: 6, 8 and 2 out of 32 (R-432).",
+        "N0.1, our 37.5 cm robot, learns it slowly: 1 to 11 out of 32 in 60 M steps (R-433); about 20 out of 32 at 150 M, on three seeds (R-434). Those that fail fall at the moment the standing policy takes over."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "Change the framing rather than the budget: blend the two policies during the transition (the crossfade, being tried), or teach the walking policy itself to stop.",
+      "etudes": [
+        "R-424",
+        "R-425",
+        "R-428",
+        "R-432",
+        "R-433",
+        "R-434"
+      ],
+      "pistes": [
+        {
+          "titre": "The crossfade between the two policies",
+          "idee": "In film, you don't cut from one scene to the next, you fade one into the other. N0.1 falls in the second when the standing policy takes over (R-433). We blend the two sets of target angles over 0.25 to 1 s, from 100% walking to 100% standing, instead of switching at once, without relearning anything.",
+          "source": "Animation blending in video games; in learning: Peng, Chang, Zhang, Abbeel & Levine (2019), “MCP: Learning Composable Hierarchical Control with Multiplicative Compositional Policies”, NeurIPS.",
+          "difference": "All our transitions are clean switches, followed by training (R-425 to R-434). Here there is no training: we test whether the fall comes from the switch itself.",
+          "premier_essai": "On the laptop, 5 min: the R-433 judge (32 starts, 10 s), walk 426012 then the best standing policy of R-434, with a linear fade of 0, 0.25, 0.5 and 1 s; count the robots standing and the robots stopped.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "It is the walk that stops, not the stance that catches it",
+          "idee": "In humans, the stop is prepared in the step before: the walk brakes, then you stand. We give the walking policy a “stop” signal (one bit) and a stopping reward over two steps, instead of asking the standing policy to catch a body in motion. The walking policy knows varied states; the standing policy has never seen a body in motion.",
+          "source": "Hase & Stein (1998), “Analysis of rapid stopping during human walking”, Journal of Neurophysiology 80(1):255-261.",
+          "difference": "We have always warm-started the STANDING policy with moving starts. Here we warm-start the WALKING policy; R-424 already shows that the other direction (from standing to walking) costs nothing.",
+          "premier_essai": "On the graphics card, under an hour: N0.1's walk (426012) warm-started for 20 M (about 7 min), the stop bit drawn at random, the reward “below 0.067 m/s within 1 s, standing”; the R-433 judge on the final policy.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "The capture point says how many steps it takes",
+          "idee": "A body in motion only stops if it puts its foot beyond its capture point (its position plus its speed divided by the pendulum's frequency). At 2.2 m/s, H1 probably cannot stop in one step: it needs several, and the standing policy has never learned braking steps. We compute it before training, then give that point to the policy.",
+          "source": "Pratt, Carff, Drakunov & Goswami (2006), “Capture Point: A Step toward Humanoid Push Recovery”, Humanoids 2006; Koolen et al. (2012), “Capturability-based analysis and control of legged locomotion, Part 1”, International Journal of Robotics Research 31(9).",
+          "difference": "We have used the capture point for the pushes on N1, N2 and N3 (R-058 to R-064, R-178), never for stopping from a fast walk. It turns “why R-432 fails” into a calculation.",
+          "premier_essai": "On the laptop, 1 min: on the 576 states of banque-r432 (H1 at 2.2 m/s) and banque-r433 (N0.1), the capture point against the longest possible stride; the number of braking steps needed. If fast H1 needs 3 or more and H1 at 1 m/s only one, the failure of R-432 is explained.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Learning to stop backwards: from almost stopped to moving fast",
+          "idee": "Instead of throwing the policy into starts at 2.2 m/s, we begin with almost-stopped starts, and raise the speed of the starts only once 80% succeed. We learn from the goal back to the problem, the way you learn a choreography from its end.",
+          "source": "Florensa, Held, Wulfmeier, Zhang & Abbeel (2017), “Reverse Curriculum Generation for Reinforcement Learning”, CoRL.",
+          "difference": "R-425 and R-432 draw their starts from a fixed bank (mixed or fast). Here the bank moves forward with the learner's level.",
+          "premier_essai": "On the graphics card, under an hour: H1, the R-425 recipe, the bank sorted by speed, its threshold raised from 0.5 to 2.2 m/s in stages; 60 M, one seed; C2 on the R-428 judge.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "A single policy commanded by speed",
+          "idee": "The state of the art: a single policy receives the desired speed as input; the command is changed at random during training, down to zero included. Stopping is no longer a transition between two policies, it is one value of the command.",
+          "source": "Rudin, Hoeller, Reist & Hutter (2022), “Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning”, CoRL.",
+          "difference": "We compose two separate policies. Here there is no transition left to learn; a command-driven task has to be written in the HumanoidBench pipeline.",
+          "premier_essai": "On the graphics card, under an hour (after the task's code): N0.1, the walk task with a command drawn between 0 and 0.44 m/s, changed every 3 s; 30 M; the R-433 judge with the command set to 0.",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "The crossfade first: 5 minutes on the laptop, no training, and it tells whether N0.1 falls because of the switch or because of its body. For H1 moving at 2.2 m/s, the capture-point calculation (1 minute) tells whether the failure of R-432 is structural before paying for another run."
+    },
+    {
+      "id": "P3",
+      "titre": "One rule to bring in any body",
+      "enonce": "We want a method that works for every robot, not one set of settings per robot. A new body should enter the same training pipeline through a simple description: its size, its speed, its strength, its fall height.",
+      "pourquoi": "That is what makes the method general: anyone will be able to print their own robot and train it without writing code.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "N0.1 (37.5 cm, 0.65 kg), then N2 (0.94 m, 12 kg), enter H1's pipeline through their description alone, without a single line of code of their own (R-426, R-431).",
+        "The rule measures size by the height of the head. For N2, whose legs are short, human walking copied angle for angle goes 26% too slowly (R-435).",
+        "The rule sees neither the real strength nor the real speed of the servos; N0.1 tops out when running, in two pipelines, for a reason we have not isolated yet (R-429)."
+      ],
+      "en_cours": "R-435 and R-436, on N2.",
+      "prochaine_attaque": "Measure each body instead of declaring it: a physical exam in the simulator (hip height, fall time, joint speed under load, the torque needed to stand).",
+      "etudes": [
+        "R-426",
+        "R-429",
+        "R-431",
+        "R-435"
+      ],
+      "pistes": [
+        {
+          "titre": "The physical exam: the description measured, not declared",
+          "idee": "A sports doctor doesn't ask how tall you are: they make you jump, bend, run. In the simulator, we put each body through four fixed tests: hip height, fall time with no command, the top speed of each joint under the body's weight, the share of torque needed to stand. The description becomes what the body does, not what we say about it.",
+          "source": "Alexander & Jayes (1983), “A dynamic similarity hypothesis for the gaits of quadrupedal mammals”, Journal of Zoology 201:135-152 (similarity taken from hip height).",
+          "difference": "The current rule reads the head height and derives everything from it (R-426). It missed N2's short legs (R-435) and the servos' speed (R-429). The exam sees both at once, and it applies to a body never seen before.",
+          "premier_essai": "On the laptop, 5 min: the four tests on H1, N0.1 and N2 from their XML files; does the exam predict N2's 26% slowness and N0.1's ceiling, which the head rule does not see?",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "à moitié",
+            "resume": "The exam sees what the head-height rule misses, in 1.5 s of computing; but the leg length chosen beforehand missed N2 (11 % slowness predicted for 27 %). The right measure, hip to ankle through the knee, was found afterwards: it remains to be tested. For N0.1, it rules out servo speed and points to their strength under the body's weight."
+          }
+        },
+        {
+          "titre": "Carrying movement over by the feet, not by the angles",
+          "idee": "In animation, you carry a movement over to another character by keeping what matters (where the feet land, the height of the pelvis), then recompute the angles. Copying angle for angle keeps the shape of the legs, not the stride. We keep the footprints, scaled by leg length, and solve for N2's angles.",
+          "source": "Gleicher (1998), “Retargetting Motion to New Characters”, SIGGRAPH 98.",
+          "difference": "Our N2 reference copies H1's angles (R-435): it walks at 0.551 m/s instead of 0.749, and at the right speed the stance foot would slide 11 mm per step.",
+          "premier_essai": "On the laptop, 5 min: the 641 poses of ref50-walk recomputed for N2 by inverse kinematics (feet and pelvis imposed); the reference's speed and the stance foot's slide, against 0.551 m/s.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Printing the body the rule knows",
+          "idee": "Our bodies are ours: we draw them. Instead of bending the rule for a short-legged body, we let the rule output proportions to print (the leg in the same ratio to height as on H1). Body and method are designed together.",
+          "source": "Ha (2019), “Reinforcement Learning for Improving Agent Design”, Artificial Life 25(4):352-365; Sims (1994), “Evolving Virtual Creatures”, SIGGRAPH 94.",
+          "difference": "We have always taken the body as given and adapted the pipeline. Here the rule also becomes a design rule. The risk, to be said: the method becomes less general for the bodies people already have.",
+          "premier_essai": "On the laptop, 5 min: N2's leg segments lengthened by 0.561 / 0.40 = 1.40 in its XML, the mass kept; the reference replayed angle for angle; does the speed rise to 0.749 m/s without sliding, and does N2 still stand with no policy (the m0b of R-431)?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "A policy that reads the morphology",
+          "idee": "The state of the art: a single network, often a transformer, receives the description of each joint and learns on dozens of bodies at once; a new body plugs in without relearning.",
+          "source": "Gupta, Fan, Ganguli & Fei-Fei (2022), “MetaMorph: Learning Universal Controllers with Transformers”, ICLR; Bohlinger et al. (2024), “One Policy to Run Them All: an End-to-end Learning Approach to Multi-Embodiment Locomotion”, CoRL.",
+          "difference": "Read in R-331, never tried. Our pipeline learns one policy per body, with a common scaling rule.",
+          "premier_essai": "On the graphics card, under an hour (after a day of code): a walking policy learned on H1, N0.1 and N2 at once, the observations padded to the same size and the description as input, 60 M; does each body reach 700?",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "The physical exam first: 5 minutes on the laptop, and it replaces a declared rule with measurements that see, at once, N2's short legs and the slowness of N0.1's servos. If it predicts these two known defects, the entry rule becomes a procedure we apply to any new body."
+    },
+    {
+      "id": "P4",
+      "titre": "Predicting the cost of learning before paying for it",
+      "enonce": "Learning a movement costs millions of simulation steps and hours on a graphics card. The problem: to say in advance, for a new body and a new movement, how much it will cost, within a factor of 1.5.",
+      "pourquoi": "Without a predicted cost, we know neither what to try nor when to give up. Each prediction is written down and sealed before the run, then compared with the measurement.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "Walking costs about the same number of steps on three very different bodies: 24.1 M for H1, 24.1 for N0.1, 18.1 for N2. This was predicted before the measurement (R-431).",
+        "The cost of a variant is predicted from the neighbouring task on the same body: a 22% gap on N0.1's walk guided by human walking (R-430), 0.25% on H1 with hands (R-423).",
+        "Predicting from standing up alone misses by a factor of 3, twice (R-426, R-431)."
+      ],
+      "en_cours": "R-435 and R-436 put these models to the test on N2 (the form, the run).",
+      "prochaine_attaque": "Test the invariance on a movement that is not locomotion.",
+      "etudes": [
+        "R-423",
+        "R-426",
+        "R-429",
+        "R-430",
+        "R-431"
+      ],
+      "pistes": [
+        {
+          "titre": "Probing the task with randomly drawn brains",
+          "idee": "Before training, we run 32 small randomly drawn networks and measure how much their score depends on their weights. If the score varies a lot, and in a readable way, the task is learned fast; if they all fall the same way, it is expensive. It is a measure of information, taken before paying.",
+          "source": "Furuta, Matsushima, Kozuno, Matsuo, Levine, Nachum & Gu (2021), “Policy Information Capacity: Information-Theoretic Measure for Task Complexity in Deep Reinforcement Learning”, ICML, PMLR 139:3541-3552, https://arxiv.org/abs/2103.12726.",
+          "difference": "Our models (V, P, I, A) predict a cost from other measured costs. This one measures the task itself, with no known cost: it works for a movement with no neighbour, like those of P8.",
+          "premier_essai": "On the laptop, 5 min: 32 random networks, 3 episodes each, on standing and walking, for H1, N0.1 and N2; does the order of the measure recover the six known cells (standing three times more expensive for H1, walking at about the same cost for all three)?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Reading the cost in the first minutes",
+          "idee": "Every study begins with a 2 M smoke test. We fit a curve to the first millions of steps and extrapolate when it will cross the threshold. The prediction corrects itself as the run goes on.",
+          "source": "Domhan, Springenberg & Hutter (2015), “Speeding up Automatic Hyperparameter Optimization of Deep Neural Networks by Extrapolation of Learning Curves”, IJCAI.",
+          "difference": "Our costs are sealed only once, beforehand. Here the prediction gets a second chance at 5 or 10% of the run, at no cost.",
+          "premier_essai": "On the laptop, 5 min: the progress logs already brought back (H1, N0.1, N2, standing and walking), a curve fitted to the first 4 M; does the predicted crossing fall within a factor of 1.5 of the measured one?",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "ne tient pas",
+            "resume": "The price cannot be read in the first 4 M steps: 0 correct predictions out of 24; the jump to the threshold comes late and all at once."
+          }
+        },
+        {
+          "titre": "Not predicting: knowing when to give up",
+          "idee": "We want a cost in order to know what to try and when to give up. The second question can be answered without the first: start several short seeds, keep the best half, double its budget, start again, like a tournament.",
+          "source": "Li, Jamieson, DeSalvo, Rostamizadeh & Talwalkar (2018), “Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization”, Journal of Machine Learning Research 18(185):1-52.",
+          "difference": "It changes the question: instead of a cost right within a factor of 1.5, a stopping rule that costs little even when we know nothing.",
+          "premier_essai": "On the laptop, 5 min: replay on past progress logs the rule “cut the lowest half at 10, 20 and 40 M”; the graphics-card hours saved, and the successes that would have been killed (R-434, which rises late, is the case to watch).",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "à moitié",
+            "resume": "Cutting the lowest half at 10, 20 and 40 M would save half the compute without losing a success, but 9 prices out of 16 would no longer be measured, and ranked by score the rule would keep the wrong robot for stopping."
+          }
+        },
+        {
+          "titre": "The scaling laws of reinforcement learning",
+          "idee": "The state of the art: the compute needed to reach a score follows a power law in the size of the network and the number of interactions. We measure the exponents on a few short runs, then extrapolate.",
+          "source": "Hilton, Tang & Schulman (2023), “Scaling laws for single-agent reinforcement learning”, https://arxiv.org/abs/2301.13442.",
+          "difference": "Our models vary the body and the task with a fixed network; scaling laws vary the network and the budget (R-343 only compared 4,096 and 16,384 worlds).",
+          "premier_essai": "On the graphics card, under an hour: N2's walk (the cheapest, 0.21 min per M), three network widths and two numbers of worlds; the slope on a log scale.",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "Probing with random brains first: it is the only lead that truly predicts before paying, with no measured neighbour, and the six cells we already know make a ready-made test in 5 minutes on the laptop. If it finds that standing costs H1 three times more, it becomes the first number on every sheet."
+    },
+    {
+      "id": "P5",
+      "titre": "Moving like a human, not just scoring well",
+      "enonce": "A robot trained on its score alone finds ways of moving that earn points without looking like anything. The problem: to get movement shaped like human movement, on every body and for every movement.",
+      "pourquoi": "A robot that moves like a human is safer to be around, easier to read and to correct, and its movements carry over better from one body to another.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "Walking has a human form on three bodies: H1, H1 with hands and N0.1, with the same recipe (human walking as the input, learning as the correction) (R-396, R-423, R-430).",
+        "Without this reference, N2 walks at an angle, its torso turned 30 to 40°, because the task pays only for moving forward (the film of R-431).",
+        "So far the form exists only for walking."
+      ],
+      "en_cours": "R-435: the human form on N2.",
+      "prochaine_attaque": "The form on a second movement (getting up, running).",
+      "etudes": [
+        "R-396",
+        "R-423",
+        "R-430",
+        "R-431",
+        "R-435"
+      ],
+      "pistes": [
+        {
+          "titre": "Economy makes the form",
+          "idee": "A very simple leg model that minimizes only energy rediscovers, on its own, slow walking and fast running, like ours. Instead of copying a reference for each movement, we pay for the least effort (the mechanical power per metre) and for left-right symmetry; the human form comes out of economy, for every movement.",
+          "source": "Srinivasan & Ruina (2006), “Computer optimization of a minimal biped model discovers walking and running”, Nature 439:72-75; Yu, Turk & Liu (2018), “Learning Symmetric and Low-Energy Locomotion”, ACM Transactions on Graphics 37(4), https://arxiv.org/abs/1801.08093.",
+          "difference": "Our recipe gives the form through a human reference, movement by movement (R-396, R-430). Economy needs no reference, so it extends to getting up or running with no data.",
+          "premier_essai": "On the laptop, 5 min: replay 8 starts of N2's angled walk (R-431) and of a tracked walk (R-435 if it is ready, otherwise N0.1 from R-430); the mechanical power per metre of each. If the human walk costs less, an energy term would choose it on its own.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "The head that looks where you are going",
+          "idee": "Humans keep the head steady and turned towards where they are going, whatever the movement, and much of how the torso is held follows from it. A single term drawn from physiology (the head's heading aligned with the velocity, a head that turns little) replaces several form criteria, and it holds for walking, running or climbing.",
+          "source": "Pozzo, Berthoz & Lefort (1990), “Head stabilization during various locomotor tasks in humans. I. Normal subjects”, Experimental Brain Research 82:97-106; Matthis, Yates & Hayhoe (2018), “Gaze and the Control of Foot Placement When Walking in Natural Terrain”, Current Biology 28(8):1224-1233.",
+          "difference": "N2 walks at an angle, its torso turned 30 to 40°, because HumanoidBench does not look at the heading (R-431). Our form grids count five hand-made criteria; here, a single principle.",
+          "premier_essai": "On the laptop, 5 min: on the replays of R-431 (N2 at an angle) and R-396 (H1 tracked), the gap between the head's heading and the velocity, and the head's rotation speed; does the measure tell the two apart? Then, on the graphics card, 20 M of N2 walking with this term.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "The founder's preferences as the judge",
+          "idee": "We show pairs of short clips to the founder, who clicks on the one that moves most like a human. A small model learns that taste, and the model becomes a reward. A backflip was learned this way with fewer than a thousand clicks.",
+          "source": "Christiano, Leike, Brown, Martic, Legg & Amodei (2017), “Deep reinforcement learning from human preferences”, NeurIPS.",
+          "difference": "Our eye judges after hours on the graphics card (the contact sheets). Here the eye enters the loop, a few seconds per click.",
+          "premier_essai": "On the laptop: 30 pairs drawn from the existing films (H1, N0.1, N2), 5 minutes of the founder's clicks, then a ranking learned on simple features; does it rank R-431's angled walk below the tracked walks?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "A discriminator of human movement",
+          "idee": "The state of the art: a second network learns to tell the robot's movements apart from those of a database of human motion capture, and the robot is paid to fool it. No more need to track a reference pose by pose: the whole database is used, for several movements.",
+          "source": "Peng, Ma, Abbeel, Levine & Kanazawa (2021), “AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control”, ACM Transactions on Graphics 40(4).",
+          "difference": "Our recipe tracks a single reference, with a correction of 0.5 rad. AMP takes an entire database and extends to other movements, but needs captures retargeted to each body.",
+          "premier_essai": "On the graphics card, under an hour (after the code): H1, walking, AMP on the ref50-walk poses alone; the form at the R-396 judge, against the recipe.",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "Economy first: the first trial reuses replays that already exist and tells in 5 minutes whether human walking is also the cheapest on our bodies. If so, a single term with no reference carries the form over to getting up and running, where the recipe needs one reference per movement."
+    },
+    {
+      "id": "P6",
+      "titre": "Making a small robot run",
+      "enonce": "At its size, N0.1 should run at 2.2 m/s to match a human running at 5 m/s. The problem: a 37.5 cm robot with cheap servos that really runs, with a flight phase.",
+      "pourquoi": "Running demands speed, strength and balance at the same time: it is the hardest test for a small body.",
+      "statut": "attaque",
+      "ce_qu_on_sait": [
+        "N0.1 tops out at 0.60 m/s, a quarter of the speed asked for, in two different pipelines (0.66 m/s in our simulator of the printed robot) (R-429).",
+        "This ceiling is not explained. In the HumanoidBench pipeline, its servos are limited in torque, not in speed; at N0.1's record in our simulator, no leg joint goes above 349°/s out of the 506 allowed (R-265). Balance and propulsion have never been separated."
+      ],
+      "en_cours": "R-436: does N2 run? If it stalls at the same fraction of its speed, our rule is to blame, not a servo.",
+      "prochaine_attaque": "Separate balance from propulsion: a helping hand at the sides that fades away bit by bit (the “parent's hand”).",
+      "etudes": [
+        "R-265",
+        "R-429",
+        "R-436"
+      ],
+      "pistes": [
+        {
+          "titre": "The parent's hand: help that fades away",
+          "idee": "A parent holds a child by the hands, then lets go bit by bit. We add to the simulator a force that holds N0.1 at the sides and carries part of its weight, reduced as it progresses. The first trial is above all a diagnosis: with the help, does it run? If so, the wall is balance; if not, it is the rhythm or the brain.",
+          "source": "Yu, Turk & Liu (2018), “Learning Symmetric and Low-Energy Locomotion”, ACM Transactions on Graphics 37(4) (the virtual assistant that fades as the learner progresses), https://arxiv.org/abs/1801.08093.",
+          "difference": "We have tried torque (the 6 V supply, R-262), a reward for flight (R-262), elastics (R-265, R-270), body shapes (R-264). Never help that fades away, and never a trial that separates balance from propulsion. Two facts point away from the servos: at the record, no joint goes above 349°/s out of the 506 allowed (R-265); in the HumanoidBench pipeline, N0.1's servos have no speed limit (R-436), and it still tops out at 0.60 m/s.",
+          "premier_essai": "On the graphics card, under an hour: N0.1, the run task, two variants of 40 M (about 13 min each): (a) a sideways spring on the pelvis alone; (b) the spring plus 40% of the weight carried. The forward speed at the end, against 0.60 m/s.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Hopping with both feet, like a sparrow",
+          "idee": "Many small birds hop with both feet together rather than run; crows switch from walking to hopping around a Froude number of 0.5. On two feet, no leg carries the body alone: the roll of the stance hip, N0.1's most loaded servo, no longer has to hold the sideways balance, and both legs push together.",
+          "source": "Hayes & Alexander (1983), “The hopping gaits of crows (Corvidae) and other bipeds”, Journal of Zoology 200(2):205-213; hopping on a real biped: Siekmann, Godse, Fern & Hurst (2021), “Sim-to-Real Learning of All Common Bipedal Gaits via Periodic Reward Composition”, ICRA, https://arxiv.org/abs/2011.01387.",
+          "difference": "All our runs alternate the legs. Here we change the gait, not the settings: the flight phase comes from a two-legged hop.",
+          "premier_essai": "On the laptop, 5 min: in rl_n0.py, a scripted hop (both legs at the same angles, a crouch then a push at the servos' maximum), 10 trials; does N0.1 leave the ground, by how much, and what speed would the length and the frequency of a hop give?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "The rhythm in the microcontroller, the network as conductor",
+          "idee": "In animals, the spinal cord beats the rhythm and the brain only modulates it. N0.1 decides 50 times per second, slow for a body whose natural time is 2.25 times shorter than H1's. We put a 500 Hz oscillator in the Pico, and the policy chooses only its frequency, its amplitude and its offsets.",
+          "source": "Ijspeert (2008), “Central pattern generators for locomotion control in animals and robots: A review”, Neural Networks 21(4):642-653.",
+          "difference": "Our policies output the angles directly at 50 Hz. Our own candidate (100 decisions per second, R-433) keeps that scheme, only faster; here the rhythm is separated from the decision.",
+          "premier_essai": "On the laptop, 5 min: in rl_n0.py, an open-loop oscillator swept over 2 to 8 Hz and three amplitudes; the best speed before a fall within 2 s. If a plain sine wave goes above 0.66 m/s, the ceiling comes from the controller, not the body.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "A periodic reward with a phase clock",
+          "idee": "The state of the art: a clock says at each instant which foot should be on the ground or in the air, and the reward pays forces and speeds according to the phase; a single function sets walking, running and hopping.",
+          "source": "Siekmann, Godse, Fern & Hurst (2021), “Sim-to-Real Learning of All Common Bipedal Gaits via Periodic Reward Composition”, ICRA, https://arxiv.org/abs/2011.01387.",
+          "difference": "Close to the flight reward of R-262, which made no foot fly; more structured, but from the same family.",
+          "premier_essai": "On the graphics card, under an hour: N0.1, the run task, the clock with 15% of the phase in the air, 40 M.",
+          "plus_de_la_meme_chose": true
+        }
+      ],
+      "recommandation": "The parent's hand first: it is a diagnosis before it is a method, and it decides between balance and propulsion, the one question our trials have never separated. The measurements already made (joints far from their top speed, no speed limit in the HumanoidBench pipeline, the same ceiling) say that “the servos cannot keep up” is not proven yet."
+    },
+    {
+      "id": "P7",
+      "titre": "Climbing stairs by walking, like a human",
+      "enonce": "H1 already climbs the stairs without falling, but at a trot, with phases in the air. The problem: to climb by walking, one foot after the other, like a human, then to do the same on our bodies.",
+      "pourquoi": "A robot in a home or on a building site meets a step within its first minute.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "All three seeds of H1 climb the stairs at 1.05 m/s without falling, but at a trot: 29 to 38% of the time in the air (R-403).",
+        "The human-form recipe fails three times to turn it into a walk (R-403, R-405, R-407).",
+        "There is no short trial: it takes 76 M steps or more from scratch to see anything at all."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "First check whether the speed the task pays for imposes a runner's cadence; if so, the trot is the right answer to the wrong question.",
+      "etudes": [
+        "R-403",
+        "R-404",
+        "R-405",
+        "R-407"
+      ],
+      "pistes": [
+        {
+          "titre": "The commanded speed makes it trot",
+          "idee": "On stairs, humans keep a long stance, with no phase in the air. H1 climbs at 1.05 m/s because the task pays for speed: at that speed, on those steps, the cadence may be a runner's, and the trot would then be the right answer to the question asked. We change the question: the speed of a human on stairs, scaled to H1.",
+          "source": "Riener, Rabuffetti & Frigo (2002), “Stair ascent and descent at different inclinations”, Gait & Posture 15(1):32-44, https://doi.org/10.1016/S0966-6362(01)00162-X.",
+          "difference": "Our three trials (R-403, R-405, R-407) changed the reference, the reach of the correction and the reward, never the commanded speed.",
+          "premier_essai": "On the laptop, 2 min: read in HumanoidBench's code the speed paid on the stairs and the geometry of the steps (1 m/s from memory, to be checked); the cadence that one foot per step imposes at that speed, against the human cadence on stairs.",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "ne tient pas",
+            "resume": "The requested speed does not cause the trot: at 1 m/s, one foot per step is the cadence of a human in a hurry, and H1 already takes about one step per stair. Its flight comes from placing the same foot twice."
+          }
+        },
+        {
+          "titre": "The foot placed on a target",
+          "idee": "On difficult ground, humans look two steps ahead and choose where to place each foot. We give the policy the position of the next foothold (the middle of the next step) and pay it for reaching it. The foot that lifts and sets down again (R-407) no longer pays.",
+          "source": "Matthis, Yates & Hayhoe (2018), “Gaze and the Control of Foot Placement When Walking in Natural Terrain”, Current Biology 28(8):1224-1233; Duan, Malik, Gadde, Dao, Fern & Hurst (2022), “Learning Dynamic Bipedal Walking Across Stepping Stones”, IROS, https://arxiv.org/abs/2205.01807.",
+          "difference": "R-407 put the reference's contact pattern (which feet are on the ground) into the reward, not the spot where each foot should land.",
+          "premier_essai": "On the laptop, 5 min: on the final policies of R-403 and R-407, count the footfalls in the middle of a step and the re-placements; then, on the graphics card, under an hour: R-396's walk warm-started for 30 M on the stairs, with the foothold targets.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "One step at a time, like a child: the missing short trial",
+          "idee": "Little children first climb step by step, both feet on each step, before alternating. Each step becomes a start and a stop, two movements we already know how to learn (P2). A task “climb one step and stop” lasts three seconds: it is the short trial that does not exist today.",
+          "source": "Berger, Theuring & Adolph (2007), “How and when infants learn to climb stairs”, Infant Behavior and Development 30(1):36-49.",
+          "difference": "We have always asked for the whole staircase, from scratch, 76 M or more. Here the order changes: one step first, then the chain of steps.",
+          "premier_essai": "On the graphics card, under an hour: H1, starting from standing at the foot of a single step, 3 s episodes, the reward “both feet on the step, standing, stopped”; 20 M; how many M to succeed?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Starting from the walk that has the form, and growing the steps",
+          "idee": "The state of the art: start from a walk already learned and raise the height of the steps as the robot succeeds, a terrain curriculum.",
+          "source": "Rudin, Hoeller, Reist & Hutter (2022), “Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning”, CoRL.",
+          "difference": "Our stairs start from scratch; here we start from R-396's human-form walk, and the steps begin at 1 cm.",
+          "premier_essai": "On the graphics card, under an hour: R-396's walk warm-started for 30 M, the step height raised in stages from 1 cm to HumanoidBench's; the form at the v5 judge.",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "The commanded speed first: 2 minutes of reading and arithmetic, and it may dissolve the problem: if the task imposes a runner's cadence, H1's trot is not a flaw of the recipe but the right answer."
+    },
+    {
+      "id": "P8",
+      "titre": "Every movement of a body, not just walking",
+      "enonce": "We have broken down what a humanoid must be able to do into thirteen movements: standing, walking, placing a foot, catching itself, jumping, reaching, grasping, setting down, carrying, pushing, following a surface, throwing, catching. The problem: to learn them all, on every body, with the same method.",
+      "pourquoi": "A robot only becomes useful with a repertoire. Every movement never tried is a blind spot.",
+      "statut": "ouvert",
+      "ce_qu_on_sait": [
+        "Four of the thirteen movements have never been tried: jumping, pushing, following a surface, catching in flight. Carrying has been tried only once, outside the general method: G80, our large 80 cm robot, picks up a cube, carries it 1.86 m and sets it down, 83 times out of 90 (R-316).",
+        "On a fixed arm, throwing is learned, with a fluid movement at the first two levels of our grid."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "A first trial of each untried movement, on the processor first.",
+      "etudes": [
+        "R-316"
+      ],
+      "pistes": [
+        {
+          "titre": "The untried movements may be variants of walking",
+          "idee": "Carrying is walking with a mass in the hands; pushing is walking against a force; following a surface is reaching with a normal force. The body combines a few primitives rather than learning each movement separately. Before training, we measure what our policies already do under these loads.",
+          "source": "Bizzi, Mussa-Ivaldi & Giszter (1991), “Computations underlying the execution of movement: a biological perspective”, Science 253:287-291; Flash & Hochner (2005), “Motor primitives in vertebrates and invertebrates”, Current Opinion in Neurobiology 15(6):660-666.",
+          "difference": "The written plan is “a first trial of each untried movement”. Here we begin by measuring which ones are already free, without learning anything.",
+          "premier_essai": "On the laptop, 5 min: the walk of H1 with hands (R-423), 16 starts, a mass of 0, 1, 2 and 5 kg in the hands, then a constant backward force from 0 to 60 N; how far does it hold?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "The map of movements: looking for variety, not the best",
+          "idee": "Instead of thirteen tasks, we look for thousands of ways of moving, arranged on a map (for example: where the hand ends up, at what speed), keeping the best of each cell. The named movements are then read off the map. This is how a damaged robot finds a way to walk again in a few trials.",
+          "source": "Mouret & Clune (2015), “Illuminating search spaces by mapping elites”, https://arxiv.org/abs/1504.04909; Cully, Clune, Tarapore & Mouret (2015), “Robots that can adapt like animals”, Nature 521:503-507.",
+          "difference": "We learn one movement at a time, with one reward per movement. Here a single search produces a whole repertoire, and the blind spots show up as empty cells.",
+          "premier_essai": "On the laptop, 5 min: MAP-Elites on the fixed throwing arm, 2,000 trials, the map (distance, height) of the ball; how many cells are filled, and are there movements in it that look like setting down or pushing?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Catching with the gaze heuristic",
+          "idee": "A baseball fielder does not compute the trajectory: they move so as to keep constant the angle at which they see the ball. A one-line rule replaces training. We attack the hardest movement (catching in flight) with a rule from sport.",
+          "source": "McLeod & Dienes (1996), “Do fielders know where to go to catch the ball or only how to get there?”, Journal of Experimental Psychology: Human Perception and Performance 22(3):531-543.",
+          "difference": "Our learned movements all start from a reward and PPO. Here the first catching trial learns nothing.",
+          "premier_essai": "On the laptop, 5 min: the fixed arm in MuJoCo, 100 balls thrown at random, the hand moved to keep the viewing angle constant; the rate of balls touched.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Jumping with a catapult, like a grasshopper",
+          "idee": "Small jumpers do not jump with their muscles, which are too slow: they slowly load a spring, and a latch releases it all at once. An SG90 lacks power, not patience: it can stretch an elastic band for a second, and a latch lets it go in a few milliseconds.",
+          "source": "Ilton et al. (2018), “The principles of cascading power limits in small, fast biological and engineered systems”, Science 360(6387):eaao1082.",
+          "difference": "R-152 looked for the motor it would take to jump 5 cm; here we keep the motor and change the body to multiply its power.",
+          "premier_essai": "On the laptop, 5 min: in MuJoCo, one leg of N0.1 with a spring loaded with the energy an SG90 delivers in 1 s, released at once; the height of the jump, against the servo's direct push.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "A space of movements learned from a motion database",
+          "idee": "The state of the art: learn, from a large database of human motion capture, a space of reusable movements, then learn each task as a choice in that space.",
+          "source": "Peng, Guo, Halper, Levine & Fidler (2022), “ASE: Large-Scale Reusable Adversarial Skill Embeddings for Physically Simulated Characters”, ACM Transactions on Graphics 41(4).",
+          "difference": "It needs a capture database retargeted to our bodies; we have only one reference per movement.",
+          "premier_essai": "No 5-minute trial. First, on the laptop, count how many of our 13 movements have usable public captures (an hour of reading).",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "The movements as variants of walking first: 5 minutes on the laptop with policies that already exist, and two of the four untried movements (pushing, following a surface), and carrying on H1, get their first number without learning anything. What breaks tells which movement truly deserves a study."
+    },
+    {
+      "id": "P9",
+      "titre": "Getting several robots to work together",
+      "enonce": "Several robots in the same space get in each other's way. The problem: to coordinate them without the time lost growing with their number.",
+      "pourquoi": "A team of small printed robots can do what a single one cannot.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "A coordination rule holds for 2, 4, then 8 arms without the cost growing with their number (R-375, R-389, R-399).",
+        "The limit becomes the planner's computation, which grows faster than the square of the number of robots.",
+        "At 12 robots, sorting objects still loses more time than the limit we aim for. Everything is still on fixed arms."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "A cheaper planner, then robots that walk.",
+      "etudes": [
+        "R-375",
+        "R-389",
+        "R-399"
+      ],
+      "pistes": [
+        {
+          "titre": "Two colours are enough: the odd-even clock",
+          "idee": "Arms in a row only get in the way of their neighbours. We colour the row with two colours: the even arms work during one window, the odd ones during the next. Two neighbours are never in the same cell, with no plan and no message; the cost of coordination becomes the number of colours of the interference graph (2 for a row, 4 for a grid), no longer the number of robots.",
+          "source": "Kung (1982), “Why systolic architectures?”, IEEE Computer 15(1):37-46; Marx (2004), “Graph colouring problems and their applications in scheduling”, Periodica Polytechnica Electrical Engineering 48(1-2):11-16.",
+          "difference": "Cw89 announces zones in windows of 89 steps and checks each arm against all the others (R-399: a cost in N², even when the interference is local). Here there is nothing left to compute.",
+          "premier_essai": "On the laptop, 5 min: in the plan model of ucm_n_bras (no physics), the odd-even schedule at N = 4 and 8, K = 4 and 8, 10 seeds; rho against A, compared with 1.14-1.16 for Cw89. If rho stays below 1.3, the planner is no longer needed.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "The bucket brigade",
+          "idee": "In a warehouse, each worker carries a parcel downstream until meeting the next worker, hands it over, then walks back up to take the one from the upstream neighbour. With no boss and no plan, the line balances itself, and this is proven. If our cubes can travel from cell to cell, each arm needs only a local rule.",
+          "source": "Bartholdi & Eisenstein (1996), “A Production Line that Balances Itself”, Operations Research 44(1):21-34, https://doi.org/10.1287/opre.44.1.21.",
+          "difference": "Our rules share out fixed cubes among the arms; the brigade turns the task into a flow along the line, with no reservation at all.",
+          "premier_essai": "On the laptop, 5 min: a kinematic simulation (movement times, no physics) of 2 to 64 arms in a brigade; the throughput per arm and the computation per step, against those of Cw89 measured at N = 4 and 8.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Marks on the table: stigmergy",
+          "idee": "Ants coordinate without talking: each one reads the marks left in the world. Each cell carries an “occupied” flag, and an arm looks only at the flags of its two cells. The computation per arm no longer depends on the number of arms.",
+          "source": "Theraulaz & Bonabeau (1999), “A brief history of stigmergy”, Artificial Life 5(2):97-116.",
+          "difference": "In planifier_X, a departure is checked against the zone of every other arm, and the livelock detection hashes the state of all of them (R-399). Here each arm reads only the local state of the world.",
+          "premier_essai": "On the laptop, 5 min: a copy of planifier_X where admission and rule 5 look only at neighbours i − 1 and i + 1; the planning time from N = 4 to 32, and J against the full version at N = 4 and 8.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Planning by priorities, local conflicts only",
+          "idee": "The state of the art in multi-agent planning: plan the robots one by one in an order of priority, or search a tree of conflicts, resolving only the conflicts actually detected.",
+          "source": "Erdmann & Lozano-Pérez (1987), “On multiple moving objects”, Algorithmica 2:477-521; Sharon, Stern, Felner & Sturtevant (2015), “Conflict-based search for optimal multi-agent pathfinding”, Artificial Intelligence 219:40-66.",
+          "difference": "It keeps the idea of a plan, at a cost close to linear when conflicts are rare; it is the closest to our A.",
+          "premier_essai": "On the laptop, 5 min: A with its checks limited to the neighbours; the planning time from N = 4 to 32.",
+          "plus_de_la_meme_chose": true
+        }
+      ],
+      "recommandation": "The odd-even clock first: its trial fits in 5 minutes in the existing plan model, and if it stays close to Cw89, the question of the planner's cost disappears for any N, because there is no planner any more. It is also the easiest rule to carry over to robots that walk."
+    },
+    {
+      "id": "P10",
+      "titre": "Measuring what we think we are measuring",
+      "enonce": "A score can rise while the movement gets worse. The problem: instruments that tell the truth, about form, duration and cost, and a judge who does not read our reasoning.",
+      "pourquoi": "Research goes wrong first through its instruments. Each verdict is only worth what its measurement is worth.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "The style score, the duration database, the safe speed, the form grids and the calibration of our predictions exist and are in use.",
+        "A grid that judges form is only worth something if we have first tried to fool it: ours filled up with 2 cm of shuffling in place, without a single real step (R-398).",
+        "We lack a reference task to compare graphics-card hours from one study to the next."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "The reference task for compute hours.",
+      "etudes": [
+        "R-398"
+      ],
+      "pistes": [
+        {
+          "titre": "Does the score say anything about the movement? Construct validity",
+          "idee": "In psychology, a test is only worth something if it varies with what it claims to measure. We take every checkpoint already judged and measure the information the score carries about the movement being judged. In R-433, the evaluation stays between 803 and 827 while the stops range from 0 to 11 out of 32: for stopping, the score says nothing.",
+          "source": "Cronbach & Meehl (1955), “Construct validity in psychological tests”, Psychological Bulletin 52(4):281-302.",
+          "difference": "We build judges (grids, the stop judge), but we have never measured, instrument by instrument, what each one says about the other.",
+          "premier_essai": "On the laptop, 5 min: the judges of R-428, R-432, R-433 and R-434 (evaluation against stopped and standing, at each checkpoint); the rank correlation and the mutual information, by body and by movement.",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "tient",
+            "resume": "The score does not follow the movement: its correlation with the robots that stop is about 0.1; choosing a checkpoint by score alone costs 6 stops on average and reverses the verdict of R-428. It does say whether the robot stays up, nothing more."
+          }
+        },
+        {
+          "titre": "Blind analysis",
+          "idee": "In particle physics, the result is hidden (or shifted by a secret amount) until the analysis is frozen, so as not to tune it without meaning to. The judge receives the checkpoints under randomly drawn names, with a dummy variant identical to the control; it must find nothing between the two.",
+          "source": "Klein & Roodman (2005), “Blind analysis in nuclear and particle physics”, Annual Review of Nuclear and Particle Science 55:141-163.",
+          "difference": "We seal the predictions beforehand; the judge, though, still knows which variant is which. The dummy variant extends the lesson of R-413: a warm start in which nothing changes already raises a servo by 7.7 points.",
+          "premier_essai": "On the laptop, 5 min: replay the choice of R-433 on checkpoints renamed at random, with two copies of the control among them; does the rule find a difference between the two copies?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Twelve points of light: the Turing test of movement",
+          "idee": "With twelve points placed on the joints, a human recognizes a living movement in a fraction of a second. We show, as points of light and blind, a robot movement and the human reference scaled to its size; if people cannot tell them apart, the form is human. The measure depends on no hand-made criterion.",
+          "source": "Johansson (1973), “Visual perception of biological motion and a model for its analysis”, Perception & Psychophysics 14(2):201-211.",
+          "difference": "Our form grids are numbers chosen by us, and R-398 shows they can be passed by stepping in place. Here the judge is human perception, which nobody has tuned.",
+          "premier_essai": "On the laptop: 20 clips of 3 s as points of light (H1 tracked, N2 at an angle, N0.1, the references), shown blind to the founder and two people close to him, 5 minutes each; the rate of correct answers per clip.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Honest intervals, and a reference task redone at every session",
+          "idee": "The state of the art: report the interquartile mean and bootstrap intervals over the seeds; and, like a scale you tare, rerun at the start of each graphics-card session a fixed reference task (2 M steps of H1 standing, a fixed seed) whose time divides all the hours of the session.",
+          "source": "Agarwal, Schwarzer, Castro, Courville & Bellemare (2021), “Deep Reinforcement Learning at the Edge of the Statistical Precipice”, NeurIPS; for calibration: JCGM 200:2012, International Vocabulary of Metrology (VIM).",
+          "difference": "It is the next attack already written (the reference task); here it is redone at every session, and the intervals replace the medians of three seeds.",
+          "premier_essai": "On the graphics card, 2 min: the 2 M reference of H1 standing, run three times today; if its times vary by more than 5%, the reference is needed.",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "Construct validity first: the data exist, the trial takes 5 minutes, and R-433 already shows that the score says nothing about stopping. Knowing which instruments lie changes how every past verdict reads."
+    }
+  ]
+}

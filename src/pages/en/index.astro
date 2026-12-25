@@ -9,6 +9,8 @@ import Base from '../../layouts/Base.astro';
 import Replay3D from '../../components/Replay3D.astro';
 import CourbeRecords from '../../components/CourbeRecords.astro';
 import TempsApprendre from '../../components/TempsApprendre.astro';
+import RegistreProblemes from '../../components/RegistreProblemes.astro';
+import { miseAJour } from '../../lib/problemes';
 import labo from '../../data/labo.json';
 import derniers from '../../data/derniers-records.json';
 import etat from '../../data/etat-site.json';
@@ -178,6 +180,20 @@ const diaryPoster = lastDay?.films?.find((f: any) => f.affiche)?.affiche ?? '/n0
 				</div>
 			</li>
 		</ol>
+	</section>
+
+	<section class="h-bloc p-large" id="problems" aria-labelledby="problems-title">
+		<div class="h-entete h-entete-ligne">
+			<div>
+				<p class="p-code">The register · updated {day(miseAJour())} · all simulated</p>
+				<h2 id="problems-title">Our open problems, by order of importance</h2>
+			</div>
+			<p class="h-entete-note">
+				What still blocks us, each stated simply with its status, like the Millennium Prize Problems. We publish them so that others can
+				take them on too.
+			</p>
+		</div>
+		<RegistreProblemes langue="en" />
 	</section>
 
 	<section class="h-bloc h-scene p-large" id="replay" aria-labelledby="replay-title">

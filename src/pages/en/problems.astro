@@ -1,0 +1,113 @@
+---
+/**
+ * "Our open problems, by order of importance", in English (25.12.2026): the English version of src/pages/problemes.astro. The order, the
+ * status and the studies come from src/data/problemes.json (the reference); the texts from src/data/problemes-en.json, by id; any text not
+ * translated yet is shown in French, marked lang="fr" (src/lib/problemes.ts). If the translation is older than the French register, the
+ * page says so. The study notebooks are in French.
+ */
+import Base from '../../layouts/Base.astro';
+import RegistreProblemes from '../../components/RegistreProblemes.astro';
+import FicheProbleme from '../../components/FicheProbleme.astro';
+import { comptes, enLettres, miseAJour, motCompte, problemes, traductionEnRetard } from '../../lib/problemes';
+import '../../styles/pages.css';
+import '../../styles/problemes.css';
+
+const list = problemes('en');
+const { total, par } = comptes();
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const updated = miseAJour();
+const [a, m, j] = updated.split('-').map(Number);
+const date = updated ? `${MONTHS[m - 1]} ${j}, ${a}` : '';
+const ten = enLettres(total, 'en');
+const late = traductionEnRetard();
+---
+
+<Base
+	title="Our open problems, by order of importance — Navitek Robolabs"
+	description={`Navitek Robolabs' ${total} open problems, from the most important to the least, each with its statement and its status: ${(['resolu', 'partiel', 'attaque', 'ouvert'] as const).map((s) => `${par[s]} ${motCompte(s, par[s], 'en')}`).join(', ')}. Published so that others can take them on too. Everything is simulated.`}
+	current="problemes"
+	langue="en"
+>
+	<header class="p-tete">
+		<p class="p-sur">The problem register{date && <> · updated <time datetime={updated}>{date}</time></>}</p>
+		<h1 class="p-titre">Our open problems, by order of importance</h1>
+		<p class="p-chapeau">
+			{par.resolu === 0 ? `These are the ${ten} problems we have not solved yet` : `These are our ${ten} problems`}, from the most important
+			to the least: their rank says what each one blocks on the way to a humanoid you can print and that really walks. We publish them
+			so that others can take them on too.
+		</p>
+		<p class="pr-avis">
+			<span class="pastille-simule">Simulated</span>
+			<span>Everything measured here is measured in simulation, unless stated otherwise. None of our robots has been printed yet.</span>
+		</p>
+		{
+			late && (
+				<p class="p-note">
+					This translation is older than the French register: <a href="/problemes/" hreflang="fr">the French page</a> may be more recent.
+				</p>
+			)
+		}
+	</header>
+
+	<section class="pr-etat" aria-labelledby="pr-etat-titre">
+		<p class="p-code" id="pr-etat-titre">The status of all {ten} · computed from the sheets</p>
+		<RegistreProblemes langue="en" variante="page" />
+		<p class="pr-modele">
+			The format comes from the Clay Institute's Millennium Prize Problems: each problem named, stated simply, with its status. A
+			problem counts as solved only with its proof published and redone on new seeds (a seed: the number that fixes the randomness of
+			a training run).
+		</p>
+	</section>
+
+	<div class="pb-liste">
+		{list.map((p) => <FicheProbleme p={p} langue="en" />)}
+	</div>
+
+	<section class="p-section pr-fin" aria-labelledby="pr-fin-titre">
+		<h2 id="pr-fin-titre">Want to take one on?</h2>
+		<p>
+			Write to us with the problem's number, what you want to try and what you need: a test bench, our data, compute. Our lab notebooks
+			are in French.
+		</p>
+		<div class="p-boutons">
+			<a class="p-bouton" href="mailto:contact@navitekrobolabs.com?subject=An%20open%20problem">contact@navitekrobolabs.com</a>
+			<a class="p-bouton second" href="/en/participer/">Get involved</a>
+			<a class="p-bouton second" href="/en/journal/">The journal</a>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.pr-avis {
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin: 1.4rem 0 0;
+		font-size: 0.88rem;
+		line-height: 1.5;
+		color: var(--c-muted);
+	}
+	.pr-etat > .p-code::before {
+		content: '';
+		display: inline-block;
+		width: 7px;
+		height: 7px;
+		border-radius: 2px;
+		background: var(--c-accent-bright);
+		margin-right: 0.7em;
+		vertical-align: 0.05em;
+	}
+	.pr-modele {
+		margin: 1.5rem 0 0;
+		font-size: var(--t-note);
+		line-height: 1.55;
+		color: var(--c-muted);
+		max-width: var(--mesure);
+	}
+	.pr-fin {
+		padding-top: clamp(2rem, 5vw, 3rem);
+		border-top: 1px solid var(--c-rule-fort);
+		margin-top: 0;
+	}
+</style>

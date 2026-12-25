@@ -1,0 +1,237 @@
+---
+/**
+ * La fiche d'un problème ouvert (la page /problemes/, /en/problems/ ; 25.12.2026) : son numéro (le lien de la fiche, #Pn), sa pastille, son
+ * titre, son énoncé, pourquoi il compte, ce qu'on sait (les études en petit, liées quand le cahier est en ligne), l'étude en cours, la
+ * prochaine attaque et les études ; puis, quand elles existent, les pistes : la recommandation en tête (la piste à essayer en premier),
+ * puis chaque piste, son titre et son idée en clair, sa pastille « divergente » ou « plus de la même chose », et dans un détail
+ * repliable sa source, ce qu'elle change et son premier essai (pour que la page ne devienne pas un mur).
+ * Un texte resté en français sur la page anglaise porte lang="fr". Les données : src/lib/problemes.ts.
+ */
+import PastilleStatut from './PastilleStatut.astro';
+import TexteRefs from './TexteRefs.astro';
+import { enLigne, type Langue, type Probleme, type Texte } from '../lib/problemes';
+
+const { p, langue = 'fr' } = Astro.props as { p: Probleme; langue?: Langue };
+const en = langue === 'en';
+const lg = (t: Texte | null | undefined) => (t && t.lang !== langue ? t.lang : undefined);
+const nPistes = p.pistes.length;
+const nDiv = p.pistes.filter((x) => x.divergente === true).length;
+const T = en
+	? {
+			lien: `Link to problem ${p.id}`,
+			pourquoi: 'Why it matters',
+			sait: 'What we know',
+			enCours: 'Under way',
+			prochaine: 'Next attack',
+			pistes: 'Leads',
+			compte: `${nPistes}${nDiv ? (nDiv === nPistes ? ', all divergent' : `, ${nDiv} of them divergent`) : ''}`,
+			reco: 'Try first',
+			etudes: 'Studies',
+			div: 'Divergent',
+			meme: 'More of the same',
+			plus: 'Source, what is different, first trial',
+			source: 'Source',
+			difference: 'What is different',
+			essai: 'First trial',
+			essayee: 'tried',
+			fr: 'notebooks in French',
+		}
+	: {
+			lien: `Lien vers le problème ${p.id}`,
+			pourquoi: 'Pourquoi il compte',
+			sait: 'Ce qu’on sait',
+			enCours: 'En cours',
+			prochaine: 'Prochaine attaque',
+			pistes: 'Les pistes',
+			compte: `${nPistes}${nDiv ? (nDiv === nPistes ? (nPistes > 1 ? ', toutes divergentes' : ', divergente') : `, dont ${nDiv} ${nDiv > 1 ? 'divergentes' : 'divergente'}`) : ''}`,
+			reco: 'À essayer en premier',
+			etudes: 'Études',
+			div: 'Divergente',
+			meme: 'Plus de la même chose',
+			plus: 'La source, ce qui change, le premier essai',
+			source: 'Source',
+			difference: 'Ce qui change',
+			essai: 'Premier essai',
+			essayee: 'essayée',
+			fr: '',
+		};
+const hl = en ? 'fr' : undefined; // les cahiers sont en français
+// l'essai d'une piste : sa pastille (le mot toujours écrit) ; une valeur inconnue s'affiche telle quelle, en neutre
+const CLASSE: Record<string, string> = { tient: 'tient', 'ne tient pas': 'non', 'à moitié': 'moitie', 'en cours': 'cours' };
+const MOT: Record<string, string> = en
+	? { tient: 'tried: holds', 'ne tient pas': 'tried: does not hold', 'à moitié': 'tried: half holds', 'en cours': 'trial under way' }
+	: { tient: 'essayée : tient', 'ne tient pas': 'essayée : ne tient pas', 'à moitié': 'essayée : à moitié', 'en cours': 'essai en cours' };
+const etudesLiees = p.etudes.some((r) => enLigne(r));
+const avecPistes = nPistes > 0 || Boolean(p.recommandation);
+---
+
+<article class={`pb pr-s-${p.statut}`} id={p.id} aria-labelledby={`${p.id}-titre`}>
+	<a class="pb-n" href={`#${p.id}`} aria-label={T.lien}>{p.id}</a>
+	<p class="pb-statut"><PastilleStatut statut={p.statut} langue={langue} /></p>
+	<h2 class="pb-titre" id={`${p.id}-titre`} lang={lg(p.titre)}>
+		{p.titre.t.split(/(\S+-\S+)/).map((m, i) => (i % 2 ? <span class="pr-nobr">{m}</span> : m))}
+	</h2>
+	<p class="pb-enonce" lang={lg(p.enonce)}><TexteRefs t={p.enonce.t} hreflang={hl} /></p>
+	<dl class="pb-fiche">
+		<div>
+			<dt>{T.pourquoi}</dt>
+			<dd lang={lg(p.pourquoi)}><TexteRefs t={p.pourquoi.t} hreflang={hl} /></dd>
+		</div>
+		{
+			p.sait.length > 0 && (
+				<div>
+					<dt>{T.sait}</dt>
+					<dd>
+						<ul>
+							{p.sait.map((s) => (
+								<li lang={lg(s)}>
+									<TexteRefs t={s.t} hreflang={hl} />
+								</li>
+							))}
+						</ul>
+					</dd>
+				</div>
+			)
+		}
+		{
+			p.enCours && (
+				<div class="pb-encours">
+					<dt>
+						<span class="pb-direct" aria-hidden="true" />
+						{T.enCours}
+					</dt>
+					<dd lang={lg(p.enCours)}>
+						<TexteRefs t={p.enCours.t} hreflang={hl} />
+					</dd>
+				</div>
+			)
+		}
+		{
+			p.prochaine && (
+				<div class="pb-prochaine">
+					<dt>{T.prochaine}</dt>
+					<dd lang={lg(p.prochaine)}>
+						<TexteRefs t={p.prochaine.t} hreflang={hl} />
+					</dd>
+				</div>
+			)
+		}
+		{
+			p.etudes.length > 0 && (
+				<div class="pb-etudes">
+					<dt>{T.etudes}</dt>
+					<dd>
+						{p.etudes.map((r) => {
+							const l = enLigne(r);
+							return l ? <a class="pr-ref" href={l} hreflang={hl}>{r}</a> : <span class="pr-ref">{r}</span>;
+						})}
+						{en && etudesLiees && <span class="pb-fr">{T.fr}</span>}
+					</dd>
+				</div>
+			)
+		}
+	</dl>
+	{
+		avecPistes && (
+			<section class="pb-pistes" aria-labelledby={`${p.id}-pistes`}>
+				<h3 class="pb-pistes-titre" id={`${p.id}-pistes`}>
+					{T.pistes}
+					{nPistes > 0 && <span class="pb-pistes-compte">{T.compte}</span>}
+				</h3>
+				{p.recommandation && (
+					<p class="pb-reco" lang={lg(p.recommandation)}>
+						<b>{T.reco}</b>
+						<span>
+							<TexteRefs t={p.recommandation.t} hreflang={hl} />
+						</span>
+					</p>
+				)}
+				{nPistes > 0 && (
+					<ol class="pb-pistes-liste">
+						{p.pistes.map((x, i) => (
+							<li class="pb-piste">
+								<span class="pb-piste-n" aria-hidden="true">
+									{String(i + 1).padStart(2, '0')}
+								</span>
+								<div class="pb-piste-corps">
+									<p class="pb-piste-tete">
+										{x.divergente !== null && (
+											<span class={`pr-marque ${x.divergente ? 'pr-marque-div' : 'pr-marque-meme'}`}>
+												<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+													{x.divergente ? (
+														<path d="M3.5 10.5V1.8M3.5 7.2c0-2.4 2-3.7 5.4-5.3M6.4 1.5h2.9v2.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+													) : (
+														<path d="M2 4.25h8M2 7.75h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+													)}
+												</svg>
+												{x.divergente ? T.div : T.meme}
+											</span>
+										)}
+										{x.titre.t && <b lang={lg(x.titre)}>{x.titre.t}</b>}
+										{x.essai && (
+											<span class={`pr-essai pr-essai-${x.essai.connu ? CLASSE[x.essai.verdict] : 'autre'}`}>
+												<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+													{x.essai.verdict === 'tient' && <path d="M2.6 6.3l2.2 2.2 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />}
+													{x.essai.verdict === 'ne tient pas' && <path d="M3.2 3.2l5.6 5.6M8.8 3.2l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />}
+													{x.essai.verdict === 'à moitié' && (
+														<>
+															<circle cx="6" cy="6" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4" />
+															<path d="M6 1.8a4.2 4.2 0 0 1 0 8.4z" fill="currentColor" />
+														</>
+													)}
+													{(x.essai.verdict === 'en cours' || !x.essai.connu) && <circle cx="6" cy="6" r="2.6" fill="currentColor" />}
+												</svg>
+												{x.essai.connu ? MOT[x.essai.verdict] : `${T.essayee}${en ? ':' : ' :'} ${x.essai.verdict}`}
+											</span>
+										)}
+									</p>
+									{x.idee.t && (
+										<p class="pb-idee" lang={lg(x.idee)}>
+											<TexteRefs t={x.idee.t} hreflang={hl} />
+										</p>
+									)}
+									{x.essai?.resume && (
+										<p class="pb-essai-resume" lang={lg(x.essai.resume)}>
+											<TexteRefs t={x.essai.resume.t} hreflang={hl} />
+										</p>
+									)}
+									{(x.source || x.difference || x.premier) && (
+										<details class="pb-plus">
+											<summary>{T.plus}</summary>
+											<dl>
+												{x.source && (
+													<div>
+														<dt>{T.source}</dt>
+														<dd lang={lg(x.source)}>
+															<TexteRefs t={x.source.t} hreflang={hl} />
+														</dd>
+													</div>
+												)}
+												{x.difference && (
+													<div>
+														<dt>{T.difference}</dt>
+														<dd lang={lg(x.difference)}>
+															<TexteRefs t={x.difference.t} hreflang={hl} />
+														</dd>
+													</div>
+												)}
+												{x.premier && (
+													<div>
+														<dt>{T.essai}</dt>
+														<dd lang={lg(x.premier)}>
+															<TexteRefs t={x.premier.t} hreflang={hl} />
+														</dd>
+													</div>
+												)}
+											</dl>
+										</details>
+									)}
+								</div>
+							</li>
+						))}
+					</ol>
+				)}
+			</section>
+		)
+	}
+</article>

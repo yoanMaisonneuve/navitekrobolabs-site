@@ -1,0 +1,606 @@
+{
+  "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
+  "mis_a_jour": "2026-12-25 09:30",
+  "statuts": {
+    "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
+    "attaque": "Une étude tourne en ce moment dessus.",
+    "partiel": "Résolu pour une partie des corps ou des cas ; le reste est ouvert.",
+    "resolu": "Résolu, avec la preuve publiée et refaite sur des graines neuves."
+  },
+  "problemes": [
+    {
+      "id": "P1",
+      "titre": "Une politique apprise en simulation tient-elle sur un vrai robot ?",
+      "enonce": "Tout ce que nos robots savent faire, ils l'ont appris dans un simulateur. Un vrai servo a du jeu, du retard, une force qui baisse quand il chauffe. Le problème : qu'un geste appris en simulation marche sur le robot imprimé, du premier coup ou presque.",
+      "pourquoi": "C'est la différence entre une démonstration et un robot. Tant qu'il est ouvert, aucun autre résultat ne sort de l'écran.",
+      "statut": "ouvert",
+      "ce_qu_on_sait": [
+        "Un robot appris dans une copie du simulateur, dont on a recalé les réglages, fait aussi bien rejoué dans l'original qu'un robot appris dans l'original (R-413).",
+        "Une zone morte inconnue s'apprend entièrement : 128 robots sur 128 restent debout à ±0,5° et ±1° de jeu (R-422).",
+        "N2 tient sa posture malgré le bruit des capteurs quand un filtre nettoie ses mesures, mais pas avec 20 ms de retard (R-418).",
+        "Aucun vrai servo n'a encore été mesuré : le jeu, le retard et la courbe force-vitesse d'un SG90 sont supposés, pas lus."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "Mesurer un vrai SG90 sur un banc (une charge connue, une vidéo) et mettre ses chiffres dans le simulateur.",
+      "etudes": [
+        "R-413",
+        "R-418",
+        "R-422"
+      ],
+      "pistes": [
+        {
+          "titre": "Effacer le jeu par un élastique, au lieu de l'apprendre",
+          "idee": "Un élastique tendu en travers de chaque articulation tient les dents des engrenages toujours appuyées du même côté : le jeu ne se traverse plus. Au lieu de modéliser la zone morte, on la supprime dans le corps, pour quelques sous. C'est le principe des engrenages anti-jeu de la mécanique.",
+          "source": "Principe classique des engrenages anti-jeu à ressort de précharge (par exemple Design News, « Torsion spring assembly fights backlash », https://www.designnews.com/assembly/torsion-spring-assembly-fights-backlash). Pour un SG90 : idée de l'agent, sans source.",
+          "difference": "Tout ce qu'on a fait apprend ou recale le défaut (le jumeau de R-413, la zone morte de R-422). Ici on change le corps pour que le défaut n'existe plus. Les élastiques de N0.7 et N0.8 (R-265, R-270) servaient à la force, jamais au jeu.",
+          "premier_essai": "Au portable, 5 min : le banc de R-422 (zone morte de ±1°), plus un couple constant de 10 à 20 % du couple maximal sur chaque servo de jambe, dans le sens où la gravité pousse déjà ; compter les robots debout sur 128 départs, avec et sans. Puis, sur un vrai SG90 et un élastique de bureau : le jeu du palonnier mesuré à la main et au téléphone, avec et sans (10 min, 0 $). Le risque à dire : la précharge mange du couple dans un sens, et les servos de jambe sont déjà à leur force maximale une partie du temps.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Du lent au vif : l'écart mesuré comme une vitesse",
+          "idee": "Un bambin longe les meubles avant de marcher seul. Sur le vrai robot, on joue d'abord la marche de référence quatre fois plus lentement, presque statique, là où les erreurs de dynamique ne comptent presque pas, puis deux fois, puis à vitesse normale. La vitesse à laquelle le vrai robot tombe, comparée à celle où le simulé tombe, mesure l'écart en un seul nombre.",
+          "source": "Adolph, Berger & Leo (2011), « Developmental continuity? Crawling, cruising, and walking », Developmental Science 14(2):306-318.",
+          "difference": "Le plan était de mesurer un servo sur un banc avant tout essai du robot entier. Ici le premier essai réel ne peut presque pas échouer, et l'écart se lit sur le robot entier, pas pièce par pièce.",
+          "premier_essai": "Au portable, 5 min : dans rl_n0.py, la référence de marche de N0.1 jouée en boucle ouverte, sans politique, à ×0,25, ×0,5 et ×1 ; à quelle vitesse le N0.1 simulé tombe-t-il ? Si ×0,25 tient, c'est le premier essai du robot imprimé, sans aucun réseau.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Choisir la politique par sa marge, pas par son score",
+          "idee": "Un enfant qui apprend à marcher a des muscles et des sens très imprécis ; il marche quand même parce que sa démarche laisse de la marge. Au lieu de rendre le simulateur plus fidèle, on choisit, parmi les politiques déjà apprises, celle qui tolère la plus large plage de défauts : retard, jeu, couple qui baisse.",
+          "source": "Adolph et al. (2012), « How do you learn to walk? Thousands of steps and dozens of falls per day », Psychological Science 23(11):1387-1394.",
+          "difference": "Nos études éprouvent un défaut à la fois sur une politique (R-418, R-422). Ici on mesure une enveloppe pour chaque politique, et la marge devient le critère de choix.",
+          "premier_essai": "Au portable, 5 min : 3 à 5 politiques de marche de N0.1 déjà faites, 32 départs chacune, une grille grossière (retard 0, 20, 40 ms ; jeu 0, 1, 2° ; couple entier ou −30 %) ; la politique au plus grand volume debout est-elle celle au meilleur score ?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Le retard prédit, comme le fait le cerveau",
+          "idee": "Nos nerfs ont 100 ms de retard et nous marchons quand même : le cerveau prédit l'état présent à partir de l'état ancien et des ordres envoyés. Le prédicteur de Smith fait la même chose en automatique. On donne à la politique de N2 l'état prédit 20 ms en avant au lieu de l'état mesuré.",
+          "source": "Wolpert, Ghahramani & Jordan (1995), « An internal model for sensorimotor integration », Science 269:1880-1882 ; Smith (1957), « Closer control of loops with dead time », Chemical Engineering Progress 53:217-219.",
+          "difference": "R-418 a montré que 20 ms de retard cassent la posture de N2 derrière l'observateur, qui ne compense pas le retard. R-220 prédisait la centrale pour corriger un monde qui change, pas pour annuler un retard : voisin, pas pareil.",
+          "premier_essai": "Au portable, 5 min : le banc de R-418 (bruit et retard de 20 ms, 128 départs), l'observateur avancé de 20 ms par le modèle linéaire déjà écrit (calcul_r418.py) ; combien de cases repassent au-dessus de 116 debout ?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Un réseau qui imite le servo, et la randomisation",
+          "idee": "L'état de l'art : enregistrer un vrai actionneur (consigne, angle, couple), apprendre un petit réseau qui le reproduit, le mettre dans le simulateur, et tirer au hasard masses, frottements et retards pendant l'apprentissage.",
+          "source": "Hwangbo et al. (2019), « Learning agile and dynamic motor skills for legged robots », Science Robotics 4(26):eaau5872 ; Tobin et al. (2017), « Domain randomization for transferring deep neural networks from simulation to the real world », IROS.",
+          "difference": "C'est la famille de notre jumeau recalé (R-413) et de la zone morte (R-422), en plus complet ; il demande un vrai servo instrumenté.",
+          "premier_essai": "Le banc du SG90 déjà prévu (une charge connue, une vidéo à 240 images par seconde), 30 min, puis le réseau du servo appris au portable en quelques minutes.",
+          "plus_de_la_meme_chose": true
+        }
+      ],
+      "recommandation": "La précharge par élastique d'abord : elle se teste au portable en 5 minutes sur le banc de R-422 et sur un vrai SG90 pour 0 $, et elle retire un terme de l'écart au lieu de l'apprendre. Elle donne en même temps la première mesure d'un vrai servo, ce qui manque à tout le reste."
+    },
+    {
+      "id": "P2",
+      "titre": "Passer d'un geste à l'autre sans tomber",
+      "enonce": "Savoir marcher et savoir tenir debout ne suffit pas : il faut passer de l'un à l'autre. S'arrêter en pleine marche, repartir, changer d'allure. Chaque passage est un moment où le robot tombe.",
+      "pourquoi": "Un robot utile enchaîne des gestes. Sans les passages, chaque geste reste une démonstration isolée.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "Démarrer de debout vers la marche ne coûte rien sur H1 (R-424).",
+        "H1 apprend à s'arrêter depuis 1 m/s : 32, 31 et 32 robots sur 32, sur trois graines neuves (R-425, R-428).",
+        "Depuis 2,2 m/s, il ne l'apprend pas, même avec des départs tirés des seules marches rapides : 6, 8 et 2 sur 32 (R-432).",
+        "N0.1, notre robot de 37,5 cm, l'apprend lentement : 1 à 11 sur 32 en 60 M de pas (R-433) ; environ 20 sur 32 à 150 M, sur trois graines (R-434). Ceux qui manquent tombent au moment où la politique debout prend la main."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "Changer le cadrage plutôt que le budget : mélanger les deux politiques pendant le passage (le fondu, à l'essai), ou apprendre à la marche elle-même à s'arrêter.",
+      "etudes": [
+        "R-424",
+        "R-425",
+        "R-428",
+        "R-432",
+        "R-433",
+        "R-434"
+      ],
+      "pistes": [
+        {
+          "titre": "Le fondu enchaîné entre les deux politiques",
+          "idee": "Au cinéma, on ne coupe pas d'une scène à l'autre, on fond l'une dans l'autre. N0.1 tombe dans la seconde où la politique debout prend la main (R-433). On mélange les deux consignes d'angles pendant 0,25 à 1 s, de 100 % marche à 100 % debout, au lieu de changer d'un coup, sans rien réapprendre.",
+          "source": "Le mélange des animations du jeu vidéo (animation blending) ; en apprentissage : Peng, Chang, Zhang, Abbeel & Levine (2019), « MCP: Learning Composable Hierarchical Control with Multiplicative Compositional Policies », NeurIPS.",
+          "difference": "Toutes nos transitions sont des aiguillages nets, suivis d'un apprentissage (R-425 à R-434). Ici aucun apprentissage : on teste si la chute vient de la coupure elle-même.",
+          "premier_essai": "Au portable, 5 min : le juge de R-433 (32 départs, 10 s), la marche 426012 puis la meilleure politique debout de R-434, avec un fondu linéaire de 0, 0,25, 0,5 et 1 s ; compter les debout et les arrêtés.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "C'est la marche qui s'arrête, pas la tenue qui rattrape",
+          "idee": "Chez l'humain, l'arrêt se prépare dans le pas d'avant : c'est la marche qui freine, ensuite on se tient. On donne à la politique de marche un signal « arrête-toi » (un bit) et une paie d'arrêt en deux pas, au lieu de demander à la politique debout de rattraper un corps lancé. La politique de marche connaît des états variés ; la politique debout n'a jamais vu un corps en mouvement.",
+          "source": "Hase & Stein (1998), « Analysis of rapid stopping during human walking », Journal of Neurophysiology 80(1):255-261.",
+          "difference": "On a toujours repris la politique DEBOUT avec des départs lancés. Ici on reprend la politique de MARCHE ; R-424 montre déjà que l'autre sens (de debout vers la marche) ne coûte rien.",
+          "premier_essai": "Sur la carte, moins d'une heure : la marche de N0.1 (426012) reprise 20 M (environ 7 min), le bit d'arrêt tiré au hasard, la paie « sous 0,067 m/s en 1 s, debout » ; le juge de R-433 sur la finale.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Le point de capture dit combien de pas il faut",
+          "idee": "Un corps lancé ne s'arrête que s'il pose le pied au-delà de son point de capture (sa position plus sa vitesse divisée par la fréquence du pendule). À 2,2 m/s, H1 ne peut sans doute pas s'arrêter en un pas : il en faut plusieurs, et la politique debout n'a jamais appris de pas de freinage. On le calcule avant d'apprendre, puis on donne ce point à la politique.",
+          "source": "Pratt, Carff, Drakunov & Goswami (2006), « Capture Point: A Step toward Humanoid Push Recovery », Humanoids 2006 ; Koolen et al. (2012), « Capturability-based analysis and control of legged locomotion, Part 1 », International Journal of Robotics Research 31(9).",
+          "difference": "Le point de capture a servi chez nous aux poussées de N1, N2 et N3 (R-058 à R-064, R-178), jamais à l'arrêt depuis la marche rapide. Il change « pourquoi R-432 échoue » en un calcul.",
+          "premier_essai": "Au portable, 1 min : sur les 576 états de banque-r432 (H1 à 2,2 m/s) et de banque-r433 (N0.1), le point de capture contre la plus longue foulée possible ; le nombre de pas de freinage nécessaire. Si H1 rapide en demande 3 ou plus et H1 à 1 m/s un seul, l'échec de R-432 est expliqué.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Apprendre l'arrêt à rebours : du presque arrêté vers le lancé",
+          "idee": "Au lieu de jeter la politique dans des départs à 2,2 m/s, on part de départs presque arrêtés, et on monte la vitesse des départs seulement quand 80 % réussissent. On apprend du but vers le problème, comme on apprend une chorégraphie par la fin.",
+          "source": "Florensa, Held, Wulfmeier, Zhang & Abbeel (2017), « Reverse Curriculum Generation for Reinforcement Learning », CoRL.",
+          "difference": "R-425 et R-432 tirent les départs d'une banque fixe (mêlée ou rapide). Ici la banque avance avec le niveau de l'élève.",
+          "premier_essai": "Sur la carte, moins d'une heure : H1, la recette de R-425, la banque triée par vitesse, son seuil monté de 0,5 à 2,2 m/s par paliers ; 60 M, une graine ; C2 au juge de R-428.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Une seule politique commandée en vitesse",
+          "idee": "L'état de l'art : une seule politique reçoit la vitesse voulue en entrée ; on change la consigne au hasard pendant l'apprentissage, y compris vers zéro. L'arrêt n'est plus un passage entre deux politiques, c'est une valeur de la consigne.",
+          "source": "Rudin, Hoeller, Reist & Hutter (2022), « Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning », CoRL.",
+          "difference": "Nous composons deux politiques séparées. Ici il n'y a plus de passage à apprendre ; il faut écrire une tâche à consigne dans la chaîne de HumanoidBench.",
+          "premier_essai": "Sur la carte, moins d'une heure (après le code de la tâche) : N0.1, la tâche walk avec une consigne tirée entre 0 et 0,44 m/s, changée toutes les 3 s ; 30 M ; le juge de R-433 avec la consigne mise à 0.",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "Le fondu d'abord : 5 minutes de portable, aucun apprentissage, et il dit si N0.1 tombe à cause de la coupure ou de son corps. Pour H1 lancé à 2,2 m/s, le calcul du point de capture (1 minute) dit si l'échec de R-432 est structurel avant de payer une autre course."
+    },
+    {
+      "id": "P3",
+      "titre": "Une seule règle pour faire entrer n'importe quel corps",
+      "enonce": "Nous voulons une méthode qui marche pour tous les robots, pas un réglage par robot. Un corps neuf doit entrer dans la même chaîne d'apprentissage par une simple description : sa taille, sa vitesse, sa force, sa hauteur de chute.",
+      "pourquoi": "C'est ce qui rend la méthode générale : chacun pourra imprimer son propre robot et l'entraîner sans écrire de code.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "N0.1 (37,5 cm, 0,65 kg) puis N2 (0,94 m, 12 kg) entrent dans la chaîne de H1 par leur seule description, sans une ligne de code propre à eux (R-426, R-431).",
+        "La règle mesure la taille par la hauteur de la tête. Pour N2, dont les jambes sont courtes, la marche humaine copiée angle pour angle va 26 % trop lentement (R-435).",
+        "La règle ne voit ni la force ni la vitesse réelles des servos ; N0.1 plafonne en course dans deux chaînes, pour une raison qu'on n'a pas encore isolée (R-429)."
+      ],
+      "en_cours": "R-435 et R-436, sur N2.",
+      "prochaine_attaque": "Mesurer chaque corps au lieu de le déclarer : un examen physique dans le simulateur (la hauteur de hanche, le temps de chute, la vitesse des articulations sous charge, le couple pour tenir).",
+      "etudes": [
+        "R-426",
+        "R-429",
+        "R-431",
+        "R-435"
+      ],
+      "pistes": [
+        {
+          "titre": "L'examen physique : la description mesurée, pas déclarée",
+          "idee": "Un médecin du sport ne demande pas la taille : il fait sauter, plier, courir. On fait passer à chaque corps, dans le simulateur, quatre épreuves fixes : la hauteur de la hanche, le temps de chute sans commande, la vitesse maximale de chaque articulation sous le poids du corps, la part du couple qu'il faut pour se tenir. La description devient ce que le corps fait, pas ce qu'on en dit.",
+          "source": "Alexander & Jayes (1983), « A dynamic similarity hypothesis for the gaits of quadrupedal mammals », Journal of Zoology 201:135-152 (la similitude prise par la hauteur de la hanche).",
+          "difference": "La règle actuelle lit la hauteur de la tête et en tire tout (R-426). Elle a raté la jambe courte de N2 (R-435) et la vitesse des servos (R-429). L'examen voit les deux d'un coup, et il s'applique à un corps jamais vu.",
+          "premier_essai": "Au portable, 5 min : les quatre épreuves sur H1, N0.1 et N2 depuis leurs XML ; l'examen prédit-il les 26 % de lenteur de N2 et le plafond de N0.1, que la règle de la tête ne voit pas ?",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "à moitié",
+            "resume": "L'examen voit ce que la règle de la tête ne voit pas, en 1,5 s de calcul ; mais la longueur de jambe choisie avant a raté N2 (11 % de lenteur prédite pour 27 %). La bonne mesure, de la hanche à la cheville par le genou, a été trouvée après coup : elle reste à éprouver. Pour N0.1, il écarte la vitesse des servos et désigne leur force sous le poids.",
+            "fichier": "pilotage/harnais/problemes/essais/P3-examen-physique.md"
+          }
+        },
+        {
+          "titre": "Transporter le mouvement par les pieds, pas par les angles",
+          "idee": "En animation, on transporte un mouvement sur un autre personnage en gardant ce qui compte (où les pieds se posent, la hauteur du bassin), puis on recalcule les angles. Copier angle pour angle garde la forme des jambes, pas la foulée. On garde les traces des pieds, ramenées par la longueur de jambe, et on résout les angles de N2.",
+          "source": "Gleicher (1998), « Retargetting Motion to New Characters », SIGGRAPH 98.",
+          "difference": "Notre référence de N2 copie les angles de H1 (R-435) : elle marche à 0,551 m/s au lieu de 0,749, et à la bonne vitesse le pied d'appui glisserait de 11 mm par pose.",
+          "premier_essai": "Au portable, 5 min : les 641 poses de ref50-walk recalculées pour N2 par cinématique inverse (pieds et bassin imposés) ; la vitesse de la référence et le glissement du pied d'appui, contre 0,551 m/s.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Imprimer le corps que la règle connaît",
+          "idee": "Nos corps sont à nous : on les dessine. Au lieu de tordre la règle pour un corps aux jambes courtes, on fait sortir de la règle des proportions à imprimer (la jambe dans le même rapport à la taille que chez H1). Le corps et la méthode se conçoivent ensemble.",
+          "source": "Ha (2019), « Reinforcement Learning for Improving Agent Design », Artificial Life 25(4):352-365 ; Sims (1994), « Evolving Virtual Creatures », SIGGRAPH 94.",
+          "difference": "On a toujours pris le corps comme donné et adapté la chaîne. Ici la règle devient aussi une règle de dessin. Le risque, à dire : la méthode devient moins générale pour les corps que les gens ont déjà.",
+          "premier_essai": "Au portable, 5 min : les segments de jambe de N2 allongés de 0,561 / 0,40 = 1,40 dans son XML, la masse gardée ; la référence rejouée angle pour angle ; la vitesse monte-t-elle à 0,749 m/s sans glissement, et N2 tient-il encore debout sans politique (le m0b de R-431) ?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Une politique qui lit la morphologie",
+          "idee": "L'état de l'art : un seul réseau, souvent un transformeur, reçoit la description de chaque articulation et apprend sur des dizaines de corps à la fois ; un corps neuf s'y branche sans réapprendre.",
+          "source": "Gupta, Fan, Ganguli & Fei-Fei (2022), « MetaMorph: Learning Universal Controllers with Transformers », ICLR ; Bohlinger et al. (2024), « One Policy to Run Them All: an End-to-end Learning Approach to Multi-Embodiment Locomotion », CoRL.",
+          "difference": "Lu dans R-331, jamais essayé. Notre chaîne apprend une politique par corps, avec une règle d'échelle commune.",
+          "premier_essai": "Sur la carte, moins d'une heure (après une journée de code) : une politique de marche apprise sur H1, N0.1 et N2 à la fois, les observations remplies à la même taille et la description en entrée, 60 M ; chaque corps atteint-il 700 ?",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "L'examen physique d'abord : 5 minutes de portable, et il remplace une règle déclarée par des mesures qui voient d'un coup la jambe courte de N2 et la lenteur des servos de N0.1. S'il prédit ces deux défauts déjà connus, la règle d'entrée devient une procédure qu'on applique à tout corps neuf."
+    },
+    {
+      "id": "P4",
+      "titre": "Prédire le prix d'un apprentissage avant de le payer",
+      "enonce": "Apprendre un geste coûte des millions de pas de simulation et des heures de carte graphique. Le problème : dire d'avance, pour un corps et un geste neufs, combien cela coûtera, à un facteur 1,5 près.",
+      "pourquoi": "Sans prix prévu, on ne sait ni quoi tenter ni quand abandonner. Chaque prédiction est écrite et scellée avant la course, puis comparée à la mesure.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "La marche coûte à peu près le même nombre de pas sur trois corps très différents : 24,1 M pour H1, 24,1 pour N0.1, 18,1 pour N2. C'était prédit avant la mesure (R-431).",
+        "Le prix d'une variante se prédit par la tâche voisine sur le même corps : 22 % d'écart sur la marche de N0.1 guidée par la marche humaine (R-430), 0,25 % sur H1 avec mains (R-423).",
+        "Prédire à partir du seul fait de tenir debout rate d'un facteur 3, deux fois (R-426, R-431)."
+      ],
+      "en_cours": "R-435 et R-436 éprouvent ces modèles sur N2 (la forme, la course).",
+      "prochaine_attaque": "Éprouver l'invariance sur un geste qui n'est pas de la locomotion.",
+      "etudes": [
+        "R-423",
+        "R-426",
+        "R-429",
+        "R-430",
+        "R-431"
+      ],
+      "pistes": [
+        {
+          "titre": "Sonder la tâche avec des cerveaux tirés au hasard",
+          "idee": "Avant d'apprendre, on lance 32 petits réseaux tirés au hasard et on mesure à quel point leur note dépend de leurs poids. Si la note varie beaucoup et de façon lisible, la tâche s'apprend vite ; si tous tombent pareil, elle est chère. C'est une mesure d'information, prise avant de payer.",
+          "source": "Furuta, Matsushima, Kozuno, Matsuo, Levine, Nachum & Gu (2021), « Policy Information Capacity: Information-Theoretic Measure for Task Complexity in Deep Reinforcement Learning », ICML, PMLR 139:3541-3552, https://arxiv.org/abs/2103.12726.",
+          "difference": "Nos modèles (V, P, I, A) prédisent un prix à partir d'autres prix mesurés. Celle-ci mesure la tâche elle-même, sans aucun prix connu : elle sert pour un geste qui n'a pas de voisin, comme ceux de P8.",
+          "premier_essai": "Au portable, 5 min : 32 réseaux au hasard, 3 épisodes chacun, sur debout et marcher, pour H1, N0.1 et N2 ; l'ordre de la mesure retrouve-t-il les six cases connues (debout trois fois plus cher pour H1, marcher à peu près au même prix pour les trois) ?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Lire le prix dans les premières minutes",
+          "idee": "Chaque étude commence par une fumée de 2 M. On ajuste une courbe sur les premiers millions de pas et on extrapole le moment où elle croisera le seuil. La prédiction se corrige toute seule à mesure que la course avance.",
+          "source": "Domhan, Springenberg & Hutter (2015), « Speeding up Automatic Hyperparameter Optimization of Deep Neural Networks by Extrapolation of Learning Curves », IJCAI.",
+          "difference": "Nos prix sont scellés une seule fois, avant. Ici la prédiction a une seconde chance à 5 ou 10 % de la course, pour un coût nul.",
+          "premier_essai": "Au portable, 5 min : les progressions déjà rapatriées (H1, N0.1, N2, debout et marcher), une courbe ajustée sur les 4 premiers M ; le croisement prédit tombe-t-il à un facteur 1,5 du croisement mesuré ?",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "ne tient pas",
+            "resume": "Le prix ne se lit pas dans les 4 premiers M de pas : 0 prédiction juste sur 24 ; le saut vers le seuil vient tard et d'un coup.",
+            "fichier": "pilotage/harnais/problemes/essais/P4-premieres-minutes.md"
+          }
+        },
+        {
+          "titre": "Ne pas prédire : savoir quand abandonner",
+          "idee": "On veut un prix pour savoir quoi tenter et quand abandonner. On peut répondre à la seconde question sans la première : lancer plusieurs graines courtes, garder la meilleure moitié, doubler son budget, recommencer, comme un tournoi.",
+          "source": "Li, Jamieson, DeSalvo, Rostamizadeh & Talwalkar (2018), « Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization », Journal of Machine Learning Research 18(185):1-52.",
+          "difference": "Change la question : au lieu d'un prix juste à un facteur 1,5, une règle d'arrêt qui coûte peu même quand on ne sait rien.",
+          "premier_essai": "Au portable, 5 min : rejouer sur les progressions passées la règle « couper la moitié la plus basse à 10, 20 et 40 M » ; les heures de carte gagnées, et les réussites qui auraient été tuées (R-434, qui monte tard, est le cas à surveiller).",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "à moitié",
+            "resume": "Couper la moitié la plus basse à 10, 20 et 40 M ferait gagner la moitié du temps de calcul sans perdre de réussite, mais 9 prix sur 16 ne seraient plus mesurés, et classée par le score, la règle garderait le mauvais robot sur l'arrêt.",
+            "fichier": "pilotage/harnais/problemes/essais/P4-premieres-minutes.md"
+          }
+        },
+        {
+          "titre": "Les lois d'échelle de l'apprentissage par renforcement",
+          "idee": "L'état de l'art : le calcul qu'il faut pour atteindre une note suit une loi de puissance de la taille du réseau et du nombre d'interactions. On mesure les exposants sur quelques courses courtes, puis on extrapole.",
+          "source": "Hilton, Tang & Schulman (2023), « Scaling laws for single-agent reinforcement learning », https://arxiv.org/abs/2301.13442.",
+          "difference": "Nos modèles font varier le corps et la tâche à réseau fixe ; les lois d'échelle font varier le réseau et le budget (R-343 n'a comparé que 4 096 et 16 384 mondes).",
+          "premier_essai": "Sur la carte, moins d'une heure : la marche de N2 (la moins chère, 0,21 min par M), trois largeurs de réseau et deux nombres de mondes ; la pente en log.",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "Sonder avec des cerveaux au hasard d'abord : c'est la seule piste qui prédit vraiment avant de payer et sans voisin mesuré, et les six cases déjà connues forment un examen tout prêt en 5 minutes de portable. Si elle retrouve que debout coûte trois fois plus à H1, elle devient le premier chiffre de chaque fiche."
+    },
+    {
+      "id": "P5",
+      "titre": "Bouger comme un humain, pas seulement bien noter",
+      "enonce": "Un robot appris au seul score trouve des façons de bouger qui gagnent des points sans ressembler à rien. Le problème : obtenir un mouvement qui a la forme d'un mouvement humain, sur chaque corps et pour chaque geste.",
+      "pourquoi": "Un robot qui bouge comme un humain est plus sûr à côtoyer, plus facile à lire et à corriger, et ses gestes passent mieux d'un corps à l'autre.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "La marche a la forme d'un humain sur trois corps : H1, H1 avec mains et N0.1, par la même recette (la marche humaine en entrée, l'apprentissage en correction) (R-396, R-423, R-430).",
+        "Sans cette référence, N2 marche de biais, le tronc tourné de 30 à 40°, parce que la tâche ne paie que l'avance (le film de R-431).",
+        "La forme n'existe encore que pour la marche."
+      ],
+      "en_cours": "R-435 : la forme humaine sur N2.",
+      "prochaine_attaque": "La forme sur un deuxième geste (se lever, courir).",
+      "etudes": [
+        "R-396",
+        "R-423",
+        "R-430",
+        "R-431",
+        "R-435"
+      ],
+      "pistes": [
+        {
+          "titre": "L'économie fait la forme",
+          "idee": "Un modèle de jambes très simple qui ne minimise que l'énergie redécouvre seul la marche lente et la course rapide, comme les nôtres. Au lieu de copier une référence pour chaque geste, on paie le moindre effort (la puissance mécanique par mètre) et la symétrie gauche-droite ; la forme humaine sort de l'économie, pour tous les gestes.",
+          "source": "Srinivasan & Ruina (2006), « Computer optimization of a minimal biped model discovers walking and running », Nature 439:72-75 ; Yu, Turk & Liu (2018), « Learning Symmetric and Low-Energy Locomotion », ACM Transactions on Graphics 37(4), https://arxiv.org/abs/1801.08093.",
+          "difference": "Notre recette donne la forme par une référence humaine, geste par geste (R-396, R-430). L'économie n'a besoin d'aucune référence, donc elle s'étend à se lever ou courir sans données.",
+          "premier_essai": "Au portable, 5 min : rejouer 8 départs de la marche de biais de N2 (R-431) et d'une marche suivie (R-435 si elle est prête, sinon N0.1 de R-430) ; la puissance mécanique par mètre de chacune. Si la marche humaine coûte moins, un terme d'énergie la choisirait seul.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "La tête qui regarde où l'on va",
+          "idee": "L'humain garde la tête stable et tournée vers où il va, quel que soit le geste, et une grande part de la tenue du tronc en découle. Un seul terme tiré de la physiologie (le cap de la tête aligné sur la vitesse, la tête qui tourne peu) remplace plusieurs critères de forme, et il vaut pour marcher, courir ou monter.",
+          "source": "Pozzo, Berthoz & Lefort (1990), « Head stabilization during various locomotor tasks in humans. I. Normal subjects », Experimental Brain Research 82:97-106 ; Matthis, Yates & Hayhoe (2018), « Gaze and the Control of Foot Placement When Walking in Natural Terrain », Current Biology 28(8):1224-1233.",
+          "difference": "N2 marche de biais, le tronc tourné de 30 à 40°, parce que HumanoidBench ne regarde pas le cap (R-431). Nos grilles de forme comptent cinq critères faits à la main ; ici un seul principe.",
+          "premier_essai": "Au portable, 5 min : sur les rejeux de R-431 (N2 de biais) et de R-396 (H1 suivi), l'écart entre le cap de la tête et la vitesse, et la vitesse de rotation de la tête ; la mesure sépare-t-elle les deux ? Ensuite, sur la carte, 20 M de marche de N2 avec ce terme.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Les préférences du fondateur comme juge",
+          "idee": "On montre au fondateur des paires de clips courts et il clique sur celui qui bouge le plus comme un humain. Un petit modèle apprend son goût, et ce modèle devient une paie. Un salto a été appris ainsi avec moins de mille clics.",
+          "source": "Christiano, Leike, Brown, Martic, Legg & Amodei (2017), « Deep reinforcement learning from human preferences », NeurIPS.",
+          "difference": "Notre œil juge après des heures de carte (les planches). Ici l'œil entre dans la boucle, quelques secondes par clic.",
+          "premier_essai": "Au portable : 30 paires tirées des films existants (H1, N0.1, N2), 5 minutes de clics du fondateur, puis un classement appris sur des traits simples ; classe-t-il la marche de biais de R-431 sous les marches suivies ?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Un discriminateur de mouvement humain",
+          "idee": "L'état de l'art : un second réseau apprend à distinguer les mouvements du robot de ceux d'une base de captures humaines, et le robot est payé pour le tromper. Plus besoin de suivre une référence pose par pose : toute la base sert, pour plusieurs gestes.",
+          "source": "Peng, Ma, Abbeel, Levine & Kanazawa (2021), « AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control », ACM Transactions on Graphics 40(4).",
+          "difference": "Notre recette suit une seule référence, en correction de 0,5 rad. AMP prend une base entière et s'étend aux autres gestes, mais demande des captures ramenées sur chaque corps.",
+          "premier_essai": "Sur la carte, moins d'une heure (après le code) : H1, la marche, AMP sur les seules poses de ref50-walk ; la forme au juge de R-396, contre la recette.",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "L'économie d'abord : le premier essai réutilise des rejeux qui existent et dit en 5 minutes si la marche humaine est aussi la moins chère sur nos corps. Si oui, un seul terme sans référence porte la forme vers se lever et courir, là où la recette exige une référence par geste."
+    },
+    {
+      "id": "P6",
+      "titre": "Faire courir un petit robot",
+      "enonce": "À sa taille, N0.1 devrait courir à 2,2 m/s pour imiter un humain qui court à 5 m/s. Le problème : qu'un robot de 37,5 cm aux servos bon marché coure vraiment, avec une phase en l'air.",
+      "pourquoi": "La course demande la vitesse, la force et l'équilibre en même temps : c'est l'épreuve la plus dure pour un petit corps.",
+      "statut": "attaque",
+      "ce_qu_on_sait": [
+        "N0.1 plafonne à 0,60 m/s, le quart de la vitesse demandée, dans deux chaînes différentes (0,66 m/s dans notre simulateur du robot imprimé) (R-429).",
+        "Ce plafond n'est pas expliqué. Dans la chaîne de HumanoidBench, ses servos sont bornés en couple, pas en vitesse ; au record de N0.1 dans notre simulateur, aucune articulation de jambe ne dépasse 349 °/s pour 506 permis (R-265). L'équilibre et la propulsion n'ont jamais été séparés."
+      ],
+      "en_cours": "R-436 : N2 court-il ? S'il bute à la même fraction de sa vitesse, c'est notre règle qui est en cause, pas un servo.",
+      "prochaine_attaque": "Séparer l'équilibre de la propulsion : une aide de côté qui s'efface peu à peu (la « main du parent »).",
+      "etudes": [
+        "R-265",
+        "R-429",
+        "R-436"
+      ],
+      "pistes": [
+        {
+          "titre": "La main du parent : une aide qui s'efface",
+          "idee": "Un parent tient l'enfant par les mains, puis le lâche peu à peu. On ajoute dans le simulateur une force qui tient N0.1 de côté et porte une part de son poids, réduite à mesure qu'il progresse. Le premier essai est surtout un diagnostic : avec l'aide, court-il ? Si oui, le mur est l'équilibre ; sinon, c'est le rythme ou le cerveau.",
+          "source": "Yu, Turk & Liu (2018), « Learning Symmetric and Low-Energy Locomotion », ACM Transactions on Graphics 37(4) (l'assistant virtuel qui s'efface à mesure que l'élève progresse), https://arxiv.org/abs/1801.08093.",
+          "difference": "On a essayé le couple (le 6 V, R-262), la paie du vol (R-262), les élastiques (R-265, R-270), des formes de corps (R-264). Jamais d'aide qui s'efface, et jamais d'essai qui sépare l'équilibre de la propulsion. Deux faits pointent loin des servos : au record, aucune articulation ne dépasse 349 °/s pour 506 permis (R-265) ; dans la chaîne de HumanoidBench, les servos de N0.1 n'ont aucune borne de vitesse (R-436) et il plafonne quand même à 0,60 m/s.",
+          "premier_essai": "Sur la carte, moins d'une heure : N0.1, la tâche run, deux bras de 40 M (environ 13 min chacun) : (a) un ressort latéral sur le bassin seul ; (b) le ressort et 40 % du poids porté. La vitesse d'avance à la fin, contre 0,60 m/s.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Sauter à pieds joints, comme un moineau",
+          "idee": "Beaucoup de petits oiseaux sautent à pieds joints plutôt que de courir ; les corneilles passent de la marche au saut vers un nombre de Froude de 0,5. À deux pieds, aucune jambe ne porte seule le corps : le roulis de la hanche d'appui, le servo le plus chargé de N0.1, n'a plus à tenir l'équilibre de côté, et les deux jambes poussent ensemble.",
+          "source": "Hayes & Alexander (1983), « The hopping gaits of crows (Corvidae) and other bipeds », Journal of Zoology 200(2):205-213 ; le saut sur un vrai bipède : Siekmann, Godse, Fern & Hurst (2021), « Sim-to-Real Learning of All Common Bipedal Gaits via Periodic Reward Composition », ICRA, https://arxiv.org/abs/2011.01387.",
+          "difference": "Toutes nos courses alternent les jambes. Ici on change l'allure, pas les réglages : la phase en l'air vient d'un saut à deux jambes.",
+          "premier_essai": "Au portable, 5 min : dans rl_n0.py, un saut scripté (les deux jambes aux mêmes angles, accroupi puis poussée au maximum des servos), 10 essais ; N0.1 quitte-t-il le sol, de combien, et quelle vitesse donneraient la longueur d'un saut et sa fréquence ?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Le rythme dans le microcontrôleur, le réseau en chef d'orchestre",
+          "idee": "Chez l'animal, la moelle épinière bat le rythme et le cerveau ne fait que le moduler. N0.1 décide 50 fois par seconde, lent pour un corps dont le temps propre est 2,25 fois plus court que celui de H1. On met un oscillateur à 500 Hz dans le Pico, et la politique ne choisit que sa fréquence, son ampleur et ses décalages.",
+          "source": "Ijspeert (2008), « Central pattern generators for locomotion control in animals and robots: A review », Neural Networks 21(4):642-653.",
+          "difference": "Nos politiques sortent directement les angles à 50 Hz. Notre propre candidat (100 décisions par seconde, R-433) garde ce schéma, en plus vite ; ici on sépare le rythme de la décision.",
+          "premier_essai": "Au portable, 5 min : dans rl_n0.py, un oscillateur en boucle ouverte balayé (2 à 8 Hz, trois ampleurs) ; la meilleure vitesse avant chute en 2 s. Si une simple sinusoïde dépasse 0,66 m/s, le plafond vient du contrôleur, pas du corps.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Une paie périodique à horloge de phase",
+          "idee": "L'état de l'art : une horloge dit à chaque instant quel pied doit être en appui ou en l'air, et la paie récompense les forces et les vitesses selon la phase ; une seule fonction règle la marche, la course et le saut.",
+          "source": "Siekmann, Godse, Fern & Hurst (2021), « Sim-to-Real Learning of All Common Bipedal Gaits via Periodic Reward Composition », ICRA, https://arxiv.org/abs/2011.01387.",
+          "difference": "Proche de la paie du vol de R-262, qui n'a fait voler aucun pied ; plus structurée, mais de la même famille.",
+          "premier_essai": "Sur la carte, moins d'une heure : N0.1, la tâche run, l'horloge avec 15 % de phase en l'air, 40 M.",
+          "plus_de_la_meme_chose": true
+        }
+      ],
+      "recommandation": "La main du parent d'abord : c'est un diagnostic avant d'être une méthode, et il tranche entre l'équilibre et la propulsion, la seule question que nos essais n'ont jamais séparée. Les mesures déjà faites (des articulations loin de leur vitesse maximale, aucune borne de vitesse dans la chaîne de HumanoidBench, le même plafond) disent que « les servos ne suivent pas » n'est pas encore prouvé."
+    },
+    {
+      "id": "P7",
+      "titre": "Monter un escalier en marchant, comme un humain",
+      "enonce": "H1 monte déjà l'escalier sans tomber, mais au trot, avec des phases en l'air. Le problème : monter en marchant, un pied après l'autre, comme un humain, puis faire de même sur nos corps.",
+      "pourquoi": "Un robot de maison ou de chantier rencontre une marche dans la première minute.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "Les trois graines de H1 montent l'escalier à 1,05 m/s sans tomber, mais au trot : 29 à 38 % du temps en l'air (R-403).",
+        "La recette de la forme humaine échoue trois fois à en faire une marche (R-403, R-405, R-407).",
+        "Il n'existe pas d'essai court : il faut 76 M de pas ou plus de zéro pour voir quoi que ce soit."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "Vérifier d'abord si la vitesse payée par la tâche impose une cadence de coureur ; si oui, le trot est la bonne réponse à la mauvaise question.",
+      "etudes": [
+        "R-403",
+        "R-404",
+        "R-405",
+        "R-407"
+      ],
+      "pistes": [
+        {
+          "titre": "La vitesse demandée fait trotter",
+          "idee": "Dans un escalier, l'humain garde un appui long, sans phase en l'air. H1 monte à 1,05 m/s parce que la tâche paie la vitesse : à cette vitesse, sur ces marches, la cadence est peut-être celle d'un coureur, et le trot serait alors la bonne réponse à la question posée. On change la question : la vitesse d'un humain dans un escalier, ramenée à H1.",
+          "source": "Riener, Rabuffetti & Frigo (2002), « Stair ascent and descent at different inclinations », Gait & Posture 15(1):32-44, https://doi.org/10.1016/S0966-6362(01)00162-X.",
+          "difference": "Nos trois essais (R-403, R-405, R-407) ont changé la référence, la portée de la correction et la paie, jamais la vitesse demandée.",
+          "premier_essai": "Au portable, 2 min : lire dans le code de HumanoidBench la vitesse payée sur l'escalier et la géométrie des marches (de mémoire 1 m/s, à vérifier) ; la cadence qu'impose un pied par marche à cette vitesse, contre la cadence humaine dans un escalier.",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "ne tient pas",
+            "resume": "La vitesse demandée ne fait pas trotter : à 1 m/s, un pied par marche, c'est la cadence d'un humain pressé, et H1 fait déjà à peu près un pas par marche. Son vol vient de ce qu'il repose le même pied deux fois.",
+            "fichier": "pilotage/harnais/problemes/essais/P7-vitesse-escalier.md"
+          }
+        },
+        {
+          "titre": "Le pied posé sur une cible",
+          "idee": "Dans un terrain difficile, l'humain regarde deux pas devant et choisit où poser chaque pied. On donne à la politique la position du prochain appui (le milieu de la marche suivante) et on la paie de l'atteindre. Le pied qui repart et se repose (R-407) ne paie plus.",
+          "source": "Matthis, Yates & Hayhoe (2018), « Gaze and the Control of Foot Placement When Walking in Natural Terrain », Current Biology 28(8):1224-1233 ; Duan, Malik, Gadde, Dao, Fern & Hurst (2022), « Learning Dynamic Bipedal Walking Across Stepping Stones », IROS, https://arxiv.org/abs/2205.01807.",
+          "difference": "R-407 a mis dans la paie le motif d'appuis de la référence (quels pieds sont au sol), pas l'endroit où poser chaque pied.",
+          "premier_essai": "Au portable, 5 min : sur les finales de R-403 et R-407, compter les poses au milieu d'une marche et les reposes ; puis, sur la carte, moins d'une heure : la marche de R-396 reprise 30 M sur l'escalier avec les cibles d'appui.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Une marche à la fois, comme un enfant : l'essai court qui manque",
+          "idee": "Les petits montent d'abord marche par marche, les deux pieds sur chaque marche, avant d'alterner. Chaque marche devient un départ et un arrêt, deux gestes que nous savons déjà apprendre (P2). Une tâche « monte une marche et arrête-toi » dure trois secondes : c'est l'essai court qui n'existe pas aujourd'hui.",
+          "source": "Berger, Theuring & Adolph (2007), « How and when infants learn to climb stairs », Infant Behavior and Development 30(1):36-49.",
+          "difference": "On a toujours demandé l'escalier entier, de zéro, 76 M ou plus. Ici l'ordre change : un pas d'abord, puis la chaîne de pas.",
+          "premier_essai": "Sur la carte, moins d'une heure : H1, départ debout au pied d'une seule marche, épisodes de 3 s, paie « les deux pieds sur la marche, debout, arrêté » ; 20 M ; combien de M pour réussir ?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Partir de la marche qui a la forme, et faire grandir les marches",
+          "idee": "L'état de l'art : partir d'une marche déjà apprise et monter la hauteur des marches à mesure que le robot réussit, un programme de terrain.",
+          "source": "Rudin, Hoeller, Reist & Hutter (2022), « Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning », CoRL.",
+          "difference": "Nos escaliers partent de zéro ; ici on part de la marche à forme humaine de R-396, et les marches commencent à 1 cm.",
+          "premier_essai": "Sur la carte, moins d'une heure : la marche de R-396 reprise 30 M, la hauteur des marches montée de 1 cm à celle de HumanoidBench par paliers ; la forme au juge v5.",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "La vitesse demandée d'abord : 2 minutes de lecture et de calcul, et elle peut dissoudre le problème : si la tâche impose une cadence de coureur, le trot de H1 n'est pas un défaut de la recette mais la bonne réponse."
+    },
+    {
+      "id": "P8",
+      "titre": "Tous les gestes d'un corps, pas seulement la marche",
+      "enonce": "Nous avons découpé ce qu'un humanoïde doit savoir faire en treize gestes : tenir, marcher, poser le pied, se rattraper, sauter, atteindre, saisir, poser, transporter, pousser, suivre une surface, lancer, attraper. Le problème : les apprendre tous, sur chaque corps, par la même méthode.",
+      "pourquoi": "Un robot ne devient utile qu'avec un répertoire. Chaque geste jamais essayé est un angle mort.",
+      "statut": "ouvert",
+      "ce_qu_on_sait": [
+        "Quatre gestes sur treize n'ont jamais été essayés : sauter, pousser, suivre une surface, attraper en vol. Transporter ne l'a été qu'une fois, hors de la méthode générale : G80, notre grand robot de 80 cm, ramasse un cube, le porte sur 1,86 m et le pose, 83 fois sur 90 (R-316).",
+        "Sur un bras fixe, le lancer est appris, avec un geste fluide aux deux premiers niveaux de notre grille."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "Un premier essai de chaque geste vide, au processeur d'abord.",
+      "etudes": [
+        "R-316"
+      ],
+      "pistes": [
+        {
+          "titre": "Les gestes vides sont peut-être des variantes de la marche",
+          "idee": "Transporter, c'est marcher avec une masse dans les mains ; pousser, c'est marcher contre une force ; suivre une surface, c'est atteindre avec une force normale. Le corps combine quelques primitives plutôt que d'apprendre chaque geste à part. Avant d'apprendre, on mesure ce que nos politiques font déjà sous ces charges.",
+          "source": "Bizzi, Mussa-Ivaldi & Giszter (1991), « Computations underlying the execution of movement: a biological perspective », Science 253:287-291 ; Flash & Hochner (2005), « Motor primitives in vertebrates and invertebrates », Current Opinion in Neurobiology 15(6):660-666.",
+          "difference": "Le plan écrit est « un premier essai de chaque geste vide ». Ici on commence par mesurer lesquels sont déjà gratuits, sans rien apprendre.",
+          "premier_essai": "Au portable, 5 min : la marche de H1 avec mains (R-423), 16 départs, une masse de 0, 1, 2 et 5 kg dans les mains, puis une force constante vers l'arrière de 0 à 60 N ; jusqu'où tient-elle ?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "La carte des gestes : chercher la variété, pas le meilleur",
+          "idee": "Au lieu de treize tâches, on cherche des milliers de façons de bouger, rangées sur une carte (par exemple : où finit la main, à quelle vitesse), en gardant la meilleure de chaque case. Les gestes nommés se lisent ensuite sur la carte. C'est ainsi qu'un robot abîmé retrouve une marche en quelques essais.",
+          "source": "Mouret & Clune (2015), « Illuminating search spaces by mapping elites », https://arxiv.org/abs/1504.04909 ; Cully, Clune, Tarapore & Mouret (2015), « Robots that can adapt like animals », Nature 521:503-507.",
+          "difference": "Nous apprenons un geste à la fois, avec une paie par geste. Ici une seule recherche produit un répertoire entier, et les angles morts se voient comme des cases vides.",
+          "premier_essai": "Au portable, 5 min : MAP-Elites sur le bras fixe du lancer, 2 000 essais, la carte (distance, hauteur) de la balle ; combien de cases pleines, et y trouve-t-on des gestes qui ressemblent à poser ou à pousser ?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Attraper par l'heuristique du regard",
+          "idee": "Un joueur de baseball ne calcule pas la trajectoire : il se déplace pour garder constant l'angle sous lequel il voit la balle. Une règle d'une ligne remplace un apprentissage. On attaque le geste le plus difficile (attraper en vol) par une règle de sport.",
+          "source": "McLeod & Dienes (1996), « Do fielders know where to go to catch the ball or only how to get there? », Journal of Experimental Psychology: Human Perception and Performance 22(3):531-543.",
+          "difference": "Nos gestes appris partent tous d'une paie et du PPO. Ici le premier essai d'attraper n'apprend rien.",
+          "premier_essai": "Au portable, 5 min : le bras fixe dans MuJoCo, 100 balles lancées au hasard, la main déplacée pour garder l'angle de vue constant ; le taux de balles touchées.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Sauter avec une catapulte, comme la sauterelle",
+          "idee": "Les petits sauteurs ne sautent pas avec leurs muscles, trop lents : ils chargent lentement un ressort, et un loquet le libère d'un coup. Un SG90 manque de puissance, pas de patience : il peut tendre un élastique pendant une seconde, et un loquet le lâche en quelques millisecondes.",
+          "source": "Ilton et al. (2018), « The principles of cascading power limits in small, fast biological and engineered systems », Science 360(6387):eaao1082.",
+          "difference": "R-152 a cherché le moteur qu'il faudrait pour sauter 5 cm ; ici on garde le moteur et on change le corps pour multiplier sa puissance.",
+          "premier_essai": "Au portable, 5 min : dans MuJoCo, une jambe de N0.1 avec un ressort chargé de l'énergie qu'un SG90 fournit en 1 s, libéré d'un coup ; la hauteur du saut, contre la poussée directe du servo.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Un espace de gestes appris sur une base de mouvements",
+          "idee": "L'état de l'art : apprendre, sur une grande base de captures humaines, un espace de gestes réutilisables, puis apprendre chaque tâche comme un choix dans cet espace.",
+          "source": "Peng, Guo, Halper, Levine & Fidler (2022), « ASE: Large-Scale Reusable Adversarial Skill Embeddings for Physically Simulated Characters », ACM Transactions on Graphics 41(4).",
+          "difference": "Demande une base de captures ramenée à nos corps ; nous n'avons qu'une référence par geste.",
+          "premier_essai": "Pas d'essai de 5 minutes. D'abord, au portable, compter combien de nos 13 gestes ont des captures publiques utilisables (une heure de lecture).",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "Les gestes comme variantes de la marche d'abord : 5 minutes de portable avec des politiques qui existent, et deux des quatre gestes vides (pousser, suivre une surface), et transporter sur H1, reçoivent leur premier chiffre sans rien apprendre. Ce qui casse dit quel geste mérite vraiment une étude."
+    },
+    {
+      "id": "P9",
+      "titre": "Faire travailler plusieurs robots ensemble",
+      "enonce": "Plusieurs robots dans le même espace se gênent. Le problème : les coordonner sans que le temps perdu grandisse avec leur nombre.",
+      "pourquoi": "Une équipe de petits robots imprimés peut faire ce qu'un seul ne peut pas.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "Une règle de coordination tient 2, 4 puis 8 bras sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
+        "La limite devient le calcul du planificateur, qui grandit plus vite que le carré du nombre de robots.",
+        "À 12 robots, le tri d'objets perd encore plus de temps que la limite visée. Tout est encore sur des bras fixes."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "Un planificateur moins cher, puis des robots qui marchent.",
+      "etudes": [
+        "R-375",
+        "R-389",
+        "R-399"
+      ],
+      "pistes": [
+        {
+          "titre": "Deux couleurs suffisent : l'horloge pair-impair",
+          "idee": "Des bras en ligne ne gênent que leurs voisins. On colore la ligne en deux couleurs : les bras pairs travaillent pendant une fenêtre, les impairs pendant la suivante. Deux voisins ne sont jamais dans la même cellule, sans plan ni message ; le prix de la coordination devient le nombre de couleurs du graphe de gêne (2 pour une ligne, 4 pour une grille), et non plus le nombre de robots.",
+          "source": "Kung (1982), « Why systolic architectures? », IEEE Computer 15(1):37-46 ; Marx (2004), « Graph colouring problems and their applications in scheduling », Periodica Polytechnica Electrical Engineering 48(1-2):11-16.",
+          "difference": "Cw89 annonce des zones en fenêtres de 89 pas et vérifie chaque bras contre tous les autres (R-399 : un coût en N², même quand la gêne est locale). Ici il n'y a plus rien à calculer.",
+          "premier_essai": "Au portable, 5 min : dans le modèle de plan de ucm_n_bras (sans physique), le calendrier pair-impair à N = 4 et 8, K = 4 et 8, 10 graines ; rho contre A, comparé à 1,14-1,16 pour Cw89. Si rho reste sous 1,3, le planificateur n'est plus nécessaire.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "La brigade de seaux",
+          "idee": "Dans un entrepôt, chaque ouvrier porte son colis vers l'aval jusqu'à rencontrer le suivant, le lui passe, puis remonte prendre celui de son voisin d'amont. Sans chef ni plan, la ligne s'équilibre seule, et c'est prouvé. Si nos cubes peuvent voyager de cellule en cellule, chaque bras n'a qu'une règle locale.",
+          "source": "Bartholdi & Eisenstein (1996), « A Production Line that Balances Itself », Operations Research 44(1):21-34, https://doi.org/10.1287/opre.44.1.21.",
+          "difference": "Nos règles répartissent des cubes fixes entre les bras ; la brigade change la tâche en un flux le long de la ligne, sans aucune réservation.",
+          "premier_essai": "Au portable, 5 min : une simulation cinématique (des temps de geste, pas de physique) de 2 à 64 bras en brigade ; le débit par bras et le calcul par pas, contre ceux de Cw89 mesurés à N = 4 et 8.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Des marques sur la table : la stigmergie",
+          "idee": "Les fourmis se coordonnent sans se parler : chacune lit les marques laissées dans le monde. Chaque cellule porte un drapeau « occupée », et un bras ne regarde que les drapeaux de ses deux cellules. Le calcul par bras ne dépend plus du nombre de bras.",
+          "source": "Theraulaz & Bonabeau (1999), « A brief history of stigmergy », Artificial Life 5(2):97-116.",
+          "difference": "Dans planifier_X, un départ est vérifié contre la zone de tous les autres bras, et la détection du blocage vivant hache l'état de tous (R-399). Ici chaque bras ne lit que l'état local du monde.",
+          "premier_essai": "Au portable, 5 min : une copie de planifier_X où l'admission et la règle 5 ne regardent que les voisins i − 1 et i + 1 ; le temps de plan de N = 4 à 32, et J contre la version complète à N = 4 et 8.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Planifier par priorités, conflits locaux seulement",
+          "idee": "L'état de l'art en planification à plusieurs agents : planifier les robots un par un dans un ordre de priorité, ou chercher par arbre de conflits en ne résolvant que les conflits réellement détectés.",
+          "source": "Erdmann & Lozano-Pérez (1987), « On multiple moving objects », Algorithmica 2:477-521 ; Sharon, Stern, Felner & Sturtevant (2015), « Conflict-based search for optimal multi-agent pathfinding », Artificial Intelligence 219:40-66.",
+          "difference": "Garde l'idée d'un plan, à un coût proche du linéaire quand les conflits sont rares ; c'est la plus proche de notre A.",
+          "premier_essai": "Au portable, 5 min : A avec ses vérifications limitées aux voisins ; le temps de plan de N = 4 à 32.",
+          "plus_de_la_meme_chose": true
+        }
+      ],
+      "recommandation": "L'horloge pair-impair d'abord : son essai tient en 5 minutes dans le modèle de plan existant, et si elle reste près de Cw89, la question du coût du planificateur disparaît pour tout N, parce qu'il n'y a plus de planificateur. C'est aussi la règle la plus facile à porter sur des robots qui marchent."
+    },
+    {
+      "id": "P10",
+      "titre": "Mesurer ce qu'on croit mesurer",
+      "enonce": "Un score peut monter pendant que le mouvement se dégrade. Le problème : des instruments qui disent juste, la forme, la durée, le prix, et un juge qui ne lit pas notre raisonnement.",
+      "pourquoi": "Une recherche se trompe d'abord par ses instruments. Chaque verdict ne vaut que ce que vaut sa mesure.",
+      "statut": "partiel",
+      "ce_qu_on_sait": [
+        "Le score de style, la base de durées, la vitesse sûre, les grilles de forme et la calibration de nos prédictions existent et servent.",
+        "Une grille qui juge la forme ne vaut que si l'on a d'abord essayé de la tromper : la nôtre se remplissait d'un piétinement de 2 cm, sans un vrai pas (R-398).",
+        "Il manque une tâche-étalon pour comparer les heures de carte graphique d'une étude à l'autre."
+      ],
+      "en_cours": null,
+      "prochaine_attaque": "La tâche-étalon des heures de calcul.",
+      "etudes": [
+        "R-398"
+      ],
+      "pistes": [
+        {
+          "titre": "Le score dit-il quelque chose du geste ? La validité de construit",
+          "idee": "En psychologie, un test ne vaut que s'il varie avec ce qu'il prétend mesurer. On prend toutes les sauvegardes déjà jugées et on mesure l'information que le score porte sur le geste jugé. Dans R-433, l'évaluation reste entre 803 et 827 pendant que les arrêts vont de 0 à 11 sur 32 : pour l'arrêt, le score ne dit rien.",
+          "source": "Cronbach & Meehl (1955), « Construct validity in psychological tests », Psychological Bulletin 52(4):281-302.",
+          "difference": "Nous construisons des juges (grilles, juge d'arrêt), mais n'avons jamais mesuré, instrument par instrument, ce que chacun dit de l'autre.",
+          "premier_essai": "Au portable, 5 min : les juges de R-428, R-432, R-433 et R-434 (évaluation contre arrêtés et debout, à chaque sauvegarde) ; la corrélation de rang et l'information mutuelle, par corps et par geste.",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "tient",
+            "resume": "Le score ne suit pas le geste : sa corrélation avec les robots arrêtés est d'environ 0,1 ; choisir une sauvegarde par le score seul coûte 6 arrêtés en moyenne et renverse le verdict de R-428. Il dit bien la tenue debout, rien de plus.",
+            "fichier": "pilotage/harnais/problemes/essais/P10-validite.md"
+          }
+        },
+        {
+          "titre": "L'analyse à l'aveugle",
+          "idee": "En physique des particules, on cache le résultat (ou on le décale d'une quantité secrète) tant que l'analyse n'est pas figée, pour ne pas la régler sans le vouloir. Le juge reçoit les sauvegardes sous des noms tirés au hasard, avec un faux bras identique au témoin ; il doit ne rien trouver entre les deux.",
+          "source": "Klein & Roodman (2005), « Blind analysis in nuclear and particle physics », Annual Review of Nuclear and Particle Science 55:141-163.",
+          "difference": "Nous scellons les prédictions avant ; le juge, lui, sait encore quel bras est lequel. Le faux bras prolonge la leçon de R-413 : une reprise où rien ne change fait déjà monter un servo de 7,7 points.",
+          "premier_essai": "Au portable, 5 min : rejouer le choix de R-433 sur les sauvegardes renommées au hasard, avec deux copies du témoin parmi elles ; la règle trouve-t-elle une différence entre les deux copies ?",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Douze points lumineux : le test de Turing du mouvement",
+          "idee": "Avec douze points posés sur les articulations, un humain reconnaît en une fraction de seconde un mouvement vivant. On montre en points lumineux, à l'aveugle, un mouvement de robot et la référence humaine ramenée à sa taille ; si les gens ne les distinguent pas, la forme est humaine. La mesure ne dépend d'aucun critère fait à la main.",
+          "source": "Johansson (1973), « Visual perception of biological motion and a model for its analysis », Perception & Psychophysics 14(2):201-211.",
+          "difference": "Nos grilles de forme sont des nombres choisis par nous, et R-398 montre qu'on les passe en piétinant. Ici le juge est la perception humaine, que personne n'a réglée.",
+          "premier_essai": "Au portable : 20 clips de 3 s en points lumineux (H1 suivi, N2 de biais, N0.1, les références), montrés à l'aveugle au fondateur et deux proches, 5 minutes chacun ; le taux de bonnes réponses par clip.",
+          "plus_de_la_meme_chose": false
+        },
+        {
+          "titre": "Des intervalles honnêtes et un étalon refait à chaque séance",
+          "idee": "L'état de l'art : rapporter la moyenne interquartile et des intervalles par rééchantillonnage sur les graines ; et, comme une balance qu'on tare, refaire au début de chaque séance de carte une tâche-étalon fixe (2 M de pas de H1 debout, graine fixe) dont le temps divise toutes les heures de la séance.",
+          "source": "Agarwal, Schwarzer, Castro, Courville & Bellemare (2021), « Deep Reinforcement Learning at the Edge of the Statistical Precipice », NeurIPS ; pour l'étalonnage : JCGM 200:2012, Vocabulaire international de métrologie (VIM).",
+          "difference": "C'est la prochaine attaque déjà écrite (la tâche-étalon) ; ici elle est refaite à chaque séance, et les intervalles remplacent les médianes de trois graines.",
+          "premier_essai": "Sur la carte, 2 min : l'étalon de 2 M de H1 debout lancé trois fois aujourd'hui ; si ses temps varient de plus de 5 %, l'étalon est nécessaire.",
+          "plus_de_la_meme_chose": false
+        }
+      ],
+      "recommandation": "La validité de construit d'abord : les données existent, l'essai prend 5 minutes, et R-433 montre déjà que le score ne dit rien de l'arrêt. Savoir quels instruments mentent change la lecture de chaque verdict passé."
+    }
+  ]
+}

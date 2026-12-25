@@ -1,0 +1,105 @@
+---
+/**
+ * « Nos problèmes ouverts, par ordre d'importance » (25.12.2026 ; le fondateur : « Publie sur notre accueil nos problèmes en ordre
+ * d'importance », avec « le statut des problèmes comme pour les problèmes du millénaire »). Le modèle : la page des problèmes du
+ * millénaire de l'Institut Clay, chaque problème nommé, énoncé simplement, avec son statut. Rien n'est écrit ici : tout est lu dans
+ * src/data/problemes.json (src/lib/problemes.ts), les comptes par statut aussi. L'accueil en montre la liste (RegistreProblemes.astro) ;
+ * en anglais : /en/problems/ (src/lib/langue.ts, PAIRES).
+ */
+import Base from '../layouts/Base.astro';
+import RegistreProblemes from '../components/RegistreProblemes.astro';
+import FicheProbleme from '../components/FicheProbleme.astro';
+import { comptes, enLettres, miseAJour, motCompte, problemes } from '../lib/problemes';
+import '../styles/pages.css';
+import '../styles/problemes.css';
+
+const liste = problemes('fr');
+const { total, par } = comptes();
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const maj = miseAJour();
+const [a, m, j] = maj.split('-').map(Number);
+const date = maj ? `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}` : '';
+const dix = enLettres(total, 'fr');
+---
+
+<Base
+	title="Nos problèmes ouverts, par ordre d'importance — Navitek Robolabs"
+	description={`Les ${total} problèmes ouverts de Navitek Robolabs, du plus important au moins important, chacun avec son énoncé et son statut : ${(['resolu', 'partiel', 'attaque', 'ouvert'] as const).map((s) => `${par[s]} ${motCompte(s, par[s], 'fr')}`).join(', ')}. Publiés pour que d'autres s'y attaquent aussi. Tout est simulé.`}
+	current="problemes"
+>
+	<header class="p-tete">
+		<p class="p-sur">Le registre des problèmes{date && <> · mis à jour le <time datetime={maj}>{date}</time></>}</p>
+		<h1 class="p-titre">Nos problèmes ouverts, par ordre d'importance</h1>
+		<p class="p-chapeau">
+			{par.resolu === 0 ? `Ce sont les ${dix} problèmes que nous n'avons pas encore résolus` : `Ce sont nos ${dix} problèmes`}, du plus important
+			au moins important&nbsp;: leur rang dit ce que chacun bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai.
+			Nous les publions pour que d'autres s'y attaquent aussi.
+		</p>
+		<p class="pr-avis">
+			<span class="pastille-simule">Simulé</span>
+			<span>Tout ce qui est mesuré ici l'est en simulation, sauf mention contraire. Aucun de nos robots n'est encore imprimé.</span>
+		</p>
+	</header>
+
+	<section class="pr-etat" aria-labelledby="pr-etat-titre">
+		<p class="p-code" id="pr-etat-titre">Le statut des {dix} · calculé des fiches</p>
+		<RegistreProblemes langue="fr" variante="page" />
+		<p class="pr-modele">
+			La forme vient des problèmes du millénaire de l'Institut Clay&nbsp;: chaque problème nommé, énoncé simplement, avec son statut.
+			Un problème n'est résolu qu'avec sa preuve publiée et refaite sur des graines neuves (une graine&nbsp;: le nombre qui fixe le hasard
+			d'un apprentissage).
+		</p>
+	</section>
+
+	<div class="pb-liste">
+		{liste.map((p) => <FicheProbleme p={p} langue="fr" />)}
+	</div>
+
+	<section class="p-section pr-fin" aria-labelledby="pr-fin-titre">
+		<h2 id="pr-fin-titre">Vous voulez vous attaquer à l'un d'eux&nbsp;?</h2>
+		<p>
+			Écrivez-nous avec le numéro du problème, ce que vous voulez essayer et ce qu'il vous faut&nbsp;: un banc d'essai, nos données, du
+			calcul.
+		</p>
+		<div class="p-boutons">
+			<a class="p-bouton" href="mailto:contact@navitekrobolabs.com?subject=Un%20probl%C3%A8me%20ouvert">contact@navitekrobolabs.com</a>
+			<a class="p-bouton second" href="/participer/">Participer</a>
+			<a class="p-bouton second" href="/journal/">Le journal</a>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.pr-avis {
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin: 1.4rem 0 0;
+		font-size: 0.88rem;
+		line-height: 1.5;
+		color: var(--c-muted);
+	}
+	.pr-etat > .p-code::before {
+		content: '';
+		display: inline-block;
+		width: 7px;
+		height: 7px;
+		border-radius: 2px;
+		background: var(--c-accent-bright);
+		margin-right: 0.7em;
+		vertical-align: 0.05em;
+	}
+	.pr-modele {
+		margin: 1.5rem 0 0;
+		font-size: var(--t-note);
+		line-height: 1.55;
+		color: var(--c-muted);
+		max-width: var(--mesure);
+	}
+	.pr-fin {
+		padding-top: clamp(2rem, 5vw, 3rem);
+		border-top: 1px solid var(--c-rule-fort);
+		margin-top: 0;
+	}
+</style>

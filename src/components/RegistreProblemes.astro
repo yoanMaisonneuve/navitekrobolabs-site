@@ -1,0 +1,101 @@
+---
+/**
+ * Le registre des problèmes ouverts, en un coup d'œil (25.12.2026) : le compte par statut, calculé des données (src/lib/problemes.ts), et
+ * les problèmes numérotés dans l'ordre d'importance, chacun en une ligne (son titre et sa pastille), un lien vers sa fiche.
+ * variante="accueil" (l'accueil, fr et en) : le compte à gauche, la liste à droite ; les liens mènent à /problemes/#Pn (/en/problems/#Pn).
+ * variante="page" (la page /problemes/) : le compte en quatre cases, avec la définition de chaque statut, puis la liste ; les liens
+ * mènent aux fiches de la même page (#Pn).
+ */
+import IconeStatut from './IconeStatut.astro';
+import PastilleStatut from './PastilleStatut.astro';
+import { comptes, definition, enLettres, motCompte, problemes, STATUTS, type Langue } from '../lib/problemes';
+import '../styles/problemes.css';
+
+const { langue = 'fr', variante = 'accueil' } = Astro.props as { langue?: Langue; variante?: 'accueil' | 'page' };
+const en = langue === 'en';
+const liste = problemes(langue);
+const { total, par } = comptes();
+const page = variante === 'page';
+const base = page ? '' : en ? '/en/problems/' : '/problemes/';
+// la barre : une case par problème, rangées par statut, du plus avancé au moins avancé (décorative : les comptes sont écrits à côté)
+const cases = STATUTS.flatMap((s) => Array.from({ length: par[s] }, () => s));
+const T = en
+	? {
+			comptes: 'Status of the problems',
+			liste: 'The problems, by order of importance',
+			fiches: `All ${enLettres(total, 'en')} problem sheets`,
+			sur: (n: number) => ` of ${n}`,
+			grand: (_k: number, n: number) => ` of ${n} solved`,
+		}
+	: {
+			comptes: 'Le statut des problèmes',
+			liste: 'Les problèmes, par ordre d’importance',
+			fiches: `Les ${enLettres(total, 'fr')} fiches`,
+			sur: (n: number) => ` sur ${n}`,
+			grand: (k: number, n: number) => ` ${motCompte('resolu', k, 'fr')} sur ${n}`,
+		};
+// les mots à trait d'union des titres (« tient-elle ») ne se coupent pas au trait
+const insecable = (t: string) => t.split(/(\S+-\S+)/).map((m, i) => (i % 2 ? { m, nobr: true } : { m, nobr: false }));
+---
+
+<div class={`pr-registre pr-${variante}`}>
+	<div class="pr-compte">
+		<div class="pr-barre" aria-hidden="true">
+			{cases.map((s) => <span class={`pr-case pr-s-${s}`} />)}
+		</div>
+		<ul class="pr-comptes" aria-label={T.comptes}>
+			{
+				STATUTS.map((s) => {
+					const d = definition(s, langue);
+					// l'accueil : le grand compte se lit d'un trait, « 0 résolu sur 10 » (« 0 of 10 solved »), sans icône (une coche verte
+					// à côté de zéro ferait croire à un problème résolu)
+					const grand = !page && s === 'resolu';
+					return (
+						<li class={`pr-c pr-s-${s}`}>
+							<b>
+								{par[s]}
+								{grand ? <small>{T.grand(par[s], total)}</small> : s === 'resolu' && <small>{T.sur(total)}</small>}
+							</b>
+							{!grand && (
+								<span class="pr-c-mot">
+									<IconeStatut statut={s} />
+									{motCompte(s, par[s], langue)}
+								</span>
+							)}
+							{(page || s === 'resolu') && (
+								<span class="pr-c-def" lang={d.lang !== langue ? d.lang : undefined}>
+									{d.t}
+								</span>
+							)}
+						</li>
+					);
+				})
+			}
+		</ul>
+		{
+			!page && (
+				<p class="pr-tout">
+					<a href={base}>
+						{T.fiches} <span class="fleche" aria-hidden="true">→</span>
+					</a>
+				</p>
+			)
+		}
+	</div>
+	<ol class="pr-liste" aria-label={T.liste}>
+		{
+			liste.map((p) => (
+				<li class={`pr-s-${p.statut}`}>
+					<a class="pr-ligne" href={`${base}#${p.id}`}>
+						<span class="pr-n">{p.id}</span>
+						<span class="pr-t" lang={p.titre.lang !== langue ? p.titre.lang : undefined}>
+							{insecable(p.titre.t).map((x) => (x.nobr ? <span class="pr-nobr">{x.m}</span> : x.m))}
+						</span>
+						<PastilleStatut statut={p.statut} langue={langue} />
+						<span class="pr-va fleche" aria-hidden="true">→</span>
+					</a>
+				</li>
+			))
+		}
+	</ol>
+</div>

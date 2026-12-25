@@ -1,0 +1,11 @@
+---
+/**
+ * La pastille du statut d'un problème (le registre, src/lib/problemes.ts) : l'icône et le mot, dans la couleur du statut. Jamais la
+ * couleur seule : la forme de l'icône et le mot disent aussi le statut.
+ */
+import IconeStatut from './IconeStatut.astro';
+import { etiquette, type Langue, type Statut } from '../lib/problemes';
+const { statut, langue = 'fr' } = Astro.props as { statut: Statut; langue?: Langue };
+---
+
+<span class={`pr-pastille pr-s-${statut}`}><IconeStatut statut={statut} />{etiquette(statut, langue)}</span>
