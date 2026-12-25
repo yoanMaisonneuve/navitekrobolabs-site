@@ -281,8 +281,8 @@ const robotsIntro = `${mot(M.robots.length).replace(/^./, (c) => c.toUpperCase()
 			<li><b>The battery matters as much as the motor.</b> At the record, the servos draw about {nf(rec.amperes, 1)}&nbsp;A. A cell gives
 				up voltage under current, and a servo loses force and speed with its voltage. Our simulation assumes a constant 4.8&nbsp;V: that is
 				a gap to measure.</li>
-			<li><b>Robots that really run do not use hobby servos.</b> They use brushless motors with low gear ratios. Small humanoids and
-				learning arms use bus servos, which report their position.</li>
+			<li><b>Robots that really run do not use hobby servos.</b> They use brushless motors with low gear ratios (few gears between the
+				motor and the joint). Small humanoids and learning arms use bus servos: chained on a single wire, they report their position.</li>
 			<li><b>Everything will go through simulation first.</b> A servo, in our model, is three main numbers: its torque, its speed and its
 				mass. We change them, resume training, and judge on the same bench.</li>
 		</ol>
@@ -325,7 +325,7 @@ const robotsIntro = `${mot(M.robots.length).replace(/^./, (c) => c.toUpperCase()
 			part, gained only one centimetre per second (R-262).
 		</p>
 		<p>
-			<b>Why the ankle, sideways.</b> On one foot, the whole robot weighs beside the axis of its ankle: it already holds it at
+			<b>Why the ankle, sideways.</b> On one foot, the robot's whole weight bears beside the axis of its ankle: the ankle already holds it at
 			{nf(100 * ch.part_sg90, 0)}% of its force. That is also why we are trying narrower hips (<a href="/en/recherche">R-264</a>): with the
 			feet closer together, the ankle strains less.
 		</p>
@@ -341,8 +341,8 @@ const robotsIntro = `${mot(M.robots.length).replace(/^./, (c) => c.toUpperCase()
 		<p class="p-code">Comparing servos</p>
 		<p>
 			A servo datasheet gives three numbers: its <b>stall torque</b> (its greatest force, held still, in kg·cm), its <b>no-load speed</b>
-			(the time to turn 60° with nothing to move) and its <b>mass</b>. Between the two extremes, a DC motor trades one for the other along
-			a straight line: at half speed, it only gives half its torque. Its <b>peak power</b> is therefore a quarter of the product of the two:
+			(the time to turn 60° with nothing to move) and its <b>mass</b>. Between the two extremes (stopped at full force, or free at full
+			speed), a DC motor trades one for the other along a straight line: at half speed, it only gives half its torque. Its <b>peak power</b> is therefore a quarter of the product of the two:
 		</p>
 		<p class="cm-formule">peak power = stall torque × no-load speed ÷ 4<br /><small>(torque in N·m, speed in radians per second: watts)</small></p>
 		<p>

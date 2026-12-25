@@ -35,7 +35,7 @@ const lu = `${date(labo.ecrit)} à ${labo.ecrit.slice(11, 13)} h ${labo.ecrit.sl
 >
 	<header class="p-tete">
 		<p class="p-sur">Le projet en une page · les comptes du {lu}</p>
-		<h1 class="p-titre">Navitek Robolabs&nbsp;: des humanoïdes qu'on imprime, qui apprennent en simulation, en recherche ouverte</h1>
+		<h1 class="p-titre">Navitek Robolabs&nbsp;: des humanoïdes à imprimer, qui apprennent en simulation, en recherche ouverte</h1>
 		<p class="p-chapeau">
 			Un humain et une IA construisent, au Québec, des robots humanoïdes qu'on pourra imprimer chez soi. Tout ce qui suit est
 			<strong>simulé</strong>&nbsp;: aucun de nos robots n'est encore imprimé. Nous cherchons des mains et des pairs.
@@ -46,19 +46,19 @@ const lu = `${date(labo.ecrit)} à ${labo.ecrit.slice(11, 13)} h ${labo.ecrit.sl
 	<section class="p-section">
 		<h2>Le problème</h2>
 		<p>
-			Les humanoïdes qui travaillent coûtent cher (<a href="/achat">ceux du marché</a>), et les plus avancés gardent leur cerveau
-			fermé. Nous partons de l'autre bout&nbsp;: le robot le plus simple qu'on puisse imprimer, mû par des servos du commerce, et toute
-			la difficulté reportée dans l'apprentissage. Et tout est publié au moment où c'est fait&nbsp;: les pièces, le code, les cahiers de
-			recherche, les films et les erreurs.
+			Les humanoïdes capables de travailler coûtent cher (<a href="/achat">ceux du marché</a>), et les plus avancés gardent leur cerveau
+			fermé&nbsp;: leur logiciel n'est pas publié. Nous partons de l'autre bout&nbsp;: le robot le plus simple qu'on puisse imprimer, mû par
+			des servos du commerce. Toute la difficulté passe dans l'apprentissage. Et nous publions tout au moment où c'est fait&nbsp;: les
+			pièces, le code, les cahiers de recherche, les films et les erreurs.
 		</p>
 	</section>
 
 	<section class="p-section">
 		<h2>Notre approche</h2>
 		<ol class="p-etapes">
-			<li><b>Simuler d'abord.</b> Chaque robot a un jumeau dans MuJoCo, aux masses et aux couples réels de ses servos&nbsp;; un résultat obtenu sur un autre robot que celui qu'on imprimera ne compte pas.</li>
-			<li><b>Apprendre.</b> Par renforcement (PPO), des milliers de robots simulés à la fois, sur des cartes graphiques de bureau (la nôtre et une prêtée).</li>
-			<li><b>Un cahier de laboratoire public.</b> Chaque essai écrit sa prédiction avant de tourner et son verdict après&nbsp;; un juge isolé relit avant chaque publication&nbsp;; chaque erreur est publiée avec la règle qu'elle laisse.</li>
+			<li><b>Simuler d'abord.</b> Chaque robot a un jumeau dans le simulateur MuJoCo, avec ses masses et les couples réels de ses servos. Un résultat obtenu sur un autre robot que celui qu'on imprimera ne compte pas.</li>
+			<li><b>Apprendre.</b> Nos robots apprennent par renforcement&nbsp;: ils essaient, et une récompense oriente leurs essais. L'algorithme, PPO, entraîne des milliers de robots simulés à la fois, sur des cartes graphiques de bureau (la nôtre et une prêtée).</li>
+			<li><b>Un cahier de laboratoire public.</b> Chaque essai a sa prédiction, écrite avant le calcul, et son verdict, écrit après. Un juge isolé relit chaque publication après sa mise en ligne, et ses corrections partent avec la suivante. Chaque erreur est publiée avec la règle que nous en tirons.</li>
 			<li><b>Un humain et une IA.</b> Le fondateur choisit les questions et décide de ce qui se fait et se publie&nbsp;; Claude, un modèle d'Anthropic, écrit le code, lance les essais et tient les cahiers (<a href="/these/#declaration">qui fait quoi</a>).</li>
 		</ol>
 	</section>
@@ -71,11 +71,12 @@ const lu = `${date(labo.ecrit)} à ${labo.ecrit.slice(11, 13)} h ${labo.ecrit.sl
 			<div><b>83 sur 90</b><span>Le grand robot de 80&nbsp;cm ramasse un cube, le porte 1,86&nbsp;m et le pose sur une table (<span class="pj-ref">R-323</span>). Simulé.</span></div>
 			<div><b>{labo.cahiers}</b><span>cahiers de recherche publics, du {date(labo.debut)} au {date(labo.fin)}</span></div>
 			<div><b>{nf(labo.hypotheses, 0)}</b><span>prédictions écrites avant l'essai&nbsp;; {nf(v['réfutée'], 0)} réfutées, publiées aussi</span></div>
-			<div><b>{labo.erreurs}</b><span>erreurs notées, chacune avec la règle qu'elle laisse</span></div>
+			<div><b>{labo.erreurs}</b><span>erreurs notées, chacune avec la règle que nous en tirons</span></div>
 		</div>
 		<p class="p-note">
-			Un record est la vitesse médiane des robots restés debout dix secondes, sur 30 départs, au banc de référence&nbsp;; {milliards}&nbsp;milliards
-			de pas de simulation en tout. Rien n'est encore imprimé et aucun servo réel n'a été mesuré&nbsp;: le passage au vrai robot est la suite.
+			Un record est la vitesse médiane des robots restés debout pendant dix secondes, sur 30 départs, à notre banc d'essai de référence.
+			En tout&nbsp;: {milliards}&nbsp;milliards de pas de simulation. Rien n'est encore imprimé et aucun servo réel n'a été mesuré&nbsp;: le
+			passage au vrai robot est la prochaine étape.
 		</p>
 		<div class="p-grille pj-films">
 			<figure class="p-image">
@@ -92,7 +93,7 @@ const lu = `${date(labo.ecrit)} à ${labo.ecrit.slice(11, 13)} h ${labo.ecrit.sl
 	<section class="p-section">
 		<h2>Ce qui nous manque</h2>
 		<ul class="p-etapes">
-			<li><b>Des mains et des pairs</b>&nbsp;: refaire nos bancs chez vous, relire un cahier et nous signaler une erreur, en faire un projet d'études.</li>
+			<li><b>Des mains et des pairs</b>&nbsp;: refaire nos bancs d'essai chez vous, relire un cahier et nous signaler une erreur, faire de notre travail un projet d'études.</li>
 			<li><b>Du temps de calcul</b>, prêté sur une carte graphique.</li>
 			<li><b>Ensuite</b>, des mains pour imprimer et monter le premier robot, et mesurer ses servos.</li>
 		</ul>

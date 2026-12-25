@@ -100,7 +100,8 @@ const hote = (u: string) => {
 				de la tension sous le courant, et un servo perd de la force et de la vitesse avec sa tension. Notre simulation suppose
 				4,8&nbsp;V constants&nbsp;: c’est un écart à mesurer.</li>
 			<li><b>Les robots qui courent vraiment n’utilisent pas de servos de modélisme.</b> Ils utilisent des moteurs sans balais à faible
-				réduction. Les petits humanoïdes et les bras d’apprentissage utilisent des servos à bus, qui disent leur position.</li>
+				réduction (peu d’engrenages entre le moteur et l’articulation). Les petits humanoïdes et les bras d’apprentissage utilisent des
+				servos à bus&nbsp;: reliés en chaîne sur un même fil, ils renvoient leur position.</li>
 			<li><b>Tout passera d’abord par la simulation.</b> Un servo, dans notre modèle, c’est trois nombres principaux&nbsp;: son couple, sa
 				vitesse et sa masse. On les change, on reprend l’apprentissage, on juge au même banc.</li>
 		</ol>
@@ -140,10 +141,10 @@ const hote = (u: string) => {
 			de {nf(ampMin, 0)} à {nf(ampMax, 0)}°. Ce qui le retient, c’est la force&nbsp;: ses servos de jambe poussent à leur maximum de
 			{nf(100 * satMin, 0)} à {nf(100 * satMax, 0)}&nbsp;% du temps. Un servo qui pousse à son maximum ne peut pas tourner vite&nbsp;: sur sa droite
 			couple-vitesse, plus il force, moins il va vite. Deux façons d’en sortir&nbsp;: des servos plus forts là où ils saturent (N0.8), ou des
-			élastiques qui les soulagent (N0.7). Le 6&nbsp;V partout, lui, n’a fait gagner qu’un centimètre par seconde (R-262).
+			élastiques qui les soulagent (N0.7). Passer tous les servos à 6&nbsp;V, lui, n’a fait gagner qu’un centimètre par seconde (R-262).
 		</p>
 		<p>
-			<b>Pourquoi la cheville de côté.</b> Sur un pied, tout le robot pèse à côté de l’axe de sa cheville&nbsp;: elle le tient déjà à
+			<b>Pourquoi la cheville de côté.</b> Sur un pied, tout le poids du robot porte à côté de l’axe de sa cheville&nbsp;: elle le retient déjà à
 			{nf(100 * ch.part_sg90, 0)}&nbsp;% de sa force. C’est aussi pour ça que nous essayons des hanches plus étroites
 			(<a href="/recherche">R-264</a>)&nbsp;: les pieds plus près l’un de l’autre, la cheville force moins.
 		</p>
@@ -159,8 +160,8 @@ const hote = (u: string) => {
 		<p class="p-code">Comparer des servos</p>
 		<p>
 			Une fiche de servo donne trois nombres&nbsp;: son <b>couple de blocage</b> (la force la plus grande, arrêté, en kg·cm), sa
-			<b>vitesse à vide</b> (le temps pour tourner de 60° sans charge) et sa <b>masse</b>. Entre les deux extrêmes, un moteur à courant
-			continu échange l’un contre l’autre en ligne droite&nbsp;: à mi-vitesse, il ne donne plus que la moitié de son couple. Sa
+			<b>vitesse à vide</b> (le temps pour tourner de 60° sans charge) et sa <b>masse</b>. Entre les deux extrêmes (arrêté à pleine force,
+			ou libre à pleine vitesse), un moteur à courant continu échange l’un contre l’autre en ligne droite&nbsp;: à mi-vitesse, il ne donne plus que la moitié de son couple. Sa
 			<b>puissance de pointe</b>, c’est donc le quart du produit des deux&nbsp;:
 		</p>
 		<p class="cm-formule">puissance de pointe = couple de blocage × vitesse à vide ÷ 4<br /><small>(le couple en N·m, la vitesse en radians par seconde&nbsp;: des watts)</small></p>

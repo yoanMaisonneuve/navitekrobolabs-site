@@ -27,7 +27,7 @@ const COURRIEL = 'contact@navitekrobolabs.com';
 		<p class="p-sur">Get involved</p>
 		<h1 class="p-titre">Four ways to work with us</h1>
 		<p class="p-chapeau">
-			Navitek is open research: we teach humanoid robots that anyone will be able to print to walk, carry and grasp, and we publish
+			Navitek is open research. We teach humanoid robots to walk, carry and grasp; anyone will be able to print these robots. We publish
 			everything, the failures too. It all still happens in simulation: none of our robots has been printed. We are short of hands and of
 			outside eyes. Here are four doors, each with what to know and the first step.
 		</p>
@@ -51,15 +51,15 @@ const COURRIEL = 'contact@navitekrobolabs.com';
 		<p class="p-code">Door 1 · for simulation enthusiasts</p>
 		<h2>Try a Navitek Benchmark at home</h2>
 		<p>
-			A benchmark is an exercise with a measurement rule that everyone applies the same way: it is what lets you say that one robot does
-			better than another, instead of believing it from a video. Competitions mostly measure soccer and the home; our events measure
+			A benchmark is an exercise with a measurement rule that everyone applies the same way. It lets you say that one robot does better
+			than another, instead of believing it from a video. Competitions mostly measure soccer and household tasks; our events measure
 			construction-site motions. Put your own simulated robot to the test, with the same rule as ours.
 		</p>
 		<div class="pa-deux">
 			<div>
 				<h3>What to know</h3>
 				<ul>
-					<li>No robot and no permission needed: the MuJoCo simulator is free and open, and we train on a desktop graphics card ourselves (an RTX&nbsp;3060&nbsp;Ti).</li>
+					<li>No robot and no permission needed: the MuJoCo simulator is free and open. We train our own robots on a desktop graphics card (an RTX&nbsp;3060&nbsp;Ti).</li>
 					<li>Each event has its success criterion, written before any measurement.</li>
 					<li>Our numbers are simulated, and yours will be too: that is where everyone can compare.</li>
 				</ul>
@@ -95,10 +95,10 @@ const COURRIEL = 'contact@navitekrobolabs.com';
 		<p class="p-code">Door 2 · for a critical eye</p>
 		<h2>Review a notebook</h2>
 		<p>
-			Each run has its notebook: the question, our predictions written before the run with the probability we give them, then the
-			verdict, with its numbers and files. The mistakes we find in our work go into a log, each with the rule it leaves us; so far, none
-			has been found by anyone outside (the <a href="/questions/" hreflang="fr">Questions page</a>, in French, keeps the count). Outside eyes would see what we
-			no longer see.
+			Outside eyes would see what we no longer see. Each run has its notebook: the question; our predictions, written before the run,
+			with the probability we give them; then the verdict, with its numbers and files. The mistakes we find in our work go into a log,
+			each with the rule we draw from it. So far, none has been found by anyone outside (the <a href="/questions/" hreflang="fr">Questions page</a>, in French, keeps
+			the count).
 		</p>
 		<div class="pa-deux">
 			<div>
@@ -139,8 +139,8 @@ const COURRIEL = 'contact@navitekrobolabs.com';
 				<h3>A method that makes a body it has never seen walk</h3>
 				<p>
 					The same task, walking, on very different bodies: our 37&nbsp;cm robots, our 80&nbsp;cm robot, a commercial humanoid, a
-					quadruped. The method's score is not the speed of one body, but the total time for a held-out body, never looked at while the
-					method was being tuned, to pass the exercise: a general method keeps that score low when the body changes. The protocol is
+					quadruped. The method is not scored on the speed of one body. It is scored on the total time a held-out body, never looked at
+					while the method was being tuned, needs to pass the exercise. A general method keeps that time short when the body changes. The protocol is
 					written; nothing is built yet.
 				</p>
 			</li>
@@ -150,7 +150,7 @@ const COURRIEL = 'contact@navitekrobolabs.com';
 				<p>
 					Our 80&nbsp;cm robot picks a cube up from the floor, carries it 1.86&nbsp;m and sets it on a table: 83 trials out of 90 succeed
 					in simulation, and the 7 failures are falls while walking. Its walk falls 2 times out of 180 in the simulator where it learned
-					(MuJoCo Warp, on the graphics card), 7 times out of 90 in another one (MuJoCo, on the processor): that gap is what makes it fall.
+					(MuJoCo Warp, on the graphics card), but 7 times out of 90 in another one (MuJoCo, on the processor). That gap is what makes it fall.
 					Making a walk robust from one simulator to another is a first step toward a real robot.
 				</p>
 			</li>
@@ -158,10 +158,12 @@ const COURRIEL = 'contact@navitekrobolabs.com';
 				<p class="p-code">Topic 3 · notebook R-334</p>
 				<h3>A runner that takes a push</h3>
 				<p>
-					N0.8a, a version of N0.1 with stronger servos and a knee elastic, holds 70.9&nbsp;cm/s on the bench (its record of November 30, the starting policy of R-334), but on the push-recovery bench its score is zero: without even
-					being pushed, it cannot stand still (59 robots standing out of 96). N0.1, slower, takes at least 0.10&nbsp;N·s/kg in every
-					direction. The question: learning to run fast and to take a push, without losing one for the other. Its first restarts under pushes
-					(simulated, December&nbsp;11) stand still and take 0.25 to 0.325&nbsp;N·s/kg, for 4 to 8&nbsp;cm/s less at a 90&nbsp;cm/s command:
+					The question: learning to run fast and to take a push, without losing one for the other. N0.8a, a version of N0.1 with stronger
+					servos and a knee elastic, holds 70.9&nbsp;cm/s on the test bench. That is its record of November 30, the starting policy of R-334
+					(the policy: the network that commands the robot). But on the push-recovery bench, its score is zero: even without being pushed, it
+					cannot stand still (59 robots standing out of 96). N0.1, slower, takes at least 0.10&nbsp;N·s/kg in every direction (the push's
+					impulse, divided by the robot's mass). The first restarts under pushes
+					(simulated, December&nbsp;11) stand still and take 0.25 to 0.325&nbsp;N·s/kg, but lose 4 to 8&nbsp;cm/s at a 90&nbsp;cm/s command:
 					the question is still open.
 				</p>
 			</li>

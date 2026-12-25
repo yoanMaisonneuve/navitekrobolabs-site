@@ -156,14 +156,14 @@ const en = (s: string) =>
 		<p class="p-sur">Navitek · all our robots · November 28, 2026, updated December 12, 2026</p>
 		<h1 class="p-titre">Our robots, every version</h1>
 		<p class="p-chapeau">
-			One idea, at several sizes: a humanoid you print yourself. The N0 line is the one we print, from 33&nbsp;cm (N0) to 37.5&nbsp;cm (N0.1), with servos that cost a few dollars each; N1, N2 and N3 are the designed sequels, from 62&nbsp;cm to 1.5&nbsp;m. Here is
+			One idea, at several sizes: a humanoid you will be able to print yourself. The N0 line is the line to print, from 33&nbsp;cm (N0) to 37.5&nbsp;cm (N0.1), with servos that cost a few dollars each. N1, N2 and N3 are the designed sequels, from 62&nbsp;cm to 1.5&nbsp;m. Here is
 			each one: what it is, what changes, where it stands. Every result on this page is simulated: none of these robots has been printed yet.
 		</p>
 		<p class="ro-lexique">
 			<b>Reading the codes.</b> R-264: one of our research notebooks (its question, our predictions written before, the verdict after). E145:
 			an error entered in our error log. Q-150332: a training run, its letter in its notebook and the number of its seed. The bench: the test that
 			judges a gait, thirty robots for ten seconds at each commanded speed; its number is the speed held, in median, by those still standing,
-			where at least 20 of 30 stay up. A resume (continuation): a training run that restarts from an already learned policy, its mother.
+			where at least 20 of 30 stay up. A resume (continuation): a training run that restarts from an already learned policy (the network that commands the robot), its mother.
 		</p>
 	</header>
 
@@ -180,7 +180,7 @@ const en = (s: string) =>
 	</figure>
 
 	<section class="p-section">
-		<p class="p-code">The N0 line, the robot we print</p>
+		<p class="p-code">The N0 line, the robot to print</p>
 		<div class="ro-grille">
 			{lignee.map((r) => (
 				<article class={`ro-fiche${r.fort ? ' ro-fort' : ''}`}>
@@ -215,11 +215,11 @@ const en = (s: string) =>
 	<section class="p-section">
 		<p class="p-code">The next of the line: N0.3 to N0.8</p>
 		<p>
-			Six ideas from the founder, now six versions. The first four date from the evening of November 28, while watching N0.1’s films: drawn into the model on
-			November 29, then tried. The next two, from November 29, after a study of <a href="/en/recherche/choix-des-moteurs">the choice
+			Six ideas from the founder, now six versions. The first four came on the evening of November 28, while watching N0.1’s films; they were drawn into the
+			model on November 29, then tried. The next two date from November 29, after a study of <a href="/en/recherche/choix-des-moteurs">the choice
 			of motors</a>: springs, then stronger servos. All are now simulated and trained with the recipe of our records, each with its verdict; nothing has
-			been printed yet. Each image is a render of N0.1’s simulation model, changed by whatever the version changes, in the same posture and under the same
-			camera as its portrait: a golden frame marks what changes. A variant that departs from the founder’s definition gets another name: N0.8a is not N0.8.
+			been printed yet. Each image is a render of N0.1’s simulation model, modified only where the version changes, in the same posture and under the same
+			camera as its portrait. A golden frame marks what changes. A variant that departs from the founder’s definition gets another name: N0.8a is not N0.8.
 		</p>
 		<div class="ro-grille ro-versions">
 			{versions.map((r) => (

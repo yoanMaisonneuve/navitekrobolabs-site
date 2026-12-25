@@ -9,18 +9,18 @@ import labo from '../data/labo.json';
 
 const YM = 'https://ymiaconseil.com/navitek/';
 const portes = [
-	{ code: 'Le modèle de marche', titre: 'Les poids, le réseau en ONNX, le robot pour MuJoCo', texte: "De quoi faire marcher N0.1, N0.8a ou N0.8 dans votre simulation et rejouer tous les départs de leur banc. La dernière version, 2026.12.03, est celle du vrai N0.8 (71,63 cm/s) ; son record du 6 décembre (75,29) n'est pas encore en paquet. Chaque paquet a son empreinte SHA-256 ; CC BY 4.0, le code MIT.", href: YM + 'telechargements/' },
+	{ code: 'Le modèle de marche', titre: 'Les poids, le réseau en ONNX, le robot pour MuJoCo', texte: "De quoi faire marcher N0.1, N0.8a ou N0.8 dans votre simulation et rejouer tous les départs de leur banc. La dernière version, 2026.12.03, est celle du vrai N0.8 (71,63 cm/s) ; son record du 6 décembre (75,29) n'est pas encore en paquet. Chaque paquet a son empreinte SHA-256 ; CC BY 4.0, le code MIT.", href: YM + 'telechargements/' },
 	{ code: 'Les pièces', titre: 'STL, 3MF, STEP', texte: "Tout ce qu'il faut pour l'imprimer, et la CAO pour le modifier.", href: '/build' },
 	{ code: 'Les cahiers', titre: `${labo.cahiers} cahiers de recherche`, texte: 'Chaque essai, sa question, ses prédictions écrites avant, son verdict après, ses mesures.', href: YM + 'recherche/' },
-	{ code: 'La méthode', titre: "Comment on entraîne un coureur", texte: "Le tournoi, le juge, combien de pas il faut pour juger une marche, comment aller plus vite sans rien dépenser ; et la même méthode pour le bras.", href: YM + 'entrainement/' },
-	{ code: 'Les tests', titre: 'Les exercices et le classement', texte: "Tous les exercices essayés par le robot qui marche, comment le bénéfice de chacun est noté ; et le catalogue des exercices du bras, une ébauche.", href: YM + 'tests/' },
+	{ code: 'La méthode', titre: "Comment on entraîne un coureur", texte: "Le tournoi, le juge, combien de pas il faut pour juger une marche, comment aller plus vite sans rien dépenser ; et la même méthode pour le bras.", href: YM + 'entrainement/' },
+	{ code: 'Les tests', titre: 'Les exercices et le classement', texte: "Tous les exercices essayés par le robot qui marche, comment le bénéfice de chacun est noté ; et le catalogue des exercices du bras, une ébauche.", href: YM + 'tests/' },
 ];
 const pile = [
-	['MuJoCo', 'La physique : les contacts, les frottements, et les couples réels des SG90 (0,18 N·m), pris à leur fiche technique.'],
-	['MuJoCo Warp', '4 096 robots simulés à la fois sur une carte graphique de bureau (une RTX 3060 Ti) : quatre minutes pour une chasse.'],
-	['PyTorch, PPO', "L'apprentissage par renforcement, avec une marche de référence tirée d'une photo d'un pas humain, que le robot imite."],
-	['Le banc', 'Trente robots, dix secondes, à trois vitesses : la vitesse tenue par ceux qui restent debout. Le même juge pour toutes les marches.'],
-	['Le studio', 'Le rendu des films et des figures : le même décor pour tout, la caméra qui suit sans trembler.'],
+	['MuJoCo', 'La physique : les contacts, les frottements, et les couples réels des SG90 (0,18 N·m), pris à leur fiche technique.'],
+	['MuJoCo Warp', '4 096 robots simulés à la fois sur une carte graphique de bureau (une RTX 3060 Ti) : quatre minutes pour une chasse.'],
+	['PyTorch, PPO', "L'apprentissage par renforcement : le robot essaie, une récompense le guide. Il imite une marche de référence, tirée d'une photo d'un pas humain."],
+	['Le banc', 'Trente robots, dix secondes, à trois vitesses : la vitesse tenue par ceux qui restent debout. Le même juge pour toutes les marches.'],
+	['Le studio', 'Le rendu des films et des figures : le même décor pour tout, la caméra qui suit sans trembler.'],
 ];
 ---
 
@@ -34,7 +34,7 @@ const pile = [
 		<h1 class="p-titre">Pour refaire nos résultats</h1>
 		<p class="p-chapeau">
 			Le modèle de marche, le robot pour MuJoCo, les pièces, les cahiers et la méthode&nbsp;: publiés en paquets datés et versionnés (le
-			dernier&nbsp;: 2026.12.03), chacun avec son empreinte SHA-256, comme un article de recherche. Les licences&nbsp;: <a
+			dernier&nbsp;: 2026.12.03), chacun avec son empreinte SHA-256 (une signature qui prouve que le fichier n'a pas changé), comme un article de recherche. Les licences&nbsp;: <a
 			href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license">CC BY 4.0</a> pour les modèles, les données, les pièces et
 			les textes&nbsp;; <a href="https://opensource.org/license/mit" rel="license">MIT</a> pour le code. Tous les résultats sont simulés.
 		</p>
