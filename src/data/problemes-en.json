@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 07:41",
+  "mis_a_jour": "2026-12-26 08:13",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -489,10 +489,11 @@
         "Resuming from the walk that steps up one step, N0.8 climbs a staircase of three 2 cm steps, its whole body touching the steps: 7 starts out of 8 for the best seed, all 8 pass the third step (R-449). Not robust yet: some falls remain.",
         "N0.8 carries a box between its two arms while walking: 8 robots out of 8, on two seeds, walk almost 5 m in 10 s without falling or losing the box (R-450). A hold and a walk learned separately compose in 20 to 32 M.",
         "N0.8 learns to set the box down on a stand (30 out of 30), but not to let go of it (0 out of 30): training stops at “set down, hands squeezed”, a plateau that exploration does not get past (R-452).",
-        "N0.8 climbs three 3.4 cm steps, the height of a human step at its scale: 8 robots out of 8 for the best seed (R-453)."
+        "N0.8 climbs three 3.4 cm steps, the height of a human step at its scale: 8 robots out of 8 for the best seed (R-453).",
+        "Paying for loosening step by step is not enough: N0.8's hands loosen up to contact but never open, 0 boxes let go out of 60 starts (R-455). Opening only pays once the hand is off the box, and exploration does not make that jump."
       ],
-      "en_cours": "Queued: letting go of the set-down box (R-455); carrying it up the stairs (R-456); pushing a box resting on the floor (R-457).",
-      "prochaine_attaque": "After R-455 to R-457: the whole chain (pick up, carry, set down, let go); then the same blocks on H1 and N0.1 (hold, carry), the same method on every body.",
+      "en_cours": "Queued: carrying the box up the stairs (R-456); pushing a box resting on the floor (R-457); H1 carries the box (R-459).",
+      "prochaine_attaque": "Letting go through opening learned on its own, the legs held, then composed; the whole chain (pick up, carry, set down, let go); the same blocks on H1 (R-459) and N0.1.",
       "etudes": [
         "R-316",
         "R-440",
@@ -503,7 +504,8 @@
         "R-449",
         "R-450",
         "R-452",
-        "R-453"
+        "R-453",
+        "R-455"
       ],
       "pistes": [
         {

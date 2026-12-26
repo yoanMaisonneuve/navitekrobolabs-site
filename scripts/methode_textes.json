@@ -357,16 +357,16 @@
         "titre": "La bibliothèque de gestes",
         "question": "Chaque geste s'apprend-il, avec la forme d'un humain, sur chaque corps ?",
         "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
-        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). En file : le lâcher (R-455), la porter en montant (R-456), la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n'ont jamais été essayés ; aucun geste de la boîte n'a encore été essayé sur H1 ni sur N0.1."
+        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu'au contact, sans s'ouvrir (R-455). En file : la porter en montant (R-456), la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n'ont jamais été essayés ; aucun geste de la boîte n'a encore été essayé sur H1 ni sur N0.1."
       },
       "en": {
         "court": "Movements",
         "titre": "The library of movements",
         "question": "Can each movement be learned, with a human form, on each body?",
         "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
-        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Queued: letting go (R-455), carrying it up the stairs (R-456), pushing it along the floor (R-457, the first try at pushing). Four movements out of thirteen have never been tried; no box movement has yet been tried on H1 or N0.1."
+        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Letting go does not come by resuming: the hands loosen up to contact without opening (R-455). Queued: carrying it up the stairs (R-456), pushing it along the floor (R-457, the first try at pushing). Four movements out of thirteen have never been tried; no box movement has yet been tried on H1 or N0.1."
       },
-      "src": "8ef5c5363b"
+      "src": "098bf89fe1"
     },
     "composition": {
       "fr": {
@@ -465,7 +465,7 @@
       ],
       "cap": [
         {
-          "quoi": "En file : lâcher la boîte posée (R-455), la porter en montant (R-456), la pousser au sol (R-457).",
+          "quoi": "En file : porter la boîte en montant (R-456), la pousser au sol (R-457) ; le lâcher par l'ouverture apprise seule, les jambes tenues.",
           "pourquoi": "Le parcours de N0.8 : finir les gestes, les composer, en essayer un neuf."
         },
         {
@@ -492,7 +492,7 @@
       ],
       "cap": [
         {
-          "quoi": "Queued: letting go of the set-down box (R-455), carrying it up the stairs (R-456), pushing it along the floor (R-457).",
+          "quoi": "Queued: carrying the box up the stairs (R-456), pushing it along the floor (R-457); letting go through opening learned on its own, the legs held.",
           "pourquoi": "N0.8's course: finishing the movements, composing them, trying a new one."
         },
         {
@@ -509,7 +509,7 @@
         }
       ]
     },
-    "src": "d444f3938f"
+    "src": "46153ddbad"
   },
   "films": {
     "R-435": {
@@ -1190,9 +1190,9 @@
       "src": "be3a07b935"
     },
     "R-455": {
-      "fr": "N0.8 apprend-il à lâcher la boîte qu'il a posée, quand la récompense paie le desserrage pas à pas (en cours).",
-      "en": "Does N0.8 learn to let go of the box it has set down, when the reward pays for loosening step by step (under way).",
-      "src": "ba91b94083"
+      "fr": "N0.8 n'apprend pas à lâcher la boîte posée : payer le desserrage pas à pas desserre ses mains jusqu'au contact, sans les ouvrir (0 boîte lâchée sur 60 départs).",
+      "en": "N0.8 does not learn to let go of the set-down box: paying for loosening step by step loosens its hands up to contact, without opening them (0 boxes let go out of 60 starts).",
+      "src": "aadc2a7562"
     },
     "R-456": {
       "fr": "N0.8 porte-t-il la boîte entre ses bras en montant trois marches de 2 cm, deux gestes acquis composés (en cours).",

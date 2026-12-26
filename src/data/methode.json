@@ -1,15 +1,15 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 07:41",
- "n_etudes": 130,
+ "calcule": "2026-12-26 08:13",
+ "n_etudes": 131,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
   "acquis": 6,
-  "brouillard": 53,
+  "brouillard": 52,
   "mur": 4,
-  "ouverte": 3,
+  "ouverte": 4,
   "retiree": 1,
   "processeur+": 1,
   "sans_objet": 10,
@@ -63,7 +63,7 @@
    "mot": "Sans verdict",
    "def": "Une étude est écrite ou en cours ; pas encore de réponse.",
    "grille": true,
-   "n": 3
+   "n": 4
   },
   {
    "id": "retiree",
@@ -77,7 +77,7 @@
    "mot": "Jamais essayé",
    "def": "Aucune étude n’y a encore touché : c’est le brouillard.",
    "grille": true,
-   "n": 53
+   "n": 52
   },
   {
    "id": "sans_objet",
@@ -433,8 +433,10 @@
    "etudes": []
   },
   "H1|G09": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "ouverte",
+   "etudes": [
+    "R-459"
+   ]
   },
   "H1|G10": {
    "etat": "brouillard",
@@ -1451,9 +1453,9 @@
   "R-455": {
    "id": "R-455",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "N0.8 apprend-il à lâcher la boîte qu’il a posée, quand la récompense paie le desserrage pas à pas (en cours).",
-   "reponse": null
+   "etat": "mur",
+   "resume": "N0.8 n’apprend pas à lâcher la boîte posée : payer le desserrage pas à pas desserre ses mains jusqu’au contact, sans les ouvrir (0 boîte lâchée sur 60 départs).",
+   "reponse": "non"
   },
   "R-456": {
    "id": "R-456",
@@ -1475,6 +1477,14 @@
    "etat": "ouverte",
    "resume": "H1 lancé à 2,2 m/s apprend-il à s’arrêter quand sa consigne est une vitesse visée qui descend en rampe jusqu’à zéro (en cours).",
    "reponse": null
+  },
+  "R-459": {
+   "id": "R-459",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "en reprise de la course de H1, H1 porte-t-il une boîte entre ses deux bras en marchant, comme N0.8",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -1484,14 +1494,14 @@
    "titre": "La bibliothèque de gestes",
    "question": "Chaque geste s’apprend-il, avec la forme d’un humain, sur chaque corps ?",
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
-   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). En file : le lâcher (R-455), la porter en montant (R-456), la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n’ont jamais été essayés ; aucun geste de la boîte n’a encore été essayé sur H1 ni sur N0.1.",
+   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455). En file : la porter en montant (R-456), la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n’ont jamais été essayés ; aucun geste de la boîte n’a encore été essayé sur H1 ni sur N0.1.",
    "brut": false,
-   "n": 44,
+   "n": 45,
    "compte": {
     "acquis": 3,
     "score": 11,
     "processeur+": 1,
-    "mur": 21,
+    "mur": 22,
     "processeur-": 2,
     "ouverte": 4,
     "retiree": 2
@@ -1663,7 +1673,7 @@
     },
     {
      "id": "R-455",
-     "etat": "ouverte"
+     "etat": "mur"
     },
     {
      "id": "R-456",
@@ -1671,6 +1681,10 @@
     },
     {
      "id": "R-457",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-459",
      "etat": "ouverte"
     }
    ]
@@ -2104,8 +2118,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 07:41",
-  "apres": "R-454",
+  "date": "2026-12-26 08:13",
+  "apres": "R-455",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2115,7 +2129,7 @@
   ],
   "cap": [
    {
-    "quoi": "En file : lâcher la boîte posée (R-455), la porter en montant (R-456), la pousser au sol (R-457).",
+    "quoi": "En file : porter la boîte en montant (R-456), la pousser au sol (R-457) ; le lâcher par l’ouverture apprise seule, les jambes tenues.",
     "pourquoi": "Le parcours de N0.8 : finir les gestes, les composer, en essayer un neuf.",
     "depuis": []
    },
@@ -2136,10 +2150,10 @@
    }
   ],
   "depuis": [
-   "R-455",
    "R-456",
    "R-457",
-   "R-458"
+   "R-458",
+   "R-459"
   ],
   "brut": false
  },

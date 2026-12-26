@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 07:41",
+  "mis_a_jour": "2026-12-26 08:13",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -499,10 +499,11 @@
         "En reprise de la marche qui franchit une marche, N0.8 monte un escalier de trois marches de 2 cm, tout le corps contre les marches : 7 départs sur 8 sur la meilleure graine, les 8 passent la troisième marche (R-449). Pas encore robuste : des chutes restent.",
         "N0.8 porte une boîte entre ses deux bras en marchant : 8 robots sur 8, sur deux graines, marchent près de 5 m en 10 s sans tomber ni perdre la boîte (R-450). Une tenue et une marche apprises séparément se composent en 20 à 32 M.",
         "N0.8 apprend à poser la boîte sur un support (30 sur 30), mais pas à la lâcher (0 sur 30) : l'apprentissage s'arrête à « posée, les mains serrées », un palier que l'exploration ne passe pas (R-452).",
-        "N0.8 monte trois marches de 3,4 cm, la hauteur d'une marche humaine à son échelle : 8 robots sur 8 sur la meilleure graine (R-453)."
+        "N0.8 monte trois marches de 3,4 cm, la hauteur d'une marche humaine à son échelle : 8 robots sur 8 sur la meilleure graine (R-453).",
+        "Payer le desserrage pas à pas ne suffit pas : les mains de N0.8 se desserrent jusqu'au contact, mais ne s'ouvrent jamais, 0 boîte lâchée sur 60 départs (R-455). Ouvrir ne paie qu'une fois la main hors de la boîte, et l'exploration ne fait pas ce saut."
       ],
-      "en_cours": "En file : lâcher la boîte posée (R-455) ; la porter en montant l'escalier (R-456) ; pousser une boîte posée au sol (R-457).",
-      "prochaine_attaque": "Après R-455 à R-457 : la chaîne entière (ramasser, porter, poser, lâcher) ; puis les mêmes blocs sur H1 et N0.1 (tenir, porter), la même méthode sur chaque corps.",
+      "en_cours": "En file : porter la boîte en montant l'escalier (R-456) ; pousser une boîte posée au sol (R-457) ; H1 porte la boîte (R-459).",
+      "prochaine_attaque": "Le lâcher par l'ouverture apprise seule, les jambes tenues, puis composée ; la chaîne entière (ramasser, porter, poser, lâcher) ; les mêmes blocs sur H1 (R-459) et N0.1.",
       "etudes": [
         "R-316",
         "R-440",
@@ -513,7 +514,8 @@
         "R-449",
         "R-450",
         "R-452",
-        "R-453"
+        "R-453",
+        "R-455"
       ],
       "pistes": [
         {
