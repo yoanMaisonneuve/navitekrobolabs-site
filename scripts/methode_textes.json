@@ -644,6 +644,17 @@
         "legende": "N0.8, without hands, carries a 50 g box between its two arms while walking: 4.7 m in 10 s, the box 6 mm from its position on average; all 8 replayed robots carry it without falling or losing it (R-450). The walk is not pretty yet: leaning, fast, almost no double-support phase; the box sways by about 20° at each step; the robot drifts by a metre. Replayed on a processor, 10 s. Simulated."
       },
       "src": "09596cbae2"
+    },
+    "R-451": {
+      "fr": {
+        "titre": "N0.1 s'arrête sur consigne, à l'instant le plus dur",
+        "legende": "Le même départ, la même consigne « arrête-toi », donnée à la pose du pied gauche (l'instant le plus dur). À gauche, avant : une politique de marche passe la main à une politique debout (R-443) : il tombe 0,6 s plus tard ; sur les 32 départs, 27 tombent. À droite, après : une seule politique qui voit la consigne, la récompense qui paie l'immobilité (R-451) : il s'arrête en 0,8 s, 25 cm après la consigne (le piquet rouge) ; sur les 32 départs, les 32 s'arrêtent. Rejoué sur processeur, 10 s. Simulé."
+      },
+      "en": {
+        "titre": "N0.1 stops on command, at the hardest moment",
+        "legende": "The same start, the same “stop” command, given as the left foot lands (the hardest moment). Left, before: a walking policy hands over to a standing policy (R-443): it falls 0.6 s later; over the 32 starts, 27 fall. Right, after: a single policy that sees the command, with a reward that pays for standing still (R-451): it stops in 0.8 s, 25 cm after the command (the red post); over the 32 starts, all 32 stop. Replayed on a processor, 10 s. Simulated."
+      },
+      "src": "8e1623d526"
     }
   },
   "etudes": {
@@ -1151,6 +1162,11 @@
       "fr": "L'escalier à l'échelle humaine : trois marches de 3,4 cm, en reprise de celui qui monte trois marches de 2 cm (en cours).",
       "en": "The staircase at human scale: three 3.4 cm steps, resuming from the one that climbs three 2 cm steps (under way).",
       "src": "466f460c8a"
+    },
+    "R-454": {
+      "fr": "H1 lancé à 2,2 m/s apprend-il à s'arrêter sur consigne, en deux paliers : ralentir, puis s'arrêter (en cours).",
+      "en": "Does H1 launched at 2.2 m/s learn to stop on command, in two stages: slowing down, then stopping (under way).",
+      "src": "63a5ac7516"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-26 04:19",
- "n_etudes": 125,
+ "calcule": "2026-12-26 04:30",
+ "n_etudes": 126,
  "cases_possibles": 72,
  "compte": {
   "score": 10,
@@ -401,6 +401,7 @@
   "H1|G04": {
    "etat": "score",
    "etudes": [
+    "R-454",
     "R-432",
     "R-428",
     "R-425",
@@ -1433,6 +1434,13 @@
    "etat": "ouverte",
    "resume": "The staircase at human scale: three 3.4 cm steps, resuming from the one that climbs three 2 cm steps (under way).",
    "reponse": null
+  },
+  "R-454": {
+   "id": "R-454",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "Does H1 launched at 2.2 m/s learn to stop on command, in two stages: slowing down, then stopping (under way).",
+   "reponse": null
   }
  },
  "routes": [
@@ -1629,13 +1637,13 @@
    "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
    "brouillard": "From 2.2 m/s, a one-step stop is almost out of H1’s reach (R-432): the command, with standing still paid for, is in preparation there (R-454). The walk with the human form does not start from the standing pose (R-424).",
    "brut": false,
-   "n": 19,
+   "n": 20,
    "compte": {
     "acquis": 3,
     "score": 8,
     "mur": 6,
     "processeur-": 1,
-    "ouverte": 1
+    "ouverte": 2
    },
    "points": [
     {
@@ -1713,6 +1721,10 @@
     {
      "id": "R-451",
      "etat": "score"
+    },
+    {
+     "id": "R-454",
+     "etat": "ouverte"
     }
    ]
   },
@@ -2073,11 +2085,21 @@
   ],
   "depuis": [
    "R-452",
-   "R-453"
+   "R-453",
+   "R-454"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-451",
+   "src": "/methode/films/arret-n01-r451.mp4",
+   "affiche": "/methode/films/arret-n01-r451-affiche.jpg",
+   "titre": "N0.1 stops on command, at the hardest moment",
+   "legende": "The same start, the same “stop” command, given as the left foot lands (the hardest moment). Left, before: a walking policy hands over to a standing policy (R-443): it falls 0.6 s later; over the 32 starts, 27 fall. Right, after: a single policy that sees the command, with a reward that pays for standing still (R-451): it stops in 0.8 s, 25 cm after the command (the red post); over the 32 starts, all 32 stop. Replayed on a processor, 10 s. Simulated.",
+   "largeur": 1920,
+   "hauteur": 720
+  },
   {
    "etude": "R-450",
    "src": "/methode/films/porter-n08-r450.mp4",

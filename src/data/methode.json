@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 04:19",
- "n_etudes": 125,
+ "calcule": "2026-12-26 04:30",
+ "n_etudes": 126,
  "cases_possibles": 72,
  "compte": {
   "score": 10,
@@ -401,6 +401,7 @@
   "H1|G04": {
    "etat": "score",
    "etudes": [
+    "R-454",
     "R-432",
     "R-428",
     "R-425",
@@ -1433,6 +1434,13 @@
    "etat": "ouverte",
    "resume": "L’escalier à l’échelle humaine : trois marches de 3,4 cm, en reprise de celui qui monte trois marches de 2 cm (en cours).",
    "reponse": null
+  },
+  "R-454": {
+   "id": "R-454",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "H1 lancé à 2,2 m/s apprend-il à s’arrêter sur consigne, en deux paliers : ralentir, puis s’arrêter (en cours).",
+   "reponse": null
   }
  },
  "routes": [
@@ -1629,13 +1637,13 @@
    "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
    "brouillard": "Depuis 2,2 m/s, un arrêt en un pas est presque hors de portée de H1 (R-432) : la consigne, l’immobilité payée, y est en préparation (R-454). La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
-   "n": 19,
+   "n": 20,
    "compte": {
     "acquis": 3,
     "score": 8,
     "mur": 6,
     "processeur-": 1,
-    "ouverte": 1
+    "ouverte": 2
    },
    "points": [
     {
@@ -1713,6 +1721,10 @@
     {
      "id": "R-451",
      "etat": "score"
+    },
+    {
+     "id": "R-454",
+     "etat": "ouverte"
     }
    ]
   },
@@ -2073,11 +2085,21 @@
   ],
   "depuis": [
    "R-452",
-   "R-453"
+   "R-453",
+   "R-454"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-451",
+   "src": "/methode/films/arret-n01-r451.mp4",
+   "affiche": "/methode/films/arret-n01-r451-affiche.jpg",
+   "titre": "N0.1 s’arrête sur consigne, à l’instant le plus dur",
+   "legende": "Le même départ, la même consigne « arrête-toi », donnée à la pose du pied gauche (l’instant le plus dur). À gauche, avant : une politique de marche passe la main à une politique debout (R-443) : il tombe 0,6 s plus tard ; sur les 32 départs, 27 tombent. À droite, après : une seule politique qui voit la consigne, la récompense qui paie l’immobilité (R-451) : il s’arrête en 0,8 s, 25 cm après la consigne (le piquet rouge) ; sur les 32 départs, les 32 s’arrêtent. Rejoué sur processeur, 10 s. Simulé.",
+   "largeur": 1920,
+   "hauteur": 720
+  },
   {
    "etude": "R-450",
    "src": "/methode/films/porter-n08-r450.mp4",
