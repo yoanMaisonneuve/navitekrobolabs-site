@@ -357,16 +357,16 @@
         "titre": "La bibliothèque de gestes",
         "question": "Chaque geste s'apprend-il, avec la forme d'un humain, sur chaque corps ?",
         "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité. N0.8 marche et franchit une marche de 2 cm (R-446).",
-        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 franchit sa première marche, 2 cm (R-446), l'escalier de trois marches est en préparation (R-449). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; il la décolle de son support (R-442), et une pince plus forte est en cours (R-448). Quatre gestes sur treize n'ont jamais été essayés."
+        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 franchit sa première marche, 2 cm (R-446) ; l'escalier de trois marches est en cours (R-449). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; la porter en marchant est en cours (R-450). Quatre gestes sur treize n'ont jamais été essayés."
       },
       "en": {
         "court": "Movements",
         "titre": "The library of movements",
         "question": "Can each movement be learned, with a human form, on each body?",
         "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks and steps up a 2 cm step (R-446).",
-        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 steps up its first step, 2 cm (R-446), a staircase of three steps is in preparation (R-449). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); it lifts it off its stand (R-442), and a stronger grip is under way (R-448). Four movements out of thirteen have never been tried."
+        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 steps up its first step, 2 cm (R-446); a staircase of three steps is under way (R-449). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); carrying it while walking is under way (R-450). Four movements out of thirteen have never been tried."
       },
-      "src": "be0a46c558"
+      "src": "7dbc7c9b34"
     },
     "composition": {
       "fr": {
@@ -464,8 +464,8 @@
       ],
       "cap": [
         {
-          "quoi": "Lire R-448 (le ramassage avec une pince qui tient la charge) ; préparer R-449, l'escalier de trois marches.",
-          "pourquoi": "Le parcours de N0.8 : saisir pour de vrai, puis monter."
+          "quoi": "Lire R-449 (l'escalier) et R-450 (porter la boîte en marchant).",
+          "pourquoi": "Le parcours de N0.8 : monter, puis transporter."
         },
         {
           "quoi": "Payer l'immobilité dans l'arrêt sur consigne (R-451).",
@@ -486,8 +486,8 @@
       ],
       "cap": [
         {
-          "quoi": "Read R-448 (picking up with a grip that holds the load); prepare R-449, the staircase of three steps.",
-          "pourquoi": "N0.8's course: grasping for real, then climbing."
+          "quoi": "Read R-449 (the staircase) and R-450 (carrying the box while walking).",
+          "pourquoi": "N0.8's course: climbing, then carrying."
         },
         {
           "quoi": "Pay for standing still in the stop on command (R-451).",
@@ -499,7 +499,7 @@
         }
       ]
     },
-    "src": "806c3fec3e"
+    "src": "bed22a880a"
   },
   "films": {
     "R-435": {
@@ -1101,9 +1101,9 @@
       "src": "57a093b2a2"
     },
     "R-448": {
-      "fr": "Le ramassage refait avec une pince deux fois plus forte aux épaules, la cause mesurée des chutes (en cours).",
-      "en": "Picking up redone with a grip twice as strong at the shoulders, the measured cause of the falls (under way).",
-      "src": "a717763e0d"
+      "fr": "Avec une pince deux fois plus forte aux épaules, N0.8 ramasse la boîte 23 à 25 fois sur 30, ne la chasse plus de son support, et une graine la tient à plat 12 fois sur 30. Non par la règle (27 demandés) ; la pince sature encore.",
+      "en": "With a grip twice as strong at the shoulders, N0.8 picks up the box 23 to 25 times out of 30, no longer knocks it off its stand, and one seed holds it level 12 times out of 30. No by the rule (27 asked); the grip still saturates.",
+      "src": "8ac7b73d0b"
     },
     "R-449": {
       "fr": "Le bloc 6 du parcours : N0.8 monte un escalier de trois marches de 2 cm, tout le corps contre les marches (en cours).",
@@ -1114,6 +1114,11 @@
       "fr": "Le bloc 3 du parcours : N0.8 porte la boîte entre ses deux bras en marchant (en cours).",
       "en": "Block 3 of the course: N0.8 carries the box between its two arms while walking (under way).",
       "src": "3339497c54"
+    },
+    "R-451": {
+      "fr": "La marche qui s'arrête sur consigne, avec une récompense qui paie enfin l'immobilité (en cours).",
+      "en": "The walk that stops on command, with a reward that finally pays for standing still (under way).",
+      "src": "d0404d6883"
     }
   }
 }

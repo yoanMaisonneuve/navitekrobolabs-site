@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 02:11",
+  "mis_a_jour": "2026-12-26 02:39",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -490,17 +490,20 @@
         "N0.8, sans mains, tient une boîte serrée entre ses deux bras, debout, 20 s : 999 pas sur 1 000 sans la perdre, à 1 ou 2 cm de sa place (R-440, le bloc 1 du parcours). Saisir n'est donc plus hors de portée d'un corps sans mains.",
         "N0.8 décolle une boîte de son support entre ses deux bras (un jour visible sous elle), mais il la tient ensuite penchée de 20 à 40°, souvent un coin contre le bord du support : la tenue à plat n'est pas acquise. Et il tombe un départ sur trois ; l'apprentissage plafonne (R-442).",
         "Deux rebords de 2 mm sous la boîte (3,5 g à imprimer) arrêtent son pivot entre les bras : de 70° à 12-21° en 10 s, et N0.8 apprend la tenue dix fois plus vite (R-445). Elle reste tenue immobile à 8 mm de la place visée, là où la récompense paie déjà la tenue entière (jusqu'à 10 mm).",
-        "N0.8 apprend de zéro à marcher (700 atteint à 20-24 M, 0,57 m/s) et à franchir une marche de 2 cm : 8 robots sur 8 la franchissent sans tomber, en une seconde, puis marchent 5 m sur le palier (R-446). La forme de la marche n'a pas encore été jugée."
+        "N0.8 apprend de zéro à marcher (700 atteint à 20-24 M, 0,57 m/s) et à franchir une marche de 2 cm : 8 robots sur 8 la franchissent sans tomber, en une seconde, puis marchent 5 m sur le palier (R-446). La forme de la marche n'a pas encore été jugée.",
+        "La cause des chutes du ramassage était la pince : avec deux servos d'épaule deux fois plus forts, N0.8 réussit 23 à 25 départs sur 30, ne chasse plus la boîte de son support, et une graine la tient à plat 12 fois sur 30 (R-448). La pince doublée sature encore presque tout le temps."
       ],
-      "en_cours": "R-448 : le ramassage avec une pince qui tient la charge ; R-449 (en préparation) : un escalier de trois marches de 2 cm.",
-      "prochaine_attaque": "Le bloc 2 refait avec une pince plus forte aux deux épaules (la cause mesurée des chutes), puis avec les rebords ; ensuite porter la boîte en marchant (le bloc 3).",
+      "en_cours": "R-449 : un escalier de trois marches de 2 cm ; R-450 : porter la boîte en marchant.",
+      "prochaine_attaque": "La fermeture des bras en rampe (27 sur 30 au processeur, sans réapprendre) ; lire comment la tenue à plat est faite ; puis porter la boîte en marchant et la poser.",
       "etudes": [
         "R-316",
         "R-440",
         "R-442",
         "R-445",
         "R-446",
-        "R-448"
+        "R-448",
+        "R-449",
+        "R-450"
       ],
       "pistes": [
         {
@@ -544,7 +547,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "Les gestes comme variantes de la marche d'abord : 5 minutes de portable avec des politiques qui existent, et deux des quatre gestes vides (pousser, suivre une surface), et transporter sur H1, reçoivent leur premier chiffre sans rien apprendre. Ce qui casse dit quel geste mérite vraiment une étude."
+      "recommandation": "Pour le robot imprimé : deux servos de 0,35 N·m aux roulis d'épaule (la classe du MG92B) et deux rebords de 2 mm sous la boîte. Avant d'en acheter, en mesurer un sous charge."
     },
     {
       "id": "P9",

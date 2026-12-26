@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 02:11",
+  "mis_a_jour": "2026-12-26 02:39",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -480,17 +480,20 @@
         "N0.8, without hands, holds a box squeezed between its two arms, standing, for 20 s: 999 steps out of 1,000 without losing it, within 1 or 2 cm of its place (R-440, block 1 of the course). Grasping is no longer out of reach for a body without hands.",
         "N0.8 lifts a box off its stand between its two arms (a visible gap under it), but then holds it tilted by 20 to 40°, often with a corner against the edge of the stand: holding it level is not achieved. And it falls one start in three; training plateaus (R-442).",
         "Two 2 mm ledges under the box (3.5 g to print) stop it pivoting between the arms: from 70° to 12-21° in 10 s, and N0.8 learns the hold ten times faster (R-445). It stays held still 8 mm from the target position, where the reward already pays the full hold (up to 10 mm).",
-        "N0.8 learns from scratch to walk (700 reached at 20-24 M, 0.57 m/s) and to step up a 2 cm step: 8 robots out of 8 step up without falling, within a second, then walk 5 m on the landing (R-446). The form of the walk has not been judged yet."
+        "N0.8 learns from scratch to walk (700 reached at 20-24 M, 0.57 m/s) and to step up a 2 cm step: 8 robots out of 8 step up without falling, within a second, then walk 5 m on the landing (R-446). The form of the walk has not been judged yet.",
+        "The cause of the falls while picking up was the grip: with two shoulder servos twice as strong, N0.8 succeeds in 23 to 25 starts out of 30, no longer knocks the box off its stand, and one seed holds it level 12 times out of 30 (R-448). The doubled grip still saturates almost all the time."
       ],
-      "en_cours": "R-448: picking up with a grip that holds the load; R-449 (in preparation): a staircase of three 2 cm steps.",
-      "prochaine_attaque": "Block 2 redone with a stronger grip at both shoulders (the measured cause of the falls), then with the ledges; next, carrying the box while walking (block 3).",
+      "en_cours": "R-449: a staircase of three 2 cm steps; R-450: carrying the box while walking.",
+      "prochaine_attaque": "Closing the arms gradually (27 out of 30 on the processor, without retraining); read how the level hold is done; then carrying the box while walking and setting it down.",
       "etudes": [
         "R-316",
         "R-440",
         "R-442",
         "R-445",
         "R-446",
-        "R-448"
+        "R-448",
+        "R-449",
+        "R-450"
       ],
       "pistes": [
         {
@@ -534,7 +537,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "The movements as variants of walking first: 5 minutes on the laptop with policies that already exist, and two of the four untried movements (pushing, following a surface), and carrying on H1, get their first number without learning anything. What breaks tells which movement truly deserves a study."
+      "recommandation": "For the printed robot: two 0.35 N·m servos at the shoulder roll joints (the MG92B class) and two 2 mm ledges under the box. Before buying any, measure one under load."
     },
     {
       "id": "P9",
