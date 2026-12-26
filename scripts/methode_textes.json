@@ -374,16 +374,16 @@
         "titre": "Composer et enchaîner",
         "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
         "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l'immobilité, s'arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). En file : une vitesse visée qui descend en rampe (R-458). La marche avec la forme ne démarre pas de la pose debout (R-424)."
+        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe l'arrête debout à tous les instants de la foulée, 32 sur 32 (R-458) ; la course sous la consigne reste 3 % trop lente : en préparation, une marge resserrée (R-463). La marche avec la forme ne démarre pas de la pose debout (R-424)."
       },
       "en": {
         "court": "Compose",
         "titre": "Composing and chaining",
         "question": "Does a movement made of known pieces cost less than one learned from scratch?",
         "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). Queued: a target speed that ramps down (R-458). The walk with the human form does not start from the standing pose (R-424)."
+        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down stops it standing at every moment of the stride, 32 out of 32 (R-458); the run under the command stays 3 % too slow: in preparation, a tightened margin (R-463). The walk with the human form does not start from the standing pose (R-424)."
       },
-      "src": "06b4c87bb8"
+      "src": "cc79b69121"
     },
     "transfert": {
       "fr": {
@@ -459,7 +459,7 @@
       "lecture": [
         "La méthode tient sur quatre corps pour la marche, avec la forme d'un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
         "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l'arrêt de N0.1 s'apprend dès que la récompense paie l'immobilité (R-451).",
-        "L'arrêt de H1 lancé à 2,2 m/s reste un mur : une consigne binaire ne s'apprend pas, parce que la récompense de l'arrêt payait encore la moitié de son maximum à un robot qui court (R-454) ; et le passage de main n'arrêtait que des robots couchés.",
+        "L'arrêt de H1 lancé à 2,2 m/s tombe par un diagnostic : l'ordre binaire payait la moitié de l'arrêt à un robot qui court (R-454) ; une vitesse visée en rampe, payée à chaque pas, l'arrête debout à tous les instants de la foulée (R-458).",
         "La force ne se concentre pas : le genou en porte le plus (30 % du gain à lui seul), mais aucun petit ensemble de servos ne garde les deux tiers du gain (R-444).",
         "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442, R-448). N0.8 porte la boîte (R-450), la pousse au sol du pied (R-457) et monte trois marches à la hauteur humaine de son échelle (R-453). Le brouillard le plus épais reste le vrai servo."
       ],
@@ -469,8 +469,8 @@
           "pourquoi": "Le parcours de N0.8 : finir les gestes, les composer."
         },
         {
-          "quoi": "Une vitesse visée qui descend en rampe, sur H1 lancé à 2,2 m/s (R-458).",
-          "pourquoi": "L'ordre binaire payait la moitié de l'arrêt à un robot qui court : une consigne sans zone plate."
+          "quoi": "La course qui tient sous la consigne (R-463) ; puis la même consigne sur N0.1 et N0.8.",
+          "pourquoi": "L'arrêt de H1 est acquis ; la course manque de 3 %."
         },
         {
           "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter).",
@@ -486,7 +486,7 @@
       "lecture": [
         "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
         "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1's run is held back by the strength of its servos (R-438); N0.8's box slipped because its grip was too weak (R-442, R-448); N0.1's stop is learned as soon as the reward pays for standing still (R-451).",
-        "Stopping H1 launched at 2.2 m/s remains a wall: a binary command is not learned, because the stopping reward still paid half its maximum to a robot that keeps running (R-454); and handing over only stopped robots that were lying down.",
+        "Stopping H1 launched at 2.2 m/s falls through a diagnosis: the binary command paid half of stopping to a robot that keeps running (R-454); a target speed that ramps down, paid at every step, stops it standing at every moment of the stride (R-458).",
         "Strength does not concentrate: the knee carries the most (30 % of the gain on its own), but no small set of servos keeps two thirds of the gain (R-444).",
         "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442, R-448). N0.8 carries the box (R-450), pushes it along the floor with its foot (R-457) and climbs three steps at the human height of its scale (R-453). The thickest fog remains the real servo."
       ],
@@ -496,8 +496,8 @@
           "pourquoi": "N0.8's course: finishing the movements, composing them."
         },
         {
-          "quoi": "A target speed that ramps down, on H1 launched at 2.2 m/s (R-458).",
-          "pourquoi": "The binary command paid half of stopping to a robot that keeps running: a command with no flat zone."
+          "quoi": "The run that holds under the command (R-463); then the same command on N0.1 and N0.8.",
+          "pourquoi": "H1's stop is acquired; the run is 3 % short."
         },
         {
           "quoi": "The box movements on H1 and N0.1 (hold, carry).",
@@ -509,7 +509,7 @@
         }
       ]
     },
-    "src": "c15956e283"
+    "src": "055a8acc5a"
   },
   "films": {
     "R-435": {
@@ -1227,9 +1227,9 @@
       "src": "35a3870e5f"
     },
     "R-458": {
-      "fr": "H1 lancé à 2,2 m/s apprend-il à s'arrêter quand sa consigne est une vitesse visée qui descend en rampe jusqu'à zéro (en cours).",
-      "en": "Does H1 launched at 2.2 m/s learn to stop when its command is a target speed that ramps down to zero (under way).",
-      "src": "20b9278e2f"
+      "fr": "Une vitesse visée qui descend en rampe arrête H1 lancé à 2,2 m/s debout à tous les instants de la foulée, 32 robots sur 32, sur deux graines. Le seuil n'est pas passé : la course, sous la consigne, reste 3 % trop lente (1,92 et 1,95 m/s contre 1,98).",
+      "en": "A target speed that ramps down stops H1 launched at 2.2 m/s standing at every moment of the stride, 32 robots out of 32, over two seeds. The threshold is not met: the run, under the command, stays 3 % too slow (1.92 and 1.95 m/s against 1.98).",
+      "src": "5d5d93e077"
     }
   }
 }

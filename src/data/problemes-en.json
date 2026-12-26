@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 09:06",
+  "mis_a_jour": "2026-12-26 10:09",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -87,10 +87,11 @@
         "The missing step is not learned from targeted starts: after 40 M steps with half the starts taken just after the left foot lands, handing over at that moment still makes almost every robot fall (5, 0 and 1 stopped out of 32). The hole shrinks by one or two decisions, no more (R-443). The foot rule remained the solution then; R-451 replaced it.",
         "A single policy that sees a “walk” or “stop” command no longer falls at the switch, at any moment of the step: 31 to 32 robots out of 32 stay up at all 19 delays after the left foot lands, over three seeds (R-447). But they shuffle at 0.07-0.12 m/s instead of stopping: the reward hardly paid for standing still.",
         "When the reward pays for standing still, the same policy truly stops: 26 to 32 robots out of 32 at every moment of the step, over three seeds, with the walk kept (R-451). N0.1's stop is solved without a sensor rule; what the reward did not pay for was not learned.",
-        "On H1 launched at 2.2 m/s, the command is not enough: 0 robots stopped at each of the 33 moments of the stride, over six seeds, in two stages (R-454). The stopping reward still paid half its maximum to a robot that keeps running, with no slope at the start. And handing over at the right moment stops no H1 standing up: the “stopped” robots we counted had their heads on the ground (E235)."
+        "On H1 launched at 2.2 m/s, the command is not enough: 0 robots stopped at each of the 33 moments of the stride, over six seeds, in two stages (R-454). The stopping reward still paid half its maximum to a robot that keeps running, with no slope at the start. And handing over at the right moment stops no H1 standing up: the “stopped” robots we counted had their heads on the ground (E235).",
+        "A target-speed command that ramps down stops H1 launched at 2.2 m/s standing, head up, at every moment of the stride: 32 robots out of 32, over two seeds (R-458). The wall of stopping falls. The run, with the command at 2.2 m/s, stays at 1.92 and 1.95 m/s, 3 % under the bar: the threshold is not met."
       ],
-      "en_cours": "R-458 (queued): H1 follows a target speed that ramps down to zero, a reward with no flat zone.",
-      "prochaine_attaque": "The ramped target speed on H1 (R-458); then switching between gestures other than stopping.",
+      "en_cours": "R-463 (in preparation): the run that holds under the command, the tracking margin tightened at high speeds.",
+      "prochaine_attaque": "The run that holds (R-463); then the same speed command on N0.1 and N0.8; then switching between gestures other than stopping.",
       "etudes": [
         "R-424",
         "R-425",
@@ -101,7 +102,8 @@
         "R-443",
         "R-447",
         "R-451",
-        "R-454"
+        "R-454",
+        "R-458"
       ],
       "pistes": [
         {
@@ -165,7 +167,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "For the printed robot: a single policy with a command, and a reward that pays for the target state; no foot-contact sensor is needed any more to stop. For H1 at 2.2 m/s, the capture-point calculation (85 % of its longest stride) says a one-step stop is almost out of reach: the judge will have to allow two or three steps."
+      "recommandation": "For the printed robot: a single policy with a command, and a reward that pays for the target state; no foot-contact sensor is needed any more to stop. For H1 at 2.2 m/s, the capture-point calculation (85 % of its longest stride) says a one-step stop is almost out of reach: the judge will have to allow two or three steps; and the command must be a target speed that ramps down (2 s), not an order to stop (R-458)."
     },
     {
       "id": "P3",
@@ -492,7 +494,8 @@
         "N0.8 climbs three 3.4 cm steps, the height of a human step at its scale: 8 robots out of 8 for the best seed (R-453).",
         "Paying for loosening step by step is not enough: N0.8's hands loosen up to contact but never open, 0 boxes let go out of 60 starts (R-455). Opening only pays once the hand is off the box, and exploration does not make that jump.",
         "Carrying and climbing combine for the climb: resuming from the climber, N0.8 climbs the three steps with the box in its arms (6 robots out of 8 on each seed), but then loses it walking on the landing; 1 success out of 8 at best (R-456).",
-        "N0.8 learns to push a box resting on the floor while walking: 8 starts out of 8 for the best seed, the box moved 0.5 to 0.9 m, with no fall and no box tipped over (R-457). It pushes it with its foot, never with its arms, then walks past it."
+        "N0.8 learns to push a box resting on the floor while walking: 8 starts out of 8 for the best seed, the box moved 0.5 to 0.9 m, with no fall and no box tipped over (R-457). It pushes it with its foot, never with its arms, then walks past it.",
+        "N0.8's body as simulated cannot be printed: its shoulder raised by 2 cm makes its own parts pass through each other by 1 to 2 mm, and its hips and ankles too (E238, checked on the CAD meshes). Its results remain simulation results. Against the torso, its grip is feasible, and so is N0.1's: the first real contact comes at −4.6° of roll, while the hands touch the box around −1°."
       ],
       "en_cours": "Queued: H1 carries the box (R-459); letting go through an opening rule (R-460).",
       "prochaine_attaque": "Letting go through a rule (R-460); pushing with the arms, up to a spot; the whole chain (pick up, carry, set down, let go); the same blocks on H1 (R-459) and N0.1.",
@@ -553,7 +556,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "For the printed robot: two 0.35 N·m servos at the shoulder roll joints (the MG92B class) and two 2 mm ledges under the box. Before buying any, measure one under load."
+      "recommandation": "For the printed robot: two 0.35 N·m servos at the shoulder roll joints (the MG92B class) and two 2 mm ledges under the box. Before buying any, measure one under load; N0.8 is printed with N0.1's shoulder, not with the one in its simulation (E238)."
     },
     {
       "id": "P9",

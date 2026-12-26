@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 09:06",
+  "mis_a_jour": "2026-12-26 10:09",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -87,10 +87,11 @@
         "Le pas manquant ne s'apprend pas par des départs ciblés : après 40 M de pas dont la moitié des départs pris juste après la pose du pied gauche, la main passée à cet instant fait encore tomber presque tous les robots (5, 0 et 1 arrêtés sur 32). Le trou se rétrécit d'une ou deux décisions, sans plus (R-443). La règle du pied restait alors la solution ; R-451 l'a remplacée.",
         "Une seule politique qui voit une consigne « marche » ou « arrête-toi » ne tombe plus au changement, à aucun instant du pas : 31 à 32 robots sur 32 restent debout aux 19 délais après la pose du pied gauche, sur trois graines (R-447). Mais ils piétinent à 0,07-0,12 m/s au lieu de s'arrêter : la récompense ne payait presque pas l'immobilité.",
         "Quand la récompense paie l'immobilité, la même politique s'arrête vraiment : 26 à 32 robots sur 32 à tous les instants du pas, sur trois graines, la marche gardée (R-451). L'arrêt de N0.1 est résolu sans règle de capteur ; ce que la récompense ne payait pas ne s'apprenait pas.",
-        "Sur H1 lancé à 2,2 m/s, la consigne ne suffit pas : 0 robot arrêté à chacun des 33 instants de la foulée, sur six graines, en deux paliers (R-454). La récompense de l'arrêt payait encore la moitié de son maximum à un robot qui court, sans pente au départ. Et le passage de main au bon instant n'arrête aucun H1 debout : les « arrêtés » qu'on comptait avaient la tête au sol (E235)."
+        "Sur H1 lancé à 2,2 m/s, la consigne ne suffit pas : 0 robot arrêté à chacun des 33 instants de la foulée, sur six graines, en deux paliers (R-454). La récompense de l'arrêt payait encore la moitié de son maximum à un robot qui court, sans pente au départ. Et le passage de main au bon instant n'arrête aucun H1 debout : les « arrêtés » qu'on comptait avaient la tête au sol (E235).",
+        "Une consigne de vitesse visée qui descend en rampe arrête H1 lancé à 2,2 m/s debout, la tête haute, à tous les instants de la foulée : 32 robots sur 32, sur deux graines (R-458). Le mur de l'arrêt tombe. La course, la consigne à 2,2 m/s, reste à 1,92 et 1,95 m/s, 3 % sous la barre : le seuil n'est pas passé."
       ],
-      "en_cours": "R-458 (en file) : H1 suit une vitesse visée qui descend en rampe jusqu'à zéro, une récompense sans zone plate.",
-      "prochaine_attaque": "La vitesse visée en rampe sur H1 (R-458) ; puis passer d'un geste à un autre que l'arrêt.",
+      "en_cours": "R-463 (en préparation) : la course qui tient sous la consigne, la marge du suivi resserrée aux grandes vitesses.",
+      "prochaine_attaque": "La course qui tient (R-463) ; puis la même consigne de vitesse sur N0.1 et N0.8 ; puis passer d'un geste à un autre que l'arrêt.",
       "etudes": [
         "R-424",
         "R-425",
@@ -101,7 +102,8 @@
         "R-443",
         "R-447",
         "R-451",
-        "R-454"
+        "R-454",
+        "R-458"
       ],
       "pistes": [
         {
@@ -168,7 +170,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "Pour le robot imprimé : une seule politique avec une consigne, et une récompense qui paie l'état visé ; aucun capteur de contact de pied n'est plus nécessaire pour s'arrêter. Pour H1 lancé à 2,2 m/s, le calcul du point de capture (85 % de sa plus longue foulée) dit qu'un arrêt en un pas est presque hors de portée : le juge devra permettre deux ou trois pas."
+      "recommandation": "Pour le robot imprimé : une seule politique avec une consigne, et une récompense qui paie l'état visé ; aucun capteur de contact de pied n'est plus nécessaire pour s'arrêter. Pour H1 lancé à 2,2 m/s, le calcul du point de capture (85 % de sa plus longue foulée) dit qu'un arrêt en un pas est presque hors de portée : le juge devra permettre deux ou trois pas ; et la consigne doit être une vitesse visée qui descend en rampe (2 s), pas un ordre d'arrêt (R-458)."
     },
     {
       "id": "P3",
@@ -502,7 +504,8 @@
         "N0.8 monte trois marches de 3,4 cm, la hauteur d'une marche humaine à son échelle : 8 robots sur 8 sur la meilleure graine (R-453).",
         "Payer le desserrage pas à pas ne suffit pas : les mains de N0.8 se desserrent jusqu'au contact, mais ne s'ouvrent jamais, 0 boîte lâchée sur 60 départs (R-455). Ouvrir ne paie qu'une fois la main hors de la boîte, et l'exploration ne fait pas ce saut.",
         "Porter et monter se composent pour la montée : en reprise de celui qui monte, N0.8 monte les trois marches la boîte en main (6 robots sur 8 sur chaque graine), mais la perd ensuite en marchant sur le palier ; 1 réussi sur 8 au mieux (R-456).",
-        "N0.8 apprend à pousser une boîte posée au sol en marchant : 8 départs sur 8 sur la meilleure graine, la boîte avancée de 0,5 à 0,9 m, sans chute ni boîte renversée (R-457). Il la pousse du pied, jamais des bras, puis la dépasse."
+        "N0.8 apprend à pousser une boîte posée au sol en marchant : 8 départs sur 8 sur la meilleure graine, la boîte avancée de 0,5 à 0,9 m, sans chute ni boîte renversée (R-457). Il la pousse du pied, jamais des bras, puis la dépasse.",
+        "Le corps de N0.8 tel qu'il est simulé ne s'imprime pas : son épaule rehaussée de 2 cm fait traverser ses propres pièces de 1 à 2 mm, ses hanches et ses chevilles aussi (E238, vérifié sur les maillages de la CAO). Ses résultats restent des résultats de simulation. Contre le torse, sa prise est réalisable, et celle de N0.1 aussi : le premier contact réel vient à −4,6° de roulis, quand les mains touchent la boîte vers −1°."
       ],
       "en_cours": "En file : H1 porte la boîte (R-459) ; le lâcher par une règle d'ouverture (R-460).",
       "prochaine_attaque": "Le lâcher par une règle (R-460) ; pousser avec les bras, jusqu'à une place ; la chaîne entière (ramasser, porter, poser, lâcher) ; les mêmes blocs sur H1 (R-459) et N0.1.",
@@ -563,7 +566,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "Pour le robot imprimé : deux servos de 0,35 N·m aux roulis d'épaule (la classe du MG92B) et deux rebords de 2 mm sous la boîte. Avant d'en acheter, en mesurer un sous charge."
+      "recommandation": "Pour le robot imprimé : deux servos de 0,35 N·m aux roulis d'épaule (la classe du MG92B) et deux rebords de 2 mm sous la boîte. Avant d'en acheter, en mesurer un sous charge ; N0.8 s'imprime avec l'épaule de N0.1, pas avec celle de sa simulation (E238)."
     },
     {
       "id": "P9",
