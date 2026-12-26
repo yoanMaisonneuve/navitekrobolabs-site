@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-25 22:57",
+  "mis_a_jour": "2026-12-25 23:26",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -475,12 +475,17 @@
         "Four of the thirteen movements have never been tried: jumping, pushing, following a surface, catching in flight. Carrying has been tried only once, outside the general method: G80, our large 80 cm robot, picks up a cube, carries it 1.86 m and sets it down, 83 times out of 90 (R-316).",
         "On a fixed arm, throwing is learned, with a fluid movement at the first two levels of our grid.",
         "N0.8's course is written in seven blocks: holding a box between its two arms, picking it up, carrying it, putting it down, a single step, the stairs. Measured before any learning: the box pivots between the hands; two small 2 mm ledges under the box stop that pivot (block 1 under way, R-440; block 2 ready).",
-        "N0.8, without hands, holds a box squeezed between its two arms, standing, for 20 s: 999 steps out of 1,000 without losing it, within 1 or 2 cm of its place (R-440, block 1 of the course). Grasping is no longer out of reach for a body without hands."
+        "N0.8, without hands, holds a box squeezed between its two arms, standing, for 20 s: 999 steps out of 1,000 without losing it, within 1 or 2 cm of its place (R-440, block 1 of the course). Grasping is no longer out of reach for a body without hands.",
+        "N0.8 lifts a box from a stand between its two arms: 35 mm at the highest, and when it stays up it keeps it lifted for 20 s (16 starts out of 30 for the best seed). What is missing is the falls, one start in three, and training plateaus (R-442)."
       ],
-      "en_cours": "R-442: block 2 of N0.8's course, picking the box up from a stand and lifting it.",
-      "prochaine_attaque": "A first trial of each untried movement, on the processor first.",
+      "en_cours": "R-445: two 2 mm ledges under the box, against its pivoting between the arms; R-446: N0.8 steps up a single 2 cm step.",
+      "prochaine_attaque": "Diagnose N0.8's falls while picking up (at what moment of the movement, on which side), then redo block 2 with the cause found; next, carrying the box while walking (block 3).",
       "etudes": [
-        "R-316"
+        "R-316",
+        "R-440",
+        "R-442",
+        "R-445",
+        "R-446"
       ],
       "pistes": [
         {
