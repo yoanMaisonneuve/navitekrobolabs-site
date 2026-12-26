@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 03:27",
+  "mis_a_jour": "2026-12-26 03:51",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -492,10 +492,11 @@
         "Deux rebords de 2 mm sous la boîte (3,5 g à imprimer) arrêtent son pivot entre les bras : de 70° à 12-21° en 10 s, et N0.8 apprend la tenue dix fois plus vite (R-445). Elle reste tenue immobile à 8 mm de la place visée, là où la récompense paie déjà la tenue entière (jusqu'à 10 mm).",
         "N0.8 apprend de zéro à marcher (700 atteint à 20-24 M, 0,57 m/s) et à franchir une marche de 2 cm : 8 robots sur 8 la franchissent sans tomber, en une seconde, puis marchent 5 m sur le palier (R-446). La forme de la marche n'a pas encore été jugée.",
         "La cause des chutes du ramassage était la pince : avec deux servos d'épaule deux fois plus forts, N0.8 réussit 23 à 25 départs sur 30, ne chasse plus la boîte de son support, et une graine la tient à plat 12 fois sur 30 (R-448). La pince doublée sature encore presque tout le temps.",
-        "En reprise de la marche qui franchit une marche, N0.8 monte un escalier de trois marches de 2 cm, tout le corps contre les marches : 7 départs sur 8 sur la meilleure graine, les 8 passent la troisième marche (R-449). Pas encore robuste : des chutes restent."
+        "En reprise de la marche qui franchit une marche, N0.8 monte un escalier de trois marches de 2 cm, tout le corps contre les marches : 7 départs sur 8 sur la meilleure graine, les 8 passent la troisième marche (R-449). Pas encore robuste : des chutes restent.",
+        "N0.8 porte une boîte entre ses deux bras en marchant : 8 robots sur 8, sur deux graines, marchent près de 5 m en 10 s sans tomber ni perdre la boîte (R-450). Une tenue et une marche apprises séparément se composent en 20 à 32 M."
       ],
-      "en_cours": "R-450 : porter la boîte en marchant ; R-452 : poser la boîte ; R-453 (en préparation) : l'escalier à l'échelle humaine (3,4 cm).",
-      "prochaine_attaque": "La fermeture des bras en rampe (27 sur 30 au processeur, sans réapprendre) ; lire comment la tenue à plat est faite ; puis porter la boîte en marchant et la poser.",
+      "en_cours": "R-452 : poser la boîte ; R-453 : l'escalier à l'échelle humaine (3,4 cm).",
+      "prochaine_attaque": "Poser la boîte (R-452), puis la chaîne entière : ramasser, porter, poser ; porter en montant l'escalier.",
       "etudes": [
         "R-316",
         "R-440",
@@ -505,7 +506,8 @@
         "R-448",
         "R-449",
         "R-450",
-        "R-452"
+        "R-452",
+        "R-453"
       ],
       "pistes": [
         {
