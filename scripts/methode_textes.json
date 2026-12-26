@@ -374,16 +374,16 @@
         "titre": "Composer et enchaîner",
         "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
         "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l'immobilité, s'arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d'avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; en file : l'immobilité payée (R-464). La marche avec la forme ne démarre pas de la pose debout (R-424)."
+        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d'avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l'immobilité des pieds ne l'immobilise pas : il trottine en boitant ou se défait (R-464) ; en préparation : une politique debout qui prend la main à l'arrêt (R-470). La marche avec la forme ne démarre pas de la pose debout (R-424)."
       },
       "en": {
         "court": "Compose",
         "titre": "Composing and chaining",
         "question": "Does a movement made of known pieces cost less than one learned from scratch?",
         "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; queued: paid stillness (R-464). The walk with the human form does not start from the standing pose (R-424)."
+        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet's stillness does not make it still: it trots with a limp or comes apart (R-464); in preparation: a standing policy that takes over at the stop (R-470). The walk with the human form does not start from the standing pose (R-424)."
       },
-      "src": "5fd5e62be9"
+      "src": "639b4ec184"
     },
     "transfert": {
       "fr": {
@@ -469,8 +469,8 @@
           "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner."
         },
         {
-          "quoi": "Payer l'immobilité à l'arrêt (R-464, en file) ; la course tient déjà (R-463) ; puis la même consigne sur N0.1 et N0.8.",
-          "pourquoi": "H1 cesse d'avancer mais court sur place."
+          "quoi": "Une politique debout prend la main à l'arrêt (R-470, en préparation) ; payer l'immobilité ne suffit pas (R-464) ; puis la même consigne sur N0.1 et N0.8.",
+          "pourquoi": "H1 cesse d'avancer mais trottine sur place : une seule politique qui court ne sait pas se tenir immobile."
         },
         {
           "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter).",
@@ -496,8 +496,8 @@
           "pourquoi": "N0.8's course: its movements are there one by one, they need chaining."
         },
         {
-          "quoi": "Paying for stillness when stopped (R-464, queued); the run already holds (R-463); then the same command on N0.1 and N0.8.",
-          "pourquoi": "H1 stops advancing but runs in place."
+          "quoi": "A standing policy takes over at the stop (R-470, in preparation); paying for stillness is not enough (R-464); then the same command on N0.1 and N0.8.",
+          "pourquoi": "H1 stops advancing but trots in place: a single policy that runs does not know how to stand still."
         },
         {
           "quoi": "The box movements on H1 and N0.1 (hold, carry).",
@@ -509,7 +509,7 @@
         }
       ]
     },
-    "src": "3ab82f461a"
+    "src": "341480113f"
   },
   "films": {
     "R-435": {
@@ -764,6 +764,17 @@
         "legende": "Simulated. H1 (HumanoidBench) was to push a 49 cm, 11.7 kg box over 2.44 m. Nearly standing still at the start, it pushes it for 0.15 s with its left foot; the box leaves at 3.5 m/s, slides while spinning and stops 12 cm short of the threshold (the red line); H1 then starts running and passes beside it (R-465, no successful start out of 8). The torso twists hard at each stride and the run is bouncy. The median start, replayed on a processor, 10 s."
       },
       "src": "9d0ac14177"
+    },
+    "R-464": {
+      "fr": {
+        "titre": "H1 à l'arrêt trottine en boitant au lieu de se tenir immobile",
+        "legende": "Simulé. H1 (HumanoidBench), lancé à 2,2 m/s, reçoit l'ordre de s'arrêter ; la récompense payait en plus l'immobilité des pieds (R-464). Il ne s'immobilise pas : il trottine en boitant, à petits pas de 12 cm, 5,5 par seconde, le pied gauche qui traîne, et avance encore de 13 cm par seconde, le torse penché et tourné, un bras levé. Il lève les pieds trois fois moins haut que sans ce terme (R-458), mais aucun des 32 robots n'est immobile. Le robot du film de R-458, rejoué sur processeur, 10 s."
+      },
+      "en": {
+        "titre": "At the stop, H1 trots with a limp instead of standing still",
+        "legende": "Simulated. H1 (HumanoidBench), launched at 2.2 m/s, is told to stop; the reward also paid for the feet's stillness (R-464). It does not stand still: it trots with a limp in small 12 cm steps, 5.5 per second, the left foot dragging, and still moves forward 13 cm per second, torso leaning and twisted, one arm raised. It lifts its feet three times lower than without this term (R-458), but none of the 32 robots stands still. The robot from the R-458 film, replayed on a processor, 10 s."
+      },
+      "src": "a779bf6ecc"
     }
   },
   "etudes": {
@@ -1326,6 +1337,11 @@
       "fr": "H1 n'apprend pas à pousser une boîte sur 2,44 m : presque à l'arrêt, il l'envoie d'une poussée du pied gauche ; elle glisse en tournant et s'arrête 12 cm avant le seuil, puis il démarre et passe à côté. La récompense paie ce lancer presque autant qu'une vraie poussée.",
       "en": "H1 does not learn to push a box over 2.44 m: nearly standing still, it sends it off with a shove of its left foot; the box slides while spinning and stops 12 cm short of the threshold, then H1 starts running and passes beside it. The reward pays for this throw almost as much as for a real push.",
       "src": "098d9d6615"
+    },
+    "R-464": {
+      "fr": "Payer l'immobilité des pieds à l'arrêt n'immobilise pas H1 : une graine trottine en boitant et avance encore de 13 à 19 cm par seconde, les pieds trois fois plus bas ; l'autre perd sa course et recule. Une seule politique qui court ne sait pas se tenir immobile.",
+      "en": "Paying for the feet's stillness at the stop does not make H1 stand still: one seed trots with a limp and still moves forward 13 to 19 cm per second, its feet three times lower; the other loses its run and walks backwards. A single policy that runs does not know how to stand still.",
+      "src": "767b823ce3"
     }
   }
 }

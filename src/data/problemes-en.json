@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 14:22",
+  "mis_a_jour": "2026-12-26 15:00",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -89,10 +89,11 @@
         "When the reward pays for standing still, the same policy truly stops: 26 to 32 robots out of 32 at every moment of the step, over three seeds, with the walk kept (R-451). N0.1's stop is solved without a sensor rule; what the reward did not pay for was not learned.",
         "On H1 launched at 2.2 m/s, the command is not enough: 0 robots stopped at each of the 33 moments of the stride, over six seeds, in two stages (R-454). The stopping reward still paid half its maximum to a robot that keeps running, with no slope at the start. And handing over at the right moment stops no H1 standing up: the “stopped” robots we counted had their heads on the ground (E235).",
         "A target-speed command that ramps down makes H1 launched at 2.2 m/s stop advancing at every moment of the stride, head up, 32 robots out of 32, over two seeds (R-458); but it runs in place instead of standing still (both feet in the air a third of the time): the reward only pays for ground speed (E239). The run, under the 2.2 m/s command, stays 3 % too slow.",
-        "Tightening the tracking margin at high speeds brings the run back under the command (2.10 m/s, above the bar) and keeps “stopping” on one seed out of two (R-463); but the robots still run in place, 0 still out of 32."
+        "Tightening the tracking margin at high speeds brings the run back under the command (2.10 m/s, above the bar) and keeps “stopping” on one seed out of two (R-463); but the robots still run in place, 0 still out of 32.",
+        "Also paying for the feet's stillness when the target speed is zero does not make H1 stand still (R-464): one seed trots with a limp in small steps and still moves forward 13 to 19 cm per second, its feet three times lower; the other loses its run and walks backwards. No robot still out of 64."
       ],
-      "en_cours": "R-464 (queued): the reward also pays for the feet's stillness when the target speed is zero.",
-      "prochaine_attaque": "Paid stillness (R-464); then the run and stillness together; then the same command on N0.1 and N0.8.",
+      "en_cours": "R-470 (in preparation): a standing policy takes over when the target speed drops to zero (a composition).",
+      "prochaine_attaque": "Composition: a standing policy takes over at the stop (R-470); then running and stillness together; then the same command on N0.1 and N0.8.",
       "etudes": [
         "R-424",
         "R-425",
@@ -105,7 +106,8 @@
         "R-451",
         "R-454",
         "R-458",
-        "R-463"
+        "R-463",
+        "R-464"
       ],
       "pistes": [
         {

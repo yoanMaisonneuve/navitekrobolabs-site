@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 14:22",
- "n_etudes": 140,
+ "calcule": "2026-12-26 15:00",
+ "n_etudes": 141,
  "cases_possibles": 81,
  "compte": {
   "score": 14,
@@ -453,6 +453,7 @@
   "H1|G10": {
    "etat": "mur",
    "etudes": [
+    "R-469",
     "R-465"
    ]
   },
@@ -1537,10 +1538,9 @@
   "R-464": {
    "id": "R-464",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "la récompense payant l’immobilité des pieds à l’arrêt, H1 lancé se tient-il immobile sur consigne au lieu de courir sur place",
-   "reponse": null,
-   "brut": true
+   "etat": "mur",
+   "resume": "Payer l’immobilité des pieds à l’arrêt n’immobilise pas H1 : une graine trottine en boitant et avance encore de 13 à 19 cm par seconde, les pieds trois fois plus bas ; l’autre perd sa course et recule. Une seule politique qui court ne sait pas se tenir immobile.",
+   "reponse": "non"
   },
   "R-466": {
    "id": "R-466",
@@ -1565,6 +1565,14 @@
    "resume": "en reprise de 461002, l’effort et la lisseur payés, N0.1 porte-t-il la boîte sans qu’aucun servo reste saturé plus de la moitié du temps",
    "reponse": null,
    "brut": true
+  },
+  "R-469": {
+   "id": "R-469",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "tout contact de jambe interdit, H1 pousse-t-il un chariot avec les bras sur 2,44 m sans le lancer, le renverser ni tomber",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -1576,14 +1584,14 @@
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
    "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient : N0.8 monte l’escalier la boîte en main et la garde sur le palier, 7 sur 8, après 40 M de plus (R-456, R-462), la boîte pincée entre ses mains et inclinée. Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; N0.1, le robot à imprimer, porte la boîte aussi, 8 sur 8, ses servos saturés (R-461) ; H1 ne la pousse pas, il la lance d’un coup de pied et elle s’arrête 12 cm avant le seuil (R-465) ; en file : N0.1 la pousse (R-467), N0.1 la porte sans saturer ses servos (R-468).",
    "brut": false,
-   "n": 52,
+   "n": 53,
    "compte": {
     "acquis": 3,
     "score": 17,
     "processeur+": 1,
     "mur": 23,
     "processeur-": 2,
-    "ouverte": 4,
+    "ouverte": 5,
     "retiree": 2
    },
    "points": [
@@ -1794,6 +1802,10 @@
     {
      "id": "R-468",
      "etat": "ouverte"
+    },
+    {
+     "id": "R-469",
+     "etat": "ouverte"
     }
    ]
   },
@@ -1803,13 +1815,13 @@
    "titre": "Composer et enchaîner",
    "question": "Un geste fait de pièces connues coûte-t-il moins qu’un geste appris de zéro ?",
    "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; en file : l’immobilité payée (R-464). La marche avec la forme ne démarre pas de la pose debout (R-424).",
+   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l’immobilité des pieds ne l’immobilise pas : il trottine en boitant ou se défait (R-464) ; en préparation : une politique debout qui prend la main à l’arrêt (R-470). La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
-   "n": 22,
+   "n": 23,
    "compte": {
     "acquis": 3,
     "score": 8,
-    "mur": 9,
+    "mur": 10,
     "processeur-": 1,
     "ouverte": 1
    },
@@ -1900,6 +1912,10 @@
     },
     {
      "id": "R-463",
+     "etat": "mur"
+    },
+    {
+     "id": "R-464",
      "etat": "mur"
     }
    ]
@@ -2234,8 +2250,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 14:22",
-  "apres": "R-465",
+  "date": "2026-12-26 15:00",
+  "apres": "R-464",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2250,8 +2266,8 @@
     "depuis": []
    },
    {
-    "quoi": "Payer l’immobilité à l’arrêt (R-464, en file) ; la course tient déjà (R-463) ; puis la même consigne sur N0.1 et N0.8.",
-    "pourquoi": "H1 cesse d’avancer mais court sur place.",
+    "quoi": "Une politique debout prend la main à l’arrêt (R-470, en préparation) ; payer l’immobilité ne suffit pas (R-464) ; puis la même consigne sur N0.1 et N0.8.",
+    "pourquoi": "H1 cesse d’avancer mais trottine sur place : une seule politique qui court ne sait pas se tenir immobile.",
     "depuis": []
    },
    {
@@ -2266,14 +2282,23 @@
    }
   ],
   "depuis": [
-   "R-464",
    "R-466",
    "R-467",
-   "R-468"
+   "R-468",
+   "R-469"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-464",
+   "src": "/methode/films/arret-h1-r464.mp4",
+   "affiche": "/methode/films/arret-h1-r464-affiche.jpg",
+   "titre": "H1 à l’arrêt trottine en boitant au lieu de se tenir immobile",
+   "legende": "Simulé. H1 (HumanoidBench), lancé à 2,2 m/s, reçoit l’ordre de s’arrêter ; la récompense payait en plus l’immobilité des pieds (R-464). Il ne s’immobilise pas : il trottine en boitant, à petits pas de 12 cm, 5,5 par seconde, le pied gauche qui traîne, et avance encore de 13 cm par seconde, le torse penché et tourné, un bras levé. Il lève les pieds trois fois moins haut que sans ce terme (R-458), mais aucun des 32 robots n’est immobile. Le robot du film de R-458, rejoué sur processeur, 10 s.",
+   "largeur": 960,
+   "hauteur": 540
+  },
   {
    "etude": "R-465",
    "src": "/methode/films/pousser-h1-r465.mp4",
