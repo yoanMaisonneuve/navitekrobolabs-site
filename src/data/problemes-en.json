@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 00:05",
+  "mis_a_jour": "2026-12-26 00:08",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -477,7 +477,7 @@
         "N0.8's course is written in seven blocks: holding a box between its two arms, picking it up, carrying it, putting it down, a single step, the stairs. Measured before any learning: the box pivots between the hands; two small 2 mm ledges under the box stop that pivot (block 1 under way, R-440; block 2 ready).",
         "N0.8, without hands, holds a box squeezed between its two arms, standing, for 20 s: 999 steps out of 1,000 without losing it, within 1 or 2 cm of its place (R-440, block 1 of the course). Grasping is no longer out of reach for a body without hands.",
         "N0.8 lifts a box off its stand between its two arms (a visible gap under it), but then holds it tilted by 20 to 40°, often with a corner against the edge of the stand: holding it level is not achieved. And it falls one start in three; training plateaus (R-442).",
-        "Two 2 mm ledges under the box (3.5 g to print) stop it pivoting between the arms: from 70° to 12-21° in 10 s, and N0.8 learns the hold ten times faster (R-445). It stays held still 8 mm from the target position."
+        "Two 2 mm ledges under the box (3.5 g to print) stop it pivoting between the arms: from 70° to 12-21° in 10 s, and N0.8 learns the hold ten times faster (R-445). It stays held still 8 mm from the target position, where the reward already pays the full hold (up to 10 mm)."
       ],
       "en_cours": "R-446: N0.8 steps up a single 2 cm step; R-448 (in preparation): picking up with a grip that holds the load.",
       "prochaine_attaque": "Block 2 redone with a stronger grip at both shoulders (the measured cause of the falls), then with the ledges; next, carrying the box while walking (block 3).",
