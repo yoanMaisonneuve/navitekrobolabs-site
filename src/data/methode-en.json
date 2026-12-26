@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-26 03:57",
+ "calcule": "2026-12-26 04:19",
  "n_etudes": 125,
  "cases_possibles": 72,
  "compte": {
@@ -1416,9 +1416,9 @@
   "R-451": {
    "id": "R-451",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "The walk that stops on command, with a reward that finally pays for standing still (under way).",
-   "reponse": null
+   "etat": "score",
+   "resume": "When the reward pays for standing still, the walk that knows how to stop truly stops: 26 to 32 robots out of 32 at every moment of the step, over three seeds. N0.1’s stop solved without a sensor rule.",
+   "reponse": "oui"
   },
   "R-452": {
    "id": "R-452",
@@ -1626,16 +1626,16 @@
    "court": "Compose",
    "titre": "Composing and chaining",
    "question": "Does a movement made of known pieces cost less than one learned from scratch?",
-   "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, a rule a robot can apply is enough: handing over 0.16 s after the left foot lands stops it 28 to 32 times out of 32, for three policies, with nothing relearned.",
-   "brouillard": "With a command in the observation, no more falls at the switch, at any moment of the step (R-447); standing still remains to be paid for (R-451, in preparation). From 2.2 m/s, a one-step stop is almost out of H1’s reach (R-432). The walk with the human form does not start from the standing pose (R-424).",
+   "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
+   "brouillard": "From 2.2 m/s, a one-step stop is almost out of H1’s reach (R-432): the command, with standing still paid for, is in preparation there (R-454). The walk with the human form does not start from the standing pose (R-424).",
    "brut": false,
    "n": 19,
    "compte": {
     "acquis": 3,
-    "score": 7,
+    "score": 8,
     "mur": 6,
     "processeur-": 1,
-    "ouverte": 2
+    "ouverte": 1
    },
    "points": [
     {
@@ -1712,7 +1712,7 @@
     },
     {
      "id": "R-451",
-     "etat": "ouverte"
+     "etat": "score"
     }
    ]
   },
@@ -2046,11 +2046,11 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 03:51",
-  "apres": "R-450",
+  "date": "2026-12-26 04:19",
+  "apres": "R-451",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
-   "Two walls fell on 25 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos under its weight (R-438); its stop holds through a rule at the foot contact (28 to 32 out of 32).",
+   "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
    "Strength does not concentrate: the knee carries the most (30 % of the gain on its own), but no small set of servos keeps two thirds of the gain (R-444).",
    "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442). The thickest fog remains the real servo and walking up stairs."
   ],
@@ -2061,8 +2061,8 @@
     "depuis": []
    },
    {
-    "quoi": "Pay for standing still in the stop on command (R-451).",
-    "pourquoi": "The switch no longer makes it fall; it still has to truly stop.",
+    "quoi": "The command and standing still paid for, on H1 launched at 2.2 m/s (R-454).",
+    "pourquoi": "The last wall of stopping: the large fast body.",
     "depuis": []
    },
    {
@@ -2072,7 +2072,6 @@
    }
   ],
   "depuis": [
-   "R-451",
    "R-452",
    "R-453"
   ],

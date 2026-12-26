@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 03:51",
+  "mis_a_jour": "2026-12-26 04:19",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -85,10 +85,11 @@
         "L'instant du pas où la politique debout prend la main décide presque tout : à un dixième de seconde près, la même politique s'arrête 8 ou 31 fois sur 32. Bien placé, le changement suffit aux trois politiques de R-434, sans rien réapprendre (le premier essai des pistes).",
         "Une règle qu'un robot peut appliquer suffit : passer la main 0,16 s après la pose du pied gauche arrête N0.1 28 à 32 fois sur 32, pour trois politiques et deux jeux de départs, sans rien réapprendre (contre 20 en moyenne au moment fixe). La marge n'est que de 20 ms, et passée à la pose du pied gauche elle-même, la main fait tomber presque tous les robots.",
         "Le pas manquant ne s'apprend pas par des départs ciblés : après 40 M de pas dont la moitié des départs pris juste après la pose du pied gauche, la main passée à cet instant fait encore tomber presque tous les robots (5, 0 et 1 arrêtés sur 32). Le trou se rétrécit d'une ou deux décisions, sans plus (R-443). La règle du pied reste la solution.",
-        "Une seule politique qui voit une consigne « marche » ou « arrête-toi » ne tombe plus au changement, à aucun instant du pas : 31 à 32 robots sur 32 restent debout aux 19 délais après la pose du pied gauche, sur trois graines (R-447). Mais ils piétinent à 0,07-0,12 m/s au lieu de s'arrêter : la récompense ne payait presque pas l'immobilité."
+        "Une seule politique qui voit une consigne « marche » ou « arrête-toi » ne tombe plus au changement, à aucun instant du pas : 31 à 32 robots sur 32 restent debout aux 19 délais après la pose du pied gauche, sur trois graines (R-447). Mais ils piétinent à 0,07-0,12 m/s au lieu de s'arrêter : la récompense ne payait presque pas l'immobilité.",
+        "Quand la récompense paie l'immobilité, la même politique s'arrête vraiment : 26 à 32 robots sur 32 à tous les instants du pas, sur trois graines, la marche gardée (R-451). L'arrêt de N0.1 est résolu sans règle de capteur ; ce que la récompense ne payait pas ne s'apprenait pas."
       ],
-      "en_cours": "R-451 (en préparation) : la même marche, l'immobilité payée (la marge de vitesse de l'arrêt resserrée à 0,1 m/s).",
-      "prochaine_attaque": "Payer l'immobilité dans la récompense de l'arrêt (R-451), puis la même consigne sur H1 lancé à 2,2 m/s ; mesurer le délai d'un vrai capteur de contact de pied pour la règle du pied.",
+      "en_cours": "R-454 (en préparation) : la même chose sur H1 lancé à 2,2 m/s, le mur de R-432.",
+      "prochaine_attaque": "La même consigne, l'immobilité payée, sur H1 lancé à 2,2 m/s (R-454) ; puis passer d'un geste à un autre que l'arrêt.",
       "etudes": [
         "R-424",
         "R-425",
@@ -97,7 +98,8 @@
         "R-433",
         "R-434",
         "R-443",
-        "R-447"
+        "R-447",
+        "R-451"
       ],
       "pistes": [
         {
@@ -164,7 +166,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "Pour le robot imprimé, la règle du pied suffit déjà : mesurer d'abord le délai d'un capteur de contact de pied, puisque la marge n'est que de 20 ms. Pour H1 lancé à 2,2 m/s, le calcul du point de capture (1 minute) dit si l'échec de R-432 est structurel avant de payer une autre course."
+      "recommandation": "Pour le robot imprimé : une seule politique avec une consigne, et une récompense qui paie l'état visé ; aucun capteur de contact de pied n'est plus nécessaire pour s'arrêter. Pour H1 lancé à 2,2 m/s, le calcul du point de capture (85 % de sa plus longue foulée) dit qu'un arrêt en un pas est presque hors de portée : le juge devra permettre deux ou trois pas."
     },
     {
       "id": "P3",

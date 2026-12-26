@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 03:51",
+  "mis_a_jour": "2026-12-26 04:19",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -85,10 +85,11 @@
         "The moment in the step when the standing policy takes over decides almost everything: a tenth of a second apart, the same policy stops 8 or 31 times out of 32. Well placed, the switch is enough for all three policies of R-434, with nothing relearned (the first trial of the leads).",
         "A rule a robot can apply is enough: handing over 0.16 s after the left foot lands stops N0.1 28 to 32 times out of 32, for three policies and two sets of starts, with nothing relearned (against 20 on average at a fixed moment). The margin is only 20 ms, and handing over at the left foot strike itself makes almost every robot fall.",
         "The missing step is not learned from targeted starts: after 40 M steps with half the starts taken just after the left foot lands, handing over at that moment still makes almost every robot fall (5, 0 and 1 stopped out of 32). The hole shrinks by one or two decisions, no more (R-443). The foot rule remains the solution.",
-        "A single policy that sees a “walk” or “stop” command no longer falls at the switch, at any moment of the step: 31 to 32 robots out of 32 stay up at all 19 delays after the left foot lands, over three seeds (R-447). But they shuffle at 0.07-0.12 m/s instead of stopping: the reward hardly paid for standing still."
+        "A single policy that sees a “walk” or “stop” command no longer falls at the switch, at any moment of the step: 31 to 32 robots out of 32 stay up at all 19 delays after the left foot lands, over three seeds (R-447). But they shuffle at 0.07-0.12 m/s instead of stopping: the reward hardly paid for standing still.",
+        "When the reward pays for standing still, the same policy truly stops: 26 to 32 robots out of 32 at every moment of the step, over three seeds, with the walk kept (R-451). N0.1's stop is solved without a sensor rule; what the reward did not pay for was not learned."
       ],
-      "en_cours": "R-451 (in preparation): the same walk, with standing still paid for (the stop's speed margin tightened to 0.1 m/s).",
-      "prochaine_attaque": "Pay for standing still in the stop reward (R-451), then the same command on H1 launched at 2.2 m/s; measure the delay of a real foot-contact sensor for the foot rule.",
+      "en_cours": "R-454 (in preparation): the same on H1 launched at 2.2 m/s, the wall of R-432.",
+      "prochaine_attaque": "The same command, with standing still paid for, on H1 launched at 2.2 m/s (R-454); then switching between gestures other than stopping.",
       "etudes": [
         "R-424",
         "R-425",
@@ -97,7 +98,8 @@
         "R-433",
         "R-434",
         "R-443",
-        "R-447"
+        "R-447",
+        "R-451"
       ],
       "pistes": [
         {
@@ -161,7 +163,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "For the printed robot, the foot rule is already enough: first measure the delay of a foot-contact sensor, since the margin is only 20 ms. For H1 moving at 2.2 m/s, the capture-point calculation (1 minute) tells whether the failure of R-432 is structural before paying for another run."
+      "recommandation": "For the printed robot: a single policy with a command, and a reward that pays for the target state; no foot-contact sensor is needed any more to stop. For H1 at 2.2 m/s, the capture-point calculation (85 % of its longest stride) says a one-step stop is almost out of reach: the judge will have to allow two or three steps."
     },
     {
       "id": "P3",
