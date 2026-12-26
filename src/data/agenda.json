@@ -3457,15 +3457,15 @@
   {
    "date": "2026-12-25",
    "titre": "Notre petit robot s'arrête si on lui passe la main au bon instant, court plus vite avec des servos plus forts, et N0.8 tient une boîte entre ses deux bras",
-   "ecrit": "2026-12-25 23:12",
+   "ecrit": "2026-12-25 23:32",
    "chiffres": [
     {
-     "n": "61",
+     "n": "63",
      "quoi": "courses sur la carte graphique"
     },
     {
-     "n": "16,0 h",
-     "quoi": "de calcul sur 23,2 h"
+     "n": "16,4 h",
+     "quoi": "de calcul sur 23,5 h"
     },
     {
      "n": "1",
@@ -3477,7 +3477,7 @@
     }
    ],
    "frise": {
-    "fin": 1392,
+    "fin": 1412,
     "courses": [
      {
       "d": 0.0,
@@ -3901,9 +3901,23 @@
      },
      {
       "d": 1388.0,
-      "f": 1392.0,
+      "f": 1404.0,
       "e": "R-442",
       "nom": "HB-n08-boite_ramasser-CZ-442002",
+      "ok": true
+     },
+     {
+      "d": 1404.0,
+      "f": 1405.0,
+      "e": "R-445",
+      "nom": "HB-n08-boite_tenir_rebords-CZ-445000",
+      "ok": true
+     },
+     {
+      "d": 1405.0,
+      "f": 1412.0,
+      "e": "R-445",
+      "nom": "HB-n08-boite_tenir_rebords-CZ-445001",
       "ok": true
      }
     ],
@@ -4003,15 +4017,22 @@
       "id": "R-442",
       "nom": "N0.8 ramasse une boîte",
       "n": 3,
-      "heures": 0.3,
+      "heures": 0.5,
       "couleur": 14
+     },
+     {
+      "id": "R-445",
+      "nom": "N0.8 et les rebords",
+      "n": 2,
+      "heures": 0.1,
+      "couleur": 15
      },
      {
       "id": "autres",
       "nom": "Autres essais",
       "n": 2,
       "heures": 0.6,
-      "couleur": 15
+      "couleur": 16
      }
     ]
    },
@@ -4151,6 +4172,12 @@
      "affiche": "/agenda/2026-12-25/boite-n08-r440-affiche.jpg"
     },
     {
+     "titre": "N0.8 décolle une boîte de son support",
+     "legende": "Le bloc suivant : la boîte posée sur un support, il la serre et la décolle (à 3,6 s, un jour sous elle). Puis il la tient penchée, un coin près du bord du support : la tenue à plat n'est pas encore là, et il tombe une fois sur trois. Simulé.",
+     "src": "/agenda/2026-12-25/film-ramasser-n08-r442.mp4",
+     "affiche": "/agenda/2026-12-25/film-ramasser-n08-r442-affiche.jpg"
+    },
+    {
      "titre": "N2, avant et après la forme humaine",
      "legende": "À gauche, appris au seul score : il avance de biais, le tronc tourné de 30 à 40°. À droite, avec une marche humaine en entrée que l'apprentissage corrige : le cap droit, les jambes qui alternent, le genou qui plie, 0,79 m/s. Le troisième corps où la même recette marche. Simulé.",
      "src": "/agenda/2026-12-25/avant-apres-n2-r431-r435.mp4",
@@ -4163,7 +4190,7 @@
      "affiche": "/agenda/2026-12-25/course-n2-r436-affiche.jpg"
     }
    ],
-   "erreurs": "Nos fautes du jour : trop d'agents lancés en même temps ont épuisé notre limite de calcul, et la carte graphique est restée vide plus de trois heures ; le soir, encore trois heures vides, faute d'un réveil. Une garde vérifie maintenant la file toutes les 30 minutes. Un seuil fixé sans calculer le maximum atteignable demandait l'impossible. Un essai de servos ne changeait pas ce qu'il prétendait changer : remplacé avant la course. Une cause écrite comme sûre avant d'être mesurée : corrigée. La taille de N0.1 écrite 33 cm au lieu de 37,5 cm, ici même hier : corrigée.",
+   "erreurs": "Nos fautes du jour : trop d'agents lancés en même temps ont épuisé notre limite de calcul, et la carte graphique est restée vide plus de trois heures ; le soir, encore trois heures vides, faute d'un réveil. Une garde vérifie maintenant la file toutes les 30 minutes. Un seuil fixé sans calculer le maximum atteignable demandait l'impossible. Un essai de servos ne changeait pas ce qu'il prétendait changer : remplacé avant la course. Une cause écrite comme sûre avant d'être mesurée : corrigée. La taille de N0.1 écrite 33 cm au lieu de 37,5 cm, ici même hier : corrigée. Et ce soir, notre banc comptait une boîte penchée comme une boîte levée : le film l'a montré, la phrase publiée est corrigée.",
    "ensuite": "Cette nuit : N0.8 soulève-t-il une boîte posée sur un support ? Deux rebords de 2 mm l'empêchent-ils de pivoter ? Franchit-il sa première marche, 2 cm ? Et notre robot de 37,5 cm apprend-il à s'arrêter sur consigne, à tout instant du pas ?"
   }
  ]

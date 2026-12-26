@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-25 23:26",
+  "mis_a_jour": "2026-12-25 23:32",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -486,7 +486,7 @@
         "Sur un bras fixe, le lancer est appris, avec un geste fluide aux deux premiers niveaux de notre grille.",
         "Le parcours de N0.8 est écrit en sept blocs : tenir une boîte entre ses deux bras, la ramasser, la porter, la poser, une seule marche, l'escalier. Mesuré avant tout apprentissage : la boîte pivote entre les mains ; deux petits rebords de 2 mm sous la boîte arrêtent ce pivot (le bloc 1 en cours, R-440 ; le bloc 2 prêt).",
         "N0.8, sans mains, tient une boîte serrée entre ses deux bras, debout, 20 s : 999 pas sur 1 000 sans la perdre, à 1 ou 2 cm de sa place (R-440, le bloc 1 du parcours). Saisir n'est donc plus hors de portée d'un corps sans mains.",
-        "N0.8 soulève une boîte posée sur un support entre ses deux bras : 35 mm au plus haut, et quand il reste debout il la garde levée 20 s (16 départs sur 30 pour la meilleure graine). Ce qui manque, ce sont les chutes, un départ sur trois, et l'apprentissage plafonne (R-442)."
+        "N0.8 décolle une boîte de son support entre ses deux bras (un jour visible sous elle), mais il la tient ensuite penchée de 20 à 40°, souvent un coin contre le bord du support : la tenue à plat n'est pas acquise. Et il tombe un départ sur trois ; l'apprentissage plafonne (R-442)."
       ],
       "en_cours": "R-445 : deux rebords de 2 mm sous la boîte, contre son pivot entre les bras ; R-446 : N0.8 franchit une seule marche de 2 cm.",
       "prochaine_attaque": "Le diagnostic des chutes de N0.8 qui ramasse (à quel moment du geste, de quel côté), puis le bloc 2 refait avec la cause trouvée ; ensuite porter la boîte en marchant (le bloc 3).",
