@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-25 19:49",
+  "mis_a_jour": "2026-12-25 20:53",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -352,10 +352,12 @@
         "N0.1 tops out at 0.60 m/s, a quarter of the speed asked for, in two different pipelines (0.66 m/s in our simulator of the printed robot) (R-429).",
         "This ceiling is not explained. In the HumanoidBench pipeline, its servos are limited in torque, not in speed; at N0.1's record in our simulator, no leg joint goes above 349°/s out of the 506 allowed (R-265). Balance and propulsion have never been separated.",
         "N2 runs: its three seeds reach 700 and go 3.2 to 3.6 m/s, 85 to 95 % of its scaled speed (R-436).",
-        "The cause of N0.1's ceiling is the strength of its servos under the body's weight: servos 1.6 times stronger make it run 55 % faster at 40 M, already past its old ceiling; the same power without the strength changes nothing (R-438)."
+        "The cause of N0.1's ceiling is the strength of its servos under the body's weight: servos 1.6 times stronger make it run 55 % faster at 40 M, already past its old ceiling; the same power without the strength changes nothing (R-438).",
+        "The strength result redone on two new seeds: in 100 M, N0.1 with stronger servos runs at 0.78 and 0.79 m/s, 30 % above its old ceiling, but still far from the 2.2 m/s its scaled speed asks for (R-439).",
+        "The knee carries most of it: making the four roll servos stronger keeps only 6 % of the gain; the roll joints and the two knees, 46 % (R-441). The side-balance hypothesis is refuted."
       ],
-      "en_cours": "R-439: these stronger servos, redone on two new seeds up to 100 M.",
-      "prochaine_attaque": "The extra strength on the hip and ankle roll joints only (four servos out of seventeen), then measuring a real servo.",
+      "en_cours": "R-444 (in preparation): the extra strength at the knees only, then at the knees and hips.",
+      "prochaine_attaque": "Find the smallest set of servos to change on the printed robot (the knees first), then measure it on a real servo.",
       "etudes": [
         "R-265",
         "R-429",
@@ -464,9 +466,11 @@
       "statut": "ouvert",
       "ce_qu_on_sait": [
         "Four of the thirteen movements have never been tried: jumping, pushing, following a surface, catching in flight. Carrying has been tried only once, outside the general method: G80, our large 80 cm robot, picks up a cube, carries it 1.86 m and sets it down, 83 times out of 90 (R-316).",
-        "On a fixed arm, throwing is learned, with a fluid movement at the first two levels of our grid."
+        "On a fixed arm, throwing is learned, with a fluid movement at the first two levels of our grid.",
+        "N0.8's course is written in seven blocks: holding a box between its two arms, picking it up, carrying it, putting it down, a single step, the stairs. Measured before any learning: the box pivots between the hands; two small 2 mm ledges under the box stop that pivot (block 1 under way, R-440; block 2 ready).",
+        "N0.8, without hands, holds a box squeezed between its two arms, standing, for 20 s: 999 steps out of 1,000 without losing it, within 1 or 2 cm of its place (R-440, block 1 of the course). Grasping is no longer out of reach for a body without hands."
       ],
-      "en_cours": "N0.8's course: holding a box between its two arms, like a two-finger gripper, picking it up, carrying it, putting it down, then a single step, then the stairs, the difficulty raised block by block (in preparation).",
+      "en_cours": "R-442: block 2 of N0.8's course, picking the box up from a stand and lifting it.",
       "prochaine_attaque": "A first trial of each untried movement, on the processor first.",
       "etudes": [
         "R-316"

@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-25 19:49",
+  "mis_a_jour": "2026-12-25 20:53",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -361,16 +361,19 @@
         "N0.1 plafonne à 0,60 m/s, le quart de la vitesse demandée, dans deux chaînes différentes (0,66 m/s dans notre simulateur du robot imprimé) (R-429).",
         "Ce plafond n'est pas expliqué. Dans la chaîne de HumanoidBench, ses servos sont bornés en couple, pas en vitesse ; au record de N0.1 dans notre simulateur, aucune articulation de jambe ne dépasse 349 °/s pour 506 permis (R-265). L'équilibre et la propulsion n'ont jamais été séparés.",
         "N2 court : ses trois graines atteignent 700 et filent à 3,2 à 3,6 m/s, 85 à 95 % de sa vitesse d'échelle (R-436).",
-        "La cause du plafond de N0.1 est la force de ses servos sous le poids : des servos 1,6 fois plus forts le font courir 55 % plus vite à 40 M, déjà au-delà de son ancien plafond ; la même puissance sans la force n'y change rien (R-438)."
+        "La cause du plafond de N0.1 est la force de ses servos sous le poids : des servos 1,6 fois plus forts le font courir 55 % plus vite à 40 M, déjà au-delà de son ancien plafond ; la même puissance sans la force n'y change rien (R-438).",
+        "La force refaite sur deux graines neuves : en 100 M, N0.1 aux servos plus forts court à 0,78 et 0,79 m/s, 30 % au-dessus de son ancien plafond, mais toujours loin des 2,2 m/s que demande sa vitesse d'échelle (R-439).",
+        "Le genou porte l'essentiel : rendre plus forts les quatre servos de roulis ne garde que 6 % du gain ; les roulis et les deux genoux, 46 % (R-441). L'hypothèse de l'équilibre de côté est réfutée."
       ],
-      "en_cours": "R-439 : ces servos plus forts, refaits sur deux graines neuves jusqu'à 100 M.",
-      "prochaine_attaque": "La force aux seuls roulis de hanche et de cheville (quatre servos sur dix-sept), puis la mesure d'un vrai servo.",
+      "en_cours": "R-444 (en préparation) : la force aux seuls genoux, puis aux genoux et aux hanches.",
+      "prochaine_attaque": "Trouver le plus petit ensemble de servos à changer sur le robot imprimé (les genoux d'abord), puis le mesurer sur un vrai servo.",
       "etudes": [
         "R-265",
         "R-429",
         "R-436",
         "R-438",
-        "R-439"
+        "R-439",
+        "R-441"
       ],
       "pistes": [
         {
@@ -476,12 +479,16 @@
       "statut": "ouvert",
       "ce_qu_on_sait": [
         "Quatre gestes sur treize n'ont jamais été essayés : sauter, pousser, suivre une surface, attraper en vol. Transporter ne l'a été qu'une fois, hors de la méthode générale : G80, notre grand robot de 80 cm, ramasse un cube, le porte sur 1,86 m et le pose, 83 fois sur 90 (R-316).",
-        "Sur un bras fixe, le lancer est appris, avec un geste fluide aux deux premiers niveaux de notre grille."
+        "Sur un bras fixe, le lancer est appris, avec un geste fluide aux deux premiers niveaux de notre grille.",
+        "Le parcours de N0.8 est écrit en sept blocs : tenir une boîte entre ses deux bras, la ramasser, la porter, la poser, une seule marche, l'escalier. Mesuré avant tout apprentissage : la boîte pivote entre les mains ; deux petits rebords de 2 mm sous la boîte arrêtent ce pivot (le bloc 1 en cours, R-440 ; le bloc 2 prêt).",
+        "N0.8, sans mains, tient une boîte serrée entre ses deux bras, debout, 20 s : 999 pas sur 1 000 sans la perdre, à 1 ou 2 cm de sa place (R-440, le bloc 1 du parcours). Saisir n'est donc plus hors de portée d'un corps sans mains."
       ],
-      "en_cours": "Le parcours de N0.8 : tenir une boîte entre ses deux bras, comme une pince à deux doigts, la ramasser, la porter, la poser, puis une seule marche, puis l'escalier, la difficulté montée par blocs (en préparation).",
+      "en_cours": "R-442 : le bloc 2 du parcours de N0.8, ramasser la boîte sur un support et la soulever.",
       "prochaine_attaque": "Un premier essai de chaque geste vide, au processeur d'abord.",
       "etudes": [
-        "R-316"
+        "R-316",
+        "R-440",
+        "R-442"
       ],
       "pistes": [
         {
