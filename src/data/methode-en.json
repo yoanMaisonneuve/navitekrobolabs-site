@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-26 12:58",
+ "calcule": "2026-12-26 13:26",
  "n_etudes": 139,
  "cases_possibles": 81,
  "compte": {
@@ -1522,10 +1522,9 @@
   "R-463": {
    "id": "R-463",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "la marge du suivi resserrée aux grandes vitesses, H1 court-il à 1,98 m/s sous la consigne sans perdre son arrêt",
-   "reponse": null,
-   "brut": true
+   "etat": "mur",
+   "resume": "Tightening the tracking margin brings H1’s run back under the command (2.10 m/s) and keeps “stopping” on one seed out of two; the threshold is met, but the robots still run in place instead of standing still.",
+   "reponse": "oui"
   },
   "R-465": {
    "id": "R-465",
@@ -1792,13 +1791,13 @@
    "titre": "Composing and chaining",
    "question": "Does a movement made of known pieces cost less than one learned from scratch?",
    "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-   "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); the run under the command stays 3 % too slow: in preparation, a tightened margin (R-463). The walk with the human form does not start from the standing pose (R-424).",
+   "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; queued: paid stillness (R-464). The walk with the human form does not start from the standing pose (R-424).",
    "brut": false,
-   "n": 21,
+   "n": 22,
    "compte": {
     "acquis": 3,
     "score": 8,
-    "mur": 8,
+    "mur": 9,
     "processeur-": 1,
     "ouverte": 1
    },
@@ -1885,6 +1884,10 @@
     },
     {
      "id": "R-458",
+     "etat": "mur"
+    },
+    {
+     "id": "R-463",
      "etat": "mur"
     }
    ]
@@ -2219,8 +2222,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 12:58",
-  "apres": "R-461",
+  "date": "2026-12-26 13:26",
+  "apres": "R-463",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
@@ -2235,8 +2238,8 @@
     "depuis": []
    },
    {
-    "quoi": "The run that holds under the command (R-463); then paying for stillness when stopped; then the same command on N0.1 and N0.8.",
-    "pourquoi": "H1 stops advancing but runs in place; the run is 3 % short.",
+    "quoi": "Paying for stillness when stopped (R-464, queued); the run already holds (R-463); then the same command on N0.1 and N0.8.",
+    "pourquoi": "H1 stops advancing but runs in place.",
     "depuis": []
    },
    {
@@ -2251,7 +2254,6 @@
    }
   ],
   "depuis": [
-   "R-463",
    "R-465",
    "R-464",
    "R-466",

@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 12:58",
+ "calcule": "2026-12-26 13:26",
  "n_etudes": 139,
  "cases_possibles": 81,
  "compte": {
@@ -1522,10 +1522,9 @@
   "R-463": {
    "id": "R-463",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "la marge du suivi resserrée aux grandes vitesses, H1 court-il à 1,98 m/s sous la consigne sans perdre son arrêt",
-   "reponse": null,
-   "brut": true
+   "etat": "mur",
+   "resume": "Resserrer la marge du suivi rend la course de H1 sous la consigne (2,10 m/s) et garde « l’arrêt » sur une graine sur deux ; le seuil est passé, mais les robots courent toujours sur place au lieu de se tenir immobiles.",
+   "reponse": "oui"
   },
   "R-465": {
    "id": "R-465",
@@ -1792,13 +1791,13 @@
    "titre": "Composer et enchaîner",
    "question": "Un geste fait de pièces connues coûte-t-il moins qu’un geste appris de zéro ?",
    "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; la course sous la consigne reste 3 % trop lente : en préparation, une marge resserrée (R-463). La marche avec la forme ne démarre pas de la pose debout (R-424).",
+   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; en file : l’immobilité payée (R-464). La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
-   "n": 21,
+   "n": 22,
    "compte": {
     "acquis": 3,
     "score": 8,
-    "mur": 8,
+    "mur": 9,
     "processeur-": 1,
     "ouverte": 1
    },
@@ -1885,6 +1884,10 @@
     },
     {
      "id": "R-458",
+     "etat": "mur"
+    },
+    {
+     "id": "R-463",
      "etat": "mur"
     }
    ]
@@ -2219,8 +2222,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 12:58",
-  "apres": "R-461",
+  "date": "2026-12-26 13:26",
+  "apres": "R-463",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2235,8 +2238,8 @@
     "depuis": []
    },
    {
-    "quoi": "La course qui tient sous la consigne (R-463) ; puis payer l’immobilité à l’arrêt ; puis la même consigne sur N0.1 et N0.8.",
-    "pourquoi": "H1 cesse d’avancer mais court sur place ; la course manque de 3 %.",
+    "quoi": "Payer l’immobilité à l’arrêt (R-464, en file) ; la course tient déjà (R-463) ; puis la même consigne sur N0.1 et N0.8.",
+    "pourquoi": "H1 cesse d’avancer mais court sur place.",
     "depuis": []
    },
    {
@@ -2251,7 +2254,6 @@
    }
   ],
   "depuis": [
-   "R-463",
    "R-465",
    "R-464",
    "R-466",

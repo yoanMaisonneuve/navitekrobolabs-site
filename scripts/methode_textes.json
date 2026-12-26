@@ -374,16 +374,16 @@
         "titre": "Composer et enchaîner",
         "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
         "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l'immobilité, s'arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d'avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; la course sous la consigne reste 3 % trop lente : en préparation, une marge resserrée (R-463). La marche avec la forme ne démarre pas de la pose debout (R-424)."
+        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d'avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; en file : l'immobilité payée (R-464). La marche avec la forme ne démarre pas de la pose debout (R-424)."
       },
       "en": {
         "court": "Compose",
         "titre": "Composing and chaining",
         "question": "Does a movement made of known pieces cost less than one learned from scratch?",
         "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); the run under the command stays 3 % too slow: in preparation, a tightened margin (R-463). The walk with the human form does not start from the standing pose (R-424)."
+        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; queued: paid stillness (R-464). The walk with the human form does not start from the standing pose (R-424)."
       },
-      "src": "28d3d248dc"
+      "src": "5fd5e62be9"
     },
     "transfert": {
       "fr": {
@@ -469,8 +469,8 @@
           "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner."
         },
         {
-          "quoi": "La course qui tient sous la consigne (R-463) ; puis payer l'immobilité à l'arrêt ; puis la même consigne sur N0.1 et N0.8.",
-          "pourquoi": "H1 cesse d'avancer mais court sur place ; la course manque de 3 %."
+          "quoi": "Payer l'immobilité à l'arrêt (R-464, en file) ; la course tient déjà (R-463) ; puis la même consigne sur N0.1 et N0.8.",
+          "pourquoi": "H1 cesse d'avancer mais court sur place."
         },
         {
           "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter).",
@@ -496,8 +496,8 @@
           "pourquoi": "N0.8's course: its movements are there one by one, they need chaining."
         },
         {
-          "quoi": "The run that holds under the command (R-463); then paying for stillness when stopped; then the same command on N0.1 and N0.8.",
-          "pourquoi": "H1 stops advancing but runs in place; the run is 3 % short."
+          "quoi": "Paying for stillness when stopped (R-464, queued); the run already holds (R-463); then the same command on N0.1 and N0.8.",
+          "pourquoi": "H1 stops advancing but runs in place."
         },
         {
           "quoi": "The box movements on H1 and N0.1 (hold, carry).",
@@ -509,7 +509,7 @@
         }
       ]
     },
-    "src": "e6289f66cb"
+    "src": "9f0069a7b3"
   },
   "films": {
     "R-435": {
@@ -1305,6 +1305,11 @@
       "fr": "N0.1, le robot à imprimer, apprend à porter une boîte entre ses deux bras en marchant : 8 départs sur 8 sur les deux graines. Une vraie marche, mais des servos à leur couple maximal presque tout le temps : à vérifier sur un vrai SG90.",
       "en": "N0.1, the robot to be printed, learns to carry a box between its two arms while walking: 8 starts out of 8 on both seeds. A real walk, but servos at their maximum torque almost all the time: to be checked on a real SG90.",
       "src": "0d3bac47b9"
+    },
+    "R-463": {
+      "fr": "Resserrer la marge du suivi rend la course de H1 sous la consigne (2,10 m/s) et garde « l'arrêt » sur une graine sur deux ; le seuil est passé, mais les robots courent toujours sur place au lieu de se tenir immobiles.",
+      "en": "Tightening the tracking margin brings H1's run back under the command (2.10 m/s) and keeps “stopping” on one seed out of two; the threshold is met, but the robots still run in place instead of standing still.",
+      "src": "18ca608ec5"
     }
   }
 }
