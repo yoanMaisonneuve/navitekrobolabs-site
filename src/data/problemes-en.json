@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 11:47",
+  "mis_a_jour": "2026-12-26 12:40",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -497,9 +497,10 @@
         "N0.8 learns to push a box resting on the floor while walking: 8 starts out of 8 for the best seed, the box moved 0.5 to 0.9 m, with no fall and no box tipped over (R-457). It pushes it with its foot, never with its arms, then walks past it.",
         "N0.8's body as simulated cannot be printed: its shoulder raised by 2 cm makes its own parts pass through each other by 1 to 2 mm, and its hips and ankles too (E238, checked on the CAD meshes). Its results remain simulation results. Against the torso, its grip is feasible, and so is N0.1's: the first real contact comes at −4.6° of roll, while the hands touch the box around −1°.",
         "H1 learns to carry a box between its two forearms while walking, like N0.8: 8 starts out of 8 on both seeds, nearly 10 m in 10 s, with no fall and no loss (R-459). Carrying holds on two bodies by the same method, by the score; not the form: its upper body twisted 55° on the pelvis, it moves forward in small shuffling steps, one foot sinking 2 to 4 cm into the simulation's floor.",
-        "A rule that opens N0.8's arms in one second makes it let go of the set-down box: 29 and 30 successes out of 30, the box resting and still, the robot upright (R-460). Holding the legs' posture is enough (29 and 30 out of 30 too, still); the learned policy adds a 25 Hz trembling of the legs."
+        "A rule that opens N0.8's arms in one second makes it let go of the set-down box: 29 and 30 successes out of 30, the box resting and still, the robot upright (R-460). Holding the legs' posture is enough (29 and 30 out of 30 too, still); the learned policy adds a 25 Hz trembling of the legs.",
+        "With 40 M more, N0.8 keeps the box on the landing after the climb: 7 starts out of 8 for the best seed, all 16 robots pass the third step (R-462). It holds the box pinched between its two hands, tilted about 15°, torso leaning back, and drifts to the right (1 m over 5 m)."
       ],
-      "en_cours": "Queued: N0.1, the robot to be printed, carries the box (R-461); H1 pushes the box (R-465).",
+      "en_cours": "Queued: N0.8 carries the box up 3.4 cm steps (R-466); H1 pushes the box (R-465); N0.1 pushes the box (R-467).",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461).",
       "etudes": [
         "R-316",
@@ -516,7 +517,8 @@
         "R-456",
         "R-457",
         "R-459",
-        "R-460"
+        "R-460",
+        "R-462"
       ],
       "pistes": [
         {

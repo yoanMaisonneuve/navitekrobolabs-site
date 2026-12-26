@@ -1,13 +1,13 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 11:47",
- "n_etudes": 137,
+ "calcule": "2026-12-26 12:40",
+ "n_etudes": 139,
  "cases_possibles": 81,
  "compte": {
-  "score": 13,
+  "score": 14,
   "acquis": 6,
-  "brouillard": 50,
+  "brouillard": 49,
   "ouverte": 4,
   "mur": 3,
   "retiree": 1,
@@ -28,7 +28,7 @@
    "mot": "Score seul",
    "def": "Le but est atteint (le score), mais le geste n’a pas la forme d’un humain, ou sa forme n’a pas été jugée.",
    "grille": true,
-   "n": 13
+   "n": 14
   },
   {
    "id": "processeur+",
@@ -77,7 +77,7 @@
    "mot": "Jamais essayé",
    "def": "Aucune étude n’y a encore touché : c’est le brouillard.",
    "grille": true,
-   "n": 50
+   "n": 49
   },
   {
    "id": "sans_objet",
@@ -274,14 +274,16 @@
    "etudes": []
   },
   "N0.1|G09": {
-   "etat": "ouverte",
+   "etat": "score",
    "etudes": [
     "R-461"
    ]
   },
   "N0.1|G10": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "ouverte",
+   "etudes": [
+    "R-467"
+   ]
   },
   "N0.1|G11": {
    "etat": "brouillard",
@@ -309,6 +311,7 @@
   "N0.8|G03": {
    "etat": "score",
    "etudes": [
+    "R-466",
     "R-462",
     "R-456",
     "R-453",
@@ -348,6 +351,7 @@
   "N0.8|G09": {
    "etat": "score",
    "etudes": [
+    "R-466",
     "R-462",
     "R-456",
     "R-450"
@@ -1504,17 +1508,16 @@
   "R-462": {
    "id": "R-462",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "40 M de plus apprennent-ils à N0.8 à garder la boîte sur le palier après la montée",
-   "reponse": null,
-   "brut": true
+   "etat": "score",
+   "resume": "Avec 40 M de plus, N0.8 garde la boîte sur le palier après avoir monté trois marches avec elle : 7 départs sur 8 sur la meilleure graine. La boîte pincée entre les mains et inclinée, le robot dérive vers la droite.",
+   "reponse": "oui"
   },
   "R-461": {
    "id": "R-461",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "en reprise de la marche de N0.1, N0.1 porte-t-il une boîte entre ses deux bras en marchant, comme N0.8",
-   "reponse": null,
+   "etat": "score",
+   "resume": "oui : N0.1, le robot à imprimer, porte une boîte entre ses deux bras en marchant, 8 sur 8 sur les deux graines, la boîte à sa place",
+   "reponse": "oui",
    "brut": true
   },
   "R-463": {
@@ -1540,6 +1543,22 @@
    "resume": "la récompense payant l’immobilité des pieds à l’arrêt, H1 lancé se tient-il immobile sur consigne au lieu de courir sur place",
    "reponse": null,
    "brut": true
+  },
+  "R-466": {
+   "id": "R-466",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "en reprise de celui qui porte en montant 2 cm, N0.8 porte-t-il la boîte en montant trois marches de 3,4 cm",
+   "reponse": null,
+   "brut": true
+  },
+  "R-467": {
+   "id": "R-467",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "en reprise de la marche de N0.1, N0.1 pousse-t-il une boîte posée au sol sur 48,2 cm sans la renverser ni tomber",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -1549,12 +1568,12 @@
    "titre": "La bibliothèque de gestes",
    "question": "Chaque geste s’apprend-il, avec la forme d’un humain, sur chaque corps ?",
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
-   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient à moitié : N0.8 monte l’escalier la boîte en main, puis la perd sur le palier (R-456). Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; en file : N0.1 porte la boîte (R-461), H1 la pousse (R-465).",
+   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient : N0.8 monte l’escalier la boîte en main et la garde sur le palier, 7 sur 8, après 40 M de plus (R-456, R-462), la boîte pincée entre ses mains et inclinée. Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; en file : N0.1 porte la boîte (R-461), H1 la pousse (R-465).",
    "brut": false,
-   "n": 49,
+   "n": 51,
    "compte": {
     "acquis": 3,
-    "score": 15,
+    "score": 17,
     "processeur+": 1,
     "mur": 22,
     "processeur-": 2,
@@ -1748,14 +1767,22 @@
     },
     {
      "id": "R-462",
-     "etat": "ouverte"
+     "etat": "score"
     },
     {
      "id": "R-461",
-     "etat": "ouverte"
+     "etat": "score"
     },
     {
      "id": "R-465",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-466",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-467",
      "etat": "ouverte"
     }
    ]
@@ -2193,8 +2220,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 11:47",
-  "apres": "R-460",
+  "date": "2026-12-26 12:40",
+  "apres": "R-462",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2204,7 +2231,7 @@
   ],
   "cap": [
    {
-    "quoi": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras.",
+    "quoi": "En file : porter la boîte en montant 3,4 cm (R-466) ; puis la chaîne entière (ramasser, porter, monter, poser, lâcher).",
     "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner.",
     "depuis": []
    },
@@ -2225,15 +2252,25 @@
    }
   ],
   "depuis": [
-   "R-462",
    "R-461",
    "R-463",
    "R-465",
-   "R-464"
+   "R-464",
+   "R-466",
+   "R-467"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-462",
+   "src": "/methode/films/porter-escalier-n08-r462.mp4",
+   "affiche": "/methode/films/porter-escalier-n08-r462-affiche.jpg",
+   "titre": "N0.8 monte trois marches en portant une boîte, et la garde",
+   "legende": "N0.8 (38 cm) monte trois marches de 2 cm en portant une boîte de 50 g, puis la garde sur le palier : 7 départs rejoués sur 8 réussissent (R-462), celui-ci est le médian. Il la tient pincée entre ses deux mains, inclinée d’une quinzaine de degrés, le torse penché en arrière, et dérive vers la droite (1 m en 5 m). Rejoué sur processeur, 10 s. Simulé.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-460",
    "src": "/methode/films/lacher-n08-r460.mp4",
