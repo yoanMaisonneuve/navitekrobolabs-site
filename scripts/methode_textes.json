@@ -374,16 +374,16 @@
         "titre": "Composer et enchaîner",
         "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
         "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, une règle qu'un robot peut appliquer suffit : passer la main 0,16 s après la pose du pied gauche l'arrête 28 à 32 fois sur 32, pour trois politiques, sans rien réapprendre.",
-        "brouillard": "La marge de la règle n'est que de 20 ms, et le pas qui manque à la pose du pied gauche ne s'apprend pas par des départs ciblés (R-443) : une marche qui s'arrête d'elle-même sur consigne est en cours (R-447). Depuis 2,2 m/s, un arrêt en un pas est presque hors de portée de H1 (R-432). La marche avec la forme ne démarre pas de la pose debout (R-424)."
+        "brouillard": "Avec une consigne dans la mesure, plus aucune chute au changement, à aucun instant du pas (R-447) ; reste à payer l'immobilité (R-451, en préparation). Depuis 2,2 m/s, un arrêt en un pas est presque hors de portée de H1 (R-432). La marche avec la forme ne démarre pas de la pose debout (R-424)."
       },
       "en": {
         "court": "Compose",
         "titre": "Composing and chaining",
         "question": "Does a movement made of known pieces cost less than one learned from scratch?",
         "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, a rule a robot can apply is enough: handing over 0.16 s after the left foot lands stops it 28 to 32 times out of 32, for three policies, with nothing relearned.",
-        "brouillard": "The rule's margin is only 20 ms, and the step missing at the left foot strike is not learned from targeted starts (R-443): a walk that stops by itself on command is under way (R-447). From 2.2 m/s, a one-step stop is almost out of H1's reach (R-432). The walk with the human form does not start from the standing pose (R-424)."
+        "brouillard": "With a command in the observation, no more falls at the switch, at any moment of the step (R-447); standing still remains to be paid for (R-451, in preparation). From 2.2 m/s, a one-step stop is almost out of H1's reach (R-432). The walk with the human form does not start from the standing pose (R-424)."
       },
-      "src": "2a1c549499"
+      "src": "d00d5618b3"
     },
     "transfert": {
       "fr": {
@@ -468,8 +468,8 @@
           "pourquoi": "Le parcours de N0.8 : saisir pour de vrai, puis monter."
         },
         {
-          "quoi": "Lire R-447 : une marche qui s'arrête d'elle-même sur consigne, à tous les instants du pas.",
-          "pourquoi": "Si elle tient, le passage de main disparaît, et la règle du capteur avec lui."
+          "quoi": "Payer l'immobilité dans l'arrêt sur consigne (R-451).",
+          "pourquoi": "Le changement ne fait plus tomber ; il reste à s'arrêter vraiment."
         },
         {
           "quoi": "Mesurer un vrai servo, sous charge, sur un banc.",
@@ -490,8 +490,8 @@
           "pourquoi": "N0.8's course: grasping for real, then climbing."
         },
         {
-          "quoi": "Read R-447: a walk that stops by itself on command, at every moment of the step.",
-          "pourquoi": "If it holds, the handover disappears, and the sensor rule with it."
+          "quoi": "Pay for standing still in the stop on command (R-451).",
+          "pourquoi": "The switch no longer makes it fall; it still has to truly stop."
         },
         {
           "quoi": "Measure a real servo, under load, on a bench.",
@@ -499,7 +499,7 @@
         }
       ]
     },
-    "src": "32d6ff8268"
+    "src": "806c3fec3e"
   },
   "films": {
     "R-435": {
@@ -1096,14 +1096,24 @@
       "src": "36d8a87915"
     },
     "R-447": {
-      "fr": "Une seule politique qui marche et s'arrête sur consigne, à tous les instants du pas : le passage de main disparaîtrait (en cours).",
-      "en": "A single policy that walks and stops on command, at every moment of the step: the handover would disappear (under way).",
-      "src": "4b82ce89cc"
+      "fr": "Une seule politique, avec une consigne « marche » ou « arrête-toi » : plus aucune chute au changement, à aucun instant du pas (31 à 32 sur 32). Mais les robots piétinent au lieu de s'arrêter : la récompense ne payait presque pas l'immobilité.",
+      "en": "A single policy with a “walk” or “stop” command: no more falls at the switch, at any moment of the step (31 to 32 out of 32). But the robots shuffle instead of stopping: the reward hardly paid for standing still.",
+      "src": "57a093b2a2"
     },
     "R-448": {
       "fr": "Le ramassage refait avec une pince deux fois plus forte aux épaules, la cause mesurée des chutes (en cours).",
       "en": "Picking up redone with a grip twice as strong at the shoulders, the measured cause of the falls (under way).",
       "src": "a717763e0d"
+    },
+    "R-449": {
+      "fr": "Le bloc 6 du parcours : N0.8 monte un escalier de trois marches de 2 cm, tout le corps contre les marches (en cours).",
+      "en": "Block 6 of the course: N0.8 climbs a staircase of three 2 cm steps, the whole body touching the steps (under way).",
+      "src": "00047192e0"
+    },
+    "R-450": {
+      "fr": "Le bloc 3 du parcours : N0.8 porte la boîte entre ses deux bras en marchant (en cours).",
+      "en": "Block 3 of the course: N0.8 carries the box between its two arms while walking (under way).",
+      "src": "3339497c54"
     }
   }
 }

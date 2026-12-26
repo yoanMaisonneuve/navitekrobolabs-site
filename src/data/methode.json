@@ -1,17 +1,17 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 00:45",
- "n_etudes": 120,
+ "calcule": "2026-12-26 02:11",
+ "n_etudes": 122,
  "cases_possibles": 72,
  "compte": {
   "score": 9,
   "acquis": 6,
-  "brouillard": 47,
+  "brouillard": 46,
   "sans_objet": 19,
+  "ouverte": 3,
   "mur": 3,
   "retiree": 1,
-  "ouverte": 2,
   "processeur+": 1,
   "scripte": 3
  },
@@ -63,7 +63,7 @@
    "mot": "Sans verdict",
    "def": "Une étude est écrite ou en cours ; pas encore de réponse.",
    "grille": true,
-   "n": 2
+   "n": 3
   },
   {
    "id": "retiree",
@@ -77,7 +77,7 @@
    "mot": "Jamais essayé",
    "def": "Aucune étude n’y a encore touché : c’est le brouillard.",
    "grille": true,
-   "n": 47
+   "n": 46
   },
   {
    "id": "sans_objet",
@@ -184,7 +184,7 @@
    "id": "G09",
    "nom": "Transporter",
    "dit": "Déplacer un objet tenu, en marchant ou non.",
-   "vide": true
+   "vide": false
   },
   {
    "id": "G10",
@@ -306,6 +306,7 @@
   "N0.8|G03": {
    "etat": "score",
    "etudes": [
+    "R-449",
     "R-446"
    ]
   },
@@ -335,8 +336,10 @@
    "etudes": []
   },
   "N0.8|G09": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "ouverte",
+   "etudes": [
+    "R-450"
+   ]
   },
   "N0.8|G10": {
    "etat": "brouillard",
@@ -1380,16 +1383,30 @@
   },
   "R-447": {
    "id": "R-447",
-   "date": "2026-12-25",
-   "etat": "ouverte",
-   "resume": "Une seule politique qui marche et s’arrête sur consigne, à tous les instants du pas : le passage de main disparaîtrait (en cours).",
-   "reponse": null
+   "date": "2026-12-26",
+   "etat": "score",
+   "resume": "Une seule politique, avec une consigne « marche » ou « arrête-toi » : plus aucune chute au changement, à aucun instant du pas (31 à 32 sur 32). Mais les robots piétinent au lieu de s’arrêter : la récompense ne payait presque pas l’immobilité.",
+   "reponse": "non"
   },
   "R-448": {
    "id": "R-448",
    "date": "2026-12-26",
    "etat": "ouverte",
    "resume": "Le ramassage refait avec une pince deux fois plus forte aux épaules, la cause mesurée des chutes (en cours).",
+   "reponse": null
+  },
+  "R-449": {
+   "id": "R-449",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "Le bloc 6 du parcours : N0.8 monte un escalier de trois marches de 2 cm, tout le corps contre les marches (en cours).",
+   "reponse": null
+  },
+  "R-450": {
+   "id": "R-450",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "Le bloc 3 du parcours : N0.8 porte la boîte entre ses deux bras en marchant (en cours).",
    "reponse": null
   }
  },
@@ -1402,14 +1419,14 @@
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche et franchit une marche de 2 cm (R-446).",
    "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 franchit sa première marche, 2 cm (R-446), l’escalier de trois marches est en préparation (R-449). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; il la décolle de son support (R-442), et une pince plus forte est en cours (R-448). Quatre gestes sur treize n’ont jamais été essayés.",
    "brut": false,
-   "n": 37,
+   "n": 39,
    "compte": {
     "acquis": 3,
     "score": 7,
     "processeur+": 1,
     "mur": 20,
     "processeur-": 2,
-    "ouverte": 2,
+    "ouverte": 4,
     "retiree": 2
    },
    "points": [
@@ -1560,6 +1577,14 @@
     {
      "id": "R-448",
      "etat": "ouverte"
+    },
+    {
+     "id": "R-449",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-450",
+     "etat": "ouverte"
     }
    ]
   },
@@ -1569,12 +1594,12 @@
    "titre": "Composer et enchaîner",
    "question": "Un geste fait de pièces connues coûte-t-il moins qu’un geste appris de zéro ?",
    "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, une règle qu’un robot peut appliquer suffit : passer la main 0,16 s après la pose du pied gauche l’arrête 28 à 32 fois sur 32, pour trois politiques, sans rien réapprendre.",
-   "brouillard": "La marge de la règle n’est que de 20 ms, et le pas qui manque à la pose du pied gauche ne s’apprend pas par des départs ciblés (R-443) : une marche qui s’arrête d’elle-même sur consigne est en cours (R-447). Depuis 2,2 m/s, un arrêt en un pas est presque hors de portée de H1 (R-432). La marche avec la forme ne démarre pas de la pose debout (R-424).",
+   "brouillard": "Avec une consigne dans la mesure, plus aucune chute au changement, à aucun instant du pas (R-447) ; reste à payer l’immobilité (R-451, en préparation). Depuis 2,2 m/s, un arrêt en un pas est presque hors de portée de H1 (R-432). La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
-   "n": 17,
+   "n": 18,
    "compte": {
     "acquis": 3,
-    "score": 6,
+    "score": 7,
     "mur": 6,
     "processeur-": 1,
     "ouverte": 1
@@ -1647,6 +1672,10 @@
     {
      "id": "R-443",
      "etat": "mur"
+    },
+    {
+     "id": "R-447",
+     "etat": "score"
     }
    ]
   },
@@ -1980,8 +2009,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 00:35",
-  "apres": "R-446",
+  "date": "2026-12-26 02:11",
+  "apres": "R-447",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Deux murs sont tombés le 25 décembre par un diagnostic, pas par plus de calcul : la course de N0.1 bute sur la force de ses servos sous son poids (R-438) ; son arrêt tient par une règle au contact du pied (28 à 32 sur 32).",
@@ -1995,8 +2024,8 @@
     "depuis": []
    },
    {
-    "quoi": "Lire R-447 : une marche qui s’arrête d’elle-même sur consigne, à tous les instants du pas.",
-    "pourquoi": "Si elle tient, le passage de main disparaît, et la règle du capteur avec lui.",
+    "quoi": "Payer l’immobilité dans l’arrêt sur consigne (R-451).",
+    "pourquoi": "Le changement ne fait plus tomber ; il reste à s’arrêter vraiment.",
     "depuis": []
    },
    {
@@ -2006,8 +2035,9 @@
    }
   ],
   "depuis": [
-   "R-447",
-   "R-448"
+   "R-448",
+   "R-449",
+   "R-450"
   ],
   "brut": false
  },
