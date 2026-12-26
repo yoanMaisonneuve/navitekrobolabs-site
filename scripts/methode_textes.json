@@ -357,33 +357,33 @@
         "titre": "La bibliothèque de gestes",
         "question": "Chaque geste s'apprend-il, avec la forme d'un humain, sur chaque corps ?",
         "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
-        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu'au contact, sans s'ouvrir (R-455). En file : la porter en montant (R-456), la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n'ont jamais été essayés ; aucun geste de la boîte n'a encore été essayé sur H1 ni sur N0.1."
+        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu'au contact, sans s'ouvrir (R-455). Porter en montant vient à moitié : N0.8 monte l'escalier la boîte en main, puis la perd sur le palier (R-456). En file : la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n'ont jamais été essayés ; aucun geste de la boîte n'a encore été essayé sur H1 ni sur N0.1."
       },
       "en": {
         "court": "Movements",
         "titre": "The library of movements",
         "question": "Can each movement be learned, with a human form, on each body?",
         "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
-        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Letting go does not come by resuming: the hands loosen up to contact without opening (R-455). Queued: carrying it up the stairs (R-456), pushing it along the floor (R-457, the first try at pushing). Four movements out of thirteen have never been tried; no box movement has yet been tried on H1 or N0.1."
+        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Letting go does not come by resuming: the hands loosen up to contact without opening (R-455). Carrying while climbing comes halfway: N0.8 climbs the stairs with the box in its arms, then loses it on the landing (R-456). Queued: pushing it along the floor (R-457, the first try at pushing). Four movements out of thirteen have never been tried; no box movement has yet been tried on H1 or N0.1."
       },
-      "src": "098bf89fe1"
+      "src": "4329ca7b25"
     },
     "composition": {
       "fr": {
         "court": "Composer",
         "titre": "Composer et enchaîner",
         "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
-        "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428), compté par la hauteur du bassin seule : à re-mesurer avec la tête. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l'immobilité, s'arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
+        "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l'immobilité, s'arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
         "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). En file : une vitesse visée qui descend en rampe (R-458). La marche avec la forme ne démarre pas de la pose debout (R-424)."
       },
       "en": {
         "court": "Compose",
         "titre": "Composing and chaining",
         "question": "Does a movement made of known pieces cost less than one learned from scratch?",
-        "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), counted by pelvis height alone: to be re-measured by the head. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
+        "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
         "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). Queued: a target speed that ramps down (R-458). The walk with the human form does not start from the standing pose (R-424)."
       },
-      "src": "72d1be41f9"
+      "src": "06b4c87bb8"
     },
     "transfert": {
       "fr": {
@@ -465,7 +465,7 @@
       ],
       "cap": [
         {
-          "quoi": "En file : porter la boîte en montant (R-456), la pousser au sol (R-457) ; le lâcher par l'ouverture apprise seule, les jambes tenues.",
+          "quoi": "En file : pousser la boîte au sol (R-457) ; le lâcher par une règle d'ouverture (en préparation) ; garder la boîte sur le palier après la montée (R-456).",
           "pourquoi": "Le parcours de N0.8 : finir les gestes, les composer, en essayer un neuf."
         },
         {
@@ -492,7 +492,7 @@
       ],
       "cap": [
         {
-          "quoi": "Queued: carrying the box up the stairs (R-456), pushing it along the floor (R-457); letting go through opening learned on its own, the legs held.",
+          "quoi": "Queued: pushing the box along the floor (R-457); letting go through an opening rule (in preparation); keeping the box on the landing after the climb (R-456).",
           "pourquoi": "N0.8's course: finishing the movements, composing them, trying a new one."
         },
         {
@@ -509,7 +509,7 @@
         }
       ]
     },
-    "src": "46153ddbad"
+    "src": "437c08d13e"
   },
   "films": {
     "R-435": {
@@ -1075,8 +1075,8 @@
       "src": "55b4671757"
     },
     "R-432": {
-      "fr": "Avec des départs uniquement rapides, H1 apprend-il à s'arrêter depuis 2,2 m/s ? Non (6, 8 et 2 sur 32). La suite : ralentir d'abord.",
-      "en": "With only fast starts, does H1 learn to stop from 2.2 m/s? No (6, 8 and 2 out of 32). Next: slow down first.",
+      "fr": "Avec des départs uniquement rapides, H1 apprend-il à s'arrêter depuis 2,2 m/s ? Non : 6, 8 et 2 « arrêtés » sur 32, tous couchés à la re-mesure par la tête ; 0 debout. La suite : ralentir d'abord.",
+      "en": "With only fast starts, does H1 learn to stop from 2.2 m/s? No: 6, 8 and 2 “stopped” out of 32, all lying down when re-measured by the head; 0 standing. Next: slow down first.",
       "src": "cafb90c0c7"
     },
     "R-433": {
@@ -1195,9 +1195,9 @@
       "src": "aadc2a7562"
     },
     "R-456": {
-      "fr": "N0.8 porte-t-il la boîte entre ses bras en montant trois marches de 2 cm, deux gestes acquis composés (en cours).",
-      "en": "Does N0.8 carry the box between its arms while climbing three 2 cm steps, two acquired movements combined (under way).",
-      "src": "7db678031d"
+      "fr": "N0.8 monte trois marches de 2 cm la boîte entre ses bras (6 robots sur 8 passent la dernière), mais la perd ensuite sur le palier : 1 réussi sur 8 au mieux, sous le seuil de 7.",
+      "en": "N0.8 climbs three 2 cm steps with the box between its arms (6 robots out of 8 pass the last one), but then loses it on the landing: 1 success out of 8 at best, under the threshold of 7.",
+      "src": "455acfc1e6"
     },
     "R-457": {
       "fr": "N0.8 pousse-t-il une boîte posée au sol sur 50 cm en marchant, sans la renverser ni tomber : le premier essai de pousser (en cours).",

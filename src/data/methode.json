@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 08:13",
+ "calcule": "2026-12-26 08:42",
  "n_etudes": 131,
  "cases_possibles": 81,
  "compte": {
@@ -1293,7 +1293,7 @@
    "id": "R-432",
    "date": "2026-12-25",
    "etat": "mur",
-   "resume": "Avec des départs uniquement rapides, H1 apprend-il à s’arrêter depuis 2,2 m/s ? Non (6, 8 et 2 sur 32). La suite : ralentir d’abord.",
+   "resume": "Avec des départs uniquement rapides, H1 apprend-il à s’arrêter depuis 2,2 m/s ? Non : 6, 8 et 2 « arrêtés » sur 32, tous couchés à la re-mesure par la tête ; 0 debout. La suite : ralentir d’abord.",
    "reponse": "non"
   },
   "R-433": {
@@ -1460,9 +1460,9 @@
   "R-456": {
    "id": "R-456",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "N0.8 porte-t-il la boîte entre ses bras en montant trois marches de 2 cm, deux gestes acquis composés (en cours).",
-   "reponse": null
+   "etat": "score",
+   "resume": "N0.8 monte trois marches de 2 cm la boîte entre ses bras (6 robots sur 8 passent la dernière), mais la perd ensuite sur le palier : 1 réussi sur 8 au mieux, sous le seuil de 7.",
+   "reponse": "non"
   },
   "R-457": {
    "id": "R-457",
@@ -1494,16 +1494,16 @@
    "titre": "La bibliothèque de gestes",
    "question": "Chaque geste s’apprend-il, avec la forme d’un humain, sur chaque corps ?",
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
-   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455). En file : la porter en montant (R-456), la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n’ont jamais été essayés ; aucun geste de la boîte n’a encore été essayé sur H1 ni sur N0.1.",
+   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455). Porter en montant vient à moitié : N0.8 monte l’escalier la boîte en main, puis la perd sur le palier (R-456). En file : la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n’ont jamais été essayés ; aucun geste de la boîte n’a encore été essayé sur H1 ni sur N0.1.",
    "brut": false,
    "n": 45,
    "compte": {
     "acquis": 3,
-    "score": 11,
+    "score": 12,
     "processeur+": 1,
     "mur": 22,
     "processeur-": 2,
-    "ouverte": 4,
+    "ouverte": 3,
     "retiree": 2
    },
    "points": [
@@ -1677,7 +1677,7 @@
     },
     {
      "id": "R-456",
-     "etat": "ouverte"
+     "etat": "score"
     },
     {
      "id": "R-457",
@@ -1694,7 +1694,7 @@
    "court": "Composer",
    "titre": "Composer et enchaîner",
    "question": "Un geste fait de pièces connues coûte-t-il moins qu’un geste appris de zéro ?",
-   "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428), compté par la hauteur du bassin seule : à re-mesurer avec la tête. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
+   "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
    "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). En file : une vitesse visée qui descend en rampe (R-458). La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
    "n": 20,
@@ -2118,8 +2118,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 08:13",
-  "apres": "R-455",
+  "date": "2026-12-26 08:42",
+  "apres": "R-456",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2129,7 +2129,7 @@
   ],
   "cap": [
    {
-    "quoi": "En file : porter la boîte en montant (R-456), la pousser au sol (R-457) ; le lâcher par l’ouverture apprise seule, les jambes tenues.",
+    "quoi": "En file : pousser la boîte au sol (R-457) ; le lâcher par une règle d’ouverture (en préparation) ; garder la boîte sur le palier après la montée (R-456).",
     "pourquoi": "Le parcours de N0.8 : finir les gestes, les composer, en essayer un neuf.",
     "depuis": []
    },
@@ -2150,7 +2150,6 @@
    }
   ],
   "depuis": [
-   "R-456",
    "R-457",
    "R-458",
    "R-459"

@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 08:13",
+  "mis_a_jour": "2026-12-26 08:42",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -79,8 +79,8 @@
       "statut": "attaque",
       "ce_qu_on_sait": [
         "Starting to walk from standing costs nothing on H1 (R-424).",
-        "H1 learns to stop from 1 m/s: 32, 31 and 32 robots out of 32, on three new seeds (R-425, R-428); counted by pelvis height alone, to be re-measured by the head (E235).",
-        "From 2.2 m/s it does not learn it, even with starts drawn only from fast walks: 6, 8 and 2 out of 32 (R-432), counted the same way: to be re-measured by the head.",
+        "H1 learns to stop from 1 m/s: 32, 31 and 32 robots out of 32, on three new seeds (R-425, R-428); re-measured by the head on 26 December: standing, the head at 1.6 m or more (E235).",
+        "From 2.2 m/s it does not learn it, even with starts drawn only from fast walks: 6, 8 and 2 out of 32 (R-432) counted by the pelvis alone; by the head, 0 standing: those “stopped” robots were lying down (E235).",
         "N0.1, our 37.5 cm robot, learns it slowly: 1 to 11 out of 32 in 60 M steps (R-433); about 20 out of 32 at 150 M, on three seeds (R-434). Those that fail fall at the moment the standing policy takes over.",
         "The moment in the step when the standing policy takes over decides almost everything: a tenth of a second apart, the same policy stops 8 or 31 times out of 32. Well placed, the switch is enough for all three policies of R-434, with nothing relearned (the first trial of the leads).",
         "A rule a robot can apply is enough: handing over 0.16 s after the left foot lands stops N0.1 28 to 32 times out of 32, for three policies and two sets of starts, with nothing relearned (against 20 on average at a fixed moment). The margin is only 20 ms, and handing over at the left foot strike itself makes almost every robot fall.",
@@ -90,7 +90,7 @@
         "On H1 launched at 2.2 m/s, the command is not enough: 0 robots stopped at each of the 33 moments of the stride, over six seeds, in two stages (R-454). The stopping reward still paid half its maximum to a robot that keeps running, with no slope at the start. And handing over at the right moment stops no H1 standing up: the “stopped” robots we counted had their heads on the ground (E235)."
       ],
       "en_cours": "R-458 (queued): H1 follows a target speed that ramps down to zero, a reward with no flat zone.",
-      "prochaine_attaque": "The ramped target speed on H1 (R-458); re-measure by the head H1's stops from 1 m/s (R-425, R-428); then switching between gestures other than stopping.",
+      "prochaine_attaque": "The ramped target speed on H1 (R-458); then switching between gestures other than stopping.",
       "etudes": [
         "R-424",
         "R-425",
@@ -490,9 +490,10 @@
         "N0.8 carries a box between its two arms while walking: 8 robots out of 8, on two seeds, walk almost 5 m in 10 s without falling or losing the box (R-450). A hold and a walk learned separately compose in 20 to 32 M.",
         "N0.8 learns to set the box down on a stand (30 out of 30), but not to let go of it (0 out of 30): training stops at “set down, hands squeezed”, a plateau that exploration does not get past (R-452).",
         "N0.8 climbs three 3.4 cm steps, the height of a human step at its scale: 8 robots out of 8 for the best seed (R-453).",
-        "Paying for loosening step by step is not enough: N0.8's hands loosen up to contact but never open, 0 boxes let go out of 60 starts (R-455). Opening only pays once the hand is off the box, and exploration does not make that jump."
+        "Paying for loosening step by step is not enough: N0.8's hands loosen up to contact but never open, 0 boxes let go out of 60 starts (R-455). Opening only pays once the hand is off the box, and exploration does not make that jump.",
+        "Carrying and climbing combine for the climb: resuming from the climber, N0.8 climbs the three steps with the box in its arms (6 robots out of 8 on each seed), but then loses it walking on the landing; 1 success out of 8 at best (R-456)."
       ],
-      "en_cours": "Queued: carrying the box up the stairs (R-456); pushing a box resting on the floor (R-457); H1 carries the box (R-459).",
+      "en_cours": "Queued: pushing a box resting on the floor (R-457); H1 carries the box (R-459). In preparation: letting go through an opening rule (R-460).",
       "prochaine_attaque": "Letting go through opening learned on its own, the legs held, then composed; the whole chain (pick up, carry, set down, let go); the same blocks on H1 (R-459) and N0.1.",
       "etudes": [
         "R-316",
@@ -505,7 +506,8 @@
         "R-450",
         "R-452",
         "R-453",
-        "R-455"
+        "R-455",
+        "R-456"
       ],
       "pistes": [
         {
