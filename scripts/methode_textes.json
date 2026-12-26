@@ -357,16 +357,16 @@
         "titre": "La bibliothèque de gestes",
         "question": "Chaque geste s'apprend-il, avec la forme d'un humain, sur chaque corps ?",
         "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité.",
-        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 essaie sa première marche, 2 cm (R-446, en cours). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440) ; la ramasser (R-442) et deux rebords contre son pivot (R-445) sont en cours. Quatre gestes sur treize n'ont jamais été essayés."
+        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 essaie sa première marche, 2 cm (R-446, en cours). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; il la décolle de son support (R-442), mais sa pince est trop faible pour la tenir : une pince plus forte est en préparation (R-448). Quatre gestes sur treize n'ont jamais été essayés."
       },
       "en": {
         "court": "Movements",
         "titre": "The library of movements",
         "question": "Can each movement be learned, with a human form, on each body?",
         "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness.",
-        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 tries its first step, 2 cm (R-446, under way). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440); picking it up (R-442) and two ledges against its pivoting (R-445) are under way. Four movements out of thirteen have never been tried."
+        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 tries its first step, 2 cm (R-446, under way). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); it lifts it off its stand (R-442), but its grip is too weak to hold it: a stronger grip is in preparation (R-448). Four movements out of thirteen have never been tried."
       },
-      "src": "5f2f467333"
+      "src": "14bcc42173"
     },
     "composition": {
       "fr": {
@@ -460,12 +460,12 @@
         "La méthode tient sur quatre corps pour la marche, avec la forme d'un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
         "Deux murs sont tombés le 25 décembre par un diagnostic, pas par plus de calcul : la course de N0.1 bute sur la force de ses servos sous son poids (R-438) ; son arrêt tient par une règle au contact du pied (28 à 32 sur 32).",
         "La force ne se concentre pas : le genou en porte le plus (30 % du gain à lui seul), mais aucun petit ensemble de servos ne garde les deux tiers du gain (R-444).",
-        "Le brouillard le plus épais : le passage à un vrai servo, l'escalier en marchant (N0.8 essaie sa première marche), et les gestes d'un corps sans mains."
+        "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442). Le brouillard le plus épais reste le vrai servo et l'escalier en marchant."
       ],
       "cap": [
         {
-          "quoi": "Lire R-442, R-445 et R-446 : N0.8 ramasse-t-il la boîte, deux rebords arrêtent-ils son pivot, franchit-il une marche de 2 cm ?",
-          "pourquoi": "Le parcours de N0.8, bloc par bloc : saisir, puis franchir, pour un corps sans mains."
+          "quoi": "Lire R-446 (une marche de 2 cm) et préparer R-448 (le ramassage avec une pince qui tient la charge).",
+          "pourquoi": "Le parcours de N0.8 : franchir, puis saisir pour de vrai."
         },
         {
           "quoi": "Lire R-447 : une marche qui s'arrête d'elle-même sur consigne, à tous les instants du pas.",
@@ -482,12 +482,12 @@
         "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
         "Two walls fell on 25 December through a diagnosis, not through more computing: N0.1's run is held back by the strength of its servos under its weight (R-438); its stop holds through a rule at the foot contact (28 to 32 out of 32).",
         "Strength does not concentrate: the knee carries the most (30 % of the gain on its own), but no small set of servos keeps two thirds of the gain (R-444).",
-        "The thickest fog: moving to a real servo, walking up stairs (N0.8 tries its first step), and the movements of a body without hands."
+        "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442). The thickest fog remains the real servo and walking up stairs."
       ],
       "cap": [
         {
-          "quoi": "Read R-442, R-445 and R-446: does N0.8 pick up the box, do two ledges stop its pivoting, does it step up a 2 cm step?",
-          "pourquoi": "N0.8's course, block by block: grasping, then stepping, for a body without hands."
+          "quoi": "Read R-446 (a 2 cm step) and prepare R-448 (picking up with a grip that holds the load).",
+          "pourquoi": "N0.8's course: stepping up, then grasping for real."
         },
         {
           "quoi": "Read R-447: a walk that stops by itself on command, at every moment of the step.",
@@ -499,7 +499,7 @@
         }
       ]
     },
-    "src": "74f5b3be8a"
+    "src": "bc33c68a50"
   },
   "films": {
     "R-435": {
@@ -589,6 +589,28 @@
         "legende": "N2 (0.94 m, 12 kg) trained to run from scratch with the large humanoid's recipe: replayed for 10 s, 8 robots out of 8 stay up, at 3.4 m/s, the trunk straight within 10°; the film shows 6 s, from the side. The price: 70 million steps, 2.7 times the large humanoid's (R-436). The form of the run has not been judged yet. The grey frame is drawn over the motors. Simulated, replayed on a processor."
       },
       "src": "ec537aa0ae"
+    },
+    "R-442": {
+      "fr": {
+        "titre": "N0.8 décolle une boîte de son support",
+        "legende": "Le bloc 2 du parcours : la boîte de 50 g posée sur un support, N0.8 la serre entre ses deux bras et la décolle (à 3,6 s, un jour sous elle). Puis elle pend penchée de 20 à 40°, un coin près du bord du support, et un départ sur trois la perd. La cause, mesurée après : les deux servos qui serrent sont à leur couple maximal presque tout le temps. Rejoué sur processeur, 20 s. Simulé."
+      },
+      "en": {
+        "titre": "N0.8 lifts a box off its stand",
+        "legende": "Block 2 of the course: the 50 g box resting on a stand, N0.8 squeezes it between its two arms and lifts it off (at 3.6 s, a gap under it). Then it hangs tilted by 20 to 40°, a corner near the edge of the stand, and one start in three loses it. The cause, measured afterwards: the two servos that squeeze are at their maximum torque almost all the time. Replayed on a processor, 20 s. Simulated."
+      },
+      "src": "bccc712aa2"
+    },
+    "R-445": {
+      "fr": {
+        "titre": "N0.8 et sa boîte, avant et après deux rebords",
+        "legende": "La même caméra, les mêmes départs. À gauche, sans rebords (R-440) : la boîte tourne entre les bras, 70° en 10 s. À droite, deux rebords de 2 mm sous la boîte (R-445, appris de zéro sur ce corps) : elle tourne de 12°, et ne bouge presque plus. La tenue s'apprend dix fois plus vite. Rejoué sur processeur. Simulé."
+      },
+      "en": {
+        "titre": "N0.8 and its box, before and after two ledges",
+        "legende": "The same camera, the same starts. Left, without ledges (R-440): the box turns between the arms, 70° in 10 s. Right, two 2 mm ledges under the box (R-445, trained from scratch on this body): it turns by 12°, and hardly moves. The hold is learned ten times faster. Replayed on a processor. Simulated."
+      },
+      "src": "7146225fa2"
     }
   },
   "etudes": {
@@ -1038,9 +1060,9 @@
       "src": "3db2e83d89"
     },
     "R-442": {
-      "fr": "Le bloc 2 du parcours de N0.8 : ramasser la boîte posée sur un support, et la soulever (en cours).",
-      "en": "Block 2 of N0.8's course: picking up the box from a stand and lifting it (under way).",
-      "src": "4ecddd0ce4"
+      "fr": "N0.8 décolle la boîte de son support entre ses deux bras, puis la tient penchée et la perd un départ sur trois. La cause, mesurée : les deux servos qui serrent sont à leur couple maximal presque tout le temps, et la prise glisse.",
+      "en": "N0.8 lifts the box off its stand between its two arms, then holds it tilted and loses it one start in three. The cause, measured: the two servos that squeeze are at their maximum torque almost all the time, and the grip slides.",
+      "src": "d86273d745"
     },
     "R-443": {
       "fr": "Des départs pris juste après la pose du pied gauche n'apprennent pas à N0.1 le pas qui lui manque : passée à cet instant, la main le fait encore tomber (5, 0 et 1 arrêtés sur 32). La règle du pied reste la solution.",
@@ -1053,9 +1075,9 @@
       "src": "ceaf586008"
     },
     "R-445": {
-      "fr": "Deux rebords de 2 mm sous la boîte, contre son pivot entre les bras de N0.8 (en cours).",
-      "en": "Two 2 mm ledges under the box, against its pivoting between N0.8's arms (under way).",
-      "src": "841be26400"
+      "fr": "Deux rebords de 2 mm sous la boîte : la tenue s'apprend dix fois plus vite et le pivot tombe de 70° à 12-21°. Non par la règle : la boîte reste tenue immobile à 8 mm de sa place.",
+      "en": "Two 2 mm ledges under the box: the hold is learned ten times faster and the pivoting drops from 70° to 12-21°. No by the rule: the box stays held still 8 mm from its position.",
+      "src": "a54e8d176d"
     },
     "R-446": {
       "fr": "Le bloc 5 du parcours : N0.8 apprend à franchir une seule marche de 2 cm (en cours).",

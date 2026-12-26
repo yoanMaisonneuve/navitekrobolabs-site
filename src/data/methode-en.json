@@ -1,14 +1,14 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-25 23:14",
+ "calcule": "2026-12-26 00:06",
  "n_etudes": 119,
- "cases_possibles": 69,
+ "cases_possibles": 72,
  "compte": {
-  "score": 7,
+  "score": 8,
   "acquis": 6,
-  "brouillard": 45,
-  "sans_objet": 22,
+  "brouillard": 47,
+  "sans_objet": 19,
   "ouverte": 3,
   "mur": 3,
   "retiree": 1,
@@ -28,7 +28,7 @@
    "mot": "Score only",
    "def": "The goal is reached (the score), but the movement does not have a human form, or its form was not judged.",
    "grille": true,
-   "n": 7
+   "n": 8
   },
   {
    "id": "processeur+",
@@ -77,14 +77,14 @@
    "mot": "Never tried",
    "def": "No study has touched it yet: this is the fog.",
    "grille": true,
-   "n": 45
+   "n": 47
   },
   {
    "id": "sans_objet",
    "mot": "Not applicable",
    "def": "This body has nothing to do it with: a fixed arm does not walk, a body without hands does not grasp.",
    "grille": true,
-   "n": 22
+   "n": 19
   }
  ],
  "corps": [
@@ -321,15 +321,19 @@
    "etudes": []
   },
   "N0.8|G07": {
-   "etat": "sans_objet",
-   "etudes": []
+   "etat": "score",
+   "etudes": [
+    "R-445",
+    "R-442",
+    "R-440"
+   ]
   },
   "N0.8|G08": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "N0.8|G09": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "N0.8|G10": {
@@ -1330,6 +1334,13 @@
    "resume": "Four stronger servos at the hip and ankle roll joints keep only 6 % of the gain; with the knees, 46 %: the knee carries most of it.",
    "reponse": "non"
   },
+  "R-440": {
+   "id": "R-440",
+   "date": "2026-12-25",
+   "etat": "score",
+   "resume": "N0.8, without hands, holds a box squeezed between its two arms, standing, for 20 s, within a centimetre or two of its place: block 1 of the course.",
+   "reponse": "non"
+  },
   "R-443": {
    "id": "R-443",
    "date": "2026-12-25",
@@ -1347,16 +1358,16 @@
   "R-442": {
    "id": "R-442",
    "date": "2026-12-25",
-   "etat": "ouverte",
-   "resume": "Block 2 of N0.8’s course: picking up the box from a stand and lifting it (under way).",
-   "reponse": null
+   "etat": "score",
+   "resume": "N0.8 lifts the box off its stand between its two arms, then holds it tilted and loses it one start in three. The cause, measured: the two servos that squeeze are at their maximum torque almost all the time, and the grip slides.",
+   "reponse": "non"
   },
   "R-445": {
    "id": "R-445",
-   "date": "2026-12-25",
-   "etat": "ouverte",
-   "resume": "Two 2 mm ledges under the box, against its pivoting between N0.8’s arms (under way).",
-   "reponse": null
+   "date": "2026-12-26",
+   "etat": "score",
+   "resume": "Two 2 mm ledges under the box: the hold is learned ten times faster and the pivoting drops from 70° to 12-21°. No by the rule: the box stays held still 8 mm from its position.",
+   "reponse": "non"
   },
   "R-446": {
    "id": "R-446",
@@ -1380,12 +1391,12 @@
    "titre": "The library of movements",
    "question": "Can each movement be learned, with a human form, on each body?",
    "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness.",
-   "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 tries its first step, 2 cm (R-446, under way). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440); picking it up (R-442) and two ledges against its pivoting (R-445) are under way. Four movements out of thirteen have never been tried.",
+   "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 tries its first step, 2 cm (R-446, under way). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); it lifts it off its stand (R-442), but its grip is too weak to hold it: a stronger grip is in preparation (R-448). Four movements out of thirteen have never been tried.",
    "brut": false,
-   "n": 32,
+   "n": 35,
    "compte": {
     "acquis": 3,
-    "score": 3,
+    "score": 6,
     "processeur+": 1,
     "mur": 20,
     "processeur-": 2,
@@ -1520,6 +1531,18 @@
     {
      "id": "R-412",
      "etat": "processeur+"
+    },
+    {
+     "id": "R-440",
+     "etat": "score"
+    },
+    {
+     "id": "R-442",
+     "etat": "score"
+    },
+    {
+     "id": "R-445",
+     "etat": "score"
     }
    ]
   },
@@ -1940,18 +1963,18 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-25 23:03",
-  "apres": "R-444",
+  "date": "2026-12-26 00:04",
+  "apres": "R-445",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Two walls fell on 25 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos under its weight (R-438); its stop holds through a rule at the foot contact (28 to 32 out of 32).",
    "Strength does not concentrate: the knee carries the most (30 % of the gain on its own), but no small set of servos keeps two thirds of the gain (R-444).",
-   "The thickest fog: moving to a real servo, walking up stairs (N0.8 tries its first step), and the movements of a body without hands."
+   "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442). The thickest fog remains the real servo and walking up stairs."
   ],
   "cap": [
    {
-    "quoi": "Read R-442, R-445 and R-446: does N0.8 pick up the box, do two ledges stop its pivoting, does it step up a 2 cm step?",
-    "pourquoi": "N0.8’s course, block by block: grasping, then stepping, for a body without hands.",
+    "quoi": "Read R-446 (a 2 cm step) and prepare R-448 (picking up with a grip that holds the load).",
+    "pourquoi": "N0.8’s course: stepping up, then grasping for real.",
     "depuis": []
    },
    {
@@ -1966,8 +1989,6 @@
    }
   ],
   "depuis": [
-   "R-442",
-   "R-445",
    "R-446",
    "R-447"
   ],
@@ -1975,11 +1996,29 @@
  },
  "films": [
   {
+   "etude": "R-445",
+   "src": "/methode/films/avant-apres-rebords-r440-r445.mp4",
+   "affiche": "/methode/films/avant-apres-rebords-r440-r445-affiche.jpg",
+   "titre": "N0.8 and its box, before and after two ledges",
+   "legende": "The same camera, the same starts. Left, without ledges (R-440): the box turns between the arms, 70° in 10 s. Right, two 2 mm ledges under the box (R-445, trained from scratch on this body): it turns by 12°, and hardly moves. The hold is learned ten times faster. Replayed on a processor. Simulated.",
+   "largeur": 1920,
+   "hauteur": 540
+  },
+  {
    "etude": "R-436",
    "src": "/methode/films/course-n2-r436.mp4",
    "affiche": "/methode/films/course-n2-r436-affiche.jpg",
    "titre": "N2 runs",
    "legende": "N2 (0.94 m, 12 kg) trained to run from scratch with the large humanoid’s recipe: replayed for 10 s, 8 robots out of 8 stay up, at 3.4 m/s, the trunk straight within 10°; the film shows 6 s, from the side. The price: 70 million steps, 2.7 times the large humanoid’s (R-436). The form of the run has not been judged yet. The grey frame is drawn over the motors. Simulated, replayed on a processor.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
+  {
+   "etude": "R-442",
+   "src": "/methode/films/ramasser-n08-r442.mp4",
+   "affiche": "/methode/films/ramasser-n08-r442-affiche.jpg",
+   "titre": "N0.8 lifts a box off its stand",
+   "legende": "Block 2 of the course: the 50 g box resting on a stand, N0.8 squeezes it between its two arms and lifts it off (at 3.6 s, a gap under it). Then it hangs tilted by 20 to 40°, a corner near the edge of the stand, and one start in three loses it. The cause, measured afterwards: the two servos that squeeze are at their maximum torque almost all the time. Replayed on a processor, 20 s. Simulated.",
    "largeur": 1280,
    "hauteur": 720
   },
