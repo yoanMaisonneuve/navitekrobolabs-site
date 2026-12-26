@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 12:40",
+ "calcule": "2026-12-26 12:58",
  "n_etudes": 139,
  "cases_possibles": 81,
  "compte": {
@@ -1516,9 +1516,8 @@
    "id": "R-461",
    "date": "2026-12-26",
    "etat": "score",
-   "resume": "oui : N0.1, le robot à imprimer, porte une boîte entre ses deux bras en marchant, 8 sur 8 sur les deux graines, la boîte à sa place",
-   "reponse": "oui",
-   "brut": true
+   "resume": "N0.1, le robot à imprimer, apprend à porter une boîte entre ses deux bras en marchant : 8 départs sur 8 sur les deux graines. Une vraie marche, mais des servos à leur couple maximal presque tout le temps : à vérifier sur un vrai SG90.",
+   "reponse": "oui"
   },
   "R-463": {
    "id": "R-463",
@@ -1568,7 +1567,7 @@
    "titre": "La bibliothèque de gestes",
    "question": "Chaque geste s’apprend-il, avec la forme d’un humain, sur chaque corps ?",
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
-   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient : N0.8 monte l’escalier la boîte en main et la garde sur le palier, 7 sur 8, après 40 M de plus (R-456, R-462), la boîte pincée entre ses mains et inclinée. Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; en file : N0.1 porte la boîte (R-461), H1 la pousse (R-465).",
+   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient : N0.8 monte l’escalier la boîte en main et la garde sur le palier, 7 sur 8, après 40 M de plus (R-456, R-462), la boîte pincée entre ses mains et inclinée. Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; N0.1, le robot à imprimer, porte la boîte aussi, 8 sur 8, ses servos saturés (R-461) ; en file : H1 la pousse (R-465), N0.1 la pousse (R-467).",
    "brut": false,
    "n": 51,
    "compte": {
@@ -2220,14 +2219,14 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 12:40",
-  "apres": "R-462",
+  "date": "2026-12-26 12:58",
+  "apres": "R-461",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
    "L’arrêt de H1 lancé à 2,2 m/s avance par un diagnostic : l’ordre binaire payait la moitié de l’arrêt à un robot qui court (R-454) ; une vitesse visée en rampe le fait cesser d’avancer à tous les instants de la foulée (R-458), mais il court sur place : il reste à payer l’immobilité.",
    "La force ne se concentre pas : le genou en porte le plus (30 % du gain à lui seul), mais aucun petit ensemble de servos ne garde les deux tiers du gain (R-444).",
-   "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442, R-448). N0.8 porte la boîte (R-450), la pousse au sol du pied (R-457) et monte trois marches à la hauteur humaine de son échelle (R-453) ; H1 porte la boîte aussi, au score (R-459). Le brouillard le plus épais reste le vrai servo."
+   "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442, R-448). N0.8 porte la boîte (R-450), la pousse au sol du pied (R-457) et monte trois marches à la hauteur humaine de son échelle (R-453) ; H1 et N0.1 portent la boîte aussi, au score (R-459, R-461). Le brouillard le plus épais reste le vrai servo."
   ],
   "cap": [
    {
@@ -2252,7 +2251,6 @@
    }
   ],
   "depuis": [
-   "R-461",
    "R-463",
    "R-465",
    "R-464",
@@ -2262,6 +2260,15 @@
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-461",
+   "src": "/methode/films/porter-n01-r461.mp4",
+   "affiche": "/methode/films/porter-n01-r461-affiche.jpg",
+   "titre": "N0.1, le robot à imprimer, porte une boîte entre ses bras",
+   "legende": "Simulé. N0.1, notre robot à imprimer (37,5 cm, 17 servos SG90), marche environ 5 m en 10 s en serrant une boîte de 49 g entre ses deux mains, sans la lâcher ni tomber (R-461, 8 départs sur 8). Il la porte un peu de travers, le torse penché en arrière et la tête tournée vers sa droite, ses servos à leur couple maximal presque tout le temps. Le départ médian, rejoué sur processeur, 10 s.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-462",
    "src": "/methode/films/porter-escalier-n08-r462.mp4",
