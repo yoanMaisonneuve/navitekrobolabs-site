@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 13:26",
+  "mis_a_jour": "2026-12-26 14:22",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -511,10 +511,11 @@
         "H1 apprend à porter une boîte entre ses deux avant-bras en marchant, comme N0.8 : 8 départs sur 8 sur les deux graines, près de 10 m en 10 s, sans chute ni perte (R-459). Transporter tient sur deux corps par la même méthode, au score ; la forme non : le haut du corps tourné de 55° sur le bassin, il avance en petits pas chassés, un pied qui s'enfonce de 2 à 4 cm dans le sol de la simulation.",
         "Une règle qui ouvre les bras de N0.8 en une seconde lui fait lâcher la boîte posée : 29 et 30 réussis sur 30, la boîte posée et immobile, le robot debout (R-460). Tenir la posture des jambes suffit (29 et 30 sur 30 aussi, immobile) ; la politique apprise y ajoute une trépidation des jambes à 25 Hz.",
         "Avec 40 M de plus, N0.8 garde la boîte sur le palier après la montée : 7 départs sur 8 sur la meilleure graine, les 16 robots passent la troisième marche (R-462). Il la tient pincée entre ses deux mains, inclinée d'une quinzaine de degrés, le torse penché en arrière, et dérive vers la droite (1 m en 5 m).",
-        "N0.1, le robot qu'on imprimera, apprend à porter une boîte entre ses deux bras en marchant : 8 départs sur 8 sur les deux graines, environ 5 m en 10 s, la boîte à 5 mm de sa place (R-461). Une vraie marche, mais la boîte tenue de travers, la tête tournée à droite jusqu'à sa butée, et des servos à leur couple maximal presque tout le temps : à mesurer sur un vrai SG90."
+        "N0.1, le robot qu'on imprimera, apprend à porter une boîte entre ses deux bras en marchant : 8 départs sur 8 sur les deux graines, environ 5 m en 10 s, la boîte à 5 mm de sa place (R-461). Une vraie marche, mais la boîte tenue de travers, la tête tournée à droite jusqu'à sa butée, et des servos à leur couple maximal presque tout le temps : à mesurer sur un vrai SG90.",
+        "H1 n'apprend pas à pousser une boîte posée au sol sur 2,44 m, l'échelle de N0.8 (0 départ sur 8, R-465) : presque à l'arrêt, au départ, il l'envoie d'une poussée de 0,15 s du pied gauche ; elle glisse en tournant et s'arrête 12 cm avant le seuil ; il démarre sa course et passe à côté. La récompense paie ce lancer presque autant qu'une vraie poussée."
       ],
-      "en_cours": "En file : N0.8 porte la boîte en montant 3,4 cm (R-466) ; H1 pousse la boîte (R-465) ; N0.1 pousse la boîte (R-467).",
-      "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461).",
+      "en_cours": "En file : N0.8 porte la boîte en montant 3,4 cm (R-466) ; N0.1 pousse la boîte (R-467) ; N0.1 porte la boîte sans saturer ses servos (R-468).",
+      "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465).",
       "etudes": [
         "R-316",
         "R-440",
@@ -532,7 +533,8 @@
         "R-459",
         "R-460",
         "R-462",
-        "R-461"
+        "R-461",
+        "R-465"
       ],
       "pistes": [
         {

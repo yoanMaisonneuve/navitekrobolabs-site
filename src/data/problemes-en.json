@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 13:26",
+  "mis_a_jour": "2026-12-26 14:22",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -501,10 +501,11 @@
         "H1 learns to carry a box between its two forearms while walking, like N0.8: 8 starts out of 8 on both seeds, nearly 10 m in 10 s, with no fall and no loss (R-459). Carrying holds on two bodies by the same method, by the score; not the form: its upper body twisted 55° on the pelvis, it moves forward in small shuffling steps, one foot sinking 2 to 4 cm into the simulation's floor.",
         "A rule that opens N0.8's arms in one second makes it let go of the set-down box: 29 and 30 successes out of 30, the box resting and still, the robot upright (R-460). Holding the legs' posture is enough (29 and 30 out of 30 too, still); the learned policy adds a 25 Hz trembling of the legs.",
         "With 40 M more, N0.8 keeps the box on the landing after the climb: 7 starts out of 8 for the best seed, all 16 robots pass the third step (R-462). It holds the box pinched between its two hands, tilted about 15°, torso leaning back, and drifts to the right (1 m over 5 m).",
-        "N0.1, the robot we will print, learns to carry a box between its two arms while walking: 8 starts out of 8 on both seeds, about 5 m in 10 s, the box within 5 mm of its place (R-461). A real walk, but the box held askew, the head turned right up to its stop, and servos at their maximum torque almost all the time: to be measured on a real SG90."
+        "N0.1, the robot we will print, learns to carry a box between its two arms while walking: 8 starts out of 8 on both seeds, about 5 m in 10 s, the box within 5 mm of its place (R-461). A real walk, but the box held askew, the head turned right up to its stop, and servos at their maximum torque almost all the time: to be measured on a real SG90.",
+        "H1 does not learn to push a box resting on the floor over 2.44 m, N0.8's scale (0 starts out of 8, R-465): nearly standing still at the start, it sends it off with a 0.15 s shove of its left foot; the box slides while spinning and stops 12 cm short of the threshold; H1 starts running and passes beside it. The reward pays for this throw almost as much as for a real push."
       ],
-      "en_cours": "Queued: N0.8 carries the box up 3.4 cm steps (R-466); H1 pushes the box (R-465); N0.1 pushes the box (R-467).",
-      "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461).",
+      "en_cours": "Queued: N0.8 carries the box while climbing 3.4 cm (R-466); N0.1 pushes the box (R-467); N0.1 carries the box without saturating its servos (R-468).",
+      "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465).",
       "etudes": [
         "R-316",
         "R-440",
@@ -522,7 +523,8 @@
         "R-459",
         "R-460",
         "R-462",
-        "R-461"
+        "R-461",
+        "R-465"
       ],
       "pistes": [
         {
