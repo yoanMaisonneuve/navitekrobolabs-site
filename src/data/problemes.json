@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-25 18:23",
+  "mis_a_jour": "2026-12-25 19:19",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -81,10 +81,11 @@
         "Démarrer de debout vers la marche ne coûte rien sur H1 (R-424).",
         "H1 apprend à s'arrêter depuis 1 m/s : 32, 31 et 32 robots sur 32, sur trois graines neuves (R-425, R-428).",
         "Depuis 2,2 m/s, il ne l'apprend pas, même avec des départs tirés des seules marches rapides : 6, 8 et 2 sur 32 (R-432).",
-        "N0.1, notre robot de 37,5 cm, l'apprend lentement : 1 à 11 sur 32 en 60 M de pas (R-433) ; environ 20 sur 32 à 150 M, sur trois graines (R-434). Ceux qui manquent tombent au moment où la politique debout prend la main."
+        "N0.1, notre robot de 37,5 cm, l'apprend lentement : 1 à 11 sur 32 en 60 M de pas (R-433) ; environ 20 sur 32 à 150 M, sur trois graines (R-434). Ceux qui manquent tombent au moment où la politique debout prend la main.",
+        "L'instant du pas où la politique debout prend la main décide presque tout : à un dixième de seconde près, la même politique s'arrête 8 ou 31 fois sur 32. Bien placé, le changement suffit aux trois politiques de R-434, sans rien réapprendre (le premier essai des pistes)."
       ],
-      "en_cours": null,
-      "prochaine_attaque": "Changer le cadrage plutôt que le budget : mélanger les deux politiques pendant le passage (le fondu, à l'essai), ou apprendre à la marche elle-même à s'arrêter.",
+      "en_cours": "Un essai au processeur : passer la main au contact d'un pied, une règle qu'un vrai robot peut appliquer.",
+      "prochaine_attaque": "Faire du bon moment une règle (au contact d'un pied), puis la refaire sur H1 lancé à 2,2 m/s.",
       "etudes": [
         "R-424",
         "R-425",
@@ -100,7 +101,12 @@
           "source": "Le mélange des animations du jeu vidéo (animation blending) ; en apprentissage : Peng, Chang, Zhang, Abbeel & Levine (2019), « MCP: Learning Composable Hierarchical Control with Multiplicative Compositional Policies », NeurIPS.",
           "difference": "Toutes nos transitions sont des aiguillages nets, suivis d'un apprentissage (R-425 à R-434). Ici aucun apprentissage : on teste si la chute vient de la coupure elle-même.",
           "premier_essai": "Au portable, 5 min : le juge de R-433 (32 départs, 10 s), la marche 426012 puis la meilleure politique debout de R-434, avec un fondu linéaire de 0, 0,25, 0,5 et 1 s ; compter les debout et les arrêtés.",
-          "plus_de_la_meme_chose": false
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "à moitié",
+            "resume": "Le fondu porte une politique à 31 sur 32, mais ne se refait pas sur la troisième : il dépend de l'instant du changement. La vraie découverte est là : passer la main au bon moment du pas suffit, sans fondu.",
+            "fichier": "pilotage/harnais/problemes/essais/P2-fondu-et-capture.md"
+          }
         },
         {
           "titre": "C'est la marche qui s'arrête, pas la tenue qui rattrape",
@@ -116,7 +122,12 @@
           "source": "Pratt, Carff, Drakunov & Goswami (2006), « Capture Point: A Step toward Humanoid Push Recovery », Humanoids 2006 ; Koolen et al. (2012), « Capturability-based analysis and control of legged locomotion, Part 1 », International Journal of Robotics Research 31(9).",
           "difference": "Le point de capture a servi chez nous aux poussées de N1, N2 et N3 (R-058 à R-064, R-178), jamais à l'arrêt depuis la marche rapide. Il change « pourquoi R-432 échoue » en un calcul.",
           "premier_essai": "Au portable, 1 min : sur les 576 états de banque-r432 (H1 à 2,2 m/s) et de banque-r433 (N0.1), le point de capture contre la plus longue foulée possible ; le nombre de pas de freinage nécessaire. Si H1 rapide en demande 3 ou plus et H1 à 1 m/s un seul, l'échec de R-432 est expliqué.",
-          "plus_de_la_meme_chose": false
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "tient",
+            "resume": "Depuis 2,2 m/s, le premier pas qu'il faudrait à H1 vaut 85 % de sa plus longue foulée : un arrêt en un pas est presque hors de portée ; l'échec de R-432 est en grande partie structurel.",
+            "fichier": "pilotage/harnais/problemes/essais/P2-fondu-et-capture.md"
+          }
         },
         {
           "titre": "Apprendre l'arrêt à rebours : du presque arrêté vers le lancé",
@@ -565,7 +576,8 @@
       "ce_qu_on_sait": [
         "Le score de style, la base de durées, la vitesse sûre, les grilles de forme et la calibration de nos prédictions existent et servent.",
         "Une grille qui juge la forme ne vaut que si l'on a d'abord essayé de la tromper : la nôtre se remplissait d'un piétinement de 2 cm, sans un vrai pas (R-398).",
-        "Il manque une tâche-étalon pour comparer les heures de carte graphique d'une étude à l'autre."
+        "Il manque une tâche-étalon pour comparer les heures de carte graphique d'une étude à l'autre.",
+        "Notre juge de l'arrêt passait la main toujours au même instant du pas : il ne mesurait qu'une phase, sur la pente. Ses comptes étaient justes pour cette phase, pas pour la capacité de s'arrêter (R-433, R-434, relus le 25.12)."
       ],
       "en_cours": null,
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",

@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-25 18:23",
+  "mis_a_jour": "2026-12-25 19:19",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -81,10 +81,11 @@
         "Starting to walk from standing costs nothing on H1 (R-424).",
         "H1 learns to stop from 1 m/s: 32, 31 and 32 robots out of 32, on three new seeds (R-425, R-428).",
         "From 2.2 m/s it does not learn it, even with starts drawn only from fast walks: 6, 8 and 2 out of 32 (R-432).",
-        "N0.1, our 37.5 cm robot, learns it slowly: 1 to 11 out of 32 in 60 M steps (R-433); about 20 out of 32 at 150 M, on three seeds (R-434). Those that fail fall at the moment the standing policy takes over."
+        "N0.1, our 37.5 cm robot, learns it slowly: 1 to 11 out of 32 in 60 M steps (R-433); about 20 out of 32 at 150 M, on three seeds (R-434). Those that fail fall at the moment the standing policy takes over.",
+        "The moment in the step when the standing policy takes over decides almost everything: a tenth of a second apart, the same policy stops 8 or 31 times out of 32. Well placed, the switch is enough for all three policies of R-434, with nothing relearned (the first trial of the leads)."
       ],
-      "en_cours": null,
-      "prochaine_attaque": "Change the framing rather than the budget: blend the two policies during the transition (the crossfade, being tried), or teach the walking policy itself to stop.",
+      "en_cours": "A trial on the laptop: handing over at a foot contact, a rule a real robot can apply.",
+      "prochaine_attaque": "Turn the right moment into a rule (at a foot contact), then redo it on H1 launched at 2.2 m/s.",
       "etudes": [
         "R-424",
         "R-425",
@@ -100,7 +101,11 @@
           "source": "Animation blending in video games; in learning: Peng, Chang, Zhang, Abbeel & Levine (2019), “MCP: Learning Composable Hierarchical Control with Multiplicative Compositional Policies”, NeurIPS.",
           "difference": "All our transitions are clean switches, followed by training (R-425 to R-434). Here there is no training: we test whether the fall comes from the switch itself.",
           "premier_essai": "On the laptop, 5 min: the R-433 judge (32 starts, 10 s), walk 426012 then the best standing policy of R-434, with a linear fade of 0, 0.25, 0.5 and 1 s; count the robots standing and the robots stopped.",
-          "plus_de_la_meme_chose": false
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "à moitié",
+            "resume": "The crossfade brings one policy to 31 out of 32, but does not repeat on the third: it depends on the moment of the switch. The real finding is there: handing over at the right moment in the step is enough, without a crossfade."
+          }
         },
         {
           "titre": "It is the walk that stops, not the stance that catches it",
@@ -116,7 +121,11 @@
           "source": "Pratt, Carff, Drakunov & Goswami (2006), “Capture Point: A Step toward Humanoid Push Recovery”, Humanoids 2006; Koolen et al. (2012), “Capturability-based analysis and control of legged locomotion, Part 1”, International Journal of Robotics Research 31(9).",
           "difference": "We have used the capture point for the pushes on N1, N2 and N3 (R-058 to R-064, R-178), never for stopping from a fast walk. It turns “why R-432 fails” into a calculation.",
           "premier_essai": "On the laptop, 1 min: on the 576 states of banque-r432 (H1 at 2.2 m/s) and banque-r433 (N0.1), the capture point against the longest possible stride; the number of braking steps needed. If fast H1 needs 3 or more and H1 at 1 m/s only one, the failure of R-432 is explained.",
-          "plus_de_la_meme_chose": false
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "tient",
+            "resume": "From 2.2 m/s, the first step H1 would need is 85 % of its longest stride: stopping in one step is almost out of reach; the failure of R-432 is largely structural."
+          }
         },
         {
           "titre": "Learning to stop backwards: from almost stopped to moving fast",
@@ -556,7 +565,8 @@
       "ce_qu_on_sait": [
         "The style score, the duration database, the safe speed, the form grids and the calibration of our predictions exist and are in use.",
         "A grid that judges form is only worth something if we have first tried to fool it: ours filled up with 2 cm of shuffling in place, without a single real step (R-398).",
-        "We lack a reference task to compare graphics-card hours from one study to the next."
+        "We lack a reference task to compare graphics-card hours from one study to the next.",
+        "Our stopping judge always handed over at the same moment in the step: it measured only one phase, on the slope. Its counts were right for that phase, not for the ability to stop (R-433, R-434, reread on 25.12)."
       ],
       "en_cours": null,
       "prochaine_attaque": "The reference task for compute hours.",
