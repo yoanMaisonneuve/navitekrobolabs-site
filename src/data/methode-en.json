@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-26 11:44",
+ "calcule": "2026-12-26 11:47",
  "n_etudes": 137,
  "cases_possibles": 81,
  "compte": {
@@ -1498,9 +1498,8 @@
    "id": "R-460",
    "date": "2026-12-26",
    "etat": "score",
-   "resume": "oui : sous une règle d’ouverture en une seconde, N0.8 lâche la boîte posée et reste debout, 29 et 30 sur 30 (le seuil 24)",
-   "reponse": "oui",
-   "brut": true
+   "resume": "A rule that opens N0.8’s arms in one second makes it let go of the set-down box, 29 and 30 out of 30, the robot upright. Holding the legs' posture is enough; the learned policy adds a trembling.",
+   "reponse": "oui"
   },
   "R-462": {
    "id": "R-462",
@@ -1550,7 +1549,7 @@
    "titre": "The library of movements",
    "question": "Can each movement be learned, with a human form, on each body?",
    "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
-   "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Letting go does not come by resuming: the hands loosen up to contact without opening (R-455). Carrying while climbing comes halfway: N0.8 climbs the stairs with the box in its arms, then loses it on the landing (R-456). It pushes a box resting on the floor, with its foot, 8 times out of 8 (R-457). Three movements out of thirteen have never been tried; H1 carries the box between its forearms, 8 out of 8, but not yet like a person (torso twisted, small shuffling steps: R-459); queued: N0.1 carries the box (R-461), H1 pushes it (R-465).",
+   "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Letting go does not come by resuming: the hands loosen up to contact without opening (R-455); a rule that opens the arms in one second does it, 29 and 30 out of 30 (R-460), holding the legs' posture being enough. Carrying while climbing comes halfway: N0.8 climbs the stairs with the box in its arms, then loses it on the landing (R-456). It pushes a box resting on the floor, with its foot, 8 times out of 8 (R-457). Three movements out of thirteen have never been tried; H1 carries the box between its forearms, 8 out of 8, but not yet like a person (torso twisted, small shuffling steps: R-459); queued: N0.1 carries the box (R-461), H1 pushes it (R-465).",
    "brut": false,
    "n": 49,
    "compte": {
@@ -2194,8 +2193,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 11:44",
-  "apres": "R-459",
+  "date": "2026-12-26 11:47",
+  "apres": "R-460",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
@@ -2205,15 +2204,9 @@
   ],
   "cap": [
    {
-    "quoi": "Queued: letting go through an opening rule (R-460); then pushing with the arms, and keeping the box on the landing after the climb (R-456).",
-    "pourquoi": "N0.8’s course: finishing the movements, composing them.",
-    "depuis": [
-     {
-      "id": "R-460",
-      "etat": "score",
-      "reponse": "oui"
-     }
-    ]
+    "quoi": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms.",
+    "pourquoi": "N0.8’s course: its movements are there one by one, they need chaining.",
+    "depuis": []
    },
    {
     "quoi": "The run that holds under the command (R-463); then paying for stillness when stopped; then the same command on N0.1 and N0.8.",
@@ -2232,7 +2225,6 @@
    }
   ],
   "depuis": [
-   "R-460",
    "R-462",
    "R-461",
    "R-463",
@@ -2242,6 +2234,15 @@
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-460",
+   "src": "/methode/films/lacher-n08-r460.mp4",
+   "affiche": "/methode/films/lacher-n08-r460-affiche.jpg",
+   "titre": "N0.8 lets go of the set-down box, by a rule",
+   "legende": "Simulated. A rule opens N0.8’s arms in one second: the box stays in place on its stand and the robot stays upright (R-460, 30 of 30). Its learned legs keep trembling, though: it does not fall, but it is not still; the held posture, with no learning, does just as well. Replayed on a processor, 6 s.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-459",
    "src": "/methode/films/porter-h1-r459.mp4",

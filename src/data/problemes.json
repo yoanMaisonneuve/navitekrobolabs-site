@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 11:44",
+  "mis_a_jour": "2026-12-26 11:47",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -506,10 +506,11 @@
         "Porter et monter se composent pour la montée : en reprise de celui qui monte, N0.8 monte les trois marches la boîte en main (6 robots sur 8 sur chaque graine), mais la perd ensuite en marchant sur le palier ; 1 réussi sur 8 au mieux (R-456).",
         "N0.8 apprend à pousser une boîte posée au sol en marchant : 8 départs sur 8 sur la meilleure graine, la boîte avancée de 0,5 à 0,9 m, sans chute ni boîte renversée (R-457). Il la pousse du pied, jamais des bras, puis la dépasse.",
         "Le corps de N0.8 tel qu'il est simulé ne s'imprime pas : son épaule rehaussée de 2 cm fait traverser ses propres pièces de 1 à 2 mm, ses hanches et ses chevilles aussi (E238, vérifié sur les maillages de la CAO). Ses résultats restent des résultats de simulation. Contre le torse, sa prise est réalisable, et celle de N0.1 aussi : le premier contact réel vient à −4,6° de roulis, quand les mains touchent la boîte vers −1°.",
-        "H1 apprend à porter une boîte entre ses deux avant-bras en marchant, comme N0.8 : 8 départs sur 8 sur les deux graines, près de 10 m en 10 s, sans chute ni perte (R-459). Transporter tient sur deux corps par la même méthode, au score ; la forme non : le haut du corps tourné de 55° sur le bassin, il avance en petits pas chassés, un pied qui s'enfonce de 2 à 4 cm dans le sol de la simulation."
+        "H1 apprend à porter une boîte entre ses deux avant-bras en marchant, comme N0.8 : 8 départs sur 8 sur les deux graines, près de 10 m en 10 s, sans chute ni perte (R-459). Transporter tient sur deux corps par la même méthode, au score ; la forme non : le haut du corps tourné de 55° sur le bassin, il avance en petits pas chassés, un pied qui s'enfonce de 2 à 4 cm dans le sol de la simulation.",
+        "Une règle qui ouvre les bras de N0.8 en une seconde lui fait lâcher la boîte posée : 29 et 30 réussis sur 30, la boîte posée et immobile, le robot debout (R-460). Tenir la posture des jambes suffit (29 et 30 sur 30 aussi, immobile) ; la politique apprise y ajoute une trépidation des jambes à 25 Hz."
       ],
       "en_cours": "En file : N0.1, le robot à imprimer, porte la boîte (R-461) ; H1 pousse la boîte (R-465).",
-      "prochaine_attaque": "Le lâcher par une règle (R-460) ; pousser avec les bras, jusqu'à une place ; la chaîne entière (ramasser, porter, poser, lâcher) ; les mêmes blocs sur H1 (R-459) et N0.1.",
+      "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461).",
       "etudes": [
         "R-316",
         "R-440",
@@ -524,7 +525,8 @@
         "R-455",
         "R-456",
         "R-457",
-        "R-459"
+        "R-459",
+        "R-460"
       ],
       "pistes": [
         {
