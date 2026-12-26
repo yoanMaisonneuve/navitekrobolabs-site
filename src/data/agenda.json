@@ -3457,14 +3457,14 @@
   {
    "date": "2026-12-25",
    "titre": "Notre petit robot s'arrête si on lui passe la main au bon instant, court plus vite avec des servos plus forts, et N0.8 tient une boîte entre ses deux bras",
-   "ecrit": "2026-12-25 22:21",
+   "ecrit": "2026-12-25 22:27",
    "chiffres": [
     {
      "n": "56",
      "quoi": "courses sur la carte graphique"
     },
     {
-     "n": "15,2 h",
+     "n": "15,3 h",
      "quoi": "de calcul sur 22,4 h"
     },
     {
@@ -3477,7 +3477,7 @@
     }
    ],
    "frise": {
-    "fin": 1341,
+    "fin": 1347,
     "courses": [
      {
       "d": 0.0,
@@ -3866,7 +3866,7 @@
      },
      {
       "d": 1332.0,
-      "f": 1341.0,
+      "f": 1347.0,
       "e": "R-444",
       "nom": "HB-n01kh-run-CZ-444021",
       "ok": true
@@ -3961,7 +3961,7 @@
       "id": "R-444",
       "nom": "La force aux genoux",
       "n": 2,
-      "heures": 0.4,
+      "heures": 0.5,
       "couleur": 13
      },
      {
@@ -4022,9 +4022,9 @@
     {
      "type": "barres",
      "titre": "Pourquoi il ne court pas plus vite : la force",
-     "legende": "Sa vitesse de course après le même apprentissage (40 M de pas). Plus de puissance sans plus de force : rien. La force × 1,6 sur les 4 servos de côté : presque rien. Avec les deux genoux en plus : près de la moitié du gain. Sur les 17 servos : +55 %, et 0,78 m/s en 100 M. Le mur, c'est la force des servos sous le poids du corps.",
-     "axe_y": "vitesse de course (m/s)",
-     "unite": " m/s",
+     "legende": "Sa vitesse de course après le même apprentissage (40 M de pas). Plus de puissance sans plus de force : rien. La force × 1,6 sur les 4 servos de côté : presque rien. Avec les deux genoux en plus : près de la moitié du gain. Sur les 17 servos : +55 %, et 78 cm/s en 100 M. Le mur, c'est la force des servos sous le poids du corps.",
+     "axe_y": "vitesse de course (cm/s)",
+     "unite": " cm/s",
      "series": [
       {
        "nom": "vitesse"
@@ -4034,31 +4034,31 @@
       {
        "nom": "tel quel",
        "valeurs": [
-        0.43
+        43
        ]
       },
       {
-       "nom": "plus de puissance",
+       "nom": "puissance",
        "valeurs": [
-        0.41
+        41
        ]
       },
       {
-       "nom": "4 servos de côté",
+       "nom": "côté",
        "valeurs": [
-        0.45
+        45
        ]
       },
       {
-       "nom": "côté et genoux",
+       "nom": "+ genoux",
        "valeurs": [
-        0.54
+        54
        ]
       },
       {
-       "nom": "17 servos",
+       "nom": "les 17",
        "valeurs": [
-        0.67
+        67
        ]
       }
      ]
