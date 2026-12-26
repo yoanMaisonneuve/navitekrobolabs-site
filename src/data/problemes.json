@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 15:00",
+  "mis_a_jour": "2026-12-26 15:42",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -90,9 +90,10 @@
         "Sur H1 lancé à 2,2 m/s, la consigne ne suffit pas : 0 robot arrêté à chacun des 33 instants de la foulée, sur six graines, en deux paliers (R-454). La récompense de l'arrêt payait encore la moitié de son maximum à un robot qui court, sans pente au départ. Et le passage de main au bon instant n'arrête aucun H1 debout : les « arrêtés » qu'on comptait avaient la tête au sol (E235).",
         "Une consigne de vitesse visée qui descend en rampe fait cesser d'avancer H1 lancé à 2,2 m/s, à tous les instants de la foulée, la tête haute, 32 robots sur 32, sur deux graines (R-458) ; mais il court sur place au lieu de se tenir immobile (les deux pieds en l'air un tiers du temps) : la récompense ne paie que la vitesse au sol (E239). La course, sous la consigne de 2,2 m/s, reste 3 % trop lente.",
         "Resserrer la marge du suivi aux grandes vitesses rend la course sous la consigne (2,10 m/s, au-dessus de la barre) et garde « l'arrêt » sur une graine sur deux (R-463) ; mais les robots courent toujours sur place, 0 immobile sur 32.",
-        "Payer aussi l'immobilité des pieds quand la vitesse visée est nulle n'immobilise pas H1 (R-464) : une graine trottine en boitant à petits pas et avance encore de 13 à 19 cm par seconde, les pieds trois fois plus bas ; l'autre perd sa course et recule. Aucun robot immobile sur 64."
+        "Payer aussi l'immobilité des pieds quand la vitesse visée est nulle n'immobilise pas H1 (R-464) : une graine trottine en boitant à petits pas et avance encore de 13 à 19 cm par seconde, les pieds trois fois plus bas ; l'autre perd sa course et recule. Aucun robot immobile sur 64.",
+        "Sans rien apprendre, une composition (la course, puis une politique debout qui prend la main quand la vitesse visée est nulle et que les deux pieds sont au sol) immobilise déjà 14 robots sur 32 en moyenne, au moins 8, là où une seule politique n'en immobilise aucun (R-470, au processeur)."
       ],
-      "en_cours": "R-470 (en préparation) : une politique debout prend la main quand la vitesse visée tombe à zéro (une composition).",
+      "en_cours": "R-470 (en file) : une politique de réception, apprise à partir d'états de H1 pris au relais.",
       "prochaine_attaque": "La composition : une politique debout prend la main à l'arrêt (R-470) ; puis la course et l'immobilité ensemble ; puis la même consigne sur N0.1 et N0.8.",
       "etudes": [
         "R-424",
@@ -107,7 +108,8 @@
         "R-454",
         "R-458",
         "R-463",
-        "R-464"
+        "R-464",
+        "R-470"
       ],
       "pistes": [
         {
@@ -514,9 +516,10 @@
         "Une règle qui ouvre les bras de N0.8 en une seconde lui fait lâcher la boîte posée : 29 et 30 réussis sur 30, la boîte posée et immobile, le robot debout (R-460). Tenir la posture des jambes suffit (29 et 30 sur 30 aussi, immobile) ; la politique apprise y ajoute une trépidation des jambes à 25 Hz.",
         "Avec 40 M de plus, N0.8 garde la boîte sur le palier après la montée : 7 départs sur 8 sur la meilleure graine, les 16 robots passent la troisième marche (R-462). Il la tient pincée entre ses deux mains, inclinée d'une quinzaine de degrés, le torse penché en arrière, et dérive vers la droite (1 m en 5 m).",
         "N0.1, le robot qu'on imprimera, apprend à porter une boîte entre ses deux bras en marchant : 8 départs sur 8 sur les deux graines, environ 5 m en 10 s, la boîte à 5 mm de sa place (R-461). Une vraie marche, mais la boîte tenue de travers, la tête tournée à droite jusqu'à sa butée, et des servos à leur couple maximal presque tout le temps : à mesurer sur un vrai SG90.",
-        "H1 n'apprend pas à pousser une boîte posée au sol sur 2,44 m, l'échelle de N0.8 (0 départ sur 8, R-465) : presque à l'arrêt, au départ, il l'envoie d'une poussée de 0,15 s du pied gauche ; elle glisse en tournant et s'arrête 12 cm avant le seuil ; il démarre sa course et passe à côté. La récompense paie ce lancer presque autant qu'une vraie poussée."
+        "H1 n'apprend pas à pousser une boîte posée au sol sur 2,44 m, l'échelle de N0.8 (0 départ sur 8, R-465) : presque à l'arrêt, au départ, il l'envoie d'une poussée de 0,15 s du pied gauche ; elle glisse en tournant et s'arrête 12 cm avant le seuil ; il démarre sa course et passe à côté. La récompense paie ce lancer presque autant qu'une vraie poussée.",
+        "N0.8 monte trois marches de 3,4 cm, la hauteur humaine de son échelle, la boîte en main, 5 fois sur 8 sur une graine (R-466) : un pied par marche, la boîte pincée. Les chutes viennent d'un pied posé au bord d'une marche ; la boîte suit la chute, elle ne la cause pas."
       ],
-      "en_cours": "En file : N0.8 porte la boîte en montant 3,4 cm (R-466) ; N0.1 pousse la boîte (R-467) ; N0.1 porte la boîte sans saturer ses servos (R-468).",
+      "en_cours": "En file : N0.1 pousse la boîte (R-467) ; N0.1 porte la boîte sans saturer ses servos (R-468) ; H1 pousse un chariot avec les bras, le pied interdit (R-469). En préparation : N0.8 monte l'escalier avec une boîte de papier de 5 g (R-471).",
       "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465).",
       "etudes": [
         "R-316",
@@ -536,7 +539,8 @@
         "R-460",
         "R-462",
         "R-461",
-        "R-465"
+        "R-465",
+        "R-466"
       ],
       "pistes": [
         {

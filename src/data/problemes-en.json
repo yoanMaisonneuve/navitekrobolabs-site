@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 15:00",
+  "mis_a_jour": "2026-12-26 15:42",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -90,9 +90,10 @@
         "On H1 launched at 2.2 m/s, the command is not enough: 0 robots stopped at each of the 33 moments of the stride, over six seeds, in two stages (R-454). The stopping reward still paid half its maximum to a robot that keeps running, with no slope at the start. And handing over at the right moment stops no H1 standing up: the “stopped” robots we counted had their heads on the ground (E235).",
         "A target-speed command that ramps down makes H1 launched at 2.2 m/s stop advancing at every moment of the stride, head up, 32 robots out of 32, over two seeds (R-458); but it runs in place instead of standing still (both feet in the air a third of the time): the reward only pays for ground speed (E239). The run, under the 2.2 m/s command, stays 3 % too slow.",
         "Tightening the tracking margin at high speeds brings the run back under the command (2.10 m/s, above the bar) and keeps “stopping” on one seed out of two (R-463); but the robots still run in place, 0 still out of 32.",
-        "Also paying for the feet's stillness when the target speed is zero does not make H1 stand still (R-464): one seed trots with a limp in small steps and still moves forward 13 to 19 cm per second, its feet three times lower; the other loses its run and walks backwards. No robot still out of 64."
+        "Also paying for the feet's stillness when the target speed is zero does not make H1 stand still (R-464): one seed trots with a limp in small steps and still moves forward 13 to 19 cm per second, its feet three times lower; the other loses its run and walks backwards. No robot still out of 64.",
+        "Without any training, a composition (the run, then a standing policy that takes over when the target speed is zero and both feet are on the ground) already makes 14 robots out of 32 stand still on average, at least 8, where a single policy makes none (R-470, on a processor)."
       ],
-      "en_cours": "R-470 (in preparation): a standing policy takes over when the target speed drops to zero (a composition).",
+      "en_cours": "R-470 (queued): a receiving policy, trained from states of H1 taken at the hand-over.",
       "prochaine_attaque": "Composition: a standing policy takes over at the stop (R-470); then running and stillness together; then the same command on N0.1 and N0.8.",
       "etudes": [
         "R-424",
@@ -107,7 +108,8 @@
         "R-454",
         "R-458",
         "R-463",
-        "R-464"
+        "R-464",
+        "R-470"
       ],
       "pistes": [
         {
@@ -504,9 +506,10 @@
         "A rule that opens N0.8's arms in one second makes it let go of the set-down box: 29 and 30 successes out of 30, the box resting and still, the robot upright (R-460). Holding the legs' posture is enough (29 and 30 out of 30 too, still); the learned policy adds a 25 Hz trembling of the legs.",
         "With 40 M more, N0.8 keeps the box on the landing after the climb: 7 starts out of 8 for the best seed, all 16 robots pass the third step (R-462). It holds the box pinched between its two hands, tilted about 15°, torso leaning back, and drifts to the right (1 m over 5 m).",
         "N0.1, the robot we will print, learns to carry a box between its two arms while walking: 8 starts out of 8 on both seeds, about 5 m in 10 s, the box within 5 mm of its place (R-461). A real walk, but the box held askew, the head turned right up to its stop, and servos at their maximum torque almost all the time: to be measured on a real SG90.",
-        "H1 does not learn to push a box resting on the floor over 2.44 m, N0.8's scale (0 starts out of 8, R-465): nearly standing still at the start, it sends it off with a 0.15 s shove of its left foot; the box slides while spinning and stops 12 cm short of the threshold; H1 starts running and passes beside it. The reward pays for this throw almost as much as for a real push."
+        "H1 does not learn to push a box resting on the floor over 2.44 m, N0.8's scale (0 starts out of 8, R-465): nearly standing still at the start, it sends it off with a 0.15 s shove of its left foot; the box slides while spinning and stops 12 cm short of the threshold; H1 starts running and passes beside it. The reward pays for this throw almost as much as for a real push.",
+        "N0.8 climbs three 3.4 cm steps, human height at its scale, box in hand, 5 times out of 8 on one seed (R-466): one foot per step, the box pinched. The falls come from a foot placed on the edge of a step; the box follows the fall, it does not cause it."
       ],
-      "en_cours": "Queued: N0.8 carries the box while climbing 3.4 cm (R-466); N0.1 pushes the box (R-467); N0.1 carries the box without saturating its servos (R-468).",
+      "en_cours": "Queued: N0.1 pushes the box (R-467); N0.1 carries the box without saturating its servos (R-468); H1 pushes a cart with its arms, feet forbidden (R-469). In preparation: N0.8 climbs the stairs with a 5 g paper box (R-471).",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465).",
       "etudes": [
         "R-316",
@@ -526,7 +529,8 @@
         "R-460",
         "R-462",
         "R-461",
-        "R-465"
+        "R-465",
+        "R-466"
       ],
       "pistes": [
         {
