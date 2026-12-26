@@ -3457,15 +3457,15 @@
   {
    "date": "2026-12-25",
    "titre": "Notre petit robot s'arrête si on lui passe la main au bon instant, court plus vite avec des servos plus forts, et N0.8 tient une boîte entre ses deux bras",
-   "ecrit": "2026-12-25 22:27",
+   "ecrit": "2026-12-25 23:12",
    "chiffres": [
     {
-     "n": "56",
+     "n": "61",
      "quoi": "courses sur la carte graphique"
     },
     {
-     "n": "15,3 h",
-     "quoi": "de calcul sur 22,4 h"
+     "n": "16,0 h",
+     "quoi": "de calcul sur 23,2 h"
     },
     {
      "n": "1",
@@ -3477,7 +3477,7 @@
     }
    ],
    "frise": {
-    "fin": 1347,
+    "fin": 1392,
     "courses": [
      {
       "d": 0.0,
@@ -3866,9 +3866,44 @@
      },
      {
       "d": 1332.0,
-      "f": 1347.0,
+      "f": 1345.0,
       "e": "R-444",
       "nom": "HB-n01kh-run-CZ-444021",
+      "ok": true
+     },
+     {
+      "d": 1345.0,
+      "f": 1358.0,
+      "e": "R-444",
+      "nom": "HB-n01k-run-CZ-444012",
+      "ok": true
+     },
+     {
+      "d": 1358.0,
+      "f": 1370.0,
+      "e": "R-444",
+      "nom": "HB-n01kh-run-CZ-444022",
+      "ok": true
+     },
+     {
+      "d": 1372.0,
+      "f": 1372.0,
+      "e": "R-442",
+      "nom": "HB-n08-boite_ramasser-CZ-442000",
+      "ok": true
+     },
+     {
+      "d": 1372.0,
+      "f": 1388.0,
+      "e": "R-442",
+      "nom": "HB-n08-boite_ramasser-CZ-442001",
+      "ok": true
+     },
+     {
+      "d": 1388.0,
+      "f": 1392.0,
+      "e": "R-442",
+      "nom": "HB-n08-boite_ramasser-CZ-442002",
       "ok": true
      }
     ],
@@ -3960,16 +3995,23 @@
      {
       "id": "R-444",
       "nom": "La force aux genoux",
-      "n": 2,
-      "heures": 0.5,
+      "n": 4,
+      "heures": 0.8,
       "couleur": 13
+     },
+     {
+      "id": "R-442",
+      "nom": "N0.8 ramasse une boîte",
+      "n": 3,
+      "heures": 0.3,
+      "couleur": 14
      },
      {
       "id": "autres",
       "nom": "Autres essais",
       "n": 2,
       "heures": 0.6,
-      "couleur": 14
+      "couleur": 15
      }
     ]
    },
@@ -4022,7 +4064,7 @@
     {
      "type": "barres",
      "titre": "Pourquoi il ne court pas plus vite : la force",
-     "legende": "Sa vitesse de course après le même apprentissage (40 M de pas). Plus de puissance sans plus de force : rien. La force × 1,6 sur les 4 servos de côté : presque rien. Avec les deux genoux en plus : près de la moitié du gain. Sur les 17 servos : +55 %, et 78 cm/s en 100 M. Le mur, c'est la force des servos sous le poids du corps.",
+     "legende": "Sa vitesse de course après le même apprentissage (40 M de pas). Plus de puissance sans plus de force : rien. La force × 1,6 sur les 4 servos de côté : presque rien ; sur les 2 genoux : 30 % du gain ; sur les deux à la fois : près de la moitié. Sur les 17 servos : +55 %, et 78 cm/s en 100 M. Le mur, c'est la force des servos sous le poids du corps, et aucun petit ensemble ne suffit.",
      "axe_y": "vitesse de course (cm/s)",
      "unite": " cm/s",
      "series": [
@@ -4050,7 +4092,13 @@
        ]
       },
       {
-       "nom": "+ genoux",
+       "nom": "genoux",
+       "valeurs": [
+        50
+       ]
+      },
+      {
+       "nom": "les deux",
        "valeurs": [
         54
        ]
@@ -4107,10 +4155,16 @@
      "legende": "À gauche, appris au seul score : il avance de biais, le tronc tourné de 30 à 40°. À droite, avec une marche humaine en entrée que l'apprentissage corrige : le cap droit, les jambes qui alternent, le genou qui plie, 0,79 m/s. Le troisième corps où la même recette marche. Simulé.",
      "src": "/agenda/2026-12-25/avant-apres-n2-r431-r435.mp4",
      "affiche": "/agenda/2026-12-25/avant-apres-n2-r431-r435-affiche.jpg"
+    },
+    {
+     "titre": "N2 court",
+     "legende": "Notre robot de 94 cm court à 3,4 m/s : huit sur huit restent debout sur 10 s. Le prix : 70 M de pas d'apprentissage, 2,7 fois celui du grand humanoïde. Simulé.",
+     "src": "/agenda/2026-12-25/course-n2-r436.mp4",
+     "affiche": "/agenda/2026-12-25/course-n2-r436-affiche.jpg"
     }
    ],
    "erreurs": "Nos fautes du jour : trop d'agents lancés en même temps ont épuisé notre limite de calcul, et la carte graphique est restée vide plus de trois heures ; le soir, encore trois heures vides, faute d'un réveil. Une garde vérifie maintenant la file toutes les 30 minutes. Un seuil fixé sans calculer le maximum atteignable demandait l'impossible. Un essai de servos ne changeait pas ce qu'il prétendait changer : remplacé avant la course. Une cause écrite comme sûre avant d'être mesurée : corrigée. La taille de N0.1 écrite 33 cm au lieu de 37,5 cm, ici même hier : corrigée.",
-   "ensuite": "Cette nuit : N0.8 ramasse-t-il une boîte posée au sol ? Deux rebords de 2 mm l'empêchent-ils de pivoter ? La force aux seuls genoux suffit-elle pour courir ? Puis la première marche d'escalier à franchir."
+   "ensuite": "Cette nuit : N0.8 soulève-t-il une boîte posée sur un support ? Deux rebords de 2 mm l'empêchent-ils de pivoter ? Franchit-il sa première marche, 2 cm ? Et notre robot de 37,5 cm apprend-il à s'arrêter sur consigne, à tout instant du pas ?"
   }
  ]
 }
