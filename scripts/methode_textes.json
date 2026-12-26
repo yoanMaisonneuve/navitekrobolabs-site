@@ -374,16 +374,16 @@
         "titre": "Composer et enchaîner",
         "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
         "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l'immobilité, s'arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d'avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l'immobilité des pieds ne l'immobilise pas : il trottine en boitant ou se défait (R-464) ; le relais direct à une politique debout immobilise déjà 14 robots sur 32 (R-470, au processeur) ; en file : la réception apprise (R-470). La marche avec la forme ne démarre pas de la pose debout (R-424)."
+        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d'avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l'immobilité des pieds ne l'immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470) ; N0.1 s'arrête déjà immobile par une seule politique (R-451, au juge strict). La marche avec la forme ne démarre pas de la pose debout (R-424)."
       },
       "en": {
         "court": "Compose",
         "titre": "Composing and chaining",
         "question": "Does a movement made of known pieces cost less than one learned from scratch?",
         "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet's stillness does not make it still: it trots with a limp or comes apart (R-464); handing over directly to a standing policy already makes 14 robots out of 32 stand still (R-470, on a processor); queued: the trained hand-over (R-470). The walk with the human form does not start from the standing pose (R-424)."
+        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet's stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470); N0.1 already stops still with a single policy (R-451, by the strict judge). The walk with the human form does not start from the standing pose (R-424)."
       },
-      "src": "68c35fbc65"
+      "src": "4c37ae4dfc"
     },
     "transfert": {
       "fr": {
@@ -469,8 +469,8 @@
           "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner."
         },
         {
-          "quoi": "Une politique de réception prend la main à l'arrêt (R-470, en file) ; le relais direct immobilise déjà 14 robots sur 32 ; puis la même consigne sur N0.1 et N0.8.",
-          "pourquoi": "H1 cesse d'avancer mais trottine sur place : une seule politique qui court ne sait pas se tenir immobile."
+          "quoi": "La posture droite après la réception, et la course reprise depuis l'arrêt (le relais dans l'autre sens) ; puis la même chaîne sur N0.8.",
+          "pourquoi": "H1 s'arrête immobile par une réception (R-470), mais tordu ; N0.1 s'arrête déjà par une seule politique (R-451)."
         },
         {
           "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter).",
@@ -496,8 +496,8 @@
           "pourquoi": "N0.8's course: its movements are there one by one, they need chaining."
         },
         {
-          "quoi": "A receiving policy takes over at the stop (R-470, queued); a direct hand-over already makes 14 robots out of 32 stand still; then the same command on N0.1 and N0.8.",
-          "pourquoi": "H1 stops advancing but trots in place: a single policy that runs does not know how to stand still."
+          "quoi": "An upright posture after the hand-over, and resuming the run from the stop (the hand-over the other way); then the same chain on N0.8.",
+          "pourquoi": "H1 stops still through a receiving policy (R-470), but twisted; N0.1 already stops with a single policy (R-451)."
         },
         {
           "quoi": "The box movements on H1 and N0.1 (hold, carry).",
@@ -509,7 +509,7 @@
         }
       ]
     },
-    "src": "e4b1dc5b09"
+    "src": "ef214cb2ed"
   },
   "films": {
     "R-435": {
@@ -819,6 +819,17 @@
         "legende": "Simulated. H1 (HumanoidBench) must push an 11.7 kg hand-height cart, any foot or leg contact forbidden (R-469). It never touches it with a foot and gets it past the threshold (the red line) in 2.5 s; but it pushes with its torso and shoulder, left hand raised, and off-centre: the cart turns until it is crosswise, leaves the corridor (the blue lines), tilts, and H1 ends up falling on it. The median start, replayed on a processor, 10 s."
       },
       "src": "38597a88c3"
+    },
+    "R-470": {
+      "fr": {
+        "titre": "H1 s'arrête immobile quand une politique de réception prend la main",
+        "legende": "Simulé. À gauche, une seule politique (R-464) : à l'ordre de s'arrêter, H1 trottine encore en boitant. À droite, la course passe la main à une politique de réception apprise au relais (R-470) : H1 s'immobilise en 0,6 s sans faire un pas, les pieds glissés à plat, et ne bouge plus ; 31 à 32 robots sur 32 le font, à chaque instant de la foulée. La forme n'est pas encore humaine : le torse reste tourné de 80° sur les hanches, un bras levé. Le même départ, la même caméra, rejoués sur processeur, 10 s."
+      },
+      "en": {
+        "titre": "H1 stops still when a receiving policy takes over",
+        "legende": "Simulated. Left, a single policy (R-464): told to stop, H1 still trots with a limp. Right, the run hands over to a receiving policy trained at the hand-over (R-470): H1 stands still within 0.6 s without a step, its feet slid flat, and no longer moves; 31 to 32 robots out of 32 do so, at every instant of the stride. The form is not yet human: the torso stays turned 80° on the hips, one arm raised. The same start, the same camera, replayed on a processor, 10 s."
+      },
+      "src": "eec78ec8ea"
     }
   },
   "etudes": {
@@ -1406,6 +1417,11 @@
       "fr": "Le pied interdit, H1 pousse un chariot à hauteur des mains sans jamais le toucher du pied et lui fait passer le seuil en 2,5 s ; mais il pousse du torse et de l'épaule, la main gauche levée, et de biais : le chariot tourne, sort du couloir et se renverse.",
       "en": "With the foot forbidden, H1 pushes a hand-height cart without ever touching it with a foot and gets it past the threshold in 2.5 s; but it pushes with its torso and shoulder, left hand raised, and off-centre: the cart spins, leaves the corridor and tips over.",
       "src": "0c53f4a75b"
+    },
+    "R-470": {
+      "fr": "H1 lancé à 2,2 m/s s'arrête immobile sur ordre à chacun des 33 instants de sa foulée, 31 à 32 robots sur 32, sans chute, quand la politique qui court passe la main à une politique de réception apprise au relais. Il s'arrête sans un pas, en 0,6 s, mais tordu : le torse tourné de 80° sur les hanches, un bras levé.",
+      "en": "H1 launched at 2.2 m/s stops still on command at each of the 33 instants of its stride, 31 to 32 robots out of 32, no falls, when the running policy hands over to a receiving policy trained at the hand-over. It stops without a step, in 0.6 s, but twisted: torso turned 80° on the hips, one arm raised.",
+      "src": "bedc6944d0"
     }
   }
 }

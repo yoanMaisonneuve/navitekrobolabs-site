@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 17:32",
+ "calcule": "2026-12-26 18:16",
  "n_etudes": 145,
  "cases_possibles": 81,
  "compte": {
@@ -1577,17 +1577,16 @@
   "R-470": {
    "id": "R-470",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "une politique de réception, apprise à recevoir H1 lancé au relais, le tient-elle immobile à chacun des 33 instants de la foulée",
-   "reponse": null,
-   "brut": true
+   "etat": "score",
+   "resume": "H1 lancé à 2,2 m/s s’arrête immobile sur ordre à chacun des 33 instants de sa foulée, 31 à 32 robots sur 32, sans chute, quand la politique qui court passe la main à une politique de réception apprise au relais. Il s’arrête sans un pas, en 0,6 s, mais tordu : le torse tourné de 80° sur les hanches, un bras levé.",
+   "reponse": "oui"
   },
   "R-471": {
    "id": "R-471",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "en reprise de 466002, la boîte à 5 g, N0.8 apprend-il à la porter en montant trois marches de 3,4 cm sans tomber ni la perdre",
-   "reponse": null,
+   "etat": "score",
+   "resume": "oui : avec la boîte de papier de 5 g, 471001 monte trois marches de 3,4 cm et garde la boîte 7 fois sur 8 (471002 : 6); la mère : 0",
+   "reponse": "oui",
    "brut": true
   },
   "R-473": {
@@ -1619,11 +1618,11 @@
    "n": 56,
    "compte": {
     "acquis": 3,
-    "score": 20,
+    "score": 21,
     "processeur+": 1,
     "mur": 24,
     "processeur-": 2,
-    "ouverte": 4,
+    "ouverte": 3,
     "retiree": 2
    },
    "points": [
@@ -1841,7 +1840,7 @@
     },
     {
      "id": "R-471",
-     "etat": "ouverte"
+     "etat": "score"
     },
     {
      "id": "R-473",
@@ -1859,12 +1858,12 @@
    "titre": "Composer et enchaîner",
    "question": "Un geste fait de pièces connues coûte-t-il moins qu’un geste appris de zéro ?",
    "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l’immobilité des pieds ne l’immobilise pas : il trottine en boitant ou se défait (R-464) ; le relais direct à une politique debout immobilise déjà 14 robots sur 32 (R-470, au processeur) ; en file : la réception apprise (R-470). La marche avec la forme ne démarre pas de la pose debout (R-424).",
+   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l’immobilité des pieds ne l’immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470) ; N0.1 s’arrête déjà immobile par une seule politique (R-451, au juge strict). La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
-   "n": 23,
+   "n": 24,
    "compte": {
     "acquis": 3,
-    "score": 8,
+    "score": 9,
     "mur": 10,
     "processeur-": 1,
     "ouverte": 1
@@ -1961,6 +1960,10 @@
     {
      "id": "R-464",
      "etat": "mur"
+    },
+    {
+     "id": "R-470",
+     "etat": "score"
     }
    ]
   },
@@ -2294,8 +2297,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 17:32",
-  "apres": "R-469",
+  "date": "2026-12-26 18:16",
+  "apres": "R-470",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2307,11 +2310,17 @@
    {
     "quoi": "Porter en montant 3,4 cm vient, 5 fois sur 8 (R-466) ; en préparation : la boîte de papier de 5 g (R-471) ; puis la chaîne entière (ramasser, porter, monter, poser, lâcher).",
     "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-471",
+      "etat": "score",
+      "reponse": "oui"
+     }
+    ]
    },
    {
-    "quoi": "Une politique de réception prend la main à l’arrêt (R-470, en file) ; le relais direct immobilise déjà 14 robots sur 32 ; puis la même consigne sur N0.1 et N0.8.",
-    "pourquoi": "H1 cesse d’avancer mais trottine sur place : une seule politique qui court ne sait pas se tenir immobile.",
+    "quoi": "La posture droite après la réception, et la course reprise depuis l’arrêt (le relais dans l’autre sens) ; puis la même chaîne sur N0.8.",
+    "pourquoi": "H1 s’arrête immobile par une réception (R-470), mais tordu ; N0.1 s’arrête déjà par une seule politique (R-451).",
     "depuis": []
    },
    {
@@ -2326,7 +2335,6 @@
    }
   ],
   "depuis": [
-   "R-470",
    "R-471",
    "R-473",
    "R-472"
@@ -2334,6 +2342,15 @@
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-470",
+   "src": "/methode/films/avant-apres-r464-r470.mp4",
+   "affiche": "/methode/films/avant-apres-r464-r470-affiche.jpg",
+   "titre": "H1 s’arrête immobile quand une politique de réception prend la main",
+   "legende": "Simulé. À gauche, une seule politique (R-464) : à l’ordre de s’arrêter, H1 trottine encore en boitant. À droite, la course passe la main à une politique de réception apprise au relais (R-470) : H1 s’immobilise en 0,6 s sans faire un pas, les pieds glissés à plat, et ne bouge plus ; 31 à 32 robots sur 32 le font, à chaque instant de la foulée. La forme n’est pas encore humaine : le torse reste tourné de 80° sur les hanches, un bras levé. Le même départ, la même caméra, rejoués sur processeur, 10 s.",
+   "largeur": 960,
+   "hauteur": 540
+  },
   {
    "etude": "R-469",
    "src": "/methode/films/pousser-chariot-h1-r469.mp4",

@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-26 17:32",
+ "calcule": "2026-12-26 18:16",
  "n_etudes": 145,
  "cases_possibles": 81,
  "compte": {
@@ -1577,17 +1577,16 @@
   "R-470": {
    "id": "R-470",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "une politique de réception, apprise à recevoir H1 lancé au relais, le tient-elle immobile à chacun des 33 instants de la foulée",
-   "reponse": null,
-   "brut": true
+   "etat": "score",
+   "resume": "H1 launched at 2.2 m/s stops still on command at each of the 33 instants of its stride, 31 to 32 robots out of 32, no falls, when the running policy hands over to a receiving policy trained at the hand-over. It stops without a step, in 0.6 s, but twisted: torso turned 80° on the hips, one arm raised.",
+   "reponse": "oui"
   },
   "R-471": {
    "id": "R-471",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "en reprise de 466002, la boîte à 5 g, N0.8 apprend-il à la porter en montant trois marches de 3,4 cm sans tomber ni la perdre",
-   "reponse": null,
+   "etat": "score",
+   "resume": "oui : avec la boîte de papier de 5 g, 471001 monte trois marches de 3,4 cm et garde la boîte 7 fois sur 8 (471002 : 6); la mère : 0",
+   "reponse": "oui",
    "brut": true
   },
   "R-473": {
@@ -1619,11 +1618,11 @@
    "n": 56,
    "compte": {
     "acquis": 3,
-    "score": 20,
+    "score": 21,
     "processeur+": 1,
     "mur": 24,
     "processeur-": 2,
-    "ouverte": 4,
+    "ouverte": 3,
     "retiree": 2
    },
    "points": [
@@ -1841,7 +1840,7 @@
     },
     {
      "id": "R-471",
-     "etat": "ouverte"
+     "etat": "score"
     },
     {
      "id": "R-473",
@@ -1859,12 +1858,12 @@
    "titre": "Composing and chaining",
    "question": "Does a movement made of known pieces cost less than one learned from scratch?",
    "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-   "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet’s stillness does not make it still: it trots with a limp or comes apart (R-464); handing over directly to a standing policy already makes 14 robots out of 32 stand still (R-470, on a processor); queued: the trained hand-over (R-470). The walk with the human form does not start from the standing pose (R-424).",
+   "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet’s stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470); N0.1 already stops still with a single policy (R-451, by the strict judge). The walk with the human form does not start from the standing pose (R-424).",
    "brut": false,
-   "n": 23,
+   "n": 24,
    "compte": {
     "acquis": 3,
-    "score": 8,
+    "score": 9,
     "mur": 10,
     "processeur-": 1,
     "ouverte": 1
@@ -1961,6 +1960,10 @@
     {
      "id": "R-464",
      "etat": "mur"
+    },
+    {
+     "id": "R-470",
+     "etat": "score"
     }
    ]
   },
@@ -2294,8 +2297,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 17:32",
-  "apres": "R-469",
+  "date": "2026-12-26 18:16",
+  "apres": "R-470",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
@@ -2307,11 +2310,17 @@
    {
     "quoi": "Carrying while climbing 3.4 cm comes, 5 times out of 8 (R-466); in preparation: the 5 g paper box (R-471); then the whole chain (pick up, carry, climb, set down, let go).",
     "pourquoi": "N0.8’s course: its movements are there one by one, they need chaining.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-471",
+      "etat": "score",
+      "reponse": "oui"
+     }
+    ]
    },
    {
-    "quoi": "A receiving policy takes over at the stop (R-470, queued); a direct hand-over already makes 14 robots out of 32 stand still; then the same command on N0.1 and N0.8.",
-    "pourquoi": "H1 stops advancing but trots in place: a single policy that runs does not know how to stand still.",
+    "quoi": "An upright posture after the hand-over, and resuming the run from the stop (the hand-over the other way); then the same chain on N0.8.",
+    "pourquoi": "H1 stops still through a receiving policy (R-470), but twisted; N0.1 already stops with a single policy (R-451).",
     "depuis": []
    },
    {
@@ -2326,7 +2335,6 @@
    }
   ],
   "depuis": [
-   "R-470",
    "R-471",
    "R-473",
    "R-472"
@@ -2334,6 +2342,15 @@
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-470",
+   "src": "/methode/films/avant-apres-r464-r470.mp4",
+   "affiche": "/methode/films/avant-apres-r464-r470-affiche.jpg",
+   "titre": "H1 stops still when a receiving policy takes over",
+   "legende": "Simulated. Left, a single policy (R-464): told to stop, H1 still trots with a limp. Right, the run hands over to a receiving policy trained at the hand-over (R-470): H1 stands still within 0.6 s without a step, its feet slid flat, and no longer moves; 31 to 32 robots out of 32 do so, at every instant of the stride. The form is not yet human: the torso stays turned 80° on the hips, one arm raised. The same start, the same camera, replayed on a processor, 10 s.",
+   "largeur": 960,
+   "hauteur": 540
+  },
   {
    "etude": "R-469",
    "src": "/methode/films/pousser-chariot-h1-r469.mp4",

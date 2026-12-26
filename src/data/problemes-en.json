@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 17:32",
+  "mis_a_jour": "2026-12-26 18:16",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -91,10 +91,12 @@
         "A target-speed command that ramps down makes H1 launched at 2.2 m/s stop advancing at every moment of the stride, head up, 32 robots out of 32, over two seeds (R-458); but it runs in place instead of standing still (both feet in the air a third of the time): the reward only pays for ground speed (E239). The run, under the 2.2 m/s command, stays 3 % too slow.",
         "Tightening the tracking margin at high speeds brings the run back under the command (2.10 m/s, above the bar) and keeps “stopping” on one seed out of two (R-463); but the robots still run in place, 0 still out of 32.",
         "Also paying for the feet's stillness when the target speed is zero does not make H1 stand still (R-464): one seed trots with a limp in small steps and still moves forward 13 to 19 cm per second, its feet three times lower; the other loses its run and walks backwards. No robot still out of 64.",
-        "Without any training, a composition (the run, then a standing policy that takes over when the target speed is zero and both feet are on the ground) already makes 14 robots out of 32 stand still on average, at least 8, where a single policy makes none (R-470, on a processor)."
+        "Without any training, a composition (the run, then a standing policy that takes over when the target speed is zero and both feet are on the ground) already makes 14 robots out of 32 stand still on average, at least 8, where a single policy makes none (R-470, on a processor).",
+        "H1 launched at 2.2 m/s stops still on command at each of the 33 instants of its stride, 31 to 32 robots out of 32, no falls, when the running policy hands over to a receiving policy trained from states taken at the hand-over (R-470). It stops without taking a step, in 0.6 s, but in a twisted posture (torso turned 80° on the hips, one arm raised).",
+        "On N0.1, a single policy is enough: R-451's already stands still on command by the strict feet judge, 31 robots out of 32 on average (measured on 26.12 while preparing R-474, which was not launched)."
       ],
-      "en_cours": "R-470 (queued): a receiving policy, trained from states of H1 taken at the hand-over.",
-      "prochaine_attaque": "Composition: a standing policy takes over at the stop (R-470); then running and stillness together; then the same command on N0.1 and N0.8.",
+      "en_cours": "Nothing queued on P2: an upright posture after the hand-over, and resuming the run from the stop, to be written.",
+      "prochaine_attaque": "An upright posture after the hand-over (torso aligned, arms by the sides); resuming the run from the stop (the hand-over the other way); the same chain on N0.8.",
       "etudes": [
         "R-424",
         "R-425",
