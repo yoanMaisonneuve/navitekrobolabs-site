@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 08:42",
- "n_etudes": 131,
+ "calcule": "2026-12-26 08:53",
+ "n_etudes": 132,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -337,6 +337,7 @@
   "N0.8|G08": {
    "etat": "mur",
    "etudes": [
+    "R-460",
     "R-455",
     "R-452"
    ]
@@ -1485,6 +1486,14 @@
    "resume": "en reprise de la course de H1, H1 porte-t-il une boîte entre ses deux bras en marchant, comme N0.8",
    "reponse": null,
    "brut": true
+  },
+  "R-460": {
+   "id": "R-460",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "quand une règle ouvre les bras de N0.8 en une seconde, ses jambes apprennent-elles à le garder debout jusqu’à lâcher la boîte presque à chaque fois",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -1496,14 +1505,14 @@
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
    "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455). Porter en montant vient à moitié : N0.8 monte l’escalier la boîte en main, puis la perd sur le palier (R-456). En file : la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n’ont jamais été essayés ; aucun geste de la boîte n’a encore été essayé sur H1 ni sur N0.1.",
    "brut": false,
-   "n": 45,
+   "n": 46,
    "compte": {
     "acquis": 3,
     "score": 12,
     "processeur+": 1,
     "mur": 22,
     "processeur-": 2,
-    "ouverte": 3,
+    "ouverte": 4,
     "retiree": 2
    },
    "points": [
@@ -1685,6 +1694,10 @@
     },
     {
      "id": "R-459",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-460",
      "etat": "ouverte"
     }
    ]
@@ -2152,11 +2165,21 @@
   "depuis": [
    "R-457",
    "R-458",
-   "R-459"
+   "R-459",
+   "R-460"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-456",
+   "src": "/methode/films/porter-escalier-n08-r456.mp4",
+   "affiche": "/methode/films/porter-escalier-n08-r456-affiche.jpg",
+   "titre": "N0.8 monte trois marches en portant une boîte (1 sur 8)",
+   "legende": "N0.8 (38 cm) monte trois marches de 2 cm en portant une boîte de 50 g entre ses bras, puis marche sur le palier sans la perdre : c’est le seul des 8 départs rejoués qui réussit (R-456, 1 sur 8 ; les autres perdent la boîte sur le palier ou tombent). La boîte glisse peu à peu vers ses mains. Rejoué sur processeur, 10 s. Simulé.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-453",
    "src": "/methode/films/escalier-n08-r453.mp4",

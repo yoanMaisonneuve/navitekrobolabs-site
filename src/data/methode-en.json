@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-26 08:42",
- "n_etudes": 131,
+ "calcule": "2026-12-26 08:53",
+ "n_etudes": 132,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -337,6 +337,7 @@
   "N0.8|G08": {
    "etat": "mur",
    "etudes": [
+    "R-460",
     "R-455",
     "R-452"
    ]
@@ -1485,6 +1486,14 @@
    "resume": "en reprise de la course de H1, H1 porte-t-il une boîte entre ses deux bras en marchant, comme N0.8",
    "reponse": null,
    "brut": true
+  },
+  "R-460": {
+   "id": "R-460",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "quand une règle ouvre les bras de N0.8 en une seconde, ses jambes apprennent-elles à le garder debout jusqu’à lâcher la boîte presque à chaque fois",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -1496,14 +1505,14 @@
    "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
    "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Letting go does not come by resuming: the hands loosen up to contact without opening (R-455). Carrying while climbing comes halfway: N0.8 climbs the stairs with the box in its arms, then loses it on the landing (R-456). Queued: pushing it along the floor (R-457, the first try at pushing). Four movements out of thirteen have never been tried; no box movement has yet been tried on H1 or N0.1.",
    "brut": false,
-   "n": 45,
+   "n": 46,
    "compte": {
     "acquis": 3,
     "score": 12,
     "processeur+": 1,
     "mur": 22,
     "processeur-": 2,
-    "ouverte": 3,
+    "ouverte": 4,
     "retiree": 2
    },
    "points": [
@@ -1685,6 +1694,10 @@
     },
     {
      "id": "R-459",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-460",
      "etat": "ouverte"
     }
    ]
@@ -2152,11 +2165,21 @@
   "depuis": [
    "R-457",
    "R-458",
-   "R-459"
+   "R-459",
+   "R-460"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-456",
+   "src": "/methode/films/porter-escalier-n08-r456.mp4",
+   "affiche": "/methode/films/porter-escalier-n08-r456-affiche.jpg",
+   "titre": "N0.8 climbs three steps carrying a box (1 of 8)",
+   "legende": "N0.8 (38 cm) climbs three 2 cm steps carrying a 50 g box between its arms, then walks across the landing without losing it: it is the only one of 8 replayed starts that succeeds (R-456, 1 of 8; the others lose the box on the landing or fall). The box slowly slides toward its hands. Replayed on a processor, 10 s. Simulated.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-453",
    "src": "/methode/films/escalier-n08-r453.mp4",
