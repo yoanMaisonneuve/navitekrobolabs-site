@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-25 20:53",
+  "mis_a_jour": "2026-12-25 22:25",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -83,17 +83,19 @@
         "Depuis 2,2 m/s, il ne l'apprend pas, même avec des départs tirés des seules marches rapides : 6, 8 et 2 sur 32 (R-432).",
         "N0.1, notre robot de 37,5 cm, l'apprend lentement : 1 à 11 sur 32 en 60 M de pas (R-433) ; environ 20 sur 32 à 150 M, sur trois graines (R-434). Ceux qui manquent tombent au moment où la politique debout prend la main.",
         "L'instant du pas où la politique debout prend la main décide presque tout : à un dixième de seconde près, la même politique s'arrête 8 ou 31 fois sur 32. Bien placé, le changement suffit aux trois politiques de R-434, sans rien réapprendre (le premier essai des pistes).",
-        "Une règle qu'un robot peut appliquer suffit : passer la main 0,16 s après la pose du pied gauche arrête N0.1 28 à 32 fois sur 32, pour trois politiques et deux jeux de départs, sans rien réapprendre (contre 20 en moyenne au moment fixe). La marge n'est que de 20 ms, et passée à la pose du pied gauche elle-même, la main fait tomber presque tous les robots."
+        "Une règle qu'un robot peut appliquer suffit : passer la main 0,16 s après la pose du pied gauche arrête N0.1 28 à 32 fois sur 32, pour trois politiques et deux jeux de départs, sans rien réapprendre (contre 20 en moyenne au moment fixe). La marge n'est que de 20 ms, et passée à la pose du pied gauche elle-même, la main fait tomber presque tous les robots.",
+        "Le pas manquant ne s'apprend pas par des départs ciblés : après 40 M de pas dont la moitié des départs pris juste après la pose du pied gauche, la main passée à cet instant fait encore tomber presque tous les robots (5, 0 et 1 arrêtés sur 32). Le trou se rétrécit d'une ou deux décisions, sans plus (R-443). La règle du pied reste la solution."
       ],
       "en_cours": null,
-      "prochaine_attaque": "Élargir la marge de 20 ms : apprendre à la politique debout à prendre la main à toutes les phases du pas ; puis la même règle sur H1 lancé à 2,2 m/s ; puis mesurer le délai d'un vrai capteur de contact de pied.",
+      "prochaine_attaque": "Une marche qui sait s'arrêter elle-même, pour que le passage de main disparaisse ; la règle du pied sur H1 lancé à 2,2 m/s ; puis mesurer le délai d'un vrai capteur de contact de pied (la marge est de 20 ms).",
       "etudes": [
         "R-424",
         "R-425",
         "R-428",
         "R-432",
         "R-433",
-        "R-434"
+        "R-434",
+        "R-443"
       ],
       "pistes": [
         {
@@ -160,7 +162,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "Le fondu d'abord : 5 minutes de portable, aucun apprentissage, et il dit si N0.1 tombe à cause de la coupure ou de son corps. Pour H1 lancé à 2,2 m/s, le calcul du point de capture (1 minute) dit si l'échec de R-432 est structurel avant de payer une autre course."
+      "recommandation": "Pour le robot imprimé, la règle du pied suffit déjà : mesurer d'abord le délai d'un capteur de contact de pied, puisque la marge n'est que de 20 ms. Pour H1 lancé à 2,2 m/s, le calcul du point de capture (1 minute) dit si l'échec de R-432 est structurel avant de payer une autre course."
     },
     {
       "id": "P3",

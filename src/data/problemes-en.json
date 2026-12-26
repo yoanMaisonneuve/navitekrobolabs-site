@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-25 20:53",
+  "mis_a_jour": "2026-12-25 22:25",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -83,17 +83,19 @@
         "From 2.2 m/s it does not learn it, even with starts drawn only from fast walks: 6, 8 and 2 out of 32 (R-432).",
         "N0.1, our 37.5 cm robot, learns it slowly: 1 to 11 out of 32 in 60 M steps (R-433); about 20 out of 32 at 150 M, on three seeds (R-434). Those that fail fall at the moment the standing policy takes over.",
         "The moment in the step when the standing policy takes over decides almost everything: a tenth of a second apart, the same policy stops 8 or 31 times out of 32. Well placed, the switch is enough for all three policies of R-434, with nothing relearned (the first trial of the leads).",
-        "A rule a robot can apply is enough: handing over 0.16 s after the left foot lands stops N0.1 28 to 32 times out of 32, for three policies and two sets of starts, with nothing relearned (against 20 on average at a fixed moment). The margin is only 20 ms, and handing over at the left foot strike itself makes almost every robot fall."
+        "A rule a robot can apply is enough: handing over 0.16 s after the left foot lands stops N0.1 28 to 32 times out of 32, for three policies and two sets of starts, with nothing relearned (against 20 on average at a fixed moment). The margin is only 20 ms, and handing over at the left foot strike itself makes almost every robot fall.",
+        "The missing step is not learned from targeted starts: after 40 M steps with half the starts taken just after the left foot lands, handing over at that moment still makes almost every robot fall (5, 0 and 1 stopped out of 32). The hole shrinks by one or two decisions, no more (R-443). The foot rule remains the solution."
       ],
       "en_cours": null,
-      "prochaine_attaque": "Widen the 20 ms margin: teach the standing policy to take over at every phase of the step; then the same rule on H1 launched at 2.2 m/s; then measure the delay of a real foot-contact sensor.",
+      "prochaine_attaque": "A walk that knows how to stop by itself, so the handover disappears; the foot rule on H1 launched at 2.2 m/s; then measure the delay of a real foot-contact sensor (the margin is 20 ms).",
       "etudes": [
         "R-424",
         "R-425",
         "R-428",
         "R-432",
         "R-433",
-        "R-434"
+        "R-434",
+        "R-443"
       ],
       "pistes": [
         {
@@ -157,7 +159,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "The crossfade first: 5 minutes on the laptop, no training, and it tells whether N0.1 falls because of the switch or because of its body. For H1 moving at 2.2 m/s, the capture-point calculation (1 minute) tells whether the failure of R-432 is structural before paying for another run."
+      "recommandation": "For the printed robot, the foot rule is already enough: first measure the delay of a foot-contact sensor, since the margin is only 20 ms. For H1 moving at 2.2 m/s, the capture-point calculation (1 minute) tells whether the failure of R-432 is structural before paying for another run."
     },
     {
       "id": "P3",
