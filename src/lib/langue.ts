@@ -10,8 +10,8 @@ const PAGES = path.join(process.cwd(), 'src', 'pages');
 // Les pages dont le nom change d'une langue à l'autre (12.12.2026 : « L'histoire des robots », /histoire/ ↔ /en/history/,
 // navitek-recherche/construire_histoire.py, dyad) : la page française et sa version anglaise, sans barre finale. Le menu, la pastille
 // de langue, les liens hreflang et le plan du site passent par ici.
-// 25.12.2026 : le registre des problèmes ouverts, /problemes/ ↔ /en/problems/.
-const PAIRES: Record<string, string> = { '/histoire': '/en/history', '/problemes': '/en/problems' };
+// 25.12.2026 : le registre des problèmes ouverts, /problemes/ ↔ /en/problems/ ; la carte de la méthode, /methode/ ↔ /en/method/.
+const PAIRES: Record<string, string> = { '/histoire': '/en/history', '/problemes': '/en/problems', '/methode': '/en/method' };
 const INVERSES: Record<string, string> = Object.fromEntries(Object.entries(PAIRES).map(([fr, en]) => [en, fr]));
 
 /** le chemin sans sa barre finale ('/' pour l'accueil) */

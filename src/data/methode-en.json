@@ -1,0 +1,1989 @@
+{
+ "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
+ "langue": "en",
+ "calcule": "2026-12-25 19:32",
+ "n_etudes": 113,
+ "cases_possibles": 69,
+ "compte": {
+  "score": 7,
+  "acquis": 6,
+  "brouillard": 46,
+  "sans_objet": 22,
+  "mur": 3,
+  "retiree": 1,
+  "ouverte": 2,
+  "processeur+": 1,
+  "scripte": 3
+ },
+ "etats": [
+  {
+   "id": "acquis",
+   "mot": "Learned",
+   "def": "Learned, and the movement has the form of a human’s: checked.",
+   "grille": true,
+   "n": 6
+  },
+  {
+   "id": "score",
+   "mot": "Score only",
+   "def": "The goal is reached (the score), but the movement does not have a human form, or its form was not judged.",
+   "grille": true,
+   "n": 7
+  },
+  {
+   "id": "processeur+",
+   "mot": "Test held",
+   "def": "A quick test, replayed on the laptop’s processor, says yes; not yet a full study.",
+   "grille": true,
+   "n": 1
+  },
+  {
+   "id": "scripte",
+   "mot": "Planned",
+   "def": "The movement is played by a planner, not learned.",
+   "grille": true,
+   "n": 3
+  },
+  {
+   "id": "mur",
+   "mot": "Wall",
+   "def": "Tried; it does not get through yet.",
+   "grille": true,
+   "n": 3
+  },
+  {
+   "id": "processeur-",
+   "mot": "Test failed",
+   "def": "A quick test, replayed on the laptop’s processor, says no.",
+   "grille": false,
+   "n": 0
+  },
+  {
+   "id": "ouverte",
+   "mot": "No verdict",
+   "def": "A study is written or under way; no answer yet.",
+   "grille": true,
+   "n": 2
+  },
+  {
+   "id": "retiree",
+   "mot": "Withdrawn",
+   "def": "The study was withdrawn before it answered.",
+   "grille": true,
+   "n": 1
+  },
+  {
+   "id": "brouillard",
+   "mot": "Never tried",
+   "def": "No study has touched it yet: this is the fog.",
+   "grille": true,
+   "n": 46
+  },
+  {
+   "id": "sans_objet",
+   "mot": "Not applicable",
+   "def": "This body has nothing to do it with: a fixed arm does not walk, a body without hands does not grasp.",
+   "grille": true,
+   "n": 22
+  }
+ ],
+ "corps": [
+  {
+   "id": "N0.1",
+   "nom": "N0.1",
+   "court": "our robot, 37.5 cm",
+   "dit": "Our 37.5 cm humanoid, with 17 small SG90 servos."
+  },
+  {
+   "id": "N0.8",
+   "nom": "N0.8",
+   "court": "stronger motors",
+   "dit": "Our humanoid with stronger motors."
+  },
+  {
+   "id": "H1",
+   "nom": "H1",
+   "court": "Unitree H1, no hands",
+   "dit": "Unitree’s H1, as the public HumanoidBench test bench describes it, without hands."
+  },
+  {
+   "id": "h1hand",
+   "nom": "H1 hands",
+   "court": "H1 with hands",
+   "dit": "The same H1, with hands."
+  },
+  {
+   "id": "N2",
+   "nom": "N2",
+   "court": "1 m, grippers",
+   "dit": "Our humanoid the size of a small child (0.94 m, 12 kg, 20 servos), with 5 cm grippers."
+  },
+  {
+   "id": "bras-n2",
+   "nom": "Arm",
+   "court": "N2’s arm, fixed",
+   "dit": "N2’s arm on its own, mounted fixed."
+  },
+  {
+   "id": "B0",
+   "nom": "B0",
+   "court": "SO-ARM100, fixed",
+   "dit": "An SO-ARM100 arm mounted as a shoulder, fixed."
+  }
+ ],
+ "gestes": [
+  {
+   "id": "G01",
+   "nom": "Posture",
+   "dit": "Take a pose and hold it, without moving the feet.",
+   "vide": false
+  },
+  {
+   "id": "G02",
+   "nom": "Locomotion",
+   "dit": "Move at the requested speed and heading: walk, run.",
+   "vide": false
+  },
+  {
+   "id": "G03",
+   "nom": "Targeted step",
+   "dit": "Put a foot on a precise spot and shift the weight onto it: a stair step.",
+   "vide": false
+  },
+  {
+   "id": "G04",
+   "nom": "Recover",
+   "dit": "Get back to a stable pose from imbalance: a push, stopping a walk, a fall.",
+   "vide": false
+  },
+  {
+   "id": "G05",
+   "nom": "Body impulse",
+   "dit": "Launch one’s own body: take off, jump, swing.",
+   "vide": true
+  },
+  {
+   "id": "G06",
+   "nom": "Reach",
+   "dit": "Bring the hand to a precise point.",
+   "vide": false
+  },
+  {
+   "id": "G07",
+   "nom": "Grasp",
+   "dit": "Take hold of an object, a handle or a tool.",
+   "vide": false
+  },
+  {
+   "id": "G08",
+   "nom": "Place",
+   "dit": "Set the held object on a target and let go without a bounce.",
+   "vide": false
+  },
+  {
+   "id": "G09",
+   "nom": "Carry",
+   "dit": "Move a held object, walking or not.",
+   "vide": true
+  },
+  {
+   "id": "G10",
+   "nom": "Directed force",
+   "dit": "Push, hold against, screw: a chosen force on an object.",
+   "vide": true
+  },
+  {
+   "id": "G11",
+   "nom": "Follow in contact",
+   "dit": "Keep contact along a path: the arc of a door, a cutting line.",
+   "vide": true
+  },
+  {
+   "id": "G12",
+   "nom": "Propel an object",
+   "dit": "Give an object a chosen speed: throw, hit, kick.",
+   "vide": false
+  },
+  {
+   "id": "G13",
+   "nom": "Catch in flight",
+   "dit": "Catch a moving object and stop it close to oneself.",
+   "vide": true
+  }
+ ],
+ "grille": {
+  "N0.1|G01": {
+   "etat": "score",
+   "etudes": [
+    "R-426"
+   ]
+  },
+  "N0.1|G02": {
+   "etat": "acquis",
+   "etudes": [
+    "R-441",
+    "R-439",
+    "R-438",
+    "R-430",
+    "R-429",
+    "R-427",
+    "R-426",
+    "R-422-E2",
+    "R-422",
+    "R-419",
+    "R-413",
+    "R-408",
+    "R-398",
+    "R-354-tour",
+    "R-346",
+    "R-343",
+    "R-345"
+   ]
+  },
+  "N0.1|G03": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.1|G04": {
+   "etat": "score",
+   "etudes": [
+    "R-434",
+    "R-433",
+    "R-413",
+    "R-408"
+   ]
+  },
+  "N0.1|G05": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.1|G06": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.1|G07": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "N0.1|G08": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "N0.1|G09": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "N0.1|G10": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.1|G11": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.1|G12": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.1|G13": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "N0.8|G01": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.8|G02": {
+   "etat": "score",
+   "etudes": [
+    "R-354-tour"
+   ]
+  },
+  "N0.8|G03": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.8|G04": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.8|G05": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.8|G06": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.8|G07": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "N0.8|G08": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "N0.8|G09": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "N0.8|G10": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.8|G11": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.8|G12": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N0.8|G13": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "H1|G01": {
+   "etat": "score",
+   "etudes": [
+    "R-337"
+   ]
+  },
+  "H1|G02": {
+   "etat": "acquis",
+   "etudes": [
+    "R-396",
+    "R-388",
+    "R-385-C3",
+    "R-384-C2s",
+    "R-383-C1p",
+    "R-382-C2p",
+    "R-381-C2",
+    "R-381-C1",
+    "R-379-7",
+    "R-379-1",
+    "R-373",
+    "R-371-2",
+    "R-371-1",
+    "R-347-BCD",
+    "R-337",
+    "R-347-F",
+    "R-347-E"
+   ]
+  },
+  "H1|G03": {
+   "etat": "mur",
+   "etudes": [
+    "R-407",
+    "R-405",
+    "R-403",
+    "R-371-2"
+   ]
+  },
+  "H1|G04": {
+   "etat": "score",
+   "etudes": [
+    "R-432",
+    "R-428",
+    "R-425",
+    "R-424"
+   ]
+  },
+  "H1|G05": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "H1|G06": {
+   "etat": "retiree",
+   "etudes": [
+    "R-395"
+   ]
+  },
+  "H1|G07": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "H1|G08": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "H1|G09": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "H1|G10": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "H1|G11": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "H1|G12": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "H1|G13": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "h1hand|G01": {
+   "etat": "score",
+   "etudes": [
+    "R-359",
+    "R-358-P"
+   ]
+  },
+  "h1hand|G02": {
+   "etat": "acquis",
+   "etudes": [
+    "R-423",
+    "R-379-4",
+    "R-377",
+    "R-368",
+    "R-371-5",
+    "R-364",
+    "R-359"
+   ]
+  },
+  "h1hand|G03": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "h1hand|G04": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "h1hand|G05": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "h1hand|G06": {
+   "etat": "mur",
+   "etudes": [
+    "R-395",
+    "R-358-AS"
+   ]
+  },
+  "h1hand|G07": {
+   "etat": "mur",
+   "etudes": [
+    "R-358-AS"
+   ]
+  },
+  "h1hand|G08": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "h1hand|G09": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "h1hand|G10": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "h1hand|G11": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "h1hand|G12": {
+   "etat": "ouverte",
+   "etudes": [
+    "R-356-B1"
+   ]
+  },
+  "h1hand|G13": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N2|G01": {
+   "etat": "score",
+   "etudes": [
+    "R-431",
+    "R-418",
+    "R-417",
+    "R-416",
+    "R-412",
+    "R-401",
+    "R-393",
+    "R-391",
+    "R-357"
+   ]
+  },
+  "N2|G02": {
+   "etat": "acquis",
+   "etudes": [
+    "R-435",
+    "R-436",
+    "R-431",
+    "R-393",
+    "R-391",
+    "R-357"
+   ]
+  },
+  "N2|G03": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N2|G04": {
+   "etat": "processeur+",
+   "etudes": [
+    "R-416"
+   ]
+  },
+  "N2|G05": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N2|G06": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N2|G07": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N2|G08": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N2|G09": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N2|G10": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N2|G11": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "N2|G12": {
+   "etat": "ouverte",
+   "etudes": [
+    "R-356-B1"
+   ]
+  },
+  "N2|G13": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "bras-n2|G01": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "bras-n2|G02": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "bras-n2|G03": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "bras-n2|G04": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "bras-n2|G05": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "bras-n2|G06": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "bras-n2|G07": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "bras-n2|G08": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "bras-n2|G09": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "bras-n2|G10": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "bras-n2|G11": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "bras-n2|G12": {
+   "etat": "acquis",
+   "etudes": [
+    "R-392",
+    "R-390",
+    "R-387-DJ",
+    "R-386",
+    "R-380-DA",
+    "R-379-6",
+    "R-376",
+    "R-374",
+    "R-372-E2",
+    "R-372-E1",
+    "R-372-D",
+    "R-370-C",
+    "R-370-B",
+    "R-370-A",
+    "R-366",
+    "R-362"
+   ]
+  },
+  "bras-n2|G13": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "B0|G01": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "B0|G02": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "B0|G03": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "B0|G04": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "B0|G05": {
+   "etat": "sans_objet",
+   "etudes": []
+  },
+  "B0|G06": {
+   "etat": "scripte",
+   "etudes": [
+    "R-399"
+   ]
+  },
+  "B0|G07": {
+   "etat": "scripte",
+   "etudes": [
+    "R-399"
+   ]
+  },
+  "B0|G08": {
+   "etat": "scripte",
+   "etudes": [
+    "R-399"
+   ]
+  },
+  "B0|G09": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "B0|G10": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "B0|G11": {
+   "etat": "brouillard",
+   "etudes": []
+  },
+  "B0|G12": {
+   "etat": "acquis",
+   "etudes": [
+    "R-411",
+    "R-406",
+    "R-402-DJB",
+    "R-394-B0",
+    "R-386",
+    "R-379-5",
+    "R-371-6",
+    "R-366",
+    "R-362"
+   ]
+  },
+  "B0|G13": {
+   "etat": "brouillard",
+   "etudes": []
+  }
+ },
+ "etudes": {
+  "R-347-E": {
+   "id": "R-347-E",
+   "date": "2026-12-16",
+   "etat": "score",
+   "resume": "A reference pose for the arms, added to H1’s training: it walks more sideways than without it. Removed from the method.",
+   "reponse": "oui"
+  },
+  "R-347-F": {
+   "id": "R-347-F",
+   "date": "2026-12-16",
+   "etat": "mur",
+   "resume": "Giving H1 the gait N0.1 learned, angle for angle: no, H1 does worse than starting from scratch.",
+   "reponse": "non"
+  },
+  "R-345": {
+   "id": "R-345",
+   "date": "2026-12-16",
+   "etat": "mur",
+   "resume": "Before the general method: beating N0.1’s record (64 to 66 cm/s) by tuning its command schedule, with more simulated worlds in parallel. No.",
+   "reponse": "non"
+  },
+  "R-337": {
+   "id": "R-337",
+   "date": "2026-12-11",
+   "etat": "score",
+   "resume": "Before the general method: H1 learns from scratch to stand, walk and run, at the thresholds of the public HumanoidBench test bench; the form is not judged.",
+   "reponse": null
+  },
+  "R-343": {
+   "id": "R-343",
+   "date": "2026-12-15",
+   "etat": "score",
+   "resume": "Before the general method: does N0.1, trained from scratch, catch up with its best runs in one hour of compute, and do 16,384 simulated worlds beat 4,096? Yes.",
+   "reponse": "oui"
+  },
+  "R-346": {
+   "id": "R-346",
+   "date": "2026-12-16",
+   "etat": "retiree",
+   "resume": "Before the general method: a new family of N0.1 training runs, to go past 65.73 cm/s. Withdrawn before its verdict.",
+   "reponse": null
+  },
+  "R-347-BCD": {
+   "id": "R-347-BCD",
+   "date": "2026-12-16",
+   "etat": "mur",
+   "resume": "Extending the reference pose to H1’s legs, as the starting point of each of its 19 motors, at three strengths: no.",
+   "reponse": "non"
+  },
+  "R-354-tour": {
+   "id": "R-354-tour",
+   "date": "2026-12-17",
+   "etat": "score",
+   "resume": "The safe speed of N0.8 and N0.1: the highest, of at least 0.40 m/s, at which no start from standstill falls within 20 s. Measured, on three policies per body.",
+   "reponse": "oui"
+  },
+  "R-356-B1": {
+   "id": "R-356-B1",
+   "date": "2026-12-17",
+   "etat": "ouverte",
+   "resume": "The first training of a throw as smooth as a human’s, on two legged bodies. In preparation: not started yet.",
+   "reponse": null
+  },
+  "R-358-AS": {
+   "id": "R-358-AS",
+   "date": "2026-12-17",
+   "etat": "mur",
+   "resume": "H1 with hands learns from scratch to reach and to grasp, at the HumanoidBench thresholds, five seeds per task: none passes.",
+   "reponse": "non"
+  },
+  "R-358-P": {
+   "id": "R-358-P",
+   "date": "2026-12-17",
+   "etat": "score",
+   "resume": "H1 with hands does not learn to stand from scratch (0 out of 4). Starting from the policy of H1 without hands, wrists and fingers held still: yes.",
+   "reponse": "oui"
+  },
+  "R-357": {
+   "id": "R-357",
+   "date": "2026-12-17",
+   "etat": "retiree",
+   "resume": "N2’s first cells: standing and walking. Withdrawn before its verdict.",
+   "reponse": null
+  },
+  "R-359": {
+   "id": "R-359",
+   "date": "2026-12-17",
+   "etat": "score",
+   "resume": "A training rule that no longer makes a body pay for its number of motors: H1 with hands (61 commands) stands and walks. It becomes the rule for every new body.",
+   "reponse": "oui"
+  },
+  "R-362": {
+   "id": "R-362",
+   "date": "2026-12-17",
+   "etat": "acquis",
+   "resume": "The first throw learned: a ping-pong ball into a small basket, from 0.50 to 0.70 m, on two fixed arms, as smooth as the thresholds require. Yes.",
+   "reponse": "oui"
+  },
+  "R-364": {
+   "id": "R-364",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "Do H1’s walk and run, copied onto H1 with hands (hands held still), pass without learning anything, and does further training keep them? No.",
+   "reponse": "non"
+  },
+  "R-366": {
+   "id": "R-366",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "The small throw at smoothness level 2, the median human’s, resuming the policies of R-362: no.",
+   "reponse": "non"
+  },
+  "R-371-1": {
+   "id": "R-371-1",
+   "date": "2026-12-18",
+   "etat": "score",
+   "resume": "Does H1 walk better, by score, by taking N0.1’s learned gait through its arms? Yes, on two seeds out of three; a single pair of bodies, to be confirmed.",
+   "reponse": "oui"
+  },
+  "R-371-2": {
+   "id": "R-371-2",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "Does H1, with its 19 motors, reach the control’s scores on walking, stairs and the slope? No.",
+   "reponse": "non"
+  },
+  "R-371-5": {
+   "id": "R-371-5",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "Does H1 with hands, started from H1’s policies, keep a score of at least 700 at walking and running throughout training? No.",
+   "reponse": "non"
+  },
+  "R-371-6": {
+   "id": "R-371-6",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "Does B0 throw the light ball into the small basket as smoothly as the median human (level 2)? No.",
+   "reponse": "non"
+  },
+  "R-370-A": {
+   "id": "R-370-A",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "Does the cost of a never-seen combination of known movements fall as the library grows? Measured on N2’s arm, over a sequence of 7 positions: no.",
+   "reponse": "non"
+  },
+  "R-370-B": {
+   "id": "R-370-B",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "Learning “at night”, in replayed batches, against continuous learning, at equal budget: no, continuous stays the rule.",
+   "reponse": "non"
+  },
+  "R-370-C": {
+   "id": "R-370-C",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "Continuous learning, plus a small replay of positions already learned: no, no replay by default.",
+   "reponse": "non"
+  },
+  "R-372-D": {
+   "id": "R-372-D",
+   "date": "2026-12-18",
+   "etat": "acquis",
+   "resume": "Planning during the attempt, with the simulator as the model, then condensing the plans into the policy during “naps”: yes, without reinforcement learning. A perfect model: an upper bound.",
+   "reponse": "oui"
+  },
+  "R-372-E1": {
+   "id": "R-372-E1",
+   "date": "2026-12-18",
+   "etat": "score",
+   "resume": "Continuous learning, plus a nap that searches the simulator for what is not settled yet: yes by score, but the ball sometimes leaves during the wind-up.",
+   "reponse": "oui"
+  },
+  "R-372-E2": {
+   "id": "R-372-E2",
+   "date": "2026-12-18",
+   "etat": "score",
+   "resume": "Continuous learning, plus a nap that recombines pieces of movements already learned (wind up, push, release): yes by score, with the same early release.",
+   "reponse": "oui"
+  },
+  "R-368": {
+   "id": "R-368",
+   "date": "2026-12-18",
+   "etat": "retiree",
+   "resume": "Copying H1’s walk and run onto H1 with hands, freezing part of the training for longer: withdrawn before its verdict.",
+   "reponse": null
+  },
+  "R-373": {
+   "id": "R-373",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "Bringing N0.1’s gait into H1 through the legs too, without it walking worse than from scratch: no. The transfer stays in the arms.",
+   "reponse": "non"
+  },
+  "R-374": {
+   "id": "R-374",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "N2’s arm at smoothness level 3 of the small throw, that of a recorded human throw, resumed from level 2: the feasibility check closes this level.",
+   "reponse": null
+  },
+  "R-376": {
+   "id": "R-376",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "The same level 3, through a redrawn reference movement: feasibility closes it a second time.",
+   "reponse": null
+  },
+  "R-377": {
+   "id": "R-377",
+   "date": "2026-12-18",
+   "etat": "mur",
+   "resume": "Does R-359’s rule carry H1 with hands beyond standing and walking (running, crawling, the slope)? Not settled, one seed per cell; but the cost of three never-trained cells was predicted within 9%.",
+   "reponse": "non"
+  },
+  "R-379-1": {
+   "id": "R-379-1",
+   "date": "2026-12-19",
+   "etat": "retiree",
+   "resume": "H1, with its 19 motors, at the control’s scores on walking, stairs and the slope: withdrawn before its verdict.",
+   "reponse": null
+  },
+  "R-379-4": {
+   "id": "R-379-4",
+   "date": "2026-12-19",
+   "etat": "retiree",
+   "resume": "Does H1 with hands, started from H1’s policies, keep 700 at walking and running? Withdrawn before its verdict.",
+   "reponse": null
+  },
+  "R-379-5": {
+   "id": "R-379-5",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "B0, the light ball at smoothness level 2: no, neither the baskets nor the smoothness. Next: redraw the reference movement (R-386).",
+   "reponse": "non"
+  },
+  "R-379-6": {
+   "id": "R-379-6",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "N2’s arm, as smooth as the recorded human throw (level 3): no.",
+   "reponse": "non"
+  },
+  "R-379-7": {
+   "id": "R-379-7",
+   "date": "2026-12-19",
+   "etat": "retiree",
+   "resume": "Does H1 walk at least as well as from scratch by copying N0.1’s walking pose with its legs? Withdrawn before its verdict.",
+   "reponse": null
+  },
+  "R-380-DA": {
+   "id": "R-380-DA",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "Planning during the attempt with a model learned from the attempts alone, instead of the simulator: no, by score. Next: a twin, the simulator recalibrated on the attempts.",
+   "reponse": "non"
+  },
+  "R-381-C1": {
+   "id": "R-381-C1",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "H1’s walk learned by starting from the pose of a human walk: does it keep form and score? No, the score drops.",
+   "reponse": "non"
+  },
+  "R-381-C2": {
+   "id": "R-381-C2",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "H1’s walk learned by stopping the attempt at the first form fault: no, the form is not there.",
+   "reponse": "non"
+  },
+  "R-382-C2p": {
+   "id": "R-382-C2p",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "The same, with one more fault, the swaying pelvis: no, neither form nor score.",
+   "reponse": "non"
+  },
+  "R-383-C1p": {
+   "id": "R-383-C1p",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "Half the starts at the human pose, the other half at the usual pose: no, the form is lost. The starting pose leaves the method.",
+   "reponse": "non"
+  },
+  "R-384-C2s": {
+   "id": "R-384-C2s",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "Stopping on faults, the pelvis fault counted only once the score takes off: no, the form is not there.",
+   "reponse": "non"
+  },
+  "R-385-C3": {
+   "id": "R-385-C3",
+   "date": "2026-12-19",
+   "etat": "processeur-",
+   "resume": "Can an automatic form grid, checked every 5 minutes, stop early the training runs that will end without form? No: it would have stopped a good walk.",
+   "reponse": "non"
+  },
+  "R-386": {
+   "id": "R-386",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "The reference throw redrawn, closer to the human hand: does it pass the blocked levels? No.",
+   "reponse": "non"
+  },
+  "R-388": {
+   "id": "R-388",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "Does a score of the relations of a human walk (arms opposite the legs, symmetry, balance), multiplied by progress, teach the form? No: it does not even rank the walks.",
+   "reponse": "non"
+  },
+  "R-387-DJ": {
+   "id": "R-387-DJ",
+   "date": "2026-12-19",
+   "etat": "acquis",
+   "resume": "Planning during the attempt in a digital twin, the simulator recalibrated on the trajectories of the arm’s attempts: yes.",
+   "reponse": "oui"
+  },
+  "R-391": {
+   "id": "R-391",
+   "date": "2026-12-19",
+   "etat": "mur",
+   "resume": "Does N2 learn to walk and to stand, and with what form? No: walking misses the score, the posture misses the form.",
+   "reponse": "non"
+  },
+  "R-390": {
+   "id": "R-390",
+   "date": "2026-12-19",
+   "etat": "processeur+",
+   "resume": "If the real arm has delay or play the twin lacks, is recalibrating the settings alone enough? Yes, in a quick test: up to 1 to 2° of play and 60 ms of delay.",
+   "reponse": "non"
+  },
+  "R-393": {
+   "id": "R-393",
+   "date": "2026-12-22",
+   "etat": "mur",
+   "resume": "N2 with one more ankle joint: stand without hopping and walk without falling sideways, trunk upright? No for the form; but the ankle removes the sideways falls.",
+   "reponse": "non"
+  },
+  "R-392": {
+   "id": "R-392",
+   "date": "2026-12-22",
+   "etat": "processeur+",
+   "resume": "Is a single twin enough, against a set of twins? Yes, in a quick test: the plan’s margin is enough, the set does not help.",
+   "reponse": "non"
+  },
+  "R-395": {
+   "id": "R-395",
+   "date": "2026-12-22",
+   "etat": "retiree",
+   "resume": "Reaching a point within arm’s length, feet still and trunk upright, on H1 with and without hands: withdrawn before its verdict.",
+   "reponse": null
+  },
+  "R-394-B0": {
+   "id": "R-394-B0",
+   "date": "2026-12-22",
+   "etat": "mur",
+   "resume": "The planner in a recalibrated twin, carried over to a second arm, B0: no, one seed out of three.",
+   "reponse": "non"
+  },
+  "R-396": {
+   "id": "R-396",
+   "date": "2026-12-23",
+   "etat": "acquis",
+   "resume": "A recorded human walk given to H1 as input, training correcting the next pose: yes, the human form. It is the recipe for every movement whose form is judged.",
+   "reponse": "oui"
+  },
+  "R-398": {
+   "id": "R-398",
+   "date": "2026-12-23",
+   "etat": "processeur-",
+   "resume": "Can a form grid serve as a hard rule for a walk search on N0.1? No, in a quick test: shuffling 2 cm fills it without walking.",
+   "reponse": "non"
+  },
+  "R-399": {
+   "id": "R-399",
+   "date": "2026-12-23",
+   "etat": "scripte",
+   "resume": "Does our coordination rule keep its price from four to eight arms? Yes; the limit becomes the planner’s computation. The movements are played by a planner, not learned.",
+   "reponse": "oui"
+  },
+  "R-401": {
+   "id": "R-401",
+   "date": "2026-12-23",
+   "etat": "mur",
+   "resume": "Does penalising both feet in the air remove at least half of N2’s hopping while standing? No.",
+   "reponse": "non"
+  },
+  "R-402-DJB": {
+   "id": "R-402-DJB",
+   "date": "2026-12-23",
+   "etat": "acquis",
+   "resume": "The planner judges its plans on 64 disturbed starts, in B0’s twin: yes, the transfer to the second arm goes through.",
+   "reponse": "oui"
+  },
+  "R-403": {
+   "id": "R-403",
+   "date": "2026-12-23",
+   "etat": "mur",
+   "resume": "R-396’s recipe on a second movement, stairs: no. It holds for walking on flat ground.",
+   "reponse": "non"
+  },
+  "R-405": {
+   "id": "R-405",
+   "date": "2026-12-23",
+   "etat": "mur",
+   "resume": "Stairs, with a wider correction allowed: no; the form does not move.",
+   "reponse": "non"
+  },
+  "R-406": {
+   "id": "R-406",
+   "date": "2026-12-23",
+   "etat": "acquis",
+   "resume": "Assembling confirmed movements: the price of a new combination is a coupling test, not a training run. Yes.",
+   "reponse": "oui"
+  },
+  "R-407": {
+   "id": "R-407",
+   "date": "2026-12-23",
+   "etat": "mur",
+   "resume": "Stairs, with both feet in the air forbidden: no. The human reference walk puts the foot down without slowing.",
+   "reponse": "non"
+  },
+  "R-408": {
+   "id": "R-408",
+   "date": "2026-12-23",
+   "etat": "mur",
+   "resume": "On N0.1, searching for a correction plan in the world, in a recalibrated twin or in a wrong twin: no. On a legged body, training takes over again.",
+   "reponse": "non"
+  },
+  "R-411": {
+   "id": "R-411",
+   "date": "2026-12-23",
+   "etat": "acquis",
+   "resume": "Throwing into a basket moving at a changing speed, read by a camera, without relearning the movement: yes, by aiming where the basket will be.",
+   "reponse": "oui"
+  },
+  "R-413": {
+   "id": "R-413",
+   "date": "2026-12-23",
+   "etat": "score",
+   "resume": "Is a policy that learns to absorb a push in a recalibrated twin as good, in the world, as one that learns it in the world? Yes: learning without a single real step.",
+   "reponse": "oui"
+  },
+  "R-412": {
+   "id": "R-412",
+   "date": "2026-12-24",
+   "etat": "processeur+",
+   "resume": "Where does N2’s shuffling while standing come from? A calm rule at rest, and the policy only after a push: yes, in a quick test, on both legs.",
+   "reponse": "non"
+  },
+  "R-416": {
+   "id": "R-416",
+   "date": "2026-12-24",
+   "etat": "processeur+",
+   "resume": "N2’s posture under a harder push, noisy sensors, delayed commands, a wrong model: each flaw alone holds, in a quick test, except sensor noise.",
+   "reponse": "non"
+  },
+  "R-417": {
+   "id": "R-417",
+   "date": "2026-12-24",
+   "etat": "processeur+",
+   "resume": "A filter between the noisy measurements and N2’s posture: yes, in a quick test, under noise alone; the four flaws together still break it.",
+   "reponse": "non"
+  },
+  "R-418": {
+   "id": "R-418",
+   "date": "2026-12-24",
+   "etat": "processeur-",
+   "resume": "Behind its filter, under noise, which flaw breaks N2’s posture? In a quick test: 20 ms of delay breaks it; a push or a centre of mass 2 cm off does not.",
+   "reponse": "non"
+  },
+  "R-419": {
+   "id": "R-419",
+   "date": "2026-12-24",
+   "etat": "processeur-",
+   "resume": "Does a twin recalibrated on four numbers tell the truth when the robot has play, dry friction or delay? In a quick test: true with 20 ms of delay, too optimistic with play or friction.",
+   "reponse": "non"
+  },
+  "R-422": {
+   "id": "R-422",
+   "date": "2026-12-24",
+   "etat": "processeur+",
+   "resume": "Does correcting the command of a servo with a dead zone (play where it does not respond) give N0.1 back its walk without relearning? Yes, in a quick test, if the angle is read to within 0.25°.",
+   "reponse": "non"
+  },
+  "R-422-E2": {
+   "id": "R-422-E2",
+   "date": "2026-12-24",
+   "etat": "mur",
+   "resume": "N0.1 learns with an unknown dead zone: it handles it fully (128 out of 128), but the knee hits its maximum force too often. No, by the rule set beforehand.",
+   "reponse": "non"
+  },
+  "R-423": {
+   "id": "R-423",
+   "date": "2026-12-24",
+   "etat": "acquis",
+   "resume": "R-396’s form recipe on H1 with hands: 700 reached at 20.05 million steps, for 20 predicted, and the human form on all three seeds. Yes.",
+   "reponse": "oui"
+  },
+  "R-424": {
+   "id": "R-424",
+   "date": "2026-12-24",
+   "etat": "processeur-",
+   "resume": "Do two H1 policies learned separately chain without a fall? Starting, yes, for the walk learned from scratch; stopping, no: it falls a second after the switch.",
+   "reponse": "non"
+  },
+  "R-425": {
+   "id": "R-425",
+   "date": "2026-12-24",
+   "etat": "score",
+   "resume": "Does H1’s standing policy, resumed with moving starts, learn to stop a walking robot? At 40 million steps, 32 out of 32 stop, then the stop is lost: no, by the rule set beforehand.",
+   "reponse": "non"
+  },
+  "R-426": {
+   "id": "R-426",
+   "date": "2026-12-24",
+   "etat": "score",
+   "resume": "N0.1 enters H1’s chain through the description of its body: standing at 6.1 million steps, walking at 24.1. The walking cost, predicted from standing, misses by a factor of 3.",
+   "reponse": "non"
+  },
+  "R-427": {
+   "id": "R-427",
+   "date": "2026-12-24",
+   "etat": "ouverte",
+   "resume": "Does penalising the knee for hitting its maximum, during training with the unknown dead zone, give it back its margin? Waiting.",
+   "reponse": null
+  },
+  "R-428": {
+   "id": "R-428",
+   "date": "2026-12-24",
+   "etat": "score",
+   "resume": "Does H1’s stop, chosen at the best checkpoint on separate starts, hold on three new seeds? Yes: 32, 31 and 32 robots out of 32 stop, against 12, 10 and 15 for the control.",
+   "reponse": "oui"
+  },
+  "R-429": {
+   "id": "R-429",
+   "date": "2026-12-25",
+   "etat": "mur",
+   "resume": "Can N0.1’s run be predicted from its two measured cells? No: it does not run at 2.2 m/s, it caps at 0.60 m/s. The body, not the method.",
+   "reponse": "non"
+  },
+  "R-430": {
+   "id": "R-430",
+   "date": "2026-12-25",
+   "etat": "acquis",
+   "resume": "R-396’s form recipe carried over to N0.1, with a human walk scaled to its size: yes. 16 robots out of 16 standing, 0.47 m/s, the cost predicted from the neighbouring task.",
+   "reponse": "oui"
+  },
+  "R-432": {
+   "id": "R-432",
+   "date": "2026-12-25",
+   "etat": "mur",
+   "resume": "With only fast starts, does H1 learn to stop from 2.2 m/s? No (6, 8 and 2 out of 32). Next: slow down first.",
+   "reponse": "non"
+  },
+  "R-433": {
+   "id": "R-433",
+   "date": "2026-12-25",
+   "etat": "score",
+   "resume": "H1’s stopping recipe carried over to N0.1, in 60 million steps: barely (1, 11 and 4 out of 32). It falls within a second of the switch.",
+   "reponse": "non"
+  },
+  "R-431": {
+   "id": "R-431",
+   "date": "2026-12-25",
+   "etat": "score",
+   "resume": "N2 enters H1’s chain through the description of its body: standing at 6.1 million steps, walking at 18.1, close to the announced price (24.1). Walking costs about the same on three bodies.",
+   "reponse": "oui"
+  },
+  "R-434": {
+   "id": "R-434",
+   "date": "2026-12-25",
+   "etat": "score",
+   "resume": "Does N0.1’s stop only lack time (150 million steps instead of 60)? No: it is learned slowly, about 20 robots out of 32 at the end, for 28 required.",
+   "reponse": "non"
+  },
+  "R-436": {
+   "id": "R-436",
+   "date": "2026-12-25",
+   "etat": "score",
+   "resume": "Does N2 run at H1’s price? It runs (3.2 to 3.6 m/s), but at 70 million steps, 2.7 times H1: no, by the rule. The same price holds for walking, not running.",
+   "reponse": "non"
+  },
+  "R-435": {
+   "id": "R-435",
+   "date": "2026-12-25",
+   "etat": "acquis",
+   "resume": "R-396’s form recipe carried over to N2, angle for angle, with the cadence adjusted: yes. 16 robots out of 16 standing, 0.79 m/s, heading straight; the cost predicted within 0.5% from N0.1.",
+   "reponse": "oui"
+  },
+  "R-438": {
+   "id": "R-438",
+   "date": "2026-12-25",
+   "etat": "score",
+   "resume": "The wall of N0.1’s run: the force of its servos under its weight, or their power? The force: 1.6 times more force makes it run 55% faster (0.64 and 0.70 m/s); more power alone does not.",
+   "reponse": "oui"
+  },
+  "R-439": {
+   "id": "R-439",
+   "date": "2026-12-25",
+   "etat": "ouverte",
+   "resume": "Does the force gain repeat on two new seeds, and how far does N0.1 run in 100 million steps? Waiting.",
+   "reponse": null
+  },
+  "R-441": {
+   "id": "R-441",
+   "date": "2026-12-25",
+   "etat": "ouverte",
+   "resume": "Are four stronger servos, at the hip and ankle roll joints, enough to make N0.1 run? (under way)",
+   "reponse": null
+  },
+  "R-440": {
+   "id": "R-440",
+   "date": "2026-12-25",
+   "etat": "ouverte",
+   "resume": "N0.8’s course, block 1: holding a box squeezed between its two arms, standing, like a two-finger gripper (under way).",
+   "reponse": null
+  }
+ },
+ "routes": [
+  {
+   "id": "gestes",
+   "court": "Movements",
+   "titre": "The library of movements",
+   "question": "Can each movement be learned, with a human form, on each body?",
+   "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness.",
+   "brouillard": "Stairs: H1 climbs without falling, but trotting, not walking (R-403). Grasping and carrying for a body without hands: N0.8 squeezes a box between its two arms, the first block of a course (R-440, under way). Four movements out of thirteen have never been tried.",
+   "brut": false,
+   "n": 32,
+   "compte": {
+    "acquis": 3,
+    "score": 3,
+    "processeur+": 1,
+    "mur": 20,
+    "processeur-": 2,
+    "ouverte": 1,
+    "retiree": 2
+   },
+   "points": [
+    {
+     "id": "R-347-E",
+     "etat": "score"
+    },
+    {
+     "id": "R-345",
+     "etat": "mur"
+    },
+    {
+     "id": "R-337",
+     "etat": "score"
+    },
+    {
+     "id": "R-343",
+     "etat": "score"
+    },
+    {
+     "id": "R-346",
+     "etat": "retiree"
+    },
+    {
+     "id": "R-347-BCD",
+     "etat": "mur"
+    },
+    {
+     "id": "R-356-B1",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-358-AS",
+     "etat": "mur"
+    },
+    {
+     "id": "R-362",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-366",
+     "etat": "mur"
+    },
+    {
+     "id": "R-371-2",
+     "etat": "mur"
+    },
+    {
+     "id": "R-371-6",
+     "etat": "mur"
+    },
+    {
+     "id": "R-374",
+     "etat": "mur"
+    },
+    {
+     "id": "R-376",
+     "etat": "mur"
+    },
+    {
+     "id": "R-379-5",
+     "etat": "mur"
+    },
+    {
+     "id": "R-379-6",
+     "etat": "mur"
+    },
+    {
+     "id": "R-381-C1",
+     "etat": "mur"
+    },
+    {
+     "id": "R-381-C2",
+     "etat": "mur"
+    },
+    {
+     "id": "R-382-C2p",
+     "etat": "mur"
+    },
+    {
+     "id": "R-383-C1p",
+     "etat": "mur"
+    },
+    {
+     "id": "R-384-C2s",
+     "etat": "mur"
+    },
+    {
+     "id": "R-385-C3",
+     "etat": "processeur-"
+    },
+    {
+     "id": "R-386",
+     "etat": "mur"
+    },
+    {
+     "id": "R-395",
+     "etat": "retiree"
+    },
+    {
+     "id": "R-396",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-398",
+     "etat": "processeur-"
+    },
+    {
+     "id": "R-401",
+     "etat": "mur"
+    },
+    {
+     "id": "R-403",
+     "etat": "mur"
+    },
+    {
+     "id": "R-405",
+     "etat": "mur"
+    },
+    {
+     "id": "R-407",
+     "etat": "mur"
+    },
+    {
+     "id": "R-411",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-412",
+     "etat": "processeur+"
+    }
+   ]
+  },
+  {
+   "id": "composition",
+   "court": "Compose",
+   "titre": "Composing and chaining",
+   "question": "Does a movement made of known pieces cost less than one learned from scratch?",
+   "front": "On H1, going from standing to walking costs nothing (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, stopping depends almost entirely on the moment in the step when the standing policy takes over: well placed, it succeeds 26 to 31 times out of 32 for three policies, with nothing relearned.",
+   "brouillard": "Turning that right moment into a rule a robot can apply (at a foot contact: being tried). From 2.2 m/s, the first step H1 would need is 85 % of its longest stride: stopping in one step is almost out of reach (R-432).",
+   "brut": false,
+   "n": 16,
+   "compte": {
+    "acquis": 3,
+    "score": 6,
+    "mur": 5,
+    "processeur-": 1,
+    "ouverte": 1
+   },
+   "points": [
+    {
+     "id": "R-356-B2",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-370-A",
+     "etat": "mur"
+    },
+    {
+     "id": "R-370-B",
+     "etat": "mur"
+    },
+    {
+     "id": "R-370-C",
+     "etat": "mur"
+    },
+    {
+     "id": "R-372-D",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-372-E1",
+     "etat": "score"
+    },
+    {
+     "id": "R-372-E2",
+     "etat": "score"
+    },
+    {
+     "id": "R-380-DA",
+     "etat": "mur"
+    },
+    {
+     "id": "R-387-DJ",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-406",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-424",
+     "etat": "processeur-"
+    },
+    {
+     "id": "R-425",
+     "etat": "score"
+    },
+    {
+     "id": "R-428",
+     "etat": "score"
+    },
+    {
+     "id": "R-432",
+     "etat": "mur"
+    },
+    {
+     "id": "R-433",
+     "etat": "score"
+    },
+    {
+     "id": "R-434",
+     "etat": "score"
+    }
+   ]
+  },
+  {
+   "id": "transfert",
+   "court": "Transfer",
+   "titre": "From one body to the next",
+   "question": "Does what one body learned cost less for the next body?",
+   "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
+   "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). Are four stronger servos, at the hip and ankle roll joints, enough (R-441, under way)?",
+   "brut": false,
+   "n": 26,
+   "compte": {
+    "acquis": 2,
+    "score": 7,
+    "mur": 10,
+    "ouverte": 2,
+    "retiree": 5
+   },
+   "points": [
+    {
+     "id": "R-347-F",
+     "etat": "mur"
+    },
+    {
+     "id": "R-358-P",
+     "etat": "score"
+    },
+    {
+     "id": "R-357",
+     "etat": "retiree"
+    },
+    {
+     "id": "R-359",
+     "etat": "score"
+    },
+    {
+     "id": "R-364",
+     "etat": "mur"
+    },
+    {
+     "id": "R-371-1",
+     "etat": "score"
+    },
+    {
+     "id": "R-371-5",
+     "etat": "mur"
+    },
+    {
+     "id": "R-368",
+     "etat": "retiree"
+    },
+    {
+     "id": "R-373",
+     "etat": "mur"
+    },
+    {
+     "id": "R-377",
+     "etat": "mur"
+    },
+    {
+     "id": "R-379-1",
+     "etat": "retiree"
+    },
+    {
+     "id": "R-379-4",
+     "etat": "retiree"
+    },
+    {
+     "id": "R-379-7",
+     "etat": "retiree"
+    },
+    {
+     "id": "R-388",
+     "etat": "mur"
+    },
+    {
+     "id": "R-391",
+     "etat": "mur"
+    },
+    {
+     "id": "R-393",
+     "etat": "mur"
+    },
+    {
+     "id": "R-394-B0",
+     "etat": "mur"
+    },
+    {
+     "id": "R-402-DJB",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-423",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-426",
+     "etat": "score"
+    },
+    {
+     "id": "R-429",
+     "etat": "mur"
+    },
+    {
+     "id": "R-431",
+     "etat": "score"
+    },
+    {
+     "id": "R-436",
+     "etat": "score"
+    },
+    {
+     "id": "R-438",
+     "etat": "score"
+    },
+    {
+     "id": "R-439",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-441",
+     "etat": "ouverte"
+    }
+   ]
+  },
+  {
+   "id": "reel",
+   "court": "To the robot",
+   "titre": "From simulation to the robot",
+   "question": "Does what works in simulation work on a robot with flaws?",
+   "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
+   "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
+   "brut": false,
+   "n": 11,
+   "compte": {
+    "score": 1,
+    "processeur+": 5,
+    "mur": 2,
+    "processeur-": 2,
+    "ouverte": 1
+   },
+   "points": [
+    {
+     "id": "R-390",
+     "etat": "processeur+"
+    },
+    {
+     "id": "R-392",
+     "etat": "processeur+"
+    },
+    {
+     "id": "R-408",
+     "etat": "mur"
+    },
+    {
+     "id": "R-413",
+     "etat": "score"
+    },
+    {
+     "id": "R-416",
+     "etat": "processeur+"
+    },
+    {
+     "id": "R-417",
+     "etat": "processeur+"
+    },
+    {
+     "id": "R-418",
+     "etat": "processeur-"
+    },
+    {
+     "id": "R-419",
+     "etat": "processeur-"
+    },
+    {
+     "id": "R-422",
+     "etat": "processeur+"
+    },
+    {
+     "id": "R-422-E2",
+     "etat": "mur"
+    },
+    {
+     "id": "R-427",
+     "etat": "ouverte"
+    }
+   ]
+  },
+  {
+   "id": "coordination",
+   "court": "Coordination",
+   "titre": "Several robots together",
+   "question": "As the number of robots working together grows, do they lose little time against the best possible time?",
+   "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
+   "brouillard": "The limit becomes the planner’s computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms.",
+   "brut": false,
+   "n": 11,
+   "compte": {
+    "acquis": 2,
+    "score": 1,
+    "scripte": 1,
+    "mur": 5,
+    "ouverte": 1,
+    "retiree": 1
+   },
+   "points": [
+    {
+     "id": "R-350",
+     "etat": "mur"
+    },
+    {
+     "id": "R-351",
+     "etat": "mur"
+    },
+    {
+     "id": "R-356-B3",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-363",
+     "etat": "mur"
+    },
+    {
+     "id": "R-367",
+     "etat": "retiree"
+    },
+    {
+     "id": "R-369",
+     "etat": "score"
+    },
+    {
+     "id": "R-371-4",
+     "etat": "mur"
+    },
+    {
+     "id": "R-375",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-379-3",
+     "etat": "mur"
+    },
+    {
+     "id": "R-389",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-399",
+     "etat": "scripte"
+    }
+   ]
+  },
+  {
+   "id": "mesure",
+   "court": "Instruments",
+   "titre": "The instruments",
+   "question": "Do we measure what we think we measure?",
+   "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
+   "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
+   "brut": false,
+   "n": 14,
+   "compte": {
+    "acquis": 1,
+    "score": 4,
+    "mur": 5,
+    "ouverte": 1,
+    "retiree": 3
+   },
+   "points": [
+    {
+     "id": "R-339",
+     "etat": "score"
+    },
+    {
+     "id": "R-341",
+     "etat": "mur"
+    },
+    {
+     "id": "R-347-style",
+     "etat": "score"
+    },
+    {
+     "id": "R-347-retro",
+     "etat": "retiree"
+    },
+    {
+     "id": "R-349-fumee",
+     "etat": "mur"
+    },
+    {
+     "id": "R-355",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-353",
+     "etat": "mur"
+    },
+    {
+     "id": "R-354",
+     "etat": "score"
+    },
+    {
+     "id": "R-354-tour",
+     "etat": "score"
+    },
+    {
+     "id": "R-361-derive",
+     "etat": "mur"
+    },
+    {
+     "id": "R-361-fumee",
+     "etat": "ouverte"
+    },
+    {
+     "id": "",
+     "etat": "retiree"
+    },
+    {
+     "id": "R-371-3",
+     "etat": "mur"
+    },
+    {
+     "id": "R-379-2",
+     "etat": "retiree"
+    }
+   ]
+  }
+ ],
+ "boussole": {
+  "date": "2026-12-25 19:30",
+  "apres": "R-438",
+  "lecture": [
+   "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
+   "Two walls fell on 25 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos under its weight (R-438); its stop depends on the moment in the step when control is handed over.",
+   "One of our instruments was wrong: the stopping judge always handed over at the same moment in the step. Its counts held for that moment, not for the ability to stop.",
+   "The thickest fog: moving to a real servo, walking up stairs, and the movements of a body without hands."
+  ],
+  "cap": [
+   {
+    "quoi": "Turn the right moment of the switch into a rule (at a foot contact), then judge stopping over the whole step cycle.",
+    "pourquoi": "The moment of the switch decides almost all of N0.1’s stop; our judge saw only one.",
+    "depuis": []
+   },
+   {
+    "quoi": "Read R-439 (the strength redone up to 100 million steps) and R-441 (the strength at the roll joints only).",
+    "pourquoi": "Four servos to change, or seventeen: the practical answer for the printed robot.",
+    "depuis": []
+   },
+   {
+    "quoi": "N0.8’s course: holding the box (R-440), then picking it up, carrying it, a single step, the stairs.",
+    "pourquoi": "Grasping and carrying for a body without hands: a square of the map we thought did not apply.",
+    "depuis": []
+   },
+   {
+    "quoi": "Measure a real SG90 servo on a bench.",
+    "pourquoi": "Nothing we know has yet been checked on a real servo.",
+    "depuis": []
+   }
+  ],
+  "depuis": [
+   "R-439",
+   "R-441",
+   "R-440"
+  ],
+  "brut": false
+ },
+ "films": [
+  {
+   "etude": "R-435",
+   "src": "/methode/films/avant-apres-n2-r431-r435.mp4",
+   "affiche": "/methode/films/avant-apres-n2-r431-r435-affiche.jpg",
+   "titre": "N2 before and after the human form",
+   "legende": "Left, N2 trained on the score alone (R-431): it moves forward at a slant, its trunk turned 30 to 40°, because the task rewards only progress. Right, the same chain, with a human walk as input that training corrects (R-435): heading straight, the legs alternating, the knee bending as it swings through, 0.79 m/s; 16 robots out of 16 stay standing, within about 2° of the human walk. The price, 12.1 million steps, was predicted within 0.5% from N0.1. The grey structure is drawn over the motors. Simulated, replayed on a processor.",
+   "largeur": 960,
+   "hauteur": 270
+  },
+  {
+   "etude": "R-431",
+   "src": "/methode/films/marche-n2-r431.mp4",
+   "affiche": "/methode/films/marche-n2-r431-affiche.jpg",
+   "titre": "N2 walks in H1’s chain",
+   "legende": "The second new body (0.94 m, 12 kg, 20 servos), entered through the plain description of its body and trained from scratch with H1’s recipe: the pass mark (a score of 700) reached at 18.1 million steps, about the price of H1’s and N0.1’s walk (24.1), as announced beforehand. Replayed for 10 s: 8 robots out of 8 standing, 1.13 m/s. Without a human reference walk, the walk has no form: N2 moves at a slant, its trunk turned 30 to 40°, which the task does not punish. R-435 gives it the form. The model carries only the motors: the grey structure is drawn over them. Simulated.",
+   "largeur": 640,
+   "hauteur": 360
+  },
+  {
+   "etude": "R-430",
+   "src": "/methode/films/avant-apres-r426-r430.mp4",
+   "affiche": "/methode/films/avant-apres-r426-r430-affiche.jpg",
+   "titre": "N0.1 walks with the form of a human",
+   "legende": "The same 37.5 cm robot, the same method. Left, the recipe alone (R-426): it walks with bent knees, in small steps. Right, a human walk as input, scaled to its size, that training corrects (R-430): trunk upright, alternating steps, 0.47 m/s, 16 robots out of 16 standing. Simulated.",
+   "largeur": 640,
+   "hauteur": 360
+  },
+  {
+   "etude": "R-426",
+   "src": "/methode/films/marche-n01-r426.mp4",
+   "affiche": "/methode/films/marche-n01-r426-affiche.jpg",
+   "titre": "N0.1 walks in H1’s chain",
+   "legende": "Our 37.5 cm robot, entered into H1’s method through a plain description of its body, with H1’s recipe as is: the pass mark of 700 reached at 24 million steps, as much as H1. Replayed on a processor, 8 robots out of 8 stay standing for 10 s and move at 0.51 m/s. The form is not there: bent knees, small steps, flapping arms. It is the score without the form; R-430 then brings H1’s form recipe to it. Simulated.",
+   "largeur": 640,
+   "hauteur": 360
+  },
+  {
+   "etude": "R-425",
+   "src": "/methode/films/arret-r425.mp4",
+   "affiche": "/methode/films/arret-r425-affiche.jpg",
+   "titre": "H1 learns to stop",
+   "legende": "The same start, the same walk at 1 m/s; at 4 s, the “standing” policy takes over. Left, the original one: momentum wins, the robot falls at 5.8 s; 6 robots out of 32 stop. Right, the same policy resumed with moving starts (R-425), at 40 million steps: it brakes and stays standing; 32 out of 32. The stopping pose is not pretty (arms spread, legs apart): the form was not judged. At 60 million, this stop is lost; R-428 put it to the test on three new seeds. Simulated, replayed on a processor.",
+   "largeur": 640,
+   "hauteur": 360
+  },
+  {
+   "etude": "R-423",
+   "src": "/methode/films/marche-h1mains-r423.mp4",
+   "affiche": "/methode/films/marche-h1mains-r423-affiche.jpg",
+   "titre": "H1 with hands walks with the form of a human",
+   "legende": "R-396’s recipe (a human walk as input, which training corrects) carried over to H1 with hands, at the cost predicted beforehand: the pass mark of 700 reached at 20.05 million steps, for 20 predicted. Replayed for 20 s: standing, 0.995 m/s, alternating steps (the blue and orange footprints). The form was checked on all three seeds. Simulated.",
+   "largeur": 640,
+   "hauteur": 360
+  }
+ ]
+}

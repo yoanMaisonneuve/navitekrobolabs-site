@@ -1,0 +1,22 @@
+---
+/**
+ * Une étude de la carte de la méthode, sur une ligne : son numéro, son jour, son état (la marque et le mot) et ce qu'elle a cherché ou
+ * trouvé, en clair. Le numéro n'est pas un lien (les cahiers ne sont pas publics). Un texte que la réécriture n'a pas encore rattrapé
+ * (« brut ») est la source filtrée, en français : sur la page anglaise, il le dit.
+ */
+import MarqueEtat from './MarqueEtat.astro';
+import Texte from './Texte.astro';
+import { classeEtat, jourCourt, type Etat, type Etude, type Langue } from '../../lib/methode';
+
+const { e, etats, langue } = Astro.props as { e: Etude; etats: Record<string, Etat>; langue: Langue };
+const mot = etats[e.etat]?.mot ?? e.etat;
+---
+
+<li class={`m-etude ${classeEtat(e.etat)}`}>
+	<p class="m-etude-tete">
+		<span class="m-ref">{e.id}</span>
+		<time datetime={e.date}>{jourCourt(e.date, langue)}</time>
+		<span class="m-pastille"><MarqueEtat etat={e.etat} />{mot}</span>
+	</p>
+	<p class="m-etude-txt" lang={e.brut && langue === 'en' ? 'fr' : undefined}><Texte t={e.resume} /></p>
+</li>
