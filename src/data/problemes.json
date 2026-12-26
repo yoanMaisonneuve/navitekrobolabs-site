@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 10:09",
+  "mis_a_jour": "2026-12-26 10:27",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -88,10 +88,10 @@
         "Une seule politique qui voit une consigne « marche » ou « arrête-toi » ne tombe plus au changement, à aucun instant du pas : 31 à 32 robots sur 32 restent debout aux 19 délais après la pose du pied gauche, sur trois graines (R-447). Mais ils piétinent à 0,07-0,12 m/s au lieu de s'arrêter : la récompense ne payait presque pas l'immobilité.",
         "Quand la récompense paie l'immobilité, la même politique s'arrête vraiment : 26 à 32 robots sur 32 à tous les instants du pas, sur trois graines, la marche gardée (R-451). L'arrêt de N0.1 est résolu sans règle de capteur ; ce que la récompense ne payait pas ne s'apprenait pas.",
         "Sur H1 lancé à 2,2 m/s, la consigne ne suffit pas : 0 robot arrêté à chacun des 33 instants de la foulée, sur six graines, en deux paliers (R-454). La récompense de l'arrêt payait encore la moitié de son maximum à un robot qui court, sans pente au départ. Et le passage de main au bon instant n'arrête aucun H1 debout : les « arrêtés » qu'on comptait avaient la tête au sol (E235).",
-        "Une consigne de vitesse visée qui descend en rampe arrête H1 lancé à 2,2 m/s debout, la tête haute, à tous les instants de la foulée : 32 robots sur 32, sur deux graines (R-458). Le mur de l'arrêt tombe. La course, la consigne à 2,2 m/s, reste à 1,92 et 1,95 m/s, 3 % sous la barre : le seuil n'est pas passé."
+        "Une consigne de vitesse visée qui descend en rampe fait cesser d'avancer H1 lancé à 2,2 m/s, à tous les instants de la foulée, la tête haute, 32 robots sur 32, sur deux graines (R-458) ; mais il court sur place au lieu de se tenir immobile (les deux pieds en l'air un tiers du temps) : la récompense ne paie que la vitesse au sol (E239). La course, sous la consigne de 2,2 m/s, reste 3 % trop lente."
       ],
       "en_cours": "R-463 (en préparation) : la course qui tient sous la consigne, la marge du suivi resserrée aux grandes vitesses.",
-      "prochaine_attaque": "La course qui tient (R-463) ; puis la même consigne de vitesse sur N0.1 et N0.8 ; puis passer d'un geste à un autre que l'arrêt.",
+      "prochaine_attaque": "La course qui tient (R-463) ; puis payer l'immobilité du corps à l'arrêt (les pieds au sol), pas seulement la vitesse au sol ; puis la même consigne sur N0.1 et N0.8.",
       "etudes": [
         "R-424",
         "R-425",
@@ -170,7 +170,7 @@
           "plus_de_la_meme_chose": false
         }
       ],
-      "recommandation": "Pour le robot imprimé : une seule politique avec une consigne, et une récompense qui paie l'état visé ; aucun capteur de contact de pied n'est plus nécessaire pour s'arrêter. Pour H1 lancé à 2,2 m/s, le calcul du point de capture (85 % de sa plus longue foulée) dit qu'un arrêt en un pas est presque hors de portée : le juge devra permettre deux ou trois pas ; et la consigne doit être une vitesse visée qui descend en rampe (2 s), pas un ordre d'arrêt (R-458)."
+      "recommandation": "Pour le robot imprimé : une seule politique avec une consigne, et une récompense qui paie l'état visé ; aucun capteur de contact de pied n'est plus nécessaire pour s'arrêter. Pour H1 lancé à 2,2 m/s, le calcul du point de capture (85 % de sa plus longue foulée) dit qu'un arrêt en un pas est presque hors de portée : le juge devra permettre deux ou trois pas ; et la consigne doit être une vitesse visée qui descend en rampe (2 s), pas un ordre d'arrêt ; il reste à payer l'immobilité (R-458, E239)."
     },
     {
       "id": "P3",

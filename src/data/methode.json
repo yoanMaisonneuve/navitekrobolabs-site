@@ -1,16 +1,16 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 10:10",
- "n_etudes": 133,
+ "calcule": "2026-12-26 10:27",
+ "n_etudes": 135,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
   "acquis": 6,
-  "brouillard": 52,
+  "brouillard": 51,
+  "ouverte": 4,
   "mur": 4,
   "retiree": 1,
-  "ouverte": 3,
   "processeur+": 1,
   "sans_objet": 10,
   "scripte": 3
@@ -63,7 +63,7 @@
    "mot": "Sans verdict",
    "def": "Une étude est écrite ou en cours ; pas encore de réponse.",
    "grille": true,
-   "n": 3
+   "n": 4
   },
   {
    "id": "retiree",
@@ -77,7 +77,7 @@
    "mot": "Jamais essayé",
    "def": "Aucune étude n’y a encore touché : c’est le brouillard.",
    "grille": true,
-   "n": 52
+   "n": 51
   },
   {
    "id": "sans_objet",
@@ -274,8 +274,10 @@
    "etudes": []
   },
   "N0.1|G09": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "ouverte",
+   "etudes": [
+    "R-461"
+   ]
   },
   "N0.1|G10": {
    "etat": "brouillard",
@@ -409,6 +411,7 @@
   "H1|G04": {
    "etat": "score",
    "etudes": [
+    "R-463",
     "R-458",
     "R-454",
     "R-432",
@@ -1477,8 +1480,8 @@
   "R-458": {
    "id": "R-458",
    "date": "2026-12-26",
-   "etat": "score",
-   "resume": "Une vitesse visée qui descend en rampe arrête H1 lancé à 2,2 m/s debout à tous les instants de la foulée, 32 robots sur 32, sur deux graines. Le seuil n’est pas passé : la course, sous la consigne, reste 3 % trop lente (1,92 et 1,95 m/s contre 1,98).",
+   "etat": "mur",
+   "resume": "Une vitesse visée qui descend en rampe fait cesser d’avancer H1 lancé à 2,2 m/s à tous les instants de la foulée, 32 robots sur 32, mais il court sur place au lieu de se tenir immobile. Le seuil n’est pas passé : la course, sous la consigne, reste 3 % trop lente.",
    "reponse": "non"
   },
   "R-459": {
@@ -1504,6 +1507,22 @@
    "resume": "40 M de plus apprennent-ils à N0.8 à garder la boîte sur le palier après la montée",
    "reponse": null,
    "brut": true
+  },
+  "R-461": {
+   "id": "R-461",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "en reprise de la marche de N0.1, N0.1 porte-t-il une boîte entre ses deux bras en marchant, comme N0.8",
+   "reponse": null,
+   "brut": true
+  },
+  "R-463": {
+   "id": "R-463",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "la marge du suivi resserrée aux grandes vitesses, H1 court-il à 1,98 m/s sous la consigne sans perdre son arrêt",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -1515,14 +1534,14 @@
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
    "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455). Porter en montant vient à moitié : N0.8 monte l’escalier la boîte en main, puis la perd sur le palier (R-456). Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; en file : H1 porte la boîte (R-459).",
    "brut": false,
-   "n": 47,
+   "n": 48,
    "compte": {
     "acquis": 3,
     "score": 13,
     "processeur+": 1,
     "mur": 22,
     "processeur-": 2,
-    "ouverte": 4,
+    "ouverte": 5,
     "retiree": 2
    },
    "points": [
@@ -1713,6 +1732,10 @@
     {
      "id": "R-462",
      "etat": "ouverte"
+    },
+    {
+     "id": "R-461",
+     "etat": "ouverte"
     }
    ]
   },
@@ -1722,13 +1745,13 @@
    "titre": "Composer et enchaîner",
    "question": "Un geste fait de pièces connues coûte-t-il moins qu’un geste appris de zéro ?",
    "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe l’arrête debout à tous les instants de la foulée, 32 sur 32 (R-458) ; la course sous la consigne reste 3 % trop lente : en préparation, une marge resserrée (R-463). La marche avec la forme ne démarre pas de la pose debout (R-424).",
+   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; la course sous la consigne reste 3 % trop lente : en préparation, une marge resserrée (R-463). La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
    "n": 21,
    "compte": {
     "acquis": 3,
-    "score": 9,
-    "mur": 7,
+    "score": 8,
+    "mur": 8,
     "processeur-": 1,
     "ouverte": 1
    },
@@ -1815,7 +1838,7 @@
     },
     {
      "id": "R-458",
-     "etat": "score"
+     "etat": "mur"
     }
    ]
   },
@@ -2149,12 +2172,12 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 10:09",
+  "date": "2026-12-26 10:27",
   "apres": "R-458",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
-   "L’arrêt de H1 lancé à 2,2 m/s tombe par un diagnostic : l’ordre binaire payait la moitié de l’arrêt à un robot qui court (R-454) ; une vitesse visée en rampe, payée à chaque pas, l’arrête debout à tous les instants de la foulée (R-458).",
+   "L’arrêt de H1 lancé à 2,2 m/s avance par un diagnostic : l’ordre binaire payait la moitié de l’arrêt à un robot qui court (R-454) ; une vitesse visée en rampe le fait cesser d’avancer à tous les instants de la foulée (R-458), mais il court sur place : il reste à payer l’immobilité.",
    "La force ne se concentre pas : le genou en porte le plus (30 % du gain à lui seul), mais aucun petit ensemble de servos ne garde les deux tiers du gain (R-444).",
    "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442, R-448). N0.8 porte la boîte (R-450), la pousse au sol du pied (R-457) et monte trois marches à la hauteur humaine de son échelle (R-453). Le brouillard le plus épais reste le vrai servo."
   ],
@@ -2165,8 +2188,8 @@
     "depuis": []
    },
    {
-    "quoi": "La course qui tient sous la consigne (R-463) ; puis la même consigne sur N0.1 et N0.8.",
-    "pourquoi": "L’arrêt de H1 est acquis ; la course manque de 3 %.",
+    "quoi": "La course qui tient sous la consigne (R-463) ; puis payer l’immobilité à l’arrêt ; puis la même consigne sur N0.1 et N0.8.",
+    "pourquoi": "H1 cesse d’avancer mais court sur place ; la course manque de 3 %.",
     "depuis": []
    },
    {
@@ -2183,11 +2206,22 @@
   "depuis": [
    "R-459",
    "R-460",
-   "R-462"
+   "R-462",
+   "R-461",
+   "R-463"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-458",
+   "src": "/methode/films/arret-h1-r458.mp4",
+   "affiche": "/methode/films/arret-h1-r458-affiche.jpg",
+   "titre": "H1 lancé cesse d’avancer sur consigne, mais court sur place",
+   "legende": "Le même départ, la même consigne au milieu de la foulée : la vitesse visée descend de 2,2 m/s à zéro en 2 s (le piquet rouge). À gauche, la politique de R-454 l’ignore et court encore à 2,7 m/s ; à droite, celle de R-458 la suit et cesse d’avancer 2,6 m plus loin, mais elle court sur place au lieu de se tenir immobile (32 robots sur 32). Rejoué sur processeur, 10 s. Simulé.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-457",
    "src": "/methode/films/pousser-n08-r457.mp4",
