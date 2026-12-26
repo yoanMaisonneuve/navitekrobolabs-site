@@ -357,33 +357,33 @@
         "titre": "La bibliothèque de gestes",
         "question": "Chaque geste s'apprend-il, avec la forme d'un humain, sur chaque corps ?",
         "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité.",
-        "brouillard": "L'escalier : H1 monte sans tomber, mais au trot, pas en marchant (R-403). Saisir et porter pour un corps sans mains : N0.8 serre une boîte entre ses deux bras, premier bloc d'un parcours (R-440, en cours). Quatre gestes sur treize n'ont jamais été essayés."
+        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 essaie sa première marche, 2 cm (R-446, en cours). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440) ; la ramasser (R-442) et deux rebords contre son pivot (R-445) sont en cours. Quatre gestes sur treize n'ont jamais été essayés."
       },
       "en": {
         "court": "Movements",
         "titre": "The library of movements",
         "question": "Can each movement be learned, with a human form, on each body?",
         "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness.",
-        "brouillard": "Stairs: H1 climbs without falling, but trotting, not walking (R-403). Grasping and carrying for a body without hands: N0.8 squeezes a box between its two arms, the first block of a course (R-440, under way). Four movements out of thirteen have never been tried."
+        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 tries its first step, 2 cm (R-446, under way). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440); picking it up (R-442) and two ledges against its pivoting (R-445) are under way. Four movements out of thirteen have never been tried."
       },
-      "src": "cc2ffb9b3a"
+      "src": "5f2f467333"
     },
     "composition": {
       "fr": {
         "court": "Composer",
         "titre": "Composer et enchaîner",
         "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
-        "front": "Sur H1, partir de debout vers la marche ne coûte rien (R-424) ; s'arrêter depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, l'arrêt dépend presque entièrement de l'instant du pas où la politique debout prend la main : bien placé, il réussit 26 à 31 fois sur 32 pour trois politiques, sans rien réapprendre.",
-        "brouillard": "Faire de ce bon moment une règle qu'un robot applique (au contact d'un pied : à l'essai). Depuis 2,2 m/s, le premier pas qu'il faudrait à H1 vaut 85 % de sa plus longue foulée : s'arrêter en un pas est presque hors de portée (R-432)."
+        "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, une règle qu'un robot peut appliquer suffit : passer la main 0,16 s après la pose du pied gauche l'arrête 28 à 32 fois sur 32, pour trois politiques, sans rien réapprendre.",
+        "brouillard": "La marge de la règle n'est que de 20 ms, et le pas qui manque à la pose du pied gauche ne s'apprend pas par des départs ciblés (R-443) : une marche qui s'arrête d'elle-même sur consigne est en cours (R-447). Depuis 2,2 m/s, un arrêt en un pas est presque hors de portée de H1 (R-432). La marche avec la forme ne démarre pas de la pose debout (R-424)."
       },
       "en": {
         "court": "Compose",
         "titre": "Composing and chaining",
         "question": "Does a movement made of known pieces cost less than one learned from scratch?",
-        "front": "On H1, going from standing to walking costs nothing (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, stopping depends almost entirely on the moment in the step when the standing policy takes over: well placed, it succeeds 26 to 31 times out of 32 for three policies, with nothing relearned.",
-        "brouillard": "Turning that right moment into a rule a robot can apply (at a foot contact: being tried). From 2.2 m/s, the first step H1 would need is 85 % of its longest stride: stopping in one step is almost out of reach (R-432)."
+        "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, a rule a robot can apply is enough: handing over 0.16 s after the left foot lands stops it 28 to 32 times out of 32, for three policies, with nothing relearned.",
+        "brouillard": "The rule's margin is only 20 ms, and the step missing at the left foot strike is not learned from targeted starts (R-443): a walk that stops by itself on command is under way (R-447). From 2.2 m/s, a one-step stop is almost out of H1's reach (R-432). The walk with the human form does not start from the standing pose (R-424)."
       },
-      "src": "3ec83f7862"
+      "src": "2a1c549499"
     },
     "transfert": {
       "fr": {
@@ -391,16 +391,16 @@
         "titre": "D'un corps à l'autre",
         "question": "Ce qu'un corps a appris coûte-t-il moins cher au corps suivant ?",
         "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
-        "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c'est elle qui bride la course de N0.1 (R-438). Quatre servos plus forts, aux roulis des hanches et des chevilles, suffisent-ils (R-441, en cours) ?"
+        "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c'est elle qui bride la course de N0.1 (R-438). Aucun petit ensemble de servos plus forts ne suffit : les genoux seuls rendent 30 % du gain, les genoux et les hanches 45 % (R-441, R-444)."
       },
       "en": {
         "court": "Transfer",
         "titre": "From one body to the next",
         "question": "Does what one body learned cost less for the next body?",
         "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
-        "brouillard": "The description measures size by the head and does not see the strength of the servos under the body's weight: that is what holds back N0.1's run (R-438). Are four stronger servos, at the hip and ankle roll joints, enough (R-441, under way)?"
+        "brouillard": "The description measures size by the head and does not see the strength of the servos under the body's weight: that is what holds back N0.1's run (R-438). No small set of stronger servos is enough: the knees alone give back 30 % of the gain, the knees and the hips 45 % (R-441, R-444)."
       },
-      "src": "24309c0e48"
+      "src": "06a0630724"
     },
     "reel": {
       "fr": {
@@ -458,56 +458,48 @@
     "fr": {
       "lecture": [
         "La méthode tient sur quatre corps pour la marche, avec la forme d'un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
-        "Deux murs sont tombés le 25 décembre par un diagnostic, pas par plus de calcul : la course de N0.1 bute sur la force de ses servos sous son poids (R-438) ; son arrêt dépend de l'instant du pas où l'on passe la main.",
-        "Un de nos instruments était faux : le juge de l'arrêt passait toujours la main au même instant du pas. Ses comptes valaient pour cet instant, pas pour la capacité de s'arrêter.",
-        "Le brouillard le plus épais : le passage à un vrai servo, l'escalier en marchant, et les gestes d'un corps sans mains."
+        "Deux murs sont tombés le 25 décembre par un diagnostic, pas par plus de calcul : la course de N0.1 bute sur la force de ses servos sous son poids (R-438) ; son arrêt tient par une règle au contact du pied (28 à 32 sur 32).",
+        "La force ne se concentre pas : le genou en porte le plus (30 % du gain à lui seul), mais aucun petit ensemble de servos ne garde les deux tiers du gain (R-444).",
+        "Le brouillard le plus épais : le passage à un vrai servo, l'escalier en marchant (N0.8 essaie sa première marche), et les gestes d'un corps sans mains."
       ],
       "cap": [
         {
-          "quoi": "Faire du bon moment du changement une règle (au contact d'un pied), puis juger l'arrêt sur tout le cycle du pas.",
-          "pourquoi": "L'instant du changement décide presque tout l'arrêt de N0.1 ; notre juge n'en voyait qu'un."
+          "quoi": "Lire R-442, R-445 et R-446 : N0.8 ramasse-t-il la boîte, deux rebords arrêtent-ils son pivot, franchit-il une marche de 2 cm ?",
+          "pourquoi": "Le parcours de N0.8, bloc par bloc : saisir, puis franchir, pour un corps sans mains."
         },
         {
-          "quoi": "Lire R-439 (la force refaite jusqu'à 100 millions de pas) et R-441 (la force aux seuls roulis).",
-          "pourquoi": "Quatre servos à changer, ou dix-sept : la réponse pratique pour le robot imprimé."
+          "quoi": "Lire R-447 : une marche qui s'arrête d'elle-même sur consigne, à tous les instants du pas.",
+          "pourquoi": "Si elle tient, le passage de main disparaît, et la règle du capteur avec lui."
         },
         {
-          "quoi": "Le parcours de N0.8 : tenir la boîte (R-440), puis la ramasser, la porter, une seule marche, l'escalier.",
-          "pourquoi": "Saisir et porter pour un corps sans mains : une case de la carte qu'on croyait sans objet."
-        },
-        {
-          "quoi": "Mesurer un vrai servo SG90 sur un banc.",
-          "pourquoi": "Rien de ce qu'on sait n'a encore été vérifié sur un vrai servo."
+          "quoi": "Mesurer un vrai servo, sous charge, sur un banc.",
+          "pourquoi": "La force des servos borne la course ; rien n'a encore été vérifié sur un vrai servo."
         }
       ]
     },
     "en": {
       "lecture": [
         "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
-        "Two walls fell on 25 December through a diagnosis, not through more computing: N0.1's run is held back by the strength of its servos under its weight (R-438); its stop depends on the moment in the step when control is handed over.",
-        "One of our instruments was wrong: the stopping judge always handed over at the same moment in the step. Its counts held for that moment, not for the ability to stop.",
-        "The thickest fog: moving to a real servo, walking up stairs, and the movements of a body without hands."
+        "Two walls fell on 25 December through a diagnosis, not through more computing: N0.1's run is held back by the strength of its servos under its weight (R-438); its stop holds through a rule at the foot contact (28 to 32 out of 32).",
+        "Strength does not concentrate: the knee carries the most (30 % of the gain on its own), but no small set of servos keeps two thirds of the gain (R-444).",
+        "The thickest fog: moving to a real servo, walking up stairs (N0.8 tries its first step), and the movements of a body without hands."
       ],
       "cap": [
         {
-          "quoi": "Turn the right moment of the switch into a rule (at a foot contact), then judge stopping over the whole step cycle.",
-          "pourquoi": "The moment of the switch decides almost all of N0.1's stop; our judge saw only one."
+          "quoi": "Read R-442, R-445 and R-446: does N0.8 pick up the box, do two ledges stop its pivoting, does it step up a 2 cm step?",
+          "pourquoi": "N0.8's course, block by block: grasping, then stepping, for a body without hands."
         },
         {
-          "quoi": "Read R-439 (the strength redone up to 100 million steps) and R-441 (the strength at the roll joints only).",
-          "pourquoi": "Four servos to change, or seventeen: the practical answer for the printed robot."
+          "quoi": "Read R-447: a walk that stops by itself on command, at every moment of the step.",
+          "pourquoi": "If it holds, the handover disappears, and the sensor rule with it."
         },
         {
-          "quoi": "N0.8's course: holding the box (R-440), then picking it up, carrying it, a single step, the stairs.",
-          "pourquoi": "Grasping and carrying for a body without hands: a square of the map we thought did not apply."
-        },
-        {
-          "quoi": "Measure a real SG90 servo on a bench.",
-          "pourquoi": "Nothing we know has yet been checked on a real servo."
+          "quoi": "Measure a real servo, under load, on a bench.",
+          "pourquoi": "Servo strength bounds the run; nothing has yet been checked on a real servo."
         }
       ]
     },
-    "src": "9b4e081eb8"
+    "src": "74f5b3be8a"
   },
   "films": {
     "R-435": {
@@ -1040,14 +1032,29 @@
       "src": "4ecddd0ce4"
     },
     "R-443": {
-      "fr": "Apprendre à N0.1 le pas de rattrapage qui lui manque quand on lui passe la main à la pose du pied gauche (en cours).",
-      "en": "Teaching N0.1 the catch step it lacks when control is handed over as its left foot lands (under way).",
-      "src": "32bed5259d"
+      "fr": "Des départs pris juste après la pose du pied gauche n'apprennent pas à N0.1 le pas qui lui manque : passée à cet instant, la main le fait encore tomber (5, 0 et 1 arrêtés sur 32). La règle du pied reste la solution.",
+      "en": "Starts taken just after the left foot lands do not teach N0.1 the step it lacks: handed over at that moment, control still makes it fall (5, 0 and 1 stopped out of 32). The foot rule remains the solution.",
+      "src": "edffc40e17"
     },
     "R-444": {
-      "fr": "Le plus petit ensemble de servos à renforcer : les deux genoux seuls, puis les genoux et les hanches (en cours).",
-      "en": "The smallest set of servos to strengthen: the two knees alone, then the knees and the hips (under way).",
-      "src": "83a6a6e3ac"
+      "fr": "Les deux genoux seuls rendent 30 % du gain de la force ; les genoux et les hanches, 45 %. Aucun petit ensemble de servos ne suffit ; le genou compte le plus.",
+      "en": "The two knees alone give back 30 % of the strength gain; the knees and the hips, 45 %. No small set of servos is enough; the knee matters most.",
+      "src": "ceaf586008"
+    },
+    "R-445": {
+      "fr": "Deux rebords de 2 mm sous la boîte, contre son pivot entre les bras de N0.8 (en cours).",
+      "en": "Two 2 mm ledges under the box, against its pivoting between N0.8's arms (under way).",
+      "src": "841be26400"
+    },
+    "R-446": {
+      "fr": "Le bloc 5 du parcours : N0.8 apprend à franchir une seule marche de 2 cm (en cours).",
+      "en": "Block 5 of the course: N0.8 learns to step up a single 2 cm step (under way).",
+      "src": "ba9b2a5b6a"
+    },
+    "R-447": {
+      "fr": "Une seule politique qui marche et s'arrête sur consigne, à tous les instants du pas : le passage de main disparaîtrait (en cours).",
+      "en": "A single policy that walks and stops on command, at every moment of the step: the handover would disappear (under way).",
+      "src": "4b82ce89cc"
     }
   }
 }

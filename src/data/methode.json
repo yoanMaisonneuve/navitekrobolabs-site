@@ -1,17 +1,17 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-25 20:56",
- "n_etudes": 116,
+ "calcule": "2026-12-25 23:03",
+ "n_etudes": 119,
  "cases_possibles": 69,
  "compte": {
   "score": 7,
   "acquis": 6,
-  "brouillard": 46,
+  "brouillard": 45,
   "sans_objet": 22,
+  "ouverte": 3,
   "mur": 3,
   "retiree": 1,
-  "ouverte": 2,
   "processeur+": 1,
   "scripte": 3
  },
@@ -63,7 +63,7 @@
    "mot": "Sans verdict",
    "def": "Une étude est écrite ou en cours ; pas encore de réponse.",
    "grille": true,
-   "n": 2
+   "n": 3
   },
   {
    "id": "retiree",
@@ -77,7 +77,7 @@
    "mot": "Jamais essayé",
    "def": "Aucune étude n’y a encore touché : c’est le brouillard.",
    "grille": true,
-   "n": 46
+   "n": 45
   },
   {
    "id": "sans_objet",
@@ -248,6 +248,7 @@
   "N0.1|G04": {
    "etat": "score",
    "etudes": [
+    "R-447",
     "R-443",
     "R-434",
     "R-433",
@@ -302,8 +303,10 @@
    ]
   },
   "N0.8|G03": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "ouverte",
+   "etudes": [
+    "R-446"
+   ]
   },
   "N0.8|G04": {
    "etat": "brouillard",
@@ -1327,32 +1330,46 @@
    "resume": "Quatre servos plus forts aux roulis des hanches et des chevilles ne gardent que 6 % du gain ; avec les genoux, 46 % : le genou porte l’essentiel.",
    "reponse": "non"
   },
-  "R-440": {
-   "id": "R-440",
-   "date": "2026-12-25",
-   "etat": "score",
-   "resume": "N0.8, sans mains, tient une boîte serrée entre ses deux bras, debout, 20 s, à un ou deux centimètres de sa place : le bloc 1 du parcours.",
-   "reponse": "non"
-  },
   "R-443": {
    "id": "R-443",
    "date": "2026-12-25",
-   "etat": "ouverte",
-   "resume": "Apprendre à N0.1 le pas de rattrapage qui lui manque quand on lui passe la main à la pose du pied gauche (en cours).",
-   "reponse": null
+   "etat": "mur",
+   "resume": "Des départs pris juste après la pose du pied gauche n’apprennent pas à N0.1 le pas qui lui manque : passée à cet instant, la main le fait encore tomber (5, 0 et 1 arrêtés sur 32). La règle du pied reste la solution.",
+   "reponse": "non"
   },
   "R-444": {
    "id": "R-444",
    "date": "2026-12-25",
-   "etat": "ouverte",
-   "resume": "Le plus petit ensemble de servos à renforcer : les deux genoux seuls, puis les genoux et les hanches (en cours).",
-   "reponse": null
+   "etat": "score",
+   "resume": "Les deux genoux seuls rendent 30 % du gain de la force ; les genoux et les hanches, 45 %. Aucun petit ensemble de servos ne suffit ; le genou compte le plus.",
+   "reponse": "non"
   },
   "R-442": {
    "id": "R-442",
    "date": "2026-12-25",
    "etat": "ouverte",
    "resume": "Le bloc 2 du parcours de N0.8 : ramasser la boîte posée sur un support, et la soulever (en cours).",
+   "reponse": null
+  },
+  "R-445": {
+   "id": "R-445",
+   "date": "2026-12-25",
+   "etat": "ouverte",
+   "resume": "Deux rebords de 2 mm sous la boîte, contre son pivot entre les bras de N0.8 (en cours).",
+   "reponse": null
+  },
+  "R-446": {
+   "id": "R-446",
+   "date": "2026-12-25",
+   "etat": "ouverte",
+   "resume": "Le bloc 5 du parcours : N0.8 apprend à franchir une seule marche de 2 cm (en cours).",
+   "reponse": null
+  },
+  "R-447": {
+   "id": "R-447",
+   "date": "2026-12-25",
+   "etat": "ouverte",
+   "resume": "Une seule politique qui marche et s’arrête sur consigne, à tous les instants du pas : le passage de main disparaîtrait (en cours).",
    "reponse": null
   }
  },
@@ -1363,7 +1380,7 @@
    "titre": "La bibliothèque de gestes",
    "question": "Chaque geste s’apprend-il, avec la forme d’un humain, sur chaque corps ?",
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité.",
-   "brouillard": "L’escalier : H1 monte sans tomber, mais au trot, pas en marchant (R-403). Saisir et porter pour un corps sans mains : N0.8 serre une boîte entre ses deux bras, premier bloc d’un parcours (R-440, en cours). Quatre gestes sur treize n’ont jamais été essayés.",
+   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 essaie sa première marche, 2 cm (R-446, en cours). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440) ; la ramasser (R-442) et deux rebords contre son pivot (R-445) sont en cours. Quatre gestes sur treize n’ont jamais été essayés.",
    "brut": false,
    "n": 32,
    "compte": {
@@ -1511,16 +1528,16 @@
    "court": "Composer",
    "titre": "Composer et enchaîner",
    "question": "Un geste fait de pièces connues coûte-t-il moins qu’un geste appris de zéro ?",
-   "front": "Sur H1, partir de debout vers la marche ne coûte rien (R-424) ; s’arrêter depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, l’arrêt dépend presque entièrement de l’instant du pas où la politique debout prend la main : bien placé, il réussit 26 à 31 fois sur 32 pour trois politiques, sans rien réapprendre.",
-   "brouillard": "Faire de ce bon moment une règle qu’un robot applique (au contact d’un pied : à l’essai). Depuis 2,2 m/s, le premier pas qu’il faudrait à H1 vaut 85 % de sa plus longue foulée : s’arrêter en un pas est presque hors de portée (R-432).",
+   "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, une règle qu’un robot peut appliquer suffit : passer la main 0,16 s après la pose du pied gauche l’arrête 28 à 32 fois sur 32, pour trois politiques, sans rien réapprendre.",
+   "brouillard": "La marge de la règle n’est que de 20 ms, et le pas qui manque à la pose du pied gauche ne s’apprend pas par des départs ciblés (R-443) : une marche qui s’arrête d’elle-même sur consigne est en cours (R-447). Depuis 2,2 m/s, un arrêt en un pas est presque hors de portée de H1 (R-432). La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
    "n": 17,
    "compte": {
     "acquis": 3,
     "score": 6,
-    "mur": 5,
+    "mur": 6,
     "processeur-": 1,
-    "ouverte": 2
+    "ouverte": 1
    },
    "points": [
     {
@@ -1589,7 +1606,7 @@
     },
     {
      "id": "R-443",
-     "etat": "ouverte"
+     "etat": "mur"
     }
    ]
   },
@@ -1599,14 +1616,13 @@
    "titre": "D’un corps à l’autre",
    "question": "Ce qu’un corps a appris coûte-t-il moins cher au corps suivant ?",
    "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
-   "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c’est elle qui bride la course de N0.1 (R-438). Quatre servos plus forts, aux roulis des hanches et des chevilles, suffisent-ils (R-441, en cours) ?",
+   "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c’est elle qui bride la course de N0.1 (R-438). Aucun petit ensemble de servos plus forts ne suffit : les genoux seuls rendent 30 % du gain, les genoux et les hanches 45 % (R-441, R-444).",
    "brut": false,
    "n": 27,
    "compte": {
     "acquis": 2,
-    "score": 9,
+    "score": 10,
     "mur": 10,
-    "ouverte": 1,
     "retiree": 5
    },
    "points": [
@@ -1716,7 +1732,7 @@
     },
     {
      "id": "R-444",
-     "etat": "ouverte"
+     "etat": "score"
     }
    ]
   },
@@ -1924,60 +1940,36 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-25 19:30",
-  "apres": "R-438",
+  "date": "2026-12-25 23:03",
+  "apres": "R-444",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
-   "Deux murs sont tombés le 25 décembre par un diagnostic, pas par plus de calcul : la course de N0.1 bute sur la force de ses servos sous son poids (R-438) ; son arrêt dépend de l’instant du pas où l’on passe la main.",
-   "Un de nos instruments était faux : le juge de l’arrêt passait toujours la main au même instant du pas. Ses comptes valaient pour cet instant, pas pour la capacité de s’arrêter.",
-   "Le brouillard le plus épais : le passage à un vrai servo, l’escalier en marchant, et les gestes d’un corps sans mains."
+   "Deux murs sont tombés le 25 décembre par un diagnostic, pas par plus de calcul : la course de N0.1 bute sur la force de ses servos sous son poids (R-438) ; son arrêt tient par une règle au contact du pied (28 à 32 sur 32).",
+   "La force ne se concentre pas : le genou en porte le plus (30 % du gain à lui seul), mais aucun petit ensemble de servos ne garde les deux tiers du gain (R-444).",
+   "Le brouillard le plus épais : le passage à un vrai servo, l’escalier en marchant (N0.8 essaie sa première marche), et les gestes d’un corps sans mains."
   ],
   "cap": [
    {
-    "quoi": "Faire du bon moment du changement une règle (au contact d’un pied), puis juger l’arrêt sur tout le cycle du pas.",
-    "pourquoi": "L’instant du changement décide presque tout l’arrêt de N0.1 ; notre juge n’en voyait qu’un.",
+    "quoi": "Lire R-442, R-445 et R-446 : N0.8 ramasse-t-il la boîte, deux rebords arrêtent-ils son pivot, franchit-il une marche de 2 cm ?",
+    "pourquoi": "Le parcours de N0.8, bloc par bloc : saisir, puis franchir, pour un corps sans mains.",
     "depuis": []
    },
    {
-    "quoi": "Lire R-439 (la force refaite jusqu’à 100 millions de pas) et R-441 (la force aux seuls roulis).",
-    "pourquoi": "Quatre servos à changer, ou dix-sept : la réponse pratique pour le robot imprimé.",
-    "depuis": [
-     {
-      "id": "R-439",
-      "etat": "score",
-      "reponse": "oui"
-     },
-     {
-      "id": "R-441",
-      "etat": "score",
-      "reponse": "non"
-     }
-    ]
+    "quoi": "Lire R-447 : une marche qui s’arrête d’elle-même sur consigne, à tous les instants du pas.",
+    "pourquoi": "Si elle tient, le passage de main disparaît, et la règle du capteur avec lui.",
+    "depuis": []
    },
    {
-    "quoi": "Le parcours de N0.8 : tenir la boîte (R-440), puis la ramasser, la porter, une seule marche, l’escalier.",
-    "pourquoi": "Saisir et porter pour un corps sans mains : une case de la carte qu’on croyait sans objet.",
-    "depuis": [
-     {
-      "id": "R-440",
-      "etat": "score",
-      "reponse": "non"
-     }
-    ]
-   },
-   {
-    "quoi": "Mesurer un vrai servo SG90 sur un banc.",
-    "pourquoi": "Rien de ce qu’on sait n’a encore été vérifié sur un vrai servo.",
+    "quoi": "Mesurer un vrai servo, sous charge, sur un banc.",
+    "pourquoi": "La force des servos borne la course ; rien n’a encore été vérifié sur un vrai servo.",
     "depuis": []
    }
   ],
   "depuis": [
-   "R-439",
-   "R-441",
-   "R-440",
-   "R-443",
-   "R-444",
-   "R-442"
+   "R-442",
+   "R-445",
+   "R-446",
+   "R-447"
   ],
   "brut": false
  },
