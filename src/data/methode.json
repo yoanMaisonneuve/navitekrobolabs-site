@@ -1,18 +1,18 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 05:17",
- "n_etudes": 126,
- "cases_possibles": 72,
+ "calcule": "2026-12-26 07:41",
+ "n_etudes": 130,
+ "cases_possibles": 81,
  "compte": {
-  "score": 11,
+  "score": 10,
   "acquis": 6,
-  "brouillard": 45,
-  "sans_objet": 19,
-  "mur": 3,
+  "brouillard": 53,
+  "mur": 4,
+  "ouverte": 3,
   "retiree": 1,
-  "ouverte": 2,
   "processeur+": 1,
+  "sans_objet": 10,
   "scripte": 3
  },
  "etats": [
@@ -28,7 +28,7 @@
    "mot": "Score seul",
    "def": "Le but est atteint (le score), mais le geste n’a pas la forme d’un humain, ou sa forme n’a pas été jugée.",
    "grille": true,
-   "n": 11
+   "n": 10
   },
   {
    "id": "processeur+",
@@ -49,7 +49,7 @@
    "mot": "Mur",
    "def": "Essayé, et ça ne passe pas encore.",
    "grille": true,
-   "n": 3
+   "n": 4
   },
   {
    "id": "processeur-",
@@ -63,7 +63,7 @@
    "mot": "Sans verdict",
    "def": "Une étude est écrite ou en cours ; pas encore de réponse.",
    "grille": true,
-   "n": 2
+   "n": 3
   },
   {
    "id": "retiree",
@@ -77,14 +77,14 @@
    "mot": "Jamais essayé",
    "def": "Aucune étude n’y a encore touché : c’est le brouillard.",
    "grille": true,
-   "n": 45
+   "n": 53
   },
   {
    "id": "sans_objet",
    "mot": "Sans objet",
-   "def": "Ce corps n’a pas de quoi faire ce geste : un bras fixe ne marche pas, un corps sans mains ne saisit pas.",
+   "def": "Ce corps n’a pas de quoi faire ce geste : un bras monté fixe ne marche pas ; un corps qui n’a rien pour tenir un objet ne le saisit pas. Sans mains, deux bras peuvent serrer un objet : N0.8 tient et porte ainsi une boîte.",
    "grille": true,
-   "n": 19
+   "n": 10
   }
  ],
  "corps": [
@@ -190,7 +190,7 @@
    "id": "G10",
    "nom": "Force dirigée",
    "dit": "Pousser, tenir contre, visser : une force voulue sur un objet.",
-   "vide": true
+   "vide": false
   },
   {
    "id": "G11",
@@ -266,15 +266,15 @@
    "etudes": []
   },
   "N0.1|G07": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "N0.1|G08": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "N0.1|G09": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "N0.1|G10": {
@@ -290,7 +290,7 @@
    "etudes": []
   },
   "N0.1|G13": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "N0.8|G01": {
@@ -307,6 +307,7 @@
   "N0.8|G03": {
    "etat": "score",
    "etudes": [
+    "R-456",
     "R-453",
     "R-449",
     "R-446"
@@ -334,20 +335,24 @@
    ]
   },
   "N0.8|G08": {
-   "etat": "score",
+   "etat": "mur",
    "etudes": [
+    "R-455",
     "R-452"
    ]
   },
   "N0.8|G09": {
    "etat": "score",
    "etudes": [
+    "R-456",
     "R-450"
    ]
   },
   "N0.8|G10": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "ouverte",
+   "etudes": [
+    "R-457"
+   ]
   },
   "N0.8|G11": {
    "etat": "brouillard",
@@ -358,7 +363,7 @@
    "etudes": []
   },
   "N0.8|G13": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "H1|G01": {
@@ -370,6 +375,7 @@
   "H1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-458",
     "R-396",
     "R-388",
     "R-385-C3",
@@ -419,15 +425,15 @@
    ]
   },
   "H1|G07": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "H1|G08": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "H1|G09": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "H1|G10": {
@@ -443,7 +449,7 @@
    "etudes": []
   },
   "H1|G13": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "h1hand|G01": {
@@ -1355,7 +1361,7 @@
    "id": "R-443",
    "date": "2026-12-25",
    "etat": "mur",
-   "resume": "Des départs pris juste après la pose du pied gauche n’apprennent pas à N0.1 le pas qui lui manque : passée à cet instant, la main le fait encore tomber (5, 0 et 1 arrêtés sur 32). La règle du pied reste la solution.",
+   "resume": "Des départs pris juste après la pose du pied gauche n’apprennent pas à N0.1 le pas qui lui manque : passée à cet instant, la main le fait encore tomber (5, 0 et 1 arrêtés sur 32). La règle du pied était alors la solution ; R-451 l’a rendue inutile.",
    "reponse": "non"
   },
   "R-444": {
@@ -1424,7 +1430,7 @@
   "R-452": {
    "id": "R-452",
    "date": "2026-12-26",
-   "etat": "score",
+   "etat": "mur",
    "resume": "N0.8 apprend à poser la boîte sur un support (30 sur 30), mais pas à la lâcher (0 sur 30) : l’apprentissage s’arrête à « posée, les mains serrées ».",
    "reponse": "non"
   },
@@ -1438,8 +1444,36 @@
   "R-454": {
    "id": "R-454",
    "date": "2026-12-26",
+   "etat": "mur",
+   "resume": "H1 lancé à 2,2 m/s n’apprend pas à s’arrêter sur un ordre binaire : 0 robot arrêté à chacun des 33 instants de la foulée, sur six graines. La récompense de l’arrêt payait encore la moitié de son maximum à un robot qui court.",
+   "reponse": "non"
+  },
+  "R-455": {
+   "id": "R-455",
+   "date": "2026-12-26",
    "etat": "ouverte",
-   "resume": "H1 lancé à 2,2 m/s apprend-il à s’arrêter sur consigne, en deux paliers : ralentir, puis s’arrêter (en cours).",
+   "resume": "N0.8 apprend-il à lâcher la boîte qu’il a posée, quand la récompense paie le desserrage pas à pas (en cours).",
+   "reponse": null
+  },
+  "R-456": {
+   "id": "R-456",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "N0.8 porte-t-il la boîte entre ses bras en montant trois marches de 2 cm, deux gestes acquis composés (en cours).",
+   "reponse": null
+  },
+  "R-457": {
+   "id": "R-457",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "N0.8 pousse-t-il une boîte posée au sol sur 50 cm en marchant, sans la renverser ni tomber : le premier essai de pousser (en cours).",
+   "reponse": null
+  },
+  "R-458": {
+   "id": "R-458",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "H1 lancé à 2,2 m/s apprend-il à s’arrêter quand sa consigne est une vitesse visée qui descend en rampe jusqu’à zéro (en cours).",
    "reponse": null
   }
  },
@@ -1450,16 +1484,16 @@
    "titre": "La bibliothèque de gestes",
    "question": "Chaque geste s’apprend-il, avec la forme d’un humain, sur chaque corps ?",
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
-   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452) ; le lâcher est en préparation (R-455). Quatre gestes sur treize n’ont jamais été essayés.",
+   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). En file : le lâcher (R-455), la porter en montant (R-456), la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n’ont jamais été essayés ; aucun geste de la boîte n’a encore été essayé sur H1 ni sur N0.1.",
    "brut": false,
-   "n": 41,
+   "n": 44,
    "compte": {
     "acquis": 3,
-    "score": 12,
+    "score": 11,
     "processeur+": 1,
-    "mur": 20,
+    "mur": 21,
     "processeur-": 2,
-    "ouverte": 1,
+    "ouverte": 4,
     "retiree": 2
    },
    "points": [
@@ -1621,11 +1655,23 @@
     },
     {
      "id": "R-452",
-     "etat": "score"
+     "etat": "mur"
     },
     {
      "id": "R-453",
      "etat": "score"
+    },
+    {
+     "id": "R-455",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-456",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-457",
+     "etat": "ouverte"
     }
    ]
   },
@@ -1634,16 +1680,16 @@
    "court": "Composer",
    "titre": "Composer et enchaîner",
    "question": "Un geste fait de pièces connues coûte-t-il moins qu’un geste appris de zéro ?",
-   "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-   "brouillard": "Depuis 2,2 m/s, un arrêt en un pas est presque hors de portée de H1 (R-432) : la consigne, l’immobilité payée, y est en préparation (R-454). La marche avec la forme ne démarre pas de la pose debout (R-424).",
+   "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428), compté par la hauteur du bassin seule : à re-mesurer avec la tête. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
+   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). En file : une vitesse visée qui descend en rampe (R-458). La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
    "n": 20,
    "compte": {
     "acquis": 3,
     "score": 8,
-    "mur": 6,
+    "mur": 7,
     "processeur-": 1,
-    "ouverte": 2
+    "ouverte": 1
    },
    "points": [
     {
@@ -1724,7 +1770,7 @@
     },
     {
      "id": "R-454",
-     "etat": "ouverte"
+     "etat": "mur"
     }
    ]
   },
@@ -2058,23 +2104,29 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 05:10",
-  "apres": "R-453",
+  "date": "2026-12-26 07:41",
+  "apres": "R-454",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
+   "L’arrêt de H1 lancé à 2,2 m/s reste un mur : une consigne binaire ne s’apprend pas, parce que la récompense de l’arrêt payait encore la moitié de son maximum à un robot qui court (R-454) ; et le passage de main n’arrêtait que des robots couchés.",
    "La force ne se concentre pas : le genou en porte le plus (30 % du gain à lui seul), mais aucun petit ensemble de servos ne garde les deux tiers du gain (R-444).",
-   "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442). Le brouillard le plus épais reste le vrai servo et l’escalier en marchant."
+   "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442, R-448). N0.8 porte la boîte (R-450) et monte trois marches à la hauteur humaine de son échelle (R-453). Le brouillard le plus épais reste le vrai servo."
   ],
   "cap": [
    {
-    "quoi": "Lâcher la boîte posée (R-455) ; puis porter la boîte en montant.",
-    "pourquoi": "Le parcours de N0.8 : finir le geste, puis composer.",
+    "quoi": "En file : lâcher la boîte posée (R-455), la porter en montant (R-456), la pousser au sol (R-457).",
+    "pourquoi": "Le parcours de N0.8 : finir les gestes, les composer, en essayer un neuf.",
     "depuis": []
    },
    {
-    "quoi": "La consigne et l’immobilité payée sur H1 lancé à 2,2 m/s (R-454).",
-    "pourquoi": "Le dernier mur de l’arrêt : le grand corps rapide.",
+    "quoi": "Une vitesse visée qui descend en rampe, sur H1 lancé à 2,2 m/s (R-458).",
+    "pourquoi": "L’ordre binaire payait la moitié de l’arrêt à un robot qui court : une consigne sans zone plate.",
+    "depuis": []
+   },
+   {
+    "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter).",
+    "pourquoi": "Chaque geste sur chaque corps, par la même méthode.",
     "depuis": []
    },
    {
@@ -2084,7 +2136,10 @@
    }
   ],
   "depuis": [
-   "R-454"
+   "R-455",
+   "R-456",
+   "R-457",
+   "R-458"
   ],
   "brut": false
  },
@@ -2167,8 +2222,8 @@
    "affiche": "/methode/films/boite-n08-r440-affiche.jpg",
    "titre": "N0.8 tient une boîte entre ses deux bras",
    "legende": "N0.8 n’a pas de mains : à sa taille, ses deux bras font une pince à deux doigts. Rejoué 10 s, 8 robots sur 8 tiennent la boîte de 5 × 10 × 5 cm, à environ un centimètre de sa place ; ils reculent un peu en piétinant. Le bloc suivant : la ramasser sur un support. Simulé.",
-   "largeur": 1280,
-   "hauteur": 720
+   "largeur": 960,
+   "hauteur": 540
   },
   {
    "etude": "R-435",

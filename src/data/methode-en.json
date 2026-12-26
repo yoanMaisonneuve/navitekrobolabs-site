@@ -1,18 +1,18 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-26 05:17",
- "n_etudes": 126,
- "cases_possibles": 72,
+ "calcule": "2026-12-26 07:41",
+ "n_etudes": 130,
+ "cases_possibles": 81,
  "compte": {
-  "score": 11,
+  "score": 10,
   "acquis": 6,
-  "brouillard": 45,
-  "sans_objet": 19,
-  "mur": 3,
+  "brouillard": 53,
+  "mur": 4,
+  "ouverte": 3,
   "retiree": 1,
-  "ouverte": 2,
   "processeur+": 1,
+  "sans_objet": 10,
   "scripte": 3
  },
  "etats": [
@@ -28,7 +28,7 @@
    "mot": "Score only",
    "def": "The goal is reached (the score), but the movement does not have a human form, or its form was not judged.",
    "grille": true,
-   "n": 11
+   "n": 10
   },
   {
    "id": "processeur+",
@@ -49,7 +49,7 @@
    "mot": "Wall",
    "def": "Tried; it does not get through yet.",
    "grille": true,
-   "n": 3
+   "n": 4
   },
   {
    "id": "processeur-",
@@ -63,7 +63,7 @@
    "mot": "No verdict",
    "def": "A study is written or under way; no answer yet.",
    "grille": true,
-   "n": 2
+   "n": 3
   },
   {
    "id": "retiree",
@@ -77,14 +77,14 @@
    "mot": "Never tried",
    "def": "No study has touched it yet: this is the fog.",
    "grille": true,
-   "n": 45
+   "n": 53
   },
   {
    "id": "sans_objet",
    "mot": "Not applicable",
-   "def": "This body has nothing to do it with: a fixed arm does not walk, a body without hands does not grasp.",
+   "def": "This body has nothing to do it with: an arm mounted in place does not walk; a body with nothing to hold an object with does not grasp it. Without hands, two arms can squeeze an object: this is how N0.8 holds and carries a box.",
    "grille": true,
-   "n": 19
+   "n": 10
   }
  ],
  "corps": [
@@ -190,7 +190,7 @@
    "id": "G10",
    "nom": "Directed force",
    "dit": "Push, hold against, screw: a chosen force on an object.",
-   "vide": true
+   "vide": false
   },
   {
    "id": "G11",
@@ -266,15 +266,15 @@
    "etudes": []
   },
   "N0.1|G07": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "N0.1|G08": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "N0.1|G09": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "N0.1|G10": {
@@ -290,7 +290,7 @@
    "etudes": []
   },
   "N0.1|G13": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "N0.8|G01": {
@@ -307,6 +307,7 @@
   "N0.8|G03": {
    "etat": "score",
    "etudes": [
+    "R-456",
     "R-453",
     "R-449",
     "R-446"
@@ -334,20 +335,24 @@
    ]
   },
   "N0.8|G08": {
-   "etat": "score",
+   "etat": "mur",
    "etudes": [
+    "R-455",
     "R-452"
    ]
   },
   "N0.8|G09": {
    "etat": "score",
    "etudes": [
+    "R-456",
     "R-450"
    ]
   },
   "N0.8|G10": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "ouverte",
+   "etudes": [
+    "R-457"
+   ]
   },
   "N0.8|G11": {
    "etat": "brouillard",
@@ -358,7 +363,7 @@
    "etudes": []
   },
   "N0.8|G13": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "H1|G01": {
@@ -370,6 +375,7 @@
   "H1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-458",
     "R-396",
     "R-388",
     "R-385-C3",
@@ -419,15 +425,15 @@
    ]
   },
   "H1|G07": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "H1|G08": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "H1|G09": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "H1|G10": {
@@ -443,7 +449,7 @@
    "etudes": []
   },
   "H1|G13": {
-   "etat": "sans_objet",
+   "etat": "brouillard",
    "etudes": []
   },
   "h1hand|G01": {
@@ -1355,7 +1361,7 @@
    "id": "R-443",
    "date": "2026-12-25",
    "etat": "mur",
-   "resume": "Starts taken just after the left foot lands do not teach N0.1 the step it lacks: handed over at that moment, control still makes it fall (5, 0 and 1 stopped out of 32). The foot rule remains the solution.",
+   "resume": "Starts taken just after the left foot lands do not teach N0.1 the step it lacks: handed over at that moment, control still makes it fall (5, 0 and 1 stopped out of 32). The foot rule was then the solution; R-451 made it unnecessary.",
    "reponse": "non"
   },
   "R-444": {
@@ -1424,7 +1430,7 @@
   "R-452": {
    "id": "R-452",
    "date": "2026-12-26",
-   "etat": "score",
+   "etat": "mur",
    "resume": "N0.8 learns to set the box down on a stand (30 out of 30), but not to let go (0 out of 30): training stops at “set down, hands squeezed”.",
    "reponse": "non"
   },
@@ -1438,8 +1444,36 @@
   "R-454": {
    "id": "R-454",
    "date": "2026-12-26",
+   "etat": "mur",
+   "resume": "H1 launched at 2.2 m/s does not learn to stop on a binary command: 0 robots stopped at each of the 33 moments of the stride, over six seeds. The stopping reward still paid half its maximum to a robot that keeps running.",
+   "reponse": "non"
+  },
+  "R-455": {
+   "id": "R-455",
+   "date": "2026-12-26",
    "etat": "ouverte",
-   "resume": "Does H1 launched at 2.2 m/s learn to stop on command, in two stages: slowing down, then stopping (under way).",
+   "resume": "Does N0.8 learn to let go of the box it has set down, when the reward pays for loosening step by step (under way).",
+   "reponse": null
+  },
+  "R-456": {
+   "id": "R-456",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "Does N0.8 carry the box between its arms while climbing three 2 cm steps, two acquired movements combined (under way).",
+   "reponse": null
+  },
+  "R-457": {
+   "id": "R-457",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "Does N0.8 push a box resting on the floor 50 cm while walking, without tipping it over or falling: the first try at pushing (under way).",
+   "reponse": null
+  },
+  "R-458": {
+   "id": "R-458",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "Does H1 launched at 2.2 m/s learn to stop when its command is a target speed that ramps down to zero (under way).",
    "reponse": null
   }
  },
@@ -1450,16 +1484,16 @@
    "titre": "The library of movements",
    "question": "Can each movement be learned, with a human form, on each body?",
    "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
-   "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452); letting go is in preparation (R-455). Four movements out of thirteen have never been tried.",
+   "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Queued: letting go (R-455), carrying it up the stairs (R-456), pushing it along the floor (R-457, the first try at pushing). Four movements out of thirteen have never been tried; no box movement has yet been tried on H1 or N0.1.",
    "brut": false,
-   "n": 41,
+   "n": 44,
    "compte": {
     "acquis": 3,
-    "score": 12,
+    "score": 11,
     "processeur+": 1,
-    "mur": 20,
+    "mur": 21,
     "processeur-": 2,
-    "ouverte": 1,
+    "ouverte": 4,
     "retiree": 2
    },
    "points": [
@@ -1621,11 +1655,23 @@
     },
     {
      "id": "R-452",
-     "etat": "score"
+     "etat": "mur"
     },
     {
      "id": "R-453",
      "etat": "score"
+    },
+    {
+     "id": "R-455",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-456",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-457",
+     "etat": "ouverte"
     }
    ]
   },
@@ -1634,16 +1680,16 @@
    "court": "Compose",
    "titre": "Composing and chaining",
    "question": "Does a movement made of known pieces cost less than one learned from scratch?",
-   "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-   "brouillard": "From 2.2 m/s, a one-step stop is almost out of H1’s reach (R-432): the command, with standing still paid for, is in preparation there (R-454). The walk with the human form does not start from the standing pose (R-424).",
+   "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), counted by pelvis height alone: to be re-measured by the head. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
+   "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). Queued: a target speed that ramps down (R-458). The walk with the human form does not start from the standing pose (R-424).",
    "brut": false,
    "n": 20,
    "compte": {
     "acquis": 3,
     "score": 8,
-    "mur": 6,
+    "mur": 7,
     "processeur-": 1,
-    "ouverte": 2
+    "ouverte": 1
    },
    "points": [
     {
@@ -1724,7 +1770,7 @@
     },
     {
      "id": "R-454",
-     "etat": "ouverte"
+     "etat": "mur"
     }
    ]
   },
@@ -2058,23 +2104,29 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 05:10",
-  "apres": "R-453",
+  "date": "2026-12-26 07:41",
+  "apres": "R-454",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
+   "Stopping H1 launched at 2.2 m/s remains a wall: a binary command is not learned, because the stopping reward still paid half its maximum to a robot that keeps running (R-454); and handing over only stopped robots that were lying down.",
    "Strength does not concentrate: the knee carries the most (30 % of the gain on its own), but no small set of servos keeps two thirds of the gain (R-444).",
-   "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442). The thickest fog remains the real servo and walking up stairs."
+   "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442, R-448). N0.8 carries the box (R-450) and climbs three steps at the human height of its scale (R-453). The thickest fog remains the real servo."
   ],
   "cap": [
    {
-    "quoi": "Letting go of the set-down box (R-455); then carrying the box while climbing.",
-    "pourquoi": "N0.8’s course: finishing the movement, then composing.",
+    "quoi": "Queued: letting go of the set-down box (R-455), carrying it up the stairs (R-456), pushing it along the floor (R-457).",
+    "pourquoi": "N0.8’s course: finishing the movements, composing them, trying a new one.",
     "depuis": []
    },
    {
-    "quoi": "The command and standing still paid for, on H1 launched at 2.2 m/s (R-454).",
-    "pourquoi": "The last wall of stopping: the large fast body.",
+    "quoi": "A target speed that ramps down, on H1 launched at 2.2 m/s (R-458).",
+    "pourquoi": "The binary command paid half of stopping to a robot that keeps running: a command with no flat zone.",
+    "depuis": []
+   },
+   {
+    "quoi": "The box movements on H1 and N0.1 (hold, carry).",
+    "pourquoi": "Every movement on every body, by the same method.",
     "depuis": []
    },
    {
@@ -2084,7 +2136,10 @@
    }
   ],
   "depuis": [
-   "R-454"
+   "R-455",
+   "R-456",
+   "R-457",
+   "R-458"
   ],
   "brut": false
  },
@@ -2167,8 +2222,8 @@
    "affiche": "/methode/films/boite-n08-r440-affiche.jpg",
    "titre": "N0.8 holds a box between its two arms",
    "legende": "N0.8 has no hands: at its size, its two arms make a two-finger gripper. Replayed for 10 s, 8 robots out of 8 hold the 5 × 10 × 5 cm box, about a centimetre from its place; they drift back a little as they shuffle. The next block: picking it up from a stand. Simulated.",
-   "largeur": 1280,
-   "hauteur": 720
+   "largeur": 960,
+   "hauteur": 540
   },
   {
    "etude": "R-435",

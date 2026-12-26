@@ -104,11 +104,11 @@
     "sans_objet": {
       "fr": {
         "mot": "Sans objet",
-        "def": "Ce corps n'a pas de quoi faire ce geste : un bras fixe ne marche pas, un corps sans mains ne saisit pas."
+        "def": "Ce corps n'a pas de quoi faire ce geste : un bras monté fixe ne marche pas ; un corps qui n'a rien pour tenir un objet ne le saisit pas. Sans mains, deux bras peuvent serrer un objet : N0.8 tient et porte ainsi une boîte."
       },
       "en": {
         "mot": "Not applicable",
-        "def": "This body has nothing to do it with: a fixed arm does not walk, a body without hands does not grasp."
+        "def": "This body has nothing to do it with: an arm mounted in place does not walk; a body with nothing to hold an object with does not grasp it. Without hands, two arms can squeeze an object: this is how N0.8 holds and carries a box."
       }
     }
   },
@@ -357,33 +357,33 @@
         "titre": "La bibliothèque de gestes",
         "question": "Chaque geste s'apprend-il, avec la forme d'un humain, sur chaque corps ?",
         "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
-        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452) ; le lâcher est en préparation (R-455). Quatre gestes sur treize n'ont jamais été essayés."
+        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). En file : le lâcher (R-455), la porter en montant (R-456), la pousser au sol (R-457, le premier essai de pousser). Quatre gestes sur treize n'ont jamais été essayés ; aucun geste de la boîte n'a encore été essayé sur H1 ni sur N0.1."
       },
       "en": {
         "court": "Movements",
         "titre": "The library of movements",
         "question": "Can each movement be learned, with a human form, on each body?",
         "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
-        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452); letting go is in preparation (R-455). Four movements out of thirteen have never been tried."
+        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Queued: letting go (R-455), carrying it up the stairs (R-456), pushing it along the floor (R-457, the first try at pushing). Four movements out of thirteen have never been tried; no box movement has yet been tried on H1 or N0.1."
       },
-      "src": "1cc411542b"
+      "src": "8ef5c5363b"
     },
     "composition": {
       "fr": {
         "court": "Composer",
         "titre": "Composer et enchaîner",
         "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
-        "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l'immobilité, s'arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-        "brouillard": "Depuis 2,2 m/s, un arrêt en un pas est presque hors de portée de H1 (R-432) : la consigne, l'immobilité payée, y est en préparation (R-454). La marche avec la forme ne démarre pas de la pose debout (R-424)."
+        "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428), compté par la hauteur du bassin seule : à re-mesurer avec la tête. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l'immobilité, s'arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
+        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). En file : une vitesse visée qui descend en rampe (R-458). La marche avec la forme ne démarre pas de la pose debout (R-424)."
       },
       "en": {
         "court": "Compose",
         "titre": "Composing and chaining",
         "question": "Does a movement made of known pieces cost less than one learned from scratch?",
-        "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-        "brouillard": "From 2.2 m/s, a one-step stop is almost out of H1's reach (R-432): the command, with standing still paid for, is in preparation there (R-454). The walk with the human form does not start from the standing pose (R-424)."
+        "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), counted by pelvis height alone: to be re-measured by the head. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
+        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). Queued: a target speed that ramps down (R-458). The walk with the human form does not start from the standing pose (R-424)."
       },
-      "src": "ac84ce1ea4"
+      "src": "72d1be41f9"
     },
     "transfert": {
       "fr": {
@@ -459,17 +459,22 @@
       "lecture": [
         "La méthode tient sur quatre corps pour la marche, avec la forme d'un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
         "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l'arrêt de N0.1 s'apprend dès que la récompense paie l'immobilité (R-451).",
+        "L'arrêt de H1 lancé à 2,2 m/s reste un mur : une consigne binaire ne s'apprend pas, parce que la récompense de l'arrêt payait encore la moitié de son maximum à un robot qui court (R-454) ; et le passage de main n'arrêtait que des robots couchés.",
         "La force ne se concentre pas : le genou en porte le plus (30 % du gain à lui seul), mais aucun petit ensemble de servos ne garde les deux tiers du gain (R-444).",
-        "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442). Le brouillard le plus épais reste le vrai servo et l'escalier en marchant."
+        "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442, R-448). N0.8 porte la boîte (R-450) et monte trois marches à la hauteur humaine de son échelle (R-453). Le brouillard le plus épais reste le vrai servo."
       ],
       "cap": [
         {
-          "quoi": "Lâcher la boîte posée (R-455) ; puis porter la boîte en montant.",
-          "pourquoi": "Le parcours de N0.8 : finir le geste, puis composer."
+          "quoi": "En file : lâcher la boîte posée (R-455), la porter en montant (R-456), la pousser au sol (R-457).",
+          "pourquoi": "Le parcours de N0.8 : finir les gestes, les composer, en essayer un neuf."
         },
         {
-          "quoi": "La consigne et l'immobilité payée sur H1 lancé à 2,2 m/s (R-454).",
-          "pourquoi": "Le dernier mur de l'arrêt : le grand corps rapide."
+          "quoi": "Une vitesse visée qui descend en rampe, sur H1 lancé à 2,2 m/s (R-458).",
+          "pourquoi": "L'ordre binaire payait la moitié de l'arrêt à un robot qui court : une consigne sans zone plate."
+        },
+        {
+          "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter).",
+          "pourquoi": "Chaque geste sur chaque corps, par la même méthode."
         },
         {
           "quoi": "Mesurer un vrai servo, sous charge, sur un banc.",
@@ -481,17 +486,22 @@
       "lecture": [
         "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
         "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1's run is held back by the strength of its servos (R-438); N0.8's box slipped because its grip was too weak (R-442, R-448); N0.1's stop is learned as soon as the reward pays for standing still (R-451).",
+        "Stopping H1 launched at 2.2 m/s remains a wall: a binary command is not learned, because the stopping reward still paid half its maximum to a robot that keeps running (R-454); and handing over only stopped robots that were lying down.",
         "Strength does not concentrate: the knee carries the most (30 % of the gain on its own), but no small set of servos keeps two thirds of the gain (R-444).",
-        "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442). The thickest fog remains the real servo and walking up stairs."
+        "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442, R-448). N0.8 carries the box (R-450) and climbs three steps at the human height of its scale (R-453). The thickest fog remains the real servo."
       ],
       "cap": [
         {
-          "quoi": "Letting go of the set-down box (R-455); then carrying the box while climbing.",
-          "pourquoi": "N0.8's course: finishing the movement, then composing."
+          "quoi": "Queued: letting go of the set-down box (R-455), carrying it up the stairs (R-456), pushing it along the floor (R-457).",
+          "pourquoi": "N0.8's course: finishing the movements, composing them, trying a new one."
         },
         {
-          "quoi": "The command and standing still paid for, on H1 launched at 2.2 m/s (R-454).",
-          "pourquoi": "The last wall of stopping: the large fast body."
+          "quoi": "A target speed that ramps down, on H1 launched at 2.2 m/s (R-458).",
+          "pourquoi": "The binary command paid half of stopping to a robot that keeps running: a command with no flat zone."
+        },
+        {
+          "quoi": "The box movements on H1 and N0.1 (hold, carry).",
+          "pourquoi": "Every movement on every body, by the same method."
         },
         {
           "quoi": "Measure a real servo, under load, on a bench.",
@@ -499,7 +509,7 @@
         }
       ]
     },
-    "src": "aa291681ad"
+    "src": "d444f3938f"
   },
   "films": {
     "R-435": {
@@ -1120,8 +1130,8 @@
       "src": "d86273d745"
     },
     "R-443": {
-      "fr": "Des départs pris juste après la pose du pied gauche n'apprennent pas à N0.1 le pas qui lui manque : passée à cet instant, la main le fait encore tomber (5, 0 et 1 arrêtés sur 32). La règle du pied reste la solution.",
-      "en": "Starts taken just after the left foot lands do not teach N0.1 the step it lacks: handed over at that moment, control still makes it fall (5, 0 and 1 stopped out of 32). The foot rule remains the solution.",
+      "fr": "Des départs pris juste après la pose du pied gauche n'apprennent pas à N0.1 le pas qui lui manque : passée à cet instant, la main le fait encore tomber (5, 0 et 1 arrêtés sur 32). La règle du pied était alors la solution ; R-451 l'a rendue inutile.",
+      "en": "Starts taken just after the left foot lands do not teach N0.1 the step it lacks: handed over at that moment, control still makes it fall (5, 0 and 1 stopped out of 32). The foot rule was then the solution; R-451 made it unnecessary.",
       "src": "edffc40e17"
     },
     "R-444": {
@@ -1175,9 +1185,29 @@
       "src": "924b1ee951"
     },
     "R-454": {
-      "fr": "H1 lancé à 2,2 m/s apprend-il à s'arrêter sur consigne, en deux paliers : ralentir, puis s'arrêter (en cours).",
-      "en": "Does H1 launched at 2.2 m/s learn to stop on command, in two stages: slowing down, then stopping (under way).",
-      "src": "63a5ac7516"
+      "fr": "H1 lancé à 2,2 m/s n'apprend pas à s'arrêter sur un ordre binaire : 0 robot arrêté à chacun des 33 instants de la foulée, sur six graines. La récompense de l'arrêt payait encore la moitié de son maximum à un robot qui court.",
+      "en": "H1 launched at 2.2 m/s does not learn to stop on a binary command: 0 robots stopped at each of the 33 moments of the stride, over six seeds. The stopping reward still paid half its maximum to a robot that keeps running.",
+      "src": "be3a07b935"
+    },
+    "R-455": {
+      "fr": "N0.8 apprend-il à lâcher la boîte qu'il a posée, quand la récompense paie le desserrage pas à pas (en cours).",
+      "en": "Does N0.8 learn to let go of the box it has set down, when the reward pays for loosening step by step (under way).",
+      "src": "ba91b94083"
+    },
+    "R-456": {
+      "fr": "N0.8 porte-t-il la boîte entre ses bras en montant trois marches de 2 cm, deux gestes acquis composés (en cours).",
+      "en": "Does N0.8 carry the box between its arms while climbing three 2 cm steps, two acquired movements combined (under way).",
+      "src": "7db678031d"
+    },
+    "R-457": {
+      "fr": "N0.8 pousse-t-il une boîte posée au sol sur 50 cm en marchant, sans la renverser ni tomber : le premier essai de pousser (en cours).",
+      "en": "Does N0.8 push a box resting on the floor 50 cm while walking, without tipping it over or falling: the first try at pushing (under way).",
+      "src": "d910ed18c1"
+    },
+    "R-458": {
+      "fr": "H1 lancé à 2,2 m/s apprend-il à s'arrêter quand sa consigne est une vitesse visée qui descend en rampe jusqu'à zéro (en cours).",
+      "en": "Does H1 launched at 2.2 m/s learn to stop when its command is a target speed that ramps down to zero (under way).",
+      "src": "20b9278e2f"
     }
   }
 }

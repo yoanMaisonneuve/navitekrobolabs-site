@@ -68,7 +68,19 @@ const T = en
 			cap: 'The heading, in order',
 			depuisCap: (id: string, r: string | null, m: string) => (r ? `Since: ${id} answered ${r === 'oui' ? 'yes' : 'no'}.` : `Since: ${id}, ${m.toLowerCase()}.`),
 			depuisTitre: 'Since this reading',
-			depuisTxt: (k: number) => `${maj(enLettres(k, 'en'))} studies came after this reading; their verdict is already in the grid.`,
+			// k études venues depuis la lecture, v d'entre elles avec un verdict : on ne parle de verdict que pour celles qui en ont un
+			depuisTxt: (k: number, v: number) => {
+				const s = k - v;
+				if (k === 1) return v === 1 ? 'One study came after this reading; its verdict is already in the grid.' : 'One study came after this reading; it has no verdict yet.';
+				const tete = `${maj(enLettres(k, 'en'))} studies came after this reading; `;
+				if (s === 0) return tete + 'their verdicts are already in the grid.';
+				if (v === 0) return tete + 'none has a verdict yet.';
+				return (
+					tete +
+					(v === 1 ? 'one has its verdict in the grid, ' : `${enLettres(v, 'en')} have their verdicts in the grid, `) +
+					(s === 1 ? 'one has none yet.' : `${enLettres(s, 'en')} have none yet.`)
+				);
+			},
 			filmsCode: (k: number) => `The films · ${k}`,
 			filmsTitre: 'The films',
 			filmsTxt: 'Each film replays a study, the most recent first. Simulated: these are simulated robots, rendered as images.',
@@ -124,7 +136,19 @@ const T = en
 			cap: 'Le cap, dans l’ordre',
 			depuisCap: (id: string, r: string | null, m: string) => (r ? `Depuis : ${id} a répondu ${r}.` : `Depuis : ${id}, ${m.toLowerCase()}.`),
 			depuisTitre: 'Venues depuis cette lecture',
-			depuisTxt: (k: number) => `${maj(enLettres(k, 'fr'))} études sont venues après cette lecture ; leur verdict est déjà dans la grille.`,
+			depuisTxt: (k: number, v: number) => {
+				const s = k - v;
+				if (k === 1)
+					return v === 1 ? 'Une étude est venue après cette lecture ; son verdict est déjà dans la grille.' : 'Une étude est venue après cette lecture ; elle n’a pas encore de verdict.';
+				const tete = `${maj(enLettres(k, 'fr'))} études sont venues après cette lecture ; `;
+				if (s === 0) return tete + 'leur verdict est déjà dans la grille.';
+				if (v === 0) return tete + 'aucune n’a encore de verdict.';
+				return (
+					tete +
+					(v === 1 ? 'une a son verdict dans la grille, ' : `${enLettres(v, 'fr')} ont leur verdict dans la grille, `) +
+					(s === 1 ? 'une n’en a pas encore.' : `${enLettres(s, 'fr')} n’en ont pas encore.`)
+				);
+			},
 			filmsCode: (k: number) => `Les films · ${k}`,
 			filmsTitre: 'Les films',
 			filmsTxt: 'Chaque film rejoue une étude, la plus récente d’abord. Simulé : ce sont des robots de simulation, rendus en image.',
@@ -154,6 +178,8 @@ const chiffres = (['acquis', 'score', 'mur', 'brouillard'] as const).map((k) => 
 const date = dateLongue(d.calcule, langue);
 const lueLe = dateLongue(d.boussole.date, langue);
 const depuis = d.boussole.depuis.map((i) => d.etudes[i]).filter(Boolean);
+const SANS_VERDICT = ['ouverte', 'retiree', 'brouillard']; // une étude en cours ou retirée n'a pas de verdict
+const depuisJuges = depuis.filter((e) => !SANS_VERDICT.includes(e.etat)).length;
 ---
 
 <header class="p-tete m-tete">
@@ -421,7 +447,7 @@ const depuis = d.boussole.depuis.map((i) => d.etudes[i]).filter(Boolean);
 		depuis.length > 0 && (
 			<div class="m-depuis">
 				<h3>{T.depuisTitre}</h3>
-				<p>{T.depuisTxt(depuis.length)}</p>
+				<p>{T.depuisTxt(depuis.length, depuisJuges)}</p>
 				<ol class="m-etudes">
 					{[...depuis].reverse().map((e) => (
 						<EtudeLigne e={e} etats={etats} langue={langue} />

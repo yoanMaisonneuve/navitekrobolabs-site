@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 05:10",
+  "mis_a_jour": "2026-12-26 07:41",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -79,17 +79,18 @@
       "statut": "partiel",
       "ce_qu_on_sait": [
         "Démarrer de debout vers la marche ne coûte rien sur H1 (R-424).",
-        "H1 apprend à s'arrêter depuis 1 m/s : 32, 31 et 32 robots sur 32, sur trois graines neuves (R-425, R-428).",
-        "Depuis 2,2 m/s, il ne l'apprend pas, même avec des départs tirés des seules marches rapides : 6, 8 et 2 sur 32 (R-432).",
+        "H1 apprend à s'arrêter depuis 1 m/s : 32, 31 et 32 robots sur 32, sur trois graines neuves (R-425, R-428) ; comptés par la hauteur du bassin seule, à re-mesurer avec la tête (E235).",
+        "Depuis 2,2 m/s, il ne l'apprend pas, même avec des départs tirés des seules marches rapides : 6, 8 et 2 sur 32 (R-432), comptés de même : à re-mesurer avec la tête.",
         "N0.1, notre robot de 37,5 cm, l'apprend lentement : 1 à 11 sur 32 en 60 M de pas (R-433) ; environ 20 sur 32 à 150 M, sur trois graines (R-434). Ceux qui manquent tombent au moment où la politique debout prend la main.",
         "L'instant du pas où la politique debout prend la main décide presque tout : à un dixième de seconde près, la même politique s'arrête 8 ou 31 fois sur 32. Bien placé, le changement suffit aux trois politiques de R-434, sans rien réapprendre (le premier essai des pistes).",
         "Une règle qu'un robot peut appliquer suffit : passer la main 0,16 s après la pose du pied gauche arrête N0.1 28 à 32 fois sur 32, pour trois politiques et deux jeux de départs, sans rien réapprendre (contre 20 en moyenne au moment fixe). La marge n'est que de 20 ms, et passée à la pose du pied gauche elle-même, la main fait tomber presque tous les robots.",
-        "Le pas manquant ne s'apprend pas par des départs ciblés : après 40 M de pas dont la moitié des départs pris juste après la pose du pied gauche, la main passée à cet instant fait encore tomber presque tous les robots (5, 0 et 1 arrêtés sur 32). Le trou se rétrécit d'une ou deux décisions, sans plus (R-443). La règle du pied reste la solution.",
+        "Le pas manquant ne s'apprend pas par des départs ciblés : après 40 M de pas dont la moitié des départs pris juste après la pose du pied gauche, la main passée à cet instant fait encore tomber presque tous les robots (5, 0 et 1 arrêtés sur 32). Le trou se rétrécit d'une ou deux décisions, sans plus (R-443). La règle du pied restait alors la solution ; R-451 l'a remplacée.",
         "Une seule politique qui voit une consigne « marche » ou « arrête-toi » ne tombe plus au changement, à aucun instant du pas : 31 à 32 robots sur 32 restent debout aux 19 délais après la pose du pied gauche, sur trois graines (R-447). Mais ils piétinent à 0,07-0,12 m/s au lieu de s'arrêter : la récompense ne payait presque pas l'immobilité.",
-        "Quand la récompense paie l'immobilité, la même politique s'arrête vraiment : 26 à 32 robots sur 32 à tous les instants du pas, sur trois graines, la marche gardée (R-451). L'arrêt de N0.1 est résolu sans règle de capteur ; ce que la récompense ne payait pas ne s'apprenait pas."
+        "Quand la récompense paie l'immobilité, la même politique s'arrête vraiment : 26 à 32 robots sur 32 à tous les instants du pas, sur trois graines, la marche gardée (R-451). L'arrêt de N0.1 est résolu sans règle de capteur ; ce que la récompense ne payait pas ne s'apprenait pas.",
+        "Sur H1 lancé à 2,2 m/s, la consigne ne suffit pas : 0 robot arrêté à chacun des 33 instants de la foulée, sur six graines, en deux paliers (R-454). La récompense de l'arrêt payait encore la moitié de son maximum à un robot qui court, sans pente au départ. Et le passage de main au bon instant n'arrête aucun H1 debout : les « arrêtés » qu'on comptait avaient la tête au sol (E235)."
       ],
-      "en_cours": "R-454 (en préparation) : la même chose sur H1 lancé à 2,2 m/s, le mur de R-432.",
-      "prochaine_attaque": "La même consigne, l'immobilité payée, sur H1 lancé à 2,2 m/s (R-454) ; puis passer d'un geste à un autre que l'arrêt.",
+      "en_cours": "R-458 (en file) : H1 suit une vitesse visée qui descend en rampe jusqu'à zéro, une récompense sans zone plate.",
+      "prochaine_attaque": "La vitesse visée en rampe sur H1 (R-458) ; re-mesurer avec la tête les arrêts de H1 à 1 m/s (R-425, R-428) ; puis passer d'un geste à un autre que l'arrêt.",
       "etudes": [
         "R-424",
         "R-425",
@@ -99,7 +100,8 @@
         "R-434",
         "R-443",
         "R-447",
-        "R-451"
+        "R-451",
+        "R-454"
       ],
       "pistes": [
         {
@@ -486,9 +488,9 @@
       "pourquoi": "Un robot ne devient utile qu'avec un répertoire. Chaque geste jamais essayé est un angle mort.",
       "statut": "ouvert",
       "ce_qu_on_sait": [
-        "Quatre gestes sur treize n'ont jamais été essayés : sauter, pousser, suivre une surface, attraper en vol. Transporter ne l'a été qu'une fois, hors de la méthode générale : G80, notre grand robot de 80 cm, ramasse un cube, le porte sur 1,86 m et le pose, 83 fois sur 90 (R-316).",
+        "Quatre gestes sur treize n'ont jamais été essayés : sauter, pousser, suivre une surface, attraper en vol. Le premier essai de pousser est en file (R-457). Transporter l'a été deux fois : par G80, notre grand robot de 80 cm, hors de la méthode générale (il ramasse un cube, le porte sur 1,86 m et le pose, 83 fois sur 90, R-316), puis par N0.8, dans la méthode (R-450).",
         "Sur un bras fixe, le lancer est appris, avec un geste fluide aux deux premiers niveaux de notre grille.",
-        "Le parcours de N0.8 est écrit en sept blocs : tenir une boîte entre ses deux bras, la ramasser, la porter, la poser, une seule marche, l'escalier. Mesuré avant tout apprentissage : la boîte pivote entre les mains ; deux petits rebords de 2 mm sous la boîte arrêtent ce pivot (le bloc 1 en cours, R-440 ; le bloc 2 prêt).",
+        "Le parcours de N0.8 est écrit par blocs : tenir une boîte entre ses deux bras, la ramasser, la porter, la poser, une seule marche, l'escalier. Mesuré avant tout apprentissage (R-440) : la boîte pivote entre les mains ; deux petits rebords de 2 mm sous la boîte arrêtent ce pivot.",
         "N0.8, sans mains, tient une boîte serrée entre ses deux bras, debout, 20 s : 999 pas sur 1 000 sans la perdre, à 1 ou 2 cm de sa place (R-440, le bloc 1 du parcours). Saisir n'est donc plus hors de portée d'un corps sans mains.",
         "N0.8 décolle une boîte de son support entre ses deux bras (un jour visible sous elle), mais il la tient ensuite penchée de 20 à 40°, souvent un coin contre le bord du support : la tenue à plat n'est pas acquise. Et il tombe un départ sur trois ; l'apprentissage plafonne (R-442).",
         "Deux rebords de 2 mm sous la boîte (3,5 g à imprimer) arrêtent son pivot entre les bras : de 70° à 12-21° en 10 s, et N0.8 apprend la tenue dix fois plus vite (R-445). Elle reste tenue immobile à 8 mm de la place visée, là où la récompense paie déjà la tenue entière (jusqu'à 10 mm).",
@@ -499,8 +501,8 @@
         "N0.8 apprend à poser la boîte sur un support (30 sur 30), mais pas à la lâcher (0 sur 30) : l'apprentissage s'arrête à « posée, les mains serrées », un palier que l'exploration ne passe pas (R-452).",
         "N0.8 monte trois marches de 3,4 cm, la hauteur d'une marche humaine à son échelle : 8 robots sur 8 sur la meilleure graine (R-453)."
       ],
-      "en_cours": "R-455 (en préparation) : lâcher la boîte posée.",
-      "prochaine_attaque": "Lâcher la boîte posée (R-455) ; puis la chaîne entière (ramasser, porter, poser, lâcher) ; porter la boîte en montant l'escalier.",
+      "en_cours": "En file : lâcher la boîte posée (R-455) ; la porter en montant l'escalier (R-456) ; pousser une boîte posée au sol (R-457).",
+      "prochaine_attaque": "Après R-455 à R-457 : la chaîne entière (ramasser, porter, poser, lâcher) ; puis les mêmes blocs sur H1 et N0.1 (tenir, porter), la même méthode sur chaque corps.",
       "etudes": [
         "R-316",
         "R-440",
