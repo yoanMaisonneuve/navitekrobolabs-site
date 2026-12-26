@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-25 22:25",
+  "mis_a_jour": "2026-12-25 22:57",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -365,17 +365,19 @@
         "N2 court : ses trois graines atteignent 700 et filent à 3,2 à 3,6 m/s, 85 à 95 % de sa vitesse d'échelle (R-436).",
         "La cause du plafond de N0.1 est la force de ses servos sous le poids : des servos 1,6 fois plus forts le font courir 55 % plus vite à 40 M, déjà au-delà de son ancien plafond ; la même puissance sans la force n'y change rien (R-438).",
         "La force refaite sur deux graines neuves : en 100 M, N0.1 aux servos plus forts court à 0,78 et 0,79 m/s, 30 % au-dessus de son ancien plafond, mais toujours loin des 2,2 m/s que demande sa vitesse d'échelle (R-439).",
-        "Le genou porte l'essentiel : rendre plus forts les quatre servos de roulis ne garde que 6 % du gain ; les roulis et les deux genoux, 46 % (R-441). L'hypothèse de l'équilibre de côté est réfutée."
+        "Le genou porte l'essentiel : rendre plus forts les quatre servos de roulis ne garde que 6 % du gain ; les roulis et les deux genoux, 46 % (R-441). L'hypothèse de l'équilibre de côté est réfutée.",
+        "Pas de petit ensemble de servos qui suffise : les deux genoux seuls rendent 30 % du gain, les genoux et les hanches en tangage 45 % (R-444). Le genou compte le plus ; le gain entier ne vient qu'avec des servos plus forts presque partout."
       ],
-      "en_cours": "R-444 (en préparation) : la force aux seuls genoux, puis aux genoux et aux hanches.",
-      "prochaine_attaque": "Trouver le plus petit ensemble de servos à changer sur le robot imprimé (les genoux d'abord), puis le mesurer sur un vrai servo.",
+      "en_cours": null,
+      "prochaine_attaque": "Mesurer un vrai servo plus fort sous charge, sur un banc : la simulation n'a plus de découpage utile à faire.",
       "etudes": [
         "R-265",
         "R-429",
         "R-436",
         "R-438",
         "R-439",
-        "R-441"
+        "R-441",
+        "R-444"
       ],
       "pistes": [
         {
@@ -411,7 +413,7 @@
           "plus_de_la_meme_chose": true
         }
       ],
-      "recommandation": "La main du parent d'abord : c'est un diagnostic avant d'être une méthode, et il tranche entre l'équilibre et la propulsion, la seule question que nos essais n'ont jamais séparée. Les mesures déjà faites (des articulations loin de leur vitesse maximale, aucune borne de vitesse dans la chaîne de HumanoidBench, le même plafond) disent que « les servos ne suivent pas » n'est pas encore prouvé."
+      "recommandation": "Pour le robot imprimé : des servos plus forts aux deux genoux d'abord, la moitié la moins chère du gain (2 servos sur 17) ; le gain entier demande des servos plus forts partout. Avant d'en acheter, en mesurer un sous charge."
     },
     {
       "id": "P7",

@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-25 22:25",
+  "mis_a_jour": "2026-12-25 22:57",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -356,14 +356,19 @@
         "N2 runs: its three seeds reach 700 and go 3.2 to 3.6 m/s, 85 to 95 % of its scaled speed (R-436).",
         "The cause of N0.1's ceiling is the strength of its servos under the body's weight: servos 1.6 times stronger make it run 55 % faster at 40 M, already past its old ceiling; the same power without the strength changes nothing (R-438).",
         "The strength result redone on two new seeds: in 100 M, N0.1 with stronger servos runs at 0.78 and 0.79 m/s, 30 % above its old ceiling, but still far from the 2.2 m/s its scaled speed asks for (R-439).",
-        "The knee carries most of it: making the four roll servos stronger keeps only 6 % of the gain; the roll joints and the two knees, 46 % (R-441). The side-balance hypothesis is refuted."
+        "The knee carries most of it: making the four roll servos stronger keeps only 6 % of the gain; the roll joints and the two knees, 46 % (R-441). The side-balance hypothesis is refuted.",
+        "No small set of servos is enough: the two knees alone give back 30 % of the gain, the knees and the hip pitch joints 45 % (R-444). The knee matters most; the full gain only comes with stronger servos almost everywhere."
       ],
-      "en_cours": "R-444 (in preparation): the extra strength at the knees only, then at the knees and hips.",
-      "prochaine_attaque": "Find the smallest set of servos to change on the printed robot (the knees first), then measure it on a real servo.",
+      "en_cours": null,
+      "prochaine_attaque": "Measure a real, stronger servo under load, on a bench: the simulation has no useful split left to make.",
       "etudes": [
         "R-265",
         "R-429",
-        "R-436"
+        "R-436",
+        "R-438",
+        "R-439",
+        "R-441",
+        "R-444"
       ],
       "pistes": [
         {
@@ -399,7 +404,7 @@
           "plus_de_la_meme_chose": true
         }
       ],
-      "recommandation": "The parent's hand first: it is a diagnosis before it is a method, and it decides between balance and propulsion, the one question our trials have never separated. The measurements already made (joints far from their top speed, no speed limit in the HumanoidBench pipeline, the same ceiling) say that “the servos cannot keep up” is not proven yet."
+      "recommandation": "For the printed robot: stronger servos at the two knees first, the cheapest half of the gain (2 servos out of 17); the full gain needs stronger servos everywhere. Before buying any, measure one under load."
     },
     {
       "id": "P7",
