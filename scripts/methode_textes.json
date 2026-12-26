@@ -356,17 +356,17 @@
         "court": "Gestes",
         "titre": "La bibliothèque de gestes",
         "question": "Chaque geste s'apprend-il, avec la forme d'un humain, sur chaque corps ?",
-        "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité. N0.8 marche et franchit une marche de 2 cm (R-446).",
-        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 franchit sa première marche, 2 cm (R-446) ; l'escalier de trois marches est en cours (R-449). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; la porter en marchant est en cours (R-450). Quatre gestes sur treize n'ont jamais été essayés."
+        "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches (R-449).",
+        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches de 2 cm, pas encore sans chute (R-449) ; la marche à l'échelle humaine (3,4 cm) est en préparation (R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; la porter en marchant est en cours (R-450). Quatre gestes sur treize n'ont jamais été essayés."
       },
       "en": {
         "court": "Movements",
         "titre": "The library of movements",
         "question": "Can each movement be learned, with a human form, on each body?",
-        "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks and steps up a 2 cm step (R-446).",
-        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 steps up its first step, 2 cm (R-446); a staircase of three steps is under way (R-449). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); carrying it while walking is under way (R-450). Four movements out of thirteen have never been tried."
+        "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps (R-449).",
+        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three 2 cm steps, not yet without falls (R-449); the step at human scale (3.4 cm) is in preparation (R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); carrying it while walking is under way (R-450). Four movements out of thirteen have never been tried."
       },
-      "src": "7dbc7c9b34"
+      "src": "c0c35b60b1"
     },
     "composition": {
       "fr": {
@@ -1117,9 +1117,9 @@
       "src": "8ac7b73d0b"
     },
     "R-449": {
-      "fr": "Le bloc 6 du parcours : N0.8 monte un escalier de trois marches de 2 cm, tout le corps contre les marches (en cours).",
-      "en": "Block 6 of the course: N0.8 climbs a staircase of three 2 cm steps, the whole body touching the steps (under way).",
-      "src": "00047192e0"
+      "fr": "En reprise de la marche qui franchit une marche, N0.8 monte un escalier de trois marches de 2 cm : 7 départs sur 8 sur la meilleure graine, tout le corps contre les marches. Pas encore robuste.",
+      "en": "Resuming from the walk that steps up one step, N0.8 climbs a staircase of three 2 cm steps: 7 starts out of 8 for the best seed, its whole body touching the steps. Not robust yet.",
+      "src": "31aae02ed7"
     },
     "R-450": {
       "fr": "Le bloc 3 du parcours : N0.8 porte la boîte entre ses deux bras en marchant (en cours).",
@@ -1130,6 +1130,11 @@
       "fr": "La marche qui s'arrête sur consigne, avec une récompense qui paie enfin l'immobilité (en cours).",
       "en": "The walk that stops on command, with a reward that finally pays for standing still (under way).",
       "src": "d0404d6883"
+    },
+    "R-452": {
+      "fr": "Le bloc 4 du parcours : N0.8 pose la boîte sur un support et la lâche (en cours).",
+      "en": "Block 4 of the course: N0.8 sets the box down on a stand and lets go (under way).",
+      "src": "e0bc780806"
     }
   }
 }
