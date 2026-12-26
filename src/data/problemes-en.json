@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-25 19:19",
+  "mis_a_jour": "2026-12-25 19:49",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -82,10 +82,11 @@
         "H1 learns to stop from 1 m/s: 32, 31 and 32 robots out of 32, on three new seeds (R-425, R-428).",
         "From 2.2 m/s it does not learn it, even with starts drawn only from fast walks: 6, 8 and 2 out of 32 (R-432).",
         "N0.1, our 37.5 cm robot, learns it slowly: 1 to 11 out of 32 in 60 M steps (R-433); about 20 out of 32 at 150 M, on three seeds (R-434). Those that fail fall at the moment the standing policy takes over.",
-        "The moment in the step when the standing policy takes over decides almost everything: a tenth of a second apart, the same policy stops 8 or 31 times out of 32. Well placed, the switch is enough for all three policies of R-434, with nothing relearned (the first trial of the leads)."
+        "The moment in the step when the standing policy takes over decides almost everything: a tenth of a second apart, the same policy stops 8 or 31 times out of 32. Well placed, the switch is enough for all three policies of R-434, with nothing relearned (the first trial of the leads).",
+        "A rule a robot can apply is enough: handing over 0.16 s after the left foot lands stops N0.1 28 to 32 times out of 32, for three policies and two sets of starts, with nothing relearned (against 20 on average at a fixed moment). The margin is only 20 ms, and handing over at the left foot strike itself makes almost every robot fall."
       ],
-      "en_cours": "A trial on the laptop: handing over at a foot contact, a rule a real robot can apply.",
-      "prochaine_attaque": "Turn the right moment into a rule (at a foot contact), then redo it on H1 launched at 2.2 m/s.",
+      "en_cours": null,
+      "prochaine_attaque": "Widen the 20 ms margin: teach the standing policy to take over at every phase of the step; then the same rule on H1 launched at 2.2 m/s; then measure the delay of a real foot-contact sensor.",
       "etudes": [
         "R-424",
         "R-425",
@@ -95,6 +96,18 @@
         "R-434"
       ],
       "pistes": [
+        {
+          "titre": "Handing over at a foot contact",
+          "idee": "Instead of a fixed moment, the standing policy takes over a fixed time after a foot touches the ground: a rule a real robot can apply with a contact sensor.",
+          "source": "the session's idea, drawn from the sweep of the switch phase (25.12)",
+          "difference": "Neither the body nor the learning changes: only the moment of the handover.",
+          "premier_essai": "On the laptop, five switching rules, three policies, two sets of starts.",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "tient",
+            "resume": "0.16 s after the left foot lands: 28 to 32 stopped out of 32 in all six cases, with nothing relearned; the margin is 20 ms."
+          }
+        },
         {
           "titre": "The crossfade between the two policies",
           "idee": "In film, you don't cut from one scene to the next, you fade one into the other. N0.1 falls in the second when the standing policy takes over (R-433). We blend the two sets of target angles over 0.25 to 1 s, from 100% walking to 100% standing, instead of switching at once, without relearning anything.",

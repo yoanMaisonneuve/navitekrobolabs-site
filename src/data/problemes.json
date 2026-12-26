@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-25 19:19",
+  "mis_a_jour": "2026-12-25 19:49",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -82,10 +82,11 @@
         "H1 apprend à s'arrêter depuis 1 m/s : 32, 31 et 32 robots sur 32, sur trois graines neuves (R-425, R-428).",
         "Depuis 2,2 m/s, il ne l'apprend pas, même avec des départs tirés des seules marches rapides : 6, 8 et 2 sur 32 (R-432).",
         "N0.1, notre robot de 37,5 cm, l'apprend lentement : 1 à 11 sur 32 en 60 M de pas (R-433) ; environ 20 sur 32 à 150 M, sur trois graines (R-434). Ceux qui manquent tombent au moment où la politique debout prend la main.",
-        "L'instant du pas où la politique debout prend la main décide presque tout : à un dixième de seconde près, la même politique s'arrête 8 ou 31 fois sur 32. Bien placé, le changement suffit aux trois politiques de R-434, sans rien réapprendre (le premier essai des pistes)."
+        "L'instant du pas où la politique debout prend la main décide presque tout : à un dixième de seconde près, la même politique s'arrête 8 ou 31 fois sur 32. Bien placé, le changement suffit aux trois politiques de R-434, sans rien réapprendre (le premier essai des pistes).",
+        "Une règle qu'un robot peut appliquer suffit : passer la main 0,16 s après la pose du pied gauche arrête N0.1 28 à 32 fois sur 32, pour trois politiques et deux jeux de départs, sans rien réapprendre (contre 20 en moyenne au moment fixe). La marge n'est que de 20 ms, et passée à la pose du pied gauche elle-même, la main fait tomber presque tous les robots."
       ],
-      "en_cours": "Un essai au processeur : passer la main au contact d'un pied, une règle qu'un vrai robot peut appliquer.",
-      "prochaine_attaque": "Faire du bon moment une règle (au contact d'un pied), puis la refaire sur H1 lancé à 2,2 m/s.",
+      "en_cours": null,
+      "prochaine_attaque": "Élargir la marge de 20 ms : apprendre à la politique debout à prendre la main à toutes les phases du pas ; puis la même règle sur H1 lancé à 2,2 m/s ; puis mesurer le délai d'un vrai capteur de contact de pied.",
       "etudes": [
         "R-424",
         "R-425",
@@ -95,6 +96,19 @@
         "R-434"
       ],
       "pistes": [
+        {
+          "titre": "Passer la main au contact d'un pied",
+          "idee": "Au lieu d'un instant fixe, la politique debout prend la main un temps fixe après qu'un pied touche le sol : une règle qu'un vrai robot peut appliquer avec un capteur de contact.",
+          "source": "idée de la session, tirée du balayage de la phase du changement (25.12)",
+          "difference": "On ne change ni le corps ni l'apprentissage : seulement le moment du passage.",
+          "premier_essai": "Au portable, cinq règles de changement, trois politiques, deux jeux de départs.",
+          "plus_de_la_meme_chose": false,
+          "essai": {
+            "verdict": "tient",
+            "resume": "0,16 s après la pose du pied gauche : 28 à 32 arrêtés sur 32 dans les six cas, sans rien réapprendre ; la marge est de 20 ms.",
+            "fichier": "pilotage/harnais/problemes/essais/P2-changement-au-pied.md"
+          }
+        },
         {
           "titre": "Le fondu enchaîné entre les deux politiques",
           "idee": "Au cinéma, on ne coupe pas d'une scène à l'autre, on fond l'une dans l'autre. N0.1 tombe dans la seconde où la politique debout prend la main (R-433). On mélange les deux consignes d'angles pendant 0,25 à 1 s, de 100 % marche à 100 % debout, au lieu de changer d'un coup, sans rien réapprendre.",
