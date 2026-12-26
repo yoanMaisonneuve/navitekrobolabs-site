@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 16:37",
+  "mis_a_jour": "2026-12-26 17:32",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -509,10 +509,11 @@
         "H1 does not learn to push a box resting on the floor over 2.44 m, N0.8's scale (0 starts out of 8, R-465): nearly standing still at the start, it sends it off with a 0.15 s shove of its left foot; the box slides while spinning and stops 12 cm short of the threshold; H1 starts running and passes beside it. The reward pays for this throw almost as much as for a real push.",
         "N0.8 climbs three 3.4 cm steps, human height at its scale, box in hand, 5 times out of 8 on one seed (R-466): one foot per step, the box pinched. The falls come from a foot placed on the edge of a step; the box follows the fall, it does not cause it.",
         "N0.1, the robot to be printed, pushes the box to the threshold on one seed, 2 times out of 8 (R-467), but with small kicks while walking (9 kicks in 1.8 s), not in one continuous push; when it catches up with it, it climbs onto it with its knees and falls.",
-        "Paying for moderate effort and smooth commands keeps N0.1's carrying (8 out of 8) and halves its command reversals (R-468), without the walk looking any less jerky; its servos stay saturated, and it parks its head against its stop, where it costs no effort."
+        "Paying for moderate effort and smooth commands keeps N0.1's carrying (8 out of 8) and halves its command reversals (R-468), without the walk looking any less jerky; its servos stay saturated, and it parks its head against its stop, where it costs no effort.",
+        "With the foot forbidden (the founder's rule), H1 pushes a hand-height cart without ever touching it with a foot, and gets it past the threshold in 2.5 s (R-469); but it pushes with its torso and shoulder, left hand raised, and off-centre: the cart spins, leaves the corridor and tips over."
       ],
-      "en_cours": "Queued: H1 pushes a cart with its arms, feet forbidden (R-469); N0.8 climbs the stairs with a 5 g paper box (R-471). In preparation: N0.8's chain (R-472), a random box mass (R-473).",
-      "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467).",
+      "en_cours": "Queued: N0.8 climbs the stairs with a 5 g paper box (R-471); a random box mass (R-473); N0.8's chain, the carry → set-down link through a receiving policy (R-472).",
+      "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469).",
       "etudes": [
         "R-316",
         "R-440",
@@ -534,7 +535,8 @@
         "R-465",
         "R-466",
         "R-467",
-        "R-468"
+        "R-468",
+        "R-469"
       ],
       "pistes": [
         {

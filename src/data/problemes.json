@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 16:37",
+  "mis_a_jour": "2026-12-26 17:32",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -519,10 +519,11 @@
         "H1 n'apprend pas à pousser une boîte posée au sol sur 2,44 m, l'échelle de N0.8 (0 départ sur 8, R-465) : presque à l'arrêt, au départ, il l'envoie d'une poussée de 0,15 s du pied gauche ; elle glisse en tournant et s'arrête 12 cm avant le seuil ; il démarre sa course et passe à côté. La récompense paie ce lancer presque autant qu'une vraie poussée.",
         "N0.8 monte trois marches de 3,4 cm, la hauteur humaine de son échelle, la boîte en main, 5 fois sur 8 sur une graine (R-466) : un pied par marche, la boîte pincée. Les chutes viennent d'un pied posé au bord d'une marche ; la boîte suit la chute, elle ne la cause pas.",
         "N0.1, le robot à imprimer, pousse la boîte jusqu'au seuil sur une graine, 2 fois sur 8 (R-467), mais à petits coups de pied en marchant (9 coups en 1,8 s), pas d'un geste continu ; quand il la rattrape, il monte les genoux dessus et tombe.",
-        "Payer un effort modéré et des consignes lisses garde le porter de N0.1 (8 sur 8) et lisse ses consignes de moitié (R-468), sans que la marche paraisse moins saccadée ; ses servos restent saturés, et il colle la tête à sa butée, où elle ne coûte aucun effort."
+        "Payer un effort modéré et des consignes lisses garde le porter de N0.1 (8 sur 8) et lisse ses consignes de moitié (R-468), sans que la marche paraisse moins saccadée ; ses servos restent saturés, et il colle la tête à sa butée, où elle ne coûte aucun effort.",
+        "Le pied interdit (la règle du fondateur), H1 pousse un chariot à hauteur des mains sans jamais le toucher du pied, et lui fait passer le seuil en 2,5 s (R-469) ; mais il pousse du torse et de l'épaule, la main gauche levée, et de biais : le chariot tourne, sort du couloir et se renverse."
       ],
-      "en_cours": "En file : H1 pousse un chariot avec les bras, le pied interdit (R-469) ; N0.8 monte l'escalier avec une boîte de papier de 5 g (R-471). En préparation : la chaîne de N0.8 (R-472), la masse de la boîte au hasard (R-473).",
-      "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465) ; pour N0.1, pousser avec les bras une boîte légère, le pied interdit (R-467).",
+      "en_cours": "En file : N0.8 monte l'escalier avec une boîte de papier de 5 g (R-471) ; la masse de la boîte au hasard (R-473) ; la chaîne de N0.8, le maillon porter → poser par une réception (R-472).",
+      "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465) ; pour N0.1, pousser avec les bras une boîte légère, le pied interdit (R-467) ; pour H1, le chariot droit payé (son lacet) et une poussée centrée (R-469).",
       "etudes": [
         "R-316",
         "R-440",
@@ -544,7 +545,8 @@
         "R-465",
         "R-466",
         "R-467",
-        "R-468"
+        "R-468",
+        "R-469"
       ],
       "pistes": [
         {
