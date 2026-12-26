@@ -2837,7 +2837,7 @@
   },
   {
    "date": "2026-12-24",
-   "titre": "Un humanoïde apprend à s'arrêter, trois fois sur trois, et notre robot de 33 cm entre dans la méthode des grands",
+   "titre": "Un humanoïde apprend à s'arrêter, trois fois sur trois, et notre robot de 37,5 cm entre dans la méthode des grands",
    "ecrit": "2026-12-24 23:47",
    "chiffres": [
     {
@@ -3287,7 +3287,7 @@
      },
      {
       "id": "R-426",
-      "nom": "Notre robot de 33 cm dans la méthode des grands",
+      "nom": "Notre robot de 37,5 cm dans la méthode des grands",
       "n": 7,
       "heures": 2.4,
       "couleur": 5
@@ -3356,7 +3356,7 @@
     {
      "type": "barres",
      "titre": "Le prix d'apprendre, d'un corps à l'autre",
-     "legende": "Notre robot de 33 cm entre dans la méthode du grand humanoïde par une simple description de son corps. Se tenir debout lui coûte trois fois moins ; marcher, exactement autant.",
+     "legende": "Notre robot de 37,5 cm entre dans la méthode du grand humanoïde par une simple description de son corps. Se tenir debout lui coûte trois fois moins ; marcher, exactement autant.",
      "axe_y": "pas d'apprentissage (millions)",
      "unite": " M",
      "series": [
@@ -3364,7 +3364,7 @@
        "nom": "grand humanoïde (1,7 m)"
       },
       {
-       "nom": "N0.1 (33 cm)"
+       "nom": "N0.1 (37,5 cm)"
       }
      ],
      "groupes": [
@@ -3387,7 +3387,7 @@
     {
      "type": "barres",
      "titre": "Prédire le prix avant d'entraîner",
-     "legende": "Le coût d'apprendre, prédit avant la première course, puis mesuré : courir, ramper et glisser pour le grand humanoïde avec mains, la marche humaine (« humaine », mains tenues), puis N0.1. Sur les corps proches du grand humanoïde, à 9 % près ; sur notre robot de 33 cm, la prédiction tirée d'une seule tâche rate d'un facteur 3. Il faut deux tâches mesurées par corps.",
+     "legende": "Le coût d'apprendre, prédit avant la première course, puis mesuré : courir, ramper et glisser pour le grand humanoïde avec mains, la marche humaine (« humaine », mains tenues), puis N0.1. Sur les corps proches du grand humanoïde, à 9 % près ; sur notre robot de 37,5 cm, la prédiction tirée d'une seule tâche rate d'un facteur 3. Il faut deux tâches mesurées par corps.",
      "axe_y": "pas d'apprentissage (millions)",
      "unite": " M",
      "series": [
@@ -3445,14 +3445,672 @@
      "affiche": "/agenda/2026-12-24/arret-r425-affiche.jpg"
     },
     {
-     "titre": "Notre robot de 33 cm, avec la recette des grands",
+     "titre": "Notre robot de 37,5 cm, avec la recette des grands",
      "legende": "Huit robots sur huit restent debout et avancent à 0,51 m/s. La forme n'y est pas encore : genoux pliés, petits pas. C'est la prochaine étape. Simulé.",
      "src": "/agenda/2026-12-24/marche-n01-r426.mp4",
      "affiche": "/agenda/2026-12-24/marche-n01-r426-affiche.jpg"
     }
    ],
    "erreurs": "Nos fautes du jour : des heures écrites de mémoire au lieu de l'horloge, trois fois ; le statut d'une étude recopié sous une autre dans notre journal (corrigé par une ligne ajoutée, le journal ne se réécrit pas). Et le lanceur de la carte graphique pouvait oublier la fin d'une course quand on lisait la file au même instant : réparé, et prouvé avant de le poser. Enfin, 12 Mo de fichiers de travail ont failli entrer dans notre dépôt : rattrapé avant l'envoi.",
-   "ensuite": "Faire courir notre robot de 33 cm, et voir lequel de nos deux modèles prédit le prix. Lui donner la forme d'une marche humaine. Garder l'arrêt appris jusqu'à la fin de l'apprentissage."
+   "ensuite": "Faire courir notre robot de 37,5 cm, et voir lequel de nos deux modèles prédit le prix. Lui donner la forme d'une marche humaine. Garder l'arrêt appris jusqu'à la fin de l'apprentissage."
+  },
+  {
+   "date": "2026-12-25",
+   "titre": "Notre petit robot s'arrête si on lui passe la main au bon instant, court plus vite avec des servos plus forts, et N0.8 tient une boîte entre ses deux bras",
+   "ecrit": "2026-12-25 22:21",
+   "chiffres": [
+    {
+     "n": "56",
+     "quoi": "courses sur la carte graphique"
+    },
+    {
+     "n": "15,2 h",
+     "quoi": "de calcul sur 22,4 h"
+    },
+    {
+     "n": "1",
+     "quoi": "verdict confirmé par la forme, image par image"
+    },
+    {
+     "n": "12",
+     "quoi": "verdicts, chacun prédit par écrit avant sa première course"
+    }
+   ],
+   "frise": {
+    "fin": 1341,
+    "courses": [
+     {
+      "d": 0.0,
+      "f": 4.0,
+      "e": "autres",
+      "nom": "HB-n01-run-CZ-429002",
+      "ok": true
+     },
+     {
+      "d": 4.0,
+      "f": 35.0,
+      "e": "autres",
+      "nom": "HB-n01-run-CZ-429003",
+      "ok": true
+     },
+     {
+      "d": 35.0,
+      "f": 36.0,
+      "e": "R-430",
+      "nom": "HB-n01-walk-SC-430000",
+      "ok": true
+     },
+     {
+      "d": 36.0,
+      "f": 52.0,
+      "e": "R-430",
+      "nom": "HB-n01-walk-SC-430001",
+      "ok": true
+     },
+     {
+      "d": 52.0,
+      "f": 68.0,
+      "e": "R-430",
+      "nom": "HB-n01-walk-SC-430002",
+      "ok": true
+     },
+     {
+      "d": 68.0,
+      "f": 83.0,
+      "e": "R-430",
+      "nom": "HB-n01-walk-SC-430003",
+      "ok": true
+     },
+     {
+      "d": 83.0,
+      "f": 104.0,
+      "e": "R-432",
+      "nom": "HB-h1-stand-AR-432001",
+      "ok": true
+     },
+     {
+      "d": 104.0,
+      "f": 125.0,
+      "e": "R-432",
+      "nom": "HB-h1-stand-AR-432002",
+      "ok": true
+     },
+     {
+      "d": 125.0,
+      "f": 148.0,
+      "e": "R-432",
+      "nom": "HB-h1-stand-AR-432003",
+      "ok": true
+     },
+     {
+      "d": 148.0,
+      "f": 169.0,
+      "e": "R-433",
+      "nom": "HB-n01-stand-AL-433001",
+      "ok": true
+     },
+     {
+      "d": 169.0,
+      "f": 189.0,
+      "e": "R-433",
+      "nom": "HB-n01-stand-AT-433001",
+      "ok": true
+     },
+     {
+      "d": 189.0,
+      "f": 210.0,
+      "e": "R-433",
+      "nom": "HB-n01-stand-AL-433002",
+      "ok": true
+     },
+     {
+      "d": 210.0,
+      "f": 232.0,
+      "e": "R-433",
+      "nom": "HB-n01-stand-AT-433002",
+      "ok": true
+     },
+     {
+      "d": 232.0,
+      "f": 253.0,
+      "e": "R-433",
+      "nom": "HB-n01-stand-AL-433003",
+      "ok": true
+     },
+     {
+      "d": 253.0,
+      "f": 273.0,
+      "e": "R-433",
+      "nom": "HB-n01-stand-AT-433003",
+      "ok": true
+     },
+     {
+      "d": 273.0,
+      "f": 274.0,
+      "e": "R-431",
+      "nom": "HB-n2-stand-CZ-431000",
+      "ok": true
+     },
+     {
+      "d": 274.0,
+      "f": 287.0,
+      "e": "R-431",
+      "nom": "HB-n2-stand-CZ-431001",
+      "ok": true
+     },
+     {
+      "d": 287.0,
+      "f": 299.0,
+      "e": "R-431",
+      "nom": "HB-n2-stand-CZ-431002",
+      "ok": true
+     },
+     {
+      "d": 299.0,
+      "f": 312.0,
+      "e": "R-431",
+      "nom": "HB-n2-stand-CZ-431003",
+      "ok": true
+     },
+     {
+      "d": 312.0,
+      "f": 329.0,
+      "e": "R-431",
+      "nom": "HB-n2-walk-CZ-431011",
+      "ok": true
+     },
+     {
+      "d": 329.0,
+      "f": 345.0,
+      "e": "R-431",
+      "nom": "HB-n2-walk-CZ-431012",
+      "ok": true
+     },
+     {
+      "d": 345.0,
+      "f": 362.0,
+      "e": "R-431",
+      "nom": "HB-n2-walk-CZ-431013",
+      "ok": true
+     },
+     {
+      "d": 386.0,
+      "f": 438.0,
+      "e": "R-434",
+      "nom": "HB-n01-stand-AL-434001",
+      "ok": true
+     },
+     {
+      "d": 438.0,
+      "f": 490.0,
+      "e": "R-434",
+      "nom": "HB-n01-stand-AL-434002",
+      "ok": true
+     },
+     {
+      "d": 490.0,
+      "f": 544.0,
+      "e": "R-434",
+      "nom": "HB-n01-stand-AL-434003",
+      "ok": true
+     },
+     {
+      "d": 544.0,
+      "f": 544.0,
+      "e": "R-436",
+      "nom": "HB-n2-run-CZ-436000",
+      "ok": true
+     },
+     {
+      "d": 544.0,
+      "f": 565.0,
+      "e": "R-436",
+      "nom": "HB-n2-run-CZ-436001",
+      "ok": true
+     },
+     {
+      "d": 565.0,
+      "f": 586.0,
+      "e": "R-436",
+      "nom": "HB-n2-run-CZ-436002",
+      "ok": true
+     },
+     {
+      "d": 586.0,
+      "f": 607.0,
+      "e": "R-436",
+      "nom": "HB-n2-run-CZ-436003",
+      "ok": true
+     },
+     {
+      "d": 607.0,
+      "f": 607.0,
+      "e": "R-435",
+      "nom": "HB-n2-walk-SC-435000",
+      "ok": true
+     },
+     {
+      "d": 607.0,
+      "f": 618.0,
+      "e": "R-435",
+      "nom": "HB-n2-walk-SC-435001",
+      "ok": true
+     },
+     {
+      "d": 618.0,
+      "f": 630.0,
+      "e": "R-435",
+      "nom": "HB-n2-walk-SC-435002",
+      "ok": true
+     },
+     {
+      "d": 630.0,
+      "f": 641.0,
+      "e": "R-435",
+      "nom": "HB-n2-walk-SC-435003",
+      "ok": true
+     },
+     {
+      "d": 840.0,
+      "f": 841.0,
+      "e": "R-438",
+      "nom": "HB-n01a2-run-CZ-438010",
+      "ok": true
+     },
+     {
+      "d": 841.0,
+      "f": 842.0,
+      "e": "R-438",
+      "nom": "HB-n01b2-run-CZ-438020",
+      "ok": true
+     },
+     {
+      "d": 842.0,
+      "f": 855.0,
+      "e": "R-438",
+      "nom": "HB-n01a2-run-CZ-438011",
+      "ok": true
+     },
+     {
+      "d": 855.0,
+      "f": 867.0,
+      "e": "R-438",
+      "nom": "HB-n01b2-run-CZ-438021",
+      "ok": true
+     },
+     {
+      "d": 867.0,
+      "f": 880.0,
+      "e": "R-438",
+      "nom": "HB-n01a2-run-CZ-438012",
+      "ok": true
+     },
+     {
+      "d": 880.0,
+      "f": 893.0,
+      "e": "R-438",
+      "nom": "HB-n01b2-run-CZ-438022",
+      "ok": true
+     },
+     {
+      "d": 1098.0,
+      "f": 1126.0,
+      "e": "R-439",
+      "nom": "HB-n01a2-run-CZ-439011",
+      "ok": true
+     },
+     {
+      "d": 1126.0,
+      "f": 1155.0,
+      "e": "R-439",
+      "nom": "HB-n01a2-run-CZ-439012",
+      "ok": true
+     },
+     {
+      "d": 1155.0,
+      "f": 1168.0,
+      "e": "R-441",
+      "nom": "HB-n01r-run-CZ-441011",
+      "ok": true
+     },
+     {
+      "d": 1168.0,
+      "f": 1180.0,
+      "e": "R-441",
+      "nom": "HB-n01rg-run-CZ-441021",
+      "ok": true
+     },
+     {
+      "d": 1180.0,
+      "f": 1193.0,
+      "e": "R-441",
+      "nom": "HB-n01r-run-CZ-441012",
+      "ok": true
+     },
+     {
+      "d": 1193.0,
+      "f": 1206.0,
+      "e": "R-441",
+      "nom": "HB-n01rg-run-CZ-441022",
+      "ok": true
+     },
+     {
+      "d": 1206.0,
+      "f": 1207.0,
+      "e": "R-440",
+      "nom": "HB-n08-boite_tenir-CZ-440000",
+      "ok": true
+     },
+     {
+      "d": 1207.0,
+      "f": 1225.0,
+      "e": "R-440",
+      "nom": "HB-n08-boite_tenir-CZ-440001",
+      "ok": true
+     },
+     {
+      "d": 1225.0,
+      "f": 1240.0,
+      "e": "R-440",
+      "nom": "HB-n08-boite_tenir-CZ-440002",
+      "ok": true
+     },
+     {
+      "d": 1240.0,
+      "f": 1253.0,
+      "e": "R-443",
+      "nom": "HB-n01-stand-AP-443011",
+      "ok": true
+     },
+     {
+      "d": 1253.0,
+      "f": 1267.0,
+      "e": "R-443",
+      "nom": "HB-n01-stand-AT-443021",
+      "ok": true
+     },
+     {
+      "d": 1267.0,
+      "f": 1280.0,
+      "e": "R-443",
+      "nom": "HB-n01-stand-AP-443012",
+      "ok": true
+     },
+     {
+      "d": 1280.0,
+      "f": 1293.0,
+      "e": "R-443",
+      "nom": "HB-n01-stand-AT-443022",
+      "ok": true
+     },
+     {
+      "d": 1293.0,
+      "f": 1306.0,
+      "e": "R-443",
+      "nom": "HB-n01-stand-AP-443013",
+      "ok": true
+     },
+     {
+      "d": 1306.0,
+      "f": 1319.0,
+      "e": "R-443",
+      "nom": "HB-n01-stand-AT-443023",
+      "ok": true
+     },
+     {
+      "d": 1319.0,
+      "f": 1332.0,
+      "e": "R-444",
+      "nom": "HB-n01k-run-CZ-444011",
+      "ok": true
+     },
+     {
+      "d": 1332.0,
+      "f": 1341.0,
+      "e": "R-444",
+      "nom": "HB-n01kh-run-CZ-444021",
+      "ok": true
+     }
+    ],
+    "etudes": [
+     {
+      "id": "R-430",
+      "nom": "La forme humaine sur N0.1",
+      "n": 4,
+      "heures": 0.8,
+      "couleur": 1
+     },
+     {
+      "id": "R-432",
+      "nom": "S'arrêter depuis la marche rapide",
+      "n": 3,
+      "heures": 1.1,
+      "couleur": 2
+     },
+     {
+      "id": "R-433",
+      "nom": "N0.1 apprend à s'arrêter",
+      "n": 6,
+      "heures": 2.1,
+      "couleur": 3
+     },
+     {
+      "id": "R-431",
+      "nom": "N2 dans la méthode des grands",
+      "n": 7,
+      "heures": 1.5,
+      "couleur": 4
+     },
+     {
+      "id": "R-434",
+      "nom": "L'arrêt de N0.1, avec plus de temps",
+      "n": 3,
+      "heures": 2.6,
+      "couleur": 5
+     },
+     {
+      "id": "R-436",
+      "nom": "N2 court",
+      "n": 4,
+      "heures": 1.1,
+      "couleur": 6
+     },
+     {
+      "id": "R-435",
+      "nom": "La forme humaine sur N2",
+      "n": 4,
+      "heures": 0.6,
+      "couleur": 7
+     },
+     {
+      "id": "R-438",
+      "nom": "N0.1 aux servos plus forts",
+      "n": 6,
+      "heures": 0.9,
+      "couleur": 8
+     },
+     {
+      "id": "R-439",
+      "nom": "Les servos plus forts, jusqu'à 100 M",
+      "n": 2,
+      "heures": 0.9,
+      "couleur": 9
+     },
+     {
+      "id": "R-441",
+      "nom": "La force aux seuls servos de côté",
+      "n": 4,
+      "heures": 0.8,
+      "couleur": 10
+     },
+     {
+      "id": "R-440",
+      "nom": "N0.8 tient une boîte",
+      "n": 3,
+      "heures": 0.6,
+      "couleur": 11
+     },
+     {
+      "id": "R-443",
+      "nom": "Le pas de rattrapage",
+      "n": 6,
+      "heures": 1.3,
+      "couleur": 12
+     },
+     {
+      "id": "R-444",
+      "nom": "La force aux genoux",
+      "n": 2,
+      "heures": 0.4,
+      "couleur": 13
+     },
+     {
+      "id": "autres",
+      "nom": "Autres essais",
+      "n": 2,
+      "heures": 0.6,
+      "couleur": 14
+     }
+    ]
+   },
+   "frise_legende": "Une rangée par étude, une barre par course d'apprentissage.",
+   "graphiques": [
+    {
+     "type": "barres",
+     "titre": "S'arrêter : tout tient à l'instant",
+     "legende": "Notre robot de 37,5 cm marche, puis on passe la main à sa politique debout. Au moment où le pied gauche se pose, ils tombent tous. À 4 s pile, au hasard du pas, 19 à 22 sur 32 s'arrêtent. 0,16 s après la pose du pied gauche : 28 à 32. Rien n'est réappris, seul l'instant change.",
+     "axe_y": "robots arrêtés (sur 32)",
+     "unite": "",
+     "series": [
+      {
+       "nom": "politique 1"
+      },
+      {
+       "nom": "politique 2"
+      },
+      {
+       "nom": "politique 3"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "à la pose du pied gauche",
+       "valeurs": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "nom": "à 4 s pile",
+       "valeurs": [
+        19,
+        20,
+        22
+       ]
+      },
+      {
+       "nom": "0,16 s après",
+       "valeurs": [
+        32,
+        28,
+        31
+       ]
+      }
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Pourquoi il ne court pas plus vite : la force",
+     "legende": "Sa vitesse de course après le même apprentissage (40 M de pas). Plus de puissance sans plus de force : rien. La force × 1,6 sur les 4 servos de côté : presque rien. Avec les deux genoux en plus : près de la moitié du gain. Sur les 17 servos : +55 %, et 0,78 m/s en 100 M. Le mur, c'est la force des servos sous le poids du corps.",
+     "axe_y": "vitesse de course (m/s)",
+     "unite": " m/s",
+     "series": [
+      {
+       "nom": "vitesse"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "tel quel",
+       "valeurs": [
+        0.43
+       ]
+      },
+      {
+       "nom": "plus de puissance",
+       "valeurs": [
+        0.41
+       ]
+      },
+      {
+       "nom": "4 servos de côté",
+       "valeurs": [
+        0.45
+       ]
+      },
+      {
+       "nom": "côté et genoux",
+       "valeurs": [
+        0.54
+       ]
+      },
+      {
+       "nom": "17 servos",
+       "valeurs": [
+        0.67
+       ]
+      }
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Le prix d'apprendre : la marche se prédit, la course non",
+     "legende": "Marcher coûte à peu près le même nombre de pas d'apprentissage d'un corps à l'autre. Courir, non : notre robot de 94 cm court à 3,2 à 3,6 m/s, mais l'apprendre lui coûte 2,7 fois plus qu'au grand humanoïde.",
+     "axe_y": "pas d'apprentissage (millions)",
+     "unite": " M",
+     "series": [
+      {
+       "nom": "grand humanoïde (1,7 m)"
+      },
+      {
+       "nom": "N2 (94 cm)"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "marcher",
+       "valeurs": [
+        24.1,
+        18.09
+       ]
+      },
+      {
+       "nom": "courir",
+       "valeurs": [
+        26.1,
+        70.09
+       ]
+      }
+     ]
+    }
+   ],
+   "films": [
+    {
+     "titre": "N0.8 tient une boîte entre ses deux bras",
+     "legende": "Pas de mains : à sa taille, ses deux bras font une pince. Rejoué 10 s, 8 robots sur 8 tiennent la boîte de 50 g, à environ un centimètre de sa place. Elle pivote encore un peu entre les bras : cette nuit, deux rebords de 2 mm. Simulé.",
+     "src": "/agenda/2026-12-25/boite-n08-r440.mp4",
+     "affiche": "/agenda/2026-12-25/boite-n08-r440-affiche.jpg"
+    },
+    {
+     "titre": "N2, avant et après la forme humaine",
+     "legende": "À gauche, appris au seul score : il avance de biais, le tronc tourné de 30 à 40°. À droite, avec une marche humaine en entrée que l'apprentissage corrige : le cap droit, les jambes qui alternent, le genou qui plie, 0,79 m/s. Le troisième corps où la même recette marche. Simulé.",
+     "src": "/agenda/2026-12-25/avant-apres-n2-r431-r435.mp4",
+     "affiche": "/agenda/2026-12-25/avant-apres-n2-r431-r435-affiche.jpg"
+    }
+   ],
+   "erreurs": "Nos fautes du jour : trop d'agents lancés en même temps ont épuisé notre limite de calcul, et la carte graphique est restée vide plus de trois heures ; le soir, encore trois heures vides, faute d'un réveil. Une garde vérifie maintenant la file toutes les 30 minutes. Un seuil fixé sans calculer le maximum atteignable demandait l'impossible. Un essai de servos ne changeait pas ce qu'il prétendait changer : remplacé avant la course. Une cause écrite comme sûre avant d'être mesurée : corrigée. La taille de N0.1 écrite 33 cm au lieu de 37,5 cm, ici même hier : corrigée.",
+   "ensuite": "Cette nuit : N0.8 ramasse-t-il une boîte posée au sol ? Deux rebords de 2 mm l'empêchent-ils de pivoter ? La force aux seuls genoux suffit-elle pour courir ? Puis la première marche d'escalier à franchir."
   }
  ]
 }
