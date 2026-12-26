@@ -1,0 +1,574 @@
+---
+/**
+ * La carte de la méthode (25.12.2026 ; la session : « sur sa propre page, reliée dans les deux sens à /problemes/ »). La page des
+ * problèmes dit ce qui bloque ; la carte dit où en est la méthode générale, corps par corps et geste par geste, et par où elle avance.
+ * Dans l'ordre : l'entrée et les comptes ; la grille corps × gestes (une case par geste et par corps, son état écrit en mots, une forme
+ * par état ; un survol ou un toucher dit quelles études y ont mené) ; les six routes (la question, le front, le brouillard) ; la boussole
+ * (la lecture et le cap, avec ce qui a répondu depuis) ; les films ; le lien vers les problèmes ouverts.
+ * Rien n'est écrit ici que l'interface : les faits et les textes viennent de src/data/methode.json (methode-en.json), écrits par
+ * scripts/methode_publique.py depuis la carte du harnais. Sans JavaScript, chaque case mène à ses études par son ancre (:target).
+ * Les films : aucun calque ne les couvre (E219) ; ils se lisent sur place, au téléphone aussi (controls, playsinline).
+ */
+import MarqueEtat from './MarqueEtat.astro';
+import EtudeLigne from './EtudeLigne.astro';
+import Texte from './Texte.astro';
+import { ancreCase, classeEtat, dateLongue, type Langue, type Methode } from '../../lib/methode';
+import { enLettres } from '../../lib/problemes';
+
+const { d, langue = 'fr' } = Astro.props as { d: Methode; langue?: Langue };
+const en = langue === 'en';
+const etats = Object.fromEntries(d.etats.map((e) => [e.id, e]));
+const mot = (e: string) => etats[e]?.mot ?? e;
+const maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const n = (k: string) => d.compte[k] ?? 0;
+const vides = d.gestes.filter((g) => g.vide);
+const T = en
+	? {
+			sur: 'The method map',
+			calcule: 'computed',
+			titre: 'The method map',
+			chapeau:
+				'Our general method looks for a single recipe that teaches every movement to every body. This map shows where it stands, body by body and movement by movement: what is learned, what is stuck, what has never been tried.',
+			simule: 'Simulated',
+			simuleTxt: 'Everything here is simulated: none of our robots has been printed yet, and no movement has been tried on a real servo.',
+			versProblemes: ['What is blocking, problem by problem: ', 'our open problems'],
+			chiffres: { acquis: 'cells learned with a human form', score: 'cells at the score only', mur: 'walls', brouillard: 'cells never tried' },
+			chiffresNote: (c: number, so: number, e: number) => `Out of ${c} possible cells (the other ${so} do not apply) · ${e} studies in the journal`,
+			grilleCode: (c: number, g: number) => `The grid · ${c} bodies × ${g} movements`,
+			grilleTitre: (c: number, g: number) => `${maj(enLettres(c, 'en'))} bodies, ${enLettres(g, 'en')} movements`,
+			grilleTxt1: 'Each column is a body, each row a movement: thirteen movements, combined, cover our ',
+			grilleLien: '39 exercises',
+			grilleTxt2: '. A cell says where that movement stands on that body. Hover over or tap a cell to see the studies that led there.',
+			vides: (k: string) => `${maj(enLettres(vides.length, 'en'))} movements have not been tried on any body of the grid yet: ${k}.`,
+			legende: 'What a cell says',
+			aide: 'Tap a cell: what its state means, and its studies, appear below the grid.',
+			caption: 'The method map: one movement per row, one body per column',
+			region: 'The grid, scrolls sideways',
+			coin: 'Movement · body',
+			defile: 'Swipe the grid sideways',
+			etudesN: (k: number) => (k === 1 ? 'One study led here' : `${k} studies led here, the most recent first`),
+			autres: (k: number) => (k === 1 ? 'The other study' : `The ${k} other studies`),
+			vide: 'No study has touched this movement on this body yet.',
+			so: 'This body has nothing to do this movement with.',
+			retour: 'Back to the grid',
+			panneau: 'The studies of the chosen cell',
+			etude: (k: number) => (k === 1 ? 'study' : 'studies'),
+			routesCode: (k: number) => `The routes · ${k}`,
+			routesTitre: (k: number) => `${maj(enLettres(k, 'en'))} routes through the fog`,
+			routesTxt:
+				'The method advances along six routes; each one asks a question. The front is what holds; the fog is what remains to be seen. One dot per study, from the oldest to the most recent, in the colour and shape of its state.',
+			lue: (date: string, apres: string) => `The routes and the compass are read by hand. This reading dates from ${date}, after ${apres}; the studies that came since are listed with the compass.`,
+			route: 'Route',
+			front: 'The front',
+			brouillard: 'The fog',
+			boussoleCode: 'The compass',
+			boussoleTitre: 'The compass: what we read, where we head',
+			lueLe: (date: string, apres: string) => `Read on ${date}, after ${apres}.`,
+			lecture: 'What we read',
+			cap: 'The heading, in order',
+			depuisCap: (id: string, r: string | null, m: string) => (r ? `Since: ${id} answered ${r === 'oui' ? 'yes' : 'no'}.` : `Since: ${id}, ${m.toLowerCase()}.`),
+			depuisTitre: 'Since this reading',
+			depuisTxt: (k: number) => `${maj(enLettres(k, 'en'))} studies came after this reading; their verdict is already in the grid.`,
+			filmsCode: (k: number) => `The films · ${k}`,
+			filmsTitre: 'The films',
+			filmsTxt: 'Each film replays a study, the most recent first. Simulated: these are simulated robots, rendered as images.',
+			finTitre: 'What is blocking, problem by problem',
+			finTxt:
+				'The map says where the method stands; the open problems page says what blocks it, from the most important to the least, with what we have tried and the leads still to take. Want to take on a cell? Write to us.',
+			problemes: 'Our open problems',
+			exercices: 'The exercises',
+			brut: 'Shown in French: this text has not been rewritten yet.',
+		}
+	: {
+			sur: 'La carte de la méthode',
+			calcule: 'calculée le',
+			titre: 'La carte de la méthode',
+			chapeau:
+				'Notre méthode générale cherche une seule recette qui apprenne tous les gestes à tous les corps. Cette carte montre où elle en est, corps par corps et geste par geste : ce qui est acquis, ce qui bute, ce qui n’a jamais été essayé.',
+			simule: 'Simulé',
+			simuleTxt: 'Tout est simulé ici : aucun de nos robots n’est encore imprimé, et aucun geste n’a été essayé sur un vrai servo.',
+			versProblemes: ['Ce qui bloque, problème par problème : ', 'nos problèmes ouverts'],
+			chiffres: { acquis: 'cases acquises avec la forme humaine', score: 'cases au score seul', mur: 'murs', brouillard: 'cases jamais essayées' },
+			chiffresNote: (c: number, so: number, e: number) => `Sur ${c} cases possibles (les ${so} autres sont sans objet) · ${e} études au journal`,
+			grilleCode: (c: number, g: number) => `La grille · ${c} corps × ${g} gestes`,
+			grilleTitre: (c: number, g: number) => `${maj(enLettres(c, 'fr'))} corps, ${enLettres(g, 'fr')} gestes`,
+			grilleTxt1: 'Chaque colonne est un corps, chaque ligne un geste : treize gestes, assemblés, couvrent nos ',
+			grilleLien: '39 exercices',
+			grilleTxt2: '. Une case dit où en est ce geste sur ce corps. Survolez ou touchez une case pour voir les études qui y ont mené.',
+			vides: (k: string) => `${maj(enLettres(vides.length, 'fr'))} gestes n’ont encore été essayés sur aucun corps de la grille : ${k}.`,
+			legende: 'Ce que dit une case',
+			aide: 'Touchez une case : ce que veut dire son état, et ses études, s’affichent sous la grille.',
+			caption: 'La carte de la méthode : un geste par ligne, un corps par colonne',
+			region: 'La grille, qui défile de côté',
+			coin: 'Geste · corps',
+			defile: 'Faites glisser la grille de côté',
+			etudesN: (k: number) => (k === 1 ? 'Une étude y a mené' : `${k} études y ont mené, la plus récente d’abord`),
+			autres: (k: number) => (k === 1 ? 'L’autre étude' : `Les ${k} autres études`),
+			vide: 'Aucune étude n’a encore touché ce geste sur ce corps.',
+			so: 'Ce corps n’a pas de quoi faire ce geste.',
+			retour: 'Revenir à la grille',
+			panneau: 'Les études de la case choisie',
+			etude: (k: number) => (k === 1 ? 'étude' : 'études'),
+			routesCode: (k: number) => `Les routes · ${k}`,
+			routesTitre: (k: number) => `${maj(enLettres(k, 'fr'))} routes à travers le brouillard`,
+			routesTxt:
+				'La méthode avance par six routes ; chacune pose une question. Le front, c’est ce qui tient ; le brouillard, ce qui reste à voir. Un point par étude, de la plus ancienne à la plus récente, dans la couleur et la forme de son état.',
+			lue: (date: string, apres: string) => `Les routes et la boussole sont lues à la main. Cette lecture date du ${date}, après ${apres} ; les études venues depuis sont avec la boussole.`,
+			route: 'Route',
+			front: 'Le front',
+			brouillard: 'Le brouillard',
+			boussoleCode: 'La boussole',
+			boussoleTitre: 'La boussole : ce qu’on lit, où l’on va',
+			lueLe: (date: string, apres: string) => `Lue le ${date}, après ${apres}.`,
+			lecture: 'Ce qu’on lit',
+			cap: 'Le cap, dans l’ordre',
+			depuisCap: (id: string, r: string | null, m: string) => (r ? `Depuis : ${id} a répondu ${r}.` : `Depuis : ${id}, ${m.toLowerCase()}.`),
+			depuisTitre: 'Venues depuis cette lecture',
+			depuisTxt: (k: number) => `${maj(enLettres(k, 'fr'))} études sont venues après cette lecture ; leur verdict est déjà dans la grille.`,
+			filmsCode: (k: number) => `Les films · ${k}`,
+			filmsTitre: 'Les films',
+			filmsTxt: 'Chaque film rejoue une étude, la plus récente d’abord. Simulé : ce sont des robots de simulation, rendus en image.',
+			finTitre: 'Ce qui bloque, problème par problème',
+			finTxt:
+				'La carte dit où en est la méthode ; la page des problèmes ouverts dit ce qui la bloque, du plus important au moins important, avec ce qu’on a essayé et les pistes à prendre. Vous voulez vous attaquer à une case ? Écrivez-nous.',
+			problemes: 'Nos problèmes ouverts',
+			exercices: 'Les exercices',
+			brut: '',
+		};
+const L = {
+	problemes: en ? '/en/problems/' : '/problemes/',
+	exercices: en ? '/en/exercices/' : '/exercices/',
+};
+
+// la case montrée d'abord : celle de l'étude du film le plus récent, sinon la première case acquise
+const cles = d.gestes.flatMap((g) => d.corps.map((c) => `${c.id}|${g.id}`));
+const avecEtudes = cles.filter((k) => d.grille[k].etudes.length > 0);
+const filmee = d.films[0]?.etude;
+const defaut =
+	avecEtudes.find((k) => filmee && d.grille[k].etudes.includes(filmee)) ?? avecEtudes.find((k) => d.grille[k].etat === 'acquis') ?? avecEtudes[0];
+const corpsDe = Object.fromEntries(d.corps.map((c) => [c.id, c]));
+const gesteDe = Object.fromEntries(d.gestes.map((g) => [g.id, g]));
+const PREMIERES = 5; // les études montrées d'emblée dans une case ; les autres dans un détail
+const legende = d.etats.filter((e) => e.grille);
+const chiffres = (['acquis', 'score', 'mur', 'brouillard'] as const).map((k) => ({ k, n: n(k), mot: T.chiffres[k] }));
+const date = dateLongue(d.calcule, langue);
+const lueLe = dateLongue(d.boussole.date, langue);
+const depuis = d.boussole.depuis.map((i) => d.etudes[i]).filter(Boolean);
+---
+
+<header class="p-tete m-tete">
+	<p class="p-sur">{T.sur} · {T.calcule} <time datetime={d.calcule.slice(0, 10)}>{date}</time></p>
+	<h1 class="p-titre">{T.titre}</h1>
+	<p class="p-chapeau">{T.chapeau}</p>
+	<p class="m-avis">
+		<span class="pastille-simule">{T.simule}</span>
+		<span>{T.simuleTxt}</span>
+	</p>
+	<p class="m-vers">{T.versProblemes[0]}<a href={L.problemes}><span class="m-nobr">{T.versProblemes[1]} <span class="fleche" aria-hidden="true">→</span></span></a></p>
+</header>
+
+<div class="p-chiffres m-chiffres">
+	{
+		chiffres.map((c) => (
+			<div class={classeEtat(c.k)}>
+				<b>{c.n}</b>
+				<span><MarqueEtat etat={c.k} />{c.mot}</span>
+			</div>
+		))
+	}
+</div>
+<p class="m-chiffres-note">{T.chiffresNote(d.cases_possibles, n('sans_objet'), d.n_etudes)}</p>
+
+<section class="p-section p-large m-section-grille" aria-labelledby="m-grille-titre" id="m-grille">
+	<p class="p-code">{T.grilleCode(d.corps.length, d.gestes.length)}</p>
+	<h2 id="m-grille-titre">{T.grilleTitre(d.corps.length, d.gestes.length)}</h2>
+	<p>{T.grilleTxt1}<a href={L.exercices}><span class="m-nobr">{T.grilleLien}</span></a>{T.grilleTxt2}</p>
+	{vides.length > 0 && <p class="m-vides">{T.vides(vides.map((g) => g.nom).join(', '))}</p>}
+
+	<div class="m-legende" role="list" aria-label={T.legende}>
+		{
+			legende.map((e) => (
+				<div class={`m-leg ${classeEtat(e.id)}`} role="listitem" data-etat={e.id}>
+					<span class={`mc mc-mini ${classeEtat(e.id)}`} aria-hidden="true">
+						{e.id === 'sans_objet' ? '—' : <MarqueEtat etat={e.id} />}
+					</span>
+					<span class="m-leg-txt">
+						<b>{e.mot}</b> <span class="m-leg-n">{e.n}</span>
+						<span class="m-leg-def">{e.def}</span>
+					</span>
+				</div>
+			))
+		}
+		<p class="m-leg-aide" aria-hidden="true">{T.aide}</p>
+	</div>
+
+	<div class="m-carte" data-carte data-defaut={defaut} data-t={JSON.stringify({ vide: T.vide, so: T.so })}>
+		<div class="m-grille-zone">
+			<p class="m-defile" aria-hidden="true">{T.defile} <span>→</span></p>
+			<div class="m-grille-cadre" role="region" aria-label={T.region} tabindex="0">
+				<table class="m-grille" style={`--n: ${d.corps.length}`}>
+					<caption class="m-sr">{T.caption}</caption>
+					<thead>
+						<tr>
+							<th class="m-coin" scope="col">{T.coin}</th>
+							{
+								d.corps.map((c) => (
+									<th class="m-tc" scope="col" abbr={c.nom}>
+										<b>{c.nom}</b>
+										<span>{c.court}</span>
+									</th>
+								))
+							}
+						</tr>
+					</thead>
+					<tbody>
+						{
+							d.gestes.map((g) => (
+								<tr class={g.vide ? 'm-vide' : undefined}>
+									<th class="m-tg" scope="row">
+										<span class="m-gid">{g.id}</span>
+										<b>{g.nom}</b>
+										<span class="m-gdit">{g.dit}</span>
+									</th>
+									{d.corps.map((c) => {
+										const k = `${c.id}|${g.id}`;
+										const v = d.grille[k];
+										const nb = v.etudes.length;
+										return (
+											<td>
+												{nb > 0 ? (
+													<a
+														class={`mc ${classeEtat(v.etat)}`}
+														href={'#' + ancreCase(k)}
+														data-case={k}
+														aria-current={k === defaut ? 'true' : undefined}
+														aria-label={`${g.nom}, ${c.nom} : ${mot(v.etat)}, ${nb} ${T.etude(nb)}`}
+													>
+														<MarqueEtat etat={v.etat} />
+														<span class="mc-mot">{mot(v.etat)}</span>
+													</a>
+												) : (
+													<span class={`mc ${classeEtat(v.etat)}`} data-case={k} data-etat={v.etat}>
+														{v.etat === 'sans_objet' ? (
+															<>
+																<span aria-hidden="true">—</span>
+																<span class="m-sr mc-mot">{mot(v.etat)}</span>
+															</>
+														) : (
+															<>
+																<MarqueEtat etat={v.etat} />
+																<span class="mc-mot">{mot(v.etat)}</span>
+															</>
+														)}
+													</span>
+												)}
+											</td>
+										);
+									})}
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<aside class="m-panneau" id="m-panneau" aria-label={T.panneau}>
+			{
+				avecEtudes.map((k) => {
+					const [cid, gid] = k.split('|');
+					const c = corpsDe[cid], g = gesteDe[gid], v = d.grille[k];
+					const liste = v.etudes.map((i) => d.etudes[i]).filter(Boolean);
+					return (
+						<section class="m-detail" id={ancreCase(k)} data-case={k} hidden={k !== defaut} aria-labelledby={ancreCase(k) + '-t'}>
+							<p class="m-detail-sur">
+								{g.id} · {c.nom}
+							</p>
+							<h3 class="m-detail-titre" id={ancreCase(k) + '-t'}>
+								{g.nom} <span>· {c.nom}</span>
+							</h3>
+							<p class={`m-detail-etat ${classeEtat(v.etat)}`}>
+								<span class="m-pastille">
+									<MarqueEtat etat={v.etat} />
+									{mot(v.etat)}
+								</span>
+								<span>{etats[v.etat]?.def}</span>
+							</p>
+							<p class="m-detail-ctx">
+								<b>{g.nom} :</b> {g.dit} <b>{c.nom} :</b> {c.dit}
+							</p>
+							<p class="m-detail-n">{T.etudesN(liste.length)}</p>
+							<ol class="m-etudes">
+								{liste.slice(0, PREMIERES).map((e) => (
+									<EtudeLigne e={e} etats={etats} langue={langue} />
+								))}
+							</ol>
+							{liste.length > PREMIERES && (
+								<details class="m-plus">
+									<summary>{T.autres(liste.length - PREMIERES)}</summary>
+									<ol class="m-etudes">
+										{liste.slice(PREMIERES).map((e) => (
+											<EtudeLigne e={e} etats={etats} langue={langue} />
+										))}
+									</ol>
+								</details>
+							)}
+							<a class="m-retour" href="#m-grille">
+								{T.retour} <span aria-hidden="true">↑</span>
+							</a>
+						</section>
+					);
+				})
+			}
+			<section class="m-detail m-detail-vide" hidden>
+				<p class="m-detail-sur" data-sur></p>
+				<h3 class="m-detail-titre" data-titre></h3>
+				<p class="m-detail-etat" data-etat>
+					<span class="m-pastille" data-pastille></span>
+					<span data-def></span>
+				</p>
+				<p class="m-detail-ctx" data-txt></p>
+			</section>
+		</aside>
+	</div>
+</section>
+
+<section class="p-section p-large m-section-routes" aria-labelledby="m-routes-titre">
+	<p class="p-code">{T.routesCode(d.routes.length)}</p>
+	<h2 id="m-routes-titre">{T.routesTitre(d.routes.length)}</h2>
+	<p>{T.routesTxt}</p>
+	<p class="m-lue">{T.lue(lueLe, d.boussole.apres)}</p>
+	<div class="m-routes">
+		{
+			d.routes.map((r, i) => (
+				<article class="m-route" aria-labelledby={`m-route-${r.id}`}>
+					<p class="m-route-n">
+						{T.route} {i + 1} · {r.court}
+					</p>
+					<h3 id={`m-route-${r.id}`}>{r.titre}</h3>
+					<p class="m-route-q">{r.question}</p>
+					<div class="m-points" aria-hidden="true">
+						{r.points.map((p) => (
+							<span class={`m-point ${classeEtat(p.etat)}`} title={p.id ? `${p.id} · ${mot(p.etat)}` : mot(p.etat)} />
+						))}
+					</div>
+					<p class="m-route-compte">
+						{r.n} {T.etude(r.n)}{en ? ': ' : ' : '}
+						{Object.entries(r.compte)
+							.map(([k, x]) => `${mot(k).toLowerCase()} ${x}`)
+							.join(' · ')}
+					</p>
+					<dl lang={r.brut && en ? 'fr' : undefined}>
+						<div class="m-front">
+							<dt>{T.front}</dt>
+							<dd>
+								<Texte t={r.front} />
+							</dd>
+						</div>
+						<div class="m-brume">
+							<dt>{T.brouillard}</dt>
+							<dd>
+								<Texte t={r.brouillard} />
+							</dd>
+						</div>
+					</dl>
+				</article>
+			))
+		}
+	</div>
+</section>
+
+<section class="p-section m-section-boussole" aria-labelledby="m-boussole-titre">
+	<p class="p-code">{T.boussoleCode}</p>
+	<h2 id="m-boussole-titre">{T.boussoleTitre}</h2>
+	<p class="m-lue">{T.lueLe(lueLe, d.boussole.apres)}</p>
+	<div class="m-boussole" lang={d.boussole.brut && en ? 'fr' : undefined}>
+		<h3>{T.lecture}</h3>
+		<ul class="m-lecture">
+			{
+				d.boussole.lecture.map((x) => (
+					<li>
+						<Texte t={x} />
+					</li>
+				))
+			}
+		</ul>
+		<h3>{T.cap}</h3>
+		<ol class="p-etapes m-cap">
+			{
+				d.boussole.cap.map((c) => (
+					<li>
+						<b>
+							<Texte t={c.quoi} />
+						</b>
+						<span class="m-cap-pourquoi">
+							<Texte t={c.pourquoi} />
+						</span>
+						{c.depuis.map((f) => (
+							<span class={`m-cap-depuis ${classeEtat(f.etat)}`}>
+								<MarqueEtat etat={f.etat} />
+								<span>
+									<Texte t={T.depuisCap(f.id, f.reponse, mot(f.etat))} />
+								</span>
+							</span>
+						))}
+					</li>
+				))
+			}
+		</ol>
+	</div>
+	{
+		depuis.length > 0 && (
+			<div class="m-depuis">
+				<h3>{T.depuisTitre}</h3>
+				<p>{T.depuisTxt(depuis.length)}</p>
+				<ol class="m-etudes">
+					{[...depuis].reverse().map((e) => (
+						<EtudeLigne e={e} etats={etats} langue={langue} />
+					))}
+				</ol>
+			</div>
+		)
+	}
+</section>
+
+{
+	d.films.length > 0 && (
+		<section class="p-section p-large m-section-films" aria-labelledby="m-films-titre">
+			<p class="p-code">{T.filmsCode(d.films.length)}</p>
+			<h2 id="m-films-titre">{T.filmsTitre}</h2>
+			<p>{T.filmsTxt}</p>
+			<div class="m-films">
+				{d.films.map((f) => (
+					<figure class="m-film">
+						<video src={f.src} poster={f.affiche || undefined} width={f.largeur} height={f.hauteur} controls muted playsinline preload="none" aria-label={f.titre} />
+						<figcaption>
+							<p class="m-film-t">
+								<b>{f.titre}</b> <span class="m-ref">{f.etude}</span>
+							</p>
+							<p class="m-film-l">
+								<Texte t={f.legende} />
+							</p>
+						</figcaption>
+					</figure>
+				))}
+			</div>
+		</section>
+	)
+}
+
+<section class="p-section m-fin" aria-labelledby="m-fin-titre">
+	<h2 id="m-fin-titre">{T.finTitre}</h2>
+	<p>{T.finTxt}</p>
+	<div class="p-boutons">
+		<a class="p-bouton" href={L.problemes}>{T.problemes} <span class="fleche" aria-hidden="true">→</span></a>
+		<a class="p-bouton second" href={L.exercices}>{T.exercices}</a>
+		<a class="p-bouton second" href="mailto:contact@navitekrobolabs.com">contact@navitekrobolabs.com</a>
+	</div>
+</section>
+
+<script>
+	// La grille : survoler une case (à la souris) montre ses études ; la toucher ou la cliquer la choisit (et, au téléphone, amène ses
+	// études à l'écran). Quitter la grille revient à la case choisie. L'ancre de la case choisie va dans l'adresse.
+	for (const carte of document.querySelectorAll<HTMLElement>('[data-carte]')) {
+		const panneau = carte.querySelector<HTMLElement>('.m-panneau')!;
+		const grille = carte.querySelector<HTMLTableElement>('.m-grille')!;
+		const cadre = carte.querySelector<HTMLElement>('.m-grille-cadre')!;
+		const vide = panneau.querySelector<HTMLElement>('.m-detail-vide')!;
+		const T = JSON.parse(carte.dataset.t || '{}');
+		const details = new Map<string, HTMLElement>();
+		panneau.querySelectorAll<HTMLElement>('.m-detail[data-case]').forEach((s) => details.set(s.dataset.case!, s));
+		const fin = window.matchMedia('(hover: hover) and (pointer: fine)');
+		const large = window.matchMedia('(min-width: 1240px)');
+		const reduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let choisie = carte.dataset.defaut || '';
+		let montree = choisie;
+
+		const cellule = (cle: string) => grille.querySelector<HTMLElement>(`.mc[data-case="${CSS.escape(cle)}"]`);
+		const entetes = (c: HTMLElement | null) => {
+			grille.querySelectorAll('.on').forEach((x) => x.classList.remove('on'));
+			const td = c?.closest('td');
+			if (!td) return;
+			const tr = td.parentElement as HTMLTableRowElement;
+			tr.querySelector('th')?.classList.add('on');
+			grille.tHead?.rows[0].cells[td.cellIndex]?.classList.add('on');
+		};
+		const montrer = (cle: string) => {
+			if (cle === montree) return;
+			montree = cle;
+			const c = cellule(cle);
+			const d = details.get(cle);
+			panneau.querySelectorAll<HTMLElement>('.m-detail').forEach((s) => (s.hidden = true));
+			if (d) d.hidden = false;
+			else if (c) {
+				// une case sans étude : le brouillard, ou un geste sans objet pour ce corps
+				const td = c.closest('td')!;
+				const tr = td.parentElement as HTMLTableRowElement;
+				const geste = tr.querySelector('th b')?.textContent || '';
+				const gid = tr.querySelector('th .m-gid')?.textContent || '';
+				const corps = grille.tHead?.rows[0].cells[td.cellIndex]?.querySelector('b')?.textContent || '';
+				const etat = c.dataset.etat || '';
+				const leg = carte.closest('section')?.querySelector<HTMLElement>(`.m-leg[data-etat="${CSS.escape(etat)}"]`);
+				vide.querySelector('[data-sur]')!.textContent = `${gid} · ${corps}`;
+				vide.querySelector('[data-titre]')!.innerHTML = '';
+				vide.querySelector('[data-titre]')!.append(geste + ' ', Object.assign(document.createElement('span'), { textContent: '· ' + corps }));
+				const ligne = vide.querySelector<HTMLElement>('[data-etat]')!;
+				ligne.className = 'm-detail-etat ' + [...c.classList].filter((k) => k.startsWith('m-e-')).join(' ');
+				const pastille = vide.querySelector<HTMLElement>('[data-pastille]')!;
+				pastille.innerHTML = (leg?.querySelector('.mc')?.innerHTML || '') + (leg?.querySelector('.m-leg-txt b')?.textContent || '');
+				vide.querySelector('[data-def]')!.textContent = leg?.querySelector('.m-leg-def')?.textContent || '';
+				vide.querySelector('[data-txt]')!.textContent = etat === 'sans_objet' ? T.so : T.vide;
+				vide.hidden = false;
+			}
+			entetes(c);
+		};
+		const choisir = (a: HTMLElement, amener: boolean) => {
+			grille.querySelectorAll('a.mc[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
+			a.setAttribute('aria-current', 'true');
+			choisie = a.dataset.case!;
+			montrer(choisie);
+			history.replaceState(null, '', a.getAttribute('href'));
+			if (amener && !large.matches) panneau.scrollIntoView({ behavior: reduit.matches ? 'auto' : 'smooth', block: 'start' });
+		};
+
+		grille.addEventListener('click', (ev) => {
+			const a = (ev.target as HTMLElement).closest<HTMLElement>('a.mc');
+			if (a) {
+				ev.preventDefault();
+				choisir(a, true);
+				return;
+			}
+			// une case sans étude (le brouillard, sans objet) : son état, sa définition
+			const s = (ev.target as HTMLElement).closest<HTMLElement>('span.mc[data-case]');
+			if (!s) return;
+			grille.querySelectorAll('a.mc[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
+			choisie = s.dataset.case!;
+			montrer(choisie);
+			if (!large.matches) panneau.scrollIntoView({ behavior: reduit.matches ? 'auto' : 'smooth', block: 'start' });
+		});
+		grille.addEventListener('pointerover', (ev) => {
+			if (!fin.matches) return;
+			const c = (ev.target as HTMLElement).closest<HTMLElement>('.mc');
+			if (c?.dataset.case) montrer(c.dataset.case);
+		});
+		grille.addEventListener('pointerleave', () => {
+			if (fin.matches) montrer(choisie);
+		});
+		grille.addEventListener('focusin', (ev) => {
+			const a = (ev.target as HTMLElement).closest<HTMLElement>('a.mc');
+			if (a?.dataset.case) montrer(a.dataset.case);
+		});
+		grille.addEventListener('focusout', (ev) => {
+			if (!grille.contains(ev.relatedTarget as Node)) montrer(choisie);
+		});
+		// une adresse qui vise une case (#case-N2-G02) la choisit
+		const h = decodeURIComponent(location.hash.slice(1));
+		const cible = h ? grille.querySelector<HTMLElement>(`a.mc[href="#${CSS.escape(h)}"]`) : null;
+		if (cible) choisir(cible, false);
+		else entetes(cellule(choisie));
+		// la première colonne collée : une ombre quand la grille a défilé
+		const ombre = () => cadre.classList.toggle('defile', cadre.scrollLeft > 2);
+		cadre.addEventListener('scroll', ombre, { passive: true });
+		ombre();
+	}
+</script>

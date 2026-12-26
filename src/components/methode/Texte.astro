@@ -1,0 +1,7 @@
+---
+/** Un texte de la carte de la méthode, ses numéros d'études (R-NNN) en petit, insécables, jamais liés. */
+import { morceaux } from '../../lib/methode';
+const { t } = Astro.props as { t: string };
+---
+
+{morceaux(t).map((m) => (m.ref ? <span class="m-ref">{m.t}</span> : m.t))}

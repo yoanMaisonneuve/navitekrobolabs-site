@@ -29,6 +29,7 @@ const L = (id: string, fr: string, enl: string, href: string): Lien => ({ id, fr
 const projet: Lien[] = [
 	L('these', 'La thèse', 'Thesis', '/these/'),
 	L('problemes', 'Problèmes ouverts', 'Open problems', '/problemes/'), // 25.12.2026 : le registre, par ordre d'importance ; en anglais /en/problems/ (src/lib/langue.ts)
+	L('methode', 'La carte de la méthode', 'The method map', '/methode/'), // 25.12.2026 : où en est la méthode, corps par corps et geste par geste ; en anglais /en/method/
 	L('questions', 'Questions', 'Questions', '/questions/'),
 	L('pourquoi', 'Pourquoi', 'Why', '/pourquoi/'),
 	...(existe('/projet') ? [L('projet', 'Le projet en une page', 'The project on one page', '/projet/')] : []),

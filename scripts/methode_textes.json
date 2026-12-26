@@ -1,0 +1,1027 @@
+{
+  "_note": "Les textes publics de la carte de la méthode (/methode/, /en/method/), réécrits à la main depuis la carte du harnais (carte.json, lecture.json) : des mots simples, aucun nom de personne, aucun chemin de fichier. Chaque entrée porte « src », l'empreinte du texte source qu'elle réécrit (posée par methode_publique.py --sceller). Si la source change, le script le dit et publie la source filtrée à sa place, jusqu'à la réécriture. Les états et l'interface n'ont pas de source : ils sont à nous.",
+  "etats": {
+    "acquis": {
+      "fr": {
+        "mot": "Acquis",
+        "def": "Appris, et la forme du geste est celle d'un humain : vérifiée."
+      },
+      "en": {
+        "mot": "Learned",
+        "def": "Learned, and the movement has the form of a human's: checked."
+      }
+    },
+    "score": {
+      "fr": {
+        "mot": "Score seul",
+        "def": "Le but est atteint (le score), mais le geste n'a pas la forme d'un humain, ou sa forme n'a pas été jugée."
+      },
+      "en": {
+        "mot": "Score only",
+        "def": "The goal is reached (the score), but the movement does not have a human form, or its form was not judged."
+      }
+    },
+    "processeur+": {
+      "fr": {
+        "mot": "Essai tenu",
+        "def": "Un essai court, rejoué sur le processeur du portable, dit oui ; pas encore une étude complète."
+      },
+      "en": {
+        "mot": "Test held",
+        "def": "A quick test, replayed on the laptop's processor, says yes; not yet a full study."
+      }
+    },
+    "processeur?": {
+      "fr": {
+        "mot": "Essai tranché",
+        "def": "Un essai court a tranché la question, sans étude complète."
+      },
+      "en": {
+        "mot": "Test settled",
+        "def": "A quick test settled the question, without a full study."
+      }
+    },
+    "processeur-": {
+      "fr": {
+        "mot": "Essai cassé",
+        "def": "Un essai court, rejoué sur le processeur du portable, dit non."
+      },
+      "en": {
+        "mot": "Test failed",
+        "def": "A quick test, replayed on the laptop's processor, says no."
+      }
+    },
+    "scripte": {
+      "fr": {
+        "mot": "Planifié",
+        "def": "Le geste est joué par un planificateur, pas appris."
+      },
+      "en": {
+        "mot": "Planned",
+        "def": "The movement is played by a planner, not learned."
+      }
+    },
+    "mur": {
+      "fr": {
+        "mot": "Mur",
+        "def": "Essayé, et ça ne passe pas encore."
+      },
+      "en": {
+        "mot": "Wall",
+        "def": "Tried; it does not get through yet."
+      }
+    },
+    "ouverte": {
+      "fr": {
+        "mot": "Sans verdict",
+        "def": "Une étude est écrite ou en cours ; pas encore de réponse."
+      },
+      "en": {
+        "mot": "No verdict",
+        "def": "A study is written or under way; no answer yet."
+      }
+    },
+    "retiree": {
+      "fr": {
+        "mot": "Retirée",
+        "def": "L'étude a été retirée avant de répondre."
+      },
+      "en": {
+        "mot": "Withdrawn",
+        "def": "The study was withdrawn before it answered."
+      }
+    },
+    "brouillard": {
+      "fr": {
+        "mot": "Jamais essayé",
+        "def": "Aucune étude n'y a encore touché : c'est le brouillard."
+      },
+      "en": {
+        "mot": "Never tried",
+        "def": "No study has touched it yet: this is the fog."
+      }
+    },
+    "sans_objet": {
+      "fr": {
+        "mot": "Sans objet",
+        "def": "Ce corps n'a pas de quoi faire ce geste : un bras fixe ne marche pas, un corps sans mains ne saisit pas."
+      },
+      "en": {
+        "mot": "Not applicable",
+        "def": "This body has nothing to do it with: a fixed arm does not walk, a body without hands does not grasp."
+      }
+    }
+  },
+  "corps": {
+    "N0.1": {
+      "fr": {
+        "nom": "N0.1",
+        "court": "notre robot, 37.5 cm",
+        "dit": "Notre humanoïde de 37,5 cm, à 17 petits servos SG90."
+      },
+      "en": {
+        "nom": "N0.1",
+        "court": "our robot, 37.5 cm",
+        "dit": "Our 37.5 cm humanoid, with 17 small SG90 servos."
+      },
+      "src": "2cabe2dc4e"
+    },
+    "N0.8": {
+      "fr": {
+        "nom": "N0.8",
+        "court": "moteurs plus forts",
+        "dit": "Notre humanoïde à moteurs plus forts."
+      },
+      "en": {
+        "nom": "N0.8",
+        "court": "stronger motors",
+        "dit": "Our humanoid with stronger motors."
+      },
+      "src": "eb44d7d23b"
+    },
+    "H1": {
+      "fr": {
+        "nom": "H1",
+        "court": "Unitree H1, sans mains",
+        "dit": "Le H1 d'Unitree, tel que le décrit le banc d'essai public HumanoidBench, sans mains."
+      },
+      "en": {
+        "nom": "H1",
+        "court": "Unitree H1, no hands",
+        "dit": "Unitree's H1, as the public HumanoidBench test bench describes it, without hands."
+      },
+      "src": "4b325cbb2a"
+    },
+    "h1hand": {
+      "fr": {
+        "nom": "H1 mains",
+        "court": "H1 avec mains",
+        "dit": "Le même H1, avec des mains."
+      },
+      "en": {
+        "nom": "H1 hands",
+        "court": "H1 with hands",
+        "dit": "The same H1, with hands."
+      },
+      "src": "fe5c9624d3"
+    },
+    "N2": {
+      "fr": {
+        "nom": "N2",
+        "court": "1 m, pinces",
+        "dit": "Notre humanoïde de la taille d'un petit enfant (0,94 m, 12 kg, 20 servos), avec des pinces de 5 cm."
+      },
+      "en": {
+        "nom": "N2",
+        "court": "1 m, grippers",
+        "dit": "Our humanoid the size of a small child (0.94 m, 12 kg, 20 servos), with 5 cm grippers."
+      },
+      "src": "518f067830"
+    },
+    "bras-n2": {
+      "fr": {
+        "nom": "Bras",
+        "court": "le bras de N2, fixe",
+        "dit": "Le bras de N2, seul, monté fixe."
+      },
+      "en": {
+        "nom": "Arm",
+        "court": "N2's arm, fixed",
+        "dit": "N2's arm on its own, mounted fixed."
+      },
+      "src": "526bd287c9"
+    },
+    "B0": {
+      "fr": {
+        "nom": "B0",
+        "court": "SO-ARM100, fixe",
+        "dit": "Un bras SO-ARM100 monté en épaule, fixe."
+      },
+      "en": {
+        "nom": "B0",
+        "court": "SO-ARM100, fixed",
+        "dit": "An SO-ARM100 arm mounted as a shoulder, fixed."
+      },
+      "src": "6f9b5f7992"
+    }
+  },
+  "gestes": {
+    "G01": {
+      "fr": {
+        "nom": "Posture",
+        "dit": "Prendre une pose et la tenir, sans déplacer les pieds."
+      },
+      "en": {
+        "nom": "Posture",
+        "dit": "Take a pose and hold it, without moving the feet."
+      },
+      "src": "cae2917c63"
+    },
+    "G02": {
+      "fr": {
+        "nom": "Locomotion",
+        "dit": "Se déplacer à la vitesse et dans la direction demandées : marcher, courir."
+      },
+      "en": {
+        "nom": "Locomotion",
+        "dit": "Move at the requested speed and heading: walk, run."
+      },
+      "src": "e8c3a96b62"
+    },
+    "G03": {
+      "fr": {
+        "nom": "Appui ciblé",
+        "dit": "Poser le pied sur un point précis et y monter le poids : une marche d'escalier."
+      },
+      "en": {
+        "nom": "Targeted step",
+        "dit": "Put a foot on a precise spot and shift the weight onto it: a stair step."
+      },
+      "src": "fd804cde32"
+    },
+    "G04": {
+      "fr": {
+        "nom": "Récupérer",
+        "dit": "Revenir à une pose stable depuis un déséquilibre : une poussée, l'arrêt d'une marche, une chute."
+      },
+      "en": {
+        "nom": "Recover",
+        "dit": "Get back to a stable pose from imbalance: a push, stopping a walk, a fall."
+      },
+      "src": "5667cb134d"
+    },
+    "G05": {
+      "fr": {
+        "nom": "Impulsion du corps",
+        "dit": "Lancer son propre corps : décoller, sauter, se balancer."
+      },
+      "en": {
+        "nom": "Body impulse",
+        "dit": "Launch one's own body: take off, jump, swing."
+      },
+      "src": "7ab5862b78"
+    },
+    "G06": {
+      "fr": {
+        "nom": "Atteindre",
+        "dit": "Amener la main à un point précis."
+      },
+      "en": {
+        "nom": "Reach",
+        "dit": "Bring the hand to a precise point."
+      },
+      "src": "ec0c861f05"
+    },
+    "G07": {
+      "fr": {
+        "nom": "Saisir",
+        "dit": "Prendre un objet, une poignée ou un outil, et le tenir."
+      },
+      "en": {
+        "nom": "Grasp",
+        "dit": "Take hold of an object, a handle or a tool."
+      },
+      "src": "f5ba8e3613"
+    },
+    "G08": {
+      "fr": {
+        "nom": "Poser",
+        "dit": "Poser l'objet tenu sur une cible et le lâcher sans rebond."
+      },
+      "en": {
+        "nom": "Place",
+        "dit": "Set the held object on a target and let go without a bounce."
+      },
+      "src": "9a66ee1c32"
+    },
+    "G09": {
+      "fr": {
+        "nom": "Transporter",
+        "dit": "Déplacer un objet tenu, en marchant ou non."
+      },
+      "en": {
+        "nom": "Carry",
+        "dit": "Move a held object, walking or not."
+      },
+      "src": "a9d190f6c5"
+    },
+    "G10": {
+      "fr": {
+        "nom": "Force dirigée",
+        "dit": "Pousser, tenir contre, visser : une force voulue sur un objet."
+      },
+      "en": {
+        "nom": "Directed force",
+        "dit": "Push, hold against, screw: a chosen force on an object."
+      },
+      "src": "914f453ba8"
+    },
+    "G11": {
+      "fr": {
+        "nom": "Suivre en contact",
+        "dit": "Garder le contact le long d'un trajet : l'arc d'une porte, une ligne de coupe."
+      },
+      "en": {
+        "nom": "Follow in contact",
+        "dit": "Keep contact along a path: the arc of a door, a cutting line."
+      },
+      "src": "86e149bc2d"
+    },
+    "G12": {
+      "fr": {
+        "nom": "Impulser un objet",
+        "dit": "Donner à un objet une vitesse voulue : lancer, frapper, botter."
+      },
+      "en": {
+        "nom": "Propel an object",
+        "dit": "Give an object a chosen speed: throw, hit, kick."
+      },
+      "src": "6f7738cbb7"
+    },
+    "G13": {
+      "fr": {
+        "nom": "Recevoir en vol",
+        "dit": "Attraper un objet en mouvement et l'arrêter près de soi."
+      },
+      "en": {
+        "nom": "Catch in flight",
+        "dit": "Catch a moving object and stop it close to oneself."
+      },
+      "src": "475af27cf5"
+    }
+  },
+  "routes": {
+    "gestes": {
+      "fr": {
+        "court": "Gestes",
+        "titre": "La bibliothèque de gestes",
+        "question": "Chaque geste s'apprend-il, avec la forme d'un humain, sur chaque corps ?",
+        "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité.",
+        "brouillard": "L'escalier : H1 monte sans tomber, mais au trot, pas en marchant (R-403). Saisir et porter pour un corps sans mains : N0.8 serre une boîte entre ses deux bras, premier bloc d'un parcours (R-440, en cours). Quatre gestes sur treize n'ont jamais été essayés."
+      },
+      "en": {
+        "court": "Movements",
+        "titre": "The library of movements",
+        "question": "Can each movement be learned, with a human form, on each body?",
+        "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness.",
+        "brouillard": "Stairs: H1 climbs without falling, but trotting, not walking (R-403). Grasping and carrying for a body without hands: N0.8 squeezes a box between its two arms, the first block of a course (R-440, under way). Four movements out of thirteen have never been tried."
+      },
+      "src": "cc2ffb9b3a"
+    },
+    "composition": {
+      "fr": {
+        "court": "Composer",
+        "titre": "Composer et enchaîner",
+        "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
+        "front": "Sur H1, partir de debout vers la marche ne coûte rien (R-424) ; s'arrêter depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, l'arrêt dépend presque entièrement de l'instant du pas où la politique debout prend la main : bien placé, il réussit 26 à 31 fois sur 32 pour trois politiques, sans rien réapprendre.",
+        "brouillard": "Faire de ce bon moment une règle qu'un robot applique (au contact d'un pied : à l'essai). Depuis 2,2 m/s, le premier pas qu'il faudrait à H1 vaut 85 % de sa plus longue foulée : s'arrêter en un pas est presque hors de portée (R-432)."
+      },
+      "en": {
+        "court": "Compose",
+        "titre": "Composing and chaining",
+        "question": "Does a movement made of known pieces cost less than one learned from scratch?",
+        "front": "On H1, going from standing to walking costs nothing (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, stopping depends almost entirely on the moment in the step when the standing policy takes over: well placed, it succeeds 26 to 31 times out of 32 for three policies, with nothing relearned.",
+        "brouillard": "Turning that right moment into a rule a robot can apply (at a foot contact: being tried). From 2.2 m/s, the first step H1 would need is 85 % of its longest stride: stopping in one step is almost out of reach (R-432)."
+      },
+      "src": "3ec83f7862"
+    },
+    "transfert": {
+      "fr": {
+        "court": "Transfert",
+        "titre": "D'un corps à l'autre",
+        "question": "Ce qu'un corps a appris coûte-t-il moins cher au corps suivant ?",
+        "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
+        "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c'est elle qui bride la course de N0.1 (R-438). Quatre servos plus forts, aux roulis des hanches et des chevilles, suffisent-ils (R-441, en cours) ?"
+      },
+      "en": {
+        "court": "Transfer",
+        "titre": "From one body to the next",
+        "question": "Does what one body learned cost less for the next body?",
+        "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
+        "brouillard": "The description measures size by the head and does not see the strength of the servos under the body's weight: that is what holds back N0.1's run (R-438). Are four stronger servos, at the hip and ankle roll joints, enough (R-441, under way)?"
+      },
+      "src": "24309c0e48"
+    },
+    "reel": {
+      "fr": {
+        "court": "Vers le robot",
+        "titre": "De la simulation au robot",
+        "question": "Ce qui marche en simulation marche-t-il sur un robot qui a des défauts ?",
+        "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu'apprendre dans l'original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s'apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
+        "brouillard": "Rien n'a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l'apprentissage surveille ; le jeu mesuré d'un vrai SG90 fixera l'étendue du jeu tiré au hasard pendant l'apprentissage."
+      },
+      "en": {
+        "court": "To the robot",
+        "titre": "From simulation to the robot",
+        "question": "Does what works in simulation work on a robot with flaws?",
+        "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2's posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
+        "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training."
+      },
+      "src": "230c382e87"
+    },
+    "coordination": {
+      "fr": {
+        "court": "Coordination",
+        "titre": "Plusieurs robots ensemble",
+        "question": "Quand le nombre de robots qui travaillent ensemble grandit, perdent-ils peu de temps par rapport au meilleur temps possible ?",
+        "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
+        "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l'exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes."
+      },
+      "en": {
+        "court": "Coordination",
+        "titre": "Several robots together",
+        "question": "As the number of robots working together grows, do they lose little time against the best possible time?",
+        "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
+        "brouillard": "The limit becomes the planner's computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms."
+      },
+      "src": "42c8b5cc66"
+    },
+    "mesure": {
+      "fr": {
+        "court": "Instruments",
+        "titre": "Les instruments",
+        "question": "Mesure-t-on bien ce qu'on croit mesurer ?",
+        "front": "Une note du style d'un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d'une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
+        "brouillard": "Une grille de forme ne peut guider une recherche qu'après qu'on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul."
+      },
+      "en": {
+        "court": "Instruments",
+        "titre": "The instruments",
+        "question": "Do we measure what we think we measure?",
+        "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
+        "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine."
+      },
+      "src": "f1917bbf4c"
+    }
+  },
+  "boussole": {
+    "fr": {
+      "lecture": [
+        "La méthode tient sur quatre corps pour la marche, avec la forme d'un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
+        "Deux murs sont tombés le 25 décembre par un diagnostic, pas par plus de calcul : la course de N0.1 bute sur la force de ses servos sous son poids (R-438) ; son arrêt dépend de l'instant du pas où l'on passe la main.",
+        "Un de nos instruments était faux : le juge de l'arrêt passait toujours la main au même instant du pas. Ses comptes valaient pour cet instant, pas pour la capacité de s'arrêter.",
+        "Le brouillard le plus épais : le passage à un vrai servo, l'escalier en marchant, et les gestes d'un corps sans mains."
+      ],
+      "cap": [
+        {
+          "quoi": "Faire du bon moment du changement une règle (au contact d'un pied), puis juger l'arrêt sur tout le cycle du pas.",
+          "pourquoi": "L'instant du changement décide presque tout l'arrêt de N0.1 ; notre juge n'en voyait qu'un."
+        },
+        {
+          "quoi": "Lire R-439 (la force refaite jusqu'à 100 millions de pas) et R-441 (la force aux seuls roulis).",
+          "pourquoi": "Quatre servos à changer, ou dix-sept : la réponse pratique pour le robot imprimé."
+        },
+        {
+          "quoi": "Le parcours de N0.8 : tenir la boîte (R-440), puis la ramasser, la porter, une seule marche, l'escalier.",
+          "pourquoi": "Saisir et porter pour un corps sans mains : une case de la carte qu'on croyait sans objet."
+        },
+        {
+          "quoi": "Mesurer un vrai servo SG90 sur un banc.",
+          "pourquoi": "Rien de ce qu'on sait n'a encore été vérifié sur un vrai servo."
+        }
+      ]
+    },
+    "en": {
+      "lecture": [
+        "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
+        "Two walls fell on 25 December through a diagnosis, not through more computing: N0.1's run is held back by the strength of its servos under its weight (R-438); its stop depends on the moment in the step when control is handed over.",
+        "One of our instruments was wrong: the stopping judge always handed over at the same moment in the step. Its counts held for that moment, not for the ability to stop.",
+        "The thickest fog: moving to a real servo, walking up stairs, and the movements of a body without hands."
+      ],
+      "cap": [
+        {
+          "quoi": "Turn the right moment of the switch into a rule (at a foot contact), then judge stopping over the whole step cycle.",
+          "pourquoi": "The moment of the switch decides almost all of N0.1's stop; our judge saw only one."
+        },
+        {
+          "quoi": "Read R-439 (the strength redone up to 100 million steps) and R-441 (the strength at the roll joints only).",
+          "pourquoi": "Four servos to change, or seventeen: the practical answer for the printed robot."
+        },
+        {
+          "quoi": "N0.8's course: holding the box (R-440), then picking it up, carrying it, a single step, the stairs.",
+          "pourquoi": "Grasping and carrying for a body without hands: a square of the map we thought did not apply."
+        },
+        {
+          "quoi": "Measure a real SG90 servo on a bench.",
+          "pourquoi": "Nothing we know has yet been checked on a real servo."
+        }
+      ]
+    },
+    "src": "9b4e081eb8"
+  },
+  "films": {
+    "R-435": {
+      "fr": {
+        "titre": "N2 avant et après la forme humaine",
+        "legende": "À gauche, N2 appris au seul score (R-431) : il avance de biais, le tronc tourné de 30 à 40°, parce que la tâche ne récompense que l'avance. À droite, la même chaîne, avec une marche humaine en entrée que l'apprentissage corrige (R-435) : le cap droit, les jambes qui alternent, le genou qui plie au passage, 0,79 m/s ; 16 robots sur 16 restent debout, à environ 2° près de la marche humaine. Le prix, 12,1 millions de pas, était prédit à 0,5 % près à partir de N0.1. La structure grise est dessinée par-dessus les moteurs. Simulé, rejoué sur processeur."
+      },
+      "en": {
+        "titre": "N2 before and after the human form",
+        "legende": "Left, N2 trained on the score alone (R-431): it moves forward at a slant, its trunk turned 30 to 40°, because the task rewards only progress. Right, the same chain, with a human walk as input that training corrects (R-435): heading straight, the legs alternating, the knee bending as it swings through, 0.79 m/s; 16 robots out of 16 stay standing, within about 2° of the human walk. The price, 12.1 million steps, was predicted within 0.5% from N0.1. The grey structure is drawn over the motors. Simulated, replayed on a processor."
+      },
+      "src": "ab30c80888"
+    },
+    "R-431": {
+      "fr": {
+        "titre": "N2 marche dans la chaîne de H1",
+        "legende": "Le deuxième corps neuf (0,94 m, 12 kg, 20 servos), entré par la seule description de son corps et appris de zéro par la recette de H1 : le seuil de réussite (un score de 700) atteint à 18,1 millions de pas, à peu près le prix de la marche de H1 et de N0.1 (24,1), comme annoncé avant. Rejoué 10 s : 8 robots sur 8 debout, 1,13 m/s. Sans marche humaine de référence, la marche n'a pas de forme : N2 avance de biais, le tronc tourné de 30 à 40°, ce que la tâche ne punit pas. R-435 lui donne la forme. Le modèle ne porte que les moteurs : la structure grise est dessinée par-dessus. Simulé."
+      },
+      "en": {
+        "titre": "N2 walks in H1's chain",
+        "legende": "The second new body (0.94 m, 12 kg, 20 servos), entered through the plain description of its body and trained from scratch with H1's recipe: the pass mark (a score of 700) reached at 18.1 million steps, about the price of H1's and N0.1's walk (24.1), as announced beforehand. Replayed for 10 s: 8 robots out of 8 standing, 1.13 m/s. Without a human reference walk, the walk has no form: N2 moves at a slant, its trunk turned 30 to 40°, which the task does not punish. R-435 gives it the form. The model carries only the motors: the grey structure is drawn over them. Simulated."
+      },
+      "src": "1b5547ef12"
+    },
+    "R-430": {
+      "fr": {
+        "titre": "N0.1 marche avec la forme d'un humain",
+        "legende": "Le même robot de 37,5 cm, la même méthode. À gauche, la recette seule (R-426) : il marche genoux pliés, à petits pas. À droite, une marche humaine en entrée, ramenée à sa taille, que l'apprentissage corrige (R-430) : le tronc droit, des pas qui alternent, 0,47 m/s, 16 robots sur 16 debout. Simulé."
+      },
+      "en": {
+        "titre": "N0.1 walks with the form of a human",
+        "legende": "The same 37.5 cm robot, the same method. Left, the recipe alone (R-426): it walks with bent knees, in small steps. Right, a human walk as input, scaled to its size, that training corrects (R-430): trunk upright, alternating steps, 0.47 m/s, 16 robots out of 16 standing. Simulated."
+      },
+      "src": "9bdf177ee1"
+    },
+    "R-426": {
+      "fr": {
+        "titre": "N0.1 marche dans la chaîne de H1",
+        "legende": "Notre robot de 37,5 cm, entré dans la méthode de H1 par une simple description de son corps, avec la recette de H1 telle quelle : le seuil de 700 atteint à 24 millions de pas, autant que H1. Rejoué sur processeur, 8 robots sur 8 restent debout 10 s et avancent à 0,51 m/s. La forme n'y est pas : genoux pliés, petits pas, bras qui battent. C'est le score sans la forme ; R-430 y porte ensuite la recette de forme de H1. Simulé."
+      },
+      "en": {
+        "titre": "N0.1 walks in H1's chain",
+        "legende": "Our 37.5 cm robot, entered into H1's method through a plain description of its body, with H1's recipe as is: the pass mark of 700 reached at 24 million steps, as much as H1. Replayed on a processor, 8 robots out of 8 stay standing for 10 s and move at 0.51 m/s. The form is not there: bent knees, small steps, flapping arms. It is the score without the form; R-430 then brings H1's form recipe to it. Simulated."
+      },
+      "src": "a97ad7a541"
+    },
+    "R-425": {
+      "fr": {
+        "titre": "H1 apprend à s'arrêter",
+        "legende": "Le même départ, la même marche à 1 m/s ; à 4 s, la politique « debout » prend la main. À gauche, celle de départ : l'élan l'emporte, le robot tombe à 5,8 s ; 6 robots sur 32 s'arrêtent. À droite, la même politique reprise avec des départs lancés (R-425), à 40 millions de pas : elle freine et reste debout ; 32 sur 32. La pose d'arrêt n'est pas belle (bras écartés, jambes ouvertes) : la forme n'était pas jugée. À 60 millions, cet arrêt se perd ; R-428 l'a mis à l'épreuve sur trois graines neuves. Simulé, rejoué sur processeur."
+      },
+      "en": {
+        "titre": "H1 learns to stop",
+        "legende": "The same start, the same walk at 1 m/s; at 4 s, the “standing” policy takes over. Left, the original one: momentum wins, the robot falls at 5.8 s; 6 robots out of 32 stop. Right, the same policy resumed with moving starts (R-425), at 40 million steps: it brakes and stays standing; 32 out of 32. The stopping pose is not pretty (arms spread, legs apart): the form was not judged. At 60 million, this stop is lost; R-428 put it to the test on three new seeds. Simulated, replayed on a processor."
+      },
+      "src": "26e590a2df"
+    },
+    "R-423": {
+      "fr": {
+        "titre": "H1 avec mains marche avec la forme d'un humain",
+        "legende": "La recette de R-396 (une marche humaine en entrée, que l'apprentissage corrige) portée sur H1 avec mains, au coût prédit avant : le seuil de 700 atteint à 20,05 millions de pas, pour 20 prédits. Rejoué 20 s : debout, 0,995 m/s, les pas qui alternent (les empreintes bleues et orange). La forme a été vérifiée sur les trois graines. Simulé."
+      },
+      "en": {
+        "titre": "H1 with hands walks with the form of a human",
+        "legende": "R-396's recipe (a human walk as input, which training corrects) carried over to H1 with hands, at the cost predicted beforehand: the pass mark of 700 reached at 20.05 million steps, for 20 predicted. Replayed for 20 s: standing, 0.995 m/s, alternating steps (the blue and orange footprints). The form was checked on all three seeds. Simulated."
+      },
+      "src": "268efdd5af"
+    }
+  },
+  "etudes": {
+    "R-347-E": {
+      "fr": "Une pose de référence pour les bras, ajoutée à l'apprentissage de H1 : il marche plus de travers que sans elle. Retirée de la méthode.",
+      "en": "A reference pose for the arms, added to H1's training: it walks more sideways than without it. Removed from the method.",
+      "src": "5acee3dd93"
+    },
+    "R-347-F": {
+      "fr": "Passer à H1 la démarche apprise par N0.1, angle pour angle : non, H1 fait moins bien qu'en partant de zéro.",
+      "en": "Giving H1 the gait N0.1 learned, angle for angle: no, H1 does worse than starting from scratch.",
+      "src": "2ee3ccbb80"
+    },
+    "R-345": {
+      "fr": "Avant la méthode générale : battre le record de N0.1 (64 à 66 cm/s) en réglant le programme de ses consignes, avec plus de mondes simulés en parallèle. Non.",
+      "en": "Before the general method: beating N0.1's record (64 to 66 cm/s) by tuning its command schedule, with more simulated worlds in parallel. No.",
+      "src": "d7fccb6b83"
+    },
+    "R-337": {
+      "fr": "Avant la méthode générale : H1 apprend de zéro à tenir debout, à marcher et à courir, aux seuils du banc public HumanoidBench ; la forme n'est pas jugée.",
+      "en": "Before the general method: H1 learns from scratch to stand, walk and run, at the thresholds of the public HumanoidBench test bench; the form is not judged.",
+      "src": "dec09226b3"
+    },
+    "R-343": {
+      "fr": "Avant la méthode générale : N0.1, appris de zéro, rejoint-il ses meilleures courses en une heure de calcul, et 16 384 mondes simulés font-ils mieux que 4 096 ? Oui.",
+      "en": "Before the general method: does N0.1, trained from scratch, catch up with its best runs in one hour of compute, and do 16,384 simulated worlds beat 4,096? Yes.",
+      "src": "ed602536f2"
+    },
+    "R-346": {
+      "fr": "Avant la méthode générale : une nouvelle famille d'apprentissages de N0.1, pour dépasser 65,73 cm/s. Retirée avant son verdict.",
+      "en": "Before the general method: a new family of N0.1 training runs, to go past 65.73 cm/s. Withdrawn before its verdict.",
+      "src": "7fcbaffac4"
+    },
+    "R-347-BCD": {
+      "fr": "Étendre aux jambes de H1 la pose de référence, comme point de départ de chacun de ses 19 moteurs, à trois dosages : non.",
+      "en": "Extending the reference pose to H1's legs, as the starting point of each of its 19 motors, at three strengths: no.",
+      "src": "7e05cfebb1"
+    },
+    "R-354-tour": {
+      "fr": "La vitesse sûre de N0.8 et de N0.1 : la plus haute, d'au moins 0,40 m/s, où aucun départ arrêté ne tombe en 20 s. Mesurée, sur trois politiques par corps.",
+      "en": "The safe speed of N0.8 and N0.1: the highest, of at least 0.40 m/s, at which no start from standstill falls within 20 s. Measured, on three policies per body.",
+      "src": "4cbfb55ce0"
+    },
+    "R-356-B1": {
+      "fr": "Le premier apprentissage d'un lancer aussi fluide que celui d'un humain, sur deux corps à jambes. En préparation : pas encore lancé.",
+      "en": "The first training of a throw as smooth as a human's, on two legged bodies. In preparation: not started yet.",
+      "src": "6e707f6ec0"
+    },
+    "R-358-AS": {
+      "fr": "H1 avec mains apprend de zéro à atteindre et à saisir, aux seuils du banc HumanoidBench, cinq graines par tâche : aucune ne passe.",
+      "en": "H1 with hands learns from scratch to reach and to grasp, at the HumanoidBench thresholds, five seeds per task: none passes.",
+      "src": "9e27144cf0"
+    },
+    "R-358-P": {
+      "fr": "H1 avec mains n'apprend pas à tenir debout de zéro (0 sur 4). En partant de la politique de H1 sans mains, poignets et doigts tenus : oui.",
+      "en": "H1 with hands does not learn to stand from scratch (0 out of 4). Starting from the policy of H1 without hands, wrists and fingers held still: yes.",
+      "src": "51acd3d8f5"
+    },
+    "R-357": {
+      "fr": "Les premières cases de N2 : tenir debout et marcher. Retirée avant son verdict.",
+      "en": "N2's first cells: standing and walking. Withdrawn before its verdict.",
+      "src": "8eee79c66d"
+    },
+    "R-359": {
+      "fr": "Une règle d'apprentissage qui ne fait plus payer à un corps son nombre de moteurs : H1 avec mains (61 commandes) tient debout et marche. Elle devient la règle pour tout corps neuf.",
+      "en": "A training rule that no longer makes a body pay for its number of motors: H1 with hands (61 commands) stands and walks. It becomes the rule for every new body.",
+      "src": "32b1972fb4"
+    },
+    "R-362": {
+      "fr": "Le premier lancer appris : une balle de ping-pong dans un petit panier, de 0,50 à 0,70 m, sur deux bras fixes, aussi fluide que les seuils le demandent. Oui.",
+      "en": "The first throw learned: a ping-pong ball into a small basket, from 0.50 to 0.70 m, on two fixed arms, as smooth as the thresholds require. Yes.",
+      "src": "80de7efbf4"
+    },
+    "R-364": {
+      "fr": "La marche et la course de H1, copiées sur H1 avec mains (mains tenues), passent-elles sans rien apprendre, et l'apprentissage qui suit les garde-t-il ? Non.",
+      "en": "Do H1's walk and run, copied onto H1 with hands (hands held still), pass without learning anything, and does further training keep them? No.",
+      "src": "301330d4b5"
+    },
+    "R-366": {
+      "fr": "Le petit lancer au niveau 2 de fluidité, celui de l'humain médian, en reprenant les politiques de R-362 : non.",
+      "en": "The small throw at smoothness level 2, the median human's, resuming the policies of R-362: no.",
+      "src": "efe5b80127"
+    },
+    "R-371-1": {
+      "fr": "H1 marche-t-il mieux, au score, en reprenant par les bras la démarche apprise par N0.1 ? Oui, sur deux graines sur trois ; un seul couple de corps, à confirmer.",
+      "en": "Does H1 walk better, by score, by taking N0.1's learned gait through its arms? Yes, on two seeds out of three; a single pair of bodies, to be confirmed.",
+      "src": "e5f193c89b"
+    },
+    "R-371-2": {
+      "fr": "H1, avec ses 19 moteurs, atteint-il sur la marche, l'escalier et la pente les scores du témoin ? Non.",
+      "en": "Does H1, with its 19 motors, reach the control's scores on walking, stairs and the slope? No.",
+      "src": "742853557c"
+    },
+    "R-371-5": {
+      "fr": "H1 avec mains, parti des politiques de H1, garde-t-il un score d'au moins 700 à la marche et à la course pendant tout l'apprentissage ? Non.",
+      "en": "Does H1 with hands, started from H1's policies, keep a score of at least 700 at walking and running throughout training? No.",
+      "src": "3321c10d11"
+    },
+    "R-371-6": {
+      "fr": "B0 lance-t-il la balle légère dans le petit panier aussi fluidement que l'humain médian (niveau 2) ? Non.",
+      "en": "Does B0 throw the light ball into the small basket as smoothly as the median human (level 2)? No.",
+      "src": "de82785d3a"
+    },
+    "R-370-A": {
+      "fr": "Le coût d'une combinaison jamais vue de gestes connus baisse-t-il quand la bibliothèque grandit ? Mesuré sur le bras de N2, sur une suite de 7 positions : non.",
+      "en": "Does the cost of a never-seen combination of known movements fall as the library grows? Measured on N2's arm, over a sequence of 7 positions: no.",
+      "src": "a0fdd58283"
+    },
+    "R-370-B": {
+      "fr": "Apprendre « de nuit », par lots rejoués, contre l'apprentissage continu, à budget égal : non, le continu reste la règle.",
+      "en": "Learning “at night”, in replayed batches, against continuous learning, at equal budget: no, continuous stays the rule.",
+      "src": "68a4d7db2d"
+    },
+    "R-370-C": {
+      "fr": "L'apprentissage continu, plus un petit rappel des positions déjà apprises : non, pas de rappel par défaut.",
+      "en": "Continuous learning, plus a small replay of positions already learned: no, no replay by default.",
+      "src": "9fb869e947"
+    },
+    "R-372-D": {
+      "fr": "Planifier pendant l'essai, le simulateur servant de modèle, puis condenser les plans dans la politique pendant des « siestes » : oui, sans apprentissage par renforcement. Un modèle parfait : une borne haute.",
+      "en": "Planning during the attempt, with the simulator as the model, then condensing the plans into the policy during “naps”: yes, without reinforcement learning. A perfect model: an upper bound.",
+      "src": "0586b73768"
+    },
+    "R-372-E1": {
+      "fr": "L'apprentissage continu, plus une sieste qui cherche dans le simulateur ce qui n'est pas encore réglé : oui au score, mais la balle part parfois pendant l'armé.",
+      "en": "Continuous learning, plus a nap that searches the simulator for what is not settled yet: yes by score, but the ball sometimes leaves during the wind-up.",
+      "src": "5233c46b68"
+    },
+    "R-372-E2": {
+      "fr": "L'apprentissage continu, plus une sieste qui recombine des morceaux de gestes déjà appris (armer, pousser, lâcher) : oui au score, avec le même lâcher trop tôt.",
+      "en": "Continuous learning, plus a nap that recombines pieces of movements already learned (wind up, push, release): yes by score, with the same early release.",
+      "src": "083a2a44da"
+    },
+    "R-368": {
+      "fr": "Copier la marche et la course de H1 sur H1 avec mains, en gelant plus longtemps une partie de l'apprentissage : retirée avant son verdict.",
+      "en": "Copying H1's walk and run onto H1 with hands, freezing part of the training for longer: withdrawn before its verdict.",
+      "src": "20bc0a8b49"
+    },
+    "R-373": {
+      "fr": "Faire entrer dans H1 la démarche de N0.1 par les jambes aussi, sans qu'il marche moins bien que de zéro : non. Le transfert reste aux bras.",
+      "en": "Bringing N0.1's gait into H1 through the legs too, without it walking worse than from scratch: no. The transfer stays in the arms.",
+      "src": "225eec95f8"
+    },
+    "R-374": {
+      "fr": "Le bras de N2 au niveau 3 de fluidité du petit lancer, celui d'un lancer humain enregistré, repris du niveau 2 : le calcul de faisabilité ferme ce niveau.",
+      "en": "N2's arm at smoothness level 3 of the small throw, that of a recorded human throw, resumed from level 2: the feasibility check closes this level.",
+      "src": "67becba3ae"
+    },
+    "R-376": {
+      "fr": "Le même niveau 3, par un geste de référence redessiné : la faisabilité le ferme une deuxième fois.",
+      "en": "The same level 3, through a redrawn reference movement: feasibility closes it a second time.",
+      "src": "00718ceac5"
+    },
+    "R-377": {
+      "fr": "La règle de R-359 tient-elle H1 avec mains au-delà de debout et de la marche (courir, ramper, la pente) ? Pas tranché, une graine par case ; mais le coût de trois cases jamais entraînées était prédit à 9 % près.",
+      "en": "Does R-359's rule carry H1 with hands beyond standing and walking (running, crawling, the slope)? Not settled, one seed per cell; but the cost of three never-trained cells was predicted within 9%.",
+      "src": "3351dd81b0"
+    },
+    "R-379-1": {
+      "fr": "H1, avec ses 19 moteurs, aux scores du témoin sur la marche, l'escalier et la pente : retirée avant son verdict.",
+      "en": "H1, with its 19 motors, at the control's scores on walking, stairs and the slope: withdrawn before its verdict.",
+      "src": "0d12734a9d"
+    },
+    "R-379-4": {
+      "fr": "H1 avec mains, parti des politiques de H1, garde-t-il 700 à la marche et à la course ? Retirée avant son verdict.",
+      "en": "Does H1 with hands, started from H1's policies, keep 700 at walking and running? Withdrawn before its verdict.",
+      "src": "24215be10d"
+    },
+    "R-379-5": {
+      "fr": "B0, la balle légère au niveau 2 de fluidité : non, ni les paniers ni la fluidité. La suite : redessiner le geste de référence (R-386).",
+      "en": "B0, the light ball at smoothness level 2: no, neither the baskets nor the smoothness. Next: redraw the reference movement (R-386).",
+      "src": "62897be868"
+    },
+    "R-379-6": {
+      "fr": "Le bras de N2, aussi fluide que le lancer humain enregistré (niveau 3) : non.",
+      "en": "N2's arm, as smooth as the recorded human throw (level 3): no.",
+      "src": "b5e2bfb80e"
+    },
+    "R-379-7": {
+      "fr": "H1 marche-t-il au moins aussi bien que de zéro en reprenant avec les jambes la pose de marche de N0.1 ? Retirée avant son verdict.",
+      "en": "Does H1 walk at least as well as from scratch by copying N0.1's walking pose with its legs? Withdrawn before its verdict.",
+      "src": "6cbc9a0bad"
+    },
+    "R-380-DA": {
+      "fr": "Planifier pendant l'essai avec un modèle appris des seuls essais, au lieu du simulateur : non, au score. La suite : un jumeau, le simulateur recalé sur les essais.",
+      "en": "Planning during the attempt with a model learned from the attempts alone, instead of the simulator: no, by score. Next: a twin, the simulator recalibrated on the attempts.",
+      "src": "2e2c00bf68"
+    },
+    "R-381-C1": {
+      "fr": "La marche de H1 apprise en partant de la pose d'une marche humaine : garde-t-elle la forme et le score ? Non, le score baisse.",
+      "en": "H1's walk learned by starting from the pose of a human walk: does it keep form and score? No, the score drops.",
+      "src": "3d142d1f89"
+    },
+    "R-381-C2": {
+      "fr": "La marche de H1 apprise en arrêtant l'essai à la première faute de forme : non, la forme n'y est pas.",
+      "en": "H1's walk learned by stopping the attempt at the first form fault: no, the form is not there.",
+      "src": "d2725e3a97"
+    },
+    "R-382-C2p": {
+      "fr": "La même, avec une faute de plus, le bassin qui se balance : non, ni la forme ni le score.",
+      "en": "The same, with one more fault, the swaying pelvis: no, neither form nor score.",
+      "src": "d2732c3a1d"
+    },
+    "R-383-C1p": {
+      "fr": "La moitié des départs à la pose humaine, l'autre moitié à la pose habituelle : non, la forme se perd. La pose de départ sort de la méthode.",
+      "en": "Half the starts at the human pose, the other half at the usual pose: no, the form is lost. The starting pose leaves the method.",
+      "src": "86a32609f1"
+    },
+    "R-384-C2s": {
+      "fr": "L'arrêt sur faute, la faute du bassin comptée seulement une fois le score décollé : non, la forme n'y est pas.",
+      "en": "Stopping on faults, the pelvis fault counted only once the score takes off: no, the form is not there.",
+      "src": "eacdef8284"
+    },
+    "R-385-C3": {
+      "fr": "Une grille de forme automatique, regardée toutes les 5 minutes, peut-elle arrêter tôt les apprentissages qui finiront sans forme ? Non : elle aurait arrêté une bonne marche.",
+      "en": "Can an automatic form grid, checked every 5 minutes, stop early the training runs that will end without form? No: it would have stopped a good walk.",
+      "src": "72f6572696"
+    },
+    "R-386": {
+      "fr": "Le geste de référence du lancer redessiné, plus proche de la main humaine : passe-t-il les niveaux bloqués ? Non.",
+      "en": "The reference throw redrawn, closer to the human hand: does it pass the blocked levels? No.",
+      "src": "f21ef3db41"
+    },
+    "R-388": {
+      "fr": "Une note des relations d'une marche humaine (bras opposés aux jambes, symétrie, équilibre), multipliée par l'avance, apprend-elle la forme ? Non : elle ne classe même pas les marches.",
+      "en": "Does a score of the relations of a human walk (arms opposite the legs, symmetry, balance), multiplied by progress, teach the form? No: it does not even rank the walks.",
+      "src": "c876364690"
+    },
+    "R-387-DJ": {
+      "fr": "Planifier pendant l'essai dans un jumeau numérique, le simulateur recalé sur les trajectoires des essais du bras : oui.",
+      "en": "Planning during the attempt in a digital twin, the simulator recalibrated on the trajectories of the arm's attempts: yes.",
+      "src": "d2308b410e"
+    },
+    "R-391": {
+      "fr": "N2 apprend-il à marcher et à tenir debout, et avec quelle forme ? Non : la marche manque le score, la posture manque la forme.",
+      "en": "Does N2 learn to walk and to stand, and with what form? No: walking misses the score, the posture misses the form.",
+      "src": "b65add7678"
+    },
+    "R-390": {
+      "fr": "Si le vrai bras a un retard ou du jeu que le jumeau n'a pas, recaler les seuls réglages suffit-il ? Oui, dans un essai court : jusqu'à 1 à 2° de jeu et 60 ms de retard.",
+      "en": "If the real arm has delay or play the twin lacks, is recalibrating the settings alone enough? Yes, in a quick test: up to 1 to 2° of play and 60 ms of delay.",
+      "src": "724bd89f5e"
+    },
+    "R-393": {
+      "fr": "N2 avec une articulation de cheville de plus : tenir debout sans sautiller et marcher sans tomber de côté, le tronc droit ? Non pour la forme ; mais la cheville supprime les chutes de côté.",
+      "en": "N2 with one more ankle joint: stand without hopping and walk without falling sideways, trunk upright? No for the form; but the ankle removes the sideways falls.",
+      "src": "3b10191d26"
+    },
+    "R-392": {
+      "fr": "Un seul jumeau suffit-il, contre un ensemble de jumeaux ? Oui, dans un essai court : la marge du plan suffit, l'ensemble n'aide pas.",
+      "en": "Is a single twin enough, against a set of twins? Yes, in a quick test: the plan's margin is enough, the set does not help.",
+      "src": "ed5ab7d4e8"
+    },
+    "R-395": {
+      "fr": "Atteindre un point à portée de bras, pieds immobiles et tronc droit, sur H1 avec et sans mains : retirée avant son verdict.",
+      "en": "Reaching a point within arm's length, feet still and trunk upright, on H1 with and without hands: withdrawn before its verdict.",
+      "src": "9f6b3358d0"
+    },
+    "R-394-B0": {
+      "fr": "Le planificateur dans un jumeau recalé, porté sur un second bras, B0 : non, une graine sur trois.",
+      "en": "The planner in a recalibrated twin, carried over to a second arm, B0: no, one seed out of three.",
+      "src": "d3e51172cd"
+    },
+    "R-396": {
+      "fr": "Une marche humaine enregistrée donnée en entrée à H1, l'apprentissage corrigeant la pose suivante : oui, la forme humaine. C'est la recette de tout geste dont la forme se juge.",
+      "en": "A recorded human walk given to H1 as input, training correcting the next pose: yes, the human form. It is the recipe for every movement whose form is judged.",
+      "src": "c269c64728"
+    },
+    "R-398": {
+      "fr": "Une grille de forme peut-elle servir de règle dure à une recherche de marche pour N0.1 ? Non, dans un essai court : un piétinement de 2 cm la remplit sans marcher.",
+      "en": "Can a form grid serve as a hard rule for a walk search on N0.1? No, in a quick test: shuffling 2 cm fills it without walking.",
+      "src": "84b3d0241c"
+    },
+    "R-399": {
+      "fr": "Notre règle de coordination garde-t-elle son prix de quatre à huit bras ? Oui ; la limite devient le calcul du planificateur. Les gestes y sont joués par un planificateur, pas appris.",
+      "en": "Does our coordination rule keep its price from four to eight arms? Yes; the limit becomes the planner's computation. The movements are played by a planner, not learned.",
+      "src": "1af608a960"
+    },
+    "R-401": {
+      "fr": "Pénaliser les deux pieds en l'air ôte-t-il au moins la moitié du sautillement de N2 debout ? Non.",
+      "en": "Does penalising both feet in the air remove at least half of N2's hopping while standing? No.",
+      "src": "a31d465f39"
+    },
+    "R-402-DJB": {
+      "fr": "Le planificateur juge ses plans sur 64 départs perturbés, dans le jumeau de B0 : oui, le transfert au second bras passe.",
+      "en": "The planner judges its plans on 64 disturbed starts, in B0's twin: yes, the transfer to the second arm goes through.",
+      "src": "9a8c63c785"
+    },
+    "R-403": {
+      "fr": "La recette de R-396 sur un second geste, l'escalier : non. Elle vaut pour la marche à plat.",
+      "en": "R-396's recipe on a second movement, stairs: no. It holds for walking on flat ground.",
+      "src": "211ab41a64"
+    },
+    "R-405": {
+      "fr": "L'escalier, avec une correction plus large permise : non ; la forme ne bouge pas.",
+      "en": "Stairs, with a wider correction allowed: no; the form does not move.",
+      "src": "af0a8a4f78"
+    },
+    "R-406": {
+      "fr": "Assembler des gestes confirmés : le prix d'une combinaison neuve est un test de couplage, pas un apprentissage. Oui.",
+      "en": "Assembling confirmed movements: the price of a new combination is a coupling test, not a training run. Yes.",
+      "src": "f0cc27916c"
+    },
+    "R-407": {
+      "fr": "L'escalier, en interdisant d'avoir les deux pieds en l'air : non. La marche humaine de référence pose le pied sans ralentir.",
+      "en": "Stairs, with both feet in the air forbidden: no. The human reference walk puts the foot down without slowing.",
+      "src": "8521708b63"
+    },
+    "R-408": {
+      "fr": "Sur N0.1, chercher un plan de correction dans le monde, dans un jumeau recalé ou dans un jumeau faux : non. Sur un corps à jambes, l'apprentissage reprend la main.",
+      "en": "On N0.1, searching for a correction plan in the world, in a recalibrated twin or in a wrong twin: no. On a legged body, training takes over again.",
+      "src": "ca00b692d0"
+    },
+    "R-411": {
+      "fr": "Lancer dans un panier qui bouge à une vitesse changeante, lue par une caméra, sans réapprendre le geste : oui, en visant où le panier sera.",
+      "en": "Throwing into a basket moving at a changing speed, read by a camera, without relearning the movement: yes, by aiming where the basket will be.",
+      "src": "1c7205d5fb"
+    },
+    "R-413": {
+      "fr": "Une politique qui apprend à encaisser une poussée dans un jumeau recalé vaut-elle, dans le monde, celle qui l'apprend dans le monde ? Oui : apprendre sans un seul pas réel.",
+      "en": "Is a policy that learns to absorb a push in a recalibrated twin as good, in the world, as one that learns it in the world? Yes: learning without a single real step.",
+      "src": "4d5d2106d8"
+    },
+    "R-412": {
+      "fr": "D'où vient le piétinement de N2 debout ? Une loi calme au repos, et la politique seulement après un coup : oui, dans un essai court, sur les deux jambes.",
+      "en": "Where does N2's shuffling while standing come from? A calm rule at rest, and the policy only after a push: yes, in a quick test, on both legs.",
+      "src": "231849434b"
+    },
+    "R-416": {
+      "fr": "La posture de N2 sous un coup plus fort, des capteurs bruités, des ordres en retard, un modèle faux : chaque défaut seul tient, dans un essai court, sauf le bruit des capteurs.",
+      "en": "N2's posture under a harder push, noisy sensors, delayed commands, a wrong model: each flaw alone holds, in a quick test, except sensor noise.",
+      "src": "9e1f53ea61"
+    },
+    "R-417": {
+      "fr": "Un filtre entre les mesures bruitées et la posture de N2 : oui, dans un essai court, sous le bruit seul ; les quatre défauts ensemble la cassent encore.",
+      "en": "A filter between the noisy measurements and N2's posture: yes, in a quick test, under noise alone; the four flaws together still break it.",
+      "src": "1ecbd662f4"
+    },
+    "R-418": {
+      "fr": "Derrière son filtre, sous le bruit, quel défaut casse la posture de N2 ? Dans un essai court : 20 ms de retard la cassent ; un coup ou un centre de masse faux de 2 cm, non.",
+      "en": "Behind its filter, under noise, which flaw breaks N2's posture? In a quick test: 20 ms of delay breaks it; a push or a centre of mass 2 cm off does not.",
+      "src": "8a0e3d6269"
+    },
+    "R-419": {
+      "fr": "Un jumeau recalé sur quatre nombres dit-il vrai quand le robot a du jeu, un frottement sec ou un retard ? Dans un essai court : vrai avec 20 ms de retard, trop optimiste avec du jeu ou un frottement.",
+      "en": "Does a twin recalibrated on four numbers tell the truth when the robot has play, dry friction or delay? In a quick test: true with 20 ms of delay, too optimistic with play or friction.",
+      "src": "e8a01d91b3"
+    },
+    "R-422": {
+      "fr": "Corriger la consigne d'un servo à zone morte (un jeu où il ne répond pas) rend-il sa marche à N0.1 sans rien réapprendre ? Oui, dans un essai court, si l'angle est lu à 0,25° près.",
+      "en": "Does correcting the command of a servo with a dead zone (play where it does not respond) give N0.1 back its walk without relearning? Yes, in a quick test, if the angle is read to within 0.25°.",
+      "src": "84e3b7981d"
+    },
+    "R-422-E2": {
+      "fr": "N0.1 apprend avec une zone morte inconnue : il la tient entièrement (128 sur 128), mais le genou force trop souvent au maximum. Non, par la règle fixée avant.",
+      "en": "N0.1 learns with an unknown dead zone: it handles it fully (128 out of 128), but the knee hits its maximum force too often. No, by the rule set beforehand.",
+      "src": "e832f454a8"
+    },
+    "R-423": {
+      "fr": "La recette de forme de R-396 sur H1 avec mains : 700 atteint à 20,05 millions de pas, pour 20 prédits, et la forme humaine sur les trois graines. Oui.",
+      "en": "R-396's form recipe on H1 with hands: 700 reached at 20.05 million steps, for 20 predicted, and the human form on all three seeds. Yes.",
+      "src": "8ad80cd849"
+    },
+    "R-424": {
+      "fr": "Deux politiques de H1 apprises à part s'enchaînent-elles sans chute ? Démarrer, oui, pour la marche apprise de zéro ; s'arrêter, non : il tombe une seconde après le changement.",
+      "en": "Do two H1 policies learned separately chain without a fall? Starting, yes, for the walk learned from scratch; stopping, no: it falls a second after the switch.",
+      "src": "d30618ed23"
+    },
+    "R-425": {
+      "fr": "La politique debout de H1, reprise avec des départs lancés, apprend-elle à arrêter un robot qui marche ? À 40 millions de pas, 32 sur 32 s'arrêtent, puis l'arrêt se perd : non, par la règle fixée avant.",
+      "en": "Does H1's standing policy, resumed with moving starts, learn to stop a walking robot? At 40 million steps, 32 out of 32 stop, then the stop is lost: no, by the rule set beforehand.",
+      "src": "bfe5392ed1"
+    },
+    "R-426": {
+      "fr": "N0.1 entre dans la chaîne de H1 par la description de son corps : debout à 6,1 millions de pas, marcher à 24,1. Le coût de la marche, prédit à partir de debout, rate d'un facteur 3.",
+      "en": "N0.1 enters H1's chain through the description of its body: standing at 6.1 million steps, walking at 24.1. The walking cost, predicted from standing, misses by a factor of 3.",
+      "src": "c197dbcdf4"
+    },
+    "R-427": {
+      "fr": "Pénaliser le genou qui force au maximum, pendant l'apprentissage avec la zone morte inconnue, lui rend-il sa marge ? En attente.",
+      "en": "Does penalising the knee for hitting its maximum, during training with the unknown dead zone, give it back its margin? Waiting.",
+      "src": "6e0cb0e9fd"
+    },
+    "R-428": {
+      "fr": "L'arrêt de H1, choisi à la meilleure sauvegarde sur des départs à part, tient-il sur trois graines neuves ? Oui : 32, 31 et 32 robots sur 32 s'arrêtent, contre 12, 10 et 15 pour le témoin.",
+      "en": "Does H1's stop, chosen at the best checkpoint on separate starts, hold on three new seeds? Yes: 32, 31 and 32 robots out of 32 stop, against 12, 10 and 15 for the control.",
+      "src": "277cc46171"
+    },
+    "R-429": {
+      "fr": "La course de N0.1 se prédit-elle de ses deux cases mesurées ? Non : il ne court pas à 2,2 m/s, il plafonne à 0,60 m/s. Le corps, pas la méthode.",
+      "en": "Can N0.1's run be predicted from its two measured cells? No: it does not run at 2.2 m/s, it caps at 0.60 m/s. The body, not the method.",
+      "src": "fcbd23df50"
+    },
+    "R-430": {
+      "fr": "La recette de forme de R-396 portée sur N0.1, avec une marche humaine ramenée à sa taille : oui. 16 robots sur 16 debout, 0,47 m/s, le coût prédit par la tâche voisine.",
+      "en": "R-396's form recipe carried over to N0.1, with a human walk scaled to its size: yes. 16 robots out of 16 standing, 0.47 m/s, the cost predicted from the neighbouring task.",
+      "src": "55b4671757"
+    },
+    "R-432": {
+      "fr": "Avec des départs uniquement rapides, H1 apprend-il à s'arrêter depuis 2,2 m/s ? Non (6, 8 et 2 sur 32). La suite : ralentir d'abord.",
+      "en": "With only fast starts, does H1 learn to stop from 2.2 m/s? No (6, 8 and 2 out of 32). Next: slow down first.",
+      "src": "cafb90c0c7"
+    },
+    "R-433": {
+      "fr": "La recette de l'arrêt de H1 portée sur N0.1, en 60 millions de pas : presque pas (1, 11 et 4 sur 32). Il tombe dans la seconde qui suit le changement.",
+      "en": "H1's stopping recipe carried over to N0.1, in 60 million steps: barely (1, 11 and 4 out of 32). It falls within a second of the switch.",
+      "src": "9f556ed193"
+    },
+    "R-431": {
+      "fr": "N2 entre dans la chaîne de H1 par la description de son corps : debout à 6,1 millions de pas, marcher à 18,1, près du prix annoncé (24,1). La marche coûte à peu près la même chose sur trois corps.",
+      "en": "N2 enters H1's chain through the description of its body: standing at 6.1 million steps, walking at 18.1, close to the announced price (24.1). Walking costs about the same on three bodies.",
+      "src": "a3bb64d3e6"
+    },
+    "R-434": {
+      "fr": "L'arrêt de N0.1 manque-t-il seulement de temps (150 millions de pas au lieu de 60) ? Non : il s'apprend lentement, environ 20 robots sur 32 à la fin, pour 28 demandés.",
+      "en": "Does N0.1's stop only lack time (150 million steps instead of 60)? No: it is learned slowly, about 20 robots out of 32 at the end, for 28 required.",
+      "src": "4ccb02e001"
+    },
+    "R-436": {
+      "fr": "N2 court-il au prix de H1 ? Il court (3,2 à 3,6 m/s), mais à 70 millions de pas, 2,7 fois H1 : non, par la règle. Le même prix vaut pour la marche, pas pour la course.",
+      "en": "Does N2 run at H1's price? It runs (3.2 to 3.6 m/s), but at 70 million steps, 2.7 times H1: no, by the rule. The same price holds for walking, not running.",
+      "src": "15d18df1d0"
+    },
+    "R-435": {
+      "fr": "La recette de forme de R-396 portée sur N2, angle pour angle, la cadence réglée : oui. 16 robots sur 16 debout, 0,79 m/s, le cap droit ; le coût prédit à 0,5 % près à partir de N0.1.",
+      "en": "R-396's form recipe carried over to N2, angle for angle, with the cadence adjusted: yes. 16 robots out of 16 standing, 0.79 m/s, heading straight; the cost predicted within 0.5% from N0.1.",
+      "src": "6e3be3ae3c"
+    },
+    "R-438": {
+      "fr": "Le mur de la course de N0.1 : la force de ses servos sous son poids, ou leur puissance ? La force : 1,6 fois plus de force le fait courir 55 % plus vite (0,64 et 0,70 m/s) ; plus de puissance seule, non.",
+      "en": "The wall of N0.1's run: the force of its servos under its weight, or their power? The force: 1.6 times more force makes it run 55% faster (0.64 and 0.70 m/s); more power alone does not.",
+      "src": "dd153ca862"
+    },
+    "R-439": {
+      "fr": "Le gain de la force se refait-il sur deux graines neuves, et jusqu'où N0.1 court-il en 100 millions de pas ? En attente.",
+      "en": "Does the force gain repeat on two new seeds, and how far does N0.1 run in 100 million steps? Waiting.",
+      "src": "c78853e986"
+    },
+    "R-440": {
+      "fr": "Le parcours de N0.8, bloc 1 : tenir une boîte serrée entre ses deux bras, debout, comme une pince à deux doigts (en cours).",
+      "en": "N0.8's course, block 1: holding a box squeezed between its two arms, standing, like a two-finger gripper (under way).",
+      "src": "3694090db7"
+    },
+    "R-441": {
+      "fr": "Quatre servos plus forts, aux roulis des hanches et des chevilles, suffisent-ils à faire courir N0.1 ? (en cours)",
+      "en": "Are four stronger servos, at the hip and ankle roll joints, enough to make N0.1 run? (under way)",
+      "src": "ae74f486d4"
+    }
+  }
+}

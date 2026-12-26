@@ -1,0 +1,25 @@
+---
+/**
+ * "The method map", in English (25.12.2026): the English version of src/pages/methode.astro. The facts are the same as the French page;
+ * the texts come from src/data/methode-en.json, written by scripts/methode_publique.py from the harness map. A text not rewritten yet is
+ * shown in French, marked lang="fr".
+ */
+import Base from '../../layouts/Base.astro';
+import CarteMethode from '../../components/methode/CarteMethode.astro';
+import donnees from '../../data/methode-en.json';
+import type { Methode } from '../../lib/methode';
+import '../../styles/pages.css';
+import '../../styles/methode.css';
+
+const d = donnees as unknown as Methode;
+const c = d.compte;
+---
+
+<Base
+	title="The method map — Navitek Robolabs"
+	description={`Where Navitek Robolabs' general method stands, body by body and movement by movement: out of ${d.cases_possibles} cells, ${c.acquis ?? 0} learned with a human form, ${c.score ?? 0} at the score only, ${c.mur ?? 0} walls, ${c.brouillard ?? 0} never tried. The six routes, the compass, the films. Everything is simulated.`}
+	current="methode"
+	langue="en"
+>
+	<CarteMethode d={d} langue="en" />
+</Base>

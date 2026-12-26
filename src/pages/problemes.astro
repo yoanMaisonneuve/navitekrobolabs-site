@@ -39,6 +39,7 @@ const dix = enLettres(total, 'fr');
 			<span class="pastille-simule">Simulé</span>
 			<span>Tout ce qui est mesuré ici l'est en simulation, sauf mention contraire. Aucun de nos robots n'est encore imprimé.</span>
 		</p>
+		<p class="pr-carte"><a href="/methode/">Où en est la méthode, corps par corps et geste par geste : la carte de la méthode <span class="fleche" aria-hidden="true">→</span></a></p>
 	</header>
 
 	<section class="pr-etat" aria-labelledby="pr-etat-titre">
@@ -79,6 +80,21 @@ const dix = enLettres(total, 'fr');
 		font-size: 0.88rem;
 		line-height: 1.5;
 		color: var(--c-muted);
+	}
+	.pr-carte {
+		margin: 1.1rem 0 0;
+		font-size: var(--t-petit);
+	}
+	.pr-carte a {
+		color: var(--c-ink);
+		font-weight: 500;
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, var(--c-accent-bright) 70%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
+	.pr-carte a:hover {
+		color: var(--c-accent);
 	}
 	.pr-etat > .p-code::before {
 		content: '';

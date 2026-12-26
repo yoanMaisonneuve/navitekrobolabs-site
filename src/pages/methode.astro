@@ -1,0 +1,26 @@
+---
+/**
+ * La carte de la méthode (25.12.2026). Le fondateur demandait : « Notre carte de la méthode, on la publie sur la page Problèmes ouverts
+ * ou sur sa propre page ? » ; la session a tranché : sur sa propre page, reliée dans les deux sens à /problemes/. La page des problèmes
+ * dit ce qui bloque ; la carte dit où en est la méthode, corps par corps et geste par geste, et par où elle avance.
+ * Les données : src/data/methode.json, écrit par scripts/methode_publique.py depuis la carte du harnais (jamais à la main) ; le corps de
+ * la page : src/components/methode/CarteMethode.astro ; en anglais : /en/method/ (src/lib/langue.ts, PAIRES).
+ */
+import Base from '../layouts/Base.astro';
+import CarteMethode from '../components/methode/CarteMethode.astro';
+import donnees from '../data/methode.json';
+import type { Methode } from '../lib/methode';
+import '../styles/pages.css';
+import '../styles/methode.css';
+
+const d = donnees as unknown as Methode;
+const c = d.compte;
+---
+
+<Base
+	title="La carte de la méthode — Navitek Robolabs"
+	description={`Où en est la méthode générale de Navitek Robolabs, corps par corps et geste par geste : sur ${d.cases_possibles} cases, ${c.acquis ?? 0} acquises avec la forme humaine, ${c.score ?? 0} au score seul, ${c.mur ?? 0} murs, ${c.brouillard ?? 0} jamais essayées. Les six routes, la boussole, les films. Tout est simulé.`}
+	current="methode"
+>
+	<CarteMethode d={d} langue="fr" />
+</Base>
