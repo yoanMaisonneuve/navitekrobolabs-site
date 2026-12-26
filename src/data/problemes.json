@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 08:42",
+  "mis_a_jour": "2026-12-26 09:06",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -488,7 +488,7 @@
       "pourquoi": "Un robot ne devient utile qu'avec un répertoire. Chaque geste jamais essayé est un angle mort.",
       "statut": "ouvert",
       "ce_qu_on_sait": [
-        "Quatre gestes sur treize n'ont jamais été essayés : sauter, pousser, suivre une surface, attraper en vol. Le premier essai de pousser est en file (R-457). Transporter l'a été deux fois : par G80, notre grand robot de 80 cm, hors de la méthode générale (il ramasse un cube, le porte sur 1,86 m et le pose, 83 fois sur 90, R-316), puis par N0.8, dans la méthode (R-450).",
+        "Trois gestes sur treize n'ont jamais été essayés : sauter, suivre une surface, attraper en vol ; pousser l'a été (R-457). Transporter l'a été deux fois : par G80, notre grand robot de 80 cm, hors de la méthode générale (il ramasse un cube, le porte sur 1,86 m et le pose, 83 fois sur 90, R-316), puis par N0.8, dans la méthode (R-450).",
         "Sur un bras fixe, le lancer est appris, avec un geste fluide aux deux premiers niveaux de notre grille.",
         "Le parcours de N0.8 est écrit par blocs : tenir une boîte entre ses deux bras, la ramasser, la porter, la poser, une seule marche, l'escalier. Mesuré avant tout apprentissage (R-440) : la boîte pivote entre les mains ; deux petits rebords de 2 mm sous la boîte arrêtent ce pivot.",
         "N0.8, sans mains, tient une boîte serrée entre ses deux bras, debout, 20 s : 999 pas sur 1 000 sans la perdre, à 1 ou 2 cm de sa place (R-440, le bloc 1 du parcours). Saisir n'est donc plus hors de portée d'un corps sans mains.",
@@ -501,10 +501,11 @@
         "N0.8 apprend à poser la boîte sur un support (30 sur 30), mais pas à la lâcher (0 sur 30) : l'apprentissage s'arrête à « posée, les mains serrées », un palier que l'exploration ne passe pas (R-452).",
         "N0.8 monte trois marches de 3,4 cm, la hauteur d'une marche humaine à son échelle : 8 robots sur 8 sur la meilleure graine (R-453).",
         "Payer le desserrage pas à pas ne suffit pas : les mains de N0.8 se desserrent jusqu'au contact, mais ne s'ouvrent jamais, 0 boîte lâchée sur 60 départs (R-455). Ouvrir ne paie qu'une fois la main hors de la boîte, et l'exploration ne fait pas ce saut.",
-        "Porter et monter se composent pour la montée : en reprise de celui qui monte, N0.8 monte les trois marches la boîte en main (6 robots sur 8 sur chaque graine), mais la perd ensuite en marchant sur le palier ; 1 réussi sur 8 au mieux (R-456)."
+        "Porter et monter se composent pour la montée : en reprise de celui qui monte, N0.8 monte les trois marches la boîte en main (6 robots sur 8 sur chaque graine), mais la perd ensuite en marchant sur le palier ; 1 réussi sur 8 au mieux (R-456).",
+        "N0.8 apprend à pousser une boîte posée au sol en marchant : 8 départs sur 8 sur la meilleure graine, la boîte avancée de 0,5 à 0,9 m, sans chute ni boîte renversée (R-457). Il la pousse du pied, jamais des bras, puis la dépasse."
       ],
-      "en_cours": "En file : pousser une boîte posée au sol (R-457) ; H1 porte la boîte (R-459). En préparation : le lâcher par une règle d'ouverture (R-460).",
-      "prochaine_attaque": "Le lâcher par l'ouverture apprise seule, les jambes tenues, puis composée ; la chaîne entière (ramasser, porter, poser, lâcher) ; les mêmes blocs sur H1 (R-459) et N0.1.",
+      "en_cours": "En file : H1 porte la boîte (R-459) ; le lâcher par une règle d'ouverture (R-460).",
+      "prochaine_attaque": "Le lâcher par une règle (R-460) ; pousser avec les bras, jusqu'à une place ; la chaîne entière (ramasser, porter, poser, lâcher) ; les mêmes blocs sur H1 (R-459) et N0.1.",
       "etudes": [
         "R-316",
         "R-440",
@@ -517,7 +518,8 @@
         "R-452",
         "R-453",
         "R-455",
-        "R-456"
+        "R-456",
+        "R-457"
       ],
       "pistes": [
         {
