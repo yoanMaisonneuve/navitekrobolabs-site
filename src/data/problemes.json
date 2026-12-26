@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 00:08",
+  "mis_a_jour": "2026-12-26 00:35",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -487,16 +487,18 @@
         "Le parcours de N0.8 est écrit en sept blocs : tenir une boîte entre ses deux bras, la ramasser, la porter, la poser, une seule marche, l'escalier. Mesuré avant tout apprentissage : la boîte pivote entre les mains ; deux petits rebords de 2 mm sous la boîte arrêtent ce pivot (le bloc 1 en cours, R-440 ; le bloc 2 prêt).",
         "N0.8, sans mains, tient une boîte serrée entre ses deux bras, debout, 20 s : 999 pas sur 1 000 sans la perdre, à 1 ou 2 cm de sa place (R-440, le bloc 1 du parcours). Saisir n'est donc plus hors de portée d'un corps sans mains.",
         "N0.8 décolle une boîte de son support entre ses deux bras (un jour visible sous elle), mais il la tient ensuite penchée de 20 à 40°, souvent un coin contre le bord du support : la tenue à plat n'est pas acquise. Et il tombe un départ sur trois ; l'apprentissage plafonne (R-442).",
-        "Deux rebords de 2 mm sous la boîte (3,5 g à imprimer) arrêtent son pivot entre les bras : de 70° à 12-21° en 10 s, et N0.8 apprend la tenue dix fois plus vite (R-445). Elle reste tenue immobile à 8 mm de la place visée, là où la récompense paie déjà la tenue entière (jusqu'à 10 mm)."
+        "Deux rebords de 2 mm sous la boîte (3,5 g à imprimer) arrêtent son pivot entre les bras : de 70° à 12-21° en 10 s, et N0.8 apprend la tenue dix fois plus vite (R-445). Elle reste tenue immobile à 8 mm de la place visée, là où la récompense paie déjà la tenue entière (jusqu'à 10 mm).",
+        "N0.8 apprend de zéro à marcher (700 atteint à 20-24 M, 0,57 m/s) et à franchir une marche de 2 cm : 8 robots sur 8 la franchissent sans tomber, en une seconde, puis marchent 5 m sur le palier (R-446). La forme de la marche n'a pas encore été jugée."
       ],
-      "en_cours": "R-446 : N0.8 franchit une seule marche de 2 cm ; R-448 (en préparation) : le ramassage avec une pince qui tient la charge.",
+      "en_cours": "R-448 : le ramassage avec une pince qui tient la charge ; R-449 (en préparation) : un escalier de trois marches de 2 cm.",
       "prochaine_attaque": "Le bloc 2 refait avec une pince plus forte aux deux épaules (la cause mesurée des chutes), puis avec les rebords ; ensuite porter la boîte en marchant (le bloc 3).",
       "etudes": [
         "R-316",
         "R-440",
         "R-442",
         "R-445",
-        "R-446"
+        "R-446",
+        "R-448"
       ],
       "pistes": [
         {

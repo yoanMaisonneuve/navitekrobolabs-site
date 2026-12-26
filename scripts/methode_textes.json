@@ -356,17 +356,17 @@
         "court": "Gestes",
         "titre": "La bibliothèque de gestes",
         "question": "Chaque geste s'apprend-il, avec la forme d'un humain, sur chaque corps ?",
-        "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité.",
-        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 essaie sa première marche, 2 cm (R-446, en cours). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; il la décolle de son support (R-442), mais sa pince est trop faible pour la tenir : une pince plus forte est en préparation (R-448). Quatre gestes sur treize n'ont jamais été essayés."
+        "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité. N0.8 marche et franchit une marche de 2 cm (R-446).",
+        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 franchit sa première marche, 2 cm (R-446), l'escalier de trois marches est en préparation (R-449). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; il la décolle de son support (R-442), et une pince plus forte est en cours (R-448). Quatre gestes sur treize n'ont jamais été essayés."
       },
       "en": {
         "court": "Movements",
         "titre": "The library of movements",
         "question": "Can each movement be learned, with a human form, on each body?",
-        "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness.",
-        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 tries its first step, 2 cm (R-446, under way). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); it lifts it off its stand (R-442), but its grip is too weak to hold it: a stronger grip is in preparation (R-448). Four movements out of thirteen have never been tried."
+        "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks and steps up a 2 cm step (R-446).",
+        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 steps up its first step, 2 cm (R-446), a staircase of three steps is in preparation (R-449). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); it lifts it off its stand (R-442), and a stronger grip is under way (R-448). Four movements out of thirteen have never been tried."
       },
-      "src": "14bcc42173"
+      "src": "be0a46c558"
     },
     "composition": {
       "fr": {
@@ -464,8 +464,8 @@
       ],
       "cap": [
         {
-          "quoi": "Lire R-446 (une marche de 2 cm) et préparer R-448 (le ramassage avec une pince qui tient la charge).",
-          "pourquoi": "Le parcours de N0.8 : franchir, puis saisir pour de vrai."
+          "quoi": "Lire R-448 (le ramassage avec une pince qui tient la charge) ; préparer R-449, l'escalier de trois marches.",
+          "pourquoi": "Le parcours de N0.8 : saisir pour de vrai, puis monter."
         },
         {
           "quoi": "Lire R-447 : une marche qui s'arrête d'elle-même sur consigne, à tous les instants du pas.",
@@ -486,8 +486,8 @@
       ],
       "cap": [
         {
-          "quoi": "Read R-446 (a 2 cm step) and prepare R-448 (picking up with a grip that holds the load).",
-          "pourquoi": "N0.8's course: stepping up, then grasping for real."
+          "quoi": "Read R-448 (picking up with a grip that holds the load); prepare R-449, the staircase of three steps.",
+          "pourquoi": "N0.8's course: grasping for real, then climbing."
         },
         {
           "quoi": "Read R-447: a walk that stops by itself on command, at every moment of the step.",
@@ -499,7 +499,7 @@
         }
       ]
     },
-    "src": "bc33c68a50"
+    "src": "32d6ff8268"
   },
   "films": {
     "R-435": {
@@ -1080,14 +1080,19 @@
       "src": "a54e8d176d"
     },
     "R-446": {
-      "fr": "Le bloc 5 du parcours : N0.8 apprend à franchir une seule marche de 2 cm (en cours).",
-      "en": "Block 5 of the course: N0.8 learns to step up a single 2 cm step (under way).",
-      "src": "ba9b2a5b6a"
+      "fr": "N0.8 apprend de zéro à marcher et à franchir une marche de 2 cm : 8 robots sur 8 la franchissent sans tomber, puis marchent 5 m sur le palier. La forme de la marche n'est pas encore jugée.",
+      "en": "N0.8 learns from scratch to walk and to step up a 2 cm step: 8 robots out of 8 step up without falling, then walk 5 m on the landing. The form of the walk has not been judged yet.",
+      "src": "36d8a87915"
     },
     "R-447": {
       "fr": "Une seule politique qui marche et s'arrête sur consigne, à tous les instants du pas : le passage de main disparaîtrait (en cours).",
       "en": "A single policy that walks and stops on command, at every moment of the step: the handover would disappear (under way).",
       "src": "4b82ce89cc"
+    },
+    "R-448": {
+      "fr": "Le ramassage refait avec une pince deux fois plus forte aux épaules, la cause mesurée des chutes (en cours).",
+      "en": "Picking up redone with a grip twice as strong at the shoulders, the measured cause of the falls (under way).",
+      "src": "a717763e0d"
     }
   }
 }
