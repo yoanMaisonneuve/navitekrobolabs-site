@@ -356,17 +356,17 @@
         "court": "Gestes",
         "titre": "La bibliothèque de gestes",
         "question": "Chaque geste s'apprend-il, avec la forme d'un humain, sur chaque corps ?",
-        "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches (R-449).",
-        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches de 2 cm, pas encore sans chute (R-449) ; la marche à l'échelle humaine (3,4 cm) est en préparation (R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; la poser est en cours (R-452). Quatre gestes sur treize n'ont jamais été essayés."
+        "front": "La marche a la forme d'un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l'apprentissage la corrige. N2 court (R-436). Le lancer d'une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
+        "brouillard": "L'escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452) ; le lâcher est en préparation (R-455). Quatre gestes sur treize n'ont jamais été essayés."
       },
       "en": {
         "court": "Movements",
         "titre": "The library of movements",
         "question": "Can each movement be learned, with a human form, on each body?",
-        "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps (R-449).",
-        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three 2 cm steps, not yet without falls (R-449); the step at human scale (3.4 cm) is in preparation (R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); setting it down is under way (R-452). Four movements out of thirteen have never been tried."
+        "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
+        "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452); letting go is in preparation (R-455). Four movements out of thirteen have never been tried."
       },
-      "src": "fd78f6e830"
+      "src": "1cc411542b"
     },
     "composition": {
       "fr": {
@@ -464,8 +464,8 @@
       ],
       "cap": [
         {
-          "quoi": "Lire R-452 (poser la boîte) et R-453 (l'escalier à 3,4 cm).",
-          "pourquoi": "Le parcours de N0.8 : poser, puis monter à la hauteur humaine."
+          "quoi": "Lâcher la boîte posée (R-455) ; puis porter la boîte en montant.",
+          "pourquoi": "Le parcours de N0.8 : finir le geste, puis composer."
         },
         {
           "quoi": "La consigne et l'immobilité payée sur H1 lancé à 2,2 m/s (R-454).",
@@ -486,8 +486,8 @@
       ],
       "cap": [
         {
-          "quoi": "Read R-452 (setting the box down) and R-453 (the staircase at 3.4 cm).",
-          "pourquoi": "N0.8's course: setting down, then climbing at human height."
+          "quoi": "Letting go of the set-down box (R-455); then carrying the box while climbing.",
+          "pourquoi": "N0.8's course: finishing the movement, then composing."
         },
         {
           "quoi": "The command and standing still paid for, on H1 launched at 2.2 m/s (R-454).",
@@ -499,7 +499,7 @@
         }
       ]
     },
-    "src": "68d1aea2dc"
+    "src": "aa291681ad"
   },
   "films": {
     "R-435": {
@@ -1154,14 +1154,14 @@
       "src": "8abe4c5963"
     },
     "R-452": {
-      "fr": "Le bloc 4 du parcours : N0.8 pose la boîte sur un support et la lâche (en cours).",
-      "en": "Block 4 of the course: N0.8 sets the box down on a stand and lets go (under way).",
-      "src": "e0bc780806"
+      "fr": "N0.8 apprend à poser la boîte sur un support (30 sur 30), mais pas à la lâcher (0 sur 30) : l'apprentissage s'arrête à « posée, les mains serrées ».",
+      "en": "N0.8 learns to set the box down on a stand (30 out of 30), but not to let go (0 out of 30): training stops at “set down, hands squeezed”.",
+      "src": "d78542c71e"
     },
     "R-453": {
-      "fr": "L'escalier à l'échelle humaine : trois marches de 3,4 cm, en reprise de celui qui monte trois marches de 2 cm (en cours).",
-      "en": "The staircase at human scale: three 3.4 cm steps, resuming from the one that climbs three 2 cm steps (under way).",
-      "src": "466f460c8a"
+      "fr": "N0.8 monte trois marches de 3,4 cm, la hauteur d'une marche humaine à son échelle : 8 robots sur 8 sur la meilleure graine.",
+      "en": "N0.8 climbs three 3.4 cm steps, the height of a human step at its scale: 8 robots out of 8 for the best seed.",
+      "src": "924b1ee951"
     },
     "R-454": {
       "fr": "H1 lancé à 2,2 m/s apprend-il à s'arrêter sur consigne, en deux paliers : ralentir, puis s'arrêter (en cours).",

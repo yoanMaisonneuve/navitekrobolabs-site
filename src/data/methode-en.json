@@ -1,17 +1,17 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-26 04:30",
+ "calcule": "2026-12-26 05:10",
  "n_etudes": 126,
  "cases_possibles": 72,
  "compte": {
-  "score": 10,
+  "score": 11,
   "acquis": 6,
   "brouillard": 45,
   "sans_objet": 19,
-  "ouverte": 3,
   "mur": 3,
   "retiree": 1,
+  "ouverte": 2,
   "processeur+": 1,
   "scripte": 3
  },
@@ -28,7 +28,7 @@
    "mot": "Score only",
    "def": "The goal is reached (the score), but the movement does not have a human form, or its form was not judged.",
    "grille": true,
-   "n": 10
+   "n": 11
   },
   {
    "id": "processeur+",
@@ -63,7 +63,7 @@
    "mot": "No verdict",
    "def": "A study is written or under way; no answer yet.",
    "grille": true,
-   "n": 3
+   "n": 2
   },
   {
    "id": "retiree",
@@ -334,7 +334,7 @@
    ]
   },
   "N0.8|G08": {
-   "etat": "ouverte",
+   "etat": "score",
    "etudes": [
     "R-452"
    ]
@@ -1424,16 +1424,16 @@
   "R-452": {
    "id": "R-452",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "Block 4 of the course: N0.8 sets the box down on a stand and lets go (under way).",
-   "reponse": null
+   "etat": "score",
+   "resume": "N0.8 learns to set the box down on a stand (30 out of 30), but not to let go (0 out of 30): training stops at “set down, hands squeezed”.",
+   "reponse": "non"
   },
   "R-453": {
    "id": "R-453",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "The staircase at human scale: three 3.4 cm steps, resuming from the one that climbs three 2 cm steps (under way).",
-   "reponse": null
+   "etat": "score",
+   "resume": "N0.8 climbs three 3.4 cm steps, the height of a human step at its scale: 8 robots out of 8 for the best seed.",
+   "reponse": "oui"
   },
   "R-454": {
    "id": "R-454",
@@ -1449,17 +1449,17 @@
    "court": "Movements",
    "titre": "The library of movements",
    "question": "Can each movement be learned, with a human form, on each body?",
-   "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps (R-449).",
-   "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three 2 cm steps, not yet without falls (R-449); the step at human scale (3.4 cm) is in preparation (R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); setting it down is under way (R-452). Four movements out of thirteen have never been tried.",
+   "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
+   "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452); letting go is in preparation (R-455). Four movements out of thirteen have never been tried.",
    "brut": false,
    "n": 41,
    "compte": {
     "acquis": 3,
-    "score": 10,
+    "score": 12,
     "processeur+": 1,
     "mur": 20,
     "processeur-": 2,
-    "ouverte": 3,
+    "ouverte": 1,
     "retiree": 2
    },
    "points": [
@@ -1621,11 +1621,11 @@
     },
     {
      "id": "R-452",
-     "etat": "ouverte"
+     "etat": "score"
     },
     {
      "id": "R-453",
-     "etat": "ouverte"
+     "etat": "score"
     }
    ]
   },
@@ -2058,8 +2058,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 04:19",
-  "apres": "R-451",
+  "date": "2026-12-26 05:10",
+  "apres": "R-453",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
@@ -2068,8 +2068,8 @@
   ],
   "cap": [
    {
-    "quoi": "Read R-452 (setting the box down) and R-453 (the staircase at 3.4 cm).",
-    "pourquoi": "N0.8’s course: setting down, then climbing at human height.",
+    "quoi": "Letting go of the set-down box (R-455); then carrying the box while climbing.",
+    "pourquoi": "N0.8’s course: finishing the movement, then composing.",
     "depuis": []
    },
    {
@@ -2084,8 +2084,6 @@
    }
   ],
   "depuis": [
-   "R-452",
-   "R-453",
    "R-454"
   ],
   "brut": false

@@ -1,17 +1,17 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 04:30",
+ "calcule": "2026-12-26 05:10",
  "n_etudes": 126,
  "cases_possibles": 72,
  "compte": {
-  "score": 10,
+  "score": 11,
   "acquis": 6,
   "brouillard": 45,
   "sans_objet": 19,
-  "ouverte": 3,
   "mur": 3,
   "retiree": 1,
+  "ouverte": 2,
   "processeur+": 1,
   "scripte": 3
  },
@@ -28,7 +28,7 @@
    "mot": "Score seul",
    "def": "Le but est atteint (le score), mais le geste n’a pas la forme d’un humain, ou sa forme n’a pas été jugée.",
    "grille": true,
-   "n": 10
+   "n": 11
   },
   {
    "id": "processeur+",
@@ -63,7 +63,7 @@
    "mot": "Sans verdict",
    "def": "Une étude est écrite ou en cours ; pas encore de réponse.",
    "grille": true,
-   "n": 3
+   "n": 2
   },
   {
    "id": "retiree",
@@ -334,7 +334,7 @@
    ]
   },
   "N0.8|G08": {
-   "etat": "ouverte",
+   "etat": "score",
    "etudes": [
     "R-452"
    ]
@@ -1424,16 +1424,16 @@
   "R-452": {
    "id": "R-452",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "Le bloc 4 du parcours : N0.8 pose la boîte sur un support et la lâche (en cours).",
-   "reponse": null
+   "etat": "score",
+   "resume": "N0.8 apprend à poser la boîte sur un support (30 sur 30), mais pas à la lâcher (0 sur 30) : l’apprentissage s’arrête à « posée, les mains serrées ».",
+   "reponse": "non"
   },
   "R-453": {
    "id": "R-453",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "L’escalier à l’échelle humaine : trois marches de 3,4 cm, en reprise de celui qui monte trois marches de 2 cm (en cours).",
-   "reponse": null
+   "etat": "score",
+   "resume": "N0.8 monte trois marches de 3,4 cm, la hauteur d’une marche humaine à son échelle : 8 robots sur 8 sur la meilleure graine.",
+   "reponse": "oui"
   },
   "R-454": {
    "id": "R-454",
@@ -1449,17 +1449,17 @@
    "court": "Gestes",
    "titre": "La bibliothèque de gestes",
    "question": "Chaque geste s’apprend-il, avec la forme d’un humain, sur chaque corps ?",
-   "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches (R-449).",
-   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches de 2 cm, pas encore sans chute (R-449) ; la marche à l’échelle humaine (3,4 cm) est en préparation (R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; la poser est en cours (R-452). Quatre gestes sur treize n’ont jamais été essayés.",
+   "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
+   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452) ; le lâcher est en préparation (R-455). Quatre gestes sur treize n’ont jamais été essayés.",
    "brut": false,
    "n": 41,
    "compte": {
     "acquis": 3,
-    "score": 10,
+    "score": 12,
     "processeur+": 1,
     "mur": 20,
     "processeur-": 2,
-    "ouverte": 3,
+    "ouverte": 1,
     "retiree": 2
    },
    "points": [
@@ -1621,11 +1621,11 @@
     },
     {
      "id": "R-452",
-     "etat": "ouverte"
+     "etat": "score"
     },
     {
      "id": "R-453",
-     "etat": "ouverte"
+     "etat": "score"
     }
    ]
   },
@@ -2058,8 +2058,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 04:19",
-  "apres": "R-451",
+  "date": "2026-12-26 05:10",
+  "apres": "R-453",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2068,8 +2068,8 @@
   ],
   "cap": [
    {
-    "quoi": "Lire R-452 (poser la boîte) et R-453 (l’escalier à 3,4 cm).",
-    "pourquoi": "Le parcours de N0.8 : poser, puis monter à la hauteur humaine.",
+    "quoi": "Lâcher la boîte posée (R-455) ; puis porter la boîte en montant.",
+    "pourquoi": "Le parcours de N0.8 : finir le geste, puis composer.",
     "depuis": []
    },
    {
@@ -2084,8 +2084,6 @@
    }
   ],
   "depuis": [
-   "R-452",
-   "R-453",
    "R-454"
   ],
   "brut": false
