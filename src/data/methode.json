@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-25 19:32",
- "n_etudes": 113,
+ "calcule": "2026-12-25 20:56",
+ "n_etudes": 116,
  "cases_possibles": 69,
  "compte": {
   "score": 7,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-444",
     "R-441",
     "R-439",
     "R-438",
@@ -247,6 +248,7 @@
   "N0.1|G04": {
    "etat": "score",
    "etudes": [
+    "R-443",
     "R-434",
     "R-433",
     "R-413",
@@ -1314,22 +1316,43 @@
   "R-439": {
    "id": "R-439",
    "date": "2026-12-25",
-   "etat": "ouverte",
-   "resume": "Le gain de la force se refait-il sur deux graines neuves, et jusqu’où N0.1 court-il en 100 millions de pas ? En attente.",
-   "reponse": null
+   "etat": "score",
+   "resume": "Les servos plus forts, refaits sur deux graines neuves : en 100 millions de pas, N0.1 court à 0,78 m/s, 30 % au-dessus de son ancien plafond.",
+   "reponse": "oui"
   },
   "R-441": {
    "id": "R-441",
    "date": "2026-12-25",
-   "etat": "ouverte",
-   "resume": "Quatre servos plus forts, aux roulis des hanches et des chevilles, suffisent-ils à faire courir N0.1 ? (en cours)",
-   "reponse": null
+   "etat": "score",
+   "resume": "Quatre servos plus forts aux roulis des hanches et des chevilles ne gardent que 6 % du gain ; avec les genoux, 46 % : le genou porte l’essentiel.",
+   "reponse": "non"
   },
   "R-440": {
    "id": "R-440",
    "date": "2026-12-25",
+   "etat": "score",
+   "resume": "N0.8, sans mains, tient une boîte serrée entre ses deux bras, debout, 20 s, à un ou deux centimètres de sa place : le bloc 1 du parcours.",
+   "reponse": "non"
+  },
+  "R-443": {
+   "id": "R-443",
+   "date": "2026-12-25",
    "etat": "ouverte",
-   "resume": "Le parcours de N0.8, bloc 1 : tenir une boîte serrée entre ses deux bras, debout, comme une pince à deux doigts (en cours).",
+   "resume": "Apprendre à N0.1 le pas de rattrapage qui lui manque quand on lui passe la main à la pose du pied gauche (en cours).",
+   "reponse": null
+  },
+  "R-444": {
+   "id": "R-444",
+   "date": "2026-12-25",
+   "etat": "ouverte",
+   "resume": "Le plus petit ensemble de servos à renforcer : les deux genoux seuls, puis les genoux et les hanches (en cours).",
+   "reponse": null
+  },
+  "R-442": {
+   "id": "R-442",
+   "date": "2026-12-25",
+   "etat": "ouverte",
+   "resume": "Le bloc 2 du parcours de N0.8 : ramasser la boîte posée sur un support, et la soulever (en cours).",
    "reponse": null
   }
  },
@@ -1491,13 +1514,13 @@
    "front": "Sur H1, partir de debout vers la marche ne coûte rien (R-424) ; s’arrêter depuis 1 m/s tient sur trois graines neuves (R-428). Sur N0.1, l’arrêt dépend presque entièrement de l’instant du pas où la politique debout prend la main : bien placé, il réussit 26 à 31 fois sur 32 pour trois politiques, sans rien réapprendre.",
    "brouillard": "Faire de ce bon moment une règle qu’un robot applique (au contact d’un pied : à l’essai). Depuis 2,2 m/s, le premier pas qu’il faudrait à H1 vaut 85 % de sa plus longue foulée : s’arrêter en un pas est presque hors de portée (R-432).",
    "brut": false,
-   "n": 16,
+   "n": 17,
    "compte": {
     "acquis": 3,
     "score": 6,
     "mur": 5,
     "processeur-": 1,
-    "ouverte": 1
+    "ouverte": 2
    },
    "points": [
     {
@@ -1563,6 +1586,10 @@
     {
      "id": "R-434",
      "etat": "score"
+    },
+    {
+     "id": "R-443",
+     "etat": "ouverte"
     }
    ]
   },
@@ -1574,12 +1601,12 @@
    "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
    "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c’est elle qui bride la course de N0.1 (R-438). Quatre servos plus forts, aux roulis des hanches et des chevilles, suffisent-ils (R-441, en cours) ?",
    "brut": false,
-   "n": 26,
+   "n": 27,
    "compte": {
     "acquis": 2,
-    "score": 7,
+    "score": 9,
     "mur": 10,
-    "ouverte": 2,
+    "ouverte": 1,
     "retiree": 5
    },
    "points": [
@@ -1681,10 +1708,14 @@
     },
     {
      "id": "R-439",
-     "etat": "ouverte"
+     "etat": "score"
     },
     {
      "id": "R-441",
+     "etat": "score"
+    },
+    {
+     "id": "R-444",
      "etat": "ouverte"
     }
    ]
@@ -1910,12 +1941,29 @@
    {
     "quoi": "Lire R-439 (la force refaite jusqu’à 100 millions de pas) et R-441 (la force aux seuls roulis).",
     "pourquoi": "Quatre servos à changer, ou dix-sept : la réponse pratique pour le robot imprimé.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-439",
+      "etat": "score",
+      "reponse": "oui"
+     },
+     {
+      "id": "R-441",
+      "etat": "score",
+      "reponse": "non"
+     }
+    ]
    },
    {
     "quoi": "Le parcours de N0.8 : tenir la boîte (R-440), puis la ramasser, la porter, une seule marche, l’escalier.",
     "pourquoi": "Saisir et porter pour un corps sans mains : une case de la carte qu’on croyait sans objet.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-440",
+      "etat": "score",
+      "reponse": "non"
+     }
+    ]
    },
    {
     "quoi": "Mesurer un vrai servo SG90 sur un banc.",
@@ -1926,11 +1974,23 @@
   "depuis": [
    "R-439",
    "R-441",
-   "R-440"
+   "R-440",
+   "R-443",
+   "R-444",
+   "R-442"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-440",
+   "src": "/methode/films/boite-n08-r440.mp4",
+   "affiche": "/methode/films/boite-n08-r440-affiche.jpg",
+   "titre": "N0.8 tient une boîte entre ses deux bras",
+   "legende": "N0.8 n’a pas de mains : à sa taille, ses deux bras font une pince à deux doigts. Rejoué 10 s, 8 robots sur 8 tiennent la boîte de 5 × 10 × 5 cm, à environ un centimètre de sa place ; ils reculent un peu en piétinant. Le bloc suivant : la ramasser sur un support. Simulé.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-435",
    "src": "/methode/films/avant-apres-n2-r431-r435.mp4",

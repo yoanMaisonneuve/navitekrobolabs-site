@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-25 19:32",
- "n_etudes": 113,
+ "calcule": "2026-12-25 20:56",
+ "n_etudes": 116,
  "cases_possibles": 69,
  "compte": {
   "score": 7,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-444",
     "R-441",
     "R-439",
     "R-438",
@@ -247,6 +248,7 @@
   "N0.1|G04": {
    "etat": "score",
    "etudes": [
+    "R-443",
     "R-434",
     "R-433",
     "R-413",
@@ -1314,22 +1316,43 @@
   "R-439": {
    "id": "R-439",
    "date": "2026-12-25",
-   "etat": "ouverte",
-   "resume": "Does the force gain repeat on two new seeds, and how far does N0.1 run in 100 million steps? Waiting.",
-   "reponse": null
+   "etat": "score",
+   "resume": "The stronger servos, redone on two new seeds: in 100 million steps, N0.1 runs at 0.78 m/s, 30 % above its old ceiling.",
+   "reponse": "oui"
   },
   "R-441": {
    "id": "R-441",
    "date": "2026-12-25",
-   "etat": "ouverte",
-   "resume": "Are four stronger servos, at the hip and ankle roll joints, enough to make N0.1 run? (under way)",
-   "reponse": null
+   "etat": "score",
+   "resume": "Four stronger servos at the hip and ankle roll joints keep only 6 % of the gain; with the knees, 46 %: the knee carries most of it.",
+   "reponse": "non"
   },
   "R-440": {
    "id": "R-440",
    "date": "2026-12-25",
+   "etat": "score",
+   "resume": "N0.8, without hands, holds a box squeezed between its two arms, standing, for 20 s, within a centimetre or two of its place: block 1 of the course.",
+   "reponse": "non"
+  },
+  "R-443": {
+   "id": "R-443",
+   "date": "2026-12-25",
    "etat": "ouverte",
-   "resume": "N0.8’s course, block 1: holding a box squeezed between its two arms, standing, like a two-finger gripper (under way).",
+   "resume": "Teaching N0.1 the catch step it lacks when control is handed over as its left foot lands (under way).",
+   "reponse": null
+  },
+  "R-444": {
+   "id": "R-444",
+   "date": "2026-12-25",
+   "etat": "ouverte",
+   "resume": "The smallest set of servos to strengthen: the two knees alone, then the knees and the hips (under way).",
+   "reponse": null
+  },
+  "R-442": {
+   "id": "R-442",
+   "date": "2026-12-25",
+   "etat": "ouverte",
+   "resume": "Block 2 of N0.8’s course: picking up the box from a stand and lifting it (under way).",
    "reponse": null
   }
  },
@@ -1491,13 +1514,13 @@
    "front": "On H1, going from standing to walking costs nothing (R-424); stopping from 1 m/s holds on three new seeds (R-428). On N0.1, stopping depends almost entirely on the moment in the step when the standing policy takes over: well placed, it succeeds 26 to 31 times out of 32 for three policies, with nothing relearned.",
    "brouillard": "Turning that right moment into a rule a robot can apply (at a foot contact: being tried). From 2.2 m/s, the first step H1 would need is 85 % of its longest stride: stopping in one step is almost out of reach (R-432).",
    "brut": false,
-   "n": 16,
+   "n": 17,
    "compte": {
     "acquis": 3,
     "score": 6,
     "mur": 5,
     "processeur-": 1,
-    "ouverte": 1
+    "ouverte": 2
    },
    "points": [
     {
@@ -1563,6 +1586,10 @@
     {
      "id": "R-434",
      "etat": "score"
+    },
+    {
+     "id": "R-443",
+     "etat": "ouverte"
     }
    ]
   },
@@ -1574,12 +1601,12 @@
    "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
    "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). Are four stronger servos, at the hip and ankle roll joints, enough (R-441, under way)?",
    "brut": false,
-   "n": 26,
+   "n": 27,
    "compte": {
     "acquis": 2,
-    "score": 7,
+    "score": 9,
     "mur": 10,
-    "ouverte": 2,
+    "ouverte": 1,
     "retiree": 5
    },
    "points": [
@@ -1681,10 +1708,14 @@
     },
     {
      "id": "R-439",
-     "etat": "ouverte"
+     "etat": "score"
     },
     {
      "id": "R-441",
+     "etat": "score"
+    },
+    {
+     "id": "R-444",
      "etat": "ouverte"
     }
    ]
@@ -1910,12 +1941,29 @@
    {
     "quoi": "Read R-439 (the strength redone up to 100 million steps) and R-441 (the strength at the roll joints only).",
     "pourquoi": "Four servos to change, or seventeen: the practical answer for the printed robot.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-439",
+      "etat": "score",
+      "reponse": "oui"
+     },
+     {
+      "id": "R-441",
+      "etat": "score",
+      "reponse": "non"
+     }
+    ]
    },
    {
     "quoi": "N0.8’s course: holding the box (R-440), then picking it up, carrying it, a single step, the stairs.",
     "pourquoi": "Grasping and carrying for a body without hands: a square of the map we thought did not apply.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-440",
+      "etat": "score",
+      "reponse": "non"
+     }
+    ]
    },
    {
     "quoi": "Measure a real SG90 servo on a bench.",
@@ -1926,11 +1974,23 @@
   "depuis": [
    "R-439",
    "R-441",
-   "R-440"
+   "R-440",
+   "R-443",
+   "R-444",
+   "R-442"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-440",
+   "src": "/methode/films/boite-n08-r440.mp4",
+   "affiche": "/methode/films/boite-n08-r440-affiche.jpg",
+   "titre": "N0.8 holds a box between its two arms",
+   "legende": "N0.8 has no hands: at its size, its two arms make a two-finger gripper. Replayed for 10 s, 8 robots out of 8 hold the 5 × 10 × 5 cm box, about a centimetre from its place; they drift back a little as they shuffle. The next block: picking it up from a stand. Simulated.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-435",
    "src": "/methode/films/avant-apres-n2-r431-r435.mp4",

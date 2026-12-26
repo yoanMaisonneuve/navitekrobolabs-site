@@ -575,6 +575,17 @@
         "legende": "R-396's recipe (a human walk as input, which training corrects) carried over to H1 with hands, at the cost predicted beforehand: the pass mark of 700 reached at 20.05 million steps, for 20 predicted. Replayed for 20 s: standing, 0.995 m/s, alternating steps (the blue and orange footprints). The form was checked on all three seeds. Simulated."
       },
       "src": "268efdd5af"
+    },
+    "R-440": {
+      "fr": {
+        "titre": "N0.8 tient une boîte entre ses deux bras",
+        "legende": "N0.8 n'a pas de mains : à sa taille, ses deux bras font une pince à deux doigts. Rejoué 10 s, 8 robots sur 8 tiennent la boîte de 5 × 10 × 5 cm, à environ un centimètre de sa place ; ils reculent un peu en piétinant. Le bloc suivant : la ramasser sur un support. Simulé."
+      },
+      "en": {
+        "titre": "N0.8 holds a box between its two arms",
+        "legende": "N0.8 has no hands: at its size, its two arms make a two-finger gripper. Replayed for 10 s, 8 robots out of 8 hold the 5 × 10 × 5 cm box, about a centimetre from its place; they drift back a little as they shuffle. The next block: picking it up from a stand. Simulated."
+      },
+      "src": "ae54257252"
     }
   },
   "etudes": {
@@ -1009,19 +1020,34 @@
       "src": "dd153ca862"
     },
     "R-439": {
-      "fr": "Le gain de la force se refait-il sur deux graines neuves, et jusqu'où N0.1 court-il en 100 millions de pas ? En attente.",
-      "en": "Does the force gain repeat on two new seeds, and how far does N0.1 run in 100 million steps? Waiting.",
-      "src": "c78853e986"
+      "fr": "Les servos plus forts, refaits sur deux graines neuves : en 100 millions de pas, N0.1 court à 0,78 m/s, 30 % au-dessus de son ancien plafond.",
+      "en": "The stronger servos, redone on two new seeds: in 100 million steps, N0.1 runs at 0.78 m/s, 30 % above its old ceiling.",
+      "src": "f2102ca594"
     },
     "R-440": {
-      "fr": "Le parcours de N0.8, bloc 1 : tenir une boîte serrée entre ses deux bras, debout, comme une pince à deux doigts (en cours).",
-      "en": "N0.8's course, block 1: holding a box squeezed between its two arms, standing, like a two-finger gripper (under way).",
-      "src": "3694090db7"
+      "fr": "N0.8, sans mains, tient une boîte serrée entre ses deux bras, debout, 20 s, à un ou deux centimètres de sa place : le bloc 1 du parcours.",
+      "en": "N0.8, without hands, holds a box squeezed between its two arms, standing, for 20 s, within a centimetre or two of its place: block 1 of the course.",
+      "src": "819aeebfce"
     },
     "R-441": {
-      "fr": "Quatre servos plus forts, aux roulis des hanches et des chevilles, suffisent-ils à faire courir N0.1 ? (en cours)",
-      "en": "Are four stronger servos, at the hip and ankle roll joints, enough to make N0.1 run? (under way)",
-      "src": "ae74f486d4"
+      "fr": "Quatre servos plus forts aux roulis des hanches et des chevilles ne gardent que 6 % du gain ; avec les genoux, 46 % : le genou porte l'essentiel.",
+      "en": "Four stronger servos at the hip and ankle roll joints keep only 6 % of the gain; with the knees, 46 %: the knee carries most of it.",
+      "src": "3db2e83d89"
+    },
+    "R-442": {
+      "fr": "Le bloc 2 du parcours de N0.8 : ramasser la boîte posée sur un support, et la soulever (en cours).",
+      "en": "Block 2 of N0.8's course: picking up the box from a stand and lifting it (under way).",
+      "src": "4ecddd0ce4"
+    },
+    "R-443": {
+      "fr": "Apprendre à N0.1 le pas de rattrapage qui lui manque quand on lui passe la main à la pose du pied gauche (en cours).",
+      "en": "Teaching N0.1 the catch step it lacks when control is handed over as its left foot lands (under way).",
+      "src": "32bed5259d"
+    },
+    "R-444": {
+      "fr": "Le plus petit ensemble de servos à renforcer : les deux genoux seuls, puis les genoux et les hanches (en cours).",
+      "en": "The smallest set of servos to strengthen: the two knees alone, then the knees and the hips (under way).",
+      "src": "83a6a6e3ac"
     }
   }
 }
