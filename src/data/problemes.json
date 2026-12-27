@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 07:15",
+  "mis_a_jour": "2026-12-27 07:43",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -461,16 +461,18 @@
         "Il n'existe pas d'essai court : il faut 76 M de pas ou plus de zéro pour voir quoi que ce soit.",
         "La vitesse payée ne fait pas trotter : elle demande un pas toutes les 0,57 s (un pied par marche de 0,6 m à 1,05 m/s), la cadence que H1 tient déjà, celle d'un humain pressé dans un escalier, pas celle d'un coureur (l'essai du 25.12, recalculé en R-495).",
         "Ce qui reste du trot est en descente : 12 des 14 reposes du pied de R-407. La cause est dans la référence, et dans le corps qu'elle dessine : 50 ms avant chaque pose en descente, la marche du dessous est 5,5 cm au-delà de la portée de la jambe ; le pied dessiné tombe donc à 1,66 m/s au toucher (0,49 en montée). Adoucir le seul pied ne peut pas descendre sous 1,28 m/s (R-495, le diagnostic).",
-        "Abaisser ou avancer le corps dans la référence ne rend pas la descente douce : le genou d'appui de H1 est déjà en butée à chaque pose en descente, et l'avancer sort l'équilibre de l'appui. Sur ces marches, un pied par marche à 1,05 m/s n'est pas à la portée de son corps (R-495, 30 dessins au processeur, aucune heure de tour)."
+        "Abaisser ou avancer le corps dans la référence ne rend pas la descente douce : le genou d'appui de H1 est déjà en butée à chaque pose en descente, et l'avancer sort l'équilibre de l'appui. Sur ces marches, un pied par marche à 1,05 m/s n'est pas à la portée de son corps (R-495, 30 dessins au processeur, aucune heure de tour).",
+        "Deux pas par marche en descente adoucissent la moitié des poses, pas celle du pied qui descend sous le pied d'appui ; et sur ce plan de pas, la référence elle-même rate la symétrie des pas que le seuil demande, parce que c'est toujours le même pied qui descend (R-497, au processeur). La descente ne se répare pas dans le dessin de la référence."
       ],
-      "en_cours": "R-497 (en préparation) : la descente à deux pas par marche.",
-      "prochaine_attaque": "La descente à deux pas par marche (chaque envol ne descend que 18 cm), une porte au processeur d'abord (R-497) ; sinon, le pied posé sur une cible.",
+      "en_cours": "Parqué après deux murs au processeur (R-495, R-497), sans heure de tour.",
+      "prochaine_attaque": "Le pied posé sur une cible : la politique voit le prochain appui et choisit sa pose (une tâche neuve, sans essai court) ; ou une descente qui change de pied d'une pyramide à l'autre.",
       "etudes": [
         "R-403",
         "R-404",
         "R-405",
         "R-407",
-        "R-495"
+        "R-495",
+        "R-497"
       ],
       "pistes": [
         {

@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 07:15",
+  "mis_a_jour": "2026-12-27 07:43",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -452,16 +452,18 @@
         "There is no short trial: it takes 76 M steps or more from scratch to see anything at all.",
         "The speed being paid does not cause the trot: it asks for one step every 0.57 s (one foot per 0.6 m step at 1.05 m/s), the cadence H1 already keeps, that of a person hurrying up stairs, not of a runner (the test of 25.12, recomputed in R-495).",
         "What remains of the trot is on the way down: 12 of R-407's 14 foot re-placements. The cause is in the reference, and in the body it draws: 50 ms before each step down, the step below is 5.5 cm beyond the leg's reach; the drawn foot therefore drops at 1.66 m/s on contact (0.49 going up). Softening the foot alone cannot go below 1.28 m/s (R-495, the diagnosis).",
-        "Lowering or moving the body forward in the reference does not make the way down gentle: H1's stance knee is already at its stop at each step down, and moving forward takes the balance out of the support. On these steps, one foot per step at 1.05 m/s is not within its body's reach (R-495, 30 drawings on the processor, no tower hours)."
+        "Lowering or moving the body forward in the reference does not make the way down gentle: H1's stance knee is already at its stop at each step down, and moving forward takes the balance out of the support. On these steps, one foot per step at 1.05 m/s is not within its body's reach (R-495, 30 drawings on the processor, no tower hours).",
+        "Two steps per stair on the way down soften half the landings, not those of the foot that steps down below the stance foot; and with this step plan, the reference itself misses the step symmetry the threshold asks for, because it is always the same foot that steps down (R-497, on the processor). The way down cannot be fixed by redrawing the reference."
       ],
-      "en_cours": "R-497 (in preparation): the way down at two steps per stair.",
-      "prochaine_attaque": "The way down at two steps per stair (each flight drops only 18 cm), with a gate on the processor first (R-497); otherwise, the foot placed on a target.",
+      "en_cours": "Parked after two walls on the processor (R-495, R-497), with no tower hours.",
+      "prochaine_attaque": "The foot placed on a target: the policy sees the next foothold and chooses where to land (a new task, with no short test); or a way down that switches feet from one pyramid to the next.",
       "etudes": [
         "R-403",
         "R-404",
         "R-405",
         "R-407",
-        "R-495"
+        "R-495",
+        "R-497"
       ],
       "pistes": [
         {
