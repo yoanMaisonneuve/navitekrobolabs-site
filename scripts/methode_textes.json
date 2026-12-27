@@ -374,16 +374,16 @@
         "titre": "Composer et enchaîner",
         "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
         "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l'immobilité, s'arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d'avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l'immobilité des pieds ne l'immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470) ; N0.1 s'arrête déjà immobile par une seule politique (R-451, au juge strict). La marche avec la forme ne démarre pas de la pose debout (R-424)."
+        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d'avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l'immobilité des pieds ne l'immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470) ; N0.1 s'arrête déjà immobile par une seule politique (R-451, au juge strict) ; la même réception ne passe pas à N0.8 qui marche avec la boîte (0 sur 23, R-472). La marche avec la forme ne démarre pas de la pose debout (R-424)."
       },
       "en": {
         "court": "Compose",
         "titre": "Composing and chaining",
         "question": "Does a movement made of known pieces cost less than one learned from scratch?",
         "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet's stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470); N0.1 already stops still with a single policy (R-451, by the strict judge). The walk with the human form does not start from the standing pose (R-424)."
+        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet's stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470); N0.1 already stops still with a single policy (R-451, by the strict judge); the same receiving policy does not carry over to N0.8 walking with the box (0 out of 23, R-472). The walk with the human form does not start from the standing pose (R-424)."
       },
-      "src": "4c37ae4dfc"
+      "src": "78159afa73"
     },
     "transfert": {
       "fr": {
@@ -1454,6 +1454,11 @@
       "fr": "Appris avec une masse de boîte tirée au hasard entre 5 et 50 g, le porter en montant devient robuste à la lourde (8 sur 8 à 25 et 50 g) mais moins bon sur la boîte de papier (5 sur 8), là où le spécialiste de 5 g fait 7, 7 et 4 : spécialiste ou robuste.",
       "en": "Trained with a box mass drawn at random between 5 and 50 g, carrying while climbing becomes robust to the heavy box (8 out of 8 at 25 and 50 g) but worse with the paper box (5 out of 8), where the 5 g specialist does 7, 7 and 4: specialist or robust.",
       "src": "7437151e01"
+    },
+    "R-472": {
+      "fr": "La chaîne de la boîte de N0.8, en passant la main d'une politique à l'autre, ne se fait pas : au passage de porter à poser, le robot arrive en marchant et tombe ; une réception apprise comme celle de H1 n'y reçoit aucun robot (23 chutes sur 23).",
+      "en": "N0.8's box chain, handing over from one policy to the next, does not work: at the switch from carrying to setting down, the robot arrives walking and falls; a receiving policy trained like H1's catches none there (23 falls out of 23).",
+      "src": "d738d20b8e"
     }
   }
 }

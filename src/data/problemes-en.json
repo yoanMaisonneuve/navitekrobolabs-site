@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 19:00",
+  "mis_a_jour": "2026-12-26 19:02",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -514,9 +514,10 @@
         "Paying for moderate effort and smooth commands keeps N0.1's carrying (8 out of 8) and halves its command reversals (R-468), without the walk looking any less jerky; its servos stay saturated, and it parks its head against its stop, where it costs no effort.",
         "With the foot forbidden (the founder's rule), H1 pushes a hand-height cart without ever touching it with a foot, and gets it past the threshold in 2.5 s (R-469); but it pushes with its torso and shoulder, left hand raised, and off-centre: the cart spins, leaves the corridor and tips over.",
         "With the robot's real box (paper, 5 g), N0.8 climbs three 3.4 cm steps and keeps the box on the landing 7 times out of 8, upright, the box between its hands (R-471); the movement learned with 50 g did not carry over to 5 g (0 out of 8): learning with the real object does better. The box still tilts and the torso leans back.",
-        "Trained with a box mass drawn at random between 5 and 50 g, carrying while climbing becomes robust to the heavy box (8 out of 8 at 25 and 50 g) but worse with the paper box (5 out of 8 at 5 g), where the 5 g specialist does 7, 7 and 4 (R-473): specialist or robust. The falls still come from a foot placed on the edge of the step."
+        "Trained with a box mass drawn at random between 5 and 50 g, carrying while climbing becomes robust to the heavy box (8 out of 8 at 25 and 50 g) but worse with the paper box (5 out of 8 at 5 g), where the 5 g specialist does 7, 7 and 4 (R-473): specialist or robust. The falls still come from a foot placed on the edge of the step.",
+        "N0.8's box chain (pick up, carry, set down, let go), handing over from one policy to the next, does not work (0 out of 30); the link that breaks: carry → set down, the robot arrives walking and falls. A receiving policy trained like H1's (R-470) catches none there (23 falls out of 23, R-472): the signal is too rare."
       ],
-      "en_cours": "Queued: N0.8's chain, the carry → set-down link through a receiving policy (R-472); H1 pushes the cart straight (R-475); N0.1 pushes with its arms, legs forbidden (R-476).",
+      "en_cours": "Queued: H1 pushes the cart straight (R-475); N0.1 pushes with its arms, legs forbidden (R-476).",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469).",
       "etudes": [
         "R-316",
@@ -542,7 +543,8 @@
         "R-468",
         "R-469",
         "R-471",
-        "R-473"
+        "R-473",
+        "R-472"
       ],
       "pistes": [
         {
