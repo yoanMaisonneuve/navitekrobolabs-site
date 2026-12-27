@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 07:43",
+  "mis_a_jour": "2026-12-27 08:12",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -558,10 +558,11 @@
         "Dire à N0.8 la masse de la boîte (une valeur de plus dans sa mesure, comme la consigne d'arrêt de N0.1) fait d'une seule politique la spécialiste des deux bouts : 8 sur 8 en montant à 5 g, à 10 g et à 20 g, et 5 sur 8 à 50 g, hors de la plage (R-485). Elle s'en sert : lui dire 20 g pour une boîte de 5 g la fait tomber 3 fois sur 8. Ce que la masse change, ce sont les jambes, pas la prise.",
         "Une réception apprise depuis des états de la poussée ne retient pas H1 au lâcher du chariot : 31 à 32 chutes sur 32 une seconde après le relais ; elle n'apprend presque rien de ces états, H1 lancé à 1 m/s (R-486). L'arrêt doit venir de la poussée elle-même.",
         "La masse dite tient un facteur 4 de masse dans une seule politique (5 à 20 g, R-485), pas un facteur 10 : de 5 à 50 g, chaque politique retombe dans un bout de la plage (7 sur 8 à 5 g et 4 à 50 g, ou 6 et 7), comme sans la dire, alors même qu'elle lit la masse (R-488).",
-        "Le basculement du chariot venait de sa forme : refermé dessous, il reste à plat sous les mains de N0.1 (basculé 0 à 5 % du temps), et N0.1 le pousse jusqu'au seuil sans la jambe 7 fois sur 8 (R-489). Mais il se penche sur lui quand il file et tombe, dans les 16 départs : la poussée ne sait pas encore freiner son propre corps."
+        "Le basculement du chariot venait de sa forme : refermé dessous, il reste à plat sous les mains de N0.1 (basculé 0 à 5 % du temps), et N0.1 le pousse jusqu'au seuil sans la jambe 7 fois sur 8 (R-489). Mais il se penche sur lui quand il file et tombe, dans les 16 départs : la poussée ne sait pas encore freiner son propre corps.",
+        "Sur un chariot qui freine (un frottement visqueux, le reste du monde inchangé), N0.1, le robot à imprimer, le pousse au seuil 8 fois sur 8 sans le pied, le torse presque droit, les mains qui se relaient, et reste debout jusqu'à la fin (R-494, le film) ; la chute de R-489 venait du chariot qui file. Deux causes, deux changements du monde, aucun de la récompense. Il ne s'arrête pas encore."
       ],
-      "en_cours": "En préparation : un chariot qui freine pour N0.1 (R-494).",
-      "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465) ; pour N0.1, pousser avec les bras une boîte légère, le pied interdit (R-467) ; pour H1, le chariot droit payé (son lacet) et une poussée centrée (R-469) ; pour N0.1, l'appui est acquis (R-483) ; les deux mains et une poussée qui ne soulève pas restent : les payer sur tout le geste, ou un chariot à poignées à sa portée (R-483) ; pour N0.8, la masse dite fait la spécialiste des deux bouts (R-485) : de 5 à 50 g, distiller deux politiques qui lisent la masse dans une seule (R-488), puis l'estimer au lieu de la dire ; et tenir la boîte à plat (R-479, R-485).",
+      "en_cours": "R-498 (en préparation) : N0.1 pousse le chariot jusqu'à une place, puis s'arrête debout.",
+      "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465) ; pour N0.1, pousser avec les bras une boîte légère, le pied interdit (R-467) ; pour H1, le chariot droit payé (son lacet) et une poussée centrée (R-469) ; pour N0.1, l'appui est acquis (R-483), et la poussée debout jusqu'au bout sur un chariot qui freine (R-494) : jusqu'à une place, puis les deux mains ; les deux mains et une poussée qui ne soulève pas restent : les payer sur tout le geste, ou un chariot à poignées à sa portée (R-483) ; pour N0.8, la masse dite fait la spécialiste des deux bouts (R-485) : de 5 à 50 g, distiller deux politiques qui lisent la masse dans une seule (R-488), puis l'estimer au lieu de la dire ; et tenir la boîte à plat (R-479, R-485).",
       "etudes": [
         "R-316",
         "R-440",
@@ -596,7 +597,8 @@
         "R-485",
         "R-486",
         "R-488",
-        "R-489"
+        "R-489",
+        "R-494"
       ],
       "pistes": [
         {

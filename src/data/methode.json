@@ -1,12 +1,12 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 07:43",
+ "calcule": "2026-12-27 08:12",
  "n_etudes": 167,
  "cases_possibles": 81,
  "compte": {
-  "score": 16,
-  "acquis": 6,
+  "score": 15,
+  "acquis": 7,
   "brouillard": 49,
   "mur": 3,
   "retiree": 1,
@@ -21,14 +21,14 @@
    "mot": "Acquis",
    "def": "Appris, et la forme du geste est celle d’un humain : vérifiée.",
    "grille": true,
-   "n": 6
+   "n": 7
   },
   {
    "id": "score",
    "mot": "Score seul",
    "def": "Le but est atteint (le score), mais le geste n’a pas la forme d’un humain, ou sa forme n’a pas été jugée.",
    "grille": true,
-   "n": 16
+   "n": 15
   },
   {
    "id": "processeur+",
@@ -284,7 +284,7 @@
    ]
   },
   "N0.1|G10": {
-   "etat": "score",
+   "etat": "acquis",
    "etudes": [
     "R-494",
     "R-489",
@@ -1753,10 +1753,9 @@
   "R-494": {
    "id": "R-494",
    "date": "2026-12-27",
-   "etat": "score",
-   "resume": "oui : 494001 pousse le chariot qui freine au seuil 8 fois sur 8, sans la jambe, à plat, et reste debout jusqu’à 10 s (aucune chute); 494002 : 6 sur 8 (2 chutes après le seuil)",
-   "reponse": "oui",
-   "brut": true
+   "etat": "acquis",
+   "resume": "Sur un chariot qui freine, notre petit robot à imprimer le pousse au-delà de la ligne 8 fois sur 8, les mains qui se relaient, et reste debout jusqu’au bout, sans le pied.",
+   "reponse": "oui"
   },
   "R-495": {
    "id": "R-495",
@@ -1788,11 +1787,11 @@
    "titre": "La bibliothèque de gestes",
    "question": "Chaque geste s’apprend-il, avec la forme d’un humain, sur chaque corps ?",
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
-   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient : N0.8 monte l’escalier la boîte en main et la garde sur le palier, 7 sur 8, après 40 M de plus (R-456, R-462), la boîte pincée entre ses mains et inclinée ; sur trois marches de 3,4 cm, la hauteur humaine de son échelle, il monte la boîte en main 5 fois sur 8 (R-466), les chutes venant d’un pied posé au bord d’une marche ; avec la vraie boîte de papier de 5 g, 7 fois sur 8 (R-471) ; appris sur une plage de 5 à 50 g, robuste à la lourde (8 sur 8) mais moins bon à 5 g (5 sur 8, R-473). Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; N0.1, le robot à imprimer, porte la boîte aussi, 8 sur 8, ses servos saturés (R-461) ; H1 ne la pousse pas, il la lance d’un coup de pied et elle s’arrête 12 cm avant le seuil (R-465) ; N0.1 la pousse jusqu’au seuil 2 fois sur 8, à petits coups de pied (R-467) ; payer l’effort lisse ses consignes sans désaturer ses servos, et il colle la tête à sa butée (R-468) ; le pied interdit, H1 pousse un chariot sans pied et lui fait passer le seuil, mais du torse et de biais, et le chariot se renverse (R-469) ; le cap et le centre payés, il le pousse droit, 7 et 8 sur 8, d’une seule main (R-475) ; N0.1, la jambe interdite, pousse son chariot jusqu’au seuil 7 fois sur 8, d’un seul bras qui le soulève, puis tombe (R-476) ; partir du spécialiste de 5 g et élargir la masse de la boîte jusqu’à 20 g tient un bout de la plage par graine, pas les deux, et la boîte reste penchée dans les mains (R-479) ; payer l’arrêt du chariot à sa place l’arrête à moins de 65 cm d’elle, mais H1, qui n’y gagne plus rien, le lâche et tombe en arrière (R-481) ; payer l’appui garde N0.1 debout derrière le chariot (5 sur 8 jusqu’à 10 s, la mère 0), mais il pousse du torse, la main gauche glissée sous le bloc qui le soulève comme une brouette (R-483) ; dire à N0.8 la masse de la boîte fait d’une seule politique la spécialiste de 5 g et de 20 g, 8 sur 8 aux deux (R-485) ; une réception apprise depuis la poussée ne retient pas H1 au lâcher du chariot (31 à 32 chutes sur 32) : l’arrêt doit venir de la poussée elle-même (R-486) ; de 5 à 50 g, la masse dite ne suffit plus : un bout de la plage par graine, comme sans la dire (R-488) ; un chariot sans dessous à soulever reste à plat sous les mains de N0.1, les pieds derrière sa face, mais N0.1 se penche sur lui quand il file et tombe (R-489).",
+   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient : N0.8 monte l’escalier la boîte en main et la garde sur le palier, 7 sur 8, après 40 M de plus (R-456, R-462), la boîte pincée entre ses mains et inclinée ; sur trois marches de 3,4 cm, la hauteur humaine de son échelle, il monte la boîte en main 5 fois sur 8 (R-466), les chutes venant d’un pied posé au bord d’une marche ; avec la vraie boîte de papier de 5 g, 7 fois sur 8 (R-471) ; appris sur une plage de 5 à 50 g, robuste à la lourde (8 sur 8) mais moins bon à 5 g (5 sur 8, R-473). Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; N0.1, le robot à imprimer, porte la boîte aussi, 8 sur 8, ses servos saturés (R-461) ; H1 ne la pousse pas, il la lance d’un coup de pied et elle s’arrête 12 cm avant le seuil (R-465) ; N0.1 la pousse jusqu’au seuil 2 fois sur 8, à petits coups de pied (R-467) ; payer l’effort lisse ses consignes sans désaturer ses servos, et il colle la tête à sa butée (R-468) ; le pied interdit, H1 pousse un chariot sans pied et lui fait passer le seuil, mais du torse et de biais, et le chariot se renverse (R-469) ; le cap et le centre payés, il le pousse droit, 7 et 8 sur 8, d’une seule main (R-475) ; N0.1, la jambe interdite, pousse son chariot jusqu’au seuil 7 fois sur 8, d’un seul bras qui le soulève, puis tombe (R-476) ; partir du spécialiste de 5 g et élargir la masse de la boîte jusqu’à 20 g tient un bout de la plage par graine, pas les deux, et la boîte reste penchée dans les mains (R-479) ; payer l’arrêt du chariot à sa place l’arrête à moins de 65 cm d’elle, mais H1, qui n’y gagne plus rien, le lâche et tombe en arrière (R-481) ; payer l’appui garde N0.1 debout derrière le chariot (5 sur 8 jusqu’à 10 s, la mère 0), mais il pousse du torse, la main gauche glissée sous le bloc qui le soulève comme une brouette (R-483) ; dire à N0.8 la masse de la boîte fait d’une seule politique la spécialiste de 5 g et de 20 g, 8 sur 8 aux deux (R-485) ; une réception apprise depuis la poussée ne retient pas H1 au lâcher du chariot (31 à 32 chutes sur 32) : l’arrêt doit venir de la poussée elle-même (R-486) ; de 5 à 50 g, la masse dite ne suffit plus : un bout de la plage par graine, comme sans la dire (R-488) ; un chariot sans dessous à soulever reste à plat sous les mains de N0.1, les pieds derrière sa face, mais N0.1 se penche sur lui quand il file et tombe (R-489) ; sur un chariot qui freine, N0.1 le pousse au seuil 8 fois sur 8, les mains qui se relaient, debout jusqu’à la fin, sans le pied (R-494).",
    "brut": false,
-   "n": 66,
+   "n": 67,
    "compte": {
-    "acquis": 3,
+    "acquis": 4,
     "score": 27,
     "processeur+": 1,
     "mur": 30,
@@ -2056,6 +2055,10 @@
     {
      "id": "R-489",
      "etat": "mur"
+    },
+    {
+     "id": "R-494",
+     "etat": "acquis"
     },
     {
      "id": "R-495",
@@ -2552,8 +2555,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-27 07:10",
-  "apres": "R-493",
+  "date": "2026-12-27 08:12",
+  "apres": "R-497",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2573,7 +2576,7 @@
     "depuis": []
    },
    {
-    "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter).",
+    "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter) ; sur N0.1, pousser vient (R-494) : jusqu’à une place, puis les deux mains.",
     "pourquoi": "Chaque geste sur chaque corps, par la même méthode.",
     "depuis": []
    },
@@ -2583,15 +2586,19 @@
     "depuis": []
    }
   ],
-  "depuis": [
-   "R-494",
-   "R-495",
-   "R-496",
-   "R-497"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-494",
+   "src": "/methode/films/pousser-frein-r494.mp4",
+   "affiche": "/methode/films/pousser-frein-r494-affiche.jpg",
+   "titre": "Notre petit robot pousse le chariot et reste debout",
+   "legende": "Simulé. Le même petit robot à imprimer pousse un chariot de papier avec les bras, le pied interdit. À gauche, sur un chariot qui glisse librement, le chariot file et tourne, le robot se couche dessus et tombe à 6 secondes. Au milieu et à droite, sur un chariot qui freine, il le pousse d’une main puis de l’autre au-delà de la ligne rouge et reste debout jusqu’à la fin.",
+   "largeur": 960,
+   "hauteur": 540
+  },
   {
    "etude": "R-493",
    "src": "/methode/films/foulee-r493.mp4",
