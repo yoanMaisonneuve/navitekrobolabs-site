@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 12:42",
- "n_etudes": 181,
+ "calcule": "2026-12-27 12:50",
+ "n_etudes": 182,
  "cases_possibles": 81,
  "compte": {
   "score": 14,
@@ -1878,14 +1878,6 @@
    "resume": "Poser la boîte de papier : un léger penché vers l’avant aux chevilles (3°), nommé avant la mesure, fait passer la pose et le lâcher depuis l’arrêt 30 fois sur 30 sur des départs neufs.",
    "reponse": "oui"
   },
-  "R-509": {
-   "id": "R-509",
-   "date": "2026-12-27",
-   "etat": "score",
-   "resume": "oui à la porte, au premier jet : la v2 tient debout en commande directe, 16 sur 16 avec les trois défauts, les huit gestes reconnaissables; les SG90 sous les seuils (61 %, les bras 39 %)",
-   "reponse": "oui",
-   "brut": true
-  },
   "R-511": {
    "id": "R-511",
    "date": "2026-12-27",
@@ -2714,48 +2706,31 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-27 12:00",
-  "apres": "R-502",
+  "date": "2026-12-27 12:50",
+  "apres": "R-513",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
    "L’arrêt de H1 lancé à 2,2 m/s avance par un diagnostic : l’ordre binaire payait la moitié de l’arrêt à un robot qui court (R-454) ; une vitesse visée en rampe le fait cesser d’avancer à tous les instants de la foulée (R-458), mais il court sur place : il reste à payer l’immobilité.",
    "La force ne se concentre pas : le genou en porte le plus (30 % du gain à lui seul), mais aucun petit ensemble de servos ne garde les deux tiers du gain (R-444).",
-   "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442, R-448). N0.8 porte la boîte (R-450), la pousse au sol du pied (R-457) et monte trois marches à la hauteur humaine de son échelle (R-453) ; H1 et N0.1 portent la boîte aussi, au score (R-459, R-461) ; H1 ne la pousse pas, il la lance (R-465) ; N0.1 la pousse à petits coups de pied (R-467) ; le pied interdit, H1 pousse un chariot, du torse (R-469), puis droit et d’une main (R-475). Le brouillard le plus épais reste le vrai servo."
+   "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442, R-448). N0.8 porte la boîte (R-450), la pousse au sol du pied (R-457) et monte trois marches à la hauteur humaine de son échelle (R-453) ; H1 et N0.1 portent la boîte aussi, au score (R-459, R-461) ; H1 ne la pousse pas, il la lance (R-465) ; N0.1 la pousse à petits coups de pied (R-467) ; le pied interdit, H1 pousse un chariot, du torse (R-469), puis droit et d’une main (R-475). Le brouillard le plus épais reste le vrai servo.",
+   "Le 27 décembre, une leçon de méthode : une composition jugée sur les seuls départs de son étude se surestime. Sur des départs neufs, la réception de N0.1 laisse le chariot à sa place mais le robot tombe une fois sur deux (R-511) : on juge désormais aussi sur des départs neufs. Le même jour, la vraie boîte de papier se pose et se lâche sans apprentissage, par trois règles écrites (R-503, R-506, R-510)."
   ],
   "cap": [
    {
-    "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la masse dite fait d’une seule politique la spécialiste des deux bouts (R-485), mais pas d’un facteur 10 (R-488 : de 5 à 50 g, un bout par graine) ; la chaîne de N0.8 bute sur sa réception (R-472) ; avec la vraie boîte de papier, elle casse après l’arrêt : la boîte colle aux pinces et tombe quand les mains s’ouvrent (R-502) : d’abord lâcher la boîte de papier (R-503).",
+    "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la masse dite fait d’une seule politique la spécialiste des deux bouts (R-485), mais pas d’un facteur 10 (R-488 : de 5 à 50 g, un bout par graine) ; la chaîne de N0.8 bute sur sa réception (R-472) ; avec la vraie boîte de papier, elle casse après l’arrêt : la boîte colle aux pinces et tombe quand les mains s’ouvrent (R-502) ; poser et lâcher la passent maintenant depuis l’arrêt par des règles écrites, 30 fois sur 30 : poser tôt, pencher de 3° aux chevilles, ouvrir les deux pinces d’un coup (R-503, R-510) ; reste s’arrêter en portant (R-512).",
     "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner, avec l’objet réel.",
-    "depuis": [
-     {
-      "id": "R-503",
-      "etat": "scripte",
-      "reponse": "oui"
-     }
-    ]
+    "depuis": []
    },
    {
-    "quoi": "La course : le torse face à la course vient (R-480), le galop ne se corrige pas (R-493, R-496), mais une course qui a le rythme le garde en prenant la vitesse et le torse (R-499) ; restent le pas haut, le pivot du torse et la consigne (R-504) ; l’arrêt droit : le torse vient (R-477), les bras viennent par l’espace d’action, le torse reste face aux hanches si l’on paie sa torsion (R-484, R-491), mais H1 penche en arrière ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l’arrêt droit : la tête vient, pas le torse ni les pieds (R-487), même les chevilles tenues (R-492) ; ce n’est pas le pied, c’est la politique (R-500), et une mère debout à plat ne trouve pas la marche : le bruit d’exploration rendu, ou la posture payée en marchant.",
+    "quoi": "La course : le torse face à la course vient (R-480), le galop ne se corrige pas (R-493, R-496), mais une course qui a le rythme le garde en prenant la vitesse et le torse (R-499) ; restent le pas haut, le pivot du torse et la consigne, qui plafonne : le retard vient du départ du freinage, pas de son taux (R-504) ; l’arrêt droit : le torse vient (R-477), les bras viennent par l’espace d’action, le torse reste face aux hanches si l’on paie sa torsion (R-484, R-491), mais H1 penche en arrière ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l’arrêt droit : la tête vient, pas le torse ni les pieds (R-487), même les chevilles tenues (R-492) ; ce n’est pas le pied, c’est la politique (R-500), et une mère debout à plat ne trouve pas la marche : le bruit d’exploration rendu, ou la posture payée en marchant.",
     "pourquoi": "La boucle courir, s’arrêter, repartir se ferme par composition (R-470, R-478), mais la foulée de H1 reste un galop, la jambe droite en tête, et, à l’arrêt, un bras reste tendu.",
-    "depuis": [
-     {
-      "id": "R-504",
-      "etat": "mur",
-      "reponse": "non"
-     }
-    ]
+    "depuis": []
    },
    {
     "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter) ; sur N0.1, pousser vient (R-494), pas s’arrêter à une place (R-498) : la composition (une réception qui prend la main) l’arrête à sa place le plus souvent (R-501) ; mais N0.1 tombe une fois sur deux sur des départs neufs : la réception est le mur (R-511).",
     "pourquoi": "Chaque geste sur chaque corps, par la même méthode.",
-    "depuis": [
-     {
-      "id": "R-511",
-      "etat": "mur",
-      "reponse": "non"
-     }
-    ]
+    "depuis": []
    },
    {
     "quoi": "Mesurer un vrai servo, sous charge, sur un banc.",
@@ -2763,17 +2738,7 @@
     "depuis": []
    }
   ],
-  "depuis": [
-   "R-504",
-   "R-503",
-   "R-508",
-   "R-507",
-   "R-505",
-   "R-506",
-   "R-510",
-   "R-509",
-   "R-511"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [
