@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 11:02",
+  "mis_a_jour": "2026-12-27 11:46",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -109,7 +109,7 @@
         "N0.1's raised foot at the stop does not come from its sole: the ankle stays 36° from its stop, the policy commands it; a parent that stands with flat feet (426001) keeps it flat and upright, 32 out of 32, but does not find walking in 40 M of resumed training (R-500). For the printed part: the sole stays; with the servos at rest, the robot falls on its heels, the power-on pose puts the ankles at +15°."
       ],
       "en_cours": "R-504 (in preparation): the rhythmic run follows the speed command.",
-      "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, it is not the foot (the ankle never at its stop) but the policy (R-500); a parent standing flat does not find walking in 40 M: the exploration noise given back, or posture paid for while walking on 487001.",
+      "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, it is not the foot (the ankle never at its stop) but the policy (R-500); a parent standing flat does not find walking in 40 M: the exploration noise of a start from scratch (R-507), or posture paid for while walking on 487001.",
       "etudes": [
         "R-424",
         "R-425",
@@ -559,9 +559,10 @@
         "On a cart that brakes (viscous friction, the rest of the world unchanged), N0.1, the robot to print, pushes it past the line 8 times out of 8 without the foot, its torso almost upright, hands taking turns, and stays standing to the end (R-494, the film); R-489's fall came from the cart rolling away. Two causes, two changes to the world, none to the reward. It does not stop yet.",
         "Paying for the cart stopping at a spot (with a floor, so that falling is not free) does not make N0.1 find it when resuming from its push: no cart at its spot, it overshoots by 46 to 74 cm, the return stays at the starting level; and the leg comes back (R-498). H1's wall in R-481, on N0.1: pushing does not contain stopping behind the object.",
         "With the real paper box (5 g), the wall in N0.8's chain is after the stop: the learned set-down places no box (it stays pinched), letting go loses half of them (the box falls askew as the hands open), while picking up and carrying hold; a scripted set-down places 25 to 27 out of 30 (R-502, on the processor).",
-        "Letting go of the 5 g paper box: opening both grippers together, right away, sets it down upright 30 times out of 30 (the earlier rule: 15); the box did not fall because of the hands but because the body drifts while waiting and carries it to the edge of the stand (R-503, on the processor). The chain from the stop now stalls at the set-down (9 out of 30)."
+        "Letting go of the 5 g paper box: opening both grippers together, right away, sets it down upright 30 times out of 30 (the earlier rule: 15); the box did not fall because of the hands but because the body drifts while waiting and carries it to the edge of the stand (R-503, on the processor). The chain from the stop now stalls at the set-down (9 out of 30).",
+        "Setting the paper box down: N0.8's body drift comes from its legs held at the angle they read, which gives no torque; an empty box does not hold it back. Setting down early takes the chain from the stop from 9 to 19 out of 30; a slight lean at the ankles (about 3°) took it to 30 out of 30, measured afterwards, to be confirmed (R-506, on the processor)."
       ],
-      "en_cours": "R-506 (on the processor): setting the paper box down in the centre; R-501 (on the tower): composition on N0.1.",
+      "en_cours": "R-510 (on the processor): the ankle lean, confirmed on new seeds; R-508 (queued): N0.1's leg at the hand-over.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -601,7 +602,8 @@
         "R-494",
         "R-498",
         "R-502",
-        "R-503"
+        "R-503",
+        "R-506"
       ],
       "pistes": [
         {
