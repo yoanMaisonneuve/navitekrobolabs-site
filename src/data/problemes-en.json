@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 01:56",
+  "mis_a_jour": "2026-12-27 02:20",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -528,10 +528,11 @@
         "With legs forbidden, N0.1, the robot to be printed, pushes a hand-height cart to the threshold without the foot, 7 times out of 8 (R-476); but with one arm only, slid under the block, lifting it as much as pushing it; pushed from one side, the cart turns and gets away, and N0.1, leaning on it, falls forward, every time.",
         "Starting from the paper-box specialist (5 g) and widening the mass to 20 g keeps one end of the range per seed, not both: one still carries 5 g 7 times out of 8 and drops 20 g, the other carries 20 g 8 times out of 8 and 5 g 6 times; both carry 10 g 8 times out of 8 (R-479). The policy does not see the mass. And the box is never held flat: tilted about 50° on the landing.",
         "Paying for the cart stopped at its spot teaches H1 to stop it near the spot (within 20 to 65 cm, instead of 4.7 m); but it lets go and falls backwards, in all 16 starts (R-481): its last pushes send it backwards, and the reward pays nothing once the cart is past its spot.",
-        "Paying for not leaning on the object keeps N0.1 upright behind the cart (5 out of 8 up to 10 s; the parent, 0) (R-483). But neither both hands nor a flat cart come: it pushes with its torso, the left hand slid under the block lifting it, tilted 15°, like a wheelbarrow."
+        "Paying for not leaning on the object keeps N0.1 upright behind the cart (5 out of 8 up to 10 s; the parent, 0) (R-483). But neither both hands nor a flat cart come: it pushes with its torso, the left hand slid under the block lifting it, tilted 15°, like a wheelbarrow.",
+        "Telling N0.8 the box mass (one more value in its observation, like N0.1's stop command) makes a single policy the specialist of both ends: 8 out of 8 climbing at 5 g, 10 g and 20 g, and 5 out of 8 at 50 g, outside the range (R-485). It uses it: telling it 20 g for a 5 g box makes it fall 3 times out of 8. What the mass changes is the legs, not the grip."
       ],
-      "en_cours": "Queued: H1 standing behind the stopped cart (R-486). In preparation: the told mass up to 50 g (R-488).",
-      "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483); both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8 and the mass range, tell the policy the mass, and hold the box flat (R-479).",
+      "en_cours": "Queued: H1 standing behind the stopped cart (R-486); the told mass up to 50 g (R-488). In preparation: a cart without overhang for N0.1 (R-489).",
+      "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483); both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): extend it to 50 g, then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",
         "R-440",
@@ -562,7 +563,8 @@
         "R-476",
         "R-479",
         "R-481",
-        "R-483"
+        "R-483",
+        "R-485"
       ],
       "pistes": [
         {
