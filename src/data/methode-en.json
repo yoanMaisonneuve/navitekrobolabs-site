@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 12:17",
- "n_etudes": 179,
+ "calcule": "2026-12-27 12:23",
+ "n_etudes": 181,
  "cases_possibles": 81,
  "compte": {
   "score": 14,
@@ -289,6 +289,7 @@
   "N0.1|G10": {
    "etat": "acquis",
    "etudes": [
+    "R-511",
     "R-508",
     "R-501",
     "R-498",
@@ -1815,7 +1816,7 @@
    "id": "R-501",
    "date": "2026-12-27",
    "etat": "score",
-   "resume": "Our small robot pushes the cart, then a learned receiving policy takes over 5 cm before the spot: the cart stops there 8 times out of 8, the robot standing; the leg, which bumps at the hand-over, remains.",
+   "resume": "Our small robot pushes the cart, then a learned receiving policy takes over 5 cm before the spot: the cart usually stops there; but the leg bumps at the hand-over, and on new starts the robot falls one time in two.",
    "reponse": "non"
   },
   "R-502": {
@@ -1876,6 +1877,21 @@
    "etat": "scripte",
    "resume": "Setting the paper box down: a slight forward lean at the ankles (3°), named before measuring, makes the set-down and the release from a stop pass 30 times out of 30 on new starts.",
    "reponse": "oui"
+  },
+  "R-509": {
+   "id": "R-509",
+   "date": "2026-12-27",
+   "etat": "score",
+   "resume": "oui à la porte, au premier jet : la v2 tient debout en commande directe, 16 sur 16 avec les trois défauts, les huit gestes reconnaissables; les SG90 sous les seuils (61 %, les bras 39 %)",
+   "reponse": "oui",
+   "brut": true
+  },
+  "R-511": {
+   "id": "R-511",
+   "date": "2026-12-27",
+   "etat": "mur",
+   "resume": "Handing over once the cart has stopped removes half of our small robot’s faulty steps, but it falls instead: on new starts, 2 successes out of 16. The wall is the receiving policy itself.",
+   "reponse": "non"
   }
  },
  "routes": [
@@ -1885,15 +1901,15 @@
    "titre": "The library of movements",
    "question": "Can each movement be learned, with a human form, on each body?",
    "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
-   "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Letting go does not come by resuming: the hands loosen up to contact without opening (R-455); a rule that opens the arms in one second does it, 29 and 30 out of 30 (R-460), holding the legs' posture being enough. Carrying while climbing comes: N0.8 climbs the stairs with the box in its arms and keeps it on the landing, 7 out of 8, after 40 M more (R-456, R-462), the box pinched between its hands and tilted; on three 3.4 cm steps, human height at its scale, it climbs box in hand 5 times out of 8 (R-466), the falls coming from a foot placed on the edge of a step; with the real 5 g paper box, 7 times out of 8 (R-471); trained over a 5 to 50 g range, robust to the heavy box (8 out of 8) but worse at 5 g (5 out of 8, R-473). It pushes a box resting on the floor, with its foot, 8 times out of 8 (R-457). Three movements out of thirteen have never been tried; H1 carries the box between its forearms, 8 out of 8, but not yet like a person (torso twisted, small shuffling steps: R-459); N0.1, the robot to be printed, carries the box too, 8 out of 8, its servos saturated (R-461); H1 does not push it, it kicks it off and the box stops 12 cm short of the threshold (R-465); N0.1 pushes it to the threshold 2 times out of 8, with small kicks (R-467); paying for effort smooths its commands without desaturating its servos, and it parks its head against its stop (R-468); with the foot forbidden, H1 pushes a cart without its feet and gets it past the threshold, but with its torso and off-centre, and the cart tips over (R-469); with heading and centring paid for, it pushes it straight, 7 and 8 out of 8, with one hand (R-475); N0.1, legs forbidden, pushes its cart to the threshold 7 times out of 8, with one arm that lifts it, then falls (R-476); starting from the 5 g specialist and widening the box mass to 20 g holds one end of the range per seed, not both, and the box stays tilted in the hands (R-479); paying for the cart stopped at its spot stops it within 65 cm of it, but H1, which gains nothing more, lets go and falls backwards (R-481); paying for not leaning keeps N0.1 upright behind the cart (5 out of 8 up to 10 s, the parent 0), but it pushes with its torso, the left hand slid under the block lifting it like a wheelbarrow (R-483); telling N0.8 the box mass makes a single policy the specialist of both 5 g and 20 g, 8 out of 8 at each (R-485); a receiving policy learned from pushing states does not hold H1 as it lets go of the cart (31 to 32 falls out of 32): the stop has to come from the push itself (R-486); from 5 to 50 g, the told mass is no longer enough: one end of the range per seed, as without it (R-488); a cart with no underside to lift stays flat under N0.1’s hands, its feet behind the face, but N0.1 leans on it as it rolls away and falls (R-489); on a cart that brakes, N0.1 pushes it past the line 8 times out of 8, hands taking turns, standing to the end, without the foot (R-494); but paying for a stop at a spot does not make it find one: it pushes past, and the leg comes back (R-498); a learned receiving policy that takes over 5 cm before the spot stops it there 8 times out of 8, N0.1 standing, hands withdrawn; what remains is the leg, which still bumps at the hand-over (R-501). For N0.8 and the real paper box (5 g), setting down and letting go pass from a stop with written rules, 30 times out of 30: set down early, lean about 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains.",
+   "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Letting go does not come by resuming: the hands loosen up to contact without opening (R-455); a rule that opens the arms in one second does it, 29 and 30 out of 30 (R-460), holding the legs' posture being enough. Carrying while climbing comes: N0.8 climbs the stairs with the box in its arms and keeps it on the landing, 7 out of 8, after 40 M more (R-456, R-462), the box pinched between its hands and tilted; on three 3.4 cm steps, human height at its scale, it climbs box in hand 5 times out of 8 (R-466), the falls coming from a foot placed on the edge of a step; with the real 5 g paper box, 7 times out of 8 (R-471); trained over a 5 to 50 g range, robust to the heavy box (8 out of 8) but worse at 5 g (5 out of 8, R-473). It pushes a box resting on the floor, with its foot, 8 times out of 8 (R-457). Three movements out of thirteen have never been tried; H1 carries the box between its forearms, 8 out of 8, but not yet like a person (torso twisted, small shuffling steps: R-459); N0.1, the robot to be printed, carries the box too, 8 out of 8, its servos saturated (R-461); H1 does not push it, it kicks it off and the box stops 12 cm short of the threshold (R-465); N0.1 pushes it to the threshold 2 times out of 8, with small kicks (R-467); paying for effort smooths its commands without desaturating its servos, and it parks its head against its stop (R-468); with the foot forbidden, H1 pushes a cart without its feet and gets it past the threshold, but with its torso and off-centre, and the cart tips over (R-469); with heading and centring paid for, it pushes it straight, 7 and 8 out of 8, with one hand (R-475); N0.1, legs forbidden, pushes its cart to the threshold 7 times out of 8, with one arm that lifts it, then falls (R-476); starting from the 5 g specialist and widening the box mass to 20 g holds one end of the range per seed, not both, and the box stays tilted in the hands (R-479); paying for the cart stopped at its spot stops it within 65 cm of it, but H1, which gains nothing more, lets go and falls backwards (R-481); paying for not leaning keeps N0.1 upright behind the cart (5 out of 8 up to 10 s, the parent 0), but it pushes with its torso, the left hand slid under the block lifting it like a wheelbarrow (R-483); telling N0.8 the box mass makes a single policy the specialist of both 5 g and 20 g, 8 out of 8 at each (R-485); a receiving policy learned from pushing states does not hold H1 as it lets go of the cart (31 to 32 falls out of 32): the stop has to come from the push itself (R-486); from 5 to 50 g, the told mass is no longer enough: one end of the range per seed, as without it (R-488); a cart with no underside to lift stays flat under N0.1’s hands, its feet behind the face, but N0.1 leans on it as it rolls away and falls (R-489); on a cart that brakes, N0.1 pushes it past the line 8 times out of 8, hands taking turns, standing to the end, without the foot (R-494); but paying for a stop at a spot does not make it find one: it pushes past, and the leg comes back (R-498); a learned receiving policy that takes over 5 cm before the spot usually stops it there (8 out of 8 on the study’s starts, 13 out of 16 on new starts), but the leg bumps at the hand-over and, away from the study’s starts, N0.1 falls one time in two (R-501, R-511); handing over on a stopped cart removes half of the faulty steps, not the falls: the wall is the receiving policy itself (R-511). For N0.8 and the real paper box (5 g), setting down and letting go pass from a stop with written rules, 30 times out of 30: set down early, lean about 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains.",
    "brut": false,
-   "n": 73,
+   "n": 74,
    "compte": {
     "acquis": 4,
     "score": 28,
     "processeur+": 1,
     "scripte": 2,
-    "mur": 33,
+    "mur": 34,
     "processeur-": 2,
     "ouverte": 1,
     "retiree": 2
@@ -2190,6 +2206,10 @@
     {
      "id": "R-510",
      "etat": "scripte"
+    },
+    {
+     "id": "R-511",
+     "etat": "mur"
     }
    ]
   },
@@ -2727,9 +2747,15 @@
     ]
    },
    {
-    "quoi": "The box movements on H1 and N0.1 (hold, carry); on N0.1, pushing comes (R-494), not stopping at a spot (R-498): composition (a receiving policy that takes over) stops it at its spot 8 times out of 8 (R-501); the leg at the hand-over remains.",
+    "quoi": "The box movements on H1 and N0.1 (hold, carry); on N0.1, pushing comes (R-494), not stopping at a spot (R-498): composition (a receiving policy that takes over) usually stops it at its spot (R-501); but N0.1 falls one time in two on new starts: the receiving policy is the wall (R-511).",
     "pourquoi": "Every movement on every body, by the same method.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-511",
+      "etat": "mur",
+      "reponse": "non"
+     }
+    ]
    },
    {
     "quoi": "Measure a real servo, under load, on a bench.",
@@ -2744,7 +2770,9 @@
    "R-507",
    "R-505",
    "R-506",
-   "R-510"
+   "R-510",
+   "R-509",
+   "R-511"
   ],
   "brut": false
  },
@@ -2754,7 +2782,7 @@
    "src": "/methode/films/composition-r501.mp4",
    "affiche": "/methode/films/composition-r501-affiche.jpg",
    "titre": "Our small robot stops the cart at its spot",
-   "legende": "Simulated. N0.1, our 37.5 cm robot to print, pushes a cart that brakes with its arms, the foot forbidden. On the left, its push alone never stops and leaves the cart 1.08 m past the red line. In the middle and on the right, 5 cm before the spot, a learned receiving policy takes over: the cart stops on its line and N0.1 stays standing, hands withdrawn. On the right, just after the hand-over, the left leg steps and the knee bumps into the cart.",
+   "legende": "Simulated. N0.1, our 37.5 cm robot to print, pushes a cart that brakes with its arms, the foot forbidden. On the left, its push alone never stops and leaves the cart 1.08 m past the red line. In the middle and on the right, 5 cm before the spot, a learned receiving policy takes over: the cart stops on its line and N0.1 stays standing, hands withdrawn (in this start; on new starts, it falls one time in two). On the right, just after the hand-over, the left leg steps and the knee bumps into the cart.",
    "largeur": 960,
    "hauteur": 540
   },
