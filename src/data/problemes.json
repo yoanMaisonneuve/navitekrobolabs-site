@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 18:13",
+  "mis_a_jour": "2026-12-27 18:18",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -585,9 +585,10 @@
         "N0.8 lit une consigne de vitesse en portant la boîte de papier et ralentit de moitié (de 0,47 à 0,25 m/s), mais ne s'arrête pas : la marche lente perd la boîte, 28 et 30 fois sur 30, et la courbe redescend (R-512). La suite : relayer vers une posture tenue depuis cette marche lente.",
         "Le mur de la composition de N0.1 est la réception elle-même : elle tombe 4 fois sur 10 même depuis ses propres états d'apprentissage ; 74 % de ses chutes suivent un contact de jambe avec le chariot, et l'apprentissage finissait l'épisode à ce contact : elle n'a jamais appris à se reprendre (R-516, au processeur). Ni la banque d'états ni la poussée n'y sont pour rien. Sur des départs neufs, la réception reprise 80 M de plus (508002), relais au chariot arrêté, réussit 9 fois sur 16, debout 14 (R-508 § 7).",
         "Deux causes séparent N0.8 de l'arrêt en portant : ses bras appris penchent la boîte de papier de 34 à 40° dès la marche ; tenus à la prise, la boîte reste droite et la pose puis le lâcher passent ensuite (57 sur 65). Mais l'arrêt lui-même ne se compose pas : aucun relais scripté depuis la marche lente ne l'arrête plus d'une fois sur trois (R-520, au processeur). La suite : apprendre l'arrêt, les bras forcés à la prise.",
-        "Quand un contact de jambe coûte la moitié de la suite au lieu de finir l'épisode, la réception de N0.1 apprend à se reprendre (la chute après un contact deux fois moins fréquente), mais touche le chariot une fois et demie plus souvent : les réussis baissent (R-519). Reste une question pour le fondateur : un genou qui effleure le chariot, rattrapé, est-il un coup de pied ?"
+        "Quand un contact de jambe coûte la moitié de la suite au lieu de finir l'épisode, la réception de N0.1 apprend à se reprendre (la chute après un contact deux fois moins fréquente), mais touche le chariot une fois et demie plus souvent : les réussis baissent (R-519). Reste une question pour le fondateur : un genou qui effleure le chariot, rattrapé, est-il un coup de pied ?",
+        "Les bras forcés à la prise, N0.8 ne perd plus jamais la boîte de papier en marchant (0 sur 64) et suit mieux la consigne, mais il ne s'arrête pas : il ralentit jusqu'à 0,2 m/s, puis piétine (R-521). Passer de la marche à debout est un changement de mode que la récompense de suivi ne fait pas trouver. La dernière attaque écrite : la posture tenue comme cible."
       ],
-      "en_cours": "R-521 (sur la tour) : N0.8 apprend à s'arrêter en portant, les bras forcés à la prise ; pour N0.1, la question de l'effleurement posée au fondateur.",
+      "en_cours": "R-522 (sur la tour) : la danse de H1 sous des poussées ; pour N0.8, la posture tenue comme cible de l'arrêt (deux échecs sur cette voie : R-512, R-521) ; pour N0.1, la question de l'effleurement posée au fondateur.",
       "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465) ; pour N0.1, pousser avec les bras une boîte légère, le pied interdit (R-467) ; pour H1, le chariot droit payé (son lacet) et une poussée centrée (R-469) ; pour N0.1, l'appui est acquis (R-483), et la poussée debout jusqu'au bout sur un chariot qui freine (R-494) ; s'arrêter à une place ne s'apprend pas en reprise de la poussée (R-498) : la composition, une réception apprise depuis sa poussée qui prend la main ; les deux mains et une poussée qui ne soulève pas restent : les payer sur tout le geste, ou un chariot à poignées à sa portée (R-483) ; pour N0.8, la masse dite fait la spécialiste des deux bouts (R-485) : de 5 à 50 g, distiller deux politiques qui lisent la masse dans une seule (R-488), puis l'estimer au lieu de la dire ; et tenir la boîte à plat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -636,7 +637,8 @@
         "R-512",
         "R-516",
         "R-520",
-        "R-519"
+        "R-519",
+        "R-521"
       ],
       "pistes": [
         {

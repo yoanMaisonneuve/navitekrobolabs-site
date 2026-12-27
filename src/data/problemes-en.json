@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 18:13",
+  "mis_a_jour": "2026-12-27 18:18",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -575,9 +575,10 @@
         "N0.8 reads a speed command while carrying the paper box and slows by half (from 0.47 to 0.25 m/s), but does not stop: the slow walk loses the box, 28 and 30 times out of 30, and the curve drops (R-512). Next: hand over to a held posture from that slow walk.",
         "The wall of N0.1's composition is the receiving policy itself: it falls 4 times in 10 even from its own training states; 74% of its falls follow a leg contact with the cart, and training ended the episode at that contact: it never learned to recover (R-516, on the processor). Neither the bank of states nor the push is to blame. On new starts, the receiving policy trained 80 M longer (508002), handing over on a stopped cart, succeeds 9 times out of 16, standing 14 (R-508 § 7).",
         "Two causes keep N0.8 from stopping while carrying: its learned arms tilt the paper box 34 to 40° from the start of the walk; held at the grip, the box stays upright and the set-down and release then pass (57 out of 65). But the stop itself does not compose: no scripted hand-over from the slow walk stops it more than one time in three (R-520, on the processor). Next: learn the stop, with the arms forced to the grip.",
-        "When a leg contact costs half of what follows instead of ending the episode, N0.1's receiving policy learns to recover (a fall after a contact half as often), but touches the cart one and a half times as often: successes drop (R-519). One question remains for the founder: is a knee that brushes the cart, then recovers, a kick?"
+        "When a leg contact costs half of what follows instead of ending the episode, N0.1's receiving policy learns to recover (a fall after a contact half as often), but touches the cart one and a half times as often: successes drop (R-519). One question remains for the founder: is a knee that brushes the cart, then recovers, a kick?",
+        "With the arms forced to the grip, N0.8 never loses the paper box while walking (0 out of 64) and follows the command better, but it does not stop: it slows to 0.2 m/s, then shuffles (R-521). Going from walking to standing is a change of mode that the tracking reward does not find. The last attack written in advance: the held posture as the target."
       ],
-      "en_cours": "R-521 (on the tower): N0.8 learns to stop while carrying, the arms forced to the grip; for N0.1, the brushing question put to the founder.",
+      "en_cours": "R-522 (on the tower): H1's dance under pushes; for N0.8, the held posture as the target of the stop (two failures on this path: R-512, R-521); for N0.1, the brushing question put to the founder.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -626,7 +627,8 @@
         "R-512",
         "R-516",
         "R-520",
-        "R-519"
+        "R-519",
+        "R-521"
       ],
       "pistes": [
         {
