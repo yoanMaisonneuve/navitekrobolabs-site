@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 16:33",
+  "mis_a_jour": "2026-12-27 17:05",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -108,9 +108,10 @@
         "Le rythme d'une course de H1 vient de la mère, pas du terme : une course qui l'a déjà (CF-328001) le garde sous la consigne, le torse et le pied devant, et prend la vitesse visée et le torse face à la course en 40 M ; une graine passe le seuil (la pose droite à 0,57, 2,2 m/s), et elle ne tombe plus quand on la ralentit (R-499). Le film : deux vols par foulée, au pas haut, le torse qui pivote à chaque foulée.",
         "Le pied dressé de N0.1 à l'arrêt ne vient pas de sa semelle : la cheville reste à 36° de sa butée, c'est la politique qui le commande ; une mère qui se tient debout pieds à plat (426001) le garde à plat et droit, 32 sur 32, mais ne trouve pas la marche en 40 M de reprise (R-500). Pour la pièce imprimée : la semelle reste ; au repos des servos, le robot tombe sur les talons, la pose de mise sous tension met les chevilles à +15°.",
         "La course de H1 qui a le rythme (499001) suit mal la consigne de vitesse, et le budget n'y fait presque rien : 40 M de plus en reprise ramènent l'écart à la vitesse visée de 0,52 à 0,40 m/s (le seuil 0,30), un plateau ; le rythme et le torse tiennent en route. Le défaut : un retard d'environ une foulée et un freinage trop doux ; peu de rampes d'apprentissage ressemblent à celle du juge (R-504).",
-        "Une mère N0.1 qui se tient debout à plat ne trouve pas la marche même avec un bruit d'exploration rendu large : elle reste immobile, 0 qui repart (R-507) ; deux échecs sur cette voie (R-500, R-507) : la suite part de la marche. Pour H1, trois fois plus de rampes à l'apprentissage ramènent l'écart à la consigne à 0,36 et 0,35 m/s, sans faire partir le freinage plus tôt, et le torse cède (R-514) : l'exposition n'est pas la cause."
+        "Une mère N0.1 qui se tient debout à plat ne trouve pas la marche même avec un bruit d'exploration rendu large : elle reste immobile, 0 qui repart (R-507) ; deux échecs sur cette voie (R-500, R-507) : la suite part de la marche. Pour H1, trois fois plus de rampes à l'apprentissage ramènent l'écart à la consigne à 0,36 et 0,35 m/s, sans faire partir le freinage plus tôt, et le torse cède (R-514) : l'exposition n'est pas la cause.",
+        "Annoncer à la course de H1 la vitesse visée une demi-seconde d'avance (une colonne de plus dans sa mesure) n'est pas appris en 40 M : la colonne sert trop peu de décisions ; le suivi de la consigne se dégrade même (0,66 m/s d'écart contre 0,40), pendant que la forme s'améliore (le torse à 5°) (R-518). Après trois échecs (R-504, R-514, R-518), la consigne de la course de H1 est parquée ; la physique du pas reste la lecture par défaut, non prouvée."
       ],
-      "en_cours": "R-518 (en préparation) : la consigne annoncée une demi-seconde d'avance à la course de H1 (504001).",
+      "en_cours": "La consigne de la course de H1 : parquée (trois échecs) ; à reprendre seulement avec une idée neuve qui explique la dégradation de R-518.",
       "prochaine_attaque": "Le rythme de la course : chaque pied posé à mi-foulée de l'autre (R-480 a redressé le torse ; R-493 a équilibré le pied devant, pas le rythme, qui reste un galop ; payer l'instant des poses en reprise ne le défait pas, R-496 ; une course qui a déjà le rythme le garde, R-499) : suivre la consigne (ralentir en la suivant, s'arrêter sans tomber), puis le pas haut et le pivot du torse ; les bras au repos à l'arrêt viennent (R-484), le torse face aux hanches si l'on paie sa torsion (R-491) ; il reste le penché en arrière (27 à 31°) à payer, et la torsion au passage de la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, ce n'est pas le pied (la cheville jamais en butée) mais la politique (R-500) ; une mère debout à plat ne trouve pas la marche en 40 M : le bruit d'exploration d'un départ de zéro (R-507), ou la posture payée en marchant sur 487001.",
       "etudes": [
         "R-424",
@@ -141,7 +142,8 @@
         "R-500",
         "R-504",
         "R-507",
-        "R-514"
+        "R-514",
+        "R-518"
       ],
       "pistes": [
         {

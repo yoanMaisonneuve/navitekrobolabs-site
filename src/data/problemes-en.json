@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 16:33",
+  "mis_a_jour": "2026-12-27 17:05",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -108,9 +108,10 @@
         "The rhythm of H1's run comes from the parent, not from the reward term: a run that already has it (CF-328001) keeps it under the speed command, the torso and the leading foot, and takes the target speed and the torso facing the run in 40 M; one seed passes the threshold (the right landing at 0.57, 2.2 m/s), and it no longer falls when slowed down (R-499). The film: two flights per stride, high-stepping, the torso pivoting at each stride.",
         "N0.1's raised foot at the stop does not come from its sole: the ankle stays 36° from its stop, the policy commands it; a parent that stands with flat feet (426001) keeps it flat and upright, 32 out of 32, but does not find walking in 40 M of resumed training (R-500). For the printed part: the sole stays; with the servos at rest, the robot falls on its heels, the power-on pose puts the ankles at +15°.",
         "H1's run that has the rhythm (499001) follows the speed command poorly, and budget does almost nothing: 40 M more, resuming from it, bring the gap to the target speed from 0.52 down to 0.40 m/s (the threshold 0.30), a plateau; rhythm and torso hold along the way. The defect: a lag of about one stride and braking too gently; few training ramps resemble the judge's (R-504).",
-        "An N0.1 mother that stands flat-footed does not find walking even with exploration noise widened: it stays still, none restarts (R-507); two failures on this path (R-500, R-507): what follows starts from walking. For H1, three times more ramps in training bring the gap to the command to 0.36 and 0.35 m/s, without making braking start earlier, and the torso gives way (R-514): exposure is not the cause."
+        "An N0.1 mother that stands flat-footed does not find walking even with exploration noise widened: it stays still, none restarts (R-507); two failures on this path (R-500, R-507): what follows starts from walking. For H1, three times more ramps in training bring the gap to the command to 0.36 and 0.35 m/s, without making braking start earlier, and the torso gives way (R-514): exposure is not the cause.",
+        "Announcing the target speed half a second ahead to H1's run (one more column in its observation) is not learned in 40 M: the column serves too few decisions; tracking even gets worse (0.66 m/s gap against 0.40) while the form improves (the torso at 5°) (R-518). After three failures (R-504, R-514, R-518), the speed command for H1's run is parked; the physics of the stride remains the default reading, unproven."
       ],
-      "en_cours": "R-518 (in preparation): the speed command announced half a second ahead to H1's run (504001).",
+      "en_cours": "The speed command for H1's run: parked (three failures); to be resumed only with a new idea that explains R-518's degradation.",
       "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, it is not the foot (the ankle never at its stop) but the policy (R-500); a parent standing flat does not find walking in 40 M: the exploration noise of a start from scratch (R-507), or posture paid for while walking on 487001.",
       "etudes": [
         "R-424",
@@ -141,7 +142,8 @@
         "R-500",
         "R-504",
         "R-507",
-        "R-514"
+        "R-514",
+        "R-518"
       ],
       "pistes": [
         {
