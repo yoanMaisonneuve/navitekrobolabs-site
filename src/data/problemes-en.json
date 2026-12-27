@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 10:52",
+  "mis_a_jour": "2026-12-27 11:02",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -558,9 +558,10 @@
         "The cart's tipping came from its shape: closed underneath, it stays flat under N0.1's hands (tipped 0 to 5 % of the time), and N0.1 pushes it to the threshold without its leg 7 times out of 8 (R-489). But it leans on it as it rolls away and falls, in all 16 starts: the push does not yet know how to brake its own body.",
         "On a cart that brakes (viscous friction, the rest of the world unchanged), N0.1, the robot to print, pushes it past the line 8 times out of 8 without the foot, its torso almost upright, hands taking turns, and stays standing to the end (R-494, the film); R-489's fall came from the cart rolling away. Two causes, two changes to the world, none to the reward. It does not stop yet.",
         "Paying for the cart stopping at a spot (with a floor, so that falling is not free) does not make N0.1 find it when resuming from its push: no cart at its spot, it overshoots by 46 to 74 cm, the return stays at the starting level; and the leg comes back (R-498). H1's wall in R-481, on N0.1: pushing does not contain stopping behind the object.",
-        "With the real paper box (5 g), the wall in N0.8's chain is after the stop: the learned set-down places no box (it stays pinched), letting go loses half of them (the box falls askew as the hands open), while picking up and carrying hold; a scripted set-down places 25 to 27 out of 30 (R-502, on the processor)."
+        "With the real paper box (5 g), the wall in N0.8's chain is after the stop: the learned set-down places no box (it stays pinched), letting go loses half of them (the box falls askew as the hands open), while picking up and carrying hold; a scripted set-down places 25 to 27 out of 30 (R-502, on the processor).",
+        "Letting go of the 5 g paper box: opening both grippers together, right away, sets it down upright 30 times out of 30 (the earlier rule: 15); the box did not fall because of the hands but because the body drifts while waiting and carries it to the edge of the stand (R-503, on the processor). The chain from the stop now stalls at the set-down (9 out of 30)."
       ],
-      "en_cours": "R-503 (on the processor): letting go of the paper box upright at its spot; R-501 (queued): composition on N0.1.",
+      "en_cours": "R-506 (on the processor): setting the paper box down in the centre; R-501 (on the tower): composition on N0.1.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -599,7 +600,8 @@
         "R-489",
         "R-494",
         "R-498",
-        "R-502"
+        "R-502",
+        "R-503"
       ],
       "pistes": [
         {

@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 10:52",
- "n_etudes": 172,
+ "calcule": "2026-12-27 11:02",
+ "n_etudes": 174,
  "cases_possibles": 81,
  "compte": {
   "score": 14,
@@ -377,6 +377,7 @@
   "N0.8|G10": {
    "etat": "score",
    "etudes": [
+    "R-503",
     "R-502",
     "R-457"
    ]
@@ -435,6 +436,7 @@
   "H1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-504",
     "R-499",
     "R-496",
     "R-493",
@@ -1818,6 +1820,21 @@
    "etat": "mur",
    "resume": "With the real 5 g paper box, N0.8’s chain breaks after the stop: the box sticks to the grippers and falls askew as the hands open (no tower hours).",
    "reponse": null
+  },
+  "R-504": {
+   "id": "R-504",
+   "date": "2026-12-27",
+   "etat": "ouverte",
+   "resume": "en reprise de 499001, la même tâche prolongée de 40 M apprend-elle à suivre la consigne (l’écart sous 0,30 m/s) et à s’arrêter debout, sans perdre le rythme ni le torse",
+   "reponse": null,
+   "brut": true
+  },
+  "R-503": {
+   "id": "R-503",
+   "date": "2026-12-27",
+   "etat": "scripte",
+   "resume": "To let go of a 5 g paper box, open both grippers together, right away: 30 out of 30 instead of 15. Waiting lets the body drift and carry the box to the edge.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -1829,11 +1846,12 @@
    "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
    "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Letting go does not come by resuming: the hands loosen up to contact without opening (R-455); a rule that opens the arms in one second does it, 29 and 30 out of 30 (R-460), holding the legs' posture being enough. Carrying while climbing comes: N0.8 climbs the stairs with the box in its arms and keeps it on the landing, 7 out of 8, after 40 M more (R-456, R-462), the box pinched between its hands and tilted; on three 3.4 cm steps, human height at its scale, it climbs box in hand 5 times out of 8 (R-466), the falls coming from a foot placed on the edge of a step; with the real 5 g paper box, 7 times out of 8 (R-471); trained over a 5 to 50 g range, robust to the heavy box (8 out of 8) but worse at 5 g (5 out of 8, R-473). It pushes a box resting on the floor, with its foot, 8 times out of 8 (R-457). Three movements out of thirteen have never been tried; H1 carries the box between its forearms, 8 out of 8, but not yet like a person (torso twisted, small shuffling steps: R-459); N0.1, the robot to be printed, carries the box too, 8 out of 8, its servos saturated (R-461); H1 does not push it, it kicks it off and the box stops 12 cm short of the threshold (R-465); N0.1 pushes it to the threshold 2 times out of 8, with small kicks (R-467); paying for effort smooths its commands without desaturating its servos, and it parks its head against its stop (R-468); with the foot forbidden, H1 pushes a cart without its feet and gets it past the threshold, but with its torso and off-centre, and the cart tips over (R-469); with heading and centring paid for, it pushes it straight, 7 and 8 out of 8, with one hand (R-475); N0.1, legs forbidden, pushes its cart to the threshold 7 times out of 8, with one arm that lifts it, then falls (R-476); starting from the 5 g specialist and widening the box mass to 20 g holds one end of the range per seed, not both, and the box stays tilted in the hands (R-479); paying for the cart stopped at its spot stops it within 65 cm of it, but H1, which gains nothing more, lets go and falls backwards (R-481); paying for not leaning keeps N0.1 upright behind the cart (5 out of 8 up to 10 s, the parent 0), but it pushes with its torso, the left hand slid under the block lifting it like a wheelbarrow (R-483); telling N0.8 the box mass makes a single policy the specialist of both 5 g and 20 g, 8 out of 8 at each (R-485); a receiving policy learned from pushing states does not hold H1 as it lets go of the cart (31 to 32 falls out of 32): the stop has to come from the push itself (R-486); from 5 to 50 g, the told mass is no longer enough: one end of the range per seed, as without it (R-488); a cart with no underside to lift stays flat under N0.1’s hands, its feet behind the face, but N0.1 leans on it as it rolls away and falls (R-489); on a cart that brakes, N0.1 pushes it past the line 8 times out of 8, hands taking turns, standing to the end, without the foot (R-494); but paying for a stop at a spot does not make it find one: it pushes past, and the leg comes back (R-498).",
    "brut": false,
-   "n": 69,
+   "n": 70,
    "compte": {
     "acquis": 4,
     "score": 27,
     "processeur+": 1,
+    "scripte": 1,
     "mur": 32,
     "processeur-": 2,
     "ouverte": 1,
@@ -2115,6 +2133,10 @@
     {
      "id": "R-502",
      "etat": "mur"
+    },
+    {
+     "id": "R-503",
+     "etat": "scripte"
     }
    ]
   },
@@ -2628,7 +2650,13 @@
    {
     "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502): first, letting go of the paper box (R-503).",
     "pourquoi": "N0.8’s course: its movements are there one by one, they need chaining, with the real object.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-503",
+      "etat": "scripte",
+      "reponse": "oui"
+     }
+    ]
    },
    {
     "quoi": "The run: the torso facing the run comes (R-480), the gallop cannot be corrected (R-493, R-496), but a run that has the rhythm keeps it while taking the speed and the torso (R-499); the high step, the torso pivot and the speed command remain (R-504); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492); it is not the foot, it is the policy (R-500), and a parent standing flat does not find walking: the exploration noise given back, or posture paid for while walking.",
@@ -2646,7 +2674,10 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-504",
+   "R-503"
+  ],
   "brut": false
  },
  "films": [
