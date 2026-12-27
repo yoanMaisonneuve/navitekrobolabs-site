@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 20:39",
+  "mis_a_jour": "2026-12-26 21:04",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -528,10 +528,11 @@
         "Avec la vraie boîte du robot (de papier, 5 g), N0.8 monte trois marches de 3,4 cm et garde la boîte sur le palier 7 fois sur 8, debout, la boîte entre les mains (R-471) ; le geste appris avec 50 g ne passait pas à 5 g (0 sur 8) : apprendre avec l'objet réel fait mieux. La boîte penche encore et le torse part en arrière.",
         "Appris avec une masse de boîte tirée au hasard entre 5 et 50 g, le porter en montant devient robuste à la lourde (8 sur 8 à 25 et 50 g) mais moins bon sur la boîte de papier (5 sur 8 à 5 g), là où le spécialiste de 5 g fait 7, 7 et 4 (R-473) : spécialiste ou robuste. Les chutes viennent toujours du pied posé au bord de la marche.",
         "La chaîne de la boîte de N0.8 (ramasser, porter, poser, lâcher), en passant la main d'une politique à l'autre, ne se fait pas (0 sur 30) ; le maillon qui casse : porter → poser, le robot arrive en marchant et tombe. Une réception apprise comme celle de H1 (R-470) n'y reçoit aucun robot (23 chutes sur 23, R-472) : le signal trop rare.",
-        "Payer le cap du chariot, une poussée centrée et les bras plutôt que le torse fait pousser H1 droit jusqu'au seuil, sans le pied, 7 et 8 départs sur 8, le chariot tourné de 1 à 3° (R-475) ; mais d'une seule main, la droite, aidée de l'épaule gauche, à petits pas chassés, et sans s'arrêter."
+        "Payer le cap du chariot, une poussée centrée et les bras plutôt que le torse fait pousser H1 droit jusqu'au seuil, sans le pied, 7 et 8 départs sur 8, le chariot tourné de 1 à 3° (R-475) ; mais d'une seule main, la droite, aidée de l'épaule gauche, à petits pas chassés, et sans s'arrêter.",
+        "La jambe interdite, N0.1, le robot à imprimer, pousse un chariot à hauteur de ses mains jusqu'au seuil sans le pied, 7 fois sur 8 (R-476) ; mais d'un seul bras, glissé sous le bloc qu'il soulève autant qu'il le pousse ; poussé d'un côté, le chariot tourne et lui échappe, et N0.1, penché dessus, tombe en avant, à chaque départ."
       ],
-      "en_cours": "En file : N0.1 pousse avec les bras, la jambe interdite (R-476, fini, le verdict à écrire) ; H1 pousse le chariot jusqu'à une place et s'y arrête (R-481).",
-      "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465) ; pour N0.1, pousser avec les bras une boîte légère, le pied interdit (R-467) ; pour H1, le chariot droit payé (son lacet) et une poussée centrée (R-469).",
+      "en_cours": "En file : H1 pousse le chariot jusqu'à une place et s'y arrête (R-481).",
+      "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465) ; pour N0.1, pousser avec les bras une boîte légère, le pied interdit (R-467) ; pour H1, le chariot droit payé (son lacet) et une poussée centrée (R-469) ; pour N0.1, les deux mains et une poussée qui ne soulève pas, sans s'appuyer sur l'objet (R-476).",
       "etudes": [
         "R-316",
         "R-440",
@@ -558,7 +559,8 @@
         "R-471",
         "R-473",
         "R-472",
-        "R-475"
+        "R-475",
+        "R-476"
       ],
       "pistes": [
         {
