@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 18:18",
- "n_etudes": 192,
+ "calcule": "2026-12-27 18:47",
+ "n_etudes": 193,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-523",
     "R-444",
     "R-441",
     "R-439",
@@ -1966,6 +1967,14 @@
    "resume": "en reprise de 517001, des poussées de 0 à 200 N à l’apprentissage : H1 tient-il la danse sous une poussée de la main de tous les côtés",
    "reponse": null,
    "brut": true
+  },
+  "R-523": {
+   "id": "R-523",
+   "date": "2026-12-27",
+   "etat": "acquis",
+   "resume": "le protocole prêt (le ralenti du téléphone, la DEL du Pico, 45 minutes, rien à acheter); l’analyse retrouve le modèle (19 ms, 80 ms, ±1°); un vrai servo aux défauts nominaux demanderait une avance de 160 ms, pas 130",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -2632,8 +2641,9 @@
    "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
    "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
    "brut": false,
-   "n": 11,
+   "n": 12,
    "compte": {
+    "acquis": 1,
     "score": 1,
     "processeur+": 5,
     "mur": 2,
@@ -2684,6 +2694,10 @@
     {
      "id": "R-427",
      "etat": "ouverte"
+    },
+    {
+     "id": "R-523",
+     "etat": "acquis"
     }
    ]
   },
@@ -2832,8 +2846,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-27 12:50",
-  "apres": "R-513",
+  "date": "2026-12-27 18:47",
+  "apres": "R-523",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
@@ -2844,44 +2858,27 @@
   ],
   "cap": [
    {
-    "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502); setting it down and letting go now pass from a stop with written rules, 30 times out of 30: set down early, lean 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains (R-512).",
+    "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502); setting it down and letting go now pass from a stop with written rules, 30 times out of 30: set down early, lean 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains: under a command, N0.8 slows by half but does not stop (R-512); its learned arms tilted the box (R-520); with the arms forced to the grip, it no longer falls, but N0.8 shuffles at 0.2 m/s (R-521); the last attack written in advance: pay for stillness (R-525).",
     "pourquoi": "N0.8’s course: its movements are there one by one, they need chaining, with the real object.",
-    "depuis": [
-     {
-      "id": "R-512",
-      "etat": "mur",
-      "reponse": "non"
-     }
-    ]
+    "depuis": []
    },
    {
-    "quoi": "The run: the torso facing the run comes (R-480), the gallop cannot be corrected (R-493, R-496), but a run that has the rhythm keeps it while taking the speed and the torso (R-499); the high step, the torso pivot and the speed command remain, which plateaus: the lag comes from when braking starts, not its rate (R-504); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492); it is not the foot, it is the policy (R-500), and a parent standing flat does not find walking: the exploration noise given back, or posture paid for while walking.",
+    "quoi": "The run: the torso facing the run comes (R-480), the gallop cannot be corrected (R-493, R-496), but a run that has the rhythm keeps it while taking the speed and the torso (R-499); the high step, the torso pivot and the speed command remain, which plateaus: the lag comes from when braking starts, not its rate (R-504); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492); it is not the foot, it is the policy (R-500), and a parent standing flat does not find walking, even with more exploration (R-507): start from walking; on H1, the speed command for the run is parked after three failures (R-504, R-514, R-518): neither budget, nor exposure, nor announcing makes braking start earlier.",
     "pourquoi": "The run, stop, run-again loop closes by composition (R-470, R-478), but H1’s stride stays a gallop, right leg leading, and, at the stop, one arm stays held out.",
     "depuis": []
    },
    {
-    "quoi": "The box movements on H1 and N0.1 (hold, carry); on N0.1, pushing comes (R-494), not stopping at a spot (R-498): composition (a receiving policy that takes over) usually stops it at its spot (R-501); but N0.1 falls one time in two on new starts: the receiving policy is the wall (R-511).",
+    "quoi": "The box movements on H1 and N0.1 (hold, carry); on N0.1, pushing comes (R-494), not stopping at a spot (R-498): composition (a receiving policy that takes over) usually stops it at its spot (R-501); but N0.1 falls one time in two on new starts: the receiving policy is the wall (R-511); it falls after a leg contact it had never learned (R-516); paid instead of ended, it recovers, but touches more (R-519); handing over once the cart has stopped helps (R-508).",
     "pourquoi": "Every movement on every body, by the same method.",
     "depuis": []
    },
    {
-    "quoi": "Measure a real servo, under load, on a bench.",
+    "quoi": "Measure a real servo, under load, on a bench: the bench is ready, with nothing to buy, using a phone’s slow motion (R-523); it awaits the founder’s hand.",
     "pourquoi": "Servo strength bounds the run; nothing has yet been checked on a real servo.",
     "depuis": []
    }
   ],
-  "depuis": [
-   "R-512",
-   "R-514",
-   "R-515",
-   "R-516",
-   "R-517",
-   "R-518",
-   "R-519",
-   "R-520",
-   "R-521",
-   "R-522"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [

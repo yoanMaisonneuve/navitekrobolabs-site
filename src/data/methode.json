@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 18:18",
- "n_etudes": 192,
+ "calcule": "2026-12-27 18:47",
+ "n_etudes": 193,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-523",
     "R-444",
     "R-441",
     "R-439",
@@ -1966,6 +1967,14 @@
    "resume": "en reprise de 517001, des poussées de 0 à 200 N à l’apprentissage : H1 tient-il la danse sous une poussée de la main de tous les côtés",
    "reponse": null,
    "brut": true
+  },
+  "R-523": {
+   "id": "R-523",
+   "date": "2026-12-27",
+   "etat": "acquis",
+   "resume": "le protocole prêt (le ralenti du téléphone, la DEL du Pico, 45 minutes, rien à acheter); l’analyse retrouve le modèle (19 ms, 80 ms, ±1°); un vrai servo aux défauts nominaux demanderait une avance de 160 ms, pas 130",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -2632,8 +2641,9 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 11,
+   "n": 12,
    "compte": {
+    "acquis": 1,
     "score": 1,
     "processeur+": 5,
     "mur": 2,
@@ -2684,6 +2694,10 @@
     {
      "id": "R-427",
      "etat": "ouverte"
+    },
+    {
+     "id": "R-523",
+     "etat": "acquis"
     }
    ]
   },
@@ -2832,8 +2846,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-27 12:50",
-  "apres": "R-513",
+  "date": "2026-12-27 18:47",
+  "apres": "R-523",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2844,44 +2858,27 @@
   ],
   "cap": [
    {
-    "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la masse dite fait d’une seule politique la spécialiste des deux bouts (R-485), mais pas d’un facteur 10 (R-488 : de 5 à 50 g, un bout par graine) ; la chaîne de N0.8 bute sur sa réception (R-472) ; avec la vraie boîte de papier, elle casse après l’arrêt : la boîte colle aux pinces et tombe quand les mains s’ouvrent (R-502) ; poser et lâcher la passent maintenant depuis l’arrêt par des règles écrites, 30 fois sur 30 : poser tôt, pencher de 3° aux chevilles, ouvrir les deux pinces d’un coup (R-503, R-510) ; reste s’arrêter en portant (R-512).",
+    "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la masse dite fait d’une seule politique la spécialiste des deux bouts (R-485), mais pas d’un facteur 10 (R-488 : de 5 à 50 g, un bout par graine) ; la chaîne de N0.8 bute sur sa réception (R-472) ; avec la vraie boîte de papier, elle casse après l’arrêt : la boîte colle aux pinces et tombe quand les mains s’ouvrent (R-502) ; poser et lâcher la passent maintenant depuis l’arrêt par des règles écrites, 30 fois sur 30 : poser tôt, pencher de 3° aux chevilles, ouvrir les deux pinces d’un coup (R-503, R-510) ; reste s’arrêter en portant : sous une consigne, N0.8 ralentit de moitié mais ne s’arrête pas (R-512) ; ses bras appris penchaient la boîte (R-520) ; les bras forcés à la prise, elle ne tombe plus, mais il piétine à 0,2 m/s (R-521) ; la dernière attaque écrite : payer l’immobilité (R-525).",
     "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner, avec l’objet réel.",
-    "depuis": [
-     {
-      "id": "R-512",
-      "etat": "mur",
-      "reponse": "non"
-     }
-    ]
+    "depuis": []
    },
    {
-    "quoi": "La course : le torse face à la course vient (R-480), le galop ne se corrige pas (R-493, R-496), mais une course qui a le rythme le garde en prenant la vitesse et le torse (R-499) ; restent le pas haut, le pivot du torse et la consigne, qui plafonne : le retard vient du départ du freinage, pas de son taux (R-504) ; l’arrêt droit : le torse vient (R-477), les bras viennent par l’espace d’action, le torse reste face aux hanches si l’on paie sa torsion (R-484, R-491), mais H1 penche en arrière ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l’arrêt droit : la tête vient, pas le torse ni les pieds (R-487), même les chevilles tenues (R-492) ; ce n’est pas le pied, c’est la politique (R-500), et une mère debout à plat ne trouve pas la marche : le bruit d’exploration rendu, ou la posture payée en marchant.",
+    "quoi": "La course : le torse face à la course vient (R-480), le galop ne se corrige pas (R-493, R-496), mais une course qui a le rythme le garde en prenant la vitesse et le torse (R-499) ; restent le pas haut, le pivot du torse et la consigne, qui plafonne : le retard vient du départ du freinage, pas de son taux (R-504) ; l’arrêt droit : le torse vient (R-477), les bras viennent par l’espace d’action, le torse reste face aux hanches si l’on paie sa torsion (R-484, R-491), mais H1 penche en arrière ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l’arrêt droit : la tête vient, pas le torse ni les pieds (R-487), même les chevilles tenues (R-492) ; ce n’est pas le pied, c’est la politique (R-500), et une mère debout à plat ne trouve pas la marche, même avec plus d’exploration (R-507) : partir de la marche ; sur H1, la consigne de la course est parquée après trois échecs (R-504, R-514, R-518) : ni le budget, ni l’exposition, ni l’annonce ne font partir le freinage plus tôt.",
     "pourquoi": "La boucle courir, s’arrêter, repartir se ferme par composition (R-470, R-478), mais la foulée de H1 reste un galop, la jambe droite en tête, et, à l’arrêt, un bras reste tendu.",
     "depuis": []
    },
    {
-    "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter) ; sur N0.1, pousser vient (R-494), pas s’arrêter à une place (R-498) : la composition (une réception qui prend la main) l’arrête à sa place le plus souvent (R-501) ; mais N0.1 tombe une fois sur deux sur des départs neufs : la réception est le mur (R-511).",
+    "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter) ; sur N0.1, pousser vient (R-494), pas s’arrêter à une place (R-498) : la composition (une réception qui prend la main) l’arrête à sa place le plus souvent (R-501) ; mais N0.1 tombe une fois sur deux sur des départs neufs : la réception est le mur (R-511) ; elle tombe après un contact de jambe qu’elle n’avait jamais appris (R-516) ; payé au lieu de fini, elle se reprend, mais touche plus (R-519) ; passer la main au chariot arrêté aide (R-508).",
     "pourquoi": "Chaque geste sur chaque corps, par la même méthode.",
     "depuis": []
    },
    {
-    "quoi": "Mesurer un vrai servo, sous charge, sur un banc.",
+    "quoi": "Mesurer un vrai servo, sous charge, sur un banc : le banc est prêt, sans achat, au ralenti du téléphone (R-523) ; il attend la main du fondateur.",
     "pourquoi": "La force des servos borne la course ; rien n’a encore été vérifié sur un vrai servo.",
     "depuis": []
    }
   ],
-  "depuis": [
-   "R-512",
-   "R-514",
-   "R-515",
-   "R-516",
-   "R-517",
-   "R-518",
-   "R-519",
-   "R-520",
-   "R-521",
-   "R-522"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [
