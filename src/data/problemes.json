@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 08:12",
+  "mis_a_jour": "2026-12-27 08:38",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -102,10 +102,11 @@
         "Sur N0.1, la tête se tient droite à l'arrêt par l'espace d'action, sans coûter l'arrêt ni la reprise ; mais payer le torse et les pieds à plat sous l'arrêt ne déplace pas sa posture : le torse reste penché de 22 à 26°, le pied droit dressé (R-487). Ses pieds tiennent son équilibre : les mettre à plat d'un coup le fait tomber.",
         "Payer la torsion du torse là où la récompense était plate garde H1 arrêté le torse face aux hanches, les bras au repos, sur les deux graines : 29,6 à 31,2 robots immobiles sur 32, moins de chutes que la mère (R-491). Mais il s'arrête accroupi, penché en arrière de 27 à 31°, et la redescente des bras tord encore le torse au passage (40 à 48°).",
         "Tenir les chevilles de N0.1 à l'angle du pied à plat debout, peu à peu au fil de l'apprentissage, ne met pas ses pieds à plat : le corps penche (23 à 26°), la semelle droite reste à 17 à 21° du sol (R-487 : 41 à 54°), et il tombe à l'arrêt, en arrière ou sur le côté : 5 à 16 robots immobiles sur 32 au lieu de 28 à 30 (R-492). La cause est dans le pied (sa semelle à 15°) ou dans la mère.",
-        "Payer la part du temps où chaque pied de H1 est devant la ramène à 55 et 59 % sans perdre la course (2,1 et 2,2 m/s) ni le torse ; mais le rythme reste un galop : le pied droit se pose 0,11 s après le gauche, puis un seul vol de 0,36 à 0,42 s (R-493, le film). La mesure du pied devant se satisfait d'un galop."
+        "Payer la part du temps où chaque pied de H1 est devant la ramène à 55 et 59 % sans perdre la course (2,1 et 2,2 m/s) ni le torse ; mais le rythme reste un galop : le pied droit se pose 0,11 s après le gauche, puis un seul vol de 0,36 à 0,42 s (R-493, le film). La mesure du pied devant se satisfait d'un galop.",
+        "Payer l'instant des poses de H1 (les deux intervalles entre les poses égaux), en reprise de la course de R-493, ne défait pas le galop : la pose droite ne passe que de 0,26 à 0,30 de la foulée, le pied droit repasse devant 62 %, et une graine perd la course (R-496). Les poses se lisent sous Warp, par les contacts du juge."
       ],
-      "en_cours": "R-496 (en préparation) : le rythme de la course de H1, l'instant de chaque pose payé.",
-      "prochaine_attaque": "Le rythme de la course : chaque pied posé à mi-foulée de l'autre (R-480 a redressé le torse ; R-493 a équilibré le pied devant, pas le rythme, qui reste un galop) ; les bras au repos à l'arrêt viennent (R-484), le torse face aux hanches si l'on paie sa torsion (R-491) ; il reste le penché en arrière (27 à 31°) à payer, et la torsion au passage de la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, la semelle imprimée faite à 0° au lieu de 15°, ou une mère debout à plat depuis le keyframe (R-487, R-492).",
+      "en_cours": "Rien en cours ; la suite : partir d'une course qui a déjà le rythme (CF-328001) sous les trois termes.",
+      "prochaine_attaque": "Le rythme de la course : chaque pied posé à mi-foulée de l'autre (R-480 a redressé le torse ; R-493 a équilibré le pied devant, pas le rythme, qui reste un galop ; payer l'instant des poses en reprise ne le défait pas, R-496) : partir d'une course qui a déjà le rythme (CF-328001) sous les trois termes ; les bras au repos à l'arrêt viennent (R-484), le torse face aux hanches si l'on paie sa torsion (R-491) ; il reste le penché en arrière (27 à 31°) à payer, et la torsion au passage de la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, la semelle imprimée faite à 0° au lieu de 15°, ou une mère debout à plat depuis le keyframe (R-487, R-492).",
       "etudes": [
         "R-424",
         "R-425",
@@ -129,7 +130,8 @@
         "R-487",
         "R-491",
         "R-492",
-        "R-493"
+        "R-493",
+        "R-496"
       ],
       "pistes": [
         {

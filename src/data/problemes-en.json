@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 08:12",
+  "mis_a_jour": "2026-12-27 08:38",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -102,10 +102,11 @@
         "On N0.1, the head is held straight at the stop by the action space, without costing the stop or the restart; but paying for the torso and flat feet under the stop does not move its posture: the torso still leans 22 to 26°, the right foot raised (R-487). Its feet hold its balance: flattening them at once makes it fall.",
         "Paying for the torso twist where the reward was flat keeps H1 stopped with its torso square to the hips, arms at rest, on both seeds: 29.6 to 31.2 robots out of 32 standing still, fewer falls than the parent (R-491). But it stops crouched, leaning back 27 to 31°, and bringing the arms down still twists the torso as it goes (40 to 48°).",
         "Holding N0.1's ankles at the standing flat-foot angle, little by little over training, does not put its feet flat: the body leans (23 to 26°), the right sole stays 17 to 21° off the ground (R-487: 41 to 54°), and it falls at the stop, backwards or sideways: 5 to 16 robots standing still out of 32 instead of 28 to 30 (R-492). The cause is in the foot (its sole at 15°) or in the parent policy.",
-        "Paying for the share of time each of H1's feet is in front brings it to 55 and 59% without losing the run (2.1 and 2.2 m/s) or the torso; but the rhythm stays a gallop: the right foot lands 0.11 s after the left, then a single flight of 0.36 to 0.42 s (R-493, the film). The leading-foot measure can be met by a gallop."
+        "Paying for the share of time each of H1's feet is in front brings it to 55 and 59% without losing the run (2.1 and 2.2 m/s) or the torso; but the rhythm stays a gallop: the right foot lands 0.11 s after the left, then a single flight of 0.36 to 0.42 s (R-493, the film). The leading-foot measure can be met by a gallop.",
+        "Paying for the timing of H1's landings (the two intervals between landings equal), resuming from R-493's run, does not undo the gallop: the right landing only moves from 0.26 to 0.30 of the stride, the right foot is in front 62% of the time again, and one seed loses the run (R-496). Landings can be read under Warp, through the judge's contacts."
       ],
-      "en_cours": "R-496 (in preparation): the rhythm of H1's run, the timing of each landing paid for.",
-      "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop); arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, the printed sole made at 0° instead of 15°, or a parent standing flat from the keyframe (R-487, R-492).",
+      "en_cours": "Nothing running; next: start from a run that already has the rhythm (CF-328001) under the three terms.",
+      "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496): start from a run that already has the rhythm (CF-328001) under the three terms; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, the printed sole made at 0° instead of 15°, or a parent standing flat from the keyframe (R-487, R-492).",
       "etudes": [
         "R-424",
         "R-425",
@@ -129,7 +130,8 @@
         "R-487",
         "R-491",
         "R-492",
-        "R-493"
+        "R-493",
+        "R-496"
       ],
       "pistes": [
         {
