@@ -1,12 +1,12 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 10:21",
+ "calcule": "2026-12-27 10:40",
  "n_etudes": 172,
  "cases_possibles": 81,
  "compte": {
-  "score": 15,
-  "acquis": 7,
+  "score": 14,
+  "acquis": 8,
   "brouillard": 49,
   "mur": 3,
   "retiree": 1,
@@ -21,14 +21,14 @@
    "mot": "Learned",
    "def": "Learned, and the movement has the form of a human’s: checked.",
    "grille": true,
-   "n": 7
+   "n": 8
   },
   {
    "id": "score",
    "mot": "Score only",
    "def": "The goal is reached (the score), but the movement does not have a human form, or its form was not judged.",
    "grille": true,
-   "n": 15
+   "n": 14
   },
   {
    "id": "processeur+",
@@ -433,7 +433,7 @@
    ]
   },
   "H1|G04": {
-   "etat": "score",
+   "etat": "acquis",
    "etudes": [
     "R-499",
     "R-496",
@@ -1793,10 +1793,9 @@
   "R-499": {
    "id": "R-499",
    "date": "2026-12-27",
-   "etat": "score",
-   "resume": "oui : 499001 passe le seuil de R-496 (la pose droite à 0,57, 2,20 m/s, la torsion à 12°, le pied droit devant 60,0 %, au bord); les deux graines gardent le rythme; sous la rampe, aucune ne tombe (499001 : 19 arrêtés debout), mais l’écart à la consigne reste…",
-   "reponse": "oui",
-   "brut": true
+   "etat": "acquis",
+   "resume": "Starting from a run that already has the right rhythm: H1 keeps it while taking the target speed and the torso, two flights per stride, and no longer falls when slowed down.",
+   "reponse": "oui"
   },
   "R-500": {
    "id": "R-500",
@@ -2126,11 +2125,11 @@
    "titre": "Composing and chaining",
    "question": "Does a movement made of known pieces cost less than one learned from scratch?",
    "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-   "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet’s stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470), which paying for posture after the stop straightens, except the arms (R-477), which the action space brings to rest little by little, the legs taking over balance, but their ramp twists the torso again on two seeds out of three (R-484); paying for the twist where the reward was flat keeps it square to the hips on both seeds, H1 leaning back 27 to 31° (R-491); N0.1 already stops still with a single policy (R-451, by the strict judge), and the same policy starts it walking again, at least 29 out of 32 at every instant, on unseen starts (R-482), but it does not stop upright (head against its stop, torso leaning); the head is held straight by the action space, but paying for the torso and flat feet under the stop does not move its posture (R-487), nor do its ankles held at the flat-foot angle: with the body leaning, its feet do not touch the ground flat and it falls at the stop (R-492); the same receiving policy does not carry over to N0.8 walking with the box (0 out of 23, R-472); the run, stop, run-again loop closes on H1 by composition, at least 20 out of 32 at every instant (R-478), but its run is a sideways gallop; paying for the torso facing the run straightens it (13° instead of 57°), not the stride, which stays a gallop, right leg leading (R-480); paying for the share of time each foot is in front evens it out (55 to 59%), but the rhythm stays a gallop: the right foot lands just after the left, then a single flight (R-493); paying for the timing of the landings, resuming from it, does not undo that gallop (R-496). The walk with the human form does not start from the standing pose (R-424).",
+   "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet’s stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470), which paying for posture after the stop straightens, except the arms (R-477), which the action space brings to rest little by little, the legs taking over balance, but their ramp twists the torso again on two seeds out of three (R-484); paying for the twist where the reward was flat keeps it square to the hips on both seeds, H1 leaning back 27 to 31° (R-491); N0.1 already stops still with a single policy (R-451, by the strict judge), and the same policy starts it walking again, at least 29 out of 32 at every instant, on unseen starts (R-482), but it does not stop upright (head against its stop, torso leaning); the head is held straight by the action space, but paying for the torso and flat feet under the stop does not move its posture (R-487), nor do its ankles held at the flat-foot angle: with the body leaning, its feet do not touch the ground flat and it falls at the stop (R-492); the same receiving policy does not carry over to N0.8 walking with the box (0 out of 23, R-472); the run, stop, run-again loop closes on H1 by composition, at least 20 out of 32 at every instant (R-478), but its run is a sideways gallop; paying for the torso facing the run straightens it (13° instead of 57°), not the stride, which stays a gallop, right leg leading (R-480); paying for the share of time each foot is in front evens it out (55 to 59%), but the rhythm stays a gallop: the right foot lands just after the left, then a single flight (R-493); paying for the timing of the landings, resuming from it, does not undo that gallop (R-496); a run that already has the rhythm keeps it under the same terms, taking the target speed and the torso facing the run: two flights per stride, high-stepping, the torso pivoting at each stride (R-499). The walk with the human form does not start from the standing pose (R-424).",
    "brut": false,
-   "n": 35,
+   "n": 36,
    "compte": {
-    "acquis": 3,
+    "acquis": 4,
     "score": 16,
     "mur": 14,
     "processeur-": 1,
@@ -2276,6 +2275,10 @@
     {
      "id": "R-496",
      "etat": "mur"
+    },
+    {
+     "id": "R-499",
+     "etat": "acquis"
     }
    ]
   },
@@ -2609,7 +2612,7 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-27 10:21",
+  "date": "2026-12-27 10:40",
   "apres": "R-502",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
@@ -2625,7 +2628,7 @@
     "depuis": []
    },
    {
-    "quoi": "The run: the torso facing the run comes (R-480), the stride stays a gallop, even with the leading foot evened out (R-493) or the timing of the landings paid for (R-496); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492): what comes next is in the foot itself.",
+    "quoi": "The run: the torso facing the run comes (R-480), the gallop cannot be corrected (R-493, R-496), but a run that has the rhythm keeps it while taking the speed and the torso (R-499); the high step, the torso pivot and the speed command remain (R-504); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492): what comes next is in the foot itself.",
     "pourquoi": "The run, stop, run-again loop closes by composition (R-470, R-478), but H1’s stride stays a gallop, right leg leading, and, at the stop, one arm stays held out.",
     "depuis": []
    },
@@ -2644,6 +2647,15 @@
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-499",
+   "src": "/methode/films/course-rythme-r499.mp4",
+   "affiche": "/methode/films/course-rythme-r499-affiche.jpg",
+   "titre": "H1 finally runs, and no longer gallops",
+   "legende": "Simulated. Three H1 robots run, seen from the side; under each, a strip shows when each foot touches the ground. On the left, the old run lands the right foot just after the left, then makes a single flight: it is a gallop. In the middle the parent, on the right the student that comes from it, land their feet at almost equal intervals, with two flights per stride, like a run; the parent swings its right leg up to head height, the student still up to hip height.",
+   "largeur": 960,
+   "hauteur": 540
+  },
   {
    "etude": "R-494",
    "src": "/methode/films/pousser-frein-r494.mp4",
