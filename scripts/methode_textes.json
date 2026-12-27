@@ -1810,8 +1810,8 @@
       "src": "738676cf46"
     },
     "R-508": {
-      "fr": "Entraîner deux fois plus longtemps la réception de notre petit robot ne range pas sa jambe : 3 réussis sur 8 au lieu de 2, et la jambe touche encore le chariot 5 fois sur 8.",
-      "en": "Training our small robot's receiving policy twice as long does not tidy its leg: 3 successes out of 8 instead of 2, and the leg still touches the cart 5 times out of 8.",
+      "fr": "Entraîner deux fois plus longtemps la réception de notre petit robot ne range pas sa jambe : 3 réussis sur 8 au lieu de 2. Mais sur des départs neufs, avec la main passée au chariot arrêté, elle réussit 9 fois sur 16.",
+      "en": "Training our small robot's receiving policy twice as long does not tidy its leg: 3 successes out of 8 instead of 2. But on new starts, handing over once the cart has stopped, it succeeds 9 times out of 16.",
       "src": "ae67772c6c"
     },
     "R-507": {
@@ -1833,6 +1833,11 @@
       "fr": "Nos réussites tiennent-elles sur des départs jamais vus ? Oui, toutes, mais quatre sur sept seulement au bord : juger sur 8 départs ne suffit pas, on passe à 32.",
       "en": "Do our successes hold on starts never seen before? Yes, all of them, but four out of seven only at the edge: judging on 8 starts is not enough, we move to 32.",
       "src": "724116d90f"
+    },
+    "R-516": {
+      "fr": "Pourquoi notre petit robot tombe-t-il après avoir passé la main ? Pas à cause de départs inconnus : la partie apprise tombe partout, surtout après que sa jambe a touché le chariot, un moment que son entraînement ne lui avait jamais montré.",
+      "en": "Why does our small robot fall after the hand-over? Not because of unfamiliar starts: the learned part falls everywhere, mostly after its leg has touched the cart, a moment its training had never shown it.",
+      "src": "88fd4e8fee"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 15:24",
+  "mis_a_jour": "2026-12-27 15:42",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -570,9 +570,10 @@
         "The ankle lean is confirmed: named in advance, 0.05 rad (about 3°) takes N0.8's chain from a stop to 30 out of 30 on two new seeds (the control: 22 and 15), and the whole range from 0.03 to 0.07 rad passes. It centres the box during the set-down and turns the body's fall after the release away from the right hand. With the real paper box, setting down and letting go therefore pass from a stop; stopping while carrying is missing (R-510, on the processor).",
         "A correction to R-501: the study's seed was favourable. On 16 new starts, the composition leaves the cart at its spot 13 times, but N0.1 standing only 8 times, and succeeds twice. Handing over on a stopped cart (a signal a real robot has) removes half of the faulty steps, but N0.1 falls instead: the wall is the receiving policy itself, which does not stop it away from its starts (R-511, on the processor). Judge a composition on new starts.",
         "Budget does not tidy N0.1's leg at the hand-over: the receiving policy trained 80 M more succeeds on 3 starts out of 8 instead of 2, standing 7 times out of 8, but the leg still touches the cart 5 times out of 8; the curve plateaus (R-508). Next: understand why the receiving policy does not hold away from its starts (R-516), then pay for the leg at the hand-over.",
-        "N0.8 reads a speed command while carrying the paper box and slows by half (from 0.47 to 0.25 m/s), but does not stop: the slow walk loses the box, 28 and 30 times out of 30, and the curve drops (R-512). Next: hand over to a held posture from that slow walk."
+        "N0.8 reads a speed command while carrying the paper box and slows by half (from 0.47 to 0.25 m/s), but does not stop: the slow walk loses the box, 28 and 30 times out of 30, and the curve drops (R-512). Next: hand over to a held posture from that slow walk.",
+        "The wall of N0.1's composition is the receiving policy itself: it falls 4 times in 10 even from its own training states; 74% of its falls follow a leg contact with the cart, and training ended the episode at that contact: it never learned to recover (R-516, on the processor). Neither the bank of states nor the push is to blame. On new starts, the receiving policy trained 80 M longer (508002), handing over on a stopped cart, succeeds 9 times out of 16, standing 14 (R-508 § 7)."
       ],
-      "en_cours": "R-516 (on the processor): why N0.1's receiving policy does not hold away from its starts; for N0.8, handing over to a held posture from R-512's slow walk.",
+      "en_cours": "R-519 (in preparation): a leg contact costs the receiving policy instead of ending its episode; R-517 and R-518 (in preparation) for the tower; for N0.8, handing over to a held posture from R-512's slow walk.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -618,7 +619,8 @@
         "R-510",
         "R-511",
         "R-508",
-        "R-512"
+        "R-512",
+        "R-516"
       ],
       "pistes": [
         {
