@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 04:25",
+  "mis_a_jour": "2026-12-27 05:22",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -535,9 +535,10 @@
         "Paying for not leaning on the object keeps N0.1 upright behind the cart (5 out of 8 up to 10 s; the parent, 0) (R-483). But neither both hands nor a flat cart come: it pushes with its torso, the left hand slid under the block lifting it, tilted 15°, like a wheelbarrow.",
         "Telling N0.8 the box mass (one more value in its observation, like N0.1's stop command) makes a single policy the specialist of both ends: 8 out of 8 climbing at 5 g, 10 g and 20 g, and 5 out of 8 at 50 g, outside the range (R-485). It uses it: telling it 20 g for a 5 g box makes it fall 3 times out of 8. What the mass changes is the legs, not the grip.",
         "A receiving policy learned from pushing states does not hold H1 as it lets go of the cart: 31 to 32 falls out of 32 a second after the hand-over; it learns almost nothing from those states, H1 moving at 1 m/s (R-486). The stop has to come from the push itself.",
-        "The told mass holds a factor of 4 of mass in a single policy (5 to 20 g, R-485), not a factor of 10: from 5 to 50 g, each policy falls back to one end of the range (7 out of 8 at 5 g and 4 at 50 g, or 6 and 7), as without it, even though it reads the mass (R-488)."
+        "The told mass holds a factor of 4 of mass in a single policy (5 to 20 g, R-485), not a factor of 10: from 5 to 50 g, each policy falls back to one end of the range (7 out of 8 at 5 g and 4 at 50 g, or 6 and 7), as without it, even though it reads the mass (R-488).",
+        "The cart's tipping came from its shape: closed underneath, it stays flat under N0.1's hands (tipped 0 to 5 % of the time), and N0.1 pushes it to the threshold without its leg 7 times out of 8 (R-489). But it leans on it as it rolls away and falls, in all 16 starts: the push does not yet know how to brake its own body."
       ],
-      "en_cours": "Queued: N0.1 pushes a cart with no underside to lift (R-489).",
+      "en_cours": "In preparation: a cart that brakes, for N0.1 (R-494).",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483); both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -572,7 +573,8 @@
         "R-483",
         "R-485",
         "R-486",
-        "R-488"
+        "R-488",
+        "R-489"
       ],
       "pistes": [
         {
