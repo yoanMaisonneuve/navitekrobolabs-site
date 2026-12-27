@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 02:56",
+  "mis_a_jour": "2026-12-27 04:01",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -98,10 +98,11 @@
         "Payer la posture après l'arrêt redresse le torse de H1 : tourné de 80° sur le bassin, il revient à 6 à 8°, et l'immobilité tient (R-477). Mais les bras ne vont pas au repos (un bras tendu sur le côté), et le torse penche en arrière de 17°.",
         "Sur N0.1, le robot à imprimer, la boucle marcher, s'arrêter, repartir se ferme par une seule politique : arrêté immobile, il repart en marchant quand la consigne revient, au moins 29 robots sur 32 à chacun des 19 instants de la foulée, sur des départs jamais vus, et aussi quand l'ordre vient plus tard que tout ce qu'il a appris (R-482). Mais il ne s'arrête pas droit : la tête contre sa butée, le torse penché de 23°, un pied sur le talon.",
         "Payer le torse aligné sur le bassin redresse la course de H1 : le torse tourné de 13° au lieu de 57°, toujours à 2 m/s, les 32 debout (R-480). Mais la foulée reste un galop, la jambe droite lancée haut et en tête, et cette course ne s'arrête plus sur consigne.",
-        "Les bras de H1 lui servent à tenir l'arrêt : les baisser d'un coup le fait tomber. Les lui retirer peu à peu, au fil de l'apprentissage, marche : les jambes prennent l'équilibre, 27 à 29 robots sur 32 se tiennent immobiles, les bras au repos et calmes (R-484). Mais la rampe des bras fait tourner le torse, et deux politiques sur trois s'y figent, tordues de 80°."
+        "Les bras de H1 lui servent à tenir l'arrêt : les baisser d'un coup le fait tomber. Les lui retirer peu à peu, au fil de l'apprentissage, marche : les jambes prennent l'équilibre, 27 à 29 robots sur 32 se tiennent immobiles, les bras au repos et calmes (R-484). Mais la rampe des bras fait tourner le torse, et deux politiques sur trois s'y figent, tordues de 80°.",
+        "Sur N0.1, la tête se tient droite à l'arrêt par l'espace d'action, sans coûter l'arrêt ni la reprise ; mais payer le torse et les pieds à plat sous l'arrêt ne déplace pas sa posture : le torse reste penché de 22 à 26°, le pied droit dressé (R-487). Ses pieds tiennent son équilibre : les mettre à plat d'un coup le fait tomber."
       ],
-      "en_cours": "R-487 (en file) : l'arrêt droit de N0.1, la posture payée sous l'arrêt et la tête tenue.",
-      "prochaine_attaque": "La foulée de la course, symétrique (R-480 a redressé le torse, pas les jambes) ; les bras au repos à l'arrêt viennent (R-484), mais leur rampe retord le torse : une rampe plus lente, ou le torse payé pendant la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, la posture payée à l'arrêt (la tête, le torse, les pieds à plat).",
+      "en_cours": "R-491 (en file) : H1, la torsion du torse payée là où la récompense était plate, en reprise de la seule politique droite (484002).",
+      "prochaine_attaque": "La foulée de la course, symétrique (R-480 a redressé le torse, pas les jambes) ; les bras au repos à l'arrêt viennent (R-484), mais leur rampe retord le torse : une rampe plus lente, ou le torse payé pendant la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, une mère debout à plat depuis le keyframe, ou les chevilles mises à plat peu à peu, au fil de l'apprentissage (R-487).",
       "etudes": [
         "R-424",
         "R-425",
@@ -121,7 +122,8 @@
         "R-477",
         "R-482",
         "R-480",
-        "R-484"
+        "R-484",
+        "R-487"
       ],
       "pistes": [
         {
@@ -541,9 +543,10 @@
         "Partir du spécialiste de la boîte de papier (5 g) puis élargir la masse jusqu'à 20 g garde un bout de la plage par graine, pas les deux : l'une porte encore 5 g 7 fois sur 8 et lâche 20 g, l'autre porte 20 g 8 fois sur 8 et 5 g 6 fois ; les deux portent 10 g 8 fois sur 8 (R-479). La politique ne voit pas la masse. Et la boîte n'est jamais tenue à plat : penchée d'environ 50° sur le palier.",
         "Payer l'arrêt du chariot à sa place apprend à H1 à l'arrêter près d'elle (à 20 à 65 cm, au lieu de 4,7 m) ; mais il le lâche et tombe en arrière, dans les 16 départs (R-481) : ses dernières poussées le renvoient en arrière, et la récompense ne paie plus rien une fois le chariot au-delà de sa place.",
         "Payer de ne pas s'appuyer sur l'objet garde N0.1 debout derrière le chariot (5 sur 8 jusqu'à 10 s ; la mère, 0) (R-483). Mais ni les deux mains ni le chariot à plat ne viennent : il pousse du torse, la main gauche glissée sous le bloc qui le soulève, basculé de 15°, comme une brouette.",
-        "Dire à N0.8 la masse de la boîte (une valeur de plus dans sa mesure, comme la consigne d'arrêt de N0.1) fait d'une seule politique la spécialiste des deux bouts : 8 sur 8 en montant à 5 g, à 10 g et à 20 g, et 5 sur 8 à 50 g, hors de la plage (R-485). Elle s'en sert : lui dire 20 g pour une boîte de 5 g la fait tomber 3 fois sur 8. Ce que la masse change, ce sont les jambes, pas la prise."
+        "Dire à N0.8 la masse de la boîte (une valeur de plus dans sa mesure, comme la consigne d'arrêt de N0.1) fait d'une seule politique la spécialiste des deux bouts : 8 sur 8 en montant à 5 g, à 10 g et à 20 g, et 5 sur 8 à 50 g, hors de la plage (R-485). Elle s'en sert : lui dire 20 g pour une boîte de 5 g la fait tomber 3 fois sur 8. Ce que la masse change, ce sont les jambes, pas la prise.",
+        "Une réception apprise depuis des états de la poussée ne retient pas H1 au lâcher du chariot : 31 à 32 chutes sur 32 une seconde après le relais ; elle n'apprend presque rien de ces états, H1 lancé à 1 m/s (R-486). L'arrêt doit venir de la poussée elle-même."
       ],
-      "en_cours": "En file : H1 qui se tient debout derrière le chariot arrêté (R-486) ; la masse dite jusqu'à 50 g (R-488). En préparation : un chariot sans porte-à-faux pour N0.1 (R-489).",
+      "en_cours": "En file : la masse dite jusqu'à 50 g (R-488) ; N0.1 pousse un chariot sans dessous à soulever (R-489).",
       "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465) ; pour N0.1, pousser avec les bras une boîte légère, le pied interdit (R-467) ; pour H1, le chariot droit payé (son lacet) et une poussée centrée (R-469) ; pour N0.1, l'appui est acquis (R-483) ; les deux mains et une poussée qui ne soulève pas restent : les payer sur tout le geste, ou un chariot à poignées à sa portée (R-483) ; pour N0.8, la masse dite fait la spécialiste des deux bouts (R-485) : l'étendre à 50 g, puis l'estimer au lieu de la dire ; et tenir la boîte à plat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -576,7 +579,8 @@
         "R-479",
         "R-481",
         "R-483",
-        "R-485"
+        "R-485",
+        "R-486"
       ],
       "pistes": [
         {
