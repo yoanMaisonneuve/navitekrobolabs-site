@@ -374,16 +374,16 @@
         "titre": "Composer et enchaîner",
         "question": "Un geste fait de pièces connues coûte-t-il moins qu'un geste appris de zéro ?",
         "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l'arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l'immobilité, s'arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d'avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l'immobilité des pieds ne l'immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470), que la posture payée après l'arrêt redresse, sauf les bras (R-477) ; N0.1 s'arrête déjà immobile par une seule politique (R-451, au juge strict), et la même politique le fait repartir, au moins 29 sur 32 à chaque instant, sur des départs jamais vus (R-482), mais il ne s'arrête pas droit (la tête contre sa butée, le torse penché) ; la même réception ne passe pas à N0.8 qui marche avec la boîte (0 sur 23, R-472) ; la boucle courir, s'arrêter, repartir se ferme sur H1 par composition, au moins 20 sur 32 à chaque instant (R-478), mais sa course est un galop de côté ; payer le torse face à la course le redresse (13° au lieu de 57°), pas la foulée, qui reste un galop, la jambe droite en tête (R-480). La marche avec la forme ne démarre pas de la pose debout (R-424)."
+        "brouillard": "Depuis 2,2 m/s, H1 ne s'arrête pas : ni par le passage de main (R-432 ; les robots qu'on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l'immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d'avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l'immobilité des pieds ne l'immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470), que la posture payée après l'arrêt redresse, sauf les bras (R-477), que l'espace d'action met au repos peu à peu, les jambes prenant l'équilibre, mais leur rampe retord le torse sur deux graines sur trois (R-484) ; N0.1 s'arrête déjà immobile par une seule politique (R-451, au juge strict), et la même politique le fait repartir, au moins 29 sur 32 à chaque instant, sur des départs jamais vus (R-482), mais il ne s'arrête pas droit (la tête contre sa butée, le torse penché) ; la même réception ne passe pas à N0.8 qui marche avec la boîte (0 sur 23, R-472) ; la boucle courir, s'arrêter, repartir se ferme sur H1 par composition, au moins 20 sur 32 à chaque instant (R-478), mais sa course est un galop de côté ; payer le torse face à la course le redresse (13° au lieu de 57°), pas la foulée, qui reste un galop, la jambe droite en tête (R-480). La marche avec la forme ne démarre pas de la pose debout (R-424)."
       },
       "en": {
         "court": "Compose",
         "titre": "Composing and chaining",
         "question": "Does a movement made of known pieces cost less than one learned from scratch?",
         "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet's stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470), which paying for posture after the stop straightens, except the arms (R-477); N0.1 already stops still with a single policy (R-451, by the strict judge), and the same policy starts it walking again, at least 29 out of 32 at every instant, on unseen starts (R-482), but it does not stop upright (head against its stop, torso leaning); the same receiving policy does not carry over to N0.8 walking with the box (0 out of 23, R-472); the run, stop, run-again loop closes on H1 by composition, at least 20 out of 32 at every instant (R-478), but its run is a sideways gallop; paying for the torso facing the run straightens it (13° instead of 57°), not the stride, which stays a gallop, right leg leading (R-480). The walk with the human form does not start from the standing pose (R-424)."
+        "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet's stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470), which paying for posture after the stop straightens, except the arms (R-477), which the action space brings to rest little by little, the legs taking over balance, but their ramp twists the torso again on two seeds out of three (R-484); N0.1 already stops still with a single policy (R-451, by the strict judge), and the same policy starts it walking again, at least 29 out of 32 at every instant, on unseen starts (R-482), but it does not stop upright (head against its stop, torso leaning); the same receiving policy does not carry over to N0.8 walking with the box (0 out of 23, R-472); the run, stop, run-again loop closes on H1 by composition, at least 20 out of 32 at every instant (R-478), but its run is a sideways gallop; paying for the torso facing the run straightens it (13° instead of 57°), not the stride, which stays a gallop, right leg leading (R-480). The walk with the human form does not start from the standing pose (R-424)."
       },
-      "src": "8455d182ac"
+      "src": "d42a164a08"
     },
     "transfert": {
       "fr": {
@@ -469,7 +469,7 @@
           "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner, avec l'objet réel."
         },
         {
-          "quoi": "La course : le torse face à la course vient (R-480), la foulée reste un galop ; l'arrêt droit : le torse vient (R-477), les bras restent (R-484) ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l'arrêt droit.",
+          "quoi": "La course : le torse face à la course vient (R-480), la foulée reste un galop ; l'arrêt droit : le torse vient (R-477), les bras viennent par l'espace d'action, mais leur rampe retord le torse (R-484) ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l'arrêt droit.",
           "pourquoi": "La boucle courir, s'arrêter, repartir se ferme par composition (R-470, R-478), mais la foulée de H1 reste un galop, la jambe droite en tête, et, à l'arrêt, un bras reste tendu."
         },
         {
@@ -496,7 +496,7 @@
           "pourquoi": "N0.8's course: its movements are there one by one, they need chaining, with the real object."
         },
         {
-          "quoi": "The run: the torso facing the run comes (R-480), the stride stays a gallop; an upright stop: the torso comes (R-477), the arms remain (R-484); the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop.",
+          "quoi": "The run: the torso facing the run comes (R-480), the stride stays a gallop; an upright stop: the torso comes (R-477), the arms come through the action space, but their ramp twists the torso (R-484); the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop.",
           "pourquoi": "The run, stop, run-again loop closes by composition (R-470, R-478), but H1's stride stays a gallop, right leg leading, and, at the stop, one arm stays held out."
         },
         {
@@ -509,7 +509,7 @@
         }
       ]
     },
-    "src": "ec1aee3c5c"
+    "src": "a9edc31b17"
   },
   "films": {
     "R-435": {
@@ -962,6 +962,17 @@
         "legende": "Simulated. N0.8 climbs three steps carrying a box, and is told its mass (R-485). Top, the same policy at 5 g and at 20 g, the told mass right: it climbs the same way and keeps the box. Bottom left, it is told 20 g for a 5 g box: its foot lands on the edge of the step and it falls. Bottom right, the earlier policy, not told the mass, at 20 g: the box slips out of its hands. The same start in all four panels, replayed on a processor, 10 s."
       },
       "src": "49d1d804d2"
+    },
+    "R-484": {
+      "fr": {
+        "titre": "H1 s'arrête les bras au repos ; le torse tourne quand ils descendent",
+        "legende": "Simulé. H1, lancé à 2,2 m/s, s'arrête sur ordre. À gauche, avant (R-477) : le torse droit, mais un bras tendu qui l'aide à tenir. Au milieu et à droite, R-484 : on lui retire les bras de l'équilibre peu à peu pendant l'apprentissage, puis on les ramène au repos après l'arrêt. Les jambes prennent le relais, plus aucun servo des bras ne force. Mais pendant que les bras descendent, le torse tourne : l'une revient droite, l'autre se fige tordue. Le même départ dans les trois colonnes, rejoué sur processeur, 12 s."
+      },
+      "en": {
+        "titre": "H1 stops with its arms at rest; the torso turns as they come down",
+        "legende": "Simulated. H1, launched at 2.2 m/s, stops on command. Left, before (R-477): torso straight, but one arm held out, helping it hold. Middle and right, R-484: its arms are taken out of the balance little by little during training, then brought to rest after the stop. The legs take over, no arm servo strains any more. But while the arms come down, the torso turns: one comes back straight, the other freezes twisted. The same start in all three columns, replayed on a processor, 12 s."
+      },
+      "src": "b40dd745d6"
     }
   },
   "etudes": {
@@ -1619,6 +1630,11 @@
       "fr": "Dire à N0.8 la masse de la boîte fait d'une seule politique la spécialiste de 5 g et de 20 g (8 sur 8 aux deux) ; la masse dite fausse la fait tomber.",
       "en": "Telling N0.8 the box mass makes a single policy the specialist of both 5 g and 20 g (8 out of 8 at each); a wrong told mass makes it fall.",
       "src": "9ec9bc4307"
+    },
+    "R-484": {
+      "fr": "Retirer les bras de H1 de l'équilibre peu à peu : les jambes le prennent, les bras au repos et calmes ; mais leur rampe retord le torse, sur deux graines sur trois.",
+      "en": "Taking H1's arms out of the balance little by little: the legs take over, arms at rest and calm; but their ramp twists the torso again, on two seeds out of three.",
+      "src": "b1f7aa5671"
     }
   }
 }

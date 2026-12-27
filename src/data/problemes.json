@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 02:20",
+  "mis_a_jour": "2026-12-27 02:56",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -97,10 +97,11 @@
         "La boucle se ferme sur H1 par la seule composition : il court, s'arrête immobile sur ordre, puis repart en courant sur ordre quand la course reprend la main, au moins 20 robots sur 32 à chacun des 33 instants de la foulée, sur des départs jamais vus (R-478). Mais le film montre que sa course est un galop de côté, le torse tourné d'environ 80°, la jambe droite lancée haut.",
         "Payer la posture après l'arrêt redresse le torse de H1 : tourné de 80° sur le bassin, il revient à 6 à 8°, et l'immobilité tient (R-477). Mais les bras ne vont pas au repos (un bras tendu sur le côté), et le torse penche en arrière de 17°.",
         "Sur N0.1, le robot à imprimer, la boucle marcher, s'arrêter, repartir se ferme par une seule politique : arrêté immobile, il repart en marchant quand la consigne revient, au moins 29 robots sur 32 à chacun des 19 instants de la foulée, sur des départs jamais vus, et aussi quand l'ordre vient plus tard que tout ce qu'il a appris (R-482). Mais il ne s'arrête pas droit : la tête contre sa butée, le torse penché de 23°, un pied sur le talon.",
-        "Payer le torse aligné sur le bassin redresse la course de H1 : le torse tourné de 13° au lieu de 57°, toujours à 2 m/s, les 32 debout (R-480). Mais la foulée reste un galop, la jambe droite lancée haut et en tête, et cette course ne s'arrête plus sur consigne."
+        "Payer le torse aligné sur le bassin redresse la course de H1 : le torse tourné de 13° au lieu de 57°, toujours à 2 m/s, les 32 debout (R-480). Mais la foulée reste un galop, la jambe droite lancée haut et en tête, et cette course ne s'arrête plus sur consigne.",
+        "Les bras de H1 lui servent à tenir l'arrêt : les baisser d'un coup le fait tomber. Les lui retirer peu à peu, au fil de l'apprentissage, marche : les jambes prennent l'équilibre, 27 à 29 robots sur 32 se tiennent immobiles, les bras au repos et calmes (R-484). Mais la rampe des bras fait tourner le torse, et deux politiques sur trois s'y figent, tordues de 80°."
       ],
-      "en_cours": "R-484 (en file) : les bras de H1 au repos à l'arrêt, retirés peu à peu de l'équilibre ; R-487 (en préparation) : l'arrêt droit de N0.1.",
-      "prochaine_attaque": "La foulée de la course, symétrique (R-480 a redressé le torse, pas les jambes) ; les bras au repos à l'arrêt, après un diagnostic : libres, ou contrepoids ? (R-484) ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, la posture payée à l'arrêt (la tête, le torse, les pieds à plat).",
+      "en_cours": "R-487 (en file) : l'arrêt droit de N0.1, la posture payée sous l'arrêt et la tête tenue.",
+      "prochaine_attaque": "La foulée de la course, symétrique (R-480 a redressé le torse, pas les jambes) ; les bras au repos à l'arrêt viennent (R-484), mais leur rampe retord le torse : une rampe plus lente, ou le torse payé pendant la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, la posture payée à l'arrêt (la tête, le torse, les pieds à plat).",
       "etudes": [
         "R-424",
         "R-425",
@@ -119,7 +120,8 @@
         "R-478",
         "R-477",
         "R-482",
-        "R-480"
+        "R-480",
+        "R-484"
       ],
       "pistes": [
         {
