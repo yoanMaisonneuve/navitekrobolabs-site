@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 19:02",
+  "mis_a_jour": "2026-12-26 20:09",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -93,10 +93,11 @@
         "Also paying for the feet's stillness when the target speed is zero does not make H1 stand still (R-464): one seed trots with a limp in small steps and still moves forward 13 to 19 cm per second, its feet three times lower; the other loses its run and walks backwards. No robot still out of 64.",
         "Without any training, a composition (the run, then a standing policy that takes over when the target speed is zero and both feet are on the ground) already makes 14 robots out of 32 stand still on average, at least 8, where a single policy makes none (R-470, on a processor).",
         "H1 launched at 2.2 m/s stops still on command at each of the 33 instants of its stride, 31 to 32 robots out of 32, no falls, when the running policy hands over to a receiving policy trained from states taken at the hand-over (R-470). It stops without taking a step, in 0.6 s, but in a twisted posture (torso turned 80° on the hips, one arm raised).",
-        "On N0.1, a single policy is enough: R-451's already stands still on command by the strict feet judge, 31 robots out of 32 on average (measured on 26.12 while preparing R-474, which was not launched)."
+        "On N0.1, a single policy is enough: R-451's already stands still on command by the strict feet judge, 31 robots out of 32 on average (measured on 26.12 while preparing R-474, which was not launched).",
+        "The loop closes on H1 by composition alone: it runs, stops still on command, then runs again on command when the running policy takes back over, at least 20 robots out of 32 at each of the 33 instants of the stride, on unseen starts (R-478). But the film shows its run is a sideways gallop, torso turned about 80°, the right leg thrown high."
       ],
-      "en_cours": "Nothing queued on P2: an upright posture after the hand-over, and resuming the run from the stop, to be written.",
-      "prochaine_attaque": "An upright posture after the hand-over (torso aligned, arms by the sides); resuming the run from the stop (the hand-over the other way); the same chain on N0.8.",
+      "en_cours": "R-477 (queued): an upright stop, posture paid for at the hand-over.",
+      "prochaine_attaque": "A human run (torso facing the run, no more sideways gallop); an upright stop (R-477); then the loop on N0.1.",
       "etudes": [
         "R-424",
         "R-425",
@@ -111,7 +112,8 @@
         "R-458",
         "R-463",
         "R-464",
-        "R-470"
+        "R-470",
+        "R-478"
       ],
       "pistes": [
         {

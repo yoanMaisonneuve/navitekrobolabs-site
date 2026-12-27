@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 19:02",
+  "mis_a_jour": "2026-12-26 20:09",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -93,10 +93,11 @@
         "Payer aussi l'immobilité des pieds quand la vitesse visée est nulle n'immobilise pas H1 (R-464) : une graine trottine en boitant à petits pas et avance encore de 13 à 19 cm par seconde, les pieds trois fois plus bas ; l'autre perd sa course et recule. Aucun robot immobile sur 64.",
         "Sans rien apprendre, une composition (la course, puis une politique debout qui prend la main quand la vitesse visée est nulle et que les deux pieds sont au sol) immobilise déjà 14 robots sur 32 en moyenne, au moins 8, là où une seule politique n'en immobilise aucun (R-470, au processeur).",
         "H1 lancé à 2,2 m/s s'arrête immobile sur ordre à chacun des 33 instants de sa foulée, 31 à 32 robots sur 32, sans chute, quand la politique qui court passe la main à une politique de réception apprise à partir d'états pris au relais (R-470). Il s'arrête sans faire un pas, en 0,6 s, mais dans une posture tordue (le torse tourné de 80° sur les hanches, un bras levé).",
-        "Sur N0.1, une seule politique suffit : celle de R-451 se tient déjà immobile sur consigne au juge strict des pieds, 31 robots sur 32 en moyenne (mesuré le 26.12 en préparant R-474, qui n'a pas été lancée)."
+        "Sur N0.1, une seule politique suffit : celle de R-451 se tient déjà immobile sur consigne au juge strict des pieds, 31 robots sur 32 en moyenne (mesuré le 26.12 en préparant R-474, qui n'a pas été lancée).",
+        "La boucle se ferme sur H1 par la seule composition : il court, s'arrête immobile sur ordre, puis repart en courant sur ordre quand la course reprend la main, au moins 20 robots sur 32 à chacun des 33 instants de la foulée, sur des départs jamais vus (R-478). Mais le film montre que sa course est un galop de côté, le torse tourné d'environ 80°, la jambe droite lancée haut."
       ],
-      "en_cours": "Rien en file sur P2 : la posture debout droite après la réception, et la course reprise depuis l'arrêt, à écrire.",
-      "prochaine_attaque": "La posture droite après la réception (le torse aligné, les bras le long du corps) ; la course reprise depuis l'arrêt (le relais dans l'autre sens) ; la même chaîne sur N0.8.",
+      "en_cours": "R-477 (en file) : l'arrêt droit, la posture payée à la réception.",
+      "prochaine_attaque": "La course humaine (le torse face à la course, plus de galop de côté) ; l'arrêt droit (R-477) ; puis la boucle sur N0.1.",
       "etudes": [
         "R-424",
         "R-425",
@@ -111,7 +112,8 @@
         "R-458",
         "R-463",
         "R-464",
-        "R-470"
+        "R-470",
+        "R-478"
       ],
       "pistes": [
         {

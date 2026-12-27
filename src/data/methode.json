@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 19:02",
- "n_etudes": 148,
+ "calcule": "2026-12-26 20:09",
+ "n_etudes": 150,
  "cases_possibles": 81,
  "compte": {
   "score": 15,
@@ -354,6 +354,7 @@
   "N0.8|G09": {
    "etat": "score",
    "etudes": [
+    "R-479",
     "R-473",
     "R-471",
     "R-466",
@@ -420,6 +421,7 @@
   "H1|G04": {
    "etat": "score",
    "etudes": [
+    "R-478",
     "R-477",
     "R-470",
     "R-464",
@@ -1628,6 +1630,21 @@
    "resume": "la posture payée à la réception, H1 lancé s’arrête-t-il immobile et droit à chacun des 33 instants de la foulée",
    "reponse": null,
    "brut": true
+  },
+  "R-479": {
+   "id": "R-479",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "en reprise du spécialiste de 5 g, la masse entre 5 et 20 g, N0.8 porte-t-il la boîte en montant 7 fois sur 8 à 5 g et à 20 g",
+   "reponse": null,
+   "brut": true
+  },
+  "R-478": {
+   "id": "R-478",
+   "date": "2026-12-26",
+   "etat": "score",
+   "resume": "La boucle se ferme sur H1 par la seule composition : il court, s’arrête immobile sur ordre, puis repart en courant sur ordre, au moins 20 robots sur 32 à chaque instant de la foulée, sur des départs jamais vus. Le film montre que sa course est un galop de côté.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -1639,14 +1656,14 @@
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
    "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient : N0.8 monte l’escalier la boîte en main et la garde sur le palier, 7 sur 8, après 40 M de plus (R-456, R-462), la boîte pincée entre ses mains et inclinée ; sur trois marches de 3,4 cm, la hauteur humaine de son échelle, il monte la boîte en main 5 fois sur 8 (R-466), les chutes venant d’un pied posé au bord d’une marche ; avec la vraie boîte de papier de 5 g, 7 fois sur 8 (R-471) ; appris sur une plage de 5 à 50 g, robuste à la lourde (8 sur 8) mais moins bon à 5 g (5 sur 8, R-473). Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; N0.1, le robot à imprimer, porte la boîte aussi, 8 sur 8, ses servos saturés (R-461) ; H1 ne la pousse pas, il la lance d’un coup de pied et elle s’arrête 12 cm avant le seuil (R-465) ; N0.1 la pousse jusqu’au seuil 2 fois sur 8, à petits coups de pied (R-467) ; payer l’effort lisse ses consignes sans désaturer ses servos, et il colle la tête à sa butée (R-468) ; le pied interdit, H1 pousse un chariot sans pied et lui fait passer le seuil, mais du torse et de biais, et le chariot se renverse (R-469).",
    "brut": false,
-   "n": 57,
+   "n": 58,
    "compte": {
     "acquis": 3,
     "score": 22,
     "processeur+": 1,
     "mur": 24,
     "processeur-": 2,
-    "ouverte": 3,
+    "ouverte": 4,
     "retiree": 2
    },
    "points": [
@@ -1877,6 +1894,10 @@
     {
      "id": "R-476",
      "etat": "ouverte"
+    },
+    {
+     "id": "R-479",
+     "etat": "ouverte"
     }
    ]
   },
@@ -1886,12 +1907,12 @@
    "titre": "Composer et enchaîner",
    "question": "Un geste fait de pièces connues coûte-t-il moins qu’un geste appris de zéro ?",
    "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l’immobilité des pieds ne l’immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470) ; N0.1 s’arrête déjà immobile par une seule politique (R-451, au juge strict) ; la même réception ne passe pas à N0.8 qui marche avec la boîte (0 sur 23, R-472). La marche avec la forme ne démarre pas de la pose debout (R-424).",
+   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l’immobilité des pieds ne l’immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470) ; N0.1 s’arrête déjà immobile par une seule politique (R-451, au juge strict) ; la même réception ne passe pas à N0.8 qui marche avec la boîte (0 sur 23, R-472) ; la boucle courir, s’arrêter, repartir se ferme sur H1 par composition, au moins 20 sur 32 à chaque instant (R-478), mais sa course est un galop de côté. La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
-   "n": 25,
+   "n": 26,
    "compte": {
     "acquis": 3,
-    "score": 9,
+    "score": 10,
     "mur": 11,
     "processeur-": 1,
     "ouverte": 1
@@ -1996,6 +2017,10 @@
     {
      "id": "R-472",
      "etat": "mur"
+    },
+    {
+     "id": "R-478",
+     "etat": "score"
     }
    ]
   },
@@ -2329,8 +2354,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 19:02",
-  "apres": "R-472",
+  "date": "2026-12-26 20:09",
+  "apres": "R-478",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2345,8 +2370,8 @@
     "depuis": []
    },
    {
-    "quoi": "La posture droite après la réception, et la course reprise depuis l’arrêt (le relais dans l’autre sens) ; puis la même chaîne sur N0.8.",
-    "pourquoi": "H1 s’arrête immobile par une réception (R-470), mais tordu ; N0.1 s’arrête déjà par une seule politique (R-451).",
+    "quoi": "La course humaine (le torse face à la course, plus de galop de côté) ; l’arrêt droit (R-477, en file) ; puis la boucle sur N0.1.",
+    "pourquoi": "La boucle courir, s’arrêter, repartir se ferme par composition (R-470, R-478), mais la course de H1 est un galop de côté, le torse tourné de 80°.",
     "depuis": []
    },
    {
@@ -2360,14 +2385,19 @@
     "depuis": []
    }
   ],
-  "depuis": [
-   "R-475",
-   "R-476",
-   "R-477"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-478",
+   "src": "/methode/films/boucle-h1-r478.mp4",
+   "affiche": "/methode/films/boucle-h1-r478-affiche.jpg",
+   "titre": "H1 court, s’arrête, repart : la boucle par composition",
+   "legende": "Simulé. H1 court, reçoit l’ordre de s’arrêter, une politique de réception le tient immobile, puis, à l’ordre de repartir, la course reprend la main et le relance à 2 m/s (R-478) ; au moins 20 robots sur 32 le font, à chaque instant de la foulée, sur des départs jamais vus. Le film montre aussi que cette course n’est pas humaine : un galop de côté, le torse tourné d’environ 80°, la jambe droite lancée haut ; à la reprise, le premier pas part en arrière. Un robot médian, rejoué sur processeur, 16 s.",
+   "largeur": 960,
+   "hauteur": 540
+  },
   {
    "etude": "R-473",
    "src": "/methode/films/masses-n08-r473.mp4",
