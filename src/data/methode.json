@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 18:18",
- "n_etudes": 145,
+ "calcule": "2026-12-26 19:00",
+ "n_etudes": 148,
  "cases_possibles": 81,
  "compte": {
   "score": 15,
@@ -283,6 +283,7 @@
   "N0.1|G10": {
    "etat": "mur",
    "etudes": [
+    "R-476",
     "R-467"
    ]
   },
@@ -419,6 +420,7 @@
   "H1|G04": {
    "etat": "score",
    "etudes": [
+    "R-477",
     "R-470",
     "R-464",
     "R-463",
@@ -457,6 +459,7 @@
   "H1|G10": {
    "etat": "score",
    "etudes": [
+    "R-475",
     "R-469",
     "R-465"
    ]
@@ -1591,16 +1594,39 @@
   "R-473": {
    "id": "R-473",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "la masse tirée au hasard entre 5 et 50 g, N0.8 porte-t-il la boîte en montant aussi bien à 5 g qu’à 50 g",
-   "reponse": null,
-   "brut": true
+   "etat": "score",
+   "resume": "Appris avec une masse de boîte tirée au hasard entre 5 et 50 g, le porter en montant devient robuste à la lourde (8 sur 8 à 25 et 50 g) mais moins bon sur la boîte de papier (5 sur 8), là où le spécialiste de 5 g fait 7, 7 et 4 : spécialiste ou robuste.",
+   "reponse": "non"
   },
   "R-472": {
    "id": "R-472",
    "date": "2026-12-26",
    "etat": "ouverte",
    "resume": "une réception apprise à arrêter N0.8 qui marche avec la boîte ouvre-t-elle le maillon porter → poser",
+   "reponse": null,
+   "brut": true
+  },
+  "R-475": {
+   "id": "R-475",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "le cap, le centre et les bras payés, H1 pousse-t-il le chariot droit jusqu’au seuil, sans le pied",
+   "reponse": null,
+   "brut": true
+  },
+  "R-476": {
+   "id": "R-476",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "la jambe interdite, N0.1 pousse-t-il un chariot avec les bras sur 48,2 cm, droit, sans le renverser ni tomber",
+   "reponse": null,
+   "brut": true
+  },
+  "R-477": {
+   "id": "R-477",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "la posture payée à la réception, H1 lancé s’arrête-t-il immobile et droit à chacun des 33 instants de la foulée",
    "reponse": null,
    "brut": true
   }
@@ -1612,16 +1638,16 @@
    "titre": "La bibliothèque de gestes",
    "question": "Chaque geste s’apprend-il, avec la forme d’un humain, sur chaque corps ?",
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
-   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient : N0.8 monte l’escalier la boîte en main et la garde sur le palier, 7 sur 8, après 40 M de plus (R-456, R-462), la boîte pincée entre ses mains et inclinée ; sur trois marches de 3,4 cm, la hauteur humaine de son échelle, il monte la boîte en main 5 fois sur 8 (R-466), les chutes venant d’un pied posé au bord d’une marche ; avec la vraie boîte de papier de 5 g, 7 fois sur 8 (R-471). Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; N0.1, le robot à imprimer, porte la boîte aussi, 8 sur 8, ses servos saturés (R-461) ; H1 ne la pousse pas, il la lance d’un coup de pied et elle s’arrête 12 cm avant le seuil (R-465) ; N0.1 la pousse jusqu’au seuil 2 fois sur 8, à petits coups de pied (R-467) ; payer l’effort lisse ses consignes sans désaturer ses servos, et il colle la tête à sa butée (R-468) ; le pied interdit, H1 pousse un chariot sans pied et lui fait passer le seuil, mais du torse et de biais, et le chariot se renverse (R-469).",
+   "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient : N0.8 monte l’escalier la boîte en main et la garde sur le palier, 7 sur 8, après 40 M de plus (R-456, R-462), la boîte pincée entre ses mains et inclinée ; sur trois marches de 3,4 cm, la hauteur humaine de son échelle, il monte la boîte en main 5 fois sur 8 (R-466), les chutes venant d’un pied posé au bord d’une marche ; avec la vraie boîte de papier de 5 g, 7 fois sur 8 (R-471) ; appris sur une plage de 5 à 50 g, robuste à la lourde (8 sur 8) mais moins bon à 5 g (5 sur 8, R-473). Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; N0.1, le robot à imprimer, porte la boîte aussi, 8 sur 8, ses servos saturés (R-461) ; H1 ne la pousse pas, il la lance d’un coup de pied et elle s’arrête 12 cm avant le seuil (R-465) ; N0.1 la pousse jusqu’au seuil 2 fois sur 8, à petits coups de pied (R-467) ; payer l’effort lisse ses consignes sans désaturer ses servos, et il colle la tête à sa butée (R-468) ; le pied interdit, H1 pousse un chariot sans pied et lui fait passer le seuil, mais du torse et de biais, et le chariot se renverse (R-469).",
    "brut": false,
-   "n": 56,
+   "n": 58,
    "compte": {
     "acquis": 3,
-    "score": 21,
+    "score": 22,
     "processeur+": 1,
     "mur": 24,
     "processeur-": 2,
-    "ouverte": 3,
+    "ouverte": 4,
     "retiree": 2
    },
    "points": [
@@ -1843,10 +1869,18 @@
     },
     {
      "id": "R-473",
-     "etat": "ouverte"
+     "etat": "score"
     },
     {
      "id": "R-472",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-475",
+     "etat": "ouverte"
+    },
+    {
+     "id": "R-476",
      "etat": "ouverte"
     }
    ]
@@ -2296,8 +2330,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 18:18",
-  "apres": "R-471",
+  "date": "2026-12-26 19:00",
+  "apres": "R-473",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2307,7 +2341,7 @@
   ],
   "cap": [
    {
-    "quoi": "Porter en montant 3,4 cm avec la vraie boîte de papier vient, 7 fois sur 8 (R-471) ; en file : la masse au hasard (R-473), la chaîne et sa réception (R-472) ; puis la chaîne entière avec la boîte légère.",
+    "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la plage de masses rend robuste mais moins bon à 5 g (R-473) ; en file : la chaîne et sa réception (R-472) ; puis la chaîne entière avec la boîte légère.",
     "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner, avec l’objet réel.",
     "depuis": []
    },
@@ -2328,12 +2362,23 @@
    }
   ],
   "depuis": [
-   "R-473",
-   "R-472"
+   "R-472",
+   "R-475",
+   "R-476",
+   "R-477"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-473",
+   "src": "/methode/films/masses-n08-r473.mp4",
+   "affiche": "/methode/films/masses-n08-r473-affiche.jpg",
+   "titre": "N0.8, la même politique, trois masses de boîte",
+   "legende": "Simulé. La même politique de N0.8, apprise avec une boîte dont la masse change au hasard entre 5 et 50 g, rejouée au même départ avec trois boîtes : 5 g (la boîte de papier réelle), 25 g et 50 g (R-473). Les trois montées réussissent et se ressemblent ; à 5 g, il pose les pieds plus près du bord des marches. Au compte de 8 départs : 5, 8 et 8 réussis ; la politique apprise à 5 g seulement fait 7, 7 et 4. Rejoué sur processeur, 10 s.",
+   "largeur": 960,
+   "hauteur": 436
+  },
   {
    "etude": "R-471",
    "src": "/methode/films/porter-escalier34-leger-n08-r471.mp4",
