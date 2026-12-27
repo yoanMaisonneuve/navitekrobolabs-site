@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 05:22",
+  "mis_a_jour": "2026-12-27 06:25",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -99,10 +99,11 @@
         "On N0.1, the robot to be printed, the walk, stop, walk-again loop closes with a single policy: stopped still, it walks again when the command comes back, at least 29 robots out of 32 at each of the 19 instants of the stride, on unseen starts, and also when the command comes later than anything it learned (R-482). But it does not stop upright: head against its stop, torso leaning 23°, one foot on its heel.",
         "Paying for the torso aligned on the pelvis straightens H1's run: torso turned 13° instead of 57°, still at 2 m/s, all 32 upright (R-480). But the stride stays a gallop, right leg thrown high and leading, and this run no longer stops on command.",
         "H1's arms help it hold the stop: lowering them at once makes it fall. Taking them away little by little, over training, works: the legs take over balance, 27 to 29 robots out of 32 stand still, arms at rest and calm (R-484). But the arm ramp turns the torso, and two policies out of three freeze there, twisted 80°.",
-        "On N0.1, the head is held straight at the stop by the action space, without costing the stop or the restart; but paying for the torso and flat feet under the stop does not move its posture: the torso still leans 22 to 26°, the right foot raised (R-487). Its feet hold its balance: flattening them at once makes it fall."
+        "On N0.1, the head is held straight at the stop by the action space, without costing the stop or the restart; but paying for the torso and flat feet under the stop does not move its posture: the torso still leans 22 to 26°, the right foot raised (R-487). Its feet hold its balance: flattening them at once makes it fall.",
+        "Paying for the torso twist where the reward was flat keeps H1 stopped with its torso square to the hips, arms at rest, on both seeds: 29.6 to 31.2 robots out of 32 standing still, fewer falls than the parent (R-491). But it stops crouched, leaning back 27 to 31°, and bringing the arms down still twists the torso as it goes (40 to 48°)."
       ],
-      "en_cours": "R-491 (queued): H1, the torso twist paid for where the reward was flat, resumed from the only upright policy (484002).",
-      "prochaine_attaque": "A symmetric stride (R-480 straightened the torso, not the legs); arms at rest at the stop come (R-484), but their ramp twists the torso: a slower ramp, or the torso paid for during the ramp; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, a parent standing flat from the keyframe, or the ankles flattened little by little over training (R-487).",
+      "en_cours": "R-492 (judging): N0.1's ankles held flat under the stop; R-493 (queued): H1's symmetric stride.",
+      "prochaine_attaque": "A symmetric stride (R-480 straightened the torso, not the legs); arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, a parent standing flat from the keyframe, or the ankles flattened little by little over training (R-487).",
       "etudes": [
         "R-424",
         "R-425",
@@ -123,7 +124,8 @@
         "R-482",
         "R-480",
         "R-484",
-        "R-487"
+        "R-487",
+        "R-491"
       ],
       "pistes": [
         {

@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 05:22",
+  "mis_a_jour": "2026-12-27 06:25",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -99,10 +99,11 @@
         "Sur N0.1, le robot à imprimer, la boucle marcher, s'arrêter, repartir se ferme par une seule politique : arrêté immobile, il repart en marchant quand la consigne revient, au moins 29 robots sur 32 à chacun des 19 instants de la foulée, sur des départs jamais vus, et aussi quand l'ordre vient plus tard que tout ce qu'il a appris (R-482). Mais il ne s'arrête pas droit : la tête contre sa butée, le torse penché de 23°, un pied sur le talon.",
         "Payer le torse aligné sur le bassin redresse la course de H1 : le torse tourné de 13° au lieu de 57°, toujours à 2 m/s, les 32 debout (R-480). Mais la foulée reste un galop, la jambe droite lancée haut et en tête, et cette course ne s'arrête plus sur consigne.",
         "Les bras de H1 lui servent à tenir l'arrêt : les baisser d'un coup le fait tomber. Les lui retirer peu à peu, au fil de l'apprentissage, marche : les jambes prennent l'équilibre, 27 à 29 robots sur 32 se tiennent immobiles, les bras au repos et calmes (R-484). Mais la rampe des bras fait tourner le torse, et deux politiques sur trois s'y figent, tordues de 80°.",
-        "Sur N0.1, la tête se tient droite à l'arrêt par l'espace d'action, sans coûter l'arrêt ni la reprise ; mais payer le torse et les pieds à plat sous l'arrêt ne déplace pas sa posture : le torse reste penché de 22 à 26°, le pied droit dressé (R-487). Ses pieds tiennent son équilibre : les mettre à plat d'un coup le fait tomber."
+        "Sur N0.1, la tête se tient droite à l'arrêt par l'espace d'action, sans coûter l'arrêt ni la reprise ; mais payer le torse et les pieds à plat sous l'arrêt ne déplace pas sa posture : le torse reste penché de 22 à 26°, le pied droit dressé (R-487). Ses pieds tiennent son équilibre : les mettre à plat d'un coup le fait tomber.",
+        "Payer la torsion du torse là où la récompense était plate garde H1 arrêté le torse face aux hanches, les bras au repos, sur les deux graines : 29,6 à 31,2 robots immobiles sur 32, moins de chutes que la mère (R-491). Mais il s'arrête accroupi, penché en arrière de 27 à 31°, et la redescente des bras tord encore le torse au passage (40 à 48°)."
       ],
-      "en_cours": "R-491 (en file) : H1, la torsion du torse payée là où la récompense était plate, en reprise de la seule politique droite (484002).",
-      "prochaine_attaque": "La foulée de la course, symétrique (R-480 a redressé le torse, pas les jambes) ; les bras au repos à l'arrêt viennent (R-484), mais leur rampe retord le torse : une rampe plus lente, ou le torse payé pendant la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, une mère debout à plat depuis le keyframe, ou les chevilles mises à plat peu à peu, au fil de l'apprentissage (R-487).",
+      "en_cours": "R-492 (le juge) : les chevilles de N0.1 tenues à plat sous l'arrêt ; R-493 (en file) : la foulée symétrique de H1.",
+      "prochaine_attaque": "La foulée de la course, symétrique (R-480 a redressé le torse, pas les jambes) ; les bras au repos à l'arrêt viennent (R-484), le torse face aux hanches si l'on paie sa torsion (R-491) ; il reste le penché en arrière (27 à 31°) à payer, et la torsion au passage de la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, une mère debout à plat depuis le keyframe, ou les chevilles mises à plat peu à peu, au fil de l'apprentissage (R-487).",
       "etudes": [
         "R-424",
         "R-425",
@@ -123,7 +124,8 @@
         "R-482",
         "R-480",
         "R-484",
-        "R-487"
+        "R-487",
+        "R-491"
       ],
       "pistes": [
         {
