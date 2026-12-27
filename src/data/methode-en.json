@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-26 21:04",
- "n_etudes": 152,
+ "calcule": "2026-12-26 21:50",
+ "n_etudes": 154,
  "cases_possibles": 81,
  "compte": {
   "score": 16,
@@ -248,6 +248,7 @@
   "N0.1|G04": {
    "etat": "score",
    "etudes": [
+    "R-482",
     "R-451",
     "R-447",
     "R-443",
@@ -283,6 +284,7 @@
   "N0.1|G10": {
    "etat": "score",
    "etudes": [
+    "R-483",
     "R-476",
     "R-467"
    ]
@@ -1626,17 +1628,16 @@
   "R-477": {
    "id": "R-477",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "la posture payée à la réception, H1 lancé s’arrête-t-il immobile et droit à chacun des 33 instants de la foulée",
-   "reponse": null,
-   "brut": true
+   "etat": "score",
+   "resume": "Paying for posture after the stop straightens H1’s torso (from 80° to 6°) and keeps it still; the arms do not go to rest, and the torso leans back 17°.",
+   "reponse": "non"
   },
   "R-479": {
    "id": "R-479",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "en reprise du spécialiste de 5 g, la masse entre 5 et 20 g, N0.8 porte-t-il la boîte en montant 7 fois sur 8 à 5 g et à 20 g",
-   "reponse": null,
+   "etat": "mur",
+   "resume": "non : 479001 garde la boîte de papier (7 sur 8 à 5 g) et tombe à 20 g (3); 479002 tient 20 g (8) et fait 6 à 5 g; les deux 8 sur 8 à 10 g",
+   "reponse": "non",
    "brut": true
   },
   "R-478": {
@@ -1661,6 +1662,22 @@
    "resume": "la forme payée, H1 court-il à 1,98 m/s ou plus le torse tourné de moins de 20° sur le bassin",
    "reponse": null,
    "brut": true
+  },
+  "R-482": {
+   "id": "R-482",
+   "date": "2026-12-26",
+   "etat": "score",
+   "resume": "oui : N0.1 arrêté immobile repart en marchant par une seule politique, au moins 29 sur 32 à chacun des 19 délais, sur des départs jamais vus; l’ordre à 14 s aussi",
+   "reponse": "oui",
+   "brut": true
+  },
+  "R-483": {
+   "id": "R-483",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "en reprise de 476001, N0.1 pousse-t-il le chariot à plat, debout jusqu’à 10 s, et des deux mains",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -1677,9 +1694,9 @@
     "acquis": 3,
     "score": 24,
     "processeur+": 1,
-    "mur": 24,
+    "mur": 25,
     "processeur-": 2,
-    "ouverte": 3,
+    "ouverte": 2,
     "retiree": 2
    },
    "points": [
@@ -1913,7 +1930,7 @@
     },
     {
      "id": "R-479",
-     "etat": "ouverte"
+     "etat": "mur"
     },
     {
      "id": "R-481",
@@ -1927,12 +1944,12 @@
    "titre": "Composing and chaining",
    "question": "Does a movement made of known pieces cost less than one learned from scratch?",
    "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
-   "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet’s stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470); N0.1 already stops still with a single policy (R-451, by the strict judge); the same receiving policy does not carry over to N0.8 walking with the box (0 out of 23, R-472); the run, stop, run-again loop closes on H1 by composition, at least 20 out of 32 at every instant (R-478), but its run is a sideways gallop. The walk with the human form does not start from the standing pose (R-424).",
+   "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet’s stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470), which paying for posture after the stop straightens, except the arms (R-477); N0.1 already stops still with a single policy (R-451, by the strict judge); the same receiving policy does not carry over to N0.8 walking with the box (0 out of 23, R-472); the run, stop, run-again loop closes on H1 by composition, at least 20 out of 32 at every instant (R-478), but its run is a sideways gallop. The walk with the human form does not start from the standing pose (R-424).",
    "brut": false,
-   "n": 26,
+   "n": 27,
    "compte": {
     "acquis": 3,
-    "score": 10,
+    "score": 11,
     "mur": 11,
     "processeur-": 1,
     "ouverte": 1
@@ -2037,6 +2054,10 @@
     {
      "id": "R-472",
      "etat": "mur"
+    },
+    {
+     "id": "R-477",
+     "etat": "score"
     },
     {
      "id": "R-478",
@@ -2374,8 +2395,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 21:04",
-  "apres": "R-476",
+  "date": "2026-12-26 21:50",
+  "apres": "R-477",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
@@ -2390,8 +2411,8 @@
     "depuis": []
    },
    {
-    "quoi": "A human run (torso facing the run, no more sideways gallop); an upright stop (R-477, queued); then the loop on N0.1.",
-    "pourquoi": "The run, stop, run-again loop closes by composition (R-470, R-478), but H1’s run is a sideways gallop, torso turned 80°.",
+    "quoi": "A human run (R-480, queued); an upright stop: the torso comes (R-477), the arms remain (R-484); then the loop on N0.1.",
+    "pourquoi": "The run, stop, run-again loop closes by composition (R-470, R-478), but H1’s run is a sideways gallop and, at the stop, one arm stays held out.",
     "depuis": []
    },
    {
@@ -2406,15 +2427,25 @@
    }
   ],
   "depuis": [
-   "R-477",
    "R-479",
    "R-478",
    "R-481",
-   "R-480"
+   "R-480",
+   "R-482",
+   "R-483"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-477",
+   "src": "/methode/films/avant-apres-r470-r477.mp4",
+   "affiche": "/methode/films/avant-apres-r470-r477-affiche.jpg",
+   "titre": "H1 stops: the torso straightens, the arms do not",
+   "legende": "Simulated. H1, launched at 2.2 m/s, is told to stop. Left, R-470’s receiving policy: still, but the torso turned 83° on the hips and one arm held above the head. Right, R-477, where posture is paid for after the stop: the torso comes back square to the hips (6°) and stops moving by 8 s. But it is not at rest: one arm stays held out to the side and the torso leans back 17°. The same start on both sides, replayed on a processor, 10 s.",
+   "largeur": 960,
+   "hauteur": 540
+  },
   {
    "etude": "R-476",
    "src": "/methode/films/pousser-bras-n01-r476.mp4",

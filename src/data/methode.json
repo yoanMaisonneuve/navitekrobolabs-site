@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-26 21:04",
- "n_etudes": 152,
+ "calcule": "2026-12-26 21:50",
+ "n_etudes": 154,
  "cases_possibles": 81,
  "compte": {
   "score": 16,
@@ -248,6 +248,7 @@
   "N0.1|G04": {
    "etat": "score",
    "etudes": [
+    "R-482",
     "R-451",
     "R-447",
     "R-443",
@@ -283,6 +284,7 @@
   "N0.1|G10": {
    "etat": "score",
    "etudes": [
+    "R-483",
     "R-476",
     "R-467"
    ]
@@ -1626,17 +1628,16 @@
   "R-477": {
    "id": "R-477",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "la posture payée à la réception, H1 lancé s’arrête-t-il immobile et droit à chacun des 33 instants de la foulée",
-   "reponse": null,
-   "brut": true
+   "etat": "score",
+   "resume": "Payer la posture après l’arrêt redresse le torse de H1 (de 80° à 6°) et garde l’immobilité ; les bras ne vont pas au repos, et le torse penche en arrière de 17°.",
+   "reponse": "non"
   },
   "R-479": {
    "id": "R-479",
    "date": "2026-12-26",
-   "etat": "ouverte",
-   "resume": "en reprise du spécialiste de 5 g, la masse entre 5 et 20 g, N0.8 porte-t-il la boîte en montant 7 fois sur 8 à 5 g et à 20 g",
-   "reponse": null,
+   "etat": "mur",
+   "resume": "non : 479001 garde la boîte de papier (7 sur 8 à 5 g) et tombe à 20 g (3); 479002 tient 20 g (8) et fait 6 à 5 g; les deux 8 sur 8 à 10 g",
+   "reponse": "non",
    "brut": true
   },
   "R-478": {
@@ -1661,6 +1662,22 @@
    "resume": "la forme payée, H1 court-il à 1,98 m/s ou plus le torse tourné de moins de 20° sur le bassin",
    "reponse": null,
    "brut": true
+  },
+  "R-482": {
+   "id": "R-482",
+   "date": "2026-12-26",
+   "etat": "score",
+   "resume": "oui : N0.1 arrêté immobile repart en marchant par une seule politique, au moins 29 sur 32 à chacun des 19 délais, sur des départs jamais vus; l’ordre à 14 s aussi",
+   "reponse": "oui",
+   "brut": true
+  },
+  "R-483": {
+   "id": "R-483",
+   "date": "2026-12-26",
+   "etat": "ouverte",
+   "resume": "en reprise de 476001, N0.1 pousse-t-il le chariot à plat, debout jusqu’à 10 s, et des deux mains",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -1677,9 +1694,9 @@
     "acquis": 3,
     "score": 24,
     "processeur+": 1,
-    "mur": 24,
+    "mur": 25,
     "processeur-": 2,
-    "ouverte": 3,
+    "ouverte": 2,
     "retiree": 2
    },
    "points": [
@@ -1913,7 +1930,7 @@
     },
     {
      "id": "R-479",
-     "etat": "ouverte"
+     "etat": "mur"
     },
     {
      "id": "R-481",
@@ -1927,12 +1944,12 @@
    "titre": "Composer et enchaîner",
    "question": "Un geste fait de pièces connues coûte-t-il moins qu’un geste appris de zéro ?",
    "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
-   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l’immobilité des pieds ne l’immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470) ; N0.1 s’arrête déjà immobile par une seule politique (R-451, au juge strict) ; la même réception ne passe pas à N0.8 qui marche avec la boîte (0 sur 23, R-472) ; la boucle courir, s’arrêter, repartir se ferme sur H1 par composition, au moins 20 sur 32 à chaque instant (R-478), mais sa course est un galop de côté. La marche avec la forme ne démarre pas de la pose debout (R-424).",
+   "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l’immobilité des pieds ne l’immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470), que la posture payée après l’arrêt redresse, sauf les bras (R-477) ; N0.1 s’arrête déjà immobile par une seule politique (R-451, au juge strict) ; la même réception ne passe pas à N0.8 qui marche avec la boîte (0 sur 23, R-472) ; la boucle courir, s’arrêter, repartir se ferme sur H1 par composition, au moins 20 sur 32 à chaque instant (R-478), mais sa course est un galop de côté. La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
-   "n": 26,
+   "n": 27,
    "compte": {
     "acquis": 3,
-    "score": 10,
+    "score": 11,
     "mur": 11,
     "processeur-": 1,
     "ouverte": 1
@@ -2037,6 +2054,10 @@
     {
      "id": "R-472",
      "etat": "mur"
+    },
+    {
+     "id": "R-477",
+     "etat": "score"
     },
     {
      "id": "R-478",
@@ -2374,8 +2395,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-26 21:04",
-  "apres": "R-476",
+  "date": "2026-12-26 21:50",
+  "apres": "R-477",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2390,8 +2411,8 @@
     "depuis": []
    },
    {
-    "quoi": "La course humaine (le torse face à la course, plus de galop de côté) ; l’arrêt droit (R-477, en file) ; puis la boucle sur N0.1.",
-    "pourquoi": "La boucle courir, s’arrêter, repartir se ferme par composition (R-470, R-478), mais la course de H1 est un galop de côté, le torse tourné de 80°.",
+    "quoi": "La course humaine (R-480, en file) ; l’arrêt droit : le torse vient (R-477), les bras restent (R-484) ; puis la boucle sur N0.1.",
+    "pourquoi": "La boucle courir, s’arrêter, repartir se ferme par composition (R-470, R-478), mais la course de H1 est un galop de côté et, à l’arrêt, un bras reste tendu.",
     "depuis": []
    },
    {
@@ -2406,15 +2427,25 @@
    }
   ],
   "depuis": [
-   "R-477",
    "R-479",
    "R-478",
    "R-481",
-   "R-480"
+   "R-480",
+   "R-482",
+   "R-483"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-477",
+   "src": "/methode/films/avant-apres-r470-r477.mp4",
+   "affiche": "/methode/films/avant-apres-r470-r477-affiche.jpg",
+   "titre": "H1 s’arrête : le torse se redresse, pas les bras",
+   "legende": "Simulé. H1, lancé à 2,2 m/s, reçoit l’ordre de s’arrêter. À gauche, la réception de R-470 : immobile, mais le torse tourné de 83° sur les hanches et un bras tendu au-dessus de la tête. À droite, R-477, où la posture est payée après l’arrêt : le torse revient face aux hanches (6°) et ne bouge plus dès 8 s. Mais il n’est pas au repos : un bras reste tendu sur le côté et le torse penche en arrière de 17°. Le même départ des deux côtés, rejoué sur processeur, 10 s.",
+   "largeur": 960,
+   "hauteur": 540
+  },
   {
    "etude": "R-476",
    "src": "/methode/films/pousser-bras-n01-r476.mp4",
