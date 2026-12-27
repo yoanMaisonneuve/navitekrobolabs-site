@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 10:40",
+  "mis_a_jour": "2026-12-27 10:52",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -105,10 +105,11 @@
         "Paying for the share of time each of H1's feet is in front brings it to 55 and 59% without losing the run (2.1 and 2.2 m/s) or the torso; but the rhythm stays a gallop: the right foot lands 0.11 s after the left, then a single flight of 0.36 to 0.42 s (R-493, the film). The leading-foot measure can be met by a gallop.",
         "Paying for the timing of H1's landings (the two intervals between landings equal), resuming from R-493's run, does not undo the gallop: the right landing only moves from 0.26 to 0.30 of the stride, the right foot is in front 62% of the time again, and one seed loses the run (R-496). Landings can be read under Warp, through the judge's contacts.",
         "Seen afterwards on the judge already run: H1's run with a speed command lost the ability to stop without falling along the way. 463001 slowed down and stopped standing; 480001 stays up without stopping; the runs of R-493 and R-496 fall when told to slow down. Their thresholds only read a fixed command; the next study reads the ramp.",
-        "The rhythm of H1's run comes from the parent, not from the reward term: a run that already has it (CF-328001) keeps it under the speed command, the torso and the leading foot, and takes the target speed and the torso facing the run in 40 M; one seed passes the threshold (the right landing at 0.57, 2.2 m/s), and it no longer falls when slowed down (R-499). The film: two flights per stride, high-stepping, the torso pivoting at each stride."
+        "The rhythm of H1's run comes from the parent, not from the reward term: a run that already has it (CF-328001) keeps it under the speed command, the torso and the leading foot, and takes the target speed and the torso facing the run in 40 M; one seed passes the threshold (the right landing at 0.57, 2.2 m/s), and it no longer falls when slowed down (R-499). The film: two flights per stride, high-stepping, the torso pivoting at each stride.",
+        "N0.1's raised foot at the stop does not come from its sole: the ankle stays 36° from its stop, the policy commands it; a parent that stands with flat feet (426001) keeps it flat and upright, 32 out of 32, but does not find walking in 40 M of resumed training (R-500). For the printed part: the sole stays; with the servos at rest, the robot falls on its heels, the power-on pose puts the ankles at +15°."
       ],
       "en_cours": "R-504 (in preparation): the rhythmic run follows the speed command.",
-      "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, the printed sole made at 0° instead of 15°, or a parent standing flat from the keyframe (R-487, R-492).",
+      "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, it is not the foot (the ankle never at its stop) but the policy (R-500); a parent standing flat does not find walking in 40 M: the exploration noise given back, or posture paid for while walking on 487001.",
       "etudes": [
         "R-424",
         "R-425",
@@ -134,7 +135,8 @@
         "R-492",
         "R-493",
         "R-496",
-        "R-499"
+        "R-499",
+        "R-500"
       ],
       "pistes": [
         {

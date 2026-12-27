@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 10:40",
+  "mis_a_jour": "2026-12-27 10:52",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -105,10 +105,11 @@
         "Payer la part du temps où chaque pied de H1 est devant la ramène à 55 et 59 % sans perdre la course (2,1 et 2,2 m/s) ni le torse ; mais le rythme reste un galop : le pied droit se pose 0,11 s après le gauche, puis un seul vol de 0,36 à 0,42 s (R-493, le film). La mesure du pied devant se satisfait d'un galop.",
         "Payer l'instant des poses de H1 (les deux intervalles entre les poses égaux), en reprise de la course de R-493, ne défait pas le galop : la pose droite ne passe que de 0,26 à 0,30 de la foulée, le pied droit repasse devant 62 %, et une graine perd la course (R-496). Les poses se lisent sous Warp, par les contacts du juge.",
         "Vu après coup sur le juge déjà écrit : la course à consigne de H1 a perdu l'arrêt sans chute en chemin. 463001 ralentissait et s'arrêtait debout ; 480001 reste debout sans s'arrêter ; les courses de R-493 et R-496 tombent quand on leur dit de ralentir. Leurs seuils ne lisaient que la consigne fixe ; la suite lit la rampe.",
-        "Le rythme d'une course de H1 vient de la mère, pas du terme : une course qui l'a déjà (CF-328001) le garde sous la consigne, le torse et le pied devant, et prend la vitesse visée et le torse face à la course en 40 M ; une graine passe le seuil (la pose droite à 0,57, 2,2 m/s), et elle ne tombe plus quand on la ralentit (R-499). Le film : deux vols par foulée, au pas haut, le torse qui pivote à chaque foulée."
+        "Le rythme d'une course de H1 vient de la mère, pas du terme : une course qui l'a déjà (CF-328001) le garde sous la consigne, le torse et le pied devant, et prend la vitesse visée et le torse face à la course en 40 M ; une graine passe le seuil (la pose droite à 0,57, 2,2 m/s), et elle ne tombe plus quand on la ralentit (R-499). Le film : deux vols par foulée, au pas haut, le torse qui pivote à chaque foulée.",
+        "Le pied dressé de N0.1 à l'arrêt ne vient pas de sa semelle : la cheville reste à 36° de sa butée, c'est la politique qui le commande ; une mère qui se tient debout pieds à plat (426001) le garde à plat et droit, 32 sur 32, mais ne trouve pas la marche en 40 M de reprise (R-500). Pour la pièce imprimée : la semelle reste ; au repos des servos, le robot tombe sur les talons, la pose de mise sous tension met les chevilles à +15°."
       ],
       "en_cours": "R-504 (en préparation) : la course au rythme suit la consigne de vitesse.",
-      "prochaine_attaque": "Le rythme de la course : chaque pied posé à mi-foulée de l'autre (R-480 a redressé le torse ; R-493 a équilibré le pied devant, pas le rythme, qui reste un galop ; payer l'instant des poses en reprise ne le défait pas, R-496 ; une course qui a déjà le rythme le garde, R-499) : suivre la consigne (ralentir en la suivant, s'arrêter sans tomber), puis le pas haut et le pivot du torse ; les bras au repos à l'arrêt viennent (R-484), le torse face aux hanches si l'on paie sa torsion (R-491) ; il reste le penché en arrière (27 à 31°) à payer, et la torsion au passage de la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, la semelle imprimée faite à 0° au lieu de 15°, ou une mère debout à plat depuis le keyframe (R-487, R-492).",
+      "prochaine_attaque": "Le rythme de la course : chaque pied posé à mi-foulée de l'autre (R-480 a redressé le torse ; R-493 a équilibré le pied devant, pas le rythme, qui reste un galop ; payer l'instant des poses en reprise ne le défait pas, R-496 ; une course qui a déjà le rythme le garde, R-499) : suivre la consigne (ralentir en la suivant, s'arrêter sans tomber), puis le pas haut et le pivot du torse ; les bras au repos à l'arrêt viennent (R-484), le torse face aux hanches si l'on paie sa torsion (R-491) ; il reste le penché en arrière (27 à 31°) à payer, et la torsion au passage de la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, ce n'est pas le pied (la cheville jamais en butée) mais la politique (R-500) ; une mère debout à plat ne trouve pas la marche en 40 M : le bruit d'exploration rendu, ou la posture payée en marchant sur 487001.",
       "etudes": [
         "R-424",
         "R-425",
@@ -134,7 +135,8 @@
         "R-492",
         "R-493",
         "R-496",
-        "R-499"
+        "R-499",
+        "R-500"
       ],
       "pistes": [
         {
