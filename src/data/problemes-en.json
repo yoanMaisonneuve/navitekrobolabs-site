@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 13:36",
+  "mis_a_jour": "2026-12-27 15:24",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -107,9 +107,10 @@
         "Seen afterwards on the judge already run: H1's run with a speed command lost the ability to stop without falling along the way. 463001 slowed down and stopped standing; 480001 stays up without stopping; the runs of R-493 and R-496 fall when told to slow down. Their thresholds only read a fixed command; the next study reads the ramp.",
         "The rhythm of H1's run comes from the parent, not from the reward term: a run that already has it (CF-328001) keeps it under the speed command, the torso and the leading foot, and takes the target speed and the torso facing the run in 40 M; one seed passes the threshold (the right landing at 0.57, 2.2 m/s), and it no longer falls when slowed down (R-499). The film: two flights per stride, high-stepping, the torso pivoting at each stride.",
         "N0.1's raised foot at the stop does not come from its sole: the ankle stays 36° from its stop, the policy commands it; a parent that stands with flat feet (426001) keeps it flat and upright, 32 out of 32, but does not find walking in 40 M of resumed training (R-500). For the printed part: the sole stays; with the servos at rest, the robot falls on its heels, the power-on pose puts the ankles at +15°.",
-        "H1's run that has the rhythm (499001) follows the speed command poorly, and budget does almost nothing: 40 M more, resuming from it, bring the gap to the target speed from 0.52 down to 0.40 m/s (the threshold 0.30), a plateau; rhythm and torso hold along the way. The defect: a lag of about one stride and braking too gently; few training ramps resemble the judge's (R-504)."
+        "H1's run that has the rhythm (499001) follows the speed command poorly, and budget does almost nothing: 40 M more, resuming from it, bring the gap to the target speed from 0.52 down to 0.40 m/s (the threshold 0.30), a plateau; rhythm and torso hold along the way. The defect: a lag of about one stride and braking too gently; few training ramps resemble the judge's (R-504).",
+        "An N0.1 mother that stands flat-footed does not find walking even with exploration noise widened: it stays still, none restarts (R-507); two failures on this path (R-500, R-507): what follows starts from walking. For H1, three times more ramps in training bring the gap to the command to 0.36 and 0.35 m/s, without making braking start earlier, and the torso gives way (R-514): exposure is not the cause."
       ],
-      "en_cours": "R-507 (queued): the first step of N0.1's standing mother; for H1, what follows R-504: more decisions under ramps like the judge's (to be written).",
+      "en_cours": "R-518 (in preparation): the speed command announced half a second ahead to H1's run (504001).",
       "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, it is not the foot (the ankle never at its stop) but the policy (R-500); a parent standing flat does not find walking in 40 M: the exploration noise of a start from scratch (R-507), or posture paid for while walking on 487001.",
       "etudes": [
         "R-424",
@@ -138,7 +139,9 @@
         "R-496",
         "R-499",
         "R-500",
-        "R-504"
+        "R-504",
+        "R-507",
+        "R-514"
       ],
       "pistes": [
         {
@@ -566,9 +569,10 @@
         "N0.1's stop comes from composition: its push (494001) pushes, then, 5 cm before the spot, a receiving policy learned from that push's real states takes over; the cart ends at its spot 8 times out of 8 in two seeds, N0.1 standing, hands withdrawn (R-501, the film). The wall that remains is the leg: a step that bumps into the cart just after the hand-over (6 starts out of 8), when the hand-over comes on a cart still moving fast.",
         "The ankle lean is confirmed: named in advance, 0.05 rad (about 3°) takes N0.8's chain from a stop to 30 out of 30 on two new seeds (the control: 22 and 15), and the whole range from 0.03 to 0.07 rad passes. It centres the box during the set-down and turns the body's fall after the release away from the right hand. With the real paper box, setting down and letting go therefore pass from a stop; stopping while carrying is missing (R-510, on the processor).",
         "A correction to R-501: the study's seed was favourable. On 16 new starts, the composition leaves the cart at its spot 13 times, but N0.1 standing only 8 times, and succeeds twice. Handing over on a stopped cart (a signal a real robot has) removes half of the faulty steps, but N0.1 falls instead: the wall is the receiving policy itself, which does not stop it away from its starts (R-511, on the processor). Judge a composition on new starts.",
-        "Budget does not tidy N0.1's leg at the hand-over: the receiving policy trained 80 M more succeeds on 3 starts out of 8 instead of 2, standing 7 times out of 8, but the leg still touches the cart 5 times out of 8; the curve plateaus (R-508). Next: understand why the receiving policy does not hold away from its starts (R-516), then pay for the leg at the hand-over."
+        "Budget does not tidy N0.1's leg at the hand-over: the receiving policy trained 80 M more succeeds on 3 starts out of 8 instead of 2, standing 7 times out of 8, but the leg still touches the cart 5 times out of 8; the curve plateaus (R-508). Next: understand why the receiving policy does not hold away from its starts (R-516), then pay for the leg at the hand-over.",
+        "N0.8 reads a speed command while carrying the paper box and slows by half (from 0.47 to 0.25 m/s), but does not stop: the slow walk loses the box, 28 and 30 times out of 30, and the curve drops (R-512). Next: hand over to a held posture from that slow walk."
       ],
-      "en_cours": "R-516 (on the processor): why N0.1's receiving policy does not hold away from its starts; R-512 (queued): N0.8 stops while carrying the paper box.",
+      "en_cours": "R-516 (on the processor): why N0.1's receiving policy does not hold away from its starts; for N0.8, handing over to a held posture from R-512's slow walk.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -613,7 +617,8 @@
         "R-501",
         "R-510",
         "R-511",
-        "R-508"
+        "R-508",
+        "R-512"
       ],
       "pistes": [
         {
@@ -723,12 +728,14 @@
         "The style score, the duration database, the safe speed, the form grids and the calibration of our predictions exist and are in use.",
         "A grid that judges form is only worth something if we have first tried to fool it: ours filled up with 2 cm of shuffling in place, without a single real step (R-398).",
         "We lack a reference task to compare graphics-card hours from one study to the next.",
-        "Our stopping judge always handed over at the same moment in the step: it measured only one phase, on the slope. Its counts were right for that phase, not for the ability to stop (R-433, R-434, reread on 25.12)."
+        "Our stopping judge always handed over at the same moment in the step: it measured only one phase, on the slope. Its counts were right for that phase, not for the ability to stop (R-433, R-434, reread on 25.12).",
+        "Our \"yes\" verdicts hold on new starts, but four out of seven only at the edge: the contact movements of N0.1 and N0.8 judged on 8 starts. An 8-start judge cannot tell a 75% movement from a 95% one; broad judges hold (R-515). The rule that follows: 32 starts over four seeds, the rate and its interval in every verdict (decision 17)."
       ],
       "en_cours": null,
       "prochaine_attaque": "The reference task for compute hours.",
       "etudes": [
-        "R-398"
+        "R-398",
+        "R-515"
       ],
       "pistes": [
         {

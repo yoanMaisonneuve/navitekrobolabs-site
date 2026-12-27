@@ -1,12 +1,12 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 13:36",
- "n_etudes": 184,
+ "calcule": "2026-12-27 15:24",
+ "n_etudes": 185,
  "cases_possibles": 81,
  "compte": {
-  "score": 14,
-  "acquis": 8,
+  "score": 13,
+  "acquis": 9,
   "brouillard": 49,
   "mur": 3,
   "retiree": 1,
@@ -21,14 +21,14 @@
    "mot": "Learned",
    "def": "Learned, and the movement has the form of a human’s: checked.",
    "grille": true,
-   "n": 8
+   "n": 9
   },
   {
    "id": "score",
    "mot": "Score only",
    "def": "The goal is reached (the score), but the movement does not have a human form, or its form was not judged.",
    "grille": true,
-   "n": 14
+   "n": 13
   },
   {
    "id": "processeur+",
@@ -289,6 +289,7 @@
   "N0.1|G10": {
    "etat": "acquis",
    "etudes": [
+    "R-515",
     "R-511",
     "R-508",
     "R-501",
@@ -379,8 +380,9 @@
    ]
   },
   "N0.8|G10": {
-   "etat": "score",
+   "etat": "acquis",
    "etudes": [
+    "R-515",
     "R-512",
     "R-510",
     "R-506",
@@ -443,6 +445,7 @@
   "H1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-515",
     "R-514",
     "R-504",
     "R-499",
@@ -1852,10 +1855,9 @@
   "R-507": {
    "id": "R-507",
    "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "repris de 426001 avec le bruit d’un départ de zéro (log_std -1,0), N0.1 trouve-t-il le premier pas, la marche, l’arrêt à plat et la reprise",
-   "reponse": null,
-   "brut": true
+   "etat": "mur",
+   "resume": "Giving our small standing robot more exploration does not make it take its first step: it stays still, feet flat. What follows will start from walking.",
+   "reponse": "non"
   },
   "R-505": {
    "id": "R-505",
@@ -1889,18 +1891,23 @@
   "R-512": {
    "id": "R-512",
    "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "en reprise de 450002, la vitesse visée en 61e mesure, le suivi et la posture d’arrêt payés : N0.8 apprend-il à s’arrêter debout la boîte en main, et la pose puis le lâcher passent-ils depuis cet arrêt",
-   "reponse": null,
-   "brut": true
+   "etat": "mur",
+   "resume": "We tell N0.8 to slow down while carrying the paper box: it slows by half, but does not stop, and its slow walk makes the box fall.",
+   "reponse": "non"
   },
   "R-514": {
    "id": "R-514",
    "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "en reprise de 504001, plus de décisions sous des rampes comme celle du juge : H1 suit-il la consigne dès le départ du freinage, sans perdre son rythme",
-   "reponse": null,
-   "brut": true
+   "etat": "mur",
+   "resume": "Three times more braking in training does not make H1 brake earlier: the gap to the requested speed shrinks a little, and its torso starts twisting.",
+   "reponse": "non"
+  },
+  "R-515": {
+   "id": "R-515",
+   "date": "2026-12-27",
+   "etat": "acquis",
+   "resume": "Do our successes hold on starts never seen before? Yes, all of them, but four out of seven only at the edge: judging on 8 starts is not enough, we move to 32.",
+   "reponse": null
   }
  },
  "routes": [
@@ -1912,13 +1919,13 @@
    "front": "Walking has a human form on four bodies: H1, H1 with hands, N0.1 and N2 (R-396, R-423, R-430, R-435), through a single recipe: the robot is given a recorded human walk, and learning corrects it. N2 runs (R-436). Throwing a ball passes the first two levels of smoothness. N0.8 walks, steps up a 2 cm step (R-446) and climbs three steps, of 2 cm then 3.4 cm, the human height at its scale (R-449, R-453).",
    "brouillard": "Stairs: H1 climbs, but at a trot (R-403); N0.8 climbs three steps at the human height of its scale, not yet without falls (R-449, R-453). Grasping for a body without hands: N0.8 holds a box between its two arms (R-440), two 2 mm ledges stop it pivoting (R-445); with a grip twice as strong, it picks it up 23 to 25 times out of 30, sometimes level (R-448); it carries it while walking, 8 out of 8 (R-450); it sets it down but does not let go (R-452). Letting go does not come by resuming: the hands loosen up to contact without opening (R-455); a rule that opens the arms in one second does it, 29 and 30 out of 30 (R-460), holding the legs' posture being enough. Carrying while climbing comes: N0.8 climbs the stairs with the box in its arms and keeps it on the landing, 7 out of 8, after 40 M more (R-456, R-462), the box pinched between its hands and tilted; on three 3.4 cm steps, human height at its scale, it climbs box in hand 5 times out of 8 (R-466), the falls coming from a foot placed on the edge of a step; with the real 5 g paper box, 7 times out of 8 (R-471); trained over a 5 to 50 g range, robust to the heavy box (8 out of 8) but worse at 5 g (5 out of 8, R-473). It pushes a box resting on the floor, with its foot, 8 times out of 8 (R-457). Three movements out of thirteen have never been tried; H1 carries the box between its forearms, 8 out of 8, but not yet like a person (torso twisted, small shuffling steps: R-459); N0.1, the robot to be printed, carries the box too, 8 out of 8, its servos saturated (R-461); H1 does not push it, it kicks it off and the box stops 12 cm short of the threshold (R-465); N0.1 pushes it to the threshold 2 times out of 8, with small kicks (R-467); paying for effort smooths its commands without desaturating its servos, and it parks its head against its stop (R-468); with the foot forbidden, H1 pushes a cart without its feet and gets it past the threshold, but with its torso and off-centre, and the cart tips over (R-469); with heading and centring paid for, it pushes it straight, 7 and 8 out of 8, with one hand (R-475); N0.1, legs forbidden, pushes its cart to the threshold 7 times out of 8, with one arm that lifts it, then falls (R-476); starting from the 5 g specialist and widening the box mass to 20 g holds one end of the range per seed, not both, and the box stays tilted in the hands (R-479); paying for the cart stopped at its spot stops it within 65 cm of it, but H1, which gains nothing more, lets go and falls backwards (R-481); paying for not leaning keeps N0.1 upright behind the cart (5 out of 8 up to 10 s, the parent 0), but it pushes with its torso, the left hand slid under the block lifting it like a wheelbarrow (R-483); telling N0.8 the box mass makes a single policy the specialist of both 5 g and 20 g, 8 out of 8 at each (R-485); a receiving policy learned from pushing states does not hold H1 as it lets go of the cart (31 to 32 falls out of 32): the stop has to come from the push itself (R-486); from 5 to 50 g, the told mass is no longer enough: one end of the range per seed, as without it (R-488); a cart with no underside to lift stays flat under N0.1’s hands, its feet behind the face, but N0.1 leans on it as it rolls away and falls (R-489); on a cart that brakes, N0.1 pushes it past the line 8 times out of 8, hands taking turns, standing to the end, without the foot (R-494); but paying for a stop at a spot does not make it find one: it pushes past, and the leg comes back (R-498); a learned receiving policy that takes over 5 cm before the spot usually stops it there (8 out of 8 on the study’s starts, 13 out of 16 on new starts), but the leg bumps at the hand-over and, away from the study’s starts, N0.1 falls one time in two (R-501, R-511); handing over on a stopped cart removes half of the faulty steps, not the falls: the wall is the receiving policy itself (R-511). For N0.8 and the real paper box (5 g), setting down and letting go pass from a stop with written rules, 30 times out of 30: set down early, lean about 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains.",
    "brut": false,
-   "n": 75,
+   "n": 76,
    "compte": {
     "acquis": 4,
     "score": 28,
     "processeur+": 1,
     "scripte": 2,
-    "mur": 35,
+    "mur": 36,
     "processeur-": 2,
     "ouverte": 1,
     "retiree": 2
@@ -2223,6 +2230,10 @@
     {
      "id": "R-511",
      "etat": "mur"
+    },
+    {
+     "id": "R-512",
+     "etat": "mur"
     }
    ]
   },
@@ -2234,11 +2245,11 @@
    "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
    "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet’s stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470), which paying for posture after the stop straightens, except the arms (R-477), which the action space brings to rest little by little, the legs taking over balance, but their ramp twists the torso again on two seeds out of three (R-484); paying for the twist where the reward was flat keeps it square to the hips on both seeds, H1 leaning back 27 to 31° (R-491); N0.1 already stops still with a single policy (R-451, by the strict judge), and the same policy starts it walking again, at least 29 out of 32 at every instant, on unseen starts (R-482), but it does not stop upright (head against its stop, torso leaning); the head is held straight by the action space, but paying for the torso and flat feet under the stop does not move its posture (R-487), nor do its ankles held at the flat-foot angle: with the body leaning, its feet do not touch the ground flat and it falls at the stop (R-492); the ankle never reaches its stop: the policy raises the foot, and a parent standing with flat feet does not find walking in 40 M (R-500); the same receiving policy does not carry over to N0.8 walking with the box (0 out of 23, R-472); the run, stop, run-again loop closes on H1 by composition, at least 20 out of 32 at every instant (R-478), but its run is a sideways gallop; paying for the torso facing the run straightens it (13° instead of 57°), not the stride, which stays a gallop, right leg leading (R-480); paying for the share of time each foot is in front evens it out (55 to 59%), but the rhythm stays a gallop: the right foot lands just after the left, then a single flight (R-493); paying for the timing of the landings, resuming from it, does not undo that gallop (R-496); a run that already has the rhythm keeps it under the same terms, taking the target speed and the torso facing the run: two flights per stride, high-stepping, the torso pivoting at each stride (R-499); but it follows the speed command poorly, and 40 M more only bring the gap from 0.52 down to 0.40 m/s: a plateau (R-504). The walk with the human form does not start from the standing pose (R-424).",
    "brut": false,
-   "n": 38,
+   "n": 40,
    "compte": {
     "acquis": 4,
     "score": 16,
-    "mur": 16,
+    "mur": 18,
     "processeur-": 1,
     "ouverte": 1
    },
@@ -2393,6 +2404,14 @@
     },
     {
      "id": "R-504",
+     "etat": "mur"
+    },
+    {
+     "id": "R-507",
+     "etat": "mur"
+    },
+    {
+     "id": "R-514",
      "etat": "mur"
     }
    ]
@@ -2658,9 +2677,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 14,
+   "n": 15,
    "compte": {
-    "acquis": 1,
+    "acquis": 2,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -2722,6 +2741,10 @@
     {
      "id": "R-379-2",
      "etat": "retiree"
+    },
+    {
+     "id": "R-515",
+     "etat": "acquis"
     }
    ]
   }
@@ -2741,7 +2764,13 @@
    {
     "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502); setting it down and letting go now pass from a stop with written rules, 30 times out of 30: set down early, lean 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains (R-512).",
     "pourquoi": "N0.8’s course: its movements are there one by one, they need chaining, with the real object.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-512",
+      "etat": "mur",
+      "reponse": "non"
+     }
+    ]
    },
    {
     "quoi": "The run: the torso facing the run comes (R-480), the gallop cannot be corrected (R-493, R-496), but a run that has the rhythm keeps it while taking the speed and the torso (R-499); the high step, the torso pivot and the speed command remain, which plateaus: the lag comes from when braking starts, not its rate (R-504); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492); it is not the foot, it is the policy (R-500), and a parent standing flat does not find walking: the exploration noise given back, or posture paid for while walking.",
@@ -2761,7 +2790,8 @@
   ],
   "depuis": [
    "R-512",
-   "R-514"
+   "R-514",
+   "R-515"
   ],
   "brut": false
  },
