@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-26 22:17",
+  "mis_a_jour": "2026-12-26 22:22",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -95,10 +95,11 @@
         "H1 lancé à 2,2 m/s s'arrête immobile sur ordre à chacun des 33 instants de sa foulée, 31 à 32 robots sur 32, sans chute, quand la politique qui court passe la main à une politique de réception apprise à partir d'états pris au relais (R-470). Il s'arrête sans faire un pas, en 0,6 s, mais dans une posture tordue (le torse tourné de 80° sur les hanches, un bras levé).",
         "Sur N0.1, une seule politique suffit : celle de R-451 se tient déjà immobile sur consigne au juge strict des pieds, 31 robots sur 32 en moyenne (mesuré le 26.12 en préparant R-474, qui n'a pas été lancée).",
         "La boucle se ferme sur H1 par la seule composition : il court, s'arrête immobile sur ordre, puis repart en courant sur ordre quand la course reprend la main, au moins 20 robots sur 32 à chacun des 33 instants de la foulée, sur des départs jamais vus (R-478). Mais le film montre que sa course est un galop de côté, le torse tourné d'environ 80°, la jambe droite lancée haut.",
-        "Payer la posture après l'arrêt redresse le torse de H1 : tourné de 80° sur le bassin, il revient à 6 à 8°, et l'immobilité tient (R-477). Mais les bras ne vont pas au repos (un bras tendu sur le côté), et le torse penche en arrière de 17°."
+        "Payer la posture après l'arrêt redresse le torse de H1 : tourné de 80° sur le bassin, il revient à 6 à 8°, et l'immobilité tient (R-477). Mais les bras ne vont pas au repos (un bras tendu sur le côté), et le torse penche en arrière de 17°.",
+        "Sur N0.1, le robot à imprimer, la boucle marcher, s'arrêter, repartir se ferme par une seule politique : arrêté immobile, il repart en marchant quand la consigne revient, au moins 29 robots sur 32 à chacun des 19 instants de la foulée, sur des départs jamais vus, et aussi quand l'ordre vient plus tard que tout ce qu'il a appris (R-482). Mais il ne s'arrête pas droit : la tête contre sa butée, le torse penché de 23°, un pied sur le talon."
       ],
       "en_cours": "R-480 (en file) : la course humaine, le torse face à la course ; R-484 (en préparation) : les bras au repos à l'arrêt.",
-      "prochaine_attaque": "La course humaine (R-480) ; les bras au repos à l'arrêt, après un diagnostic : libres, ou contrepoids ? (R-484) ; puis la boucle sur N0.1.",
+      "prochaine_attaque": "La course humaine (R-480) ; les bras au repos à l'arrêt, après un diagnostic : libres, ou contrepoids ? (R-484) ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, la posture payée à l'arrêt (la tête, le torse, les pieds à plat).",
       "etudes": [
         "R-424",
         "R-425",
@@ -115,7 +116,8 @@
         "R-464",
         "R-470",
         "R-478",
-        "R-477"
+        "R-477",
+        "R-482"
       ],
       "pistes": [
         {

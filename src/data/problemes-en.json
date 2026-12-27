@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-26 22:17",
+  "mis_a_jour": "2026-12-26 22:22",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -95,10 +95,11 @@
         "H1 launched at 2.2 m/s stops still on command at each of the 33 instants of its stride, 31 to 32 robots out of 32, no falls, when the running policy hands over to a receiving policy trained from states taken at the hand-over (R-470). It stops without taking a step, in 0.6 s, but in a twisted posture (torso turned 80° on the hips, one arm raised).",
         "On N0.1, a single policy is enough: R-451's already stands still on command by the strict feet judge, 31 robots out of 32 on average (measured on 26.12 while preparing R-474, which was not launched).",
         "The loop closes on H1 by composition alone: it runs, stops still on command, then runs again on command when the running policy takes back over, at least 20 robots out of 32 at each of the 33 instants of the stride, on unseen starts (R-478). But the film shows its run is a sideways gallop, torso turned about 80°, the right leg thrown high.",
-        "Paying for posture after the stop straightens H1's torso: turned 80° on the pelvis, it comes back to 6-8°, and the robot still stands still (R-477). But the arms do not go to rest (one arm held out to the side), and the torso leans back 17°."
+        "Paying for posture after the stop straightens H1's torso: turned 80° on the pelvis, it comes back to 6-8°, and the robot still stands still (R-477). But the arms do not go to rest (one arm held out to the side), and the torso leans back 17°.",
+        "On N0.1, the robot to be printed, the walk, stop, walk-again loop closes with a single policy: stopped still, it walks again when the command comes back, at least 29 robots out of 32 at each of the 19 instants of the stride, on unseen starts, and also when the command comes later than anything it learned (R-482). But it does not stop upright: head against its stop, torso leaning 23°, one foot on its heel."
       ],
       "en_cours": "R-480 (queued): a human run, torso facing the run; R-484 (in preparation): arms at rest at the stop.",
-      "prochaine_attaque": "A human run (R-480); arms at rest at the stop, after a diagnosis: free, or a counterweight? (R-484); then the loop on N0.1.",
+      "prochaine_attaque": "A human run (R-480); arms at rest at the stop, after a diagnosis: free, or a counterweight? (R-484); on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, posture paid for at the stop (head, torso, feet flat).",
       "etudes": [
         "R-424",
         "R-425",
@@ -115,7 +116,8 @@
         "R-464",
         "R-470",
         "R-478",
-        "R-477"
+        "R-477",
+        "R-482"
       ],
       "pistes": [
         {
