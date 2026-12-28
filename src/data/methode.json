@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 22:21",
- "n_etudes": 203,
+ "calcule": "2026-12-27 22:22",
+ "n_etudes": 204,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -761,6 +761,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-535",
     "R-533",
     "R-531",
     "R-399"
@@ -769,6 +770,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-535",
     "R-533",
     "R-531",
     "R-399"
@@ -777,6 +779,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-535",
     "R-533",
     "R-531",
     "R-399"
@@ -2024,6 +2027,13 @@
    "etat": "acquis",
    "resume": "Avant d’entraîner un robot, peut-on l’examiner comme un médecin, dans le simulateur ? Oui : quelques épreuves voient la jambe courte de N2 et la faiblesse de notre petit robot, que sa simple description ne voyait pas. Et rejouer sur lui la marche d’un autre, en quelques secondes, donne son rythme de marche sans réglage à la main.",
    "reponse": "oui"
+  },
+  "R-535": {
+   "id": "R-535",
+   "date": "2026-12-27",
+   "etat": "scripte",
+   "resume": "Une règle encore plus simple : chacun son tour au bac de derrière, les pairs puis les impairs, tout le reste libre. Elle est sûre sans rien calculer, mais toujours une fois et demie trop lente : ce qui coûte, ce sont les tours de durée fixe. La suite : une chaîne où chacun passe l’objet à son voisin, sans tours.",
+   "reponse": "non"
   }
  },
  "routes": [
@@ -2762,11 +2772,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 13,
+   "n": 14,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 3,
+    "scripte": 4,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2822,6 +2832,10 @@
     },
     {
      "id": "R-533",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-535",
      "etat": "scripte"
     }
    ]
@@ -2949,7 +2963,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-535"
+  ],
   "brut": false
  },
  "films": [

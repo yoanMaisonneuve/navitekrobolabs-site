@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 22:19",
+  "mis_a_jour": "2026-12-27 22:22",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -693,16 +693,18 @@
         "The limit becomes the planner's computation, which grows faster than the square of the number of robots.",
         "At 12 robots, sorting objects still loses more time than the limit we aim for. Everything is still on fixed arms.",
         "The odd-even clock (even arms, then odd ones) coordinates a line of 4 or 8 arms with no computation and never puts two neighbours in motion together, but at twice the reference time (rho 2.0 to 2.1, against 1.12 to 1.16 for Cw89): half the arms sleep in each window (R-531, on the processor). Alternating the movements (towards the right, then towards the left) rather than the arms recovers almost all the price (1.08 to 1.24), but its safety is so far only measured.",
-        "A table of the movement pairs allowed between two neighbours, computed once, makes the movement clock safe by construction and keeps the computation constant per arm, but the price rises to 1.40-1.57 times the reference (Cw89: 1.12-1.16). All the interference takes one form: two neighbours placing at the back bin at the same time (R-533, on the processor)."
+        "A table of the movement pairs allowed between two neighbours, computed once, makes the movement clock safe by construction and keeps the computation constant per arm, but the price rises to 1.40-1.57 times the reference (Cw89: 1.12-1.16). All the interference takes one form: two neighbours placing at the back bin at the same time (R-533, on the processor).",
+        "A four-beat clock, which never lets two neighbours use the back bin at the same time, coordinates the line safely with no table and no computation (with synchronised starts); but it also costs 1.4 times the reference. The price of a rule with no plan comes from the grain of fixed windows, not from safety (R-535)."
       ],
-      "en_cours": "A four-beat clock that shares only the back bin between neighbours, on the processor; otherwise the bucket brigade.",
+      "en_cours": "The bucket brigade, without windows, with the guard \"a single neighbour at the back bin\"; on the processor.",
       "prochaine_attaque": "A cheaper planner, then robots that walk.",
       "etudes": [
         "R-375",
         "R-389",
         "R-399",
         "R-531",
-        "R-533"
+        "R-533",
+        "R-535"
       ],
       "pistes": [
         {

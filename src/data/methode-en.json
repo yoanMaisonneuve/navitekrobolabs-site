@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 22:21",
- "n_etudes": 203,
+ "calcule": "2026-12-27 22:22",
+ "n_etudes": 204,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -761,6 +761,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-535",
     "R-533",
     "R-531",
     "R-399"
@@ -769,6 +770,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-535",
     "R-533",
     "R-531",
     "R-399"
@@ -777,6 +779,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-535",
     "R-533",
     "R-531",
     "R-399"
@@ -2024,6 +2027,13 @@
    "etat": "acquis",
    "resume": "Before training a robot, can we examine it like a doctor, in the simulator? Yes: a few tests see N2’s short leg and our small robot’s weakness, which its plain description did not. And replaying another robot’s walk on it, in a few seconds, gives its walking rhythm without hand tuning.",
    "reponse": "oui"
+  },
+  "R-535": {
+   "id": "R-535",
+   "date": "2026-12-27",
+   "etat": "scripte",
+   "resume": "An even simpler rule: each takes its turn at the back bin, even ones then odd ones, everything else free. It is safe without computing anything, but still one and a half times too slow: what costs is the fixed-length turns. Next: a chain where each passes the object to its neighbour, with no turns.",
+   "reponse": "non"
   }
  },
  "routes": [
@@ -2762,11 +2772,11 @@
    "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
    "brouillard": "The limit becomes the planner’s computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms.",
    "brut": false,
-   "n": 13,
+   "n": 14,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 3,
+    "scripte": 4,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2822,6 +2832,10 @@
     },
     {
      "id": "R-533",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-535",
      "etat": "scripte"
     }
    ]
@@ -2949,7 +2963,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-535"
+  ],
   "brut": false
  },
  "films": [
