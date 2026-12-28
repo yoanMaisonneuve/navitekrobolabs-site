@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-28 04:47",
+ "calcule": "2026-12-28 06:23",
  "n_etudes": 221,
  "cases_possibles": 81,
  "compte": {
@@ -2118,10 +2118,9 @@
   "R-546": {
    "id": "R-546",
    "date": "2026-12-28",
-   "etat": "ouverte",
-   "resume": "en reprise de 532021 avec son critique et son optimiseur, 40 M : suivre la rampe (l’écart sous 0,30) et rester arrêté après (0,20 ou moins), contre le témoin apparié",
-   "reponse": null,
-   "brut": true
+   "etat": "acquis",
+   "resume": "Notre robot H1 qui court à 2,2 m/s apprend enfin à ralentir sur commande puis à s’arrêter debout, 27 à 29 fois sur 32, quand son entraînement reprend avec la mémoire de ce qu’il avait appris. Repris sans cette mémoire, il apprend plutôt à reculer et ne s’arrête jamais.",
+   "reponse": "non"
   },
   "R-544": {
    "id": "R-544",
@@ -2177,9 +2176,9 @@
    "front": "La marche a la forme d’un humain sur quatre corps : H1, H1 avec mains, N0.1 et N2 (R-396, R-423, R-430, R-435), par une seule recette : on donne au robot une marche humaine enregistrée, et l’apprentissage la corrige. N2 court (R-436). Le lancer d’une balle passe les deux premiers niveaux de fluidité. N0.8 marche, franchit une marche de 2 cm (R-446) et monte trois marches, de 2 cm puis de 3,4 cm, la hauteur humaine à son échelle (R-449, R-453).",
    "brouillard": "L’escalier : H1 monte, mais au trot (R-403) ; N0.8 monte trois marches à la hauteur humaine de son échelle, pas encore sans chute (R-449, R-453). Saisir pour un corps sans mains : N0.8 tient une boîte entre ses deux bras (R-440), deux rebords de 2 mm arrêtent son pivot (R-445) ; avec une pince deux fois plus forte, il la ramasse 23 à 25 fois sur 30, parfois à plat (R-448) ; il la porte en marchant, 8 sur 8 (R-450) ; il la pose mais ne la lâche pas (R-452). Le lâcher ne vient pas en reprise : les mains se desserrent jusqu’au contact, sans s’ouvrir (R-455) ; une règle qui ouvre les bras en une seconde le fait, 29 et 30 sur 30 (R-460), la posture des jambes tenue suffisant. Porter en montant vient : N0.8 monte l’escalier la boîte en main et la garde sur le palier, 7 sur 8, après 40 M de plus (R-456, R-462), la boîte pincée entre ses mains et inclinée ; sur trois marches de 3,4 cm, la hauteur humaine de son échelle, il monte la boîte en main 5 fois sur 8 (R-466), les chutes venant d’un pied posé au bord d’une marche ; avec la vraie boîte de papier de 5 g, 7 fois sur 8 (R-471) ; appris sur une plage de 5 à 50 g, robuste à la lourde (8 sur 8) mais moins bon à 5 g (5 sur 8, R-473). Il pousse une boîte posée au sol, du pied, 8 fois sur 8 (R-457). Trois gestes sur treize n’ont jamais été essayés ; H1 porte la boîte entre ses avant-bras, 8 sur 8, mais pas encore comme un humain (le torse tourné, en petits pas chassés : R-459) ; N0.1, le robot à imprimer, porte la boîte aussi, 8 sur 8, ses servos saturés (R-461) ; H1 ne la pousse pas, il la lance d’un coup de pied et elle s’arrête 12 cm avant le seuil (R-465) ; N0.1 la pousse jusqu’au seuil 2 fois sur 8, à petits coups de pied (R-467) ; payer l’effort lisse ses consignes sans désaturer ses servos, et il colle la tête à sa butée (R-468) ; le pied interdit, H1 pousse un chariot sans pied et lui fait passer le seuil, mais du torse et de biais, et le chariot se renverse (R-469) ; le cap et le centre payés, il le pousse droit, 7 et 8 sur 8, d’une seule main (R-475) ; N0.1, la jambe interdite, pousse son chariot jusqu’au seuil 7 fois sur 8, d’un seul bras qui le soulève, puis tombe (R-476) ; partir du spécialiste de 5 g et élargir la masse de la boîte jusqu’à 20 g tient un bout de la plage par graine, pas les deux, et la boîte reste penchée dans les mains (R-479) ; payer l’arrêt du chariot à sa place l’arrête à moins de 65 cm d’elle, mais H1, qui n’y gagne plus rien, le lâche et tombe en arrière (R-481) ; payer l’appui garde N0.1 debout derrière le chariot (5 sur 8 jusqu’à 10 s, la mère 0), mais il pousse du torse, la main gauche glissée sous le bloc qui le soulève comme une brouette (R-483) ; dire à N0.8 la masse de la boîte fait d’une seule politique la spécialiste de 5 g et de 20 g, 8 sur 8 aux deux (R-485) ; une réception apprise depuis la poussée ne retient pas H1 au lâcher du chariot (31 à 32 chutes sur 32) : l’arrêt doit venir de la poussée elle-même (R-486) ; de 5 à 50 g, la masse dite ne suffit plus : un bout de la plage par graine, comme sans la dire (R-488) ; un chariot sans dessous à soulever reste à plat sous les mains de N0.1, les pieds derrière sa face, mais N0.1 se penche sur lui quand il file et tombe (R-489) ; sur un chariot qui freine, N0.1 le pousse au seuil 8 fois sur 8, les mains qui se relaient, debout jusqu’à la fin, sans le pied (R-494) ; mais payer l’arrêt à une place ne le lui fait pas trouver : il pousse au-delà, et la jambe revient (R-498) ; une réception apprise qui prend la main à 5 cm de la place l’y arrête le plus souvent (8 sur 8 dans les départs de l’étude, 13 sur 16 sur des départs neufs), mais la jambe bute au relais et, hors des départs de l’étude, N0.1 tombe une fois sur deux (R-501, R-511) ; relayer sur un chariot arrêté retire la moitié des pas fautifs, pas les chutes : le mur est la réception elle-même (R-511). Pour N0.8 et la vraie boîte de papier (5 g), poser et lâcher passent depuis l’arrêt par des règles écrites, 30 fois sur 30 : poser tôt, pencher d’environ 3° aux chevilles, ouvrir les deux pinces d’un coup (R-503, R-510) ; reste l’arrêt en portant.",
    "brut": false,
-   "n": 82,
+   "n": 83,
    "compte": {
-    "acquis": 6,
+    "acquis": 7,
     "score": 28,
     "processeur+": 1,
     "scripte": 2,
@@ -2515,6 +2514,10 @@
     },
     {
      "id": "R-529",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-546",
      "etat": "acquis"
     }
    ]
@@ -3147,7 +3150,13 @@
    {
     "quoi": "La course : le torse face à la course vient (R-480), le galop ne se corrige pas (R-493, R-496), mais une course qui a le rythme le garde en prenant la vitesse et le torse (R-499) ; restent le pas haut, le pivot du torse et la consigne, qui plafonne : le retard vient du départ du freinage, pas de son taux (R-504) ; l’arrêt droit : le torse vient (R-477), les bras viennent par l’espace d’action, le torse reste face aux hanches si l’on paie sa torsion (R-484, R-491), mais H1 penche en arrière ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l’arrêt droit : la tête vient, pas le torse ni les pieds (R-487), même les chevilles tenues (R-492) ; ce n’est pas le pied, c’est la politique (R-500), et une mère debout à plat ne trouve pas la marche, même avec plus d’exploration (R-507) : partir de la marche ; sur H1, la consigne de la course est parquée après trois échecs (R-504, R-514, R-518) : ni le budget, ni l’exposition, ni l’annonce ne font partir le freinage plus tôt ; et l’annonce n’y était pour rien : la reprise a chuté puis réappris une autre course (R-526).",
     "pourquoi": "La boucle courir, s’arrêter, repartir se ferme par composition (R-470, R-478), mais la foulée de H1 reste un galop, la jambe droite en tête, et, à l’arrêt, un bras reste tendu.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-546",
+      "etat": "acquis",
+      "reponse": "non"
+     }
+    ]
    },
    {
     "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter) ; sur N0.1, pousser vient (R-494), pas s’arrêter à une place (R-498) : la composition (une réception qui prend la main) l’arrête à sa place le plus souvent (R-501) ; mais N0.1 tombe une fois sur deux sur des départs neufs : la réception est le mur (R-511) ; elle tombe après un contact de jambe qu’elle n’avait jamais appris (R-516) ; payé au lieu de fini, elle se reprend, mais touche plus (R-519) ; passer la main au chariot arrêté aide (R-508).",
