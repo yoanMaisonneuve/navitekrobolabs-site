@@ -1939,6 +1939,11 @@
       "fr": "Une règle encore plus simple : chacun son tour au bac de derrière, les pairs puis les impairs, tout le reste libre. Elle est sûre sans rien calculer, mais toujours une fois et demie trop lente : ce qui coûte, ce sont les tours de durée fixe. La suite : une chaîne où chacun passe l'objet à son voisin, sans tours.",
       "en": "An even simpler rule: each takes its turn at the back bin, even ones then odd ones, everything else free. It is safe without computing anything, but still one and a half times too slow: what costs is the fixed-length turns. Next: a chain where each passes the object to its neighbour, with no turns.",
       "src": "bbdabcb773"
+    },
+    "R-537": {
+      "fr": "Une ligne de bras qui s'organise comme une chaîne de pompiers, sans chef ni tours : chacun laisse la place à son voisin et remonte. Elle est sûre, ne calcule presque rien, et va aussi vite que notre planificateur, de justesse dans un cas. La suite : élargir la marge, puis passer à une grille.",
+      "en": "A line of arms that organises itself like a bucket brigade, with no leader and no turns: each makes room for its neighbour and moves back. It is safe, computes almost nothing, and is as fast as our planner, only just in one case. Next: widen the margin, then move to a grid.",
+      "src": "4dd6799027"
     }
   }
 }
