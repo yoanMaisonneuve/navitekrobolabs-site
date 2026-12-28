@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-28 04:27",
- "n_etudes": 219,
+ "calcule": "2026-12-28 04:30",
+ "n_etudes": 220,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -767,6 +767,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-549",
     "R-544",
     "R-541",
     "R-540",
@@ -781,6 +782,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-549",
     "R-544",
     "R-541",
     "R-540",
@@ -795,6 +797,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-549",
     "R-544",
     "R-541",
     "R-540",
@@ -2149,6 +2152,13 @@
    "resume": "en reprise de 532021 sous la décision 19, payer l’immobilité quand v* = 0 : l’écart après la rampe à 0,20 et 20 arrêtés debout, contre le témoin apparié",
    "reponse": null,
    "brut": true
+  },
+  "R-549": {
+   "id": "R-549",
+   "date": "2026-12-28",
+   "etat": "scripte",
+   "resume": "Two rows of robot arms facing each other and drawing from the same bins, where half of the moves would collide: our simple planner-free rule never lets them touch, decides each move in an instant, and finishes the work faster than the best planner.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2907,11 +2917,11 @@
    "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
    "brouillard": "The limit becomes the planner’s computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms.",
    "brut": false,
-   "n": 19,
+   "n": 20,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 9,
+    "scripte": 10,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2991,6 +3001,10 @@
     },
     {
      "id": "R-544",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-549",
      "etat": "scripte"
     }
    ]
@@ -3143,7 +3157,8 @@
    "R-544",
    "R-550",
    "R-548",
-   "R-551"
+   "R-551",
+   "R-549"
   ],
   "brut": false
  },
