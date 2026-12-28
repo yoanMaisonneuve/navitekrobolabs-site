@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 22:55",
- "n_etudes": 206,
+ "calcule": "2026-12-27 23:15",
+ "n_etudes": 207,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -761,6 +761,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-538",
     "R-537",
     "R-535",
     "R-533",
@@ -771,6 +772,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-538",
     "R-537",
     "R-535",
     "R-533",
@@ -781,6 +783,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-538",
     "R-537",
     "R-535",
     "R-533",
@@ -2051,6 +2054,13 @@
    "etat": "ouverte",
    "resume": "Our 80 cm robot has never been trained by our general method. Before any training, its examination in the simulator predicts its walk: its rhythm, its speed (0.70 m/s), its weaknesses. The predictions are sealed; training will tell whether they hold.",
    "reponse": null
+  },
+  "R-538": {
+   "id": "R-538",
+   "date": "2026-12-27",
+   "etat": "scripte",
+   "resume": "By looking at the actual gap between two neighbours' starts, rather than the worst case, the chain of arms becomes faster than our planner, and stays safe. One flaw remains: its way of finding the right moment computes a little more as the line grows longer.",
+   "reponse": "non"
   }
  },
  "routes": [
@@ -2789,11 +2799,11 @@
    "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
    "brouillard": "The limit becomes the planner’s computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms.",
    "brut": false,
-   "n": 15,
+   "n": 16,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 5,
+    "scripte": 6,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2857,6 +2867,10 @@
     },
     {
      "id": "R-537",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-538",
      "etat": "scripte"
     }
    ]
@@ -2991,7 +3005,8 @@
   "depuis": [
    "R-535",
    "R-537",
-   "R-536"
+   "R-536",
+   "R-538"
   ],
   "brut": false
  },
