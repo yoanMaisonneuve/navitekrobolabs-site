@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 20:55",
- "n_etudes": 197,
+ "calcule": "2026-12-27 21:25",
+ "n_etudes": 200,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -384,6 +384,7 @@
   "N0.8|G10": {
    "etat": "acquis",
    "etudes": [
+    "R-529",
     "R-525",
     "R-521",
     "R-520",
@@ -450,6 +451,7 @@
   "H1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-530",
     "R-528",
     "R-526",
     "R-518",
@@ -756,18 +758,21 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-531",
     "R-399"
    ]
   },
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-531",
     "R-399"
    ]
   },
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-531",
     "R-399"
    ]
   },
@@ -1971,6 +1976,29 @@
    "etat": "ouverte",
    "resume": "Quand on reprend l’entraînement de H1, la partie qui juge ses gestes repart de zéro et il chute avant de réapprendre. Lui laisser plus de temps pour apprendre seule, avant que H1 ne bouge, évite-t-il la chute ? En cours, contre une jumelle reprise comme d’habitude.",
    "reponse": null
+  },
+  "R-530": {
+   "id": "R-530",
+   "date": "2026-12-27",
+   "etat": "ouverte",
+   "resume": "en reprise de 504001, un pas posé bas au dégel (1e-5 ou 1,3e-4) garde-t-il l’évaluation à 90 % de la mère dans les 10 M après le dégel, contre les témoins appariés de R-528",
+   "reponse": null,
+   "brut": true
+  },
+  "R-529": {
+   "id": "R-529",
+   "date": "2026-12-27",
+   "etat": "ouverte",
+   "resume": "en reprise de 525001, la moitié des épisodes partis du piétinement : N0.8 s’arrête-t-il, pose et lâche, mieux que son témoin apparié",
+   "reponse": null,
+   "brut": true
+  },
+  "R-531": {
+   "id": "R-531",
+   "date": "2026-12-27",
+   "etat": "scripte",
+   "resume": "Faire travailler une ligne de bras à tour de rôle, les pairs puis les impairs, sans aucun plan ? C’est sûr et sans calcul, mais deux fois trop lent : la moitié des bras attend. Alterner plutôt les gestes, vers la droite puis vers la gauche, est presque aussi rapide que notre planificateur ; reste à le rendre sûr à coup sûr.",
+   "reponse": "non"
   }
  },
  "routes": [
@@ -2705,11 +2733,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 11,
+   "n": 12,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 1,
+    "scripte": 2,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2757,6 +2785,10 @@
     },
     {
      "id": "R-399",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-531",
      "etat": "scripte"
     }
    ]
@@ -2879,7 +2911,11 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-530",
+   "R-529",
+   "R-531"
+  ],
   "brut": false
  },
  "films": [
