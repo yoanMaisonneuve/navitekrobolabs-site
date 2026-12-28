@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-28 06:23",
- "n_etudes": 221,
+ "calcule": "2026-12-28 06:24",
+ "n_etudes": 223,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -422,6 +422,8 @@
   "H1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-556",
+    "R-555",
     "R-551",
     "R-546",
     "R-396",
@@ -2148,7 +2150,7 @@
    "id": "R-551",
    "date": "2026-12-28",
    "etat": "ouverte",
-   "resume": "en reprise de 532021 sous la décision 19, payer l’immobilité quand v* = 0 : l’écart après la rampe à 0,20 et 20 arrêtés debout, contre le témoin apparié",
+   "resume": "annulée",
    "reponse": null,
    "brut": true
   },
@@ -2165,6 +2167,22 @@
    "etat": "mur",
    "resume": "Peut-on prédire combien coûtera l’entraînement d’un robot neuf en l’examinant d’abord ? Sur nos cinq robots, non : aucune mesure de l’examen ne fait mieux que de dire « à peu près le même prix pour tous », entre 10 et 20 millions de décisions, le double quand le robot finit tout juste au-dessus du seuil.",
    "reponse": "non"
+  },
+  "R-555": {
+   "id": "R-555",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "sur trois graines neuves, le bras (la décision 19) s’arrête debout après la rampe en gardant la rampe, le témoin recule",
+   "reponse": null,
+   "brut": true
+  },
+  "R-556": {
+   "id": "R-556",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "en vraie continuation de 546022, les cycles de R-514 gardent l’arrêt et le torse et font partir le freinage plus tôt que le témoin",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -3179,7 +3197,9 @@
    "R-548",
    "R-551",
    "R-549",
-   "R-552"
+   "R-552",
+   "R-555",
+   "R-556"
   ],
   "brut": false
  },
