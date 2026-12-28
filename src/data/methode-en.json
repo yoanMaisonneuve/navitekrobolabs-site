@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-28 04:45",
- "n_etudes": 220,
+ "calcule": "2026-12-28 04:47",
+ "n_etudes": 221,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -2159,6 +2159,13 @@
    "etat": "scripte",
    "resume": "Two rows of robot arms facing each other and drawing from the same bins, where half of the moves would collide: our simple planner-free rule never lets them touch, decides each move in an instant, and finishes the work faster than the best planner.",
    "reponse": "oui"
+  },
+  "R-552": {
+   "id": "R-552",
+   "date": "2026-12-28",
+   "etat": "mur",
+   "resume": "Can we predict how much training a new robot will cost by examining it first? On our five robots, no: no measure from the examination does better than saying \"about the same price for all\", between 10 and 20 million decisions, twice that when the robot ends just above the threshold.",
+   "reponse": "non"
   }
  },
  "routes": [
@@ -2711,11 +2718,11 @@
    "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
    "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). No small set of stronger servos is enough: the knees alone give back 30 % of the gain, the knees and the hips 45 % (R-441, R-444).",
    "brut": false,
-   "n": 30,
+   "n": 31,
    "compte": {
     "acquis": 5,
     "score": 10,
-    "mur": 10,
+    "mur": 11,
     "retiree": 5
    },
    "points": [
@@ -2838,6 +2845,10 @@
     {
      "id": "R-548",
      "etat": "acquis"
+    },
+    {
+     "id": "R-552",
+     "etat": "mur"
     }
    ]
   },
@@ -3158,7 +3169,8 @@
    "R-550",
    "R-548",
    "R-551",
-   "R-549"
+   "R-549",
+   "R-552"
   ],
   "brut": false
  },

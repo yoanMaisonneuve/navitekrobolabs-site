@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-28 04:45",
- "n_etudes": 220,
+ "calcule": "2026-12-28 04:47",
+ "n_etudes": 221,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -2159,6 +2159,13 @@
    "etat": "scripte",
    "resume": "Deux rangées de bras robotiques face à face qui puisent dans les mêmes bacs, où la moitié des gestes se heurteraient : notre règle simple, sans planificateur, ne les fait jamais se toucher, décide chaque geste en un instant, et finit le travail plus vite que le meilleur planificateur.",
    "reponse": "oui"
+  },
+  "R-552": {
+   "id": "R-552",
+   "date": "2026-12-28",
+   "etat": "mur",
+   "resume": "Peut-on prédire combien coûtera l’entraînement d’un robot neuf en l’examinant d’abord ? Sur nos cinq robots, non : aucune mesure de l’examen ne fait mieux que de dire « à peu près le même prix pour tous », entre 10 et 20 millions de décisions, le double quand le robot finit tout juste au-dessus du seuil.",
+   "reponse": "non"
   }
  },
  "routes": [
@@ -2711,11 +2718,11 @@
    "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
    "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c’est elle qui bride la course de N0.1 (R-438). Aucun petit ensemble de servos plus forts ne suffit : les genoux seuls rendent 30 % du gain, les genoux et les hanches 45 % (R-441, R-444).",
    "brut": false,
-   "n": 30,
+   "n": 31,
    "compte": {
     "acquis": 5,
     "score": 10,
-    "mur": 10,
+    "mur": 11,
     "retiree": 5
    },
    "points": [
@@ -2838,6 +2845,10 @@
     {
      "id": "R-548",
      "etat": "acquis"
+    },
+    {
+     "id": "R-552",
+     "etat": "mur"
     }
    ]
   },
@@ -3158,7 +3169,8 @@
    "R-550",
    "R-548",
    "R-551",
-   "R-549"
+   "R-549",
+   "R-552"
   ],
   "brut": false
  },

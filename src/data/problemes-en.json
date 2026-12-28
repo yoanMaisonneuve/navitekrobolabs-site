@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-28 04:45",
+  "mis_a_jour": "2026-12-28 04:47",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -290,9 +290,10 @@
         "The invariance holds for walking, not for running: N2's run costs 70 M steps, 2.7 times H1's (R-436).",
         "The price of N2's walk with the form can be read on the closest body already measured, N0.1, within 0.5 % (R-435).",
         "The price of G80's walk is predicted by the reference body the examination assigns to it (N0.1): 700 reached at 18 M, within the predicted range of 10 to 24 M (R-536).",
-        "Cost is not predicted by the closest body outside similarity: G92E needed 34 and 40 M for 12.7 to 25.3 M predicted from G80, twice as much (R-548); cost has to be read from what the examination sees that is new (the higher cadence, the ankle load)."
+        "Cost is not predicted by the closest body outside similarity: G92E needed 34 and 40 M for 12.7 to 25.3 M predicted from G80, twice as much (R-548); cost has to be read from what the examination sees that is new (the higher cadence, the ankle load).",
+        "On five bodies, no quantity from the examination predicts the price of a walk better than \"it costs about the same for everyone\": 10 to 20 M under the same recipe, twice that when the body ends just above the threshold; the closest-body rule is refuted (R-552)."
       ],
-      "en_cours": "Predict cost from what the examination sees that is new, not from the closest body alone.",
+      "en_cours": "Read the price from the start of a short run, or predict separately the time to stay up and the ceiling.",
       "prochaine_attaque": "Test the invariance on a movement that is not locomotion.",
       "etudes": [
         "R-423",
@@ -301,7 +302,8 @@
         "R-430",
         "R-431",
         "R-536",
-        "R-548"
+        "R-548",
+        "R-552"
       ],
       "pistes": [
         {
