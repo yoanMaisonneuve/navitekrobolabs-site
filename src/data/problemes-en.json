@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-28 02:08",
+  "mis_a_jour": "2026-12-28 02:41",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -225,7 +225,7 @@
         "A physical examination in the simulator (hip height and leg pivot, the fall with no torque, the knee under the body's weight, the torque needed to hold) sees what the declared description misses: it predicts N2's slowness (28.7% for 26.4 measured) and singles out N0.1 alone as limited. But no single leg length predicts the walk of all four bodies: replaying H1's walk on the body, a few seconds of computation, becomes the fifth test, and gives its cadence (R-534).",
         "A body never trained by the method, G80 (80 cm), enters through the examination and the replayed copy alone: its learned walk goes at 0.695 and 0.701 m/s for 0.701 predicted before any training, 16 robots out of 16 standing, with no hand tuning (R-536). The examination and the replayed copy become the entry rule."
       ],
-      "en_cours": "The film of G80; the same procedure on a body that no other predicts by similarity.",
+      "en_cours": "The same procedure on a body that no other predicts by similarity.",
       "prochaine_attaque": "Measure each body instead of declaring it: a physical exam in the simulator (hip height, fall time, joint speed under load, the torque needed to stand).",
       "etudes": [
         "R-426",
@@ -706,9 +706,10 @@
         "A bucket brigade, with no planner and no windows (each arm hands the cell over to its neighbour and moves back upstream, a guard reads the table of allowed movements), coordinates the line safely, with constant computation, and at Cw89's price: 1.09 to 1.30 times the reference, one case at the edge (1.299). The cost of the clocks did come from fixed windows (R-537).",
         "A guard that reads the actual offset between starts, still safe by construction, brings the brigade below the planner: 0.98 to 1.11 times the reference (Cw89: 1.12 to 1.16); but its search for the right moment to start makes the computation per decision grow with the number of arms (R-538).",
         "Without the wake-up, the same guard keeps its safety and its margin (0.98 to 1.12 times the reference, below Cw89) and never reads more than 16 table entries per decision, from 4 to 64 arms: a line of arms has its rule with no planner, safe by construction, with bounded computation whatever their number (R-540).",
-        "The rule holds on a grid of stacked rows of arms (8 to 16 arms): safe, at the planner's price or better (1.000 against 1.080), at most 20 entries read per decision; but at 0.40 m between rows, two rows almost never interfere (R-541): the grid that truly tests it remains to be done."
+        "The rule holds on a grid of stacked rows of arms (8 to 16 arms): safe, at the planner's price or better (1.000 against 1.080), at most 20 entries read per decision; but at 0.40 m between rows, two rows almost never interfere (R-541): the grid that truly tests it remains to be done.",
+        "On a grid where rows of arms really get in each other's way (13% of simultaneous moves of two rows refused by the guard, against 0.04% before), the planner-free rule stays safe and at the price of the best planner (1.09 against 1.08), with bounded computation at each decision; but it loses the lead it had when the rows did not interfere (R-544)."
       ],
-      "en_cours": "A grid where rows truly interfere (closer rows or facing rows), then robots that walk.",
+      "en_cours": "Rows facing each other that share their front bin, then robots that walk.",
       "prochaine_attaque": "A cheaper planner, then robots that walk.",
       "etudes": [
         "R-375",
@@ -720,7 +721,8 @@
         "R-537",
         "R-538",
         "R-540",
-        "R-541"
+        "R-541",
+        "R-544"
       ],
       "pistes": [
         {

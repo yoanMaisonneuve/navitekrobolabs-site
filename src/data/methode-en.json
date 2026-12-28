@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-28 02:08",
- "n_etudes": 215,
+ "calcule": "2026-12-28 02:41",
+ "n_etudes": 216,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -765,6 +765,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-544",
     "R-541",
     "R-540",
     "R-538",
@@ -778,6 +779,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-544",
     "R-541",
     "R-540",
     "R-538",
@@ -791,6 +793,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-544",
     "R-541",
     "R-540",
     "R-538",
@@ -2116,6 +2119,13 @@
    "resume": "en reprise de 532021 avec son critique et son optimiseur, 40 M : suivre la rampe (l’écart sous 0,30) et rester arrêté après (0,20 ou moins), contre le témoin apparié",
    "reponse": null,
    "brut": true
+  },
+  "R-544": {
+   "id": "R-544",
+   "date": "2026-12-28",
+   "etat": "scripte",
+   "resume": "Rows of robot arms packed close enough to really get in each other’s way: our simple planner-free rule never lets them collide, computes each decision in an instant and stays as efficient as the best planner. But it has lost the lead it had when the rows did not interfere.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2866,11 +2876,11 @@
    "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
    "brouillard": "The limit becomes the planner’s computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms.",
    "brut": false,
-   "n": 18,
+   "n": 19,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 8,
+    "scripte": 9,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2946,6 +2956,10 @@
     },
     {
      "id": "R-541",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-544",
      "etat": "scripte"
     }
    ]
@@ -3090,11 +3104,21 @@
    "R-541",
    "R-545",
    "R-543",
-   "R-546"
+   "R-546",
+   "R-544"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-536",
+   "src": "/methode/films/marche-g80-r536.mp4",
+   "affiche": "/methode/films/marche-g80-r536-affiche.jpg",
+   "titre": "G80 marche à la vitesse prédite avant tout entraînement",
+   "legende": "Simulé. À gauche, G80, un robot de 80 cm que notre méthode générale n’avait jamais entraîné, appris sans aucun réglage; à droite, la copie rejouée que son examen avait lue avant tout entraînement, à la même échelle. Prédite : 0,701 m/s; apprise : 0,695 m/s sur ce départ, le médian des 16 du juge (0,695 et 0,701 sur les deux graines), 16 robots debout sur 16. Par moments, l’appris fait des pas plus courts que la copie; le cube rouge est le bout de son bras.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-542",
    "src": "/methode/films/chaine-entiere-r542.mp4",

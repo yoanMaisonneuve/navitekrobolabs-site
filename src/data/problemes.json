@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-28 02:08",
+  "mis_a_jour": "2026-12-28 02:41",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -228,7 +228,7 @@
         "Un examen physique dans le simulateur (la hauteur de hanche et le pivot de la jambe, la chute sans couple, le genou sous le poids, le couple pour tenir) voit ce que la description déclarée rate : il prédit la lenteur de N2 (28,7 % pour 26,4 mesurés) et désigne N0.1 seul comme limité. Mais aucune longueur de jambe ne prédit la marche des quatre corps : rejouer la marche de H1 sur le corps, quelques secondes de calcul, devient la cinquième épreuve, et donne sa cadence (R-534).",
         "Un corps jamais entraîné par la méthode, G80 (80 cm), entre par l'examen et la copie rejouée seuls : sa marche apprise va à 0,695 et 0,701 m/s pour 0,701 prédits avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage à la main (R-536). L'examen et la copie rejouée deviennent la règle d'entrée."
       ],
-      "en_cours": "Le film de G80 ; la même procédure sur un corps qu'aucun autre ne prédit par similitude.",
+      "en_cours": "La même procédure sur un corps qu'aucun autre ne prédit par similitude.",
       "prochaine_attaque": "Mesurer chaque corps au lieu de le déclarer : un examen physique dans le simulateur (la hauteur de hanche, le temps de chute, la vitesse des articulations sous charge, le couple pour tenir).",
       "etudes": [
         "R-426",
@@ -716,9 +716,10 @@
         "Une brigade de seaux, sans planificateur ni fenêtres (chaque bras passe la cellule à son voisin et remonte vers l'amont, une garde lit la table des gestes permis), coordonne la ligne sûrement, au calcul constant, et au prix de Cw89 : 1,09 à 1,30 fois la référence, une case au bord (1,299). Le coût des horloges venait bien des fenêtres fixes (R-537).",
         "Une garde qui lit le décalage réel des départs, toujours sûre par construction, fait passer la brigade sous le planificateur : 0,98 à 1,11 fois la référence (Cw89 : 1,12 à 1,16) ; mais sa recherche du bon moment de départ fait grandir le calcul par décision avec le nombre de bras (R-538).",
         "Sans le réveil, la même garde garde sa sûreté et sa marge (0,98 à 1,12 fois la référence, sous Cw89) et ne lit jamais plus de 16 entrées de table par décision, de 4 à 64 bras : une ligne de bras a sa règle sans planificateur, sûre par construction, au calcul borné quel que soit leur nombre (R-540).",
-        "La règle tient sur une grille de rangs de bras empilés (8 à 16 bras) : sûre, au prix du planificateur ou mieux (1,000 contre 1,080), au plus 20 entrées lues par décision ; mais à 0,40 m entre rangs, deux rangs ne se gênent presque jamais (R-541) : la grille qui l'éprouve vraiment reste à faire."
+        "La règle tient sur une grille de rangs de bras empilés (8 à 16 bras) : sûre, au prix du planificateur ou mieux (1,000 contre 1,080), au plus 20 entrées lues par décision ; mais à 0,40 m entre rangs, deux rangs ne se gênent presque jamais (R-541) : la grille qui l'éprouve vraiment reste à faire.",
+        "Sur une grille où les rangs de bras se gênent vraiment (13 % des gestes simultanés de deux rangs refusés par la garde, contre 0,04 % avant), la règle sans planificateur reste sûre et au prix du meilleur planificateur (1,09 contre 1,08), avec un calcul borné à chaque décision ; mais elle perd l'avance qu'elle avait quand les rangs ne se gênaient pas (R-544)."
       ],
-      "en_cours": "Une grille où les rangs se gênent vraiment (rangs plus serrés ou face à face), puis des robots qui marchent.",
+      "en_cours": "Des rangs face à face qui partagent leur bac de devant, puis des robots qui marchent.",
       "prochaine_attaque": "Un planificateur moins cher, puis des robots qui marchent.",
       "etudes": [
         "R-375",
@@ -730,7 +731,8 @@
         "R-537",
         "R-538",
         "R-540",
-        "R-541"
+        "R-541",
+        "R-544"
       ],
       "pistes": [
         {
