@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 22:00",
- "n_etudes": 202,
+ "calcule": "2026-12-27 22:19",
+ "n_etudes": 203,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-534",
     "R-523",
     "R-444",
     "R-441",
@@ -611,6 +612,7 @@
   "N2|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-534",
     "R-435",
     "R-436",
     "R-431",
@@ -2015,6 +2017,13 @@
    "etat": "scripte",
    "resume": "Peut-on rendre cette ligne de bras sûre à coup sûr, sans planificateur ? Oui, avec une table calculée une fois des gestes que deux voisins peuvent faire ensemble ; mais la ligne devient une fois et demie plus lente que la référence. Et toute la gêne vient d’un seul cas : deux voisins qui posent au même bac en même temps.",
    "reponse": "non"
+  },
+  "R-534": {
+   "id": "R-534",
+   "date": "2026-12-27",
+   "etat": "acquis",
+   "resume": "Avant d’entraîner un robot, peut-on l’examiner comme un médecin, dans le simulateur ? Oui : quelques épreuves voient la jambe courte de N2 et la faiblesse de notre petit robot, que sa simple description ne voyait pas. Et rejouer sur lui la marche d’un autre, en quelques secondes, donne son rythme de marche sans réglage à la main.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2555,9 +2564,9 @@
    "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
    "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c’est elle qui bride la course de N0.1 (R-438). Aucun petit ensemble de servos plus forts ne suffit : les genoux seuls rendent 30 % du gain, les genoux et les hanches 45 % (R-441, R-444).",
    "brut": false,
-   "n": 27,
+   "n": 28,
    "compte": {
-    "acquis": 2,
+    "acquis": 3,
     "score": 10,
     "mur": 10,
     "retiree": 5
@@ -2670,6 +2679,10 @@
     {
      "id": "R-444",
      "etat": "score"
+    },
+    {
+     "id": "R-534",
+     "etat": "acquis"
     }
    ]
   },
@@ -2940,7 +2953,8 @@
    "R-529",
    "R-531",
    "R-532",
-   "R-533"
+   "R-533",
+   "R-534"
   ],
   "brut": false
  },

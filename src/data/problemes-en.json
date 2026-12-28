@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 22:00",
+  "mis_a_jour": "2026-12-27 22:19",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -221,15 +221,17 @@
         "N0.1 (37.5 cm, 0.65 kg), then N2 (0.94 m, 12 kg), enter H1's pipeline through their description alone, without a single line of code of their own (R-426, R-431).",
         "The rule measures size by the height of the head. For N2, whose legs are short, human walking copied angle for angle goes 26% too slowly (R-435).",
         "The rule sees neither the real strength nor the real speed of the servos; N0.1 tops out when running, in two pipelines, for a reason we have not isolated yet (R-429).",
-        "It also lacks the strength of the servos under the body's weight: that is what limits N0.1's run (R-438)."
+        "It also lacks the strength of the servos under the body's weight: that is what limits N0.1's run (R-438).",
+        "A physical examination in the simulator (hip height and leg pivot, the fall with no torque, the knee under the body's weight, the torque needed to hold) sees what the declared description misses: it predicts N2's slowness (28.7% for 26.4 measured) and singles out N0.1 alone as limited. But no single leg length predicts the walk of all four bodies: replaying H1's walk on the body, a few seconds of computation, becomes the fifth test, and gives its cadence (R-534)."
       ],
-      "en_cours": null,
+      "en_cours": "The examination and the replayed copy applied to a body never trained, its cadence written before its first reference.",
       "prochaine_attaque": "Measure each body instead of declaring it: a physical exam in the simulator (hip height, fall time, joint speed under load, the torque needed to stand).",
       "etudes": [
         "R-426",
         "R-429",
         "R-431",
-        "R-435"
+        "R-435",
+        "R-534"
       ],
       "pistes": [
         {
@@ -407,7 +409,8 @@
         "The cause of N0.1's ceiling is the strength of its servos under the body's weight: servos 1.6 times stronger make it run 55 % faster at 40 M, already past its old ceiling; the same power without the strength changes nothing (R-438).",
         "The strength result redone on two new seeds: in 100 M, N0.1 with stronger servos runs at 0.78 and 0.79 m/s, 30 % above its old ceiling, but still far from the 2.2 m/s its scaled speed asks for (R-439).",
         "The knee carries most of it: making the four roll servos stronger keeps only 6 % of the gain; the roll joints and the two knees, 46 % (R-441). The side-balance hypothesis is refuted.",
-        "No small set of servos is enough: the two knees alone give back 30 % of the gain, the knees and the hip pitch joints 45 % (R-444). The knee matters most; the full gain only comes with stronger servos almost everywhere."
+        "No small set of servos is enough: the two knees alone give back 30 % of the gain, the knees and the hip pitch joints 45 % (R-444). The knee matters most; the full gain only comes with stronger servos almost everywhere.",
+        "The physical examination finds N0.1's knee limited under its weight (0.93 of maximum torque to hold on one foot), but power overestimates its ceiling (3.41 m/s for 0.60): it points to the wall without giving its height (R-534)."
       ],
       "en_cours": null,
       "prochaine_attaque": "Measure a real, stronger servo under load, on a bench: the simulation has no useful split left to make.",
@@ -418,7 +421,8 @@
         "R-438",
         "R-439",
         "R-441",
-        "R-444"
+        "R-444",
+        "R-534"
       ],
       "pistes": [
         {

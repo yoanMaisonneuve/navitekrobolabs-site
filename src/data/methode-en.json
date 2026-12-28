@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 22:00",
- "n_etudes": 202,
+ "calcule": "2026-12-27 22:19",
+ "n_etudes": 203,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-534",
     "R-523",
     "R-444",
     "R-441",
@@ -611,6 +612,7 @@
   "N2|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-534",
     "R-435",
     "R-436",
     "R-431",
@@ -2015,6 +2017,13 @@
    "etat": "scripte",
    "resume": "Can this line of arms be made safe for certain, without a planner? Yes, with a table computed once of the movements two neighbours may make together; but the line becomes one and a half times slower than the reference. And all the interference comes from one case: two neighbours placing at the same bin at the same time.",
    "reponse": "non"
+  },
+  "R-534": {
+   "id": "R-534",
+   "date": "2026-12-27",
+   "etat": "acquis",
+   "resume": "Before training a robot, can we examine it like a doctor, in the simulator? Yes: a few tests see N2’s short leg and our small robot’s weakness, which its plain description did not. And replaying another robot’s walk on it, in a few seconds, gives its walking rhythm without hand tuning.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2555,9 +2564,9 @@
    "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
    "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). No small set of stronger servos is enough: the knees alone give back 30 % of the gain, the knees and the hips 45 % (R-441, R-444).",
    "brut": false,
-   "n": 27,
+   "n": 28,
    "compte": {
-    "acquis": 2,
+    "acquis": 3,
     "score": 10,
     "mur": 10,
     "retiree": 5
@@ -2670,6 +2679,10 @@
     {
      "id": "R-444",
      "etat": "score"
+    },
+    {
+     "id": "R-534",
+     "etat": "acquis"
     }
    ]
   },
@@ -2940,7 +2953,8 @@
    "R-529",
    "R-531",
    "R-532",
-   "R-533"
+   "R-533",
+   "R-534"
   ],
   "brut": false
  },

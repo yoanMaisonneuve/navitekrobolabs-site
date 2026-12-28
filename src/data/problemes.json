@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 22:00",
+  "mis_a_jour": "2026-12-27 22:19",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -224,16 +224,18 @@
         "N0.1 (37,5 cm, 0,65 kg) puis N2 (0,94 m, 12 kg) entrent dans la chaîne de H1 par leur seule description, sans une ligne de code propre à eux (R-426, R-431).",
         "La règle mesure la taille par la hauteur de la tête. Pour N2, dont les jambes sont courtes, la marche humaine copiée angle pour angle va 26 % trop lentement (R-435).",
         "La règle ne voit ni la force ni la vitesse réelles des servos ; N0.1 plafonne en course dans deux chaînes, pour une raison qu'on n'a pas encore isolée (R-429).",
-        "Il lui manque aussi la force des servos sous le poids du corps : c'est elle qui borne la course de N0.1 (R-438)."
+        "Il lui manque aussi la force des servos sous le poids du corps : c'est elle qui borne la course de N0.1 (R-438).",
+        "Un examen physique dans le simulateur (la hauteur de hanche et le pivot de la jambe, la chute sans couple, le genou sous le poids, le couple pour tenir) voit ce que la description déclarée rate : il prédit la lenteur de N2 (28,7 % pour 26,4 mesurés) et désigne N0.1 seul comme limité. Mais aucune longueur de jambe ne prédit la marche des quatre corps : rejouer la marche de H1 sur le corps, quelques secondes de calcul, devient la cinquième épreuve, et donne sa cadence (R-534)."
       ],
-      "en_cours": null,
+      "en_cours": "L'examen et la copie rejouée appliqués à un corps jamais entraîné, sa cadence écrite avant sa première référence.",
       "prochaine_attaque": "Mesurer chaque corps au lieu de le déclarer : un examen physique dans le simulateur (la hauteur de hanche, le temps de chute, la vitesse des articulations sous charge, le couple pour tenir).",
       "etudes": [
         "R-426",
         "R-429",
         "R-431",
         "R-435",
-        "R-438"
+        "R-438",
+        "R-534"
       ],
       "pistes": [
         {
@@ -416,7 +418,8 @@
         "La cause du plafond de N0.1 est la force de ses servos sous le poids : des servos 1,6 fois plus forts le font courir 55 % plus vite à 40 M, déjà au-delà de son ancien plafond ; la même puissance sans la force n'y change rien (R-438).",
         "La force refaite sur deux graines neuves : en 100 M, N0.1 aux servos plus forts court à 0,78 et 0,79 m/s, 30 % au-dessus de son ancien plafond, mais toujours loin des 2,2 m/s que demande sa vitesse d'échelle (R-439).",
         "Le genou porte l'essentiel : rendre plus forts les quatre servos de roulis ne garde que 6 % du gain ; les roulis et les deux genoux, 46 % (R-441). L'hypothèse de l'équilibre de côté est réfutée.",
-        "Pas de petit ensemble de servos qui suffise : les deux genoux seuls rendent 30 % du gain, les genoux et les hanches en tangage 45 % (R-444). Le genou compte le plus ; le gain entier ne vient qu'avec des servos plus forts presque partout."
+        "Pas de petit ensemble de servos qui suffise : les deux genoux seuls rendent 30 % du gain, les genoux et les hanches en tangage 45 % (R-444). Le genou compte le plus ; le gain entier ne vient qu'avec des servos plus forts presque partout.",
+        "L'examen physique retrouve le genou de N0.1 limité sous le poids (0,93 du couple maximal pour tenir sur un pied), mais la puissance surestime son plafond (3,41 m/s pour 0,60) : il désigne le mur sans en donner la hauteur (R-534)."
       ],
       "en_cours": null,
       "prochaine_attaque": "Mesurer un vrai servo plus fort sous charge, sur un banc : la simulation n'a plus de découpage utile à faire.",
@@ -427,7 +430,8 @@
         "R-438",
         "R-439",
         "R-441",
-        "R-444"
+        "R-444",
+        "R-534"
       ],
       "pistes": [
         {
