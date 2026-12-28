@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-28 01:20",
+  "mis_a_jour": "2026-12-28 02:04",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -112,7 +112,7 @@
         "Announcing the target speed half a second ahead to H1's run (one more column in its observation) is not learned in 40 M: the column serves too few decisions; tracking even gets worse (0.66 m/s gap against 0.40) while the form improves (the torso at 5°) (R-518). After three failures (R-504, R-514, R-518), the speed command for H1's run is parked; the physics of the stride remains the default reading, unproven.",
         "R-518's degradation does not come from the new column: the speed command weighs more than before and acts in the same direction; the resumed training collapsed, then relearned a different run, faster, the torso still, braking one stride (0.4 s) later (R-526, on the processor). Compared with its parent rather than a twin without the announcement, R-518 mixed the two."
       ],
-      "en_cours": "The speed command for H1's run: parked; R-518 is explained (the resumed training, R-526); R-528 (in preparation) first: does a longer actor freeze avoid the collapse of every resumed training?",
+      "en_cours": "The speed command for H1's run, reopened: its three failures were resumed trainings that lost their critic (R-532); judged tonight, its parents follow the ramp better but walk backwards after it; R-546 (queued) resumes it as a true continuation, judging the ramp and the stop.",
       "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, it is not the foot (the ankle never at its stop) but the policy (R-500); a parent standing flat does not find walking in 40 M: the exploration noise of a start from scratch (R-507), or posture paid for while walking on 487001.",
       "etudes": [
         "R-424",
@@ -773,9 +773,10 @@
         "A resumed training is not a continuation: under a fresh critic, the evaluation loses 18 to 64% in its first 10 M and takes 20 to 30 M to come back, and the relearned run can end up elsewhere (R-504, R-514, R-518, read by R-526). The effect of a change made in a resumed training is therefore read against a twin (the same parent, the same seed, without the change), never against the parent: decision 18, guarded by the sealing script.",
         "The collapse of a resumed training does not come from a critic that is too young: letting the critic learn alone 10 or 20 M longer before unfreezing makes it worse (a single unfrozen iteration: 14 to 68% of the parent, against 77 to 80% with the usual freeze), and the learning step then drops to its floor; it comes from the actor's first steps (R-528).",
         "Setting a low learning step at unfreezing removes the collapse at the actor's first step (the evaluation stays at 100% of the parent), but the dip comes back 4 to 8 M later (R-530). The remaining lead: after resuming, the 4,096 worlds start together and rarely fall, so they stay synchronised, and each training batch sees only one moment of the episode.",
-        "The collapse of every resumed training came from the lost training state: when the resumption also restores the parent's critic and optimiser state, the evaluation never drops below 99.8% of the parent and ends above it; the same resumption without them falls to 32 and 9% (R-532). This is now the rule for every resumption (decision 19)."
+        "The collapse of every resumed training came from the lost training state: when the resumption also restores the parent's critic and optimiser state, the evaluation never drops below 99.8% of the parent and ends above it; the same resumption without them falls to 32 and 9% (R-532). This is now the rule for every resumption (decision 19).",
+        "When the 4,096 worlds of a resumed training restart at the same instant, they stay in step (a cohort); starting each at a random instant of its episode removes that synchrony, but on its own it barely prevents the collapse; with a low learning step it keeps 79 to 84% of the parent instead of 57 to 67% (R-539). It is the best remedy measured for a parent that saved nothing; a parent that saved its state does not need it (R-532)."
       ],
-      "en_cours": "R-539 (queued): desynchronising the worlds, for older parents that saved nothing.",
+      "en_cours": "R-545 (queued): decision 19 on a second body, G80.",
       "prochaine_attaque": "The reference task for compute hours.",
       "etudes": [
         "R-398",
@@ -783,7 +784,8 @@
         "R-526",
         "R-528",
         "R-530",
-        "R-532"
+        "R-532",
+        "R-539"
       ],
       "pistes": [
         {

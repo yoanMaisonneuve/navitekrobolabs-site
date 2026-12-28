@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-28 01:20",
- "n_etudes": 212,
+ "calcule": "2026-12-28 02:04",
+ "n_etudes": 215,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -371,6 +371,7 @@
   "N0.8|G09": {
    "etat": "score",
    "etudes": [
+    "R-543",
     "R-542",
     "R-488",
     "R-485",
@@ -420,6 +421,7 @@
   "H1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-546",
     "R-396",
     "R-388",
     "R-385-C3",
@@ -2065,10 +2067,10 @@
   },
   "R-539": {
    "id": "R-539",
-   "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "Quand on reprend l’entraînement de H1, ses milliers de copies repartent toutes au même instant de leur course et restent au pas : chaque leçon ne montre qu’un seul moment. Les faire repartir chacune à un instant tiré au hasard évite-t-il sa chute ? En cours, contre des jumelles reprises comme d’habitude.",
-   "reponse": null
+   "date": "2026-12-28",
+   "etat": "acquis",
+   "resume": "Quand l’entraînement de H1 reprend, ses milliers de copies repartent au même instant et restent au pas. Les faire partir chacune à un moment différent efface ce pas commun, mais ne suffit pas seul à éviter la chute ; avec de tout petits premiers pas d’apprentissage, la course garde 79 à 84 % de son niveau au lieu de 57 à 67 %.",
+   "reponse": "non"
   },
   "R-540": {
    "id": "R-540",
@@ -2090,6 +2092,30 @@
    "etat": "scripte",
    "resume": "La règle qui coordonne une ligne de bras sans planificateur tient aussi sur plusieurs rangs : sûre, aussi rapide que notre planificateur, très peu de calcul. Mais à cet écart, deux rangs ne se gênent presque jamais : la grille qui la met vraiment à l’épreuve reste à faire.",
    "reponse": "oui"
+  },
+  "R-545": {
+   "id": "R-545",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "G80 repris de 536001 avec le critique et l’optimiseur contre son témoin apparié sans eux : le creux disparaît-il",
+   "reponse": null,
+   "brut": true
+  },
+  "R-543": {
+   "id": "R-543",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "en reprise de 529001, 30 % des départs au relais : la chaîne entière à 28 sur 32 et 4 de plus que le témoin",
+   "reponse": null,
+   "brut": true
+  },
+  "R-546": {
+   "id": "R-546",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "en reprise de 532021 avec son critique et son optimiseur, 40 M : suivre la rampe (l’écart sous 0,30) et rester arrêté après (0,20 ou moins), contre le témoin apparié",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -2932,9 +2958,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 19,
+   "n": 20,
    "compte": {
-    "acquis": 6,
+    "acquis": 7,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3016,13 +3042,17 @@
     {
      "id": "R-532",
      "etat": "acquis"
+    },
+    {
+     "id": "R-539",
+     "etat": "acquis"
     }
    ]
   }
  ],
  "boussole": {
-  "date": "2026-12-27 23:44",
-  "apres": "R-540",
+  "date": "2026-12-28 01:53",
+  "apres": "R-542",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -3057,8 +3087,10 @@
    }
   ],
   "depuis": [
-   "R-542",
-   "R-541"
+   "R-541",
+   "R-545",
+   "R-543",
+   "R-546"
   ],
   "brut": false
  },

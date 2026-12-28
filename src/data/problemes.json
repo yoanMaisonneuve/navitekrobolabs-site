@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-28 01:20",
+  "mis_a_jour": "2026-12-28 02:04",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -112,7 +112,7 @@
         "Annoncer à la course de H1 la vitesse visée une demi-seconde d'avance (une colonne de plus dans sa mesure) n'est pas appris en 40 M : la colonne sert trop peu de décisions ; le suivi de la consigne se dégrade même (0,66 m/s d'écart contre 0,40), pendant que la forme s'améliore (le torse à 5°) (R-518). Après trois échecs (R-504, R-514, R-518), la consigne de la course de H1 est parquée ; la physique du pas reste la lecture par défaut, non prouvée.",
         "La dégradation de R-518 ne vient pas de la colonne neuve : la consigne y pèse plus qu'avant et agit dans le même sens ; la reprise a chuté puis réappris une autre course, plus vite, le torse immobile, le freinage une foulée (0,4 s) plus tard (R-526, au processeur). Comparée à sa mère et non à une jumelle sans annonce, R-518 mêlait les deux."
       ],
-      "en_cours": "La consigne de la course de H1 : parquée ; l'explication de R-518 est trouvée (la reprise, R-526) ; R-528 (en préparation) d'abord : un gel plus long de l'acteur évite-t-il la chute de toute reprise ?",
+      "en_cours": "La consigne de la course de H1, rouverte : ses trois échecs étaient des reprises qui perdaient leur critique (R-532) ; jugées ce soir, ses mères suivent mieux la rampe mais reculent après ; R-546 (en file) la reprend en vraie continuation, la rampe et l'arrêt jugés.",
       "prochaine_attaque": "Le rythme de la course : chaque pied posé à mi-foulée de l'autre (R-480 a redressé le torse ; R-493 a équilibré le pied devant, pas le rythme, qui reste un galop ; payer l'instant des poses en reprise ne le défait pas, R-496 ; une course qui a déjà le rythme le garde, R-499) : suivre la consigne (ralentir en la suivant, s'arrêter sans tomber), puis le pas haut et le pivot du torse ; les bras au repos à l'arrêt viennent (R-484), le torse face aux hanches si l'on paie sa torsion (R-491) ; il reste le penché en arrière (27 à 31°) à payer, et la torsion au passage de la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, ce n'est pas le pied (la cheville jamais en butée) mais la politique (R-500) ; une mère debout à plat ne trouve pas la marche en 40 M : le bruit d'exploration d'un départ de zéro (R-507), ou la posture payée en marchant sur 487001.",
       "etudes": [
         "R-424",
@@ -783,9 +783,10 @@
         "Une reprise n'est pas une continuation : sous un critique neuf, l'évaluation perd 18 à 64 % dans les 10 premiers M et met 20 à 30 M à revenir, et la course réapprise peut finir ailleurs (R-504, R-514, R-518, lus par R-526). L'effet d'un changement fait en reprise se lit donc contre une jumelle (la même mère, la même graine, sans le changement), jamais contre la mère : la décision 18, gardée par le scelleur des fiches.",
         "La chute d'une reprise ne vient pas d'un critique trop jeune : laisser le critique apprendre seul 10 ou 20 M de plus avant le dégel la rend pire (une seule itération dégelée : 14 à 68 % de la mère, contre 77 à 80 % au gel habituel), et le pas d'apprentissage saute alors au plancher ; elle vient des premiers pas de l'acteur (R-528).",
         "Poser un pas d'apprentissage bas au dégel supprime la chute au premier pas de l'acteur (l'évaluation reste à 100 % de la mère), mais le creux revient 4 à 8 M plus tard (R-530). La piste qui reste : après une reprise, les 4 096 mondes partent ensemble et tombent rarement, ils restent synchronisés, et chaque lot d'apprentissage ne voit qu'un moment de l'épisode.",
-        "La chute de toute reprise venait de l'état de l'apprentissage perdu : quand la reprise rend aussi le critique et l'état de l'optimiseur de la mère, l'évaluation ne descend jamais sous 99,8 % de la mère et finit au-dessus ; la même reprise sans eux tombe à 32 et 9 % (R-532). C'est désormais la règle de toute reprise (la décision 19)."
+        "La chute de toute reprise venait de l'état de l'apprentissage perdu : quand la reprise rend aussi le critique et l'état de l'optimiseur de la mère, l'évaluation ne descend jamais sous 99,8 % de la mère et finit au-dessus ; la même reprise sans eux tombe à 32 et 9 % (R-532). C'est désormais la règle de toute reprise (la décision 19).",
+        "Quand les 4 096 mondes d'une reprise repartent au même instant, ils restent au pas (une cohorte) ; les faire partir chacun à un instant tiré au hasard efface cette synchronie, mais seule elle n'empêche presque pas la chute ; avec un pas d'apprentissage bas, elle garde 79 à 84 % de la mère au lieu de 57 à 67 % (R-539). C'est le meilleur remède mesuré pour une mère qui n'a rien sauvé ; une mère qui a sauvé son état n'en a pas besoin (R-532)."
       ],
-      "en_cours": "R-539 (en file) : désynchroniser les mondes, pour les mères d'avant qui n'ont rien de sauvé.",
+      "en_cours": "R-545 (en file) : la décision 19 sur un second corps, G80.",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
       "etudes": [
         "R-398",
@@ -793,7 +794,8 @@
         "R-526",
         "R-528",
         "R-530",
-        "R-532"
+        "R-532",
+        "R-539"
       ],
       "pistes": [
         {

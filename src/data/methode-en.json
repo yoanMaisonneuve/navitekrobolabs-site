@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-28 01:20",
- "n_etudes": 212,
+ "calcule": "2026-12-28 02:04",
+ "n_etudes": 215,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -371,6 +371,7 @@
   "N0.8|G09": {
    "etat": "score",
    "etudes": [
+    "R-543",
     "R-542",
     "R-488",
     "R-485",
@@ -420,6 +421,7 @@
   "H1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-546",
     "R-396",
     "R-388",
     "R-385-C3",
@@ -2065,10 +2067,10 @@
   },
   "R-539": {
    "id": "R-539",
-   "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "When H1’s training resumes, its thousands of copies all restart at the same instant of their run and stay in step: each lesson shows only one moment. Does restarting each one at a randomly drawn instant avoid its collapse? In progress, against twins resumed as usual.",
-   "reponse": null
+   "date": "2026-12-28",
+   "etat": "acquis",
+   "resume": "When H1’s training resumes, its thousands of copies restart at the same instant and stay in step. Starting each at a different moment removes that shared step, but on its own it does not prevent the collapse; with tiny first learning steps, the run keeps 79 to 84% of its level instead of 57 to 67%.",
+   "reponse": "non"
   },
   "R-540": {
    "id": "R-540",
@@ -2090,6 +2092,30 @@
    "etat": "scripte",
    "resume": "The rule that coordinates a line of arms without a planner also holds on several rows: safe, as fast as our planner, very little computation. But at this spacing, two rows almost never get in each other’s way: the grid that truly tests it remains to be done.",
    "reponse": "oui"
+  },
+  "R-545": {
+   "id": "R-545",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "G80 repris de 536001 avec le critique et l’optimiseur contre son témoin apparié sans eux : le creux disparaît-il",
+   "reponse": null,
+   "brut": true
+  },
+  "R-543": {
+   "id": "R-543",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "en reprise de 529001, 30 % des départs au relais : la chaîne entière à 28 sur 32 et 4 de plus que le témoin",
+   "reponse": null,
+   "brut": true
+  },
+  "R-546": {
+   "id": "R-546",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "en reprise de 532021 avec son critique et son optimiseur, 40 M : suivre la rampe (l’écart sous 0,30) et rester arrêté après (0,20 ou moins), contre le témoin apparié",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -2932,9 +2958,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 19,
+   "n": 20,
    "compte": {
-    "acquis": 6,
+    "acquis": 7,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3016,13 +3042,17 @@
     {
      "id": "R-532",
      "etat": "acquis"
+    },
+    {
+     "id": "R-539",
+     "etat": "acquis"
     }
    ]
   }
  ],
  "boussole": {
-  "date": "2026-12-27 23:44",
-  "apres": "R-540",
+  "date": "2026-12-28 01:53",
+  "apres": "R-542",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
@@ -3057,8 +3087,10 @@
    }
   ],
   "depuis": [
-   "R-542",
-   "R-541"
+   "R-541",
+   "R-545",
+   "R-543",
+   "R-546"
   ],
   "brut": false
  },
