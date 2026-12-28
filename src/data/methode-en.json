@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 22:19",
+ "calcule": "2026-12-27 22:21",
  "n_etudes": 203,
  "cases_possibles": 81,
  "compte": {
@@ -2915,8 +2915,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-27 20:30",
-  "apres": "R-528",
+  "date": "2026-12-27 22:21",
+  "apres": "R-534",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
@@ -2924,7 +2924,8 @@
    "Strength does not concentrate: the knee carries the most (30 % of the gain on its own), but no small set of servos keeps two thirds of the gain (R-444).",
    "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442, R-448). N0.8 carries the box (R-450), pushes it along the floor with its foot (R-457) and climbs three steps at the human height of its scale (R-453); H1 and N0.1 carry the box too, by the score (R-459, R-461); H1 does not push it, it kicks it off (R-465); N0.1 pushes it with small kicks (R-467); with the foot forbidden, H1 pushes a cart, with its torso (R-469), then straight and with one hand (R-475). The thickest fog remains the real servo.",
    "On 27 December, a lesson in method: a composition judged only on its own study’s starts overestimates itself. On new starts, N0.1’s receiving policy leaves the cart at its spot but the robot falls one time in two (R-511): we now judge on new starts too. The same day, the real paper box is set down and let go without learning, by three written rules (R-503, R-506, R-510).",
-   "On the evening of 27 December, a second lesson in method: resuming a training does not continue it. With a fresh critic, the evaluation loses 18 to 64% in the first 10 million decisions, then the run is relearned, sometimes differently (R-526). A change made in a resumed training is therefore judged against a twin resumed without it, never against the parent; a longer actor freeze is being tested (R-528)."
+   "On the evening of 27 December, a second lesson in method: resuming a training does not continue it. With a fresh critic, the evaluation loses 18 to 64% in the first 10 million decisions, then the run is relearned, sometimes differently (R-526). A change made in a resumed training is therefore judged against a twin resumed without it, never against the parent; a longer freeze does not avoid it, it makes it worse: the collapse comes from the actor’s first steps, which we are now trying to make small, or to resume with the parent’s memory (R-528, R-530, R-532).",
+   "The same evening, two problems left aside resume, on the processor. Coordinating several arms without a planner: a rule that is safe by construction with constant computation exists for a line, at one and a half times the reference time, and all the interference comes from a single case, two neighbours at the same bin (R-531, R-533). Bringing in a new body: a physical examination in the simulator sees N2’s short leg and N0.1’s weakness, which their description did not, and replaying a walk on the body gives its cadence (R-534)."
   ],
   "cap": [
    {
@@ -2948,14 +2949,7 @@
     "depuis": []
    }
   ],
-  "depuis": [
-   "R-530",
-   "R-529",
-   "R-531",
-   "R-532",
-   "R-533",
-   "R-534"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [

@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 22:19",
+ "calcule": "2026-12-27 22:21",
  "n_etudes": 203,
  "cases_possibles": 81,
  "compte": {
@@ -2915,8 +2915,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-27 20:30",
-  "apres": "R-528",
+  "date": "2026-12-27 22:21",
+  "apres": "R-534",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -2924,7 +2924,8 @@
    "La force ne se concentre pas : le genou en porte le plus (30 % du gain à lui seul), mais aucun petit ensemble de servos ne garde les deux tiers du gain (R-444).",
    "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442, R-448). N0.8 porte la boîte (R-450), la pousse au sol du pied (R-457) et monte trois marches à la hauteur humaine de son échelle (R-453) ; H1 et N0.1 portent la boîte aussi, au score (R-459, R-461) ; H1 ne la pousse pas, il la lance (R-465) ; N0.1 la pousse à petits coups de pied (R-467) ; le pied interdit, H1 pousse un chariot, du torse (R-469), puis droit et d’une main (R-475). Le brouillard le plus épais reste le vrai servo.",
    "Le 27 décembre, une leçon de méthode : une composition jugée sur les seuls départs de son étude se surestime. Sur des départs neufs, la réception de N0.1 laisse le chariot à sa place mais le robot tombe une fois sur deux (R-511) : on juge désormais aussi sur des départs neufs. Le même jour, la vraie boîte de papier se pose et se lâche sans apprentissage, par trois règles écrites (R-503, R-506, R-510).",
-   "Le 27 décembre au soir, une seconde leçon de méthode : reprendre un entraînement ne le continue pas. Avec un critique neuf, l’évaluation perd 18 à 64 % dans les 10 premiers millions de décisions, puis la course est réapprise, parfois autrement (R-526). Un changement fait en reprise se juge donc contre une jumelle reprise sans lui, jamais contre la mère ; un gel plus long de l’acteur est à l’essai (R-528)."
+   "Le 27 décembre au soir, une seconde leçon de méthode : reprendre un entraînement ne le continue pas. Avec un critique neuf, l’évaluation perd 18 à 64 % dans les 10 premiers millions de décisions, puis la course est réapprise, parfois autrement (R-526). Un changement fait en reprise se juge donc contre une jumelle reprise sans lui, jamais contre la mère ; un gel plus long ne l’évite pas, il la rend pire : la chute vient des premiers pas de l’acteur, qu’on essaie maintenant de faire petits, ou de reprendre avec la mémoire de la mère (R-528, R-530, R-532).",
+   "Le même soir, deux problèmes laissés de côté reprennent, au processeur. Coordonner plusieurs bras sans planificateur : une règle sûre par construction et au calcul constant existe pour une ligne, à une fois et demie le temps de la référence, et toute la gêne tient en un seul cas, deux voisins au même bac (R-531, R-533). Faire entrer un corps neuf : un examen physique dans le simulateur voit la jambe courte de N2 et la faiblesse de N0.1, que leur description ne voyait pas, et rejouer une marche sur le corps donne sa cadence (R-534)."
   ],
   "cap": [
    {
@@ -2948,14 +2949,7 @@
     "depuis": []
    }
   ],
-  "depuis": [
-   "R-530",
-   "R-529",
-   "R-531",
-   "R-532",
-   "R-533",
-   "R-534"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [
