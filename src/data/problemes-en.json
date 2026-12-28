@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 21:25",
+  "mis_a_jour": "2026-12-27 21:30",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -746,14 +746,16 @@
         "We lack a reference task to compare graphics-card hours from one study to the next.",
         "Our stopping judge always handed over at the same moment in the step: it measured only one phase, on the slope. Its counts were right for that phase, not for the ability to stop (R-433, R-434, reread on 25.12).",
         "Our \"yes\" verdicts hold on new starts, but four out of seven only at the edge: the contact movements of N0.1 and N0.8 judged on 8 starts. An 8-start judge cannot tell a 75% movement from a 95% one; broad judges hold (R-515). The rule that follows: 32 starts over four seeds, the rate and its interval in every verdict (decision 17).",
-        "A resumed training is not a continuation: under a fresh critic, the evaluation loses 18 to 64% in its first 10 M and takes 20 to 30 M to come back, and the relearned run can end up elsewhere (R-504, R-514, R-518, read by R-526). The effect of a change made in a resumed training is therefore read against a twin (the same parent, the same seed, without the change), never against the parent: decision 18, guarded by the sealing script."
+        "A resumed training is not a continuation: under a fresh critic, the evaluation loses 18 to 64% in its first 10 M and takes 20 to 30 M to come back, and the relearned run can end up elsewhere (R-504, R-514, R-518, read by R-526). The effect of a change made in a resumed training is therefore read against a twin (the same parent, the same seed, without the change), never against the parent: decision 18, guarded by the sealing script.",
+        "The collapse of a resumed training does not come from a critic that is too young: letting the critic learn alone 10 or 20 M longer before unfreezing makes it worse (a single unfrozen iteration: 14 to 68% of the parent, against 77 to 80% with the usual freeze), and the learning step then drops to its floor; it comes from the actor's first steps (R-528)."
       ],
-      "en_cours": "R-528 (in preparation): a longer actor freeze at the start of a resumed training, against its twin with the usual freeze.",
+      "en_cours": "R-530 (queued): a low step set at unfreezing; R-532 (in preparation): resuming the parent's critic and optimiser.",
       "prochaine_attaque": "The reference task for compute hours.",
       "etudes": [
         "R-398",
         "R-515",
-        "R-526"
+        "R-526",
+        "R-528"
       ],
       "pistes": [
         {

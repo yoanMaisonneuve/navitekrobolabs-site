@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 21:25",
+ "calcule": "2026-12-27 21:31",
  "n_etudes": 200,
  "cases_possibles": 81,
  "compte": {
@@ -1973,9 +1973,9 @@
   "R-528": {
    "id": "R-528",
    "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "Quand on reprend l’entraînement de H1, la partie qui juge ses gestes repart de zéro et il chute avant de réapprendre. Lui laisser plus de temps pour apprendre seule, avant que H1 ne bouge, évite-t-il la chute ? En cours, contre une jumelle reprise comme d’habitude.",
-   "reponse": null
+   "etat": "acquis",
+   "resume": "Laisser plus longtemps la partie qui juge les gestes de H1 apprendre seule, avant de reprendre son entraînement, n’évite pas la chute : elle est même pire. La chute vient des premiers pas d’apprentissage, qui sautent trop loin ; l’étude suivante les fait petits.",
+   "reponse": "non"
   },
   "R-530": {
    "id": "R-530",
@@ -2799,9 +2799,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 16,
+   "n": 17,
    "compte": {
-    "acquis": 3,
+    "acquis": 4,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -2870,6 +2870,10 @@
     },
     {
      "id": "R-526",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-528",
      "etat": "acquis"
     }
    ]
