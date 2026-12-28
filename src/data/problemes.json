@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-28 00:12",
+  "mis_a_jour": "2026-12-28 00:30",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -711,9 +711,10 @@
         "Une horloge à quatre temps, qui ne laisse jamais deux voisins au bac de derrière en même temps, coordonne la ligne sûrement sans aucune table ni calcul (avec des départs synchrones) ; mais elle coûte aussi 1,4 fois la référence. Le prix d'une règle sans plan vient du grain des fenêtres fixes, pas de la sûreté (R-535).",
         "Une brigade de seaux, sans planificateur ni fenêtres (chaque bras passe la cellule à son voisin et remonte vers l'amont, une garde lit la table des gestes permis), coordonne la ligne sûrement, au calcul constant, et au prix de Cw89 : 1,09 à 1,30 fois la référence, une case au bord (1,299). Le coût des horloges venait bien des fenêtres fixes (R-537).",
         "Une garde qui lit le décalage réel des départs, toujours sûre par construction, fait passer la brigade sous le planificateur : 0,98 à 1,11 fois la référence (Cw89 : 1,12 à 1,16) ; mais sa recherche du bon moment de départ fait grandir le calcul par décision avec le nombre de bras (R-538).",
-        "Sans le réveil, la même garde garde sa sûreté et sa marge (0,98 à 1,12 fois la référence, sous Cw89) et ne lit jamais plus de 16 entrées de table par décision, de 4 à 64 bras : une ligne de bras a sa règle sans planificateur, sûre par construction, au calcul borné quel que soit leur nombre (R-540)."
+        "Sans le réveil, la même garde garde sa sûreté et sa marge (0,98 à 1,12 fois la référence, sous Cw89) et ne lit jamais plus de 16 entrées de table par décision, de 4 à 64 bras : une ligne de bras a sa règle sans planificateur, sûre par construction, au calcul borné quel que soit leur nombre (R-540).",
+        "La règle tient sur une grille de rangs de bras empilés (8 à 16 bras) : sûre, au prix du planificateur ou mieux (1,000 contre 1,080), au plus 20 entrées lues par décision ; mais à 0,40 m entre rangs, deux rangs ne se gênent presque jamais (R-541) : la grille qui l'éprouve vraiment reste à faire."
       ],
-      "en_cours": "La grille à quatre voisins, puis des robots qui marchent.",
+      "en_cours": "Une grille où les rangs se gênent vraiment (rangs plus serrés ou face à face), puis des robots qui marchent.",
       "prochaine_attaque": "Un planificateur moins cher, puis des robots qui marchent.",
       "etudes": [
         "R-375",
@@ -724,7 +725,8 @@
         "R-535",
         "R-537",
         "R-538",
-        "R-540"
+        "R-540",
+        "R-541"
       ],
       "pistes": [
         {
@@ -776,16 +778,18 @@
         "Nos « oui » tiennent sur des départs neufs, mais quatre sur sept seulement au bord : les gestes de contact de N0.1 et N0.8 jugés sur 8 départs. Un juge de 8 départs ne sépare pas un geste à 75 % d'un geste à 95 % ; les juges larges tiennent (R-515). La règle qui en découle : 32 départs sur quatre graines, le taux et son intervalle dans chaque verdict (la décision 17).",
         "Une reprise n'est pas une continuation : sous un critique neuf, l'évaluation perd 18 à 64 % dans les 10 premiers M et met 20 à 30 M à revenir, et la course réapprise peut finir ailleurs (R-504, R-514, R-518, lus par R-526). L'effet d'un changement fait en reprise se lit donc contre une jumelle (la même mère, la même graine, sans le changement), jamais contre la mère : la décision 18, gardée par le scelleur des fiches.",
         "La chute d'une reprise ne vient pas d'un critique trop jeune : laisser le critique apprendre seul 10 ou 20 M de plus avant le dégel la rend pire (une seule itération dégelée : 14 à 68 % de la mère, contre 77 à 80 % au gel habituel), et le pas d'apprentissage saute alors au plancher ; elle vient des premiers pas de l'acteur (R-528).",
-        "Poser un pas d'apprentissage bas au dégel supprime la chute au premier pas de l'acteur (l'évaluation reste à 100 % de la mère), mais le creux revient 4 à 8 M plus tard (R-530). La piste qui reste : après une reprise, les 4 096 mondes partent ensemble et tombent rarement, ils restent synchronisés, et chaque lot d'apprentissage ne voit qu'un moment de l'épisode."
+        "Poser un pas d'apprentissage bas au dégel supprime la chute au premier pas de l'acteur (l'évaluation reste à 100 % de la mère), mais le creux revient 4 à 8 M plus tard (R-530). La piste qui reste : après une reprise, les 4 096 mondes partent ensemble et tombent rarement, ils restent synchronisés, et chaque lot d'apprentissage ne voit qu'un moment de l'épisode.",
+        "La chute de toute reprise venait de l'état de l'apprentissage perdu : quand la reprise rend aussi le critique et l'état de l'optimiseur de la mère, l'évaluation ne descend jamais sous 99,8 % de la mère et finit au-dessus ; la même reprise sans eux tombe à 32 et 9 % (R-532). C'est désormais la règle de toute reprise (la décision 19)."
       ],
-      "en_cours": "R-532 (en file) : reprendre le critique et l'optimiseur ; en préparation : désynchroniser les mondes au départ d'une reprise.",
+      "en_cours": "R-539 (en file) : désynchroniser les mondes, pour les mères d'avant qui n'ont rien de sauvé.",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
       "etudes": [
         "R-398",
         "R-515",
         "R-526",
         "R-528",
-        "R-530"
+        "R-530",
+        "R-532"
       ],
       "pistes": [
         {

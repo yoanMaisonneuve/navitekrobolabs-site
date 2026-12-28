@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-28 00:12",
- "n_etudes": 211,
+ "calcule": "2026-12-28 00:30",
+ "n_etudes": 212,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -763,6 +763,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-541",
     "R-540",
     "R-538",
     "R-537",
@@ -775,6 +776,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-541",
     "R-540",
     "R-538",
     "R-537",
@@ -787,6 +789,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-541",
     "R-540",
     "R-538",
     "R-537",
@@ -2020,10 +2023,10 @@
   },
   "R-532": {
    "id": "R-532",
-   "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "Et si, en reprenant l’entraînement de H1, on lui rendait aussi la mémoire de son entraînement d’avant, la partie qui juge ses gestes et l’élan de ses réglages ? La reprise deviendrait-elle une vraie suite, sans chute ? En cours, contre des jumelles reprises comme d’habitude.",
-   "reponse": null
+   "date": "2026-12-28",
+   "etat": "acquis",
+   "resume": "Pourquoi H1 chutait-il chaque fois qu’on reprenait son entraînement ? Parce qu’on lui rendait ses gestes, mais pas la mémoire de son entraînement : la partie qui juge ses gestes et l’élan de ses réglages. En les lui rendant aussi, il ne chute plus du tout et continue de progresser ; sans eux, il tombe à 9 % de son niveau.",
+   "reponse": "oui"
   },
   "R-533": {
    "id": "R-533",
@@ -2080,6 +2083,13 @@
    "etat": "score",
    "resume": "Pour la première fois, notre petit robot N0.8 fait toute la tâche avec une boîte de papier : la ramasser, la porter, s’arrêter, la poser, la lâcher, 22 fois sur 32. Ce qui casse encore : le moment où il passe de ramasser à porter.",
    "reponse": "non"
+  },
+  "R-541": {
+   "id": "R-541",
+   "date": "2026-12-28",
+   "etat": "scripte",
+   "resume": "La règle qui coordonne une ligne de bras sans planificateur tient aussi sur plusieurs rangs : sûre, aussi rapide que notre planificateur, très peu de calcul. Mais à cet écart, deux rangs ne se gênent presque jamais : la grille qui la met vraiment à l’épreuve reste à faire.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2826,11 +2836,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 17,
+   "n": 18,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 7,
+    "scripte": 8,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2903,6 +2913,10 @@
     {
      "id": "R-540",
      "etat": "scripte"
+    },
+    {
+     "id": "R-541",
+     "etat": "scripte"
     }
    ]
   },
@@ -2914,9 +2928,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 18,
+   "n": 19,
    "compte": {
-    "acquis": 5,
+    "acquis": 6,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -2994,6 +3008,10 @@
     {
      "id": "R-530",
      "etat": "acquis"
+    },
+    {
+     "id": "R-532",
+     "etat": "acquis"
     }
    ]
   }
@@ -3035,7 +3053,8 @@
    }
   ],
   "depuis": [
-   "R-542"
+   "R-542",
+   "R-541"
   ],
   "brut": false
  },

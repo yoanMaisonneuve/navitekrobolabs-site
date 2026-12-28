@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-28 00:12",
- "n_etudes": 211,
+ "calcule": "2026-12-28 00:30",
+ "n_etudes": 212,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -763,6 +763,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-541",
     "R-540",
     "R-538",
     "R-537",
@@ -775,6 +776,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-541",
     "R-540",
     "R-538",
     "R-537",
@@ -787,6 +789,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-541",
     "R-540",
     "R-538",
     "R-537",
@@ -2020,10 +2023,10 @@
   },
   "R-532": {
    "id": "R-532",
-   "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "What if, when resuming H1’s training, we also gave back the memory of its previous training, the part that judges its moves and the momentum of its settings? Would the resumption become a true continuation, without a collapse? In progress, against twins resumed as usual.",
-   "reponse": null
+   "date": "2026-12-28",
+   "etat": "acquis",
+   "resume": "Why did H1 collapse every time its training resumed? Because we gave back its moves, but not the memory of its training: the part that judges its moves and the momentum of its settings. Giving those back too, it no longer collapses at all and keeps improving; without them, it falls to 9% of its level.",
+   "reponse": "oui"
   },
   "R-533": {
    "id": "R-533",
@@ -2080,6 +2083,13 @@
    "etat": "score",
    "resume": "For the first time, our small robot N0.8 does the whole task with a paper box: pick it up, carry it, stop, set it down, let go, 22 times out of 32. What still breaks: the moment it switches from picking up to carrying.",
    "reponse": "non"
+  },
+  "R-541": {
+   "id": "R-541",
+   "date": "2026-12-28",
+   "etat": "scripte",
+   "resume": "The rule that coordinates a line of arms without a planner also holds on several rows: safe, as fast as our planner, very little computation. But at this spacing, two rows almost never get in each other’s way: the grid that truly tests it remains to be done.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2826,11 +2836,11 @@
    "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
    "brouillard": "The limit becomes the planner’s computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms.",
    "brut": false,
-   "n": 17,
+   "n": 18,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 7,
+    "scripte": 8,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2903,6 +2913,10 @@
     {
      "id": "R-540",
      "etat": "scripte"
+    },
+    {
+     "id": "R-541",
+     "etat": "scripte"
     }
    ]
   },
@@ -2914,9 +2928,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 18,
+   "n": 19,
    "compte": {
-    "acquis": 5,
+    "acquis": 6,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -2994,6 +3008,10 @@
     {
      "id": "R-530",
      "etat": "acquis"
+    },
+    {
+     "id": "R-532",
+     "etat": "acquis"
     }
    ]
   }
@@ -3035,7 +3053,8 @@
    }
   ],
   "depuis": [
-   "R-542"
+   "R-542",
+   "R-541"
   ],
   "brut": false
  },
