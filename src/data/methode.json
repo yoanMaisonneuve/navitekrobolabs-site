@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-28 02:57",
- "n_etudes": 216,
+ "calcule": "2026-12-28 03:10",
+ "n_etudes": 218,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -371,6 +371,7 @@
   "N0.8|G09": {
    "etat": "score",
    "etudes": [
+    "R-550",
     "R-543",
     "R-542",
     "R-488",
@@ -2099,10 +2100,9 @@
   "R-545": {
    "id": "R-545",
    "date": "2026-12-28",
-   "etat": "ouverte",
-   "resume": "G80 repris de 536001 avec le critique et l’optimiseur contre son témoin apparié sans eux : le creux disparaît-il",
-   "reponse": null,
-   "brut": true
+   "etat": "acquis",
+   "resume": "Reprendre l’entraînement de notre grand robot G80 ne le fait pas chuter, qu’on lui rende ou non la mémoire de son apprentissage : la chute qui frappait la course de H1 n’est pas universelle. En chemin, nous avons ouvert la reprise à toute une famille de nos robots qui ne pouvaient pas encore reprendre.",
+   "reponse": "non"
   },
   "R-543": {
    "id": "R-543",
@@ -2125,6 +2125,22 @@
    "etat": "scripte",
    "resume": "Des rangées de bras robotiques assez serrées pour se gêner vraiment : notre règle simple, sans planificateur, ne les fait jamais se heurter, calcule chaque décision en un instant et reste aussi efficace que le meilleur planificateur. Mais elle a perdu l’avance qu’elle avait quand les rangées ne se gênaient pas.",
    "reponse": "oui"
+  },
+  "R-550": {
+   "id": "R-550",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "543001 reprise 40 M avec son critique et son optimiseur : la chaîne entière vers 28 sur 32, contre le témoin apparié",
+   "reponse": null,
+   "brut": true
+  },
+  "R-548": {
+   "id": "R-548",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "G92E (G80 et le tibia +0,12 m) appris de zéro : le score 700, debout 12 sur 16, la vitesse à 10 % de 0,755 m/s prédite avant tout entraînement",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -2975,9 +2991,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 20,
+   "n": 21,
    "compte": {
-    "acquis": 7,
+    "acquis": 8,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3063,6 +3079,10 @@
     {
      "id": "R-539",
      "etat": "acquis"
+    },
+    {
+     "id": "R-545",
+     "etat": "acquis"
     }
    ]
   }
@@ -3108,7 +3128,9 @@
    "R-545",
    "R-543",
    "R-546",
-   "R-544"
+   "R-544",
+   "R-550",
+   "R-548"
   ],
   "brut": false
  },

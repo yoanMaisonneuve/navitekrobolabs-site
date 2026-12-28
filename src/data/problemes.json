@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-28 02:55",
+  "mis_a_jour": "2026-12-28 03:10",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -788,9 +788,10 @@
         "La chute d'une reprise ne vient pas d'un critique trop jeune : laisser le critique apprendre seul 10 ou 20 M de plus avant le dégel la rend pire (une seule itération dégelée : 14 à 68 % de la mère, contre 77 à 80 % au gel habituel), et le pas d'apprentissage saute alors au plancher ; elle vient des premiers pas de l'acteur (R-528).",
         "Poser un pas d'apprentissage bas au dégel supprime la chute au premier pas de l'acteur (l'évaluation reste à 100 % de la mère), mais le creux revient 4 à 8 M plus tard (R-530). La piste qui reste : après une reprise, les 4 096 mondes partent ensemble et tombent rarement, ils restent synchronisés, et chaque lot d'apprentissage ne voit qu'un moment de l'épisode.",
         "La chute de toute reprise venait de l'état de l'apprentissage perdu : quand la reprise rend aussi le critique et l'état de l'optimiseur de la mère, l'évaluation ne descend jamais sous 99,8 % de la mère et finit au-dessus ; la même reprise sans eux tombe à 32 et 9 % (R-532). C'est désormais la règle de toute reprise (la décision 19).",
-        "Quand les 4 096 mondes d'une reprise repartent au même instant, ils restent au pas (une cohorte) ; les faire partir chacun à un instant tiré au hasard efface cette synchronie, mais seule elle n'empêche presque pas la chute ; avec un pas d'apprentissage bas, elle garde 79 à 84 % de la mère au lieu de 57 à 67 % (R-539). C'est le meilleur remède mesuré pour une mère qui n'a rien sauvé ; une mère qui a sauvé son état n'en a pas besoin (R-532)."
+        "Quand les 4 096 mondes d'une reprise repartent au même instant, ils restent au pas (une cohorte) ; les faire partir chacun à un instant tiré au hasard efface cette synchronie, mais seule elle n'empêche presque pas la chute ; avec un pas d'apprentissage bas, elle garde 79 à 84 % de la mère au lieu de 57 à 67 % (R-539). C'est le meilleur remède mesuré pour une mère qui n'a rien sauvé ; une mère qui a sauvé son état n'en a pas besoin (R-532).",
+        "La chute d'une reprise n'est pas universelle : notre grand robot G80, repris sur sa marche, ne tombe pas, qu'on reprenne ou non l'état de l'apprentissage ; reprendre cet état garde seulement la politique presque immobile au plateau (R-545). La course de H1, elle, tombait sans lui (R-532)."
       ],
-      "en_cours": "R-545 (la décision 19 sur G80) a buté sur un trou du code : une politique qui suit une référence ne se reprend pas encore ; le chemin de reprise s'écrit, puis R-545 repart.",
+      "en_cours": "R-546 et R-550 (en file) : l'état de l'apprentissage repris aide-t-il quand il reste à apprendre (la consigne de H1, la chaîne de N0.8) ?",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
       "etudes": [
         "R-398",
@@ -799,7 +800,8 @@
         "R-528",
         "R-530",
         "R-532",
-        "R-539"
+        "R-539",
+        "R-545"
       ],
       "pistes": [
         {

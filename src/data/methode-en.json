@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-28 02:57",
- "n_etudes": 216,
+ "calcule": "2026-12-28 03:10",
+ "n_etudes": 218,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -371,6 +371,7 @@
   "N0.8|G09": {
    "etat": "score",
    "etudes": [
+    "R-550",
     "R-543",
     "R-542",
     "R-488",
@@ -2099,10 +2100,9 @@
   "R-545": {
    "id": "R-545",
    "date": "2026-12-28",
-   "etat": "ouverte",
-   "resume": "G80 repris de 536001 avec le critique et l’optimiseur contre son témoin apparié sans eux : le creux disparaît-il",
-   "reponse": null,
-   "brut": true
+   "etat": "acquis",
+   "resume": "Resuming the training of our large robot G80 does not make it collapse, whether or not it gets back the memory of its learning: the collapse that struck H1’s run is not universal. Along the way, we opened resuming to a whole family of our robots that could not resume yet.",
+   "reponse": "non"
   },
   "R-543": {
    "id": "R-543",
@@ -2125,6 +2125,22 @@
    "etat": "scripte",
    "resume": "Rows of robot arms packed close enough to really get in each other’s way: our simple planner-free rule never lets them collide, computes each decision in an instant and stays as efficient as the best planner. But it has lost the lead it had when the rows did not interfere.",
    "reponse": "oui"
+  },
+  "R-550": {
+   "id": "R-550",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "543001 reprise 40 M avec son critique et son optimiseur : la chaîne entière vers 28 sur 32, contre le témoin apparié",
+   "reponse": null,
+   "brut": true
+  },
+  "R-548": {
+   "id": "R-548",
+   "date": "2026-12-28",
+   "etat": "ouverte",
+   "resume": "G92E (G80 et le tibia +0,12 m) appris de zéro : le score 700, debout 12 sur 16, la vitesse à 10 % de 0,755 m/s prédite avant tout entraînement",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -2975,9 +2991,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 20,
+   "n": 21,
    "compte": {
-    "acquis": 7,
+    "acquis": 8,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3063,6 +3079,10 @@
     {
      "id": "R-539",
      "etat": "acquis"
+    },
+    {
+     "id": "R-545",
+     "etat": "acquis"
     }
    ]
   }
@@ -3108,7 +3128,9 @@
    "R-545",
    "R-543",
    "R-546",
-   "R-544"
+   "R-544",
+   "R-550",
+   "R-548"
   ],
   "brut": false
  },
