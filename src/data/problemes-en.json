@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 18:18",
+  "mis_a_jour": "2026-12-27 20:26",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -109,9 +109,10 @@
         "N0.1's raised foot at the stop does not come from its sole: the ankle stays 36° from its stop, the policy commands it; a parent that stands with flat feet (426001) keeps it flat and upright, 32 out of 32, but does not find walking in 40 M of resumed training (R-500). For the printed part: the sole stays; with the servos at rest, the robot falls on its heels, the power-on pose puts the ankles at +15°.",
         "H1's run that has the rhythm (499001) follows the speed command poorly, and budget does almost nothing: 40 M more, resuming from it, bring the gap to the target speed from 0.52 down to 0.40 m/s (the threshold 0.30), a plateau; rhythm and torso hold along the way. The defect: a lag of about one stride and braking too gently; few training ramps resemble the judge's (R-504).",
         "An N0.1 mother that stands flat-footed does not find walking even with exploration noise widened: it stays still, none restarts (R-507); two failures on this path (R-500, R-507): what follows starts from walking. For H1, three times more ramps in training bring the gap to the command to 0.36 and 0.35 m/s, without making braking start earlier, and the torso gives way (R-514): exposure is not the cause.",
-        "Announcing the target speed half a second ahead to H1's run (one more column in its observation) is not learned in 40 M: the column serves too few decisions; tracking even gets worse (0.66 m/s gap against 0.40) while the form improves (the torso at 5°) (R-518). After three failures (R-504, R-514, R-518), the speed command for H1's run is parked; the physics of the stride remains the default reading, unproven."
+        "Announcing the target speed half a second ahead to H1's run (one more column in its observation) is not learned in 40 M: the column serves too few decisions; tracking even gets worse (0.66 m/s gap against 0.40) while the form improves (the torso at 5°) (R-518). After three failures (R-504, R-514, R-518), the speed command for H1's run is parked; the physics of the stride remains the default reading, unproven.",
+        "R-518's degradation does not come from the new column: the speed command weighs more than before and acts in the same direction; the resumed training collapsed, then relearned a different run, faster, the torso still, braking one stride (0.4 s) later (R-526, on the processor). Compared with its parent rather than a twin without the announcement, R-518 mixed the two."
       ],
-      "en_cours": "The speed command for H1's run: parked (three failures); to be resumed only with a new idea that explains R-518's degradation.",
+      "en_cours": "The speed command for H1's run: parked; R-518 is explained (the resumed training, R-526); R-528 (in preparation) first: does a longer actor freeze avoid the collapse of every resumed training?",
       "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, it is not the foot (the ankle never at its stop) but the policy (R-500); a parent standing flat does not find walking in 40 M: the exploration noise of a start from scratch (R-507), or posture paid for while walking on 487001.",
       "etudes": [
         "R-424",
@@ -143,7 +144,8 @@
         "R-504",
         "R-507",
         "R-514",
-        "R-518"
+        "R-518",
+        "R-526"
       ],
       "pistes": [
         {
@@ -576,9 +578,10 @@
         "The wall of N0.1's composition is the receiving policy itself: it falls 4 times in 10 even from its own training states; 74% of its falls follow a leg contact with the cart, and training ended the episode at that contact: it never learned to recover (R-516, on the processor). Neither the bank of states nor the push is to blame. On new starts, the receiving policy trained 80 M longer (508002), handing over on a stopped cart, succeeds 9 times out of 16, standing 14 (R-508 § 7).",
         "Two causes keep N0.8 from stopping while carrying: its learned arms tilt the paper box 34 to 40° from the start of the walk; held at the grip, the box stays upright and the set-down and release then pass (57 out of 65). But the stop itself does not compose: no scripted hand-over from the slow walk stops it more than one time in three (R-520, on the processor). Next: learn the stop, with the arms forced to the grip.",
         "When a leg contact costs half of what follows instead of ending the episode, N0.1's receiving policy learns to recover (a fall after a contact half as often), but touches the cart one and a half times as often: successes drop (R-519). One question remains for the founder: is a knee that brushes the cart, then recovers, a kick?",
-        "With the arms forced to the grip, N0.8 never loses the paper box while walking (0 out of 64) and follows the command better, but it does not stop: it slows to 0.2 m/s, then shuffles (R-521). Going from walking to standing is a change of mode that the tracking reward does not find. The last attack written in advance: the held posture as the target."
+        "With the arms forced to the grip, N0.8 never loses the paper box while walking (0 out of 64) and follows the command better, but it does not stop: it slows to 0.2 m/s, then shuffles (R-521). Going from walking to standing is a change of mode that the tracking reward does not find. The last attack written in advance: the held posture as the target.",
+        "Paying for stillness and the held posture halves N0.8's shuffling (from 0.16 to 0.07-0.08 m/s), at the edge of a stop; one seed stops 5 times out of 32, and all five stops go on to set down and release the box; the other never does (R-525). The stop is the wall, not the chain. After three failures (R-512, R-521, R-525), N0.8's learned stop while carrying is parked; the idea that would reopen it: starts taken from the shuffling."
       ],
-      "en_cours": "R-522 (on the tower): H1's dance under pushes; for N0.8, the held posture as the target of the stop (two failures on this path: R-512, R-521); for N0.1, the brushing question put to the founder.",
+      "en_cours": "R-527 (in preparation): H1's dance held from behind without losing the bow; N0.8's stop while carrying parked; for N0.1, the brushing question put to the founder.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -628,7 +631,8 @@
         "R-516",
         "R-520",
         "R-519",
-        "R-521"
+        "R-521",
+        "R-525"
       ],
       "pistes": [
         {
@@ -739,13 +743,15 @@
         "A grid that judges form is only worth something if we have first tried to fool it: ours filled up with 2 cm of shuffling in place, without a single real step (R-398).",
         "We lack a reference task to compare graphics-card hours from one study to the next.",
         "Our stopping judge always handed over at the same moment in the step: it measured only one phase, on the slope. Its counts were right for that phase, not for the ability to stop (R-433, R-434, reread on 25.12).",
-        "Our \"yes\" verdicts hold on new starts, but four out of seven only at the edge: the contact movements of N0.1 and N0.8 judged on 8 starts. An 8-start judge cannot tell a 75% movement from a 95% one; broad judges hold (R-515). The rule that follows: 32 starts over four seeds, the rate and its interval in every verdict (decision 17)."
+        "Our \"yes\" verdicts hold on new starts, but four out of seven only at the edge: the contact movements of N0.1 and N0.8 judged on 8 starts. An 8-start judge cannot tell a 75% movement from a 95% one; broad judges hold (R-515). The rule that follows: 32 starts over four seeds, the rate and its interval in every verdict (decision 17).",
+        "A resumed training is not a continuation: under a fresh critic, the evaluation loses 18 to 64% in its first 10 M and takes 20 to 30 M to come back, and the relearned run can end up elsewhere (R-504, R-514, R-518, read by R-526). The effect of a change made in a resumed training is therefore read against a twin (the same parent, the same seed, without the change), never against the parent: decision 18, guarded by the sealing script."
       ],
-      "en_cours": null,
+      "en_cours": "R-528 (in preparation): a longer actor freeze at the start of a resumed training, against its twin with the usual freeze.",
       "prochaine_attaque": "The reference task for compute hours.",
       "etudes": [
         "R-398",
-        "R-515"
+        "R-515",
+        "R-526"
       ],
       "pistes": [
         {
