@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 20:26",
+ "calcule": "2026-12-27 20:30",
  "n_etudes": 196,
  "cases_possibles": 81,
  "compte": {
@@ -1997,9 +1997,8 @@
    "id": "R-528",
    "date": "2026-12-27",
    "etat": "ouverte",
-   "resume": "en reprise de 504001, un gel de 101 ou 203 itérations garde-t-il l’évaluation à 90 % de la mère dans les 10 M après le dégel, contre son témoin apparié au gel 20",
-   "reponse": null,
-   "brut": true
+   "resume": "When H1’s training is resumed, the part that judges its moves starts from scratch, and it collapses before relearning. Does giving that part more time to learn alone, before H1 moves, avoid the collapse? In progress, against a twin resumed as usual.",
+   "reponse": null
   }
  },
  "routes": [
@@ -2883,30 +2882,25 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-27 18:47",
-  "apres": "R-523",
+  "date": "2026-12-27 20:30",
+  "apres": "R-528",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
    "Stopping H1 launched at 2.2 m/s moves forward through a diagnosis: the binary command paid half of stopping to a robot that keeps running (R-454); a target speed that ramps down makes it stop advancing at every moment of the stride (R-458), but it runs in place: stillness remains to be paid for.",
    "Strength does not concentrate: the knee carries the most (30 % of the gain on its own), but no small set of servos keeps two thirds of the gain (R-444).",
    "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442, R-448). N0.8 carries the box (R-450), pushes it along the floor with its foot (R-457) and climbs three steps at the human height of its scale (R-453); H1 and N0.1 carry the box too, by the score (R-459, R-461); H1 does not push it, it kicks it off (R-465); N0.1 pushes it with small kicks (R-467); with the foot forbidden, H1 pushes a cart, with its torso (R-469), then straight and with one hand (R-475). The thickest fog remains the real servo.",
-   "On 27 December, a lesson in method: a composition judged only on its own study’s starts overestimates itself. On new starts, N0.1’s receiving policy leaves the cart at its spot but the robot falls one time in two (R-511): we now judge on new starts too. The same day, the real paper box is set down and let go without learning, by three written rules (R-503, R-506, R-510)."
+   "On 27 December, a lesson in method: a composition judged only on its own study’s starts overestimates itself. On new starts, N0.1’s receiving policy leaves the cart at its spot but the robot falls one time in two (R-511): we now judge on new starts too. The same day, the real paper box is set down and let go without learning, by three written rules (R-503, R-506, R-510).",
+   "On the evening of 27 December, a second lesson in method: resuming a training does not continue it. With a fresh critic, the evaluation loses 18 to 64% in the first 10 million decisions, then the run is relearned, sometimes differently (R-526). A change made in a resumed training is therefore judged against a twin resumed without it, never against the parent; a longer actor freeze is being tested (R-528)."
   ],
   "cap": [
    {
-    "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502); setting it down and letting go now pass from a stop with written rules, 30 times out of 30: set down early, lean 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains: under a command, N0.8 slows by half but does not stop (R-512); its learned arms tilted the box (R-520); with the arms forced to the grip, it no longer falls, but N0.8 shuffles at 0.2 m/s (R-521); the last attack written in advance: pay for stillness (R-525).",
+    "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502); setting it down and letting go now pass from a stop with written rules, 30 times out of 30: set down early, lean 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains: under a command, N0.8 slows by half but does not stop (R-512); its learned arms tilted the box (R-520); with the arms forced to the grip, it no longer falls, but N0.8 shuffles at 0.2 m/s (R-521); paying for stillness slows it to 0.065 m/s, at the edge of a stop, and when it stops the whole chain passes, but 5 times out of 32 (R-525): the learned stop while carrying is set aside; the only idea to reopen it, starts taken from its own shuffling, is in preparation (R-529).",
     "pourquoi": "N0.8’s course: its movements are there one by one, they need chaining, with the real object.",
-    "depuis": [
-     {
-      "id": "R-525",
-      "etat": "mur",
-      "reponse": "non"
-     }
-    ]
+    "depuis": []
    },
    {
-    "quoi": "The run: the torso facing the run comes (R-480), the gallop cannot be corrected (R-493, R-496), but a run that has the rhythm keeps it while taking the speed and the torso (R-499); the high step, the torso pivot and the speed command remain, which plateaus: the lag comes from when braking starts, not its rate (R-504); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492); it is not the foot, it is the policy (R-500), and a parent standing flat does not find walking, even with more exploration (R-507): start from walking; on H1, the speed command for the run is parked after three failures (R-504, R-514, R-518): neither budget, nor exposure, nor announcing makes braking start earlier.",
+    "quoi": "The run: the torso facing the run comes (R-480), the gallop cannot be corrected (R-493, R-496), but a run that has the rhythm keeps it while taking the speed and the torso (R-499); the high step, the torso pivot and the speed command remain, which plateaus: the lag comes from when braking starts, not its rate (R-504); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492); it is not the foot, it is the policy (R-500), and a parent standing flat does not find walking, even with more exploration (R-507): start from walking; on H1, the speed command for the run is parked after three failures (R-504, R-514, R-518): neither budget, nor exposure, nor announcing makes braking start earlier; and the announcement had nothing to do with it: the resumed training collapsed, then relearned a different run (R-526).",
     "pourquoi": "The run, stop, run-again loop closes by composition (R-470, R-478), but H1’s stride stays a gallop, right leg leading, and, at the stop, one arm stays held out.",
     "depuis": []
    },
@@ -2921,11 +2915,7 @@
     "depuis": []
    }
   ],
-  "depuis": [
-   "R-525",
-   "R-526",
-   "R-528"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [
