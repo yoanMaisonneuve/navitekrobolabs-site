@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 21:30",
+  "mis_a_jour": "2026-12-27 22:00",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -698,15 +698,17 @@
         "Une règle de coordination tient 2, 4 puis 8 bras sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
         "La limite devient le calcul du planificateur, qui grandit plus vite que le carré du nombre de robots.",
         "À 12 robots, le tri d'objets perd encore plus de temps que la limite visée. Tout est encore sur des bras fixes.",
-        "L'horloge pair-impair (les bras pairs, puis les impairs) coordonne une ligne de 4 ou 8 bras sans aucun calcul et sans jamais mettre deux voisins ensemble, mais à deux fois le temps de la référence (rho 2,0 à 2,1, contre 1,12 à 1,16 pour Cw89) : la moitié des bras dort à chaque fenêtre (R-531, au processeur). Alterner les gestes (vers la droite, puis vers la gauche) plutôt que les bras rend presque tout le prix (1,08 à 1,24), mais sa sûreté n'est encore que mesurée."
+        "L'horloge pair-impair (les bras pairs, puis les impairs) coordonne une ligne de 4 ou 8 bras sans aucun calcul et sans jamais mettre deux voisins ensemble, mais à deux fois le temps de la référence (rho 2,0 à 2,1, contre 1,12 à 1,16 pour Cw89) : la moitié des bras dort à chaque fenêtre (R-531, au processeur). Alterner les gestes (vers la droite, puis vers la gauche) plutôt que les bras rend presque tout le prix (1,08 à 1,24), mais sa sûreté n'est encore que mesurée.",
+        "Une table des paires de gestes permises entre deux voisins, calculée une fois, rend l'horloge des gestes sûre par construction et garde le calcul constant par bras, mais le prix monte à 1,40-1,57 fois la référence (Cw89 : 1,12-1,16). Toute la gêne tient en une forme : deux voisins qui posent en même temps au bac de derrière (R-533, au processeur)."
       ],
-      "en_cours": "Rendre l'horloge des gestes sûre par construction (une table des paires de gestes permises entre deux voisins), au processeur.",
+      "en_cours": "Une horloge à quatre temps qui partage seulement le bac de derrière entre voisins, au processeur ; sinon la brigade de seaux.",
       "prochaine_attaque": "Un planificateur moins cher, puis des robots qui marchent.",
       "etudes": [
         "R-375",
         "R-389",
         "R-399",
-        "R-531"
+        "R-531",
+        "R-533"
       ],
       "pistes": [
         {

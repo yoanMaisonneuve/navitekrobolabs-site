@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 21:31",
- "n_etudes": 200,
+ "calcule": "2026-12-27 22:00",
+ "n_etudes": 202,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -451,6 +451,7 @@
   "H1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-532",
     "R-530",
     "R-528",
     "R-526",
@@ -758,6 +759,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-533",
     "R-531",
     "R-399"
    ]
@@ -765,6 +767,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-533",
     "R-531",
     "R-399"
    ]
@@ -772,6 +775,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-533",
     "R-531",
     "R-399"
    ]
@@ -1997,6 +2001,21 @@
    "etat": "scripte",
    "resume": "Faire travailler une ligne de bras à tour de rôle, les pairs puis les impairs, sans aucun plan ? C’est sûr et sans calcul, mais deux fois trop lent : la moitié des bras attend. Alterner plutôt les gestes, vers la droite puis vers la gauche, est presque aussi rapide que notre planificateur ; reste à le rendre sûr à coup sûr.",
    "reponse": "non"
+  },
+  "R-532": {
+   "id": "R-532",
+   "date": "2026-12-27",
+   "etat": "ouverte",
+   "resume": "depuis une mère qui a sauvé son critique et son optimiseur, la reprise qui les reprend garde-t-elle 90 % de la mère dans les 10 M après le dégel, contre son témoin apparié",
+   "reponse": null,
+   "brut": true
+  },
+  "R-533": {
+   "id": "R-533",
+   "date": "2026-12-27",
+   "etat": "scripte",
+   "resume": "Peut-on rendre cette ligne de bras sûre à coup sûr, sans planificateur ? Oui, avec une table calculée une fois des gestes que deux voisins peuvent faire ensemble ; mais la ligne devient une fois et demie plus lente que la référence. Et toute la gêne vient d’un seul cas : deux voisins qui posent au même bac en même temps.",
+   "reponse": "non"
   }
  },
  "routes": [
@@ -2731,11 +2750,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 12,
+   "n": 13,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 2,
+    "scripte": 3,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2787,6 +2806,10 @@
     },
     {
      "id": "R-531",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-533",
      "etat": "scripte"
     }
    ]
@@ -2916,7 +2939,9 @@
   "depuis": [
    "R-530",
    "R-529",
-   "R-531"
+   "R-531",
+   "R-532",
+   "R-533"
   ],
   "brut": false
  },
