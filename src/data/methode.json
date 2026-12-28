@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 22:42",
- "n_etudes": 205,
+ "calcule": "2026-12-27 22:55",
+ "n_etudes": 206,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -1992,9 +1992,9 @@
   "R-530": {
    "id": "R-530",
    "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "Quand on reprend l’entraînement de H1, ses premiers pas d’apprentissage sautent trop loin et il chute. Les faire tout petits au départ évite-t-il la chute ? En cours, contre des jumelles reprises comme d’habitude.",
-   "reponse": null
+   "etat": "acquis",
+   "resume": "Faire tout petits les premiers pas d’apprentissage quand on reprend l’entraînement de H1 évite bien sa chute immédiate, mais il chute quand même quelques millions de pas plus tard. La piste suivante : ses milliers de copies d’entraînement repartent toutes au même instant et restent au pas, si bien que chaque leçon ne montre qu’un seul moment de la course.",
+   "reponse": "non"
   },
   "R-529": {
    "id": "R-529",
@@ -2044,6 +2044,14 @@
    "etat": "scripte",
    "resume": "Une ligne de bras qui s’organise comme une chaîne de pompiers, sans chef ni tours : chacun laisse la place à son voisin et remonte. Elle est sûre, ne calcule presque rien, et va aussi vite que notre planificateur, de justesse dans un cas. La suite : élargir la marge, puis passer à une grille.",
    "reponse": "oui"
+  },
+  "R-536": {
+   "id": "R-536",
+   "date": "2026-12-27",
+   "etat": "ouverte",
+   "resume": "l’examen et la copie rejouée prédisent-ils, sans réglage, la marche apprise de G80 (700 en 50 M, 0,701 m/s à 10 %, debout)",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -2862,9 +2870,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 17,
+   "n": 18,
    "compte": {
-    "acquis": 4,
+    "acquis": 5,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -2938,6 +2946,10 @@
     {
      "id": "R-528",
      "etat": "acquis"
+    },
+    {
+     "id": "R-530",
+     "etat": "acquis"
     }
    ]
   }
@@ -2979,7 +2991,8 @@
   ],
   "depuis": [
    "R-535",
-   "R-537"
+   "R-537",
+   "R-536"
   ],
   "brut": false
  },

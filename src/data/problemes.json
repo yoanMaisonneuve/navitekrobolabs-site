@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 22:42",
+  "mis_a_jour": "2026-12-27 22:54",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -767,15 +767,17 @@
         "Notre juge de l'arrêt passait la main toujours au même instant du pas : il ne mesurait qu'une phase, sur la pente. Ses comptes étaient justes pour cette phase, pas pour la capacité de s'arrêter (R-433, R-434, relus le 25.12).",
         "Nos « oui » tiennent sur des départs neufs, mais quatre sur sept seulement au bord : les gestes de contact de N0.1 et N0.8 jugés sur 8 départs. Un juge de 8 départs ne sépare pas un geste à 75 % d'un geste à 95 % ; les juges larges tiennent (R-515). La règle qui en découle : 32 départs sur quatre graines, le taux et son intervalle dans chaque verdict (la décision 17).",
         "Une reprise n'est pas une continuation : sous un critique neuf, l'évaluation perd 18 à 64 % dans les 10 premiers M et met 20 à 30 M à revenir, et la course réapprise peut finir ailleurs (R-504, R-514, R-518, lus par R-526). L'effet d'un changement fait en reprise se lit donc contre une jumelle (la même mère, la même graine, sans le changement), jamais contre la mère : la décision 18, gardée par le scelleur des fiches.",
-        "La chute d'une reprise ne vient pas d'un critique trop jeune : laisser le critique apprendre seul 10 ou 20 M de plus avant le dégel la rend pire (une seule itération dégelée : 14 à 68 % de la mère, contre 77 à 80 % au gel habituel), et le pas d'apprentissage saute alors au plancher ; elle vient des premiers pas de l'acteur (R-528)."
+        "La chute d'une reprise ne vient pas d'un critique trop jeune : laisser le critique apprendre seul 10 ou 20 M de plus avant le dégel la rend pire (une seule itération dégelée : 14 à 68 % de la mère, contre 77 à 80 % au gel habituel), et le pas d'apprentissage saute alors au plancher ; elle vient des premiers pas de l'acteur (R-528).",
+        "Poser un pas d'apprentissage bas au dégel supprime la chute au premier pas de l'acteur (l'évaluation reste à 100 % de la mère), mais le creux revient 4 à 8 M plus tard (R-530). La piste qui reste : après une reprise, les 4 096 mondes partent ensemble et tombent rarement, ils restent synchronisés, et chaque lot d'apprentissage ne voit qu'un moment de l'épisode."
       ],
-      "en_cours": "R-530 (en file) : un pas posé bas au dégel ; R-532 (en préparation) : reprendre le critique et l'optimiseur de la mère.",
+      "en_cours": "R-532 (en file) : reprendre le critique et l'optimiseur ; en préparation : désynchroniser les mondes au départ d'une reprise.",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
       "etudes": [
         "R-398",
         "R-515",
         "R-526",
-        "R-528"
+        "R-528",
+        "R-530"
       ],
       "pistes": [
         {

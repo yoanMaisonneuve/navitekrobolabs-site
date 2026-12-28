@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 22:42",
- "n_etudes": 205,
+ "calcule": "2026-12-27 22:55",
+ "n_etudes": 206,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -1992,9 +1992,9 @@
   "R-530": {
    "id": "R-530",
    "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "When H1’s training is resumed, its first learning steps jump too far and it collapses. Does making them tiny at first avoid the collapse? In progress, against twins resumed as usual.",
-   "reponse": null
+   "etat": "acquis",
+   "resume": "Making the first learning steps tiny when H1’s training resumes does avoid its immediate collapse, but it still collapses a few million steps later. The next lead: its thousands of training copies all restart at the same instant and stay in step, so each lesson shows only one moment of the run.",
+   "reponse": "non"
   },
   "R-529": {
    "id": "R-529",
@@ -2044,6 +2044,14 @@
    "etat": "scripte",
    "resume": "A line of arms that organises itself like a bucket brigade, with no leader and no turns: each makes room for its neighbour and moves back. It is safe, computes almost nothing, and is as fast as our planner, only just in one case. Next: widen the margin, then move to a grid.",
    "reponse": "oui"
+  },
+  "R-536": {
+   "id": "R-536",
+   "date": "2026-12-27",
+   "etat": "ouverte",
+   "resume": "l’examen et la copie rejouée prédisent-ils, sans réglage, la marche apprise de G80 (700 en 50 M, 0,701 m/s à 10 %, debout)",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -2862,9 +2870,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 17,
+   "n": 18,
    "compte": {
-    "acquis": 4,
+    "acquis": 5,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -2938,6 +2946,10 @@
     {
      "id": "R-528",
      "etat": "acquis"
+    },
+    {
+     "id": "R-530",
+     "etat": "acquis"
     }
    ]
   }
@@ -2979,7 +2991,8 @@
   ],
   "depuis": [
    "R-535",
-   "R-537"
+   "R-537",
+   "R-536"
   ],
   "brut": false
  },
