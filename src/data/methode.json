@@ -249,7 +249,6 @@
   "N0.1|G04": {
    "etat": "score",
    "etudes": [
-    "R-505",
     "R-507",
     "R-500",
     "R-492",
@@ -418,8 +417,6 @@
   "H1|G02": {
    "etat": "acquis",
    "etudes": [
-    "R-522",
-    "R-517",
     "R-396",
     "R-388",
     "R-385-C3",
@@ -1870,14 +1867,6 @@
    "resume": "Donner plus d’exploration à notre petit robot debout ne lui fait pas faire son premier pas : il reste immobile, les pieds à plat. La suite partira de la marche.",
    "reponse": "non"
   },
-  "R-505": {
-   "id": "R-505",
-   "date": "2026-12-27",
-   "etat": "score",
-   "resume": "oui à la porte : la danse de 16 temps commandée telle quelle aux servos simulés de N0.1 tient debout 16 s, 16 départs sur 16, avec les défauts des SG90, sans apprentissage; mais les gestes sont trop petits pour être viraux (le film regardé)",
-   "reponse": "oui",
-   "brut": true
-  },
   "R-506": {
    "id": "R-506",
    "date": "2026-12-27",
@@ -1927,14 +1916,6 @@
    "resume": "Pourquoi notre petit robot tombe-t-il après avoir passé la main ? Pas à cause de départs inconnus : la partie apprise tombe partout, surtout après que sa jambe a touché le chariot, un moment que son entraînement ne lui avait jamais montré.",
    "reponse": null
   },
-  "R-517": {
-   "id": "R-517",
-   "date": "2026-12-27",
-   "etat": "acquis",
-   "resume": "oui : les deux graines dansent debout 16 sur 16, les sept gestes reconnaissables 16 sur 16, l’écart 0,015 et 0,020 rad, la dérive 7 et 4 cm; appris en 10 à 14 M",
-   "reponse": "oui",
-   "brut": true
-  },
   "R-518": {
    "id": "R-518",
    "date": "2026-12-27",
@@ -1963,21 +1944,12 @@
    "resume": "Les bras tenus droits, N0.8 ne fait plus jamais tomber sa boîte de papier en marchant. Mais quand on lui dit de s’arrêter, il ralentit puis piétine sur place : s’arrêter, pour lui, est un autre geste que marcher lentement.",
    "reponse": "non"
   },
-  "R-522": {
-   "id": "R-522",
-   "date": "2026-12-27",
-   "etat": "mur",
-   "resume": "non (C) : de dos à 150 N, debout 27 et 24 sur 32 (la mère 0), la F50 de dos de 68 à 176 et 168 N; mais la révérence réduite à 51 et 45 % même sans poussée : 0 réussi (le seuil exige les sept gestes)",
-   "reponse": "non",
-   "brut": true
-  },
   "R-523": {
    "id": "R-523",
    "date": "2026-12-27",
    "etat": "acquis",
-   "resume": "le protocole prêt (le ralenti du téléphone, la DEL du Pico, 45 minutes, rien à acheter); l’analyse retrouve le modèle (19 ms, 80 ms, ±1°); un vrai servo aux défauts nominaux demanderait une avance de 160 ms, pas 130",
-   "reponse": null,
-   "brut": true
+   "resume": "Comment mesurer un vrai servo sous charge sans rien acheter ? Un banc filmé au ralenti par un téléphone, une lumière qui marque l’ordre : le protocole est prêt, et son analyse retrouve le modèle du simulateur. Il attend qu’on le monte.",
+   "reponse": null
   },
   "R-525": {
    "id": "R-525",
@@ -2539,11 +2511,11 @@
    "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
    "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c’est elle qui bride la course de N0.1 (R-438). Aucun petit ensemble de servos plus forts ne suffit : les genoux seuls rendent 30 % du gain, les genoux et les hanches 45 % (R-441, R-444).",
    "brut": false,
-   "n": 29,
+   "n": 27,
    "compte": {
-    "acquis": 3,
+    "acquis": 2,
     "score": 10,
-    "mur": 11,
+    "mur": 10,
     "retiree": 5
    },
    "points": [
@@ -2654,14 +2626,6 @@
     {
      "id": "R-444",
      "etat": "score"
-    },
-    {
-     "id": "R-517",
-     "etat": "acquis"
-    },
-    {
-     "id": "R-522",
-     "etat": "mur"
     }
    ]
   },

@@ -79,6 +79,19 @@ def apostrophes(o):
     return o
 
 
+def prive(nom: str, texte: str, privees: set, mots: list) -> list[str]:
+    """Ce qui est privé et ne sort jamais (E250, la danse) : le numéro d'une étude privée, un mot privé."""
+    fautes = []
+    for i in sorted(privees):
+        for m in re.finditer(r'(?<![\w-])' + re.escape(i) + r'(?![\w-])', texte):
+            fautes.append(f'{nom} : une étude privée : « {texte[max(0, m.start() - 40):m.end() + 20]} »')
+    bas = texte.lower()
+    for mot in mots:
+        for m in re.finditer(r'(?<!\w)' + re.escape(mot) + r'(?!\w)', bas):
+            fautes.append(f'{nom} : un mot privé ({mot}) : « {texte[max(0, m.start() - 40):m.end() + 20]} »')
+    return fautes
+
+
 def empreinte(o) -> str:
     return hashlib.sha1(json.dumps(o, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:10]
 
@@ -126,7 +139,13 @@ def principal() -> int:
     a_reecrire: list[str] = []
     manquants: list[str] = []
 
-    etudes = {e['id']: e for e in carte['etudes']}
+    # les études privées (lecture.json « privees », la danse, 27.12, E250) ne sortent jamais : ni l'étude, ni sa case, ni son film
+    privees = set(lecture.get('privees', []))
+    mots_prives = [m.lower() for m in lecture.get('mots_prives', [])]
+    for v in carte['grille'].values():
+        v['etudes'] = [i for i in v['etudes'] if i not in privees]
+    carte['films'] = [f for f in carte.get('films', []) if f['etude'] not in privees]
+    etudes = {e['id']: e for e in carte['etudes'] if e['id'] not in privees}
     routes_src = {r['id']: r for r in carte['routes']}
     films_src = {f['etude']: f for f in carte.get('films', [])}
     bous_src = carte['boussole']
@@ -299,11 +318,20 @@ def principal() -> int:
     for langue, chemin in SORTIES.items():
         d = apostrophes(faire(langue))
         texte = json.dumps(d, ensure_ascii=False, indent=1)
+        avant = len(fautes)
         for motif, quoi in INTERDITS:
             for m in motif.finditer(texte):
                 fautes.append(f'{chemin.name} : {quoi} : « {texte[max(0, m.start() - 40):m.end() + 20]} »')
+        fautes += prive(chemin.name, texte, privees, mots_prives)
+        if len(fautes) > avant:
+            print(f'PAS ÉCRIT : {chemin.relative_to(RACINE)} (voir REFUSÉ)')
+            continue
         chemin.write_text(texte + '\n', encoding='utf-8')
         print(f'écrit : {chemin.relative_to(RACINE)} ({len(d["etudes"])} études décrites, {len(d["films"])} films)')
+    for nom in ('problemes.json', 'problemes-en.json'):   # le registre public, copié par la session : la même garde (E250)
+        p = RACINE / 'src' / 'data' / nom
+        if p.exists():
+            fautes += prive(nom, p.read_text(encoding='utf-8'), privees, mots_prives)
 
     for f in carte.get('films', []):
         for cle in ('fichier', 'affiche'):

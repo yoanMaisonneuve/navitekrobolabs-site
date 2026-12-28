@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 20:26",
+  "mis_a_jour": "2026-12-27 20:33",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -581,7 +581,7 @@
         "With the arms forced to the grip, N0.8 never loses the paper box while walking (0 out of 64) and follows the command better, but it does not stop: it slows to 0.2 m/s, then shuffles (R-521). Going from walking to standing is a change of mode that the tracking reward does not find. The last attack written in advance: the held posture as the target.",
         "Paying for stillness and the held posture halves N0.8's shuffling (from 0.16 to 0.07-0.08 m/s), at the edge of a stop; one seed stops 5 times out of 32, and all five stops go on to set down and release the box; the other never does (R-525). The stop is the wall, not the chain. After three failures (R-512, R-521, R-525), N0.8's learned stop while carrying is parked; the idea that would reopen it: starts taken from the shuffling."
       ],
-      "en_cours": "R-527 (in preparation): H1's dance held from behind without losing the bow; N0.8's stop while carrying parked; for N0.1, the brushing question put to the founder.",
+      "en_cours": "R-529 (in preparation): starts taken from N0.8's shuffling, to reopen the stop while carrying; for N0.1, the brushing question put to the founder.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",

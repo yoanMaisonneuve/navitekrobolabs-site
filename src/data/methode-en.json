@@ -249,7 +249,6 @@
   "N0.1|G04": {
    "etat": "score",
    "etudes": [
-    "R-505",
     "R-507",
     "R-500",
     "R-492",
@@ -418,8 +417,6 @@
   "H1|G02": {
    "etat": "acquis",
    "etudes": [
-    "R-522",
-    "R-517",
     "R-396",
     "R-388",
     "R-385-C3",
@@ -1870,14 +1867,6 @@
    "resume": "Giving our small standing robot more exploration does not make it take its first step: it stays still, feet flat. What follows will start from walking.",
    "reponse": "non"
   },
-  "R-505": {
-   "id": "R-505",
-   "date": "2026-12-27",
-   "etat": "score",
-   "resume": "oui à la porte : la danse de 16 temps commandée telle quelle aux servos simulés de N0.1 tient debout 16 s, 16 départs sur 16, avec les défauts des SG90, sans apprentissage; mais les gestes sont trop petits pour être viraux (le film regardé)",
-   "reponse": "oui",
-   "brut": true
-  },
   "R-506": {
    "id": "R-506",
    "date": "2026-12-27",
@@ -1927,14 +1916,6 @@
    "resume": "Why does our small robot fall after the hand-over? Not because of unfamiliar starts: the learned part falls everywhere, mostly after its leg has touched the cart, a moment its training had never shown it.",
    "reponse": null
   },
-  "R-517": {
-   "id": "R-517",
-   "date": "2026-12-27",
-   "etat": "acquis",
-   "resume": "oui : les deux graines dansent debout 16 sur 16, les sept gestes reconnaissables 16 sur 16, l’écart 0,015 et 0,020 rad, la dérive 7 et 4 cm; appris en 10 à 14 M",
-   "reponse": "oui",
-   "brut": true
-  },
   "R-518": {
    "id": "R-518",
    "date": "2026-12-27",
@@ -1963,21 +1944,12 @@
    "resume": "With its arms held straight, N0.8 never drops its paper box while walking. But told to stop, it slows down then shuffles in place: for it, stopping is a different movement from walking slowly.",
    "reponse": "non"
   },
-  "R-522": {
-   "id": "R-522",
-   "date": "2026-12-27",
-   "etat": "mur",
-   "resume": "non (C) : de dos à 150 N, debout 27 et 24 sur 32 (la mère 0), la F50 de dos de 68 à 176 et 168 N; mais la révérence réduite à 51 et 45 % même sans poussée : 0 réussi (le seuil exige les sept gestes)",
-   "reponse": "non",
-   "brut": true
-  },
   "R-523": {
    "id": "R-523",
    "date": "2026-12-27",
    "etat": "acquis",
-   "resume": "le protocole prêt (le ralenti du téléphone, la DEL du Pico, 45 minutes, rien à acheter); l’analyse retrouve le modèle (19 ms, 80 ms, ±1°); un vrai servo aux défauts nominaux demanderait une avance de 160 ms, pas 130",
-   "reponse": null,
-   "brut": true
+   "resume": "How do we measure a real servo under load without buying anything? A bench filmed in slow motion by a phone, a light that marks the command: the protocol is ready, and its analysis recovers the simulator’s model. It is waiting to be built.",
+   "reponse": null
   },
   "R-525": {
    "id": "R-525",
@@ -2539,11 +2511,11 @@
    "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
    "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). No small set of stronger servos is enough: the knees alone give back 30 % of the gain, the knees and the hips 45 % (R-441, R-444).",
    "brut": false,
-   "n": 29,
+   "n": 27,
    "compte": {
-    "acquis": 3,
+    "acquis": 2,
     "score": 10,
-    "mur": 11,
+    "mur": 10,
     "retiree": 5
    },
    "points": [
@@ -2654,14 +2626,6 @@
     {
      "id": "R-444",
      "etat": "score"
-    },
-    {
-     "id": "R-517",
-     "etat": "acquis"
-    },
-    {
-     "id": "R-522",
-     "etat": "mur"
     }
    ]
   },
