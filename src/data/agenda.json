@@ -5388,6 +5388,1061 @@
    ],
    "erreurs": "Nos fautes du jour : le brouillard de nos films ne suivait pas la caméra (au loin, la boîte devenait grise) : fixé avant le rendu. Deux fois, un nom de fichier dans une commande a été avalé par le terminal : une garde le refuse maintenant. Une heure devinée au lieu d'être lue : refusée par la garde. Un score de prédiction écrit de mémoire, faux : corrigé. Un fichier manquant passé sous silence par une chaîne de calcul : il est maintenant signalé. Huit phrases démenties par nos propres films avant publication : corrigées. Et ce soir, le réveil de l'agenda n'a pas sonné : cette page est en retard.",
    "ensuite": "Cette nuit : notre robot de 37,5 cm pousse-t-il le chariot des deux mains, à plat, en restant debout ? Une politique de N0.8 à qui l'on dit la masse de la boîte la porte-t-elle à 5 g et à 20 g ? Le grand humanoïde s'arrête-t-il les bras au repos si on les lui retire peu à peu ?"
+  },
+  {
+   "date": "2026-12-27",
+   "titre": "Pourquoi reprendre un entraînement le fait chuter ; coordonner des bras sans planificateur ; examiner un robot avant de l'entraîner",
+   "ecrit": "2026-12-27 23:21",
+   "chiffres": [
+    {
+     "n": "98",
+     "quoi": "courses sur la carte graphique"
+    },
+    {
+     "n": "23,4 h",
+     "quoi": "de calcul sur 23,4 h"
+    },
+    {
+     "n": "10",
+     "quoi": "verdicts confirmés par la forme, image par image"
+    },
+    {
+     "n": "43",
+     "quoi": "verdicts tombés ce jour-là, chacun prédit par écrit avant sa première course"
+    },
+    {
+     "n": "6",
+     "quoi": "règles de coordination de bras essayées en une soirée, au processeur"
+    }
+   ],
+   "frise": {
+    "fin": 1401,
+    "courses": [
+     {
+      "d": 0.0,
+      "f": 0.0,
+      "e": "autres",
+      "nom": "HB-n01-pousser_deux_mains-CZ-483002",
+      "ok": true
+     },
+     {
+      "d": 0.0,
+      "f": 1.0,
+      "e": "R-485",
+      "nom": "HB-n08-porter_escalier-CZ-485000",
+      "ok": true
+     },
+     {
+      "d": 1.0,
+      "f": 20.0,
+      "e": "R-485",
+      "nom": "HB-n08-porter_escalier-CZ-485001",
+      "ok": true
+     },
+     {
+      "d": 20.0,
+      "f": 39.0,
+      "e": "R-485",
+      "nom": "HB-n08-porter_escalier-CZ-485002",
+      "ok": true
+     },
+     {
+      "d": 39.0,
+      "f": 40.0,
+      "e": "R-484",
+      "nom": "HB-h1-stand-RB-484000",
+      "ok": true
+     },
+     {
+      "d": 40.0,
+      "f": 61.0,
+      "e": "R-484",
+      "nom": "HB-h1-stand-RB-484001",
+      "ok": true
+     },
+     {
+      "d": 61.0,
+      "f": 82.0,
+      "e": "R-484",
+      "nom": "HB-h1-stand-RB-484002",
+      "ok": true
+     },
+     {
+      "d": 82.0,
+      "f": 1401.0,
+      "e": "R-484",
+      "nom": "HB-h1-stand-RB-484003",
+      "ok": true
+     },
+     {
+      "d": 103.0,
+      "f": 104.0,
+      "e": "R-486",
+      "nom": "HB-h1-stand-RP-486000",
+      "ok": true
+     },
+     {
+      "d": 104.0,
+      "f": 128.0,
+      "e": "R-486",
+      "nom": "HB-h1-stand-RP-486001",
+      "ok": true
+     },
+     {
+      "d": 128.0,
+      "f": 152.0,
+      "e": "R-486",
+      "nom": "HB-h1-stand-RP-486002",
+      "ok": true
+     },
+     {
+      "d": 152.0,
+      "f": 153.0,
+      "e": "R-487",
+      "nom": "HB-n01-marche_arret_droit-CZ-487000",
+      "ok": true
+     },
+     {
+      "d": 153.0,
+      "f": 168.0,
+      "e": "R-487",
+      "nom": "HB-n01-marche_arret_droit-CZ-487001",
+      "ok": true
+     },
+     {
+      "d": 168.0,
+      "f": 184.0,
+      "e": "R-487",
+      "nom": "HB-n01-marche_arret_droit-CZ-487002",
+      "ok": true
+     },
+     {
+      "d": 184.0,
+      "f": 199.0,
+      "e": "R-487",
+      "nom": "HB-n01-marche_arret_droit-CZ-487003",
+      "ok": true
+     },
+     {
+      "d": 199.0,
+      "f": 200.0,
+      "e": "R-488",
+      "nom": "HB-n08-porter_escalier-CZ-488000",
+      "ok": true
+     },
+     {
+      "d": 200.0,
+      "f": 218.0,
+      "e": "R-488",
+      "nom": "HB-n08-porter_escalier-CZ-488001",
+      "ok": true
+     },
+     {
+      "d": 218.0,
+      "f": 237.0,
+      "e": "R-488",
+      "nom": "HB-n08-porter_escalier-CZ-488002",
+      "ok": true
+     },
+     {
+      "d": 237.0,
+      "f": 238.0,
+      "e": "R-489",
+      "nom": "HB-n01-pousser_chariot2-CZ-489000",
+      "ok": true
+     },
+     {
+      "d": 238.0,
+      "f": 262.0,
+      "e": "R-489",
+      "nom": "HB-n01-pousser_chariot2-CZ-489001",
+      "ok": true
+     },
+     {
+      "d": 262.0,
+      "f": 284.0,
+      "e": "R-489",
+      "nom": "HB-n01-pousser_chariot2-CZ-489002",
+      "ok": true
+     },
+     {
+      "d": 284.0,
+      "f": 285.0,
+      "e": "R-491",
+      "nom": "HB-h1-stand-RB-491000",
+      "ok": true
+     },
+     {
+      "d": 285.0,
+      "f": 307.0,
+      "e": "R-491",
+      "nom": "HB-h1-stand-RB-491001",
+      "ok": true
+     },
+     {
+      "d": 307.0,
+      "f": 328.0,
+      "e": "R-491",
+      "nom": "HB-h1-stand-RB-491002",
+      "ok": true
+     },
+     {
+      "d": 328.0,
+      "f": 329.0,
+      "e": "R-492",
+      "nom": "HB-n01-marche_arret_chevilles-CZ-492000",
+      "ok": true
+     },
+     {
+      "d": 329.0,
+      "f": 346.0,
+      "e": "R-492",
+      "nom": "HB-n01-marche_arret_chevilles-CZ-492001",
+      "ok": true
+     },
+     {
+      "d": 346.0,
+      "f": 362.0,
+      "e": "R-492",
+      "nom": "HB-n01-marche_arret_chevilles-CZ-492002",
+      "ok": true
+     },
+     {
+      "d": 362.0,
+      "f": 363.0,
+      "e": "R-493",
+      "nom": "HB-h1-course_symetrique-CZ-493000",
+      "ok": true
+     },
+     {
+      "d": 363.0,
+      "f": 383.0,
+      "e": "R-493",
+      "nom": "HB-h1-course_symetrique-CZ-493001",
+      "ok": true
+     },
+     {
+      "d": 383.0,
+      "f": 404.0,
+      "e": "R-493",
+      "nom": "HB-h1-course_symetrique-CZ-493002",
+      "ok": true
+     },
+     {
+      "d": 404.0,
+      "f": 405.0,
+      "e": "R-494",
+      "nom": "HB-n01-pousser_frein-CZ-494000",
+      "ok": true
+     },
+     {
+      "d": 405.0,
+      "f": 432.0,
+      "e": "R-494",
+      "nom": "HB-n01-pousser_frein-CZ-494001",
+      "ok": true
+     },
+     {
+      "d": 432.0,
+      "f": 455.0,
+      "e": "R-494",
+      "nom": "HB-n01-pousser_frein-CZ-494002",
+      "ok": true
+     },
+     {
+      "d": 460.0,
+      "f": 461.0,
+      "e": "R-496",
+      "nom": "HB-h1-course_rythme-CZ-496000",
+      "ok": true
+     },
+     {
+      "d": 461.0,
+      "f": 484.0,
+      "e": "R-496",
+      "nom": "HB-h1-course_rythme-CZ-496001",
+      "ok": true
+     },
+     {
+      "d": 484.0,
+      "f": 503.0,
+      "e": "R-496",
+      "nom": "HB-h1-course_rythme-CZ-496002",
+      "ok": true
+     },
+     {
+      "d": 515.0,
+      "f": 517.0,
+      "e": "R-498",
+      "nom": "HB-n01-pousser_place-CZ-498000",
+      "ok": true
+     },
+     {
+      "d": 517.0,
+      "f": 538.0,
+      "e": "R-498",
+      "nom": "HB-n01-pousser_place-CZ-498001",
+      "ok": true
+     },
+     {
+      "d": 538.0,
+      "f": 561.0,
+      "e": "R-498",
+      "nom": "HB-n01-pousser_place-CZ-498002",
+      "ok": true
+     },
+     {
+      "d": 561.0,
+      "f": 561.0,
+      "e": "R-499",
+      "nom": "HB-h1-course_rythme-CZ-499000",
+      "ok": true
+     },
+     {
+      "d": 561.0,
+      "f": 580.0,
+      "e": "R-499",
+      "nom": "HB-h1-course_rythme-CZ-499001",
+      "ok": true
+     },
+     {
+      "d": 580.0,
+      "f": 597.0,
+      "e": "R-499",
+      "nom": "HB-h1-course_rythme-CZ-499002",
+      "ok": true
+     },
+     {
+      "d": 601.0,
+      "f": 602.0,
+      "e": "R-500",
+      "nom": "HB-n01-marche_arret_debout-CZ-500000",
+      "ok": true
+     },
+     {
+      "d": 602.0,
+      "f": 616.0,
+      "e": "R-500",
+      "nom": "HB-n01-marche_arret_debout-CZ-500001",
+      "ok": true
+     },
+     {
+      "d": 616.0,
+      "f": 630.0,
+      "e": "R-500",
+      "nom": "HB-n01-marche_arret_debout-CZ-500002",
+      "ok": true
+     },
+     {
+      "d": 630.0,
+      "f": 632.0,
+      "e": "R-501",
+      "nom": "HB-n01-recevoir_place-CZ-501000",
+      "ok": true
+     },
+     {
+      "d": 632.0,
+      "f": 655.0,
+      "e": "R-501",
+      "nom": "HB-n01-recevoir_place-CZ-501001",
+      "ok": true
+     },
+     {
+      "d": 655.0,
+      "f": 678.0,
+      "e": "R-501",
+      "nom": "HB-n01-recevoir_place-CZ-501002",
+      "ok": true
+     },
+     {
+      "d": 678.0,
+      "f": 679.0,
+      "e": "R-504",
+      "nom": "HB-h1-course_rythme-CZ-504000",
+      "ok": true
+     },
+     {
+      "d": 679.0,
+      "f": 698.0,
+      "e": "R-504",
+      "nom": "HB-h1-course_rythme-CZ-504001",
+      "ok": true
+     },
+     {
+      "d": 698.0,
+      "f": 716.0,
+      "e": "R-504",
+      "nom": "HB-h1-course_rythme-CZ-504002",
+      "ok": true
+     },
+     {
+      "d": 716.0,
+      "f": 718.0,
+      "e": "R-508",
+      "nom": "HB-n01-recevoir_place-CZ-508000",
+      "ok": true
+     },
+     {
+      "d": 718.0,
+      "f": 763.0,
+      "e": "R-508",
+      "nom": "HB-n01-recevoir_place-CZ-508001",
+      "ok": true
+     },
+     {
+      "d": 763.0,
+      "f": 809.0,
+      "e": "R-508",
+      "nom": "HB-n01-recevoir_place-CZ-508002",
+      "ok": true
+     },
+     {
+      "d": 809.0,
+      "f": 810.0,
+      "e": "R-507",
+      "nom": "HB-n01-marche_arret_bruit-CZ-507000",
+      "ok": true
+     },
+     {
+      "d": 810.0,
+      "f": 825.0,
+      "e": "R-507",
+      "nom": "HB-n01-marche_arret_bruit-CZ-507001",
+      "ok": true
+     },
+     {
+      "d": 825.0,
+      "f": 840.0,
+      "e": "R-507",
+      "nom": "HB-n01-marche_arret_bruit-CZ-507002",
+      "ok": true
+     },
+     {
+      "d": 840.0,
+      "f": 841.0,
+      "e": "R-512",
+      "nom": "HB-n08-porter_consigne-CZ-512000",
+      "ok": true
+     },
+     {
+      "d": 841.0,
+      "f": 855.0,
+      "e": "R-512",
+      "nom": "HB-n08-porter_consigne-CZ-512001",
+      "ok": true
+     },
+     {
+      "d": 855.0,
+      "f": 869.0,
+      "e": "R-512",
+      "nom": "HB-n08-porter_consigne-CZ-512002",
+      "ok": true
+     },
+     {
+      "d": 869.0,
+      "f": 870.0,
+      "e": "R-514",
+      "nom": "HB-h1-course_rampes-CZ-514000",
+      "ok": true
+     },
+     {
+      "d": 870.0,
+      "f": 892.0,
+      "e": "R-514",
+      "nom": "HB-h1-course_rampes-CZ-514001",
+      "ok": true
+     },
+     {
+      "d": 892.0,
+      "f": 913.0,
+      "e": "R-514",
+      "nom": "HB-h1-course_rampes-CZ-514002",
+      "ok": true
+     },
+     {
+      "d": 946.0,
+      "f": 947.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 947.0,
+      "f": 961.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 961.0,
+      "f": 976.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 976.0,
+      "f": 977.0,
+      "e": "R-518",
+      "nom": "HB-h1-course_annonce-CZ-518000",
+      "ok": true
+     },
+     {
+      "d": 977.0,
+      "f": 998.0,
+      "e": "R-518",
+      "nom": "HB-h1-course_annonce-CZ-518001",
+      "ok": true
+     },
+     {
+      "d": 998.0,
+      "f": 1018.0,
+      "e": "R-518",
+      "nom": "HB-h1-course_annonce-CZ-518002",
+      "ok": true
+     },
+     {
+      "d": 1018.0,
+      "f": 1019.0,
+      "e": "R-519",
+      "nom": "HB-n01-recevoir_jambe-CZ-519000",
+      "ok": true
+     },
+     {
+      "d": 1019.0,
+      "f": 1042.0,
+      "e": "R-519",
+      "nom": "HB-n01-recevoir_jambe-CZ-519001",
+      "ok": true
+     },
+     {
+      "d": 1042.0,
+      "f": 1065.0,
+      "e": "R-519",
+      "nom": "HB-n01-recevoir_jambe-CZ-519002",
+      "ok": true
+     },
+     {
+      "d": 1065.0,
+      "f": 1066.0,
+      "e": "R-521",
+      "nom": "HB-n08-freiner_porter-CZ-521000",
+      "ok": true
+     },
+     {
+      "d": 1066.0,
+      "f": 1080.0,
+      "e": "R-521",
+      "nom": "HB-n08-freiner_porter-CZ-521001",
+      "ok": true
+     },
+     {
+      "d": 1080.0,
+      "f": 1094.0,
+      "e": "R-521",
+      "nom": "HB-n08-freiner_porter-CZ-521002",
+      "ok": true
+     },
+     {
+      "d": 1094.0,
+      "f": 1095.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 1095.0,
+      "f": 1113.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 1113.0,
+      "f": 1132.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 1135.0,
+      "f": 1136.0,
+      "e": "R-525",
+      "nom": "HB-n08-arreter_porter-CZ-525000",
+      "ok": true
+     },
+     {
+      "d": 1136.0,
+      "f": 1151.0,
+      "e": "R-525",
+      "nom": "HB-n08-arreter_porter-CZ-525001",
+      "ok": true
+     },
+     {
+      "d": 1151.0,
+      "f": 1165.0,
+      "e": "R-525",
+      "nom": "HB-n08-arreter_porter-CZ-525002",
+      "ok": true
+     },
+     {
+      "d": 1224.0,
+      "f": 1232.0,
+      "e": "R-528",
+      "nom": "HB-h1-course_rythme-CZ-528011",
+      "ok": true
+     },
+     {
+      "d": 1232.0,
+      "f": 1246.0,
+      "e": "R-528",
+      "nom": "HB-h1-course_rythme-CZ-528201",
+      "ok": true
+     },
+     {
+      "d": 1246.0,
+      "f": 1257.0,
+      "e": "R-528",
+      "nom": "HB-h1-course_rythme-CZ-528101",
+      "ok": true
+     },
+     {
+      "d": 1257.0,
+      "f": 1264.0,
+      "e": "R-528",
+      "nom": "HB-h1-course_rythme-CZ-528012",
+      "ok": true
+     },
+     {
+      "d": 1264.0,
+      "f": 1279.0,
+      "e": "R-528",
+      "nom": "HB-h1-course_rythme-CZ-528202",
+      "ok": true
+     },
+     {
+      "d": 1279.0,
+      "f": 1289.0,
+      "e": "R-528",
+      "nom": "HB-h1-course_rythme-CZ-528102",
+      "ok": true
+     },
+     {
+      "d": 1289.0,
+      "f": 1290.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 1290.0,
+      "f": 1308.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 1308.0,
+      "f": 1325.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 1325.0,
+      "f": 1343.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 1343.0,
+      "f": 1350.0,
+      "e": "R-530",
+      "nom": "HB-h1-course_rythme-CZ-530011",
+      "ok": true
+     },
+     {
+      "d": 1350.0,
+      "f": 1358.0,
+      "e": "R-530",
+      "nom": "HB-h1-course_rythme-CZ-530012",
+      "ok": true
+     },
+     {
+      "d": 1358.0,
+      "f": 1365.0,
+      "e": "R-530",
+      "nom": "HB-h1-course_rythme-CZ-530021",
+      "ok": true
+     },
+     {
+      "d": 1365.0,
+      "f": 1372.0,
+      "e": "R-530",
+      "nom": "HB-h1-course_rythme-CZ-530022",
+      "ok": true
+     },
+     {
+      "d": 1372.0,
+      "f": 1372.0,
+      "e": "R-529",
+      "nom": "HB-n08-arreter_banque-CZ-529000",
+      "ok": true
+     },
+     {
+      "d": 1372.0,
+      "f": 1388.0,
+      "e": "R-529",
+      "nom": "HB-n08-arreter_banque-CZ-529001",
+      "ok": true
+     },
+     {
+      "d": 1388.0,
+      "f": 1401.0,
+      "e": "R-529",
+      "nom": "HB-n08-arreter_porter-CZ-529001",
+      "ok": true
+     }
+    ],
+    "etudes": [
+     {
+      "id": "R-485",
+      "nom": "La masse dite",
+      "n": 3,
+      "heures": 0.7,
+      "couleur": 1
+     },
+     {
+      "id": "R-484",
+      "nom": "S'arrêter droit, les bras",
+      "n": 4,
+      "heures": 22.7,
+      "couleur": 2
+     },
+     {
+      "id": "R-486",
+      "nom": "Porter et dire la masse",
+      "n": 3,
+      "heures": 0.8,
+      "couleur": 3
+     },
+     {
+      "id": "R-487",
+      "nom": "L'arrêt droit de notre petit robot",
+      "n": 4,
+      "heures": 0.8,
+      "couleur": 4
+     },
+     {
+      "id": "R-488",
+      "nom": "La masse de 5 à 50 g",
+      "n": 3,
+      "heures": 0.6,
+      "couleur": 5
+     },
+     {
+      "id": "R-489",
+      "nom": "Le chariot refermé",
+      "n": 3,
+      "heures": 0.8,
+      "couleur": 6
+     },
+     {
+      "id": "R-491",
+      "nom": "Le torse face aux hanches",
+      "n": 3,
+      "heures": 0.7,
+      "couleur": 7
+     },
+     {
+      "id": "R-492",
+      "nom": "Les chevilles tenues",
+      "n": 3,
+      "heures": 0.6,
+      "couleur": 8
+     },
+     {
+      "id": "R-493",
+      "nom": "Le galop",
+      "n": 3,
+      "heures": 0.7,
+      "couleur": 9
+     },
+     {
+      "id": "R-494",
+      "nom": "Notre petit robot pousse",
+      "n": 3,
+      "heures": 0.8,
+      "couleur": 10
+     },
+     {
+      "id": "R-496",
+      "nom": "La course qui suit la consigne",
+      "n": 3,
+      "heures": 0.7,
+      "couleur": 11
+     },
+     {
+      "id": "R-498",
+      "nom": "S'arrêter à une place",
+      "n": 3,
+      "heures": 0.8,
+      "couleur": 12
+     },
+     {
+      "id": "R-499",
+      "nom": "La course au rythme",
+      "n": 3,
+      "heures": 0.6,
+      "couleur": 13
+     },
+     {
+      "id": "R-500",
+      "nom": "Le pied ou la politique",
+      "n": 3,
+      "heures": 0.5,
+      "couleur": 14
+     },
+     {
+      "id": "R-501",
+      "nom": "Passer la main au bon moment",
+      "n": 3,
+      "heures": 0.8,
+      "couleur": 15
+     },
+     {
+      "id": "R-504",
+      "nom": "La consigne, 40 M de plus",
+      "n": 3,
+      "heures": 0.6,
+      "couleur": 16
+     },
+     {
+      "id": "R-508",
+      "nom": "La réception, plus longtemps",
+      "n": 3,
+      "heures": 1.6,
+      "couleur": 17
+     },
+     {
+      "id": "R-507",
+      "nom": "Partir de la marche",
+      "n": 3,
+      "heures": 0.5,
+      "couleur": 18
+     },
+     {
+      "id": "R-512",
+      "nom": "N0.8 ralentit en portant",
+      "n": 3,
+      "heures": 0.5,
+      "couleur": 19
+     },
+     {
+      "id": "R-514",
+      "nom": "Trois fois plus de rampes",
+      "n": 3,
+      "heures": 0.7,
+      "couleur": 20
+     },
+     {
+      "id": "R-518",
+      "nom": "Annoncer le freinage",
+      "n": 3,
+      "heures": 0.7,
+      "couleur": 21
+     },
+     {
+      "id": "R-519",
+      "nom": "Se reprendre après un contact",
+      "n": 3,
+      "heures": 0.8,
+      "couleur": 22
+     },
+     {
+      "id": "R-521",
+      "nom": "Les bras tenus",
+      "n": 3,
+      "heures": 0.5,
+      "couleur": 23
+     },
+     {
+      "id": "R-525",
+      "nom": "Payer l'immobilité",
+      "n": 3,
+      "heures": 0.5,
+      "couleur": 24
+     },
+     {
+      "id": "R-528",
+      "nom": "Un gel plus long",
+      "n": 6,
+      "heures": 1.1,
+      "couleur": 25
+     },
+     {
+      "id": "R-530",
+      "nom": "Un pas tout petit",
+      "n": 4,
+      "heures": 0.5,
+      "couleur": 26
+     },
+     {
+      "id": "R-529",
+      "nom": "Partir du piétinement",
+      "n": 3,
+      "heures": 0.5,
+      "couleur": 27
+     },
+     {
+      "id": "autres",
+      "nom": "Autres essais",
+      "n": 11,
+      "heures": 2.0,
+      "couleur": 28
+     }
+    ]
+   },
+   "frise_legende": "Une rangée par étude, une barre par course d'apprentissage ; « Autres essais » regroupe aussi des essais privés.",
+   "graphiques": [
+    {
+     "type": "barres",
+     "titre": "Reprendre un entraînement : la chute ne vient ni du critique ni du premier pas",
+     "legende": "Quand on reprend l'entraînement de notre grand humanoïde, son évaluation chute (en % de la politique de départ). Laisser plus longtemps la partie qui juge ses gestes apprendre seule rend la chute pire ; faire ses premiers pas tout petits supprime la chute immédiate, mais pas le creux de quelques millions de pas plus tard. La piste : ses milliers de copies repartent au même instant et restent au pas.",
+     "axe_y": "évaluation (% de la politique de départ)",
+     "unite": "%",
+     "series": [
+      {
+       "nom": "juste après la reprise"
+      },
+      {
+       "nom": "au plus bas (10 M)"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "la reprise habituelle",
+       "valeurs": [
+        78.5,
+        62.5
+       ]
+      },
+      {
+       "nom": "le juge appris 10 fois plus longtemps",
+       "valeurs": [
+        41.0,
+        41.0
+       ]
+      },
+      {
+       "nom": "des premiers pas tout petits",
+       "valeurs": [
+        100.5,
+        62.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Coordonner une ligne de bras sans planificateur : six règles en une soirée",
+     "legende": "Le temps de la règle, en fois le temps d'une référence (plus bas, mieux ; la moyenne de quatre cas, 4 et 8 bras). Toutes les règles sans planificateur sont sûres et ne calculent presque rien. Les tours de durée fixe coûtaient cher ; une chaîne où chacun laisse la place à son voisin, gardée par le vrai écart entre les départs, passe sous le planificateur.",
+     "axe_y": "temps (fois la référence)",
+     "unite": "",
+     "series": [
+      {
+       "nom": "temps"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "notre planificateur",
+       "valeurs": [
+        1.14
+       ]
+      },
+      {
+       "nom": "pairs puis impairs",
+       "valeurs": [
+        2.07
+       ]
+      },
+      {
+       "nom": "les gestes, une table",
+       "valeurs": [
+        1.47
+       ]
+      },
+      {
+       "nom": "quatre temps",
+       "valeurs": [
+        1.43
+       ]
+      },
+      {
+       "nom": "la chaîne de pompiers",
+       "valeurs": [
+        1.19
+       ]
+      },
+      {
+       "nom": "la chaîne, le vrai écart",
+       "valeurs": [
+        1.02
+       ]
+      }
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Examiner un robot avant de l'entraîner",
+     "legende": "N2 a les jambes courtes : la marche copiée d'un autre robot va trop lentement chez lui. Sa simple description prédisait 0 % de lenteur ; un examen de quelques secondes dans le simulateur en prédit 28,7 %, pour 26,4 % mesurés. Le même examen désigne notre petit robot comme limité en force. Ce soir, il prédit la marche d'un grand robot jamais entraîné, avant son premier entraînement.",
+     "axe_y": "lenteur de la marche copiée (%)",
+     "unite": "%",
+     "series": [
+      {
+       "nom": "lenteur"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "sa description",
+       "valeurs": [
+        0
+       ]
+      },
+      {
+       "nom": "l'examen",
+       "valeurs": [
+        28.7
+       ]
+      },
+      {
+       "nom": "mesurée",
+       "valeurs": [
+        26.4
+       ]
+      }
+     ]
+    }
+   ],
+   "films": [
+    {
+     "titre": "N0.8 s'arrête de lui-même, pose et lâche sa boîte",
+     "legende": "Il ralentit, piétine, s'arrête, pose la boîte de papier bien droite et ouvre les mains. Il ne réussit qu'une fois sur six : ce geste est mis de côté, avec une seule idée pour le reprendre, essayée cette nuit. Le support qui glisse sous la boîte est une mise en scène. Simulé.",
+     "src": "/agenda/2026-12-27/arreter-poser-lacher-r525.mp4",
+     "affiche": "/agenda/2026-12-27/arreter-poser-lacher-r525-affiche.jpg"
+    },
+    {
+     "titre": "Passer la main quand le chariot est arrêté",
+     "legende": "Notre petit robot pousse un chariot, puis une deuxième partie apprise prend la main. Un dixième de seconde plus tôt, il fait un pas, se cogne et peut tomber ; chariot arrêté, il reste droit. Simulé.",
+     "src": "/agenda/2026-12-27/relais-arrete-r508.mp4",
+     "affiche": "/agenda/2026-12-27/relais-arrete-r508-affiche.jpg"
+    }
+   ],
+   "erreurs": "Nos fautes du jour : un projet privé est sorti sur le site pendant la journée (les résumés de trois études) : retiré, et une garde refuse maintenant de publier une étude privée, ici aussi. Notre carte graphique est restée sans travail une heure, deux fois, quand une coupure a arrêté les préparations : une étude se prépare maintenant en réserve sans dépendre d'un agent seul. Un ajout à la file s'est perdu une fois : chaque ajout se relit sur la carte.",
+   "ensuite": "Cette nuit : notre robot N0.8 apprend-il à s'arrêter en portant si ses essais commencent dans son propre piétinement ? Rendre à une reprise la mémoire de son entraînement d'avant évite-t-il sa chute ? Le grand robot de 80 cm, jamais entraîné, marche-t-il comme son examen l'a prédit avant tout entraînement ?"
   }
  ]
 }
