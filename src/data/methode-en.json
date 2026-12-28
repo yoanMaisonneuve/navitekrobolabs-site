@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 23:43",
+ "calcule": "2026-12-27 23:44",
  "n_etudes": 210,
  "cases_possibles": 81,
  "compte": {
@@ -2052,13 +2052,6 @@
    "resume": "A line of arms that organises itself like a bucket brigade, with no leader and no turns: each makes room for its neighbour and moves back. It is safe, computes almost nothing, and is as fast as our planner, only just in one case. Next: widen the margin, then move to a grid.",
    "reponse": "oui"
   },
-  "R-536": {
-   "id": "R-536",
-   "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "Our 80 cm robot has never been trained by our general method. Before any training, its examination in the simulator predicts its walk: its rhythm, its speed (0.70 m/s), its weaknesses. The predictions are sealed; training will tell whether they hold.",
-   "reponse": null
-  },
   "R-538": {
    "id": "R-538",
    "date": "2026-12-27",
@@ -2994,8 +2987,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-27 22:21",
-  "apres": "R-534",
+  "date": "2026-12-27 23:44",
+  "apres": "R-540",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
@@ -3004,11 +2997,12 @@
    "Grasping for a body without hands moves forward through diagnoses: two ledges stop the box pivoting (R-445); a grip that is too weak explains the falls while picking up (R-442, R-448). N0.8 carries the box (R-450), pushes it along the floor with its foot (R-457) and climbs three steps at the human height of its scale (R-453); H1 and N0.1 carry the box too, by the score (R-459, R-461); H1 does not push it, it kicks it off (R-465); N0.1 pushes it with small kicks (R-467); with the foot forbidden, H1 pushes a cart, with its torso (R-469), then straight and with one hand (R-475). The thickest fog remains the real servo.",
    "On 27 December, a lesson in method: a composition judged only on its own study’s starts overestimates itself. On new starts, N0.1’s receiving policy leaves the cart at its spot but the robot falls one time in two (R-511): we now judge on new starts too. The same day, the real paper box is set down and let go without learning, by three written rules (R-503, R-506, R-510).",
    "On the evening of 27 December, a second lesson in method: resuming a training does not continue it. With a fresh critic, the evaluation loses 18 to 64% in the first 10 million decisions, then the run is relearned, sometimes differently (R-526). A change made in a resumed training is therefore judged against a twin resumed without it, never against the parent; a longer freeze does not avoid it, it makes it worse: the collapse comes from the actor’s first steps, which we are now trying to make small, or to resume with the parent’s memory (R-528, R-530, R-532).",
-   "The same evening, two problems left aside resume, on the processor. Coordinating several arms without a planner: a rule that is safe by construction with constant computation exists for a line, at one and a half times the reference time, and all the interference comes from a single case, two neighbours at the same bin (R-531, R-533). Bringing in a new body: a physical examination in the simulator sees N2’s short leg and N0.1’s weakness, which their description did not, and replaying a walk on the body gives its cadence (R-534)."
+   "The same evening, two problems left aside resume, on the processor. Coordinating several arms without a planner: a rule that is safe by construction with constant computation exists for a line, at one and a half times the reference time, and all the interference comes from a single case, two neighbours at the same bin (R-531, R-533). Bringing in a new body: a physical examination in the simulator sees N2’s short leg and N0.1’s weakness, which their description did not, and replaying a walk on the body gives its cadence (R-534).",
+   "Late the same evening: a line of arms can coordinate without a planner, safely by construction, faster than the planner, with bounded computation at each decision whatever the number of arms: a chain where each makes room for its neighbour, guarded by the actual gap between starts (R-537, R-538, R-540); the grid follows. And the collapse of a resumed training comes neither from the critic nor from the first step (R-528, R-530): the remaining lead is thousands of training copies restarting at the same instant (R-539)."
   ],
   "cap": [
    {
-    "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502); setting it down and letting go now pass from a stop with written rules, 30 times out of 30: set down early, lean 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains: under a command, N0.8 slows by half but does not stop (R-512); its learned arms tilted the box (R-520); with the arms forced to the grip, it no longer falls, but N0.8 shuffles at 0.2 m/s (R-521); paying for stillness slows it to 0.065 m/s, at the edge of a stop, and when it stops the whole chain passes, but 5 times out of 32 (R-525): the learned stop while carrying is set aside; the only idea to reopen it, starts taken from its own shuffling, is in preparation (R-529).",
+    "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502); setting it down and letting go now pass from a stop with written rules, 30 times out of 30: set down early, lean 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains: under a command, N0.8 slows by half but does not stop (R-512); its learned arms tilted the box (R-520); with the arms forced to the grip, it no longer falls, but N0.8 shuffles at 0.2 m/s (R-521); paying for stillness slows it to 0.065 m/s, at the edge of a stop, and when it stops the whole chain passes, but 5 times out of 32 (R-525): the learned stop while carrying is set aside; the only idea to reopen it, starts taken from its own shuffling, reopens and closes it: N0.8 stops 32 times out of 32 while carrying, then sets down and lets go of the box 31 times; the same resumed training without these starts never stops (R-529). The whole chain remains, pick-up included.",
     "pourquoi": "N0.8’s course: its movements are there one by one, they need chaining, with the real object.",
     "depuis": []
    },
@@ -3028,14 +3022,7 @@
     "depuis": []
    }
   ],
-  "depuis": [
-   "R-535",
-   "R-537",
-   "R-536",
-   "R-538",
-   "R-539",
-   "R-540"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [

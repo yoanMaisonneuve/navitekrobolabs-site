@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 23:43",
+ "calcule": "2026-12-27 23:44",
  "n_etudes": 210,
  "cases_possibles": 81,
  "compte": {
@@ -2052,13 +2052,6 @@
    "resume": "Une ligne de bras qui s’organise comme une chaîne de pompiers, sans chef ni tours : chacun laisse la place à son voisin et remonte. Elle est sûre, ne calcule presque rien, et va aussi vite que notre planificateur, de justesse dans un cas. La suite : élargir la marge, puis passer à une grille.",
    "reponse": "oui"
   },
-  "R-536": {
-   "id": "R-536",
-   "date": "2026-12-27",
-   "etat": "ouverte",
-   "resume": "Notre grand robot de 80 cm n’a jamais été entraîné par notre méthode générale. Avant le moindre entraînement, son examen dans le simulateur prédit sa marche : son rythme, sa vitesse (0,70 m/s), ses faiblesses. Les prédictions sont scellées ; l’entraînement dira si elles tiennent.",
-   "reponse": null
-  },
   "R-538": {
    "id": "R-538",
    "date": "2026-12-27",
@@ -2994,8 +2987,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-27 22:21",
-  "apres": "R-534",
+  "date": "2026-12-27 23:44",
+  "apres": "R-540",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), et le prix de la marche se prédit sans le mesurer.",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -3004,11 +2997,12 @@
    "Saisir pour un corps sans mains avance par diagnostics : deux rebords arrêtent le pivot de la boîte (R-445) ; une pince trop faible explique les chutes du ramassage (R-442, R-448). N0.8 porte la boîte (R-450), la pousse au sol du pied (R-457) et monte trois marches à la hauteur humaine de son échelle (R-453) ; H1 et N0.1 portent la boîte aussi, au score (R-459, R-461) ; H1 ne la pousse pas, il la lance (R-465) ; N0.1 la pousse à petits coups de pied (R-467) ; le pied interdit, H1 pousse un chariot, du torse (R-469), puis droit et d’une main (R-475). Le brouillard le plus épais reste le vrai servo.",
    "Le 27 décembre, une leçon de méthode : une composition jugée sur les seuls départs de son étude se surestime. Sur des départs neufs, la réception de N0.1 laisse le chariot à sa place mais le robot tombe une fois sur deux (R-511) : on juge désormais aussi sur des départs neufs. Le même jour, la vraie boîte de papier se pose et se lâche sans apprentissage, par trois règles écrites (R-503, R-506, R-510).",
    "Le 27 décembre au soir, une seconde leçon de méthode : reprendre un entraînement ne le continue pas. Avec un critique neuf, l’évaluation perd 18 à 64 % dans les 10 premiers millions de décisions, puis la course est réapprise, parfois autrement (R-526). Un changement fait en reprise se juge donc contre une jumelle reprise sans lui, jamais contre la mère ; un gel plus long ne l’évite pas, il la rend pire : la chute vient des premiers pas de l’acteur, qu’on essaie maintenant de faire petits, ou de reprendre avec la mémoire de la mère (R-528, R-530, R-532).",
-   "Le même soir, deux problèmes laissés de côté reprennent, au processeur. Coordonner plusieurs bras sans planificateur : une règle sûre par construction et au calcul constant existe pour une ligne, à une fois et demie le temps de la référence, et toute la gêne tient en un seul cas, deux voisins au même bac (R-531, R-533). Faire entrer un corps neuf : un examen physique dans le simulateur voit la jambe courte de N2 et la faiblesse de N0.1, que leur description ne voyait pas, et rejouer une marche sur le corps donne sa cadence (R-534)."
+   "Le même soir, deux problèmes laissés de côté reprennent, au processeur. Coordonner plusieurs bras sans planificateur : une règle sûre par construction et au calcul constant existe pour une ligne, à une fois et demie le temps de la référence, et toute la gêne tient en un seul cas, deux voisins au même bac (R-531, R-533). Faire entrer un corps neuf : un examen physique dans le simulateur voit la jambe courte de N2 et la faiblesse de N0.1, que leur description ne voyait pas, et rejouer une marche sur le corps donne sa cadence (R-534).",
+   "Tard le même soir : une ligne de bras sait se coordonner sans planificateur, sûrement par construction, plus vite que le planificateur, avec un calcul borné à chaque décision quel que soit le nombre de bras : une chaîne où chacun laisse la place à son voisin, gardée par le vrai écart entre les départs (R-537, R-538, R-540) ; la grille suit. Et la chute d’une reprise ne vient ni du critique ni du premier pas (R-528, R-530) : la piste qui reste, des milliers de copies d’entraînement qui repartent au même instant (R-539)."
   ],
   "cap": [
    {
-    "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la masse dite fait d’une seule politique la spécialiste des deux bouts (R-485), mais pas d’un facteur 10 (R-488 : de 5 à 50 g, un bout par graine) ; la chaîne de N0.8 bute sur sa réception (R-472) ; avec la vraie boîte de papier, elle casse après l’arrêt : la boîte colle aux pinces et tombe quand les mains s’ouvrent (R-502) ; poser et lâcher la passent maintenant depuis l’arrêt par des règles écrites, 30 fois sur 30 : poser tôt, pencher de 3° aux chevilles, ouvrir les deux pinces d’un coup (R-503, R-510) ; reste s’arrêter en portant : sous une consigne, N0.8 ralentit de moitié mais ne s’arrête pas (R-512) ; ses bras appris penchaient la boîte (R-520) ; les bras forcés à la prise, elle ne tombe plus, mais il piétine à 0,2 m/s (R-521) ; payer l’immobilité le ralentit à 0,065 m/s, au bord de l’arrêt, et quand il s’arrête la chaîne entière passe, mais 5 fois sur 32 (R-525) : l’arrêt appris en portant est mis de côté ; la seule idée pour le rouvrir, des départs pris dans son propre piétinement, est en préparation (R-529).",
+    "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la masse dite fait d’une seule politique la spécialiste des deux bouts (R-485), mais pas d’un facteur 10 (R-488 : de 5 à 50 g, un bout par graine) ; la chaîne de N0.8 bute sur sa réception (R-472) ; avec la vraie boîte de papier, elle casse après l’arrêt : la boîte colle aux pinces et tombe quand les mains s’ouvrent (R-502) ; poser et lâcher la passent maintenant depuis l’arrêt par des règles écrites, 30 fois sur 30 : poser tôt, pencher de 3° aux chevilles, ouvrir les deux pinces d’un coup (R-503, R-510) ; reste s’arrêter en portant : sous une consigne, N0.8 ralentit de moitié mais ne s’arrête pas (R-512) ; ses bras appris penchaient la boîte (R-520) ; les bras forcés à la prise, elle ne tombe plus, mais il piétine à 0,2 m/s (R-521) ; payer l’immobilité le ralentit à 0,065 m/s, au bord de l’arrêt, et quand il s’arrête la chaîne entière passe, mais 5 fois sur 32 (R-525) : l’arrêt appris en portant est mis de côté ; la seule idée pour le rouvrir, des départs pris dans son propre piétinement, la rouvre et la ferme : N0.8 s’arrête 32 fois sur 32 en portant, puis pose et lâche la boîte 31 fois ; la même reprise sans ces départs ne s’arrête jamais (R-529). Reste la chaîne entière, ramasser compris.",
     "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner, avec l’objet réel.",
     "depuis": []
    },
@@ -3028,14 +3022,7 @@
     "depuis": []
    }
   ],
-  "depuis": [
-   "R-535",
-   "R-537",
-   "R-536",
-   "R-538",
-   "R-539",
-   "R-540"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [
