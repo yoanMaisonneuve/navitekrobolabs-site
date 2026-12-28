@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-28 03:10",
- "n_etudes": 218,
+ "calcule": "2026-12-28 04:27",
+ "n_etudes": 219,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -422,6 +422,7 @@
   "H1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-551",
     "R-546",
     "R-396",
     "R-388",
@@ -2137,8 +2138,15 @@
   "R-548": {
    "id": "R-548",
    "date": "2026-12-28",
+   "etat": "acquis",
+   "resume": "A true blind test: a robot with stilt legs, unlike any of our robots, had its walking speed predicted by its examination alone, before any training: 0.755 m/s. Then trained with no tuning, it walks at 0.72 and 0.71 m/s, standing 16 times out of 16. Its training cost, though, was twice the prediction.",
+   "reponse": "oui"
+  },
+  "R-551": {
+   "id": "R-551",
+   "date": "2026-12-28",
    "etat": "ouverte",
-   "resume": "G92E (G80 et le tibia +0,12 m) appris de zéro : le score 700, debout 12 sur 16, la vitesse à 10 % de 0,755 m/s prédite avant tout entraînement",
+   "resume": "en reprise de 532021 sous la décision 19, payer l’immobilité quand v* = 0 : l’écart après la rampe à 0,20 et 20 arrêtés debout, contre le témoin apparié",
    "reponse": null,
    "brut": true
   }
@@ -2693,9 +2701,9 @@
    "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
    "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). No small set of stronger servos is enough: the knees alone give back 30 % of the gain, the knees and the hips 45 % (R-441, R-444).",
    "brut": false,
-   "n": 29,
+   "n": 30,
    "compte": {
-    "acquis": 4,
+    "acquis": 5,
     "score": 10,
     "mur": 10,
     "retiree": 5
@@ -2815,6 +2823,10 @@
     },
     {
      "id": "R-536",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-548",
      "etat": "acquis"
     }
    ]
@@ -3130,7 +3142,8 @@
    "R-546",
    "R-544",
    "R-550",
-   "R-548"
+   "R-548",
+   "R-551"
   ],
   "brut": false
  },

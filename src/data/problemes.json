@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-28 03:10",
+  "mis_a_jour": "2026-12-28 04:27",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -226,9 +226,10 @@
         "La règle ne voit ni la force ni la vitesse réelles des servos ; N0.1 plafonne en course dans deux chaînes, pour une raison qu'on n'a pas encore isolée (R-429).",
         "Il lui manque aussi la force des servos sous le poids du corps : c'est elle qui borne la course de N0.1 (R-438).",
         "Un examen physique dans le simulateur (la hauteur de hanche et le pivot de la jambe, la chute sans couple, le genou sous le poids, le couple pour tenir) voit ce que la description déclarée rate : il prédit la lenteur de N2 (28,7 % pour 26,4 mesurés) et désigne N0.1 seul comme limité. Mais aucune longueur de jambe ne prédit la marche des quatre corps : rejouer la marche de H1 sur le corps, quelques secondes de calcul, devient la cinquième épreuve, et donne sa cadence (R-534).",
-        "Un corps jamais entraîné par la méthode, G80 (80 cm), entre par l'examen et la copie rejouée seuls : sa marche apprise va à 0,695 et 0,701 m/s pour 0,701 prédits avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage à la main (R-536). L'examen et la copie rejouée deviennent la règle d'entrée."
+        "Un corps jamais entraîné par la méthode, G80 (80 cm), entre par l'examen et la copie rejouée seuls : sa marche apprise va à 0,695 et 0,701 m/s pour 0,701 prédits avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage à la main (R-536). L'examen et la copie rejouée deviennent la règle d'entrée.",
+        "Un test aveugle : G92E, un corps aux proportions qu'aucun corps connu n'a (un tibia très long), dont la copie avait démenti toutes les règles de similitude, marche à 0,718 et 0,706 m/s pour 0,755 prédits par son examen avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage (R-548). La règle d'entrée tient au-delà de la similitude."
       ],
-      "en_cours": "La même procédure sur un corps qu'aucun autre ne prédit par similitude.",
+      "en_cours": "Le film de G92E ; un corps qui diffère aussi par la masse.",
       "prochaine_attaque": "Mesurer chaque corps au lieu de le déclarer : un examen physique dans le simulateur (la hauteur de hanche, le temps de chute, la vitesse des articulations sous charge, le couple pour tenir).",
       "etudes": [
         "R-426",
@@ -237,7 +238,8 @@
         "R-435",
         "R-438",
         "R-534",
-        "R-536"
+        "R-536",
+        "R-548"
       ],
       "pistes": [
         {
@@ -292,9 +294,10 @@
         "Prédire à partir du seul fait de tenir debout rate d'un facteur 3, deux fois (R-426, R-431).",
         "L'invariance vaut pour la marche, pas pour la course : la course de N2 coûte 70 M de pas, 2,7 fois celle de H1 (R-436).",
         "Le prix de la marche avec la forme de N2 se lit sur le corps mesuré le plus proche, N0.1, à 0,5 % près (R-435).",
-        "Le prix de la marche de G80 se prédit par le corps de référence que l'examen lui désigne (N0.1) : 700 atteint à 18 M, dans la fourchette prédite de 10 à 24 M (R-536)."
+        "Le prix de la marche de G80 se prédit par le corps de référence que l'examen lui désigne (N0.1) : 700 atteint à 18 M, dans la fourchette prédite de 10 à 24 M (R-536).",
+        "Le coût ne se prédit pas par le corps le plus proche hors de la similitude : G92E a demandé 34 et 40 M pour 12,7 à 25,3 M prédits d'après G80, deux fois plus (R-548) ; il faut lire le coût dans ce que l'examen voit de neuf (la cadence plus haute, la charge de la cheville)."
       ],
-      "en_cours": null,
+      "en_cours": "Prédire le coût par ce que l'examen voit de neuf, pas par le seul corps le plus proche.",
       "prochaine_attaque": "Éprouver l'invariance sur un geste qui n'est pas de la locomotion.",
       "etudes": [
         "R-423",
@@ -304,7 +307,8 @@
         "R-431",
         "R-435",
         "R-436",
-        "R-536"
+        "R-536",
+        "R-548"
       ],
       "pistes": [
         {

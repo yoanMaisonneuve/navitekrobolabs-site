@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-28 03:10",
- "n_etudes": 218,
+ "calcule": "2026-12-28 04:27",
+ "n_etudes": 219,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -422,6 +422,7 @@
   "H1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-551",
     "R-546",
     "R-396",
     "R-388",
@@ -2137,8 +2138,15 @@
   "R-548": {
    "id": "R-548",
    "date": "2026-12-28",
+   "etat": "acquis",
+   "resume": "Un vrai test à l’aveugle : un robot aux jambes d’échassier, qui ne ressemble à aucun de nos robots, avait sa vitesse de marche prédite par son seul examen, avant tout entraînement : 0,755 m/s. Entraîné ensuite sans aucun réglage, il marche à 0,72 et 0,71 m/s, debout 16 fois sur 16. Son coût d’entraînement, lui, a été deux fois celui prévu.",
+   "reponse": "oui"
+  },
+  "R-551": {
+   "id": "R-551",
+   "date": "2026-12-28",
    "etat": "ouverte",
-   "resume": "G92E (G80 et le tibia +0,12 m) appris de zéro : le score 700, debout 12 sur 16, la vitesse à 10 % de 0,755 m/s prédite avant tout entraînement",
+   "resume": "en reprise de 532021 sous la décision 19, payer l’immobilité quand v* = 0 : l’écart après la rampe à 0,20 et 20 arrêtés debout, contre le témoin apparié",
    "reponse": null,
    "brut": true
   }
@@ -2693,9 +2701,9 @@
    "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
    "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c’est elle qui bride la course de N0.1 (R-438). Aucun petit ensemble de servos plus forts ne suffit : les genoux seuls rendent 30 % du gain, les genoux et les hanches 45 % (R-441, R-444).",
    "brut": false,
-   "n": 29,
+   "n": 30,
    "compte": {
-    "acquis": 4,
+    "acquis": 5,
     "score": 10,
     "mur": 10,
     "retiree": 5
@@ -2815,6 +2823,10 @@
     },
     {
      "id": "R-536",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-548",
      "etat": "acquis"
     }
    ]
@@ -3130,7 +3142,8 @@
    "R-546",
    "R-544",
    "R-550",
-   "R-548"
+   "R-548",
+   "R-551"
   ],
   "brut": false
  },
