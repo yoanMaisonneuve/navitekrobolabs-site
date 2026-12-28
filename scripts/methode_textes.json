@@ -1954,6 +1954,11 @@
       "fr": "En regardant l'écart réel entre les départs de deux voisins, plutôt que le pire cas, la chaîne de bras devient plus rapide que notre planificateur, et reste sûre. Il reste un défaut : sa façon de chercher le bon moment calcule un peu plus quand la ligne s'allonge.",
       "en": "By looking at the actual gap between two neighbours' starts, rather than the worst case, the chain of arms becomes faster than our planner, and stays safe. One flaw remains: its way of finding the right moment computes a little more as the line grows longer.",
       "src": "e58fc8a98b"
+    },
+    "R-540": {
+      "fr": "La chaîne de bras sans planificateur, sans sa recherche du bon moment : elle reste sûre, plus rapide que notre planificateur, et chaque bras ne regarde jamais plus de 16 cas à chaque décision, qu'ils soient 4 ou 64. Une ligne de bras sait maintenant se coordonner seule. Prochaine étape : une grille.",
+      "en": "The chain of arms with no planner, without its search for the right moment: it stays safe, faster than our planner, and each arm never looks at more than 16 cases per decision, whether there are 4 or 64. A line of arms now knows how to coordinate on its own. Next step: a grid.",
+      "src": "92a9cc010e"
     }
   }
 }

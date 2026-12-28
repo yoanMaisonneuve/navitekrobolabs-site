@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-27 23:15",
- "n_etudes": 207,
+ "calcule": "2026-12-27 23:33",
+ "n_etudes": 210,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -452,6 +452,7 @@
   "H1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-539",
     "R-532",
     "R-530",
     "R-528",
@@ -761,6 +762,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-540",
     "R-538",
     "R-537",
     "R-535",
@@ -772,6 +774,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-540",
     "R-538",
     "R-537",
     "R-535",
@@ -783,6 +786,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-540",
     "R-538",
     "R-537",
     "R-535",
@@ -2061,6 +2065,21 @@
    "etat": "scripte",
    "resume": "By looking at the actual gap between two neighbours' starts, rather than the worst case, the chain of arms becomes faster than our planner, and stays safe. One flaw remains: its way of finding the right moment computes a little more as the line grows longer.",
    "reponse": "non"
+  },
+  "R-539": {
+   "id": "R-539",
+   "date": "2026-12-27",
+   "etat": "ouverte",
+   "resume": "en reprise de 504001, chaque monde commencé à un instant tiré au hasard de son épisode : le creux disparaît-il, contre les témoins appariés de R-528 et R-530",
+   "reponse": null,
+   "brut": true
+  },
+  "R-540": {
+   "id": "R-540",
+   "date": "2026-12-27",
+   "etat": "scripte",
+   "resume": "The chain of arms with no planner, without its search for the right moment: it stays safe, faster than our planner, and each arm never looks at more than 16 cases per decision, whether there are 4 or 64. A line of arms now knows how to coordinate on its own. Next step: a grid.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2799,11 +2818,11 @@
    "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
    "brouillard": "The limit becomes the planner’s computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms.",
    "brut": false,
-   "n": 16,
+   "n": 17,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 6,
+    "scripte": 7,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2871,6 +2890,10 @@
     },
     {
      "id": "R-538",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-540",
      "etat": "scripte"
     }
    ]
@@ -3006,7 +3029,9 @@
    "R-535",
    "R-537",
    "R-536",
-   "R-538"
+   "R-538",
+   "R-539",
+   "R-540"
   ],
   "brut": false
  },

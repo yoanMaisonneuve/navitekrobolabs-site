@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-27 23:15",
+  "mis_a_jour": "2026-12-27 23:33",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -696,9 +696,10 @@
         "A table of the movement pairs allowed between two neighbours, computed once, makes the movement clock safe by construction and keeps the computation constant per arm, but the price rises to 1.40-1.57 times the reference (Cw89: 1.12-1.16). All the interference takes one form: two neighbours placing at the back bin at the same time (R-533, on the processor).",
         "A four-beat clock, which never lets two neighbours use the back bin at the same time, coordinates the line safely with no table and no computation (with synchronised starts); but it also costs 1.4 times the reference. The price of a rule with no plan comes from the grain of fixed windows, not from safety (R-535).",
         "A bucket brigade, with no planner and no windows (each arm hands the cell over to its neighbour and moves back upstream, a guard reads the table of allowed movements), coordinates the line safely, with constant computation, and at Cw89's price: 1.09 to 1.30 times the reference, one case at the edge (1.299). The cost of the clocks did come from fixed windows (R-537).",
-        "A guard that reads the actual offset between starts, still safe by construction, brings the brigade below the planner: 0.98 to 1.11 times the reference (Cw89: 1.12 to 1.16); but its search for the right moment to start makes the computation per decision grow with the number of arms (R-538)."
+        "A guard that reads the actual offset between starts, still safe by construction, brings the brigade below the planner: 0.98 to 1.11 times the reference (Cw89: 1.12 to 1.16); but its search for the right moment to start makes the computation per decision grow with the number of arms (R-538).",
+        "Without the wake-up, the same guard keeps its safety and its margin (0.98 to 1.12 times the reference, below Cw89) and never reads more than 16 table entries per decision, from 4 to 64 arms: a line of arms has its rule with no planner, safe by construction, with bounded computation whatever their number (R-540)."
       ],
-      "en_cours": "The offset guard without wake-up, computation bounded per decision; then a four-neighbour grid.",
+      "en_cours": "The four-neighbour grid, then robots that walk.",
       "prochaine_attaque": "A cheaper planner, then robots that walk.",
       "etudes": [
         "R-375",
@@ -708,7 +709,8 @@
         "R-533",
         "R-535",
         "R-537",
-        "R-538"
+        "R-538",
+        "R-540"
       ],
       "pistes": [
         {

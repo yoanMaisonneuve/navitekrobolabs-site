@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-27 23:15",
+  "mis_a_jour": "2026-12-27 23:33",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -706,9 +706,10 @@
         "Une table des paires de gestes permises entre deux voisins, calculée une fois, rend l'horloge des gestes sûre par construction et garde le calcul constant par bras, mais le prix monte à 1,40-1,57 fois la référence (Cw89 : 1,12-1,16). Toute la gêne tient en une forme : deux voisins qui posent en même temps au bac de derrière (R-533, au processeur).",
         "Une horloge à quatre temps, qui ne laisse jamais deux voisins au bac de derrière en même temps, coordonne la ligne sûrement sans aucune table ni calcul (avec des départs synchrones) ; mais elle coûte aussi 1,4 fois la référence. Le prix d'une règle sans plan vient du grain des fenêtres fixes, pas de la sûreté (R-535).",
         "Une brigade de seaux, sans planificateur ni fenêtres (chaque bras passe la cellule à son voisin et remonte vers l'amont, une garde lit la table des gestes permis), coordonne la ligne sûrement, au calcul constant, et au prix de Cw89 : 1,09 à 1,30 fois la référence, une case au bord (1,299). Le coût des horloges venait bien des fenêtres fixes (R-537).",
-        "Une garde qui lit le décalage réel des départs, toujours sûre par construction, fait passer la brigade sous le planificateur : 0,98 à 1,11 fois la référence (Cw89 : 1,12 à 1,16) ; mais sa recherche du bon moment de départ fait grandir le calcul par décision avec le nombre de bras (R-538)."
+        "Une garde qui lit le décalage réel des départs, toujours sûre par construction, fait passer la brigade sous le planificateur : 0,98 à 1,11 fois la référence (Cw89 : 1,12 à 1,16) ; mais sa recherche du bon moment de départ fait grandir le calcul par décision avec le nombre de bras (R-538).",
+        "Sans le réveil, la même garde garde sa sûreté et sa marge (0,98 à 1,12 fois la référence, sous Cw89) et ne lit jamais plus de 16 entrées de table par décision, de 4 à 64 bras : une ligne de bras a sa règle sans planificateur, sûre par construction, au calcul borné quel que soit leur nombre (R-540)."
       ],
-      "en_cours": "La garde au décalage sans réveil, le calcul borné par décision ; puis une grille à quatre voisins.",
+      "en_cours": "La grille à quatre voisins, puis des robots qui marchent.",
       "prochaine_attaque": "Un planificateur moins cher, puis des robots qui marchent.",
       "etudes": [
         "R-375",
@@ -718,7 +719,8 @@
         "R-533",
         "R-535",
         "R-537",
-        "R-538"
+        "R-538",
+        "R-540"
       ],
       "pistes": [
         {

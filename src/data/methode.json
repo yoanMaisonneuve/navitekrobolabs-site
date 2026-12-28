@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-27 23:15",
- "n_etudes": 207,
+ "calcule": "2026-12-27 23:33",
+ "n_etudes": 210,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -452,6 +452,7 @@
   "H1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-539",
     "R-532",
     "R-530",
     "R-528",
@@ -761,6 +762,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-540",
     "R-538",
     "R-537",
     "R-535",
@@ -772,6 +774,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-540",
     "R-538",
     "R-537",
     "R-535",
@@ -783,6 +786,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-540",
     "R-538",
     "R-537",
     "R-535",
@@ -2061,6 +2065,21 @@
    "etat": "scripte",
    "resume": "En regardant l’écart réel entre les départs de deux voisins, plutôt que le pire cas, la chaîne de bras devient plus rapide que notre planificateur, et reste sûre. Il reste un défaut : sa façon de chercher le bon moment calcule un peu plus quand la ligne s’allonge.",
    "reponse": "non"
+  },
+  "R-539": {
+   "id": "R-539",
+   "date": "2026-12-27",
+   "etat": "ouverte",
+   "resume": "en reprise de 504001, chaque monde commencé à un instant tiré au hasard de son épisode : le creux disparaît-il, contre les témoins appariés de R-528 et R-530",
+   "reponse": null,
+   "brut": true
+  },
+  "R-540": {
+   "id": "R-540",
+   "date": "2026-12-27",
+   "etat": "scripte",
+   "resume": "La chaîne de bras sans planificateur, sans sa recherche du bon moment : elle reste sûre, plus rapide que notre planificateur, et chaque bras ne regarde jamais plus de 16 cas à chaque décision, qu’ils soient 4 ou 64. Une ligne de bras sait maintenant se coordonner seule. Prochaine étape : une grille.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2799,11 +2818,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 16,
+   "n": 17,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 6,
+    "scripte": 7,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -2871,6 +2890,10 @@
     },
     {
      "id": "R-538",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-540",
      "etat": "scripte"
     }
    ]
@@ -3006,7 +3029,9 @@
    "R-535",
    "R-537",
    "R-536",
-   "R-538"
+   "R-538",
+   "R-539",
+   "R-540"
   ],
   "brut": false
  },
