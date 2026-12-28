@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-28 02:04",
+  "mis_a_jour": "2026-12-28 02:08",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -776,7 +776,7 @@
         "The collapse of every resumed training came from the lost training state: when the resumption also restores the parent's critic and optimiser state, the evaluation never drops below 99.8% of the parent and ends above it; the same resumption without them falls to 32 and 9% (R-532). This is now the rule for every resumption (decision 19).",
         "When the 4,096 worlds of a resumed training restart at the same instant, they stay in step (a cohort); starting each at a random instant of its episode removes that synchrony, but on its own it barely prevents the collapse; with a low learning step it keeps 79 to 84% of the parent instead of 57 to 67% (R-539). It is the best remedy measured for a parent that saved nothing; a parent that saved its state does not need it (R-532)."
       ],
-      "en_cours": "R-545 (queued): decision 19 on a second body, G80.",
+      "en_cours": "R-545 (decision 19 on G80) hit a gap in the code: a policy that follows a reference cannot be resumed yet; the resume path is being written, then R-545 runs again.",
       "prochaine_attaque": "The reference task for compute hours.",
       "etudes": [
         "R-398",
