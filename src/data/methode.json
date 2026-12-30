@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 16:41",
- "n_etudes": 271,
+ "calcule": "2026-12-30 16:45",
+ "n_etudes": 272,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -380,6 +380,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-607",
     "R-605",
     "R-604",
     "R-585",
@@ -2481,6 +2482,13 @@
    "etat": "mur",
    "resume": "Reprendre un entraînement sans sa mémoire le fait s’effondrer ; avec elle, il tient. Mais notre politique de réception n’avait pas gardé sa mémoire. Nous l’avons remplie sans rien faire apprendre, puis repris. Il s’effondre quand même, dès la reprise : une mémoire fabriquée ne vaut pas celle d’un vrai entraînement. Nous avons arrêté l’étude avant de dépenser plus.",
    "reponse": null
+  },
+  "R-607": {
+   "id": "R-607",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "La boîte glisse-t-elle dans les mains de notre petit robot à cause de la simulation elle-même ? En partie : avec un frottement plus ferme, elle avance d’un tiers de moins, et les pertes à l’arrêt disparaissent. Mais deux tiers du glissement restent sous tous les réglages : c’est la façon dont il tient la boîte qu’il faut changer.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3491,9 +3499,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 33,
+   "n": 34,
    "compte": {
-    "acquis": 20,
+    "acquis": 21,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3631,6 +3639,10 @@
     {
      "id": "R-605",
      "etat": "acquis"
+    },
+    {
+     "id": "R-607",
+     "etat": "acquis"
     }
    ]
   }
@@ -3716,7 +3728,8 @@
    "R-595",
    "R-605",
    "R-599",
-   "R-603"
+   "R-603",
+   "R-607"
   ],
   "brut": false
  },

@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 16:41",
+  "mis_a_jour": "2026-12-30 16:45",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -679,9 +679,10 @@
         "Training the carry link from its own states, taken just after the pick-up, helps: 5 more chains than the same training without them, on both seeds; but without reaching 28 out of 32, and below the starting policy at the judge where the distance is drawn at random. To be re-read at a fixed distance (R-585).",
         "Two corrections to the sentences above: N0.8 is 38 cm tall, not 50; and at a fixed starting distance, its hands grip the box closer to the centre (14 mm behind the middle instead of 17; too far back 3 times out of 128 instead of 39), not at the centre (R-601, its film).",
         "Re-judged over 128 starts, R-585's bank gain disappears, at the drawn start as at the fixed distance: it held only on its 32 starts. The best carrier remains the starting policy, at a fixed distance: 109 chains out of 128, 28 out of 32. What remains is mostly at the stop, box in hand (R-604).",
-        "What remains, at a fixed distance: the box is not lost because of braking; braking more gently makes things worse, harder makes it fall. It moves about 15 mm forward in the hands throughout the carry and reaches the edge when the robot brakes (R-605)."
+        "What remains, at a fixed distance: the box is not lost because of braking; braking more gently makes things worse, harder makes it fall. It moves about 15 mm forward in the hands throughout the carry and reaches the edge when the robot brakes (R-605).",
+        "A firmer contact in the simulation holds the box a little better (a third of its advance), and makes the losses at the stop disappear: those were an artefact. But two thirds of the advance remain: it is the way the box is held that must change (R-607)."
       ],
-      "en_cours": "The box moving forward in the hands: a firmer contact in replay (an artefact?), then an arm setpoint.",
+      "en_cours": "An arm setpoint that holds the box differently, against the advance while carrying; judge under noslip too.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -744,7 +745,8 @@
         "R-601",
         "R-585",
         "R-604",
-        "R-605"
+        "R-605",
+        "R-607"
       ],
       "pistes": [
         {

@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 16:41",
- "n_etudes": 271,
+ "calcule": "2026-12-30 16:45",
+ "n_etudes": 272,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -380,6 +380,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-607",
     "R-605",
     "R-604",
     "R-585",
@@ -2481,6 +2482,13 @@
    "etat": "mur",
    "resume": "Resuming a training without its memory makes it collapse; with it, it holds. But our reception policy had not kept its memory. We filled it without teaching anything, then resumed. It collapses anyway, right at the resumption: a manufactured memory is not worth that of a real training. We stopped the study before spending more.",
    "reponse": null
+  },
+  "R-607": {
+   "id": "R-607",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Does the box slide in our small robot’s hands because of the simulation itself? In part: with firmer friction, it moves a third less, and the losses at the stop disappear. But two thirds of the slide remain under every setting: it is the way it holds the box that must change.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3491,9 +3499,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 33,
+   "n": 34,
    "compte": {
-    "acquis": 20,
+    "acquis": 21,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3631,6 +3639,10 @@
     {
      "id": "R-605",
      "etat": "acquis"
+    },
+    {
+     "id": "R-607",
+     "etat": "acquis"
     }
    ]
   }
@@ -3716,7 +3728,8 @@
    "R-595",
    "R-605",
    "R-599",
-   "R-603"
+   "R-603",
+   "R-607"
   ],
   "brut": false
  },
