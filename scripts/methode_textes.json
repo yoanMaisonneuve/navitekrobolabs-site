@@ -2102,8 +2102,8 @@
       "src": "0dbfe15f2b"
     },
     "R-543": {
-      "fr": "Notre petit robot N0.8 s'entraîne aussi en partant du moment où il vient de ramasser la boîte : la tâche entière réussit deux fois plus souvent qu'avec le même entraînement sans ces départs (14 fois sur 32 contre 7). Mais reprendre l'entraînement lui a fait oublier une part de ce qu'il savait : avant, il réussissait 22 fois sur 32. Mise à jour du 29 décembre : notre outil de reprise avait une faute (il remettait ses bras à zéro), mais elle n'explique pas cet oubli : la même reprise fautive, mesurée ensuite, ne lui a rien fait oublier (R-550, R-568). La cause reste à trouver.",
-      "en": "Our small robot N0.8 also trains starting from the moment it has just picked up the box: the whole task succeeds twice as often as with the same training without those starts (14 times out of 32 against 7). But resuming the training made it forget part of what it knew: before, it succeeded 22 times out of 32. Update of 29 December: our resumption tool had a fault (it reset its arms to zero), but it does not explain this forgetting: the same faulty resumption, measured afterwards, made it forget nothing (R-550, R-568). The cause is yet to be found.",
+      "fr": "Notre petit robot N0.8 s'entraîne aussi en partant du moment où il vient de ramasser la boîte : la tâche entière réussit deux fois plus souvent qu'avec le même entraînement sans ces départs (14 fois sur 32 contre 7). Mais reprendre l'entraînement lui a fait oublier une part de ce qu'il savait : avant, il réussissait 22 fois sur 32. Mise à jour du 29 décembre : notre outil de reprise avait une faute (il remettait ses bras à zéro), mais elle n'explique pas cet oubli : la même reprise fautive, mesurée ensuite, ne lui a rien fait oublier (R-550, R-568). La cause reste à trouver. Remesuré le 30 décembre : l'oubli est réel ; il tient à cette politique-là (R-570).",
+      "en": "Our small robot N0.8 also trains starting from the moment it has just picked up the box: the whole task succeeds twice as often as with the same training without those starts (14 times out of 32 against 7). But resuming the training made it forget part of what it knew: before, it succeeded 22 times out of 32. Update of 29 December: our resumption tool had a fault (it reset its arms to zero), but it does not explain this forgetting: the same faulty resumption, measured afterwards, made it forget nothing (R-550, R-568). The cause is yet to be found. Remeasured on 30 December: the forgetting is real; it comes from that particular policy (R-570).",
       "src": "40fff8c6a7"
     },
     "R-545": {
@@ -2195,6 +2195,11 @@
       "fr": "Si notre règle simple bat le meilleur planificateur parce qu'elle fait attendre les bras des bouts, alors donner cette seule priorité au planificateur devrait l'aider. Elle l'aide : il rattrape 60 % de son retard. La priorité inverse, les bouts d'abord, le ralentit. Qui attend, et où, décide du temps total.",
       "en": "If our simple rule beats the best planner because it makes the end arms wait, then giving the planner this single priority should help it. It does: it recovers 60% of its lag. The opposite priority, the ends first, slows it down. Who waits, and where, decides the total time.",
       "src": "36296a2cdc"
+    },
+    "R-570": {
+      "fr": "Nous avions écrit que notre robot N0.8 oubliait une part de ce qu'il savait quand on reprenait son entraînement, puis douté de cette mesure. Relue et remesurée départ par départ, elle était exacte : 22 tâches réussies sur 32 avant la reprise, 7 après. Ce n'est ni la mémoire de l'entraînement, ni notre outil de reprise : c'est cette politique-là qui oublie ; une autre de sa lignée, reprise de même, n'oublie pas.",
+      "en": "We had written that our robot N0.8 forgot part of what it knew when its training was resumed, then doubted that measurement. Reread and remeasured start by start, it was exact: 22 tasks succeeded out of 32 before the resumption, 7 after. It is neither the memory of training nor our resumption tool: it is that particular policy that forgets; another of its lineage, resumed the same way, does not.",
+      "src": "35e3c1905c"
     }
   }
 }
