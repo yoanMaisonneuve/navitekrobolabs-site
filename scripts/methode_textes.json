@@ -1209,6 +1209,17 @@
         "legende": "Simulated. Our humanoid H1 runs at 2.2 m/s; the same mother, the same seed, 40 million decisions each. On the left, the witness: once per stride, one arm shoots up straight, the hand (in red) above the shoulder 23% of the time. On the right, trained with a term that pays for a runner's arm form: the hands stay below the shoulders, elbows bent (0.2% of the time over 32 starts), and the run loses nothing (2.20 m/s, 32 standing out of 32). Said plainly: its arms still swing wide to the side and do not yet oppose the legs like a runner's. The slow motion in the middle is interpolated."
       },
       "src": "f197b73d60"
+    },
+    "R-565": {
+      "fr": {
+        "titre": "Un sac de 2 kg au dos, et encore la vitesse prédite",
+        "legende": "Simulé. À gauche, G80S2 : notre robot de 80 cm avec un sac de 2 kg au dos (en cyan), 30 % de la masse du robot sans le sac, appris par notre méthode générale sans aucun réglage ; à droite, la copie rejouée que son examen avait lue avant tout entraînement, où le sac ne pèse rien. Prédite : 0,701 m/s ; apprise : 0,688 m/s sur ce départ, le médian des 16 (0,688 et 0,679 sur les deux graines), 16 robots debout sur 16. Dit franchement : l'appris se penche nettement en avant (9,7° contre 3,4° pour la copie), sa hanche est moins ample, et il dérive de 64 cm sur le côté en 10 s, ce que la caméra, qui le suit, cache. Le cube rouge, au ras des pieds, est le bout de son bras droit."
+      },
+      "en": {
+        "titre": "A 2 kg backpack, and still the predicted speed",
+        "legende": "Simulated. On the left, G80S2: our 80 cm robot with a 2 kg backpack (in cyan), 30% of the robot's mass without the bag, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training, where the backpack weighs nothing. Predicted: 0.701 m/s; learned: 0.688 m/s on this start, the median of 16 (0.688 and 0.679 on the two seeds), 16 robots standing out of 16. Said plainly: the learned walk leans clearly forward (9.7° against 3.4° for the copy), its hip swings less, and it drifts 64 cm sideways in 10 s, which the camera, following it, hides. The red cube near the feet is the end of its right arm."
+      },
+      "src": "457e95be58"
     }
   },
   "etudes": {
@@ -2238,8 +2249,8 @@
       "src": "815a6b27af"
     },
     "R-565": {
-      "fr": "Notre grand robot porte maintenant un sac de 2 kg, 30 % de sa masse. Son examen, avant tout entraînement, prédisait encore 0,70 m/s : il marche à 0,69 et 0,68, debout 16 fois sur 16. Le prix de son entraînement, lui, tombe entre nos deux règles : 40 millions de décisions, quand l'une en prédisait 65 et l'autre moins de 25. Le prix monte avec la charge, mais de moins en moins vite.",
-      "en": "Our large robot now carries a 2 kg backpack, 30% of its mass. Its examination, before any training, still predicted 0.70 m/s: it walks at 0.69 and 0.68, standing 16 times out of 16. The price of its training, however, falls between our two rules: 40 million decisions, when one predicted 65 and the other under 25. The price rises with the load, but less and less quickly.",
+      "fr": "Notre grand robot porte maintenant un sac de 2 kg, 30 % de sa masse sans le sac. Son examen, avant tout entraînement, prédisait encore 0,70 m/s : il marche à 0,69 et 0,68, debout 16 fois sur 16. Le prix de son entraînement, lui, tombe entre nos deux règles : 40 millions de décisions, quand l'une en prédisait 65 et l'autre 25 au plus. Le prix monte avec la charge, mais de moins en moins vite.",
+      "en": "Our large robot now carries a 2 kg backpack, 30% of its mass without the bag. Its examination, before any training, still predicted 0.70 m/s: it walks at 0.69 and 0.68, standing 16 times out of 16. The price of its training, however, falls between our two rules: 40 million decisions, when one predicted 65 and the other 25 at most. The price rises with the load, but less and less quickly.",
       "src": "a3ce02b523"
     },
     "R-577": {

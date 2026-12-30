@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 02:28",
+ "calcule": "2026-12-30 02:35",
  "n_etudes": 240,
  "cases_possibles": 81,
  "compte": {
@@ -2270,7 +2270,7 @@
    "id": "R-565",
    "date": "2026-12-30",
    "etat": "acquis",
-   "resume": "Our large robot now carries a 2 kg backpack, 30% of its mass. Its examination, before any training, still predicted 0.70 m/s: it walks at 0.69 and 0.68, standing 16 times out of 16. The price of its training, however, falls between our two rules: 40 million decisions, when one predicted 65 and the other under 25. The price rises with the load, but less and less quickly.",
+   "resume": "Our large robot now carries a 2 kg backpack, 30% of its mass without the bag. Its examination, before any training, still predicted 0.70 m/s: it walks at 0.69 and 0.68, standing 16 times out of 16. The price of its training, however, falls between our two rules: 40 million decisions, when one predicted 65 and the other 25 at most. The price rises with the load, but less and less quickly.",
    "reponse": "oui"
   },
   "R-577": {
@@ -3380,6 +3380,15 @@
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-565",
+   "src": "/methode/films/marche-g80s2-r565.mp4",
+   "affiche": "/methode/films/marche-g80s2-r565-affiche.jpg",
+   "titre": "A 2 kg backpack, and still the predicted speed",
+   "legende": "Simulated. On the left, G80S2: our 80 cm robot with a 2 kg backpack (in cyan), 30% of the robot’s mass without the bag, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training, where the backpack weighs nothing. Predicted: 0.701 m/s; learned: 0.688 m/s on this start, the median of 16 (0.688 and 0.679 on the two seeds), 16 robots standing out of 16. Said plainly: the learned walk leans clearly forward (9.7° against 3.4° for the copy), its hip swings less, and it drifts 64 cm sideways in 10 s, which the camera, following it, hides. The red cube near the feet is the end of its right arm.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-561",
    "src": "/methode/films/bras-h1-r561.mp4",
