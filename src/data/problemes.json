@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-29 22:30",
+  "mis_a_jour": "2026-12-29 22:33",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -18,14 +18,16 @@
         "Un robot appris dans une copie du simulateur, dont on a recalé les réglages, fait aussi bien rejoué dans l'original qu'un robot appris dans l'original (R-413).",
         "Une zone morte inconnue s'apprend entièrement : 128 robots sur 128 restent debout à ±0,5° et ±1° de jeu (R-422).",
         "N2 tient sa posture malgré le bruit des capteurs quand un filtre nettoie ses mesures, mais pas avec 20 ms de retard (R-418).",
-        "Aucun vrai servo n'a encore été mesuré : le jeu, le retard et la courbe force-vitesse d'un SG90 sont supposés, pas lus."
+        "Aucun vrai servo n'a encore été mesuré : le jeu, le retard et la courbe force-vitesse d'un SG90 sont supposés, pas lus.",
+        "En marchant, ce qui empêche N0.1 de tenir une poussée dans le dos est la longueur de son pied, pas la force de ses SG90 : la pointe 10 mm plus longue fait passer les poussées tenues de 1 et 0 à 24 et 30 sur 32 ; doubler les servos, à 2 et 1. La marche apprise trébuche avec un pied plus long : il faut la réapprendre sur le pied qu'on imprimera (R-564)."
       ],
-      "en_cours": null,
+      "en_cours": "Réapprendre la marche de N0.1 sur un pied 15 mm plus long à la pointe, puis le pousser ; l'impression au fondateur.",
       "prochaine_attaque": "Mesurer un vrai SG90 sur un banc (une charge connue, une vidéo) et mettre ses chiffres dans le simulateur.",
       "etudes": [
         "R-413",
         "R-418",
-        "R-422"
+        "R-422",
+        "R-564"
       ],
       "pistes": [
         {

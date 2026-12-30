@@ -1,12 +1,12 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-29 22:30",
- "n_etudes": 232,
+ "calcule": "2026-12-29 22:33",
+ "n_etudes": 233,
  "cases_possibles": 81,
  "compte": {
-  "score": 13,
-  "acquis": 9,
+  "score": 12,
+  "acquis": 10,
   "brouillard": 49,
   "mur": 3,
   "retiree": 1,
@@ -21,14 +21,14 @@
    "mot": "Acquis",
    "def": "Appris, et la forme du geste est celle d’un humain : vérifiée.",
    "grille": true,
-   "n": 9
+   "n": 10
   },
   {
    "id": "score",
    "mot": "Score seul",
    "def": "Le but est atteint (le score), mais le geste n’a pas la forme d’un humain, ou sa forme n’a pas été jugée.",
    "grille": true,
-   "n": 13
+   "n": 12
   },
   {
    "id": "processeur+",
@@ -249,8 +249,9 @@
    "etudes": []
   },
   "N0.1|G04": {
-   "etat": "score",
+   "etat": "acquis",
    "etudes": [
+    "R-564",
     "R-507",
     "R-500",
     "R-492",
@@ -2214,6 +2215,13 @@
    "etat": "scripte",
    "resume": "Pourquoi notre règle simple bat-elle le meilleur planificateur autour d’un bac partagé ? Les deux font attendre les bras presque autant, mais le planificateur fait attendre ceux du milieu, qui portent le temps total ; notre règle fait attendre ceux des bouts.",
    "reponse": "oui"
+  },
+  "R-564": {
+   "id": "R-564",
+   "date": "2026-12-29",
+   "etat": "acquis",
+   "resume": "Poussé dans le dos en marchant, notre petit robot tombe presque toujours. Est-ce la force de ses servos ou la longueur de son pied ? Le pied : 10 mm de plus à la pointe, et il tient 24 et 30 fois sur 32 ; des servos deux fois plus forts, 2 et 1. Le pied à imprimer : 15 mm de plus, avec une marche réapprise qui lève la pointe.",
+   "reponse": null
   }
  },
  "routes": [
@@ -2940,9 +2948,9 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 12,
+   "n": 13,
    "compte": {
-    "acquis": 1,
+    "acquis": 2,
     "score": 1,
     "processeur+": 5,
     "mur": 2,
@@ -2996,6 +3004,10 @@
     },
     {
      "id": "R-523",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-564",
      "etat": "acquis"
     }
    ]
@@ -3256,7 +3268,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-564"
+  ],
   "brut": false
  },
  "films": [

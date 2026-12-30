@@ -1,12 +1,12 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-29 22:30",
- "n_etudes": 232,
+ "calcule": "2026-12-29 22:33",
+ "n_etudes": 233,
  "cases_possibles": 81,
  "compte": {
-  "score": 13,
-  "acquis": 9,
+  "score": 12,
+  "acquis": 10,
   "brouillard": 49,
   "mur": 3,
   "retiree": 1,
@@ -21,14 +21,14 @@
    "mot": "Learned",
    "def": "Learned, and the movement has the form of a human’s: checked.",
    "grille": true,
-   "n": 9
+   "n": 10
   },
   {
    "id": "score",
    "mot": "Score only",
    "def": "The goal is reached (the score), but the movement does not have a human form, or its form was not judged.",
    "grille": true,
-   "n": 13
+   "n": 12
   },
   {
    "id": "processeur+",
@@ -249,8 +249,9 @@
    "etudes": []
   },
   "N0.1|G04": {
-   "etat": "score",
+   "etat": "acquis",
    "etudes": [
+    "R-564",
     "R-507",
     "R-500",
     "R-492",
@@ -2214,6 +2215,13 @@
    "etat": "scripte",
    "resume": "Why does our simple rule beat the best planner around a shared bin? Both make the arms wait almost as much, but the planner makes the middle ones wait, which carry the total time; our rule makes the end ones wait.",
    "reponse": "oui"
+  },
+  "R-564": {
+   "id": "R-564",
+   "date": "2026-12-29",
+   "etat": "acquis",
+   "resume": "Pushed in the back while walking, our small robot almost always falls. Is it the strength of its servos or the length of its foot? The foot: 10 mm more at the toe, and it holds 24 and 30 times out of 32; servos twice as strong, 2 and 1. The foot to print: 15 mm more, with a relearned walk that lifts the toe.",
+   "reponse": null
   }
  },
  "routes": [
@@ -2940,9 +2948,9 @@
    "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
    "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
    "brut": false,
-   "n": 12,
+   "n": 13,
    "compte": {
-    "acquis": 1,
+    "acquis": 2,
     "score": 1,
     "processeur+": 5,
     "mur": 2,
@@ -2996,6 +3004,10 @@
     },
     {
      "id": "R-523",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-564",
      "etat": "acquis"
     }
    ]
@@ -3256,7 +3268,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-564"
+  ],
   "brut": false
  },
  "films": [
