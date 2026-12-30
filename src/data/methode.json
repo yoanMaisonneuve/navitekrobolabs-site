@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 02:35",
- "n_etudes": 240,
+ "calcule": "2026-12-30 02:48",
+ "n_etudes": 242,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2279,6 +2279,20 @@
    "etat": "sans_objet",
    "resume": "Avant chaque mesure, nous écrivons nos prédictions avec une chance. Sont-elles justes ? Sur 1 583 prédictions de 211 études : quand nous écrivons moins de 50 %, oui ; au-dessus, nous sommes trop timides : ce que nous donnons à 75 % arrive 84 % du temps. Nos seuils passent un peu plus souvent que promis. Et notre score ne s’améliore pas encore avec le temps.",
    "reponse": null
+  },
+  "R-579": {
+   "id": "R-579",
+   "date": "2026-12-30",
+   "etat": "sans_objet",
+   "resume": "180 de nos prédictions n’avaient jamais reçu de résultat : si elles avaient toutes échoué, notre timidité aurait disparu. Relues une à une dans les cahiers : 2 réussies, aucune ratée, le reste jamais mesuré ou sans objet. Nos chances hautes sont donc bien trop timides : nous les relevons, 0,6 devient 0,70.",
+   "reponse": null
+  },
+  "R-580": {
+   "id": "R-580",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Nos juges mesurent la vitesse de marche vers l’avant. Elle est juste, mais elle cachait quelque chose : nos robots avancent de biais, comme un crabe. Leur corps reste face à la marche, leur route s’en écarte de quelques degrés ; en 10 s, l’échassier dérive de 87 cm sur le côté. La récompense ne payait que l’avance. La dérive entre maintenant dans nos juges.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3213,9 +3227,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 22,
+   "n": 23,
    "compte": {
-    "acquis": 9,
+    "acquis": 10,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3309,6 +3323,10 @@
     {
      "id": "R-570",
      "etat": "acquis"
+    },
+    {
+     "id": "R-580",
+     "etat": "acquis"
     }
    ]
   }
@@ -3375,7 +3393,9 @@
   ],
   "depuis": [
    "R-565",
-   "R-577"
+   "R-577",
+   "R-579",
+   "R-580"
   ],
   "brut": false
  },
@@ -3448,7 +3468,7 @@
    "src": "/methode/films/marche-g92e-r548.mp4",
    "affiche": "/methode/films/marche-g92e-r548-affiche.jpg",
    "titre": "Un robot qui ne ressemble à aucun autre marche à la vitesse prédite",
-   "legende": "Simulé. À gauche, G92E, « l’échassier » : notre robot de 80 cm avec un tibia rallongé de 12 cm, des proportions qu’aucun de nos robots n’a, appris par notre méthode générale sans aucun réglage ; à droite, la copie rejouée que son examen avait lue avant tout entraînement. Prédite : 0,755 m/s ; apprise : 0,718 m/s sur ce départ, le médian des 16 (0,718 et 0,706 sur les deux graines), 16 robots debout sur 16. L’appris fait des pas plus courts que la copie et ne marche pas tout à fait droit (environ 9° de dérive).",
+   "legende": "Simulé. À gauche, G92E, « l’échassier » : notre robot de 80 cm avec un tibia rallongé de 12 cm, des proportions qu’aucun de nos robots n’a, appris par notre méthode générale sans aucun réglage ; à droite, la copie rejouée que son examen avait lue avant tout entraînement. Prédite : 0,755 m/s ; apprise : 0,718 m/s sur ce départ, le médian des 16 (0,718 et 0,706 sur les deux graines), 16 robots debout sur 16. L’appris fait des pas plus courts que la copie et avance de biais : son corps reste face à la marche, mais sa route s’en écarte d’environ 9°.",
    "largeur": 1280,
    "hauteur": 720
   },

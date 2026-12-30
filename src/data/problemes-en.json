@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 02:28",
+  "mis_a_jour": "2026-12-30 02:48",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -243,7 +243,8 @@
         "A body never trained by the method, G80 (80 cm), enters through the examination and the replayed copy alone: its learned walk goes at 0.695 and 0.701 m/s for 0.701 predicted before any training, 16 robots out of 16 standing, with no hand tuning (R-536). The examination and the replayed copy become the entry rule.",
         "A blind test: G92E, a body with proportions no known body has (a very long shin), whose copy had contradicted every similarity rule, walks at 0.718 and 0.706 m/s for 0.755 predicted by its examination before any training, 16 robots out of 16 standing, with no tuning (R-548). The entry rule holds beyond similarity.",
         "The entry rule also holds when the body differs in mass: G80S, our large robot carrying a 1 kg backpack (a mass distribution no known body has), walks at 0.671 and 0.686 m/s for 0.701 predicted before any training, 16 out of 16 standing (R-553).",
-        "The entry rule holds up to a load of 30% of the mass: our large robot with a 2 kg backpack walks at 0.688 and 0.679 m/s for 0.701 predicted before any training, 16 out of 16 standing (R-565)."
+        "The entry rule holds up to a load of 30% of the mass: our large robot with a 2 kg backpack walks at 0.688 and 0.679 m/s for 0.701 predicted before any training, 16 out of 16 standing (R-565).",
+        "Our published walking speeds are right, but our robots move forward at a slant, like a crab: their body stays facing the walk, their route veers off by 1 to 7°; in 10 s, the stilt-walker drifts 87 cm sideways, the robot with the 2 kg backpack 68 cm. The reward only pays for progress forward; the side does not enter it. Drift now enters our judges (R-580)."
       ],
       "en_cours": "A new body from another family, predicted beforehand; the cost bank (R-558).",
       "prochaine_attaque": "Measure each body instead of declaring it: a physical exam in the simulator (hip height, fall time, joint speed under load, the torque needed to stand).",
@@ -256,7 +257,8 @@
         "R-536",
         "R-548",
         "R-553",
-        "R-565"
+        "R-565",
+        "R-580"
       ],
       "pistes": [
         {
@@ -832,7 +834,9 @@
         "The collapse of a resumed training is not universal: our large robot G80, resumed on its walk, does not fall, whether or not the learning state is resumed; resuming that state only keeps the policy almost still at its plateau (R-545). H1's run, on the other hand, fell without it (R-532).",
         "Resuming the memory of learning is not always necessary: N0.8 resumed without it does not unlearn, neither through the exact resumption nor through the old, faulty one (R-550, R-568), like G80 (R-545). On H1's run, it remains necessary (R-532).",
         "N0.8's forgetting in R-543 is real: the comparison, reread and remeasured start by start, was exact (22 tasks succeeded out of 32 before the resumption, 7 after; McNemar p 0.0003). It is neither the memory of training, nor our resumption tool, nor the measurement: that particular policy forgets when resumed; another of its lineage does not (R-570).",
-        "Our predictions written in advance, reread over 1,583 predictions from 211 studies: accurate when we write under 50%, too timid above (what we give at 75% happens 84% of the time); our thresholds pass a little more often than promised; our score does not yet improve over time (R-577)."
+        "Our predictions written in advance, reread over 1,583 predictions from 211 studies: accurate when we write under 50%, too timid above (what we give at 75% happens 84% of the time); our thresholds pass a little more often than promised; our score does not yet improve over time (R-577).",
+        "The 180 predictions left without a result did not hide failures (2 yes, 0 no, the rest never measured or moot): our high chances are indeed too timid, and we now raise them (0.6 becomes 0.70; 0.8 becomes 0.89) (R-579).",
+        "Our published walking speeds are right, but our robots move forward at a slant, like a crab: their body stays facing the walk, their route veers off by 1 to 7°; in 10 s, the stilt-walker drifts 87 cm sideways, the robot with the 2 kg backpack 68 cm. The reward only pays for progress forward; the side does not enter it. Drift now enters our judges (R-580)."
       ],
       "en_cours": "Where the resumption of this policy loses the task: a short resumption that keeps its stages, judged one by one.",
       "prochaine_attaque": "The reference task for compute hours.",
@@ -848,7 +852,9 @@
         "R-550",
         "R-568",
         "R-570",
-        "R-577"
+        "R-577",
+        "R-579",
+        "R-580"
       ],
       "pistes": [
         {

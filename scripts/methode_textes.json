@@ -1136,13 +1136,13 @@
     "R-548": {
       "fr": {
         "titre": "Un robot qui ne ressemble à aucun autre marche à la vitesse prédite",
-        "legende": "Simulé. À gauche, G92E, « l'échassier » : notre robot de 80 cm avec un tibia rallongé de 12 cm, des proportions qu'aucun de nos robots n'a, appris par notre méthode générale sans aucun réglage ; à droite, la copie rejouée que son examen avait lue avant tout entraînement. Prédite : 0,755 m/s ; apprise : 0,718 m/s sur ce départ, le médian des 16 (0,718 et 0,706 sur les deux graines), 16 robots debout sur 16. L'appris fait des pas plus courts que la copie et ne marche pas tout à fait droit (environ 9° de dérive)."
+        "legende": "Simulé. À gauche, G92E, « l'échassier » : notre robot de 80 cm avec un tibia rallongé de 12 cm, des proportions qu'aucun de nos robots n'a, appris par notre méthode générale sans aucun réglage ; à droite, la copie rejouée que son examen avait lue avant tout entraînement. Prédite : 0,755 m/s ; apprise : 0,718 m/s sur ce départ, le médian des 16 (0,718 et 0,706 sur les deux graines), 16 robots debout sur 16. L'appris fait des pas plus courts que la copie et avance de biais : son corps reste face à la marche, mais sa route s'en écarte d'environ 9°."
       },
       "en": {
         "titre": "A robot unlike any other walks at the predicted speed",
-        "legende": "Simulated. On the left, G92E, \"the stilt-walker\": our 80 cm robot with a shin lengthened by 12 cm, proportions none of our robots has, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training. Predicted: 0.755 m/s; learned: 0.718 m/s on this start, the median of 16 (0.718 and 0.706 on the two seeds), 16 robots standing out of 16. The learned walk takes shorter steps than the copy and does not walk quite straight (about 9° of drift)."
+        "legende": "Simulated. On the left, G92E, \"the stilt-walker\": our 80 cm robot with a shin lengthened by 12 cm, proportions none of our robots has, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training. Predicted: 0.755 m/s; learned: 0.718 m/s on this start, the median of 16 (0.718 and 0.706 on the two seeds), 16 robots standing out of 16. The learned walk takes shorter steps than the copy and moves at a slant: its body stays facing the walk, but its route veers off by about 9°."
       },
-      "src": "dc63fab284"
+      "src": "12f9f2160a"
     },
     "R-556": {
       "fr": {
@@ -2257,6 +2257,16 @@
       "fr": "Avant chaque mesure, nous écrivons nos prédictions avec une chance. Sont-elles justes ? Sur 1 583 prédictions de 211 études : quand nous écrivons moins de 50 %, oui ; au-dessus, nous sommes trop timides : ce que nous donnons à 75 % arrive 84 % du temps. Nos seuils passent un peu plus souvent que promis. Et notre score ne s'améliore pas encore avec le temps.",
       "en": "Before every measurement, we write our predictions with a chance. Are they right? Over 1,583 predictions from 211 studies: when we write under 50%, yes; above, we are too timid: what we give at 75% happens 84% of the time. Our thresholds pass a little more often than promised. And our score does not yet improve over time.",
       "src": "9b4dee8640"
+    },
+    "R-579": {
+      "fr": "180 de nos prédictions n'avaient jamais reçu de résultat : si elles avaient toutes échoué, notre timidité aurait disparu. Relues une à une dans les cahiers : 2 réussies, aucune ratée, le reste jamais mesuré ou sans objet. Nos chances hautes sont donc bien trop timides : nous les relevons, 0,6 devient 0,70.",
+      "en": "180 of our predictions had never received a result: had they all failed, our timidity would have vanished. Reread one by one in the notebooks: 2 succeeded, none failed, the rest never measured or moot. Our high chances are indeed too timid: we raise them, 0.6 becomes 0.70.",
+      "src": "de212315d2"
+    },
+    "R-580": {
+      "fr": "Nos juges mesurent la vitesse de marche vers l'avant. Elle est juste, mais elle cachait quelque chose : nos robots avancent de biais, comme un crabe. Leur corps reste face à la marche, leur route s'en écarte de quelques degrés ; en 10 s, l'échassier dérive de 87 cm sur le côté. La récompense ne payait que l'avance. La dérive entre maintenant dans nos juges.",
+      "en": "Our judges measure walking speed forward. It is right, but it hid something: our robots move forward at a slant, like a crab. Their body stays facing the walk, their route veers off by a few degrees; in 10 s, the stilt-walker drifts 87 cm sideways. The reward only paid for progress forward. Drift now enters our judges.",
+      "src": "770f5364ef"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 02:35",
- "n_etudes": 240,
+ "calcule": "2026-12-30 02:48",
+ "n_etudes": 242,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2279,6 +2279,20 @@
    "etat": "sans_objet",
    "resume": "Before every measurement, we write our predictions with a chance. Are they right? Over 1,583 predictions from 211 studies: when we write under 50%, yes; above, we are too timid: what we give at 75% happens 84% of the time. Our thresholds pass a little more often than promised. And our score does not yet improve over time.",
    "reponse": null
+  },
+  "R-579": {
+   "id": "R-579",
+   "date": "2026-12-30",
+   "etat": "sans_objet",
+   "resume": "180 of our predictions had never received a result: had they all failed, our timidity would have vanished. Reread one by one in the notebooks: 2 succeeded, none failed, the rest never measured or moot. Our high chances are indeed too timid: we raise them, 0.6 becomes 0.70.",
+   "reponse": null
+  },
+  "R-580": {
+   "id": "R-580",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Our judges measure walking speed forward. It is right, but it hid something: our robots move forward at a slant, like a crab. Their body stays facing the walk, their route veers off by a few degrees; in 10 s, the stilt-walker drifts 87 cm sideways. The reward only paid for progress forward. Drift now enters our judges.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3213,9 +3227,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 22,
+   "n": 23,
    "compte": {
-    "acquis": 9,
+    "acquis": 10,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3309,6 +3323,10 @@
     {
      "id": "R-570",
      "etat": "acquis"
+    },
+    {
+     "id": "R-580",
+     "etat": "acquis"
     }
    ]
   }
@@ -3375,7 +3393,9 @@
   ],
   "depuis": [
    "R-565",
-   "R-577"
+   "R-577",
+   "R-579",
+   "R-580"
   ],
   "brut": false
  },
@@ -3448,7 +3468,7 @@
    "src": "/methode/films/marche-g92e-r548.mp4",
    "affiche": "/methode/films/marche-g92e-r548-affiche.jpg",
    "titre": "A robot unlike any other walks at the predicted speed",
-   "legende": "Simulated. On the left, G92E, \"the stilt-walker\": our 80 cm robot with a shin lengthened by 12 cm, proportions none of our robots has, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training. Predicted: 0.755 m/s; learned: 0.718 m/s on this start, the median of 16 (0.718 and 0.706 on the two seeds), 16 robots standing out of 16. The learned walk takes shorter steps than the copy and does not walk quite straight (about 9° of drift).",
+   "legende": "Simulated. On the left, G92E, \"the stilt-walker\": our 80 cm robot with a shin lengthened by 12 cm, proportions none of our robots has, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training. Predicted: 0.755 m/s; learned: 0.718 m/s on this start, the median of 16 (0.718 and 0.706 on the two seeds), 16 robots standing out of 16. The learned walk takes shorter steps than the copy and moves at a slant: its body stays facing the walk, but its route veers off by about 9°.",
    "largeur": 1280,
    "hauteur": 720
   },
