@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 06:19",
- "n_etudes": 248,
+ "calcule": "2026-12-30 07:04",
+ "n_etudes": 249,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-575",
     "R-573",
     "R-558",
     "R-534",
@@ -2315,6 +2316,13 @@
    "etat": "acquis",
    "resume": "Pour voir où notre petit robot N0.8 oublie sa tâche quand on reprend son entraînement, nous l’avons mesurée tous les 2 millions de décisions. Deux reprises sur trois s’effondrent dès le début et ne remontent pas en 20 millions ; la troisième non. Et l’une des deux vient d’une politique que nous pensions à l’abri : l’oubli n’est pas propre à une politique, il dépend du hasard de la reprise.",
    "reponse": null
+  },
+  "R-575": {
+   "id": "R-575",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Avec un pied 15 mm plus long, la course de notre petit robot tombait à tous les coups. Nous lui avons réappris à courir sur ce pied : il tient, 32 et 30 fois sur 32, à 64 cm/s, aussi bien qu’avec son pied d’origine. Le pied long ne coûte donc pas la course. Mais en courant, sa pointe frotte encore le sol.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -3069,9 +3077,9 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 15,
+   "n": 16,
    "compte": {
-    "acquis": 3,
+    "acquis": 4,
     "score": 2,
     "processeur+": 5,
     "mur": 2,
@@ -3138,6 +3146,10 @@
     {
      "id": "R-566",
      "etat": "score"
+    },
+    {
+     "id": "R-575",
+     "etat": "acquis"
     }
    ]
   },
@@ -3435,11 +3447,18 @@
    {
     "quoi": "Le pied de N0.1 à imprimer : la pointe 15 mm plus longue tient la poussée de dos, mais la marche et la course doivent être réapprises sur ce pied (R-564, R-573, R-566, R-575) ; la décision est au fondateur ; réapprise sur le pied long, la marche tient mal la poussée (R-566) et la course figée tombe (R-573) : la tenue doit s’apprendre (R-584).",
     "pourquoi": "C’est le robot qu’on imprime : un seul pied doit servir à tout (P1).",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-575",
+      "etat": "acquis",
+      "reponse": "oui"
+     }
+    ]
    }
   ],
   "depuis": [
-   "R-572"
+   "R-572",
+   "R-575"
   ],
   "brut": false
  },

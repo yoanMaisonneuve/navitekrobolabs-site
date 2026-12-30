@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 06:19",
- "n_etudes": 248,
+ "calcule": "2026-12-30 07:04",
+ "n_etudes": 249,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-575",
     "R-573",
     "R-558",
     "R-534",
@@ -2315,6 +2316,13 @@
    "etat": "acquis",
    "resume": "To see where our small robot N0.8 forgets its task when its training is resumed, we measured it every 2 million decisions. Two resumptions out of three collapse from the start and do not recover within 20 million; the third does not. And one of the two comes from a policy we thought safe: the forgetting is not specific to one policy, it depends on the chance of the resumption.",
    "reponse": null
+  },
+  "R-575": {
+   "id": "R-575",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "With a foot 15 mm longer, our small robot’s run fell every time. We relearned its run on that foot: it holds, 32 and 30 times out of 32, at 64 cm/s, as well as with its original foot. So the long foot does not cost the run. But while running, its toe still rubs the ground.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -3069,9 +3077,9 @@
    "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
    "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
    "brut": false,
-   "n": 15,
+   "n": 16,
    "compte": {
-    "acquis": 3,
+    "acquis": 4,
     "score": 2,
     "processeur+": 5,
     "mur": 2,
@@ -3138,6 +3146,10 @@
     {
      "id": "R-566",
      "etat": "score"
+    },
+    {
+     "id": "R-575",
+     "etat": "acquis"
     }
    ]
   },
@@ -3435,11 +3447,18 @@
    {
     "quoi": "N0.1’s foot to print: the toe 15 mm longer withstands the push in the back, but the walk and the run must be relearned on that foot (R-564, R-573, R-566, R-575); the decision is the founder’s; relearned on the long foot, the walk withstands the push poorly (R-566) and the frozen run falls (R-573): withstanding must be learned (R-584).",
     "pourquoi": "It is the robot we print: a single foot must serve for everything (P1).",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-575",
+      "etat": "acquis",
+      "reponse": "oui"
+     }
+    ]
    }
   ],
   "depuis": [
-   "R-572"
+   "R-572",
+   "R-575"
   ],
   "brut": false
  },
