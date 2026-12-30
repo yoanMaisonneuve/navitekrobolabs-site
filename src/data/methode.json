@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 11:50",
- "n_etudes": 262,
+ "calcule": "2026-12-30 11:59",
+ "n_etudes": 263,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -379,6 +379,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-601",
     "R-588",
     "R-598",
     "R-597",
@@ -2415,6 +2416,13 @@
    "etat": "acquis",
    "resume": "Quand nous reprenions l’entraînement de notre robot de 50 cm, il oubliait parfois tout d’un coup. Nous avons repris le même entraînement deux fois, aux mêmes graines : une fois avec sa mémoire (ce qu’il avait appris à prévoir, et son élan), une fois sans. Avec, il tient sa chaîne de gestes à chaque point ; sans, il tombe à zéro dès la reprise. La cause de l’oubli, c’était la mémoire perdue.",
    "reponse": "oui"
+  },
+  "R-601": {
+   "id": "R-601",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Notre robot de 50 cm perdait sa boîte juste après l’avoir ramassée. Trois études plus tard, la cause : il commençait à une distance un peu différente de la boîte à chaque essai, et ses mains la prenaient décentrée. Placé toujours à la même distance, sans rien réapprendre, il la prend au centre : deux fois moins de boîtes perdues, et sa chaîne complète, ramasser, porter, s’arrêter, poser, réussit 28 fois sur 32.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -3401,9 +3409,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 30,
+   "n": 31,
    "compte": {
-    "acquis": 17,
+    "acquis": 18,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3529,6 +3537,10 @@
     {
      "id": "R-588",
      "etat": "acquis"
+    },
+    {
+     "id": "R-601",
+     "etat": "acquis"
     }
    ]
   }
@@ -3600,7 +3612,8 @@
   "depuis": [
    "R-598",
    "R-600",
-   "R-588"
+   "R-588",
+   "R-601"
   ],
   "brut": false
  },

@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 11:50",
+  "mis_a_jour": "2026-12-30 11:59",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -678,9 +678,10 @@
         "La tâche entière de N0.8 ne monte plus par le temps : un deuxième entraînement de 40 M la fait même baisser (de 24 à 18, de 16 à 13 sur 32) ; d'un entraînement à l'autre, elle oscille de 13 à 24 selon la graine. Porter, juste après le ramassage, reste le maillon qui casse (R-568).",
         "Pourquoi notre robot de 50 cm lâche la boîte juste après l'avoir ramassée : pas sur le choc d'un pas (sa démarche n'a presque pas de double appui, qu'il perde la boîte ou non), ni par une épaule trop faible ; la boîte lui est remise décentrée, il la serre sans réserve, elle dérive puis tourne hors des mains. Ses chutes, elles, viennent d'une marche qui décolle (R-597).",
         "La boîte décentrée vient du ramassage : les mains de notre robot de 50 cm la prennent trop en arrière, et ni le relais ni l'attente ne la recentrent. Serrer moins fort fait pire (53 boîtes perdues sur 128 au lieu de 20) : la pince serrée à fond retient la boîte. La suite est le geste de ramasser (R-598).",
-        "Reprendre un entraînement sans sa mémoire (ce que l'apprenti a appris à prévoir, et son élan) fait s'effondrer la chaîne de notre robot de 50 cm dès la reprise : 0 sur 32, sur deux graines ; avec sa mémoire, elle tient à chaque point (9 à 17 sur 32). La cause de l'oubli était la mémoire perdue (R-588)."
+        "Reprendre un entraînement sans sa mémoire (ce que l'apprenti a appris à prévoir, et son élan) fait s'effondrer la chaîne de notre robot de 50 cm dès la reprise : 0 sur 32, sur deux graines ; avec sa mémoire, elle tient à chaque point (9 à 17 sur 32). La cause de l'oubli était la mémoire perdue (R-588).",
+        "La réponse à la question de notre fondateur : la boîte partait parce que le robot commençait à une distance variable d'elle, et ses mains la prenaient décentrée. Le placer toujours à la même distance, sans aucun entraînement, la fait prendre au centre : les boîtes perdues en portant passent de 20 à 9 sur 128, la chaîne entière de 84 à 109, 28 sur 32 au juge (R-601)."
       ],
-      "en_cours": "Le geste de ramassage, qui fixe le point de prise de la boîte ; le maillon porter par sa banque (R-585).",
+      "en_cours": "Un ramasseur qui prend la boîte au centre quelle que soit la distance ; le maillon porter par sa banque (R-585).",
       "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465) ; pour N0.1, pousser avec les bras une boîte légère, le pied interdit (R-467) ; pour H1, le chariot droit payé (son lacet) et une poussée centrée (R-469) ; pour N0.1, l'appui est acquis (R-483), et la poussée debout jusqu'au bout sur un chariot qui freine (R-494) ; s'arrêter à une place ne s'apprend pas en reprise de la poussée (R-498) : la composition, une réception apprise depuis sa poussée qui prend la main ; les deux mains et une poussée qui ne soulève pas restent : les payer sur tout le geste, ou un chariot à poignées à sa portée (R-483) ; pour N0.8, la masse dite fait la spécialiste des deux bouts (R-485) : de 5 à 50 g, distiller deux politiques qui lisent la masse dans une seule (R-488), puis l'estimer au lieu de la dire ; et tenir la boîte à plat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -739,7 +740,8 @@
         "R-568",
         "R-597",
         "R-598",
-        "R-588"
+        "R-588",
+        "R-601"
       ],
       "pistes": [
         {

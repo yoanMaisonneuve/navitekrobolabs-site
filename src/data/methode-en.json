@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 11:50",
- "n_etudes": 262,
+ "calcule": "2026-12-30 11:59",
+ "n_etudes": 263,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -379,6 +379,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-601",
     "R-588",
     "R-598",
     "R-597",
@@ -2415,6 +2416,13 @@
    "etat": "acquis",
    "resume": "When we resumed our 50 cm robot’s training, it sometimes forgot everything at once. We resumed the same training twice, at the same seeds: once with its memory (what it had learned to predict, and its momentum), once without. With it, it keeps its chain of moves at every point; without, it drops to zero right at the resumption. The cause of the forgetting was the lost memory.",
    "reponse": "oui"
+  },
+  "R-601": {
+   "id": "R-601",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Our 50 cm robot lost its box just after picking it up. Three studies later, the cause: it started at a slightly different distance from the box on each attempt, and its hands gripped it off-centre. Placed always at the same distance, without relearning anything, it grips it at the centre: half as many boxes lost, and its whole chain, pick up, carry, stop, set down, succeeds 28 times out of 32.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -3401,9 +3409,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 30,
+   "n": 31,
    "compte": {
-    "acquis": 17,
+    "acquis": 18,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3529,6 +3537,10 @@
     {
      "id": "R-588",
      "etat": "acquis"
+    },
+    {
+     "id": "R-601",
+     "etat": "acquis"
     }
    ]
   }
@@ -3600,7 +3612,8 @@
   "depuis": [
    "R-598",
    "R-600",
-   "R-588"
+   "R-588",
+   "R-601"
   ],
   "brut": false
  },
