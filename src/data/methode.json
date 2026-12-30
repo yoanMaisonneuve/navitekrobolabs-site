@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 18:27",
- "n_etudes": 275,
+ "calcule": "2026-12-30 18:29",
+ "n_etudes": 276,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -2511,6 +2511,13 @@
    "etat": "acquis",
    "resume": "Notre petit robot peut-il apprendre à courir par-dessus une marche de 5 mm, sans rien voir, en s’entraînant sur des sols à marches ? Un peu : il reste debout 24 et 21 fois sur 32, contre 18 et 19 pour son jumeau entraîné sur le plat, et sa course sur le plat reste intacte (32 sur 32, 65 cm/s). Mais c’est loin des 28 visés : à l’aveugle, 80 millions de pas ne suffisent pas. La suite : des marches qui montent à mesure qu’il tient, ou lui donner à voir le sol. Deux graines, à confirmer.",
    "reponse": null
+  },
+  "R-615": {
+   "id": "R-615",
+   "date": "2026-12-30",
+   "etat": "sans_objet",
+   "resume": "Que coûte vraiment un geste appris, quand on compte aussi les essais qui ont cherché la bonne recette ? Sur les 12 gestes acquis de notre carte : en médiane 12 heures de tour, 9 études et 5 jours et demi, 8 fois le dernier entraînement qui a réussi. La marche de H1 a coûté 40 heures et 17 études, celle de notre petit robot 33 heures. Et ce prix ne baisse pas encore d’un geste au suivant : notre méthode n’apprend pas plus vite quand on compte le chercheur. Nous traçons désormais les deux courbes côte à côte.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3770,7 +3777,8 @@
    "R-607",
    "R-610",
    "R-613",
-   "R-596"
+   "R-596",
+   "R-615"
   ],
   "brut": false
  },

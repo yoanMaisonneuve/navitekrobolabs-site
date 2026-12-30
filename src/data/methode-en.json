@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 18:27",
- "n_etudes": 275,
+ "calcule": "2026-12-30 18:29",
+ "n_etudes": 276,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -2511,6 +2511,13 @@
    "etat": "acquis",
    "resume": "Can our small robot learn to run over a 5 mm step, without seeing anything, by training on floors with steps? A little: it stays standing 24 and 21 times out of 32, against 18 and 19 for its twin trained on flat ground, and its run on the flat stays intact (32 out of 32, 65 cm/s). But that is far from the 28 aimed for: blind, 80 million steps are not enough. Next: steps that rise as it holds, or letting it see the floor. Two seeds, to be confirmed.",
    "reponse": null
+  },
+  "R-615": {
+   "id": "R-615",
+   "date": "2026-12-30",
+   "etat": "sans_objet",
+   "resume": "What does a learned skill really cost, once we also count the runs that searched for the right recipe? Over the 12 acquired skills on our map: in median 12 hours of tower time, 9 studies and five and a half days, 8 times the last training that succeeded. H1’s walk cost 40 hours and 17 studies, our small robot’s 33 hours. And that price does not yet fall from one skill to the next: our method does not learn faster once the researcher is counted. We now plot both curves side by side.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3770,7 +3777,8 @@
    "R-607",
    "R-610",
    "R-613",
-   "R-596"
+   "R-596",
+   "R-615"
   ],
   "brut": false
  },
