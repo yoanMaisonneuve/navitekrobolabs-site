@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 11:03",
- "n_etudes": 259,
+ "calcule": "2026-12-30 11:13",
+ "n_etudes": 260,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -379,6 +379,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-598",
     "R-597",
     "R-572",
     "R-568",
@@ -2389,6 +2390,13 @@
    "etat": "acquis",
    "resume": "Un robot d’une autre famille, agrandi d’un quart sans changer ses moteurs. Avant tout entraînement, son examen annonce sa vitesse : 0,88 m/s. Il marche à 0,89 et 0,90, debout, dans la bonne forme. Mais son prix d’apprentissage, 24 et 30 millions de décisions, n’entre dans aucune de nos règles : elles viennent de robots qui manquent à la fois de force et de vitesse ; celui-ci ne manque que de force.",
    "reponse": "oui"
+  },
+  "R-598": {
+   "id": "R-598",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Pourquoi la boîte de notre robot de 50 cm est-elle décentrée ? Rejouée geste par geste, la réponse remonte au ramassage : ses mains la prennent trop en arrière, et rien ensuite ne la recentre. Nous avons essayé de serrer moins fort, pour garder une marge : il perd deux fois et demie plus de boîtes. La pince serrée à fond retient la boîte. C’est le geste de ramasser qu’il faut corriger.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3371,9 +3379,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 28,
+   "n": 29,
    "compte": {
-    "acquis": 15,
+    "acquis": 16,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3491,6 +3499,10 @@
     {
      "id": "R-597",
      "etat": "acquis"
+    },
+    {
+     "id": "R-598",
+     "etat": "acquis"
     }
    ]
   }
@@ -3520,7 +3532,13 @@
    {
     "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la masse dite fait d’une seule politique la spécialiste des deux bouts (R-485), mais pas d’un facteur 10 (R-488 : de 5 à 50 g, un bout par graine) ; la chaîne de N0.8 bute sur sa réception (R-472) ; avec la vraie boîte de papier, elle casse après l’arrêt : la boîte colle aux pinces et tombe quand les mains s’ouvrent (R-502) ; poser et lâcher la passent maintenant depuis l’arrêt par des règles écrites, 30 fois sur 30 : poser tôt, pencher de 3° aux chevilles, ouvrir les deux pinces d’un coup (R-503, R-510) ; reste s’arrêter en portant : sous une consigne, N0.8 ralentit de moitié mais ne s’arrête pas (R-512) ; ses bras appris penchaient la boîte (R-520) ; les bras forcés à la prise, elle ne tombe plus, mais il piétine à 0,2 m/s (R-521) ; payer l’immobilité le ralentit à 0,065 m/s, au bord de l’arrêt, et quand il s’arrête la chaîne entière passe, mais 5 fois sur 32 (R-525) : l’arrêt appris en portant est mis de côté ; la seule idée pour le rouvrir, des départs pris dans son propre piétinement, la rouvre et la ferme : N0.8 s’arrête 32 fois sur 32 en portant, puis pose et lâche la boîte 31 fois ; la même reprise sans ces départs ne s’arrête jamais (R-529). Reste la chaîne entière, ramasser compris ; la reprise de porter remettait à zéro les bras de la mère : corrigée, la chaîne entière reprend en vraie continuation (R-550) ; 40 M de plus montent la chaîne entière à 24 sur 32 (R-550) ; l’oubli d’une reprise est réel et tient à la politique reprise (R-570, R-572) ; la chaîne ne monte plus par le temps, elle oscille de 13 à 24 (R-568) : le maillon porter par sa propre banque (R-585, en file) ; la boîte part décentrée du relais, pas sur un choc (R-597) : un relais qui la recentre (R-598).",
     "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner, avec l’objet réel.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-598",
+      "etat": "acquis",
+      "reponse": null
+     }
+    ]
    },
    {
     "quoi": "La course : le torse face à la course vient (R-480), le galop ne se corrige pas (R-493, R-496), mais une course qui a le rythme le garde en prenant la vitesse et le torse (R-499) ; restent le pas haut, le pivot du torse et la consigne, qui plafonne : le retard vient du départ du freinage, pas de son taux (R-504) ; l’arrêt droit : le torse vient (R-477), les bras viennent par l’espace d’action, le torse reste face aux hanches si l’on paie sa torsion (R-484, R-491), mais H1 penche en arrière ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l’arrêt droit : la tête vient, pas le torse ni les pieds (R-487), même les chevilles tenues (R-492) ; ce n’est pas le pied, c’est la politique (R-500), et une mère debout à plat ne trouve pas la marche, même avec plus d’exploration (R-507) : partir de la marche ; sur H1, la consigne de la course est parquée après trois échecs (R-504, R-514, R-518) : ni le budget, ni l’exposition, ni l’annonce ne font partir le freinage plus tôt ; et l’annonce n’y était pour rien : la reprise a chuté puis réappris une autre course (R-526) ; la consigne, parquée sur trois reprises sans critique, est reprise en vraie continuation (R-546) ; en deux continuations, H1 ralentit sous 0,15 m/s 25 à 32 fois sur 32 (R-557) et la boucle se ferme sur une seule politique (R-559) ; restent le vrai arrêt, immobile et droit (R-560), et les bras d’un coureur : en croix, ils annulent le lacet des jambes (R-561) ; le vrai arrêt résiste à la récompense (R-551, R-560) : on part d’un arrêt réussi (R-571) ; les bras s’abaissent quand on paie leur forme (R-561) ; le vrai arrêt dans une seule politique parqué après trois échecs (R-571) : la composition, dont la première seconde après le relais est à payer (R-587, R-589) ; la course va droit, elle paie la vitesse de côté (R-591) ; le bassin tourne jusqu’à 9° ; les bras : les payer plus longtemps ne les descend plus (R-576), la torsion des jambes d’abord (R-595).",
@@ -3553,7 +3571,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-598"
+  ],
   "brut": false
  },
  "films": [
