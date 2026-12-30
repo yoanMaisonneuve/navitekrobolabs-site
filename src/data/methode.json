@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-29 23:44",
+ "calcule": "2026-12-29 23:49",
  "n_etudes": 234,
  "cases_possibles": 81,
  "compte": {
@@ -2121,7 +2121,7 @@
    "id": "R-543",
    "date": "2026-12-28",
    "etat": "score",
-   "resume": "Notre petit robot N0.8 s’entraîne aussi en partant du moment où il vient de ramasser la boîte : la tâche entière réussit deux fois plus souvent qu’avec le même entraînement sans ces départs (14 fois sur 32 contre 7). Mais reprendre l’entraînement lui a fait oublier une part de ce qu’il savait : avant, il réussissait 22 fois sur 32. Corrigé le 29 décembre : cet oubli venait probablement d’une faute de notre outil de reprise, qui remettait ses bras à zéro ; corrigé, il n’oublie plus (R-550).",
+   "resume": "Notre petit robot N0.8 s’entraîne aussi en partant du moment où il vient de ramasser la boîte : la tâche entière réussit deux fois plus souvent qu’avec le même entraînement sans ces départs (14 fois sur 32 contre 7). Mais reprendre l’entraînement lui a fait oublier une part de ce qu’il savait : avant, il réussissait 22 fois sur 32. Mise à jour du 29 décembre : notre outil de reprise avait une faute (il remettait ses bras à zéro), mais elle n’explique pas cet oubli : la même reprise fautive, mesurée ensuite, ne lui a rien fait oublier (R-550, R-568). La cause reste à trouver.",
    "reponse": "non"
   },
   "R-546": {

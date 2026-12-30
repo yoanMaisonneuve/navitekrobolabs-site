@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-29 23:44",
+ "calcule": "2026-12-29 23:49",
  "n_etudes": 234,
  "cases_possibles": 81,
  "compte": {
@@ -2121,7 +2121,7 @@
    "id": "R-543",
    "date": "2026-12-28",
    "etat": "score",
-   "resume": "Our small robot N0.8 also trains starting from the moment it has just picked up the box: the whole task succeeds twice as often as with the same training without those starts (14 times out of 32 against 7). But resuming the training made it forget part of what it knew: before, it succeeded 22 times out of 32. Corrected on 29 December: this forgetting probably came from a fault in our resumption tool, which reset its arms to zero; fixed, it no longer forgets (R-550).",
+   "resume": "Our small robot N0.8 also trains starting from the moment it has just picked up the box: the whole task succeeds twice as often as with the same training without those starts (14 times out of 32 against 7). But resuming the training made it forget part of what it knew: before, it succeeded 22 times out of 32. Update of 29 December: our resumption tool had a fault (it reset its arms to zero), but it does not explain this forgetting: the same faulty resumption, measured afterwards, made it forget nothing (R-550, R-568). The cause is yet to be found.",
    "reponse": "non"
   },
   "R-546": {

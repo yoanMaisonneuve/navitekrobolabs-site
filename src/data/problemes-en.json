@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-29 23:44",
+  "mis_a_jour": "2026-12-29 23:49",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -616,7 +616,7 @@
         "N0.8 learns to stop while carrying the paper box when half of its training episodes start in its own shuffling: 32 and 31 stops out of 32 after its walk, and the whole chain (stop, set down, let go) 31 and 30 times; the same resumed training without these starts never stops (R-529). A change of gesture that only comes at the end of an episode is learned by starting from the state just before it.",
         "For the first time, N0.8 does the task end to end with the paper box, by composing its learned gestures: pick up, carry, stop, set down, let go, 22 times out of 32 (before: 0 out of 30). The wall is the hand-over from picking up to carrying: 5 starts lost just after the relay; setting down and letting go lose nothing (R-542).",
         "Learning starts taken at the hand-over, when control passes from picking up to carrying, teach the joint: for the same seed, the whole chain doubles (14 against 7 out of 32). But resuming the training of a part that did not save its critic makes it lose some of what it knew: the part alone did the chain 22 times out of 32, resumed without the bank it falls to 7 (R-543).",
-        "Forty million more training decisions raise N0.8's whole task with the paper box to 24 times out of 32, the best so far; keeping the memory of learning adds nothing. A correction: the forgetting reported in R-543 probably came from a fault in our resumption tool, which reset the arms to zero; fixed, resuming training no longer makes it forget (R-550)."
+        "Forty million more training decisions raise N0.8's whole task with the paper box to 24 times out of 32, the best so far; keeping the memory of learning adds nothing (R-550). The forgetting reported in R-543 is not explained: our resumption tool had a fault (it reset the arms to zero), but the same faulty resumption, measured afterwards, made it forget nothing (17 out of 32 against 14; corrected on 29 December, R-568)."
       ],
       "en_cours": "Time again: a second continuation of the best seed (24 out of 32); then the carry link, right after the pickup.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
@@ -673,7 +673,8 @@
         "R-529",
         "R-542",
         "R-543",
-        "R-550"
+        "R-550",
+        "R-568"
       ],
       "pistes": [
         {
@@ -813,9 +814,9 @@
         "The collapse of every resumed training came from the lost training state: when the resumption also restores the parent's critic and optimiser state, the evaluation never drops below 99.8% of the parent and ends above it; the same resumption without them falls to 32 and 9% (R-532). This is now the rule for every resumption (decision 19).",
         "When the 4,096 worlds of a resumed training restart at the same instant, they stay in step (a cohort); starting each at a random instant of its episode removes that synchrony, but on its own it barely prevents the collapse; with a low learning step it keeps 79 to 84% of the parent instead of 57 to 67% (R-539). It is the best remedy measured for a parent that saved nothing; a parent that saved its state does not need it (R-532).",
         "The collapse of a resumed training is not universal: our large robot G80, resumed on its walk, does not fall, whether or not the learning state is resumed; resuming that state only keeps the policy almost still at its plateau (R-545). H1's run, on the other hand, fell without it (R-532).",
-        "Resuming the memory of learning is not always necessary: when the learned part is resumed exactly, N0.8 does not unlearn without it, like G80 (R-545); what we attributed to its loss (R-543) probably came from a fault in our resumption (R-550). On H1's run, it remains necessary (R-532)."
+        "Resuming the memory of learning is not always necessary: N0.8 resumed without it does not unlearn, neither through the exact resumption nor through the old, faulty one (R-550, R-568), like G80 (R-545). On H1's run, it remains necessary (R-532)."
       ],
-      "en_cours": "The witness of the old resumption path, to go from \"probably\" to \"measured\".",
+      "en_cours": "Why R-543's resumption made it forget, since it is neither the critic nor the resumption fault: the mother, or the comparison.",
       "prochaine_attaque": "The reference task for compute hours.",
       "etudes": [
         "R-398",
@@ -826,7 +827,8 @@
         "R-532",
         "R-539",
         "R-545",
-        "R-550"
+        "R-550",
+        "R-568"
       ],
       "pistes": [
         {
