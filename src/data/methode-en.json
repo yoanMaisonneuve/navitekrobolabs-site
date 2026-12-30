@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-29 19:24",
- "n_etudes": 224,
+ "calcule": "2026-12-29 19:37",
+ "n_etudes": 227,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-558",
     "R-534",
     "R-523",
     "R-444",
@@ -422,6 +423,7 @@
   "H1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-558",
     "R-557",
     "R-556",
     "R-555",
@@ -621,6 +623,7 @@
   "N2|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-558",
     "R-534",
     "R-435",
     "R-436",
@@ -2190,6 +2193,29 @@
    "resume": "les trois bras de R-555 continués 40 M sous la décision 19 : tous s’arrêtent-ils ?",
    "reponse": null,
    "brut": true
+  },
+  "R-558": {
+   "id": "R-558",
+   "date": "2026-12-29",
+   "etat": "ouverte",
+   "resume": "le prix de la marche de chaque corps est-il stable, la médiane de R-552 juste",
+   "reponse": null,
+   "brut": true
+  },
+  "R-554": {
+   "id": "R-554",
+   "date": "2026-12-29",
+   "etat": "mur",
+   "resume": "Can we guess the total price of training a robot by looking at its start? Barely: to know it within 30%, you must already have paid 60 to 80% of it.",
+   "reponse": "non"
+  },
+  "R-553": {
+   "id": "R-553",
+   "date": "2026-12-29",
+   "etat": "ouverte",
+   "resume": "G80S (G80 et un sac de 1 kg) : la vitesse prédite (0,701), debout, le score; le coût par la règle neuve",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -2754,11 +2780,11 @@
    "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
    "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). No small set of stronger servos is enough: the knees alone give back 30 % of the gain, the knees and the hips 45 % (R-441, R-444).",
    "brut": false,
-   "n": 31,
+   "n": 32,
    "compte": {
     "acquis": 5,
     "score": 10,
-    "mur": 11,
+    "mur": 12,
     "retiree": 5
    },
    "points": [
@@ -2884,6 +2910,10 @@
     },
     {
      "id": "R-552",
+     "etat": "mur"
+    },
+    {
+     "id": "R-554",
      "etat": "mur"
     }
    ]
@@ -3215,7 +3245,10 @@
    "R-552",
    "R-555",
    "R-556",
-   "R-557"
+   "R-557",
+   "R-558",
+   "R-554",
+   "R-553"
   ],
   "brut": false
  },

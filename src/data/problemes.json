@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-29 19:24",
+  "mis_a_jour": "2026-12-29 19:34",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -301,9 +301,10 @@
         "Le prix de la marche avec la forme de N2 se lit sur le corps mesuré le plus proche, N0.1, à 0,5 % près (R-435).",
         "Le prix de la marche de G80 se prédit par le corps de référence que l'examen lui désigne (N0.1) : 700 atteint à 18 M, dans la fourchette prédite de 10 à 24 M (R-536).",
         "Le coût ne se prédit pas par le corps le plus proche hors de la similitude : G92E a demandé 34 et 40 M pour 12,7 à 25,3 M prédits d'après G80, deux fois plus (R-548) ; il faut lire le coût dans ce que l'examen voit de neuf (la cadence plus haute, la charge de la cheville).",
-        "Sur cinq corps, aucune grandeur de l'examen ne prédit le prix d'une marche mieux que « ça coûte à peu près pareil pour tout le monde » : 10 à 20 M sous la même recette, le double quand le corps finit tout près du seuil ; la règle du corps le plus proche est réfutée (R-552)."
+        "Sur cinq corps, aucune grandeur de l'examen ne prédit le prix d'une marche mieux que « ça coûte à peu près pareil pour tout le monde » : 10 à 20 M sous la même recette, le double quand le corps finit tout près du seuil ; la règle du corps le plus proche est réfutée (R-552).",
+        "Le prix d'une marche ne se lit pas non plus au début de la course : l'évaluation à 8 millions le prédit à peine mieux que la constante, et moins bien hors de la marche ; le lire à 30 % près demande 12 à 16 millions, 60 à 80 % du prix (R-554)."
       ],
-      "en_cours": "Lire le prix sur le début d'une course courte, ou prédire à part le temps de tenir et le plafond.",
+      "en_cours": "La banque des coûts (R-558, la réserve de fond) : la dispersion du prix par corps sur dix graines de plus.",
       "prochaine_attaque": "Éprouver l'invariance sur un geste qui n'est pas de la locomotion.",
       "etudes": [
         "R-423",
@@ -315,7 +316,8 @@
         "R-436",
         "R-536",
         "R-548",
-        "R-552"
+        "R-552",
+        "R-554"
       ],
       "pistes": [
         {
