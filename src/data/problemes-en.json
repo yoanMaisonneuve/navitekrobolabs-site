@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-29 19:34",
+  "mis_a_jour": "2026-12-29 20:00",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -112,9 +112,10 @@
         "Announcing the target speed half a second ahead to H1's run (one more column in its observation) is not learned in 40 M: the column serves too few decisions; tracking even gets worse (0.66 m/s gap against 0.40) while the form improves (the torso at 5°) (R-518). After three failures (R-504, R-514, R-518), the speed command for H1's run is parked; the physics of the stride remains the default reading, unproven.",
         "R-518's degradation does not come from the new column: the speed command weighs more than before and acts in the same direction; the resumed training collapsed, then relearned a different run, faster, the torso still, braking one stride (0.4 s) later (R-526, on the processor). Compared with its parent rather than a twin without the announcement, R-518 mixed the two.",
         "H1's run learns to follow its speed command and to stop standing after the ramp (27 to 29 times out of 32) when training resumes with the memory of its learning (decision 19); the same resumed training without it learns to walk backwards and never stops (R-546). Under the ramp the gain is small: the late braking is still partly the physics of the step.",
-        "H1's speed command is learned in two 40 M continuations with the memory of learning: under the ramp the gap drops from 0.40 to 0.21-0.25 m/s, and the run stops standing 27 to 30 times out of 32, the torso kept (R-556); after a single continuation, the stop varies from seed to seed (13 to 31 out of 32, R-555)."
+        "H1's speed command is learned in two 40 M continuations with the memory of learning: under the ramp the gap drops from 0.40 to 0.21-0.25 m/s, and the run stops standing 27 to 30 times out of 32, the torso kept (R-556); after a single continuation, the stop varies from seed to seed (13 to 31 out of 32, R-555).",
+        "A single H1 policy runs the loop run, stop, start again, 32 times out of 32, without composition (R-559). A correction: \"stops standing\" (R-546, R-555, R-556) meant \"slows below 0.15 m/s without falling\"; in reality H1 trots in place, its torso twisted to the joint limit on the pelvis (R-559, the R-556 film): the true stop, still and upright, is yet to be learned."
       ],
-      "en_cours": "R-551 (paying the stop) and R-557 (R-555's arms continued) queued; a judge for restarting after the stop; the film of the speed command.",
+      "en_cours": "The true stop: still and upright (R-551 pays stillness, queued; a judge and a term for the stopping posture).",
       "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, it is not the foot (the ankle never at its stop) but the policy (R-500); a parent standing flat does not find walking in 40 M: the exploration noise of a start from scratch (R-507), or posture paid for while walking on 487001.",
       "etudes": [
         "R-424",
@@ -150,7 +151,8 @@
         "R-526",
         "R-546",
         "R-555",
-        "R-556"
+        "R-556",
+        "R-559"
       ],
       "pistes": [
         {

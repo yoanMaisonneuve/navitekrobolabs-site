@@ -1113,6 +1113,17 @@
         "legende": "Simulated. On the left, G92E, \"the stilt-walker\": our 80 cm robot with a shin lengthened by 12 cm, proportions none of our robots has, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training. Predicted: 0.755 m/s; learned: 0.718 m/s on this start, the median of 16 (0.718 and 0.706 on the two seeds), 16 robots standing out of 16. The learned walk takes shorter steps than the copy and does not walk quite straight (about 9° of drift)."
       },
       "src": "dc63fab284"
+    },
+    "R-556": {
+      "fr": {
+        "titre": "Ralentir sur commande : avec la mémoire de l'entraînement, et sans",
+        "legende": "Simulé. Notre humanoïde H1 court à 2,2 m/s, puis sa consigne descend jusqu'à zéro (la courbe grise). À gauche, entraîné avec la mémoire de son entraînement d'avant : il ralentit sous 0,15 m/s et reste debout, mais il trottine sur place, il ne s'immobilise pas encore. À droite, sans cette mémoire : il recule. Dit franchement : la gauche diffère aussi par le point de départ et le programme d'entraînement."
+      },
+      "en": {
+        "titre": "Slowing on command: with the memory of training, and without",
+        "legende": "Simulated. Our humanoid H1 runs at 2.2 m/s, then its command ramps down to zero (the grey curve). On the left, trained with the memory of its earlier training: it slows below 0.15 m/s and stays up, but it trots in place, it does not stand still yet. On the right, without that memory: it walks backwards. Said plainly: the left also differs by its starting point and training programme."
+      },
+      "src": "8ac7776d9b"
     }
   },
   "etudes": {
@@ -2052,24 +2063,29 @@
       "src": "861d24c65b"
     },
     "R-546": {
-      "fr": "Notre robot H1 qui court à 2,2 m/s apprend enfin à ralentir sur commande puis à s'arrêter debout, 27 à 29 fois sur 32, quand son entraînement reprend avec la mémoire de ce qu'il avait appris. Repris sans cette mémoire, il apprend plutôt à reculer et ne s'arrête jamais.",
-      "en": "Our robot H1, running at 2.2 m/s, finally learns to slow down on command and then stop standing, 27 to 29 times out of 32, when its training resumes with the memory of what it had learned. Resumed without that memory, it learns to walk backwards instead and never stops.",
+      "fr": "Notre robot H1 qui court à 2,2 m/s apprend à ralentir sur commande jusqu'à presque l'arrêt sans tomber, quand son entraînement reprend avec la mémoire de ce qu'il avait appris ; repris sans cette mémoire, il apprend plutôt à reculer. Il ne s'immobilise pas encore : il trottine sur place (R-559).",
+      "en": "Our robot H1, running at 2.2 m/s, learns to slow down on command almost to a stop without falling when its training resumes with the memory of what it had learned; resumed without that memory, it learns to walk backwards instead. It does not stand still yet: it trots in place (R-559).",
       "src": "c4bf3e3f93"
     },
     "R-555": {
-      "fr": "Sur trois entraînements neufs, notre robot H1 qui court apprend de nouveau à suivre sa consigne et à freiner à temps, quand ses copies sans mémoire reculent ; mais s'arrêter debout reste inégal d'un entraînement à l'autre, de 13 à 31 fois sur 32.",
-      "en": "On three new trainings, our running robot H1 again learns to follow its speed command and brake in time, while its copies without memory walk backwards; but stopping standing stays uneven from one training to the next, from 13 to 31 times out of 32.",
+      "fr": "Sur trois entraînements neufs, H1 apprend de nouveau à suivre sa consigne et à freiner à temps, quand ses copies sans mémoire reculent ; ralentir jusqu'à presque l'arrêt reste inégal d'un entraînement à l'autre.",
+      "en": "On three new trainings, H1 again learns to follow its speed command and brake in time, while its copies without memory walk backwards; slowing almost to a stop stays uneven from one training to the next.",
       "src": "11e3bd6b52"
     },
     "R-556": {
-      "fr": "Un deuxième entraînement avec la mémoire du premier suffit : notre robot H1 suit sa consigne de près et s'arrête debout 27 à 30 fois sur 32, sans perdre la tenue de son buste, même quand on lui fait enchaîner course, arrêt et nouveau départ.",
-      "en": "A second training with the memory of the first is enough: our robot H1 follows its speed command closely and stops standing 27 to 30 times out of 32, without losing its torso posture, even when made to chain running, stopping and starting again.",
+      "fr": "Un deuxième entraînement avec la mémoire du premier suffit : H1 suit sa consigne de près et ralentit presque jusqu'à l'arrêt 27 à 30 fois sur 32, même en enchaînant course, arrêt et nouveau départ ; mais à l'arrêt il trottine sur place, le buste tourné (R-559).",
+      "en": "A second training with the memory of the first is enough: H1 follows its speed command closely and slows almost to a stop 27 to 30 times out of 32, even chaining running, stopping and starting again; but when stopped it trots in place, its torso twisted (R-559).",
       "src": "32e3bf0541"
     },
     "R-554": {
       "fr": "Peut-on deviner le prix total de l'entraînement d'un robot en regardant son début ? À peine : pour le connaître à 30 % près, il faut déjà en avoir payé 60 à 80 %.",
       "en": "Can we guess the total price of training a robot by looking at its start? Barely: to know it within 30%, you must already have paid 60 to 80% of it.",
       "src": "e177f4359d"
+    },
+    "R-559": {
+      "fr": "Courir, s'arrêter, repartir : une seule partie apprise de H1 fait maintenant toute la boucle, 32 fois sur 32. Et un défaut que nous n'avions pas vu : à l'arrêt, il trottine sur place, le buste tourné ; le vrai arrêt, immobile et droit, reste à apprendre.",
+      "en": "Run, stop, start again: a single learned part of H1 now runs the whole loop, 32 times out of 32. And a flaw we had not seen: when stopped it trots in place, its torso twisted; the true stop, still and upright, is yet to be learned.",
+      "src": "62fc592752"
     }
   }
 }

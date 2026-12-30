@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-29 19:34",
+  "mis_a_jour": "2026-12-29 20:00",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -112,9 +112,10 @@
         "Annoncer à la course de H1 la vitesse visée une demi-seconde d'avance (une colonne de plus dans sa mesure) n'est pas appris en 40 M : la colonne sert trop peu de décisions ; le suivi de la consigne se dégrade même (0,66 m/s d'écart contre 0,40), pendant que la forme s'améliore (le torse à 5°) (R-518). Après trois échecs (R-504, R-514, R-518), la consigne de la course de H1 est parquée ; la physique du pas reste la lecture par défaut, non prouvée.",
         "La dégradation de R-518 ne vient pas de la colonne neuve : la consigne y pèse plus qu'avant et agit dans le même sens ; la reprise a chuté puis réappris une autre course, plus vite, le torse immobile, le freinage une foulée (0,4 s) plus tard (R-526, au processeur). Comparée à sa mère et non à une jumelle sans annonce, R-518 mêlait les deux.",
         "La course de H1 apprend à suivre sa consigne de vitesse et à s'arrêter debout après la rampe (27 à 29 fois sur 32) quand l'entraînement reprend avec la mémoire de son apprentissage (la décision 19) ; la même reprise sans elle apprend à reculer et ne s'arrête jamais (R-546). Sous la rampe, le gain est petit : le retard du freinage reste en partie la physique du pas.",
-        "La consigne de la course de H1 s'apprend en deux continuations de 40 M avec la mémoire de l'apprentissage : sous la rampe, l'écart passe de 0,40 à 0,21-0,25 m/s, et la course s'arrête debout 27 à 30 fois sur 32, le torse gardé (R-556) ; après une seule continuation, l'arrêt varie d'une graine à l'autre (13 à 31 sur 32, R-555)."
+        "La consigne de la course de H1 s'apprend en deux continuations de 40 M avec la mémoire de l'apprentissage : sous la rampe, l'écart passe de 0,40 à 0,21-0,25 m/s, et la course s'arrête debout 27 à 30 fois sur 32, le torse gardé (R-556) ; après une seule continuation, l'arrêt varie d'une graine à l'autre (13 à 31 sur 32, R-555).",
+        "Une seule politique de H1 fait la boucle courir, s'arrêter, repartir, 32 fois sur 32, sans composition (R-559). **Une correction** : « s'arrête debout » (R-546, R-555, R-556) voulait dire « ralentit sous 0,15 m/s sans tomber » ; en vrai, H1 trottine sur place, le torse tourné en butée sur le bassin (R-559, le film de R-556) : le vrai arrêt, immobile et droit, reste à apprendre."
       ],
-      "en_cours": "R-551 (payer l'arrêt) et R-557 (les bras de R-555 continués) en file ; un juge de la reprise après l'arrêt ; le film de la consigne.",
+      "en_cours": "Le vrai arrêt : immobile et droit (R-551 paie l'immobilité, en file ; un juge et un terme de la posture d'arrêt).",
       "prochaine_attaque": "Le rythme de la course : chaque pied posé à mi-foulée de l'autre (R-480 a redressé le torse ; R-493 a équilibré le pied devant, pas le rythme, qui reste un galop ; payer l'instant des poses en reprise ne le défait pas, R-496 ; une course qui a déjà le rythme le garde, R-499) : suivre la consigne (ralentir en la suivant, s'arrêter sans tomber), puis le pas haut et le pivot du torse ; les bras au repos à l'arrêt viennent (R-484), le torse face aux hanches si l'on paie sa torsion (R-491) ; il reste le penché en arrière (27 à 31°) à payer, et la torsion au passage de la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, ce n'est pas le pied (la cheville jamais en butée) mais la politique (R-500) ; une mère debout à plat ne trouve pas la marche en 40 M : le bruit d'exploration d'un départ de zéro (R-507), ou la posture payée en marchant sur 487001.",
       "etudes": [
         "R-424",
@@ -150,7 +151,8 @@
         "R-526",
         "R-546",
         "R-555",
-        "R-556"
+        "R-556",
+        "R-559"
       ],
       "pistes": [
         {
