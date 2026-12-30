@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 08:44",
- "n_etudes": 254,
+ "calcule": "2026-12-30 09:01",
+ "n_etudes": 255,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -2365,6 +2365,13 @@
    "etat": "acquis",
    "resume": "Une marche en travers de la course de notre petit robot, haute de 3, 5 puis 8 mm. Jusqu’à 5 mm, son pied long n’accroche pas plus que son pied d’origine ; à 8 mm, si. Mais la vraie leçon est ailleurs : dès 5 mm, un tiers à la moitié des robots tombent en se posant sur la marche, avec l’un ou l’autre pied, notre record aussi. Nos courses, apprises sur un sol plat, devront apprendre les obstacles.",
    "reponse": null
+  },
+  "R-581": {
+   "id": "R-581",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Nos robots avançaient de biais, comme un crabe, parce que leur récompense ne payait que l’avance. Nous avons payé aussi la position de côté. L’échassier, qui dérivait de près d’un mètre en 10 s, ne dérive plus que de 3 à 7 cm, aussi vite et toujours debout. La correction entre dans notre recette.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -3123,9 +3130,9 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 16,
+   "n": 17,
    "compte": {
-    "acquis": 4,
+    "acquis": 5,
     "score": 2,
     "processeur+": 5,
     "mur": 2,
@@ -3195,6 +3202,10 @@
     },
     {
      "id": "R-575",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-581",
      "etat": "acquis"
     }
    ]
@@ -3508,7 +3519,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-581"
+  ],
   "brut": false
  },
  "films": [

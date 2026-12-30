@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 08:44",
- "n_etudes": 254,
+ "calcule": "2026-12-30 09:01",
+ "n_etudes": 255,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -2365,6 +2365,13 @@
    "etat": "acquis",
    "resume": "A step across our small robot’s run, 3, 5 then 8 mm high. Up to 5 mm, its long foot catches no more than its original foot; at 8 mm, it does. But the real lesson lies elsewhere: from 5 mm, a third to a half of the robots fall by landing on the step, with either foot, our record too. Our runs, learned on flat ground, will have to learn obstacles.",
    "reponse": null
+  },
+  "R-581": {
+   "id": "R-581",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Our robots moved at a slant, like a crab, because their reward only paid for progress forward. We also paid for sideways position. The stilt-walker, which drifted nearly a metre in 10 s, now drifts only 3 to 7 cm, just as fast and still standing. The correction enters our recipe.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -3123,9 +3130,9 @@
    "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
    "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
    "brut": false,
-   "n": 16,
+   "n": 17,
    "compte": {
-    "acquis": 4,
+    "acquis": 5,
     "score": 2,
     "processeur+": 5,
     "mur": 2,
@@ -3195,6 +3202,10 @@
     },
     {
      "id": "R-575",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-581",
      "etat": "acquis"
     }
    ]
@@ -3508,7 +3519,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-581"
+  ],
   "brut": false
  },
  "films": [

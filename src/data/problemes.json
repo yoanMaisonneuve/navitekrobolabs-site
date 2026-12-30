@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 08:42",
+  "mis_a_jour": "2026-12-30 09:01",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -260,7 +260,8 @@
         "Un test aveugle : G92E, un corps aux proportions qu'aucun corps connu n'a (un tibia très long), dont la copie avait démenti toutes les règles de similitude, marche à 0,718 et 0,706 m/s pour 0,755 prédits par son examen avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage (R-548). La règle d'entrée tient au-delà de la similitude.",
         "La règle d'entrée tient aussi quand le corps diffère par la masse : G80S, notre grand robot chargé d'un sac de 1 kg (une répartition de masse qu'aucun corps connu n'a), marche à 0,671 et 0,686 m/s pour 0,701 prédits avant tout entraînement, 16 sur 16 debout (R-553).",
         "La règle d'entrée tient jusqu'à une charge de 30 % de la masse : notre grand robot avec un sac de 2 kg marche à 0,688 et 0,679 m/s pour 0,701 prédits avant tout entraînement, 16 sur 16 debout (R-565).",
-        "Nos vitesses de marche publiées sont justes, mais nos robots avancent de biais, comme un crabe : leur corps reste face à la marche, leur route s'en écarte de 1 à 7° ; en 10 s, l'échassier dérive de 87 cm de côté, le robot au sac de 2 kg de 68 cm. La récompense ne paie que l'avance ; le côté n'y entre pas. La dérive entre désormais dans nos juges (R-580)."
+        "Nos vitesses de marche publiées sont justes, mais nos robots avancent de biais, comme un crabe : leur corps reste face à la marche, leur route s'en écarte de 1 à 7° ; en 10 s, l'échassier dérive de 87 cm de côté, le robot au sac de 2 kg de 68 cm. La récompense ne paie que l'avance ; le côté n'y entre pas. La dérive entre désormais dans nos juges (R-580).",
+        "La marche de biais se corrige : payer la position de côté fait marcher l'échassier droit, de 76 et 100 cm de dérive en 10 s à 7 et 3 cm, sans perdre la vitesse ni l'équilibre. Le paiement entre dans notre recette ; chaque vitesse publiée viendra avec sa dérive (R-581)."
       ],
       "en_cours": "Un corps neuf d'une autre famille, prédit avant ; la banque des coûts (R-558).",
       "prochaine_attaque": "Mesurer chaque corps au lieu de le déclarer : un examen physique dans le simulateur (la hauteur de hanche, le temps de chute, la vitesse des articulations sous charge, le couple pour tenir).",
@@ -275,7 +276,8 @@
         "R-548",
         "R-553",
         "R-565",
-        "R-580"
+        "R-580",
+        "R-581"
       ],
       "pistes": [
         {
@@ -876,7 +878,8 @@
         "Les 180 prédictions restées sans résultat ne cachaient pas d'échec (2 oui, 0 non, le reste jamais mesuré ou sans objet) : nos chances hautes sont bien trop timides, et nous les relevons désormais (0,6 devient 0,70 ; 0,8 devient 0,89) (R-579).",
         "Nos vitesses de marche publiées sont justes, mais nos robots avancent de biais, comme un crabe : leur corps reste face à la marche, leur route s'en écarte de 1 à 7° ; en 10 s, l'échassier dérive de 87 cm de côté, le robot au sac de 2 kg de 68 cm. La récompense ne paie que l'avance ; le côté n'y entre pas. La dérive entre désormais dans nos juges (R-580).",
         "Correction de R-570 : l'oubli n'est pas propre à une politique. Mesurée tous les 2 M, une reprise sans la mémoire de l'entraînement s'effondre d'emblée deux fois sur trois, selon la graine, quelle que soit la politique reprise, et ne remonte pas en 20 M ; la troisième ne s'effondre pas. La mémoire perdue redevient la cause la plus simple, à mesurer (R-572).",
-        "La course de notre grand humanoïde va droit (0,36° de route, 8 cm de côté pour 13 m courus) : sa récompense paie la vitesse de côté, celle de nos marches non. C'est son bassin qui tourne, jusqu'à 9°. Sa vitesse publiée est la sienne à 0,25 % près, sauf pour une course qui ne tient pas, corrigée (R-591)."
+        "La course de notre grand humanoïde va droit (0,36° de route, 8 cm de côté pour 13 m courus) : sa récompense paie la vitesse de côté, celle de nos marches non. C'est son bassin qui tourne, jusqu'à 9°. Sa vitesse publiée est la sienne à 0,25 % près, sauf pour une course qui ne tient pas, corrigée (R-591).",
+        "La marche de biais se corrige : payer la position de côté fait marcher l'échassier droit, de 76 et 100 cm de dérive en 10 s à 7 et 3 cm, sans perdre la vitesse ni l'équilibre. Le paiement entre dans notre recette ; chaque vitesse publiée viendra avec sa dérive (R-581)."
       ],
       "en_cours": "Sur N0.8, la même reprise avec et sans la mémoire de l'entraînement, aux mêmes graines, mesurée tous les 2 M.",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
@@ -896,7 +899,8 @@
         "R-579",
         "R-580",
         "R-572",
-        "R-591"
+        "R-591",
+        "R-581"
       ],
       "pistes": [
         {
