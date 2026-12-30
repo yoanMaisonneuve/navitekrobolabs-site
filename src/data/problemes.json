@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 15:24",
+  "mis_a_jour": "2026-12-30 15:28",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -424,9 +424,10 @@
         "Avec la référence, N2 marche avec la forme : 16 robots sur 16 debout, 0,79 m/s, le cap droit, à 0,04 rad de la marche humaine (R-435).",
         "La forme n'existe encore que pour la marche.",
         "Payer la forme des bras d'un coureur les abaisse sans rien coûter à la course de H1 : la main au-dessus de l'épaule passe de près d'un quart du temps à presque jamais sur une graine, la vitesse et la consigne intactes ; mais pas encore jusqu'à la forme d'un coureur, et les bras ne s'opposent pas encore aux jambes (R-561).",
-        "Payer la forme des bras de H1 une seconde fois ne les porte que de 0,73 à 0,75 (le but : 0,80) ; et sans ce paiement, les bras d'une graine sur deux remontent au-dessus de l'épaule : le terme tient les bras, il ne leur apprend pas. Le problème est ailleurs, dans le lacet que les jambes produisent (R-576)."
+        "Payer la forme des bras de H1 une seconde fois ne les porte que de 0,73 à 0,75 (le but : 0,80) ; et sans ce paiement, les bras d'une graine sur deux remontent au-dessus de l'épaule : le terme tient les bras, il ne leur apprend pas. Le problème est ailleurs, dans le lacet que les jambes produisent (R-576).",
+        "Payé pour courir le genou plus bas, notre grand humanoïde le fait : son pied droit ne monte plus qu'à 0,38 m au lieu de 0,7. Mais la torsion de ses jambes ne baisse presque pas, ses bras ne descendent pas, et ils perdent leur balancier. La torsion ne vient pas de la hauteur du genou seule (R-595)."
       ],
-      "en_cours": "Changer le problème du lacet : des jambes qui en produisent moins (le genou moins haut), puis les bras retirés peu à peu.",
+      "en_cours": "Payer la torsion des jambes elle-même, ou la rotation des hanches.",
       "prochaine_attaque": "La forme sur un deuxième geste (se lever, porter une boîte).",
       "etudes": [
         "R-396",
@@ -435,7 +436,8 @@
         "R-431",
         "R-435",
         "R-561",
-        "R-576"
+        "R-576",
+        "R-595"
       ],
       "pistes": [
         {
