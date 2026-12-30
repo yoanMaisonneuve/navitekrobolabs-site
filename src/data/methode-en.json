@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 15:28",
+ "calcule": "2026-12-30 15:29",
  "n_etudes": 268,
  "cases_possibles": 81,
  "compte": {
@@ -2437,13 +2437,6 @@
    "resume": "To teach our 50 cm robot to carry its box, we trained it by restarting from the very moments when it lost it, just after the pick-up. It does better than the same training without those starts: 5 more complete chains out of 32. But not enough yet: it stays below its starting point, at a judge that places it at a variable distance from the box, which the next study identified as the real cause. (Correction: this robot is 38 cm tall, not 50.) Re-judged over 128 starts, this gain disappears: it held only on the first 32 (R-604).",
    "reponse": null
   },
-  "R-592": {
-   "id": "R-592",
-   "date": "2026-12-30",
-   "etat": "acquis",
-   "resume": "Another way to correct the crab: pay for sideways speed, like our large humanoid’s run. The stilt-walker straightens, but slows down by 10 to 12%: at each step its body sways a little sideways, and it pays for that sway by walking more slowly. Paying for sideways position straightens it at no cost: that is what enters our recipe.",
-   "reponse": null
-  },
   "R-602": {
    "id": "R-602",
    "date": "2026-12-30",
@@ -3607,8 +3600,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-30 11:03",
-  "apres": "R-586",
+  "date": "2026-12-30 15:29",
+  "apres": "R-604",
   "lecture": [
    "The method holds on four bodies for walking, with a human form (H1, H1 with hands, N0.1, N2), and the price of walking can be predicted without measuring it.",
    "Three walls fell on 25 and 26 December through a diagnosis, not through more computing: N0.1’s run is held back by the strength of its servos (R-438); N0.8’s box slipped because its grip was too weak (R-442, R-448); N0.1’s stop is learned as soon as the reward pays for standing still (R-451).",
@@ -3625,27 +3618,17 @@
    "On 30 December, until morning. H1’s true stop within a single policy is parked after three attacks (paying for stillness, paying for posture, starting from a successful stop: no true stop in 640, R-551, R-560, R-571); it goes through composition, which stops 85 times out of 160 and fails mostly in the first second after the handover, too late for the judge (R-587). H1’s arms come down when their runner’s form is paid for, at no cost to the run (R-561). N0.1’s foot: relearned on the long foot, the walk spends the length on walking and withstands the push poorly (R-566): withstanding must be learned, pushes in training (R-584, queued). The robot with the 2 kg backpack still walks at the predicted speed, but its price falls between our two rules: it rises less and less quickly (R-565; a saturating rule, R-582, queued). Our speeds are right, but our robots move at a slant (R-580). Two lessons of method: our high chances were too timid, now raised (R-577, R-579, decision 21); and N0.8’s forgetting on resumption belongs to no particular policy: without the memory of training, two resumptions out of three collapse depending on the seed (R-570 corrected by R-572; R-588 measures it).",
    "On 30 December, at 7 a.m. N0.1’s long foot does not cost the run once relearned: 32 and 30 standing out of 32, at 64 cm/s, as on its own foot (R-575); but its toe rubs the ground while running, and withstanding in the walk remains to be learned (R-584, queued): the foot decision is near. H1’s run goes straight because its reward pays for sideways speed, our walks' does not (R-591): that is the crab’s mechanism, put to the test on a walk (R-592). And a thin margin did not hold: on seven new seeds, setting off the middle first no longer helps the planner in median (R-590); our rule stays ahead, but we no longer know why. Three studies today, three readings more accurate than the earlier ones. (R-575’s film corrects this: the toe does not rub in the air; it leaves the ground 80 ms after the rest of the foot, at the end of the push.) (Then, on ten seeds as the rule required, the other answer: the middle-first gain returns, in the same direction, five times smaller, not separated from chance; R-590, n = 10.)",
    "On 30 December, around 9 a.m. N0.1’s long foot no longer costs anything measured: its toe lifts in flight (5 to 6 mm, R-593), and a step on the floor does not separate it from the original foot up to 5 mm (R-594); withstanding in the walk remains (R-584, queued). But R-594 shows a limit larger than the foot: none of our runs passes a 5 mm step, they fall by landing on it; the run must learn obstacles (R-596, being prepared). H1’s arms: paying for them longer no longer brings them down, and without payment they rise again (R-576): the cause lies in the legs' twist (R-595, being prepared). And three times this morning we published a reading too fast (a measure’s name, a correction read the same way, a partial verdict); each time, the next measurement corrected it, and a guard was born (E260 to E262).",
-   "On 30 December, around 11 a.m. N0.1’s foot is settled by measurement, the decision left to the founder: what withstood the push in the back was the training, not the sole; pushed while it learns, the robot holds on either foot (R-584). The crab can be corrected: paying for sideways position makes the stilt-walker walk straight, at no cost (R-581); the small robot follows (R-599, queued). The price of walking can be predicted on a new body of G80’s family, to within 8% (R-582), but not on a body from another family, limited in strength only, whose speed is nonetheless predicted (R-586). And N0.8’s box does not leave on the shock of a step: it is handed over off-centre at the relay, then slides (R-597, the founder’s question)."
+   "On 30 December, around 11 a.m. N0.1’s foot is settled by measurement, the decision left to the founder: what withstood the push in the back was the training, not the sole; pushed while it learns, the robot holds on either foot (R-584). The crab can be corrected: paying for sideways position makes the stilt-walker walk straight, at no cost (R-581); the small robot follows (R-599, queued). The price of walking can be predicted on a new body of G80’s family, to within 8% (R-582), but not on a body from another family, limited in strength only, whose speed is nonetheless predicted (R-586). And N0.8’s box does not leave on the shock of a step: it is handed over off-centre at the relay, then slides (R-597, the founder’s question).",
+   "On 30 December, in the afternoon. The founder’s question about N0.8’s box has its answer, in four studies: neither the shock of a step nor the gripper (R-597, R-598); the robot started at a variable distance from the box and gripped it off-centre; placed always at the same distance, relearning nothing, its whole chain rises from 84 to 109 out of 128 (R-601); and the carry bank adds nothing, once re-judged over 128 starts (R-604). The forgetting on resumption was the training’s lost memory (R-588): every resumption now keeps it. Of three ways to pay for the side, position alone straightens at no cost (R-581, R-592). A lower knee does not free H1’s arms (R-595). And two readings fell when tested: the ends' margin does not predict out of sample (R-600, R-602); the bank’s gain held only on 32 starts (R-585, R-604). Re-judging on more starts before believing has become a habit."
   ],
   "cap": [
    {
-    "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502); setting it down and letting go now pass from a stop with written rules, 30 times out of 30: set down early, lean 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains: under a command, N0.8 slows by half but does not stop (R-512); its learned arms tilted the box (R-520); with the arms forced to the grip, it no longer falls, but N0.8 shuffles at 0.2 m/s (R-521); paying for stillness slows it to 0.065 m/s, at the edge of a stop, and when it stops the whole chain passes, but 5 times out of 32 (R-525): the learned stop while carrying is set aside; the only idea to reopen it, starts taken from its own shuffling, reopens and closes it: N0.8 stops 32 times out of 32 while carrying, then sets down and lets go of the box 31 times; the same resumed training without these starts never stops (R-529). The whole chain remains, pick-up included; the carry resumption reset the mother’s arms to zero: fixed, the whole chain resumes in true continuation (R-550); 40 M more raise the whole chain to 24 out of 32 (R-550); the forgetting of a resumption is real and comes from the resumed policy (R-570, R-572); the chain no longer rises with time, it swings from 13 to 24 (R-568): the carry link through its own bank (R-585, queued); the box leaves off-centre from the relay, not on a shock (R-597): a relay that re-centres it (R-598).",
+    "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502); setting it down and letting go now pass from a stop with written rules, 30 times out of 30: set down early, lean 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains: under a command, N0.8 slows by half but does not stop (R-512); its learned arms tilted the box (R-520); with the arms forced to the grip, it no longer falls, but N0.8 shuffles at 0.2 m/s (R-521); paying for stillness slows it to 0.065 m/s, at the edge of a stop, and when it stops the whole chain passes, but 5 times out of 32 (R-525): the learned stop while carrying is set aside; the only idea to reopen it, starts taken from its own shuffling, reopens and closes it: N0.8 stops 32 times out of 32 while carrying, then sets down and lets go of the box 31 times; the same resumed training without these starts never stops (R-529). The whole chain remains, pick-up included; the carry resumption reset the mother’s arms to zero: fixed, the whole chain resumes in true continuation (R-550); 40 M more raise the whole chain to 24 out of 32 (R-550); the forgetting of a resumption is real and comes from the resumed policy (R-570, R-572); the chain no longer rises with time, it swings from 13 to 24 (R-568): the carry link through its own bank (R-585, queued); the box leaves off-centre from the relay, not on a shock (R-597): a relay that re-centres it (R-598); at a fixed starting distance, 109 out of 128 (R-601); the bank adds nothing (R-604); what remains is at the stop (R-605).",
     "pourquoi": "N0.8’s course: its movements are there one by one, they need chaining, with the real object.",
-    "depuis": [
-     {
-      "id": "R-585",
-      "etat": "score",
-      "reponse": null
-     },
-     {
-      "id": "R-598",
-      "etat": "acquis",
-      "reponse": null
-     }
-    ]
+    "depuis": []
    },
    {
-    "quoi": "The run: the torso facing the run comes (R-480), the gallop cannot be corrected (R-493, R-496), but a run that has the rhythm keeps it while taking the speed and the torso (R-499); the high step, the torso pivot and the speed command remain, which plateaus: the lag comes from when braking starts, not its rate (R-504); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492); it is not the foot, it is the policy (R-500), and a parent standing flat does not find walking, even with more exploration (R-507): start from walking; on H1, the speed command for the run is parked after three failures (R-504, R-514, R-518): neither budget, nor exposure, nor announcing makes braking start earlier; and the announcement had nothing to do with it: the resumed training collapsed, then relearned a different run (R-526); the speed command, parked after three resumptions without the critic, resumes in true continuation (R-546); in two continuations, H1 slows below 0.15 m/s 25 to 32 times out of 32 (R-557) and the loop closes on a single policy (R-559); what remains is the true stop, still and upright (R-560), and a runner’s arms: held out wide, they cancel the legs' yaw (R-561); the true stop resists the reward (R-551, R-560): we start from a successful stop (R-571); the arms come down when their form is paid for (R-561); the true stop within a single policy parked after three failures (R-571): composition, whose first second after the handover is to be paid for (R-587, R-589); the run goes straight, it pays for sideways speed (R-591); the pelvis turns up to 9°; the arms: paying for them longer no longer brings them down (R-576), the legs' twist first (R-595).",
+    "quoi": "The run: the torso facing the run comes (R-480), the gallop cannot be corrected (R-493, R-496), but a run that has the rhythm keeps it while taking the speed and the torso (R-499); the high step, the torso pivot and the speed command remain, which plateaus: the lag comes from when braking starts, not its rate (R-504); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492); it is not the foot, it is the policy (R-500), and a parent standing flat does not find walking, even with more exploration (R-507): start from walking; on H1, the speed command for the run is parked after three failures (R-504, R-514, R-518): neither budget, nor exposure, nor announcing makes braking start earlier; and the announcement had nothing to do with it: the resumed training collapsed, then relearned a different run (R-526); the speed command, parked after three resumptions without the critic, resumes in true continuation (R-546); in two continuations, H1 slows below 0.15 m/s 25 to 32 times out of 32 (R-557) and the loop closes on a single policy (R-559); what remains is the true stop, still and upright (R-560), and a runner’s arms: held out wide, they cancel the legs' yaw (R-561); the true stop resists the reward (R-551, R-560): we start from a successful stop (R-571); the arms come down when their form is paid for (R-561); the true stop within a single policy parked after three failures (R-571): composition, whose first second after the handover is to be paid for (R-587, R-589); the run goes straight, it pays for sideways speed (R-591); the pelvis turns up to 9°; the arms: paying for them longer no longer brings them down (R-576), the legs' twist first (R-595); a lower knee does not free the arms (R-595): the legs' twist itself next.",
     "pourquoi": "The run, stop, run-again loop closes by composition (R-470, R-478), but H1’s stride stays a gallop, right leg leading, and, at the stop, one arm stays held out.",
     "depuis": [
      {
@@ -3656,7 +3639,7 @@
     ]
    },
    {
-    "quoi": "The box movements on H1 and N0.1 (hold, carry); on N0.1, pushing comes (R-494), not stopping at a spot (R-498): composition (a receiving policy that takes over) usually stops it at its spot (R-501); but N0.1 falls one time in two on new starts: the receiving policy is the wall (R-511); it falls after a leg contact it had never learned (R-516); paid instead of ended, it recovers, but touches more (R-519); handing over once the cart has stopped helps (R-508).",
+    "quoi": "The box movements on H1 and N0.1 (hold, carry); on N0.1, pushing comes (R-494), not stopping at a spot (R-498): composition (a receiving policy that takes over) usually stops it at its spot (R-501); but N0.1 falls one time in two on new starts: the receiving policy is the wall (R-511); it falls after a leg contact it had never learned (R-516); paid instead of ended, it recovers, but touches more (R-519); handing over once the cart has stopped helps (R-508); the reception redone with its memory (R-588, R-603, queued).",
     "pourquoi": "Every movement on every body, by the same method.",
     "depuis": []
    },
@@ -3671,7 +3654,7 @@
     "depuis": []
    },
    {
-    "quoi": "Arms that work together without a boss: our rule beats the best planner face to face around a shared bin (R-549); the planner loses where its waiting falls, on the middle arms (R-562); next, one change at a time: the planner that reserves the zone step by step, then robots that walk; the order of departures within a step carries the mechanism (R-574); on seven new seeds, the middle first no longer helps in median, a two-mode effect (R-590): the rule stays ahead, its mechanism is to be found; on ten seeds: in the same direction, five times smaller (R-590, n = 10).",
+    "quoi": "Arms that work together without a boss: our rule beats the best planner face to face around a shared bin (R-549); the planner loses where its waiting falls, on the middle arms (R-562); next, one change at a time: the planner that reserves the zone step by step, then robots that walk; the order of departures within a step carries the mechanism (R-574); on seven new seeds, the middle first no longer helps in median, a two-mode effect (R-590): the rule stays ahead, its mechanism is to be found; on ten seeds: in the same direction, five times smaller (R-590, n = 10); the ends' margin does not predict out of sample (R-602): decide the order during planning.",
     "pourquoi": "Several robots in one space, without a central planner (P9).",
     "depuis": []
    },
@@ -3682,14 +3665,6 @@
    }
   ],
   "depuis": [
-   "R-598",
-   "R-600",
-   "R-588",
-   "R-601",
-   "R-585",
-   "R-592",
-   "R-602",
-   "R-604",
    "R-595"
   ],
   "brut": false
