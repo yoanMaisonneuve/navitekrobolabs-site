@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-29 21:40",
- "n_etudes": 230,
+ "calcule": "2026-12-29 21:57",
+ "n_etudes": 231,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -2213,10 +2213,9 @@
   "R-553": {
    "id": "R-553",
    "date": "2026-12-29",
-   "etat": "ouverte",
-   "resume": "G80S (G80 et un sac de 1 kg) : la vitesse prédite (0,701), debout, le score; le coût par la règle neuve",
-   "reponse": null,
-   "brut": true
+   "etat": "acquis",
+   "resume": "Notre grand robot porte maintenant un sac de 1 kg sur le dos, comme une seconde batterie : son seul examen, avant tout entraînement, prédisait qu’il marcherait à 0,70 m/s et que son entraînement coûterait 26 millions de décisions. Il marche à 0,67 et 0,69 m/s, debout 16 fois sur 16, et l’entraînement en a coûté 26,05.",
+   "reponse": "oui"
   },
   "R-559": {
    "id": "R-559",
@@ -2816,9 +2815,9 @@
    "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
    "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c’est elle qui bride la course de N0.1 (R-438). Aucun petit ensemble de servos plus forts ne suffit : les genoux seuls rendent 30 % du gain, les genoux et les hanches 45 % (R-441, R-444).",
    "brut": false,
-   "n": 32,
+   "n": 33,
    "compte": {
-    "acquis": 5,
+    "acquis": 6,
     "score": 10,
     "mur": 12,
     "retiree": 5
@@ -2951,6 +2950,10 @@
     {
      "id": "R-554",
      "etat": "mur"
+    },
+    {
+     "id": "R-553",
+     "etat": "acquis"
     }
    ]
   },

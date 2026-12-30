@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-29 21:40",
- "n_etudes": 230,
+ "calcule": "2026-12-29 21:57",
+ "n_etudes": 231,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -2213,10 +2213,9 @@
   "R-553": {
    "id": "R-553",
    "date": "2026-12-29",
-   "etat": "ouverte",
-   "resume": "G80S (G80 et un sac de 1 kg) : la vitesse prédite (0,701), debout, le score; le coût par la règle neuve",
-   "reponse": null,
-   "brut": true
+   "etat": "acquis",
+   "resume": "Our large robot now carries a 1 kg backpack, like a second battery: its examination alone, before any training, predicted it would walk at 0.70 m/s and that training would cost 26 million decisions. It walks at 0.67 and 0.69 m/s, standing 16 times out of 16, and training cost 26.05.",
+   "reponse": "oui"
   },
   "R-559": {
    "id": "R-559",
@@ -2816,9 +2815,9 @@
    "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
    "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). No small set of stronger servos is enough: the knees alone give back 30 % of the gain, the knees and the hips 45 % (R-441, R-444).",
    "brut": false,
-   "n": 32,
+   "n": 33,
    "compte": {
-    "acquis": 5,
+    "acquis": 6,
     "score": 10,
     "mur": 12,
     "retiree": 5
@@ -2951,6 +2950,10 @@
     {
      "id": "R-554",
      "etat": "mur"
+    },
+    {
+     "id": "R-553",
+     "etat": "acquis"
     }
    ]
   },

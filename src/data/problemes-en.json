@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-29 21:40",
+  "mis_a_jour": "2026-12-29 21:57",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -235,9 +235,10 @@
         "It also lacks the strength of the servos under the body's weight: that is what limits N0.1's run (R-438).",
         "A physical examination in the simulator (hip height and leg pivot, the fall with no torque, the knee under the body's weight, the torque needed to hold) sees what the declared description misses: it predicts N2's slowness (28.7% for 26.4 measured) and singles out N0.1 alone as limited. But no single leg length predicts the walk of all four bodies: replaying H1's walk on the body, a few seconds of computation, becomes the fifth test, and gives its cadence (R-534).",
         "A body never trained by the method, G80 (80 cm), enters through the examination and the replayed copy alone: its learned walk goes at 0.695 and 0.701 m/s for 0.701 predicted before any training, 16 robots out of 16 standing, with no hand tuning (R-536). The examination and the replayed copy become the entry rule.",
-        "A blind test: G92E, a body with proportions no known body has (a very long shin), whose copy had contradicted every similarity rule, walks at 0.718 and 0.706 m/s for 0.755 predicted by its examination before any training, 16 robots out of 16 standing, with no tuning (R-548). The entry rule holds beyond similarity."
+        "A blind test: G92E, a body with proportions no known body has (a very long shin), whose copy had contradicted every similarity rule, walks at 0.718 and 0.706 m/s for 0.755 predicted by its examination before any training, 16 robots out of 16 standing, with no tuning (R-548). The entry rule holds beyond similarity.",
+        "The entry rule also holds when the body differs in mass: G80S, our large robot carrying a 1 kg backpack (a mass distribution no known body has), walks at 0.671 and 0.686 m/s for 0.701 predicted before any training, 16 out of 16 standing (R-553)."
       ],
-      "en_cours": "A body that also differs in mass.",
+      "en_cours": "A body that separates the cost rules (a 2 kg backpack, or a light fast body); the film of G80S.",
       "prochaine_attaque": "Measure each body instead of declaring it: a physical exam in the simulator (hip height, fall time, joint speed under load, the torque needed to stand).",
       "etudes": [
         "R-426",
@@ -246,7 +247,8 @@
         "R-435",
         "R-534",
         "R-536",
-        "R-548"
+        "R-548",
+        "R-553"
       ],
       "pistes": [
         {
@@ -303,7 +305,8 @@
         "The price of G80's walk is predicted by the reference body the examination assigns to it (N0.1): 700 reached at 18 M, within the predicted range of 10 to 24 M (R-536).",
         "Cost is not predicted by the closest body outside similarity: G92E needed 34 and 40 M for 12.7 to 25.3 M predicted from G80, twice as much (R-548); cost has to be read from what the examination sees that is new (the higher cadence, the ankle load).",
         "On five bodies, no quantity from the examination predicts the price of a walk better than \"it costs about the same for everyone\": 10 to 20 M under the same recipe, twice that when the body ends just above the threshold; the closest-body rule is refuted (R-552).",
-        "The price of a walk cannot be read at the start of the run either: the evaluation at 8 million predicts it barely better than the constant, and worse outside walking; reading it within 30% takes 12 to 16 million, 60 to 80% of the price (R-554)."
+        "The price of a walk cannot be read at the start of the run either: the evaluation at 8 million predicts it barely better than the constant, and worse outside walking; reading it within 30% takes 12 to 16 million, 60 to 80% of the price (R-554).",
+        "A first correct point: the cost of G80S, predicted before any training from the power demanded at the knee on one foot (read in the examination), 26.0 M, measured 26.05 M; the rule still has only one anchor point (R-553)."
       ],
       "en_cours": "The cost bank (R-558, the background reserve): the spread of the price per body over ten more seeds.",
       "prochaine_attaque": "Test the invariance on a movement that is not locomotion.",
@@ -316,7 +319,8 @@
         "R-536",
         "R-548",
         "R-552",
-        "R-554"
+        "R-554",
+        "R-553"
       ],
       "pistes": [
         {

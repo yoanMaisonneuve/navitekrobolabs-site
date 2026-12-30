@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-29 21:40",
+  "mis_a_jour": "2026-12-29 21:57",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -238,9 +238,10 @@
         "Il lui manque aussi la force des servos sous le poids du corps : c'est elle qui borne la course de N0.1 (R-438).",
         "Un examen physique dans le simulateur (la hauteur de hanche et le pivot de la jambe, la chute sans couple, le genou sous le poids, le couple pour tenir) voit ce que la description déclarée rate : il prédit la lenteur de N2 (28,7 % pour 26,4 mesurés) et désigne N0.1 seul comme limité. Mais aucune longueur de jambe ne prédit la marche des quatre corps : rejouer la marche de H1 sur le corps, quelques secondes de calcul, devient la cinquième épreuve, et donne sa cadence (R-534).",
         "Un corps jamais entraîné par la méthode, G80 (80 cm), entre par l'examen et la copie rejouée seuls : sa marche apprise va à 0,695 et 0,701 m/s pour 0,701 prédits avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage à la main (R-536). L'examen et la copie rejouée deviennent la règle d'entrée.",
-        "Un test aveugle : G92E, un corps aux proportions qu'aucun corps connu n'a (un tibia très long), dont la copie avait démenti toutes les règles de similitude, marche à 0,718 et 0,706 m/s pour 0,755 prédits par son examen avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage (R-548). La règle d'entrée tient au-delà de la similitude."
+        "Un test aveugle : G92E, un corps aux proportions qu'aucun corps connu n'a (un tibia très long), dont la copie avait démenti toutes les règles de similitude, marche à 0,718 et 0,706 m/s pour 0,755 prédits par son examen avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage (R-548). La règle d'entrée tient au-delà de la similitude.",
+        "La règle d'entrée tient aussi quand le corps diffère par la masse : G80S, notre grand robot chargé d'un sac de 1 kg (une répartition de masse qu'aucun corps connu n'a), marche à 0,671 et 0,686 m/s pour 0,701 prédits avant tout entraînement, 16 sur 16 debout (R-553)."
       ],
-      "en_cours": "Un corps qui diffère aussi par la masse.",
+      "en_cours": "Un corps qui sépare les règles de coût (un sac de 2 kg, ou un corps léger et rapide) ; le film de G80S.",
       "prochaine_attaque": "Mesurer chaque corps au lieu de le déclarer : un examen physique dans le simulateur (la hauteur de hanche, le temps de chute, la vitesse des articulations sous charge, le couple pour tenir).",
       "etudes": [
         "R-426",
@@ -250,7 +251,8 @@
         "R-438",
         "R-534",
         "R-536",
-        "R-548"
+        "R-548",
+        "R-553"
       ],
       "pistes": [
         {
@@ -308,7 +310,8 @@
         "Le prix de la marche de G80 se prédit par le corps de référence que l'examen lui désigne (N0.1) : 700 atteint à 18 M, dans la fourchette prédite de 10 à 24 M (R-536).",
         "Le coût ne se prédit pas par le corps le plus proche hors de la similitude : G92E a demandé 34 et 40 M pour 12,7 à 25,3 M prédits d'après G80, deux fois plus (R-548) ; il faut lire le coût dans ce que l'examen voit de neuf (la cadence plus haute, la charge de la cheville).",
         "Sur cinq corps, aucune grandeur de l'examen ne prédit le prix d'une marche mieux que « ça coûte à peu près pareil pour tout le monde » : 10 à 20 M sous la même recette, le double quand le corps finit tout près du seuil ; la règle du corps le plus proche est réfutée (R-552).",
-        "Le prix d'une marche ne se lit pas non plus au début de la course : l'évaluation à 8 millions le prédit à peine mieux que la constante, et moins bien hors de la marche ; le lire à 30 % près demande 12 à 16 millions, 60 à 80 % du prix (R-554)."
+        "Le prix d'une marche ne se lit pas non plus au début de la course : l'évaluation à 8 millions le prédit à peine mieux que la constante, et moins bien hors de la marche ; le lire à 30 % près demande 12 à 16 millions, 60 à 80 % du prix (R-554).",
+        "Un premier point juste : le coût de G80S, prédit avant tout entraînement par la puissance demandée au genou sur un pied (lue à l'examen), 26,0 M, mesuré 26,05 M ; la règle n'a encore qu'un point d'appui (R-553)."
       ],
       "en_cours": "La banque des coûts (R-558, la réserve de fond) : la dispersion du prix par corps sur dix graines de plus.",
       "prochaine_attaque": "Éprouver l'invariance sur un geste qui n'est pas de la locomotion.",
@@ -323,7 +326,8 @@
         "R-536",
         "R-548",
         "R-552",
-        "R-554"
+        "R-554",
+        "R-553"
       ],
       "pistes": [
         {
