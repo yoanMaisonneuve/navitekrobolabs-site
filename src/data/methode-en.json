@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 12:51",
- "n_etudes": 264,
+ "calcule": "2026-12-30 15:19",
+ "n_etudes": 265,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -2431,6 +2431,13 @@
    "etat": "score",
    "resume": "To teach our 50 cm robot to carry its box, we trained it by restarting from the very moments when it lost it, just after the pick-up. It does better than the same training without those starts: 5 more complete chains out of 32. But not enough yet: it stays below its starting point, at a judge that places it at a variable distance from the box, which the next study identified as the real cause.",
    "reponse": null
+  },
+  "R-592": {
+   "id": "R-592",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Another way to correct the crab: pay for sideways speed, like our large humanoid’s run. The stilt-walker straightens, but slows down by 10 to 12%: at each step its body sways a little sideways, and it pays for that sway by walking more slowly. Paying for sideways position straightens it at no cost: that is what enters our recipe.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3201,9 +3208,9 @@
    "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
    "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
    "brut": false,
-   "n": 18,
+   "n": 19,
    "compte": {
-    "acquis": 6,
+    "acquis": 7,
     "score": 2,
     "processeur+": 5,
     "mur": 2,
@@ -3281,6 +3288,10 @@
     },
     {
      "id": "R-584",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-592",
      "etat": "acquis"
     }
    ]
@@ -3631,7 +3642,8 @@
    "R-600",
    "R-588",
    "R-601",
-   "R-585"
+   "R-585",
+   "R-592"
   ],
   "brut": false
  },

@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 12:51",
+  "mis_a_jour": "2026-12-30 15:19",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -261,7 +261,8 @@
         "The entry rule holds up to a load of 30% of the mass: our large robot with a 2 kg backpack walks at 0.688 and 0.679 m/s for 0.701 predicted before any training, 16 out of 16 standing (R-565).",
         "Our published walking speeds are right, but our robots move forward at a slant, like a crab: their body stays facing the walk, their route veers off by 1 to 7°; in 10 s, the stilt-walker drifts 87 cm sideways, the robot with the 2 kg backpack 68 cm. The reward only pays for progress forward; the side does not enter it. Drift now enters our judges (R-580).",
         "Walking at a slant can be corrected: paying for sideways position makes the stilt-walker walk straight, from 76 and 100 cm of drift in 10 s to 7 and 3 cm, without losing speed or balance. The payment enters our recipe; each published speed will come with its drift (R-581).",
-        "A body from another family, scaled up by 25% without changing its motors, walks at the speed its exam alone predicted (0.89 and 0.90 m/s for 0.88), standing, in the reference's form: our entry rule holds outside the family where it was born (R-586)."
+        "A body from another family, scaled up by 25% without changing its motors, walks at the speed its exam alone predicted (0.89 and 0.90 m/s for 0.88), standing, in the reference's form: our entry rule holds outside the family where it was born (R-586).",
+        "Paying for sideways speed at every instant also straightens the stilt-walker, but costs it 10 to 12% of its speed: it pays for the sway of its step by walking more slowly. Smoothed, it does not always straighten it. It is sideways position that should be paid for (R-592, with R-581)."
       ],
       "en_cours": "A new body from another family, predicted beforehand; the cost bank (R-558).",
       "prochaine_attaque": "Measure each body instead of declaring it: a physical exam in the simulator (hip height, fall time, joint speed under load, the torque needed to stand).",
@@ -277,7 +278,8 @@
         "R-565",
         "R-580",
         "R-581",
-        "R-586"
+        "R-586",
+        "R-592"
       ],
       "pistes": [
         {
@@ -892,7 +894,8 @@
         "Correction of R-570: the forgetting is not specific to one policy. Measured every 2 M, a resumption without the memory of training collapses at once two times out of three, depending on the seed, whatever the resumed policy, and does not recover within 20 M; the third does not collapse. The lost memory becomes the simplest cause again, to be measured (R-572).",
         "Our large humanoid's run goes straight (0.36° of route, 8 cm sideways over 13 m run): its reward pays for sideways speed, that of our walks does not. It is its pelvis that turns, up to 9°. Its published speed is its own to within 0.25%, except for one run that does not hold, corrected (R-591).",
         "Walking at a slant can be corrected: paying for sideways position makes the stilt-walker walk straight, from 76 and 100 cm of drift in 10 s to 7 and 3 cm, without losing speed or balance. The payment enters our recipe; each published speed will come with its drift (R-581).",
-        "Resuming a training without its memory (what the learner had learned to predict, and its momentum) makes our 50 cm robot's chain collapse right at the resumption: 0 out of 32, on two seeds; with its memory, it holds at every point (9 to 17 out of 32). The cause of the forgetting was the lost memory (R-588)."
+        "Resuming a training without its memory (what the learner had learned to predict, and its momentum) makes our 50 cm robot's chain collapse right at the resumption: 0 out of 32, on two seeds; with its memory, it holds at every point (9 to 17 out of 32). The cause of the forgetting was the lost memory (R-588).",
+        "Paying for sideways speed at every instant also straightens the stilt-walker, but costs it 10 to 12% of its speed: it pays for the sway of its step by walking more slowly. Smoothed, it does not always straighten it. It is sideways position that should be paid for (R-592, with R-581)."
       ],
       "en_cours": "Every resumption with its memory; H1's reception redone from a mother that carries it.",
       "prochaine_attaque": "The reference task for compute hours.",
@@ -914,7 +917,8 @@
         "R-572",
         "R-591",
         "R-581",
-        "R-588"
+        "R-588",
+        "R-592"
       ],
       "pistes": [
         {
