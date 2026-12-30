@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 07:11",
+ "calcule": "2026-12-30 07:47",
  "n_etudes": 251,
  "cases_possibles": 81,
  "compte": {
@@ -2325,7 +2325,7 @@
    "id": "R-575",
    "date": "2026-12-30",
    "etat": "acquis",
-   "resume": "With a foot 15 mm longer, our small robot’s run fell every time. We relearned its run on that foot: it holds, 32 and 30 times out of 32, at 64 cm/s, as well as with its original foot. So the long foot does not cost the run. But while running, its toe still rubs the ground.",
+   "resume": "With a foot 15 mm longer, our small robot’s run fell every time. We relearned its run on that foot: it holds, 32 and 30 times out of 32, at 64 cm/s, as well as with its original foot. So the long foot does not cost the run. But while running, its toe still rubs the ground. The film shows it up close: it is not rubbing in the air, it is the end of the push; the toe leaves the ground 80 ms after the rest of the foot, then never touches it again.",
    "reponse": "oui"
   },
   "R-591": {
@@ -3432,7 +3432,7 @@
    "On 28 and 29 December, true continuation reopens what was parked. H1’s speed command for the run is learned in two 40 M continuations: H1 slows below 0.15 m/s without falling 25 to 32 times out of 32, on all five seeds measured (R-555, R-556, R-557), and a single policy does the whole loop of running, slowing, restarting, 32 times out of 32 (R-559). But \"stopped\" is only that threshold: H1 trots in place, its torso swinging, and paying for stillness does not make it still (R-551); the true stop, still and upright, is the next question (R-560). A new body enters through its examination alone even when it resembles no other: the stilt-walker through its geometry (R-548), the robot with a 1 kg backpack through its mass (R-553) walk at the speed predicted before any training. The price, however, cannot be read from the cadence or from the start of the run (R-552, R-554); a new rule, the power demanded at the knee read in the examination, predicted it to within 0.2%, on a single anchor point (R-553). Around a shared bin, our rule beats the best planner (R-549): both make their arms wait almost as much, but the planner makes the middle ones wait, which carry the total time, and our rule the end ones (R-562). Two method mechanisms: a short trial run as a gate in front of every study, which stopped a faulty resumption within a minute (R-550, fixed and relaunched); twelve hours of reserve always at the end of the queue, so the tower is never idle again.",
    "The night of 29 to 30 December. N0.1’s foot: while walking too, it is its length that limits a push in the back, not the strength of its servos (the toe 10 mm longer: from 1 and 0 to 24 and 30 out of 32; servos twice as strong: 2 and 1); but its learned run tolerates no longer toe (R-564, R-573): the foot to print means relearning the walk and the run (R-566, R-575). H1’s true stop resists the reward: paying for stillness, then for posture, does nothing (R-551, R-560: no true stop in 640); we now start from a successful stop (R-571). Paying for a runner’s arm form lowers the arms at no cost to the run, without yet the opposition to the legs (R-561). Around a shared bin, what makes our rule win is isolated: the order of departures at each step, the middle before the ends; given alone to the best planner, it recovers 60% of its lag (R-567, R-569, R-574). A lesson of method: a cause published as likely an hour before the measurement that settled it turned out wrong (R-550, R-568); N0.8’s forgetting in R-543 is real and comes from the resumed policy (R-570); the text guard now refuses \"probably\" when the measurement is queued.",
    "On 30 December, until morning. H1’s true stop within a single policy is parked after three attacks (paying for stillness, paying for posture, starting from a successful stop: no true stop in 640, R-551, R-560, R-571); it goes through composition, which stops 85 times out of 160 and fails mostly in the first second after the handover, too late for the judge (R-587). H1’s arms come down when their runner’s form is paid for, at no cost to the run (R-561). N0.1’s foot: relearned on the long foot, the walk spends the length on walking and withstands the push poorly (R-566): withstanding must be learned, pushes in training (R-584, queued). The robot with the 2 kg backpack still walks at the predicted speed, but its price falls between our two rules: it rises less and less quickly (R-565; a saturating rule, R-582, queued). Our speeds are right, but our robots move at a slant (R-580). Two lessons of method: our high chances were too timid, now raised (R-577, R-579, decision 21); and N0.8’s forgetting on resumption belongs to no particular policy: without the memory of training, two resumptions out of three collapse depending on the seed (R-570 corrected by R-572; R-588 measures it).",
-   "On 30 December, at 7 a.m. N0.1’s long foot does not cost the run once relearned: 32 and 30 standing out of 32, at 64 cm/s, as on its own foot (R-575); but its toe rubs the ground while running, and withstanding in the walk remains to be learned (R-584, queued): the foot decision is near. H1’s run goes straight because its reward pays for sideways speed, our walks' does not (R-591): that is the crab’s mechanism, put to the test on a walk (R-592). And a thin margin did not hold: on seven new seeds, setting off the middle first no longer helps the planner in median (R-590); our rule stays ahead, but we no longer know why. Three studies today, three readings more accurate than the earlier ones."
+   "On 30 December, at 7 a.m. N0.1’s long foot does not cost the run once relearned: 32 and 30 standing out of 32, at 64 cm/s, as on its own foot (R-575); but its toe rubs the ground while running, and withstanding in the walk remains to be learned (R-584, queued): the foot decision is near. H1’s run goes straight because its reward pays for sideways speed, our walks' does not (R-591): that is the crab’s mechanism, put to the test on a walk (R-592). And a thin margin did not hold: on seven new seeds, setting off the middle first no longer helps the planner in median (R-590); our rule stays ahead, but we no longer know why. Three studies today, three readings more accurate than the earlier ones. (R-575’s film corrects this: the toe does not rub in the air; it leaves the ground 80 ms after the rest of the foot, at the end of the push.)"
   ],
   "cap": [
    {
@@ -3472,7 +3472,7 @@
     ]
    },
    {
-    "quoi": "N0.1’s foot to print: the toe 15 mm longer withstands the push in the back, but the walk and the run must be relearned on that foot (R-564, R-573, R-566, R-575); the decision is the founder’s; relearned on the long foot, the walk withstands the push poorly (R-566) and the frozen run falls (R-573): withstanding must be learned (R-584); relearned on the long foot, the run holds (R-575); its toe rubs.",
+    "quoi": "N0.1’s foot to print: the toe 15 mm longer withstands the push in the back, but the walk and the run must be relearned on that foot (R-564, R-573, R-566, R-575); the decision is the founder’s; relearned on the long foot, the walk withstands the push poorly (R-566) and the frozen run falls (R-573): withstanding must be learned (R-584); relearned on the long foot, the run holds (R-575); its toe rubs; the film: the end of the push, not rubbing in the air.",
     "pourquoi": "It is the robot we print: a single foot must serve for everything (P1).",
     "depuis": []
    }
@@ -3483,6 +3483,15 @@
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-575",
+   "src": "/methode/films/course-pied-long-r575.mp4",
+   "affiche": "/methode/films/course-pied-long-r575-affiche.jpg",
+   "titre": "A foot 15 mm longer: the relearned run holds",
+   "legende": "Simulated. Our small robot N0.1 (37.5 cm) runs, 80 cm/s requested, the same seed and the same start. On the left, its original foot (a 68 mm sole); on the right, a foot 15 mm longer (83 mm); the run relearned on each. Both hold: over 32 starts, 32 and 30 standing, at 62.6 and 64.9 cm/s. The orange spot: the long foot’s toe still touches the ground while the foot is lifted, about 80 ms, at the end of the push; then, in the air, it never touches the ground again. The slow motion is at a quarter speed, each frame a real state of the simulation.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-580",
    "src": "/methode/films/crabe-r580.mp4",

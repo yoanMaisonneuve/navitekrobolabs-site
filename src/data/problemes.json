@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 07:10",
+  "mis_a_jour": "2026-12-30 07:47",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -22,7 +22,8 @@
         "En marchant, ce qui empêche N0.1 de tenir une poussée dans le dos est la longueur de son pied, pas la force de ses SG90 : la pointe 10 mm plus longue fait passer les poussées tenues de 1 et 0 à 24 et 30 sur 32 ; doubler les servos, à 2 et 1. La marche apprise trébuche avec un pied plus long : il faut la réapprendre sur le pied qu'on imprimera (R-564).",
         "La course apprise de N0.1 ne tolère pas un pied plus long à la pointe : 31 robots sur 32 restent debout avec son pied, aucun avec la pointe 10 ou 15 mm plus longue ; elle tombe dès 5 mm. Le pied qui tient les poussées oblige donc à réapprendre aussi la course (R-573).",
         "Réapprise sur le pied 15 mm plus long, la marche de N0.1 tient la poussée de dos 14 et 3 fois sur 32, mieux que sur son pied (1 et 0) mais bien moins que la marche d'avant posée sur un pied plus long (24 et 30) : apprise pour ce pied, elle dépense la longueur à marcher. La tenue à une poussée doit être apprise, pas seulement le pied changé (R-566).",
-        "Réapprise sur le pied 15 mm plus long, la course de N0.1 tient aussi bien que sur son pied (32 et 30 debout sur 32, 64 cm/s) : le pied long ne coûte pas la course, une fois réapprise. Mais sa pointe frotte le sol dans 11 à 45 % des foulées (R-575)."
+        "Réapprise sur le pied 15 mm plus long, la course de N0.1 tient aussi bien que sur son pied (32 et 30 debout sur 32, 64 cm/s) : le pied long ne coûte pas la course, une fois réapprise. Mais sa pointe frotte le sol dans 11 à 45 % des foulées (R-575).",
+        "Le film de R-575 corrige la phrase d'avant : la pointe du pied long ne frotte pas en l'air ; elle reste au sol environ 80 ms après le reste du pied, à la fin de la poussée (sur les 32 départs, aucune ne retouche le sol en vol). Ce qui reste bas, c'est la garde de la pointe en vol (1,7 à 3,6 mm en médiane)."
       ],
       "en_cours": "Des poussées pendant l'apprentissage, sur le pied long contre le pied d'origine ; la course réapprise (R-575).",
       "prochaine_attaque": "Mesurer un vrai SG90 sur un banc (une charge connue, une vidéo) et mettre ses chiffres dans le simulateur.",
@@ -470,9 +471,10 @@
         "Pas de petit ensemble de servos qui suffise : les deux genoux seuls rendent 30 % du gain, les genoux et les hanches en tangage 45 % (R-444). Le genou compte le plus ; le gain entier ne vient qu'avec des servos plus forts presque partout.",
         "L'examen physique retrouve le genou de N0.1 limité sous le poids (0,93 du couple maximal pour tenir sur un pied), mais la puissance surestime son plafond (3,41 m/s pour 0,60) : il désigne le mur sans en donner la hauteur (R-534).",
         "La course apprise de N0.1 ne tolère pas un pied plus long à la pointe : 31 robots sur 32 restent debout avec son pied, aucun avec la pointe 10 ou 15 mm plus longue ; elle tombe dès 5 mm. Le pied qui tient les poussées oblige donc à réapprendre aussi la course (R-573).",
-        "Réapprise sur le pied 15 mm plus long, la course de N0.1 tient aussi bien que sur son pied (32 et 30 debout sur 32, 64 cm/s) : le pied long ne coûte pas la course, une fois réapprise. Mais sa pointe frotte le sol dans 11 à 45 % des foulées (R-575)."
+        "Réapprise sur le pied 15 mm plus long, la course de N0.1 tient aussi bien que sur son pied (32 et 30 debout sur 32, 64 cm/s) : le pied long ne coûte pas la course, une fois réapprise. Mais sa pointe frotte le sol dans 11 à 45 % des foulées (R-575).",
+        "Le film de R-575 corrige la phrase d'avant : la pointe du pied long ne frotte pas en l'air ; elle reste au sol environ 80 ms après le reste du pied, à la fin de la poussée (sur les 32 départs, aucune ne retouche le sol en vol). Ce qui reste bas, c'est la garde de la pointe en vol (1,7 à 3,6 mm en médiane)."
       ],
-      "en_cours": "Une course qui lève la pointe du pied long ; la décision du pied, avec la tenue apprise (R-584).",
+      "en_cours": "La garde de la pointe en vol (R-593, en préparation) ; la décision du pied, avec la tenue apprise (R-584).",
       "prochaine_attaque": "Mesurer un vrai servo plus fort sous charge, sur un banc : la simulation n'a plus de découpage utile à faire.",
       "etudes": [
         "R-265",

@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 07:10",
+  "mis_a_jour": "2026-12-30 07:47",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -22,7 +22,8 @@
         "While walking, what keeps N0.1 from withstanding a push in the back is the length of its foot, not the strength of its SG90s: a toe 10 mm longer takes the pushes withstood from 1 and 0 to 24 and 30 out of 32; doubling the servos, to 2 and 1. The learned walk trips with a longer foot: it has to be relearned on the foot we will print (R-564).",
         "N0.1's learned run does not tolerate a longer toe: 31 robots out of 32 stay up with its own foot, none with the toe 10 or 15 mm longer; it falls from 5 mm on. The foot that withstands pushes therefore means relearning the run too (R-573).",
         "Relearned on the foot 15 mm longer, N0.1's walk withstands the push in the back 14 and 3 times out of 32, better than on its own foot (1 and 0) but far less than the earlier walk placed on a longer foot (24 and 30): learned for this foot, it spends the length on walking. Withstanding a push has to be learned, not just the foot changed (R-566).",
-        "Relearned on the foot 15 mm longer, N0.1's run holds as well as on its own foot (32 and 30 standing out of 32, 64 cm/s): the long foot does not cost the run, once relearned. But its toe rubs the ground in 11 to 45% of strides (R-575)."
+        "Relearned on the foot 15 mm longer, N0.1's run holds as well as on its own foot (32 and 30 standing out of 32, 64 cm/s): the long foot does not cost the run, once relearned. But its toe rubs the ground in 11 to 45% of strides (R-575).",
+        "R-575's film corrects the previous sentence: the long foot's toe does not rub in the air; it stays on the ground about 80 ms after the rest of the foot, at the end of the push (over the 32 starts, none touches the ground again in flight). What stays low is the toe's clearance in flight (1.7 to 3.6 mm in median)."
       ],
       "en_cours": "Pushes during learning, on the long foot against the original foot; the relearned run (R-575).",
       "prochaine_attaque": "Measure a real SG90 on a bench (a known load, a video) and put its numbers into the simulator.",
@@ -461,9 +462,10 @@
         "No small set of servos is enough: the two knees alone give back 30 % of the gain, the knees and the hip pitch joints 45 % (R-444). The knee matters most; the full gain only comes with stronger servos almost everywhere.",
         "The physical examination finds N0.1's knee limited under its weight (0.93 of maximum torque to hold on one foot), but power overestimates its ceiling (3.41 m/s for 0.60): it points to the wall without giving its height (R-534).",
         "N0.1's learned run does not tolerate a longer toe: 31 robots out of 32 stay up with its own foot, none with the toe 10 or 15 mm longer; it falls from 5 mm on. The foot that withstands pushes therefore means relearning the run too (R-573).",
-        "Relearned on the foot 15 mm longer, N0.1's run holds as well as on its own foot (32 and 30 standing out of 32, 64 cm/s): the long foot does not cost the run, once relearned. But its toe rubs the ground in 11 to 45% of strides (R-575)."
+        "Relearned on the foot 15 mm longer, N0.1's run holds as well as on its own foot (32 and 30 standing out of 32, 64 cm/s): the long foot does not cost the run, once relearned. But its toe rubs the ground in 11 to 45% of strides (R-575).",
+        "R-575's film corrects the previous sentence: the long foot's toe does not rub in the air; it stays on the ground about 80 ms after the rest of the foot, at the end of the push (over the 32 starts, none touches the ground again in flight). What stays low is the toe's clearance in flight (1.7 to 3.6 mm in median)."
       ],
-      "en_cours": "A run that lifts the toe of the long foot; the foot decision, with withstanding learned (R-584).",
+      "en_cours": "The toe's clearance in flight (R-593, being prepared); the foot decision, with withstanding learned (R-584).",
       "prochaine_attaque": "Measure a real, stronger servo under load, on a bench: the simulation has no useful split left to make.",
       "etudes": [
         "R-265",
