@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 10:23",
- "n_etudes": 257,
+ "calcule": "2026-12-30 10:36",
+ "n_etudes": 258,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -255,6 +255,7 @@
   "N0.1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-584",
     "R-566",
     "R-564",
     "R-507",
@@ -2387,6 +2388,13 @@
    "etat": "acquis",
    "resume": "A robot we had never trained, a 2.5 kg backpack on its back. Before launching anything, three rules state what its training will cost: 13 to 25, 52, or 104 million decisions. It cost 54 and 58. The rule saying the price rises less and less quickly with the load is the only one that holds. And it walks at the predicted speed.",
    "reponse": "oui"
+  },
+  "R-584": {
+   "id": "R-584",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Our small robot fell when pushed in the back while walking; a longer foot helped it a little. We pushed it during its training, at random, four times per attempt. It learns to withstand, on either foot: 32 times out of 32 with the long foot, 30 out of 32 with its original foot. What withstood the push was the training, not the sole.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3149,9 +3157,9 @@
    "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
    "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
    "brut": false,
-   "n": 17,
+   "n": 18,
    "compte": {
-    "acquis": 5,
+    "acquis": 6,
     "score": 2,
     "processeur+": 5,
     "mur": 2,
@@ -3225,6 +3233,10 @@
     },
     {
      "id": "R-581",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-584",
      "etat": "acquis"
     }
    ]
@@ -3545,13 +3557,20 @@
    {
     "quoi": "N0.1’s foot to print: the toe 15 mm longer withstands the push in the back, but the walk and the run must be relearned on that foot (R-564, R-573, R-566, R-575); the decision is the founder’s; relearned on the long foot, the walk withstands the push poorly (R-566) and the frozen run falls (R-573): withstanding must be learned (R-584); relearned on the long foot, the run holds (R-575); its toe rubs; the film: the end of the push, not rubbing in the air; the toe lifts in flight (R-593); a step does not separate the feet below 5 mm, but no run passes 5 mm (R-594, R-596).",
     "pourquoi": "It is the robot we print: a single foot must serve for everything (P1).",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-584",
+      "etat": "acquis",
+      "reponse": null
+     }
+    ]
    }
   ],
   "depuis": [
    "R-581",
    "R-597",
-   "R-582"
+   "R-582",
+   "R-584"
   ],
   "brut": false
  },

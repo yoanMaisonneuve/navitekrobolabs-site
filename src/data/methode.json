@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 10:23",
- "n_etudes": 257,
+ "calcule": "2026-12-30 10:36",
+ "n_etudes": 258,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -255,6 +255,7 @@
   "N0.1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-584",
     "R-566",
     "R-564",
     "R-507",
@@ -2387,6 +2388,13 @@
    "etat": "acquis",
    "resume": "Un robot que nous n’avions jamais entraîné, un sac de 2,5 kg au dos. Avant de lancer quoi que ce soit, trois règles annoncent combien coûtera son apprentissage : 13 à 25, 52, ou 104 millions de décisions. Il en a coûté 54 et 58. La règle qui dit que le prix monte de moins en moins vite avec la charge est la seule qui tient. Et il marche à la vitesse prédite.",
    "reponse": "oui"
+  },
+  "R-584": {
+   "id": "R-584",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Notre petit robot tombait quand on le poussait dans le dos en marchant ; un pied plus long l’aidait un peu. Nous l’avons poussé pendant son apprentissage, au hasard, quatre fois par essai. Il apprend à tenir, sur l’un ou l’autre pied : 32 fois sur 32 avec le pied long, 30 sur 32 avec son pied d’origine. Ce qui tenait la poussée, c’était l’apprentissage, pas la semelle.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3149,9 +3157,9 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 17,
+   "n": 18,
    "compte": {
-    "acquis": 5,
+    "acquis": 6,
     "score": 2,
     "processeur+": 5,
     "mur": 2,
@@ -3225,6 +3233,10 @@
     },
     {
      "id": "R-581",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-584",
      "etat": "acquis"
     }
    ]
@@ -3545,13 +3557,20 @@
    {
     "quoi": "Le pied de N0.1 à imprimer : la pointe 15 mm plus longue tient la poussée de dos, mais la marche et la course doivent être réapprises sur ce pied (R-564, R-573, R-566, R-575) ; la décision est au fondateur ; réapprise sur le pied long, la marche tient mal la poussée (R-566) et la course figée tombe (R-573) : la tenue doit s’apprendre (R-584) ; réapprise sur le pied long, la course tient (R-575) ; sa pointe frotte ; le film : la fin de la poussée, pas un frottement en l’air ; la pointe se lève en vol (R-593) ; une marche ne départage pas les pieds sous 5 mm, mais aucune course ne passe 5 mm (R-594, R-596).",
     "pourquoi": "C’est le robot qu’on imprime : un seul pied doit servir à tout (P1).",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-584",
+      "etat": "acquis",
+      "reponse": null
+     }
+    ]
    }
   ],
   "depuis": [
    "R-581",
    "R-597",
-   "R-582"
+   "R-582",
+   "R-584"
   ],
   "brut": false
  },
