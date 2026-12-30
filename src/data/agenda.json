@@ -6993,6 +6993,293 @@
    ],
    "erreurs": "Nos fautes du jour : une étude scellée sans essayer la reprise a planté en une minute (une course de deux millions passe maintenant devant chaque étude, et en a déjà sauvé une autre) ; deux agents ont effacé des fichiers qu'ils venaient de créer ; et la nuit suivante, une coupure de crédits a laissé la carte graphique sans travail 35 heures : douze heures de travail attendent maintenant toujours en fin de file.",
    "ensuite": "La nuit : la consigne apprise tient-elle sur trois entraînements neufs ? Courir, s'arrêter et repartir sur une seule politique ?"
+  },
+  {
+   "date": "2026-12-29",
+   "titre": "H1 apprend à ralentir jusqu'à presque l'arrêt ; un robot chargé d'un sac marche à la vitesse prédite ; où le meilleur planificateur perd son temps",
+   "ecrit": "2026-12-29 22:53",
+   "chiffres": [
+    {
+     "n": "16",
+     "quoi": "courses sur la carte graphique"
+    },
+    {
+     "n": "3,5 h",
+     "quoi": "de calcul sur 22,9 h"
+    },
+    {
+     "n": "0",
+     "quoi": "verdict confirmé par la forme, image par image"
+    },
+    {
+     "n": "26,05",
+     "quoi": "millions de décisions pour entraîner le robot au sac, quand son examen en prédisait 26,0 avant tout entraînement (un premier point)"
+    }
+   ],
+   "frise": {
+    "fin": 1373,
+    "courses": [
+     {
+      "d": 1161.0,
+      "f": 1162.0,
+      "e": "R-551",
+      "nom": "HB-h1-course_arret-CZ-5511000",
+      "ok": true
+     },
+     {
+      "d": 1162.0,
+      "f": 1180.0,
+      "e": "R-551",
+      "nom": "HB-h1-course_arret-CZ-5511011",
+      "ok": true
+     },
+     {
+      "d": 1180.0,
+      "f": 1198.0,
+      "e": "R-551",
+      "nom": "HB-h1-course_arret-CZ-5511021",
+      "ok": true
+     },
+     {
+      "d": 1198.0,
+      "f": 1217.0,
+      "e": "R-551",
+      "nom": "HB-h1-course_arret-CZ-5511012",
+      "ok": true
+     },
+     {
+      "d": 1217.0,
+      "f": 1235.0,
+      "e": "R-551",
+      "nom": "HB-h1-course_arret-CZ-5511022",
+      "ok": true
+     },
+     {
+      "d": 1235.0,
+      "f": 1253.0,
+      "e": "R-557",
+      "nom": "HB-h1-course_rythme-CZ-557021",
+      "ok": true
+     },
+     {
+      "d": 1253.0,
+      "f": 1271.0,
+      "e": "R-557",
+      "nom": "HB-h1-course_rythme-CZ-557022",
+      "ok": true
+     },
+     {
+      "d": 1271.0,
+      "f": 1288.0,
+      "e": "R-557",
+      "nom": "HB-h1-course_rythme-CZ-557023",
+      "ok": true
+     },
+     {
+      "d": 1289.0,
+      "f": 1289.0,
+      "e": "R-553",
+      "nom": "HB-g80s-walk-SC-553000",
+      "ok": true
+     },
+     {
+      "d": 1289.0,
+      "f": 1301.0,
+      "e": "R-553",
+      "nom": "HB-g80s-walk-SC-553001",
+      "ok": true
+     },
+     {
+      "d": 1301.0,
+      "f": 1313.0,
+      "e": "R-553",
+      "nom": "HB-g80s-walk-SC-553002",
+      "ok": true
+     },
+     {
+      "d": 1313.0,
+      "f": 1314.0,
+      "e": "R-550",
+      "nom": "HB-n08-relais_banque-CZ-550100",
+      "ok": true
+     },
+     {
+      "d": 1314.0,
+      "f": 1332.0,
+      "e": "R-550",
+      "nom": "HB-n08-relais_banque-CZ-550111",
+      "ok": true
+     },
+     {
+      "d": 1332.0,
+      "f": 1349.0,
+      "e": "R-550",
+      "nom": "HB-n08-relais_banque-CZ-550121",
+      "ok": true
+     },
+     {
+      "d": 1349.0,
+      "f": 1366.0,
+      "e": "R-550",
+      "nom": "HB-n08-relais_banque-CZ-550112",
+      "ok": true
+     },
+     {
+      "d": 1366.0,
+      "f": 1373.0,
+      "e": "R-550",
+      "nom": "HB-n08-relais_banque-CZ-550122",
+      "ok": true
+     }
+    ],
+    "etudes": [
+     {
+      "id": "R-551",
+      "nom": "Payer l'arrêt",
+      "n": 5,
+      "heures": 1.2,
+      "couleur": 1
+     },
+     {
+      "id": "R-557",
+      "nom": "La consigne, deuxième entraînement",
+      "n": 3,
+      "heures": 0.9,
+      "couleur": 2
+     },
+     {
+      "id": "R-553",
+      "nom": "Le randonneur",
+      "n": 3,
+      "heures": 0.4,
+      "couleur": 3
+     },
+     {
+      "id": "R-550",
+      "nom": "La chaîne en continuant",
+      "n": 5,
+      "heures": 1.0,
+      "couleur": 4
+     }
+    ]
+   },
+   "frise_legende": "Une rangée par étude, une barre par course d'apprentissage ; « Autres essais » regroupe aussi des essais privés.",
+   "graphiques": [
+    {
+     "type": "barres",
+     "titre": "Ralentir jusqu'à presque l'arrêt est une affaire de temps",
+     "legende": "Après la rampe de la consigne, combien de fois sur 32 notre grand humanoïde passe sous 0,15 m/s sans tomber : après un entraînement avec la mémoire de l'apprentissage, puis après un deuxième. Il trottine encore sur place : le vrai arrêt, immobile et droit, s'apprend cette nuit.",
+     "axe_y": "sous 0,15 m/s, debout (sur 32)",
+     "unite": "",
+     "series": [
+      {
+       "nom": "après un entraînement"
+      },
+      {
+       "nom": "après deux"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "graine 1",
+       "valeurs": [
+        19.7,
+        30.7
+       ]
+      },
+      {
+       "nom": "graine 2",
+       "valeurs": [
+        13.0,
+        24.6
+       ]
+      },
+      {
+       "nom": "graine 3",
+       "valeurs": [
+        30.6,
+        31.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Un sac de 1 kg au dos, et la vitesse prédite quand même",
+     "legende": "Notre robot de 80 cm porte un sac de 1 kg, 15 % de sa masse, une répartition qu'aucun de nos robots n'a. Sa vitesse de marche, prédite par son seul examen avant tout entraînement, puis apprise sans aucun réglage (m/s) ; debout 16 fois sur 16.",
+     "axe_y": "vitesse (m/s)",
+     "unite": "m/s",
+     "series": [
+      {
+       "nom": "prédite"
+      },
+      {
+       "nom": "apprise, graine 1"
+      },
+      {
+       "nom": "apprise, graine 2"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "le robot au sac",
+       "valeurs": [
+        0.701,
+        0.671,
+        0.686
+       ]
+      }
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Où le meilleur planificateur perd son temps",
+     "legende": "Des bras en rangs face à face autour d'un bac commun. Les deux font attendre leurs bras presque autant ; mais le planificateur fait attendre ceux du milieu, qui portent le temps total, et notre règle simple ceux des bouts. L'attente du bras qui fixe la fin du travail, en secondes, sur cinq graines.",
+     "axe_y": "attente du bras qui fixe la fin (s)",
+     "unite": "s",
+     "series": [
+      {
+       "nom": "attente"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "notre règle",
+       "valeurs": [
+        7.8
+       ]
+      },
+      {
+       "nom": "le meilleur planificateur",
+       "valeurs": [
+        62.5
+       ]
+      }
+     ]
+    }
+   ],
+   "films": [
+    {
+     "titre": "Le robot au sac, à la vitesse prédite",
+     "legende": "Un sac de 1 kg au dos, 15 % de sa masse : son seul examen prédisait 0,701 m/s avant tout entraînement ; il marche à 0,671. À droite, ce que l'examen avait lu.",
+     "src": "/agenda/2026-12-29/marche-g80s-r553.mp4",
+     "affiche": "/agenda/2026-12-29/marche-g80s-r553-affiche.jpg"
+    },
+    {
+     "titre": "Ralentir jusqu'à presque l'arrêt",
+     "legende": "Notre grand humanoïde court, puis on lui demande de ralentir : avec la mémoire de son entraînement, il passe sous 0,15 m/s sans tomber. Il trottine encore sur place, le torse en balance.",
+     "src": "/agenda/2026-12-29/consigne-h1-r556.mp4",
+     "affiche": "/agenda/2026-12-29/consigne-h1-r556-affiche.jpg"
+    },
+    {
+     "titre": "Courir, ralentir, repartir",
+     "legende": "Une seule politique fait la boucle entière, 32 fois sur 32 : courir, ralentir jusqu'à trottiner sur place, repartir.",
+     "src": "/agenda/2026-12-29/boucle-h1-r559.mp4",
+     "affiche": "/agenda/2026-12-29/boucle-h1-r559-affiche.jpg"
+    }
+   ],
+   "erreurs": "Nos fautes du jour : nous avions écrit que H1 « s'arrête debout » ; le film montre qu'il trottine sur place, le torse en balance. Le mot voulait dire « sous 0,15 m/s », et nos textes le disent maintenant. Et la première reprise de la chaîne entière (marcher, porter, monter) ne repartait pas à l'identique : un réglage du port remettait à zéro une partie de la politique ; la courte course d'essai placée devant l'étude l'a attrapé en quelques minutes, puis tout a été corrigé et relancé.",
+   "ensuite": "La nuit : H1 apprend-il le vrai arrêt, immobile et droit, quand on paie sa posture ? Court-il avec les bras d'un coureur sans perdre la course ? Notre petit robot réapprendra à marcher sur un pied 15 mm plus long à la pointe, celui qui tient les poussées dans le dos. Puis douze heures de réserve : le prix de la marche de chaque robot, sur dix graines."
   }
  ]
 }
