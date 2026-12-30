@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 16:39",
+  "mis_a_jour": "2026-12-30 16:41",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -133,9 +133,10 @@
         "Slowing to a stop without falling (below 0.15 m/s) is a matter of time: after two 40 M trainings with the memory of learning, H1 does it 25 to 32 times out of 32, on all five seeds measured (R-556, R-557).",
         "Paying for the posture of the stop (both feet on the ground, the torso upright) does not make H1 still: no true stop in 640 starts, its two feet never on the ground together, as without this payment; yet the reward pays it twice as much as the trot. Going from trotting to standing on both feet is a change of mode the reward does not make it find (R-560).",
         "Even when half of its training episodes start in a true stop, H1's run does not keep it: no true stop in 640 starts. After three attacks (paying for stillness, paying for posture, starting from the stop), the true stop within a single policy is parked; it goes through composition, where a receiving policy takes over at the stop (R-571).",
-        "The composition that truly stops (85 times out of 160) fails mostly in the first second after the handover: its robots become just as still, but too late for the judge's window; tuning the handover recovers almost none (R-587)."
+        "The composition that truly stops (85 times out of 160) fails mostly in the first second after the handover: its robots become just as still, but too late for the judge's window; tuning the handover recovers almost none (R-587).",
+        "Filling a training's memory without moving it forward (the learned critic and momentum, the actor frozen), then resuming: our large humanoid's reception still collapses right at the resumption. The memory that protects is that of a real training (R-603)."
       ],
-      "en_cours": "Resume the receiving policy, paying for trunk stillness from 0.6 s after the handover, against its witness.",
+      "en_cours": "H1's reception learned from scratch with the first-second term, or the collapse's cause read in the smoke run.",
       "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, it is not the foot (the ankle never at its stop) but the policy (R-500); a parent standing flat does not find walking in 40 M: the exploration noise of a start from scratch (R-507), or posture paid for while walking on 487001.",
       "etudes": [
         "R-424",
@@ -177,7 +178,8 @@
         "R-557",
         "R-560",
         "R-571",
-        "R-587"
+        "R-587",
+        "R-603"
       ],
       "pistes": [
         {
@@ -905,7 +907,8 @@
         "Walking at a slant can be corrected: paying for sideways position makes the stilt-walker walk straight, from 76 and 100 cm of drift in 10 s to 7 and 3 cm, without losing speed or balance. The payment enters our recipe; each published speed will come with its drift (R-581).",
         "Resuming a training without its memory (what the learner had learned to predict, and its momentum) makes our 50 cm robot's chain collapse right at the resumption: 0 out of 32, on two seeds; with its memory, it holds at every point (9 to 17 out of 32). The cause of the forgetting was the lost memory (R-588).",
         "Paying for sideways speed at every instant also straightens the stilt-walker, but costs it 10 to 12% of its speed: it pays for the sway of its step by walking more slowly. Smoothed, it does not always straighten it. It is sideways position that should be paid for (R-592, with R-581).",
-        "On our small robot, sideways drift is small and changes from one redone run to the next (7 to 28 cm in 10 s, same recipe, same seed): the side payment that straightens the stilt-walker has nothing to correct there, and might cost a little withstanding (R-599)."
+        "On our small robot, sideways drift is small and changes from one redone run to the next (7 to 28 cm in 10 s, same recipe, same seed): the side payment that straightens the stilt-walker has nothing to correct there, and might cost a little withstanding (R-599).",
+        "Filling a training's memory without moving it forward (the learned critic and momentum, the actor frozen), then resuming: our large humanoid's reception still collapses right at the resumption. The memory that protects is that of a real training (R-603)."
       ],
       "en_cours": "Every resumption with its memory; H1's reception redone from a mother that carries it.",
       "prochaine_attaque": "The reference task for compute hours.",
@@ -929,7 +932,8 @@
         "R-581",
         "R-588",
         "R-592",
-        "R-599"
+        "R-599",
+        "R-603"
       ],
       "pistes": [
         {

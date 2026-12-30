@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 16:39",
+  "mis_a_jour": "2026-12-30 16:41",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -133,9 +133,10 @@
         "Ralentir jusqu'à l'arrêt sans tomber (sous 0,15 m/s) est une affaire de temps : après deux entraînements de 40 M avec la mémoire de l'apprentissage, H1 y arrive 25 à 32 fois sur 32, sur les cinq graines mesurées (R-556, R-557).",
         "Payer la posture de l'arrêt (les deux pieds au sol, le torse droit) ne fait pas s'immobiliser H1 : aucun vrai arrêt sur 640 départs, ses deux pieds jamais au sol ensemble, comme sans ce paiement ; la récompense le paie pourtant deux fois plus que le trot. Passer du trot à l'appui sur deux pieds est un changement de mode qu'elle ne fait pas trouver (R-560).",
         "Même quand la moitié de ses essais d'entraînement commencent dans un vrai arrêt, la course de H1 ne le garde pas : aucun vrai arrêt sur 640 départs. Après trois attaques (payer l'immobilité, payer la posture, partir de l'arrêt), le vrai arrêt dans une seule politique est parqué ; il passe par la composition, où une politique de réception prend la main à l'arrêt (R-571).",
-        "La composition qui s'arrête vraiment (85 fois sur 160) rate surtout par la première seconde après le relais : ses robots s'immobilisent aussi bien, mais trop tard pour la fenêtre du juge ; régler le relais n'en rattrape presque aucun (R-587)."
+        "La composition qui s'arrête vraiment (85 fois sur 160) rate surtout par la première seconde après le relais : ses robots s'immobilisent aussi bien, mais trop tard pour la fenêtre du juge ; régler le relais n'en rattrape presque aucun (R-587).",
+        "Remplir la mémoire d'un apprentissage sans le faire avancer (le critique et l'élan appris, l'acteur gelé), puis reprendre : la réception de notre grand humanoïde s'effondre quand même dès la reprise. La mémoire qui protège est celle d'un vrai entraînement (R-603)."
       ],
-      "en_cours": "Reprendre la politique de réception en payant l'immobilité du tronc dès 0,6 s après le relais, contre son témoin.",
+      "en_cours": "La réception de H1 apprise de zéro avec le terme de la première seconde, ou la cause de l'effondrement lue dans la fumée.",
       "prochaine_attaque": "Le rythme de la course : chaque pied posé à mi-foulée de l'autre (R-480 a redressé le torse ; R-493 a équilibré le pied devant, pas le rythme, qui reste un galop ; payer l'instant des poses en reprise ne le défait pas, R-496 ; une course qui a déjà le rythme le garde, R-499) : suivre la consigne (ralentir en la suivant, s'arrêter sans tomber), puis le pas haut et le pivot du torse ; les bras au repos à l'arrêt viennent (R-484), le torse face aux hanches si l'on paie sa torsion (R-491) ; il reste le penché en arrière (27 à 31°) à payer, et la torsion au passage de la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, ce n'est pas le pied (la cheville jamais en butée) mais la politique (R-500) ; une mère debout à plat ne trouve pas la marche en 40 M : le bruit d'exploration d'un départ de zéro (R-507), ou la posture payée en marchant sur 487001.",
       "etudes": [
         "R-424",
@@ -177,7 +178,8 @@
         "R-557",
         "R-560",
         "R-571",
-        "R-587"
+        "R-587",
+        "R-603"
       ],
       "pistes": [
         {
@@ -915,7 +917,8 @@
         "La marche de biais se corrige : payer la position de côté fait marcher l'échassier droit, de 76 et 100 cm de dérive en 10 s à 7 et 3 cm, sans perdre la vitesse ni l'équilibre. Le paiement entre dans notre recette ; chaque vitesse publiée viendra avec sa dérive (R-581).",
         "Reprendre un entraînement sans sa mémoire (ce que l'apprenti a appris à prévoir, et son élan) fait s'effondrer la chaîne de notre robot de 50 cm dès la reprise : 0 sur 32, sur deux graines ; avec sa mémoire, elle tient à chaque point (9 à 17 sur 32). La cause de l'oubli était la mémoire perdue (R-588).",
         "Payer la vitesse de côté à chaque instant redresse aussi l'échassier, mais lui coûte 10 à 12 % de sa vitesse : il paie le balancement de son pas en marchant moins vite. Lissée, elle ne le redresse pas toujours. C'est la position de côté qu'il faut payer (R-592, avec R-581).",
-        "Sur notre petit robot, la dérive de côté est petite et change d'une course refaite à l'autre (de 7 à 28 cm en 10 s, même recette, même graine) : le paiement du côté qui redresse l'échassier n'y a rien à corriger, et pourrait coûter un peu de tenue (R-599)."
+        "Sur notre petit robot, la dérive de côté est petite et change d'une course refaite à l'autre (de 7 à 28 cm en 10 s, même recette, même graine) : le paiement du côté qui redresse l'échassier n'y a rien à corriger, et pourrait coûter un peu de tenue (R-599).",
+        "Remplir la mémoire d'un apprentissage sans le faire avancer (le critique et l'élan appris, l'acteur gelé), puis reprendre : la réception de notre grand humanoïde s'effondre quand même dès la reprise. La mémoire qui protège est celle d'un vrai entraînement (R-603)."
       ],
       "en_cours": "Toute reprise avec sa mémoire ; la réception de H1 refaite d'une mère qui la porte.",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
@@ -939,7 +942,8 @@
         "R-581",
         "R-588",
         "R-592",
-        "R-599"
+        "R-599",
+        "R-603"
       ],
       "pistes": [
         {
