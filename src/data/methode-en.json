@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 10:55",
- "n_etudes": 258,
+ "calcule": "2026-12-30 11:02",
+ "n_etudes": 259,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -641,6 +641,7 @@
   "N2|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-586",
     "R-558",
     "R-534",
     "R-435",
@@ -2395,6 +2396,13 @@
    "etat": "acquis",
    "resume": "Our small robot fell when pushed in the back while walking; a longer foot helped it a little. We pushed it during its training, at random, four times per attempt. It learns to withstand, on either foot: 32 times out of 32 with the long foot, 30 out of 32 with its original foot. What withstood the push was the training, not the sole.",
    "reponse": null
+  },
+  "R-586": {
+   "id": "R-586",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "A robot from another family, scaled up by a quarter without changing its motors. Before any training, its exam announces its speed: 0.88 m/s. It walks at 0.89 and 0.90, standing, in the right form. But its training price, 24 and 30 million decisions, fits none of our rules: they come from robots that lack both strength and speed; this one lacks only strength.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2999,9 +3007,9 @@
    "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
    "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). No small set of stronger servos is enough: the knees alone give back 30 % of the gain, the knees and the hips 45 % (R-441, R-444).",
    "brut": false,
-   "n": 35,
+   "n": 36,
    "compte": {
-    "acquis": 8,
+    "acquis": 9,
     "score": 10,
     "mur": 12,
     "retiree": 5
@@ -3145,6 +3153,10 @@
     },
     {
      "id": "R-582",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-586",
      "etat": "acquis"
     }
    ]
@@ -3546,6 +3558,11 @@
       "id": "R-582",
       "etat": "acquis",
       "reponse": "oui"
+     },
+     {
+      "id": "R-586",
+      "etat": "acquis",
+      "reponse": "oui"
      }
     ]
    },
@@ -3570,7 +3587,8 @@
    "R-581",
    "R-597",
    "R-582",
-   "R-584"
+   "R-584",
+   "R-586"
   ],
   "brut": false
  },

@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 10:36",
+  "mis_a_jour": "2026-12-30 11:02",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -263,7 +263,8 @@
         "La règle d'entrée tient aussi quand le corps diffère par la masse : G80S, notre grand robot chargé d'un sac de 1 kg (une répartition de masse qu'aucun corps connu n'a), marche à 0,671 et 0,686 m/s pour 0,701 prédits avant tout entraînement, 16 sur 16 debout (R-553).",
         "La règle d'entrée tient jusqu'à une charge de 30 % de la masse : notre grand robot avec un sac de 2 kg marche à 0,688 et 0,679 m/s pour 0,701 prédits avant tout entraînement, 16 sur 16 debout (R-565).",
         "Nos vitesses de marche publiées sont justes, mais nos robots avancent de biais, comme un crabe : leur corps reste face à la marche, leur route s'en écarte de 1 à 7° ; en 10 s, l'échassier dérive de 87 cm de côté, le robot au sac de 2 kg de 68 cm. La récompense ne paie que l'avance ; le côté n'y entre pas. La dérive entre désormais dans nos juges (R-580).",
-        "La marche de biais se corrige : payer la position de côté fait marcher l'échassier droit, de 76 et 100 cm de dérive en 10 s à 7 et 3 cm, sans perdre la vitesse ni l'équilibre. Le paiement entre dans notre recette ; chaque vitesse publiée viendra avec sa dérive (R-581)."
+        "La marche de biais se corrige : payer la position de côté fait marcher l'échassier droit, de 76 et 100 cm de dérive en 10 s à 7 et 3 cm, sans perdre la vitesse ni l'équilibre. Le paiement entre dans notre recette ; chaque vitesse publiée viendra avec sa dérive (R-581).",
+        "Un corps d'une autre famille, agrandi de 25 % sans changer ses moteurs, marche à la vitesse que son seul examen prédisait (0,89 et 0,90 m/s pour 0,88), debout, dans la forme de la référence : notre règle d'entrée tient hors de la famille où elle est née (R-586)."
       ],
       "en_cours": "Un corps neuf d'une autre famille, prédit avant ; la banque des coûts (R-558).",
       "prochaine_attaque": "Mesurer chaque corps au lieu de le déclarer : un examen physique dans le simulateur (la hauteur de hanche, le temps de chute, la vitesse des articulations sous charge, le couple pour tenir).",
@@ -279,7 +280,8 @@
         "R-553",
         "R-565",
         "R-580",
-        "R-581"
+        "R-581",
+        "R-586"
       ],
       "pistes": [
         {
@@ -340,9 +342,10 @@
         "Le prix d'une marche ne se lit pas non plus au début de la course : l'évaluation à 8 millions le prédit à peine mieux que la constante, et moins bien hors de la marche ; le lire à 30 % près demande 12 à 16 millions, 60 à 80 % du prix (R-554).",
         "Un premier point juste : le coût de G80S, prédit avant tout entraînement par la puissance demandée au genou sur un pied (lue à l'examen), 26,0 M, mesuré 26,05 M ; la règle n'a encore qu'un point d'appui (R-553).",
         "Le prix ne suit pas une loi de puissance fixe : sur notre grand robot chargé de 0, 1 et 2 kg, l'entraînement coûte 18,1, 26,05 et 40,0 millions de décisions ; il monte de moins en moins vite. La règle à deux points d'appui prédisait 65,3 pour 2 kg (39 % de trop), l'ancienne règle 12,7 à 25,3 (trop peu) (R-565).",
-        "Le prix d'apprendre à marcher se prédit avant de le payer, sur un corps que nos règles n'avaient jamais vu (un sac de 2,5 kg, 39 % de la masse du robot) : notre règle prédisait 52 millions de décisions, il en a fallu 54 et 58 ; les deux autres règles disaient 104 et 13 à 25. Le prix monte de moins en moins vite avec la charge (R-582)."
+        "Le prix d'apprendre à marcher se prédit avant de le payer, sur un corps que nos règles n'avaient jamais vu (un sac de 2,5 kg, 39 % de la masse du robot) : notre règle prédisait 52 millions de décisions, il en a fallu 54 et 58 ; les deux autres règles disaient 104 et 13 à 25. Le prix monte de moins en moins vite avec la charge (R-582).",
+        "Mais son prix, 24 et 30 millions de décisions, échappe à nos trois règles : elles viennent d'une famille où les corps manquent à la fois de force et de vitesse ; celui-ci ne manque que de force. Il faut une règle pour ce régime (R-586)."
       ],
-      "en_cours": "La même règle sur un corps d'une autre famille, prédit avant (R-586) ; la banque des coûts (R-558).",
+      "en_cours": "Une règle du prix pour les corps limités en force seulement ; la banque des coûts (R-558).",
       "prochaine_attaque": "Éprouver l'invariance sur un geste qui n'est pas de la locomotion.",
       "etudes": [
         "R-423",
@@ -358,7 +361,8 @@
         "R-554",
         "R-553",
         "R-565",
-        "R-582"
+        "R-582",
+        "R-586"
       ],
       "pistes": [
         {
