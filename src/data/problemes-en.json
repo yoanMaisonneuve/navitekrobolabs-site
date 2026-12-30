@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 07:58",
+  "mis_a_jour": "2026-12-30 08:21",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -400,9 +400,10 @@
         "Without this reference, N2 walks at an angle, its torso turned 30 to 40°, because the task pays only for moving forward (the film of R-431).",
         "With the reference, N2 walks with the form: 16 robots out of 16 standing, 0.79 m/s, heading straight, within 0.04 rad of the human walk (R-435).",
         "So far the form exists only for walking.",
-        "Paying for a runner's arm form lowers the arms at no cost to H1's run: the hand above the shoulder goes from nearly a quarter of the time to almost never on one seed, speed and speed command intact; but not yet to a runner's form, and the arms do not yet oppose the legs (R-561)."
+        "Paying for a runner's arm form lowers the arms at no cost to H1's run: the hand above the shoulder goes from nearly a quarter of the time to almost never on one seed, speed and speed command intact; but not yet to a runner's form, and the arms do not yet oppose the legs (R-561).",
+        "Paying for the form of H1's arms a second time only takes them from 0.73 to 0.75 (the goal: 0.80); and without that payment, the arms of one seed out of two rise above the shoulder again: the term holds the arms, it does not teach them. The problem lies elsewhere, in the yaw the legs produce (R-576)."
       ],
-      "en_cours": "Change the yaw problem: legs that produce less of it, or arms withdrawn little by little; or a second continuation.",
+      "en_cours": "Change the yaw problem: legs that produce less of it (a lower knee), then the arms withdrawn little by little.",
       "prochaine_attaque": "The form on a second movement (standing up, carrying a box).",
       "etudes": [
         "R-396",
@@ -410,7 +411,8 @@
         "R-430",
         "R-431",
         "R-435",
-        "R-561"
+        "R-561",
+        "R-576"
       ],
       "pistes": [
         {
