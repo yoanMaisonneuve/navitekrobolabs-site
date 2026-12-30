@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 09:01",
- "n_etudes": 255,
+ "calcule": "2026-12-30 10:20",
+ "n_etudes": 256,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -378,6 +378,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-597",
     "R-572",
     "R-568",
     "R-570",
@@ -2372,6 +2373,13 @@
    "etat": "acquis",
    "resume": "Our robots moved at a slant, like a crab, because their reward only paid for progress forward. We also paid for sideways position. The stilt-walker, which drifted nearly a metre in 10 s, now drifts only 3 to 7 cm, just as fast and still standing. The correction enters our recipe.",
    "reponse": "oui"
+  },
+  "R-597": {
+   "id": "R-597",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Our 50 cm robot sometimes drops its box just after picking it up. One idea: the shock of a step landed without the other foot on the ground. Replayed frame by frame, the answer lies elsewhere: its gait almost never has two feet on the ground, whether it keeps the box or not. What separates is the box: handed over off-centre from the start, gripped with no reserve, it slowly slides and then turns out of its hands.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3342,9 +3350,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 27,
+   "n": 28,
    "compte": {
-    "acquis": 14,
+    "acquis": 15,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3458,6 +3466,10 @@
     {
      "id": "R-594",
      "etat": "acquis"
+    },
+    {
+     "id": "R-597",
+     "etat": "acquis"
     }
    ]
   }
@@ -3520,11 +3532,21 @@
    }
   ],
   "depuis": [
-   "R-581"
+   "R-581",
+   "R-597"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-581",
+   "src": "/methode/films/marche-droite-r581.mp4",
+   "affiche": "/methode/films/marche-droite-r581-affiche.jpg",
+   "titre": "Paying for the side: the stilt-walker walks straight",
+   "legende": "Simulated. Our stilt-walker walks for 10 s, seen from above, at true scale (one square: 50 cm). Two trainings of the same robot start from the same point, in the same state. The control, whose reward only pays for progress forward, ends 1 m from its line; the one also paid to stay on its line, 3.5 cm, at the same speed. Then the second, from three-quarters behind, with the first one’s track on the ground. Over 16 starts, two seeds: 7 and 3 cm sideways against 76 and 100 cm, all standing.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-575",
    "src": "/methode/films/course-pied-long-r575.mp4",

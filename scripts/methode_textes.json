@@ -1248,6 +1248,17 @@
         "legende": "Simulated. Our small robot N0.1 (37.5 cm) runs, 80 cm/s requested, the same seed and the same start. On the left, its original foot (a 68 mm sole); on the right, a foot 15 mm longer (83 mm); the run relearned on each. Both hold: over 32 starts, 32 and 30 standing, at 62.6 and 64.9 cm/s. The orange spot: the long foot's toe still touches the ground while the foot is lifted, about 80 ms, at the end of the push; then, in the air, it never touches the ground again. The slow motion is at a quarter speed, each frame a real state of the simulation."
       },
       "src": "a0c21a16c3"
+    },
+    "R-581": {
+      "fr": {
+        "titre": "Payer le côté : l'échassier marche droit",
+        "legende": "Simulé. Notre échassier marche 10 s, vu de dessus, à l'échelle vraie (un carré : 50 cm). Deux apprentissages du même robot partent du même point, dans le même état. Le témoin, dont la récompense ne paie que l'avance, finit à 1 m de sa ligne ; celui qu'on paie aussi pour rester sur sa ligne, à 3,5 cm, à la même vitesse. Puis le second, de trois quarts arrière, avec la trace du premier au sol. Au banc de 16 départs, deux graines : 7 et 3 cm de côté contre 76 et 100 cm, tous debout."
+      },
+      "en": {
+        "titre": "Paying for the side: the stilt-walker walks straight",
+        "legende": "Simulated. Our stilt-walker walks for 10 s, seen from above, at true scale (one square: 50 cm). Two trainings of the same robot start from the same point, in the same state. The control, whose reward only pays for progress forward, ends 1 m from its line; the one also paid to stay on its line, 3.5 cm, at the same speed. Then the second, from three-quarters behind, with the first one's track on the ground. Over 16 starts, two seeds: 7 and 3 cm sideways against 76 and 100 cm, all standing."
+      },
+      "src": "722f1f089b"
     }
   },
   "etudes": {
@@ -2360,6 +2371,11 @@
       "fr": "Nos robots avançaient de biais, comme un crabe, parce que leur récompense ne payait que l'avance. Nous avons payé aussi la position de côté. L'échassier, qui dérivait de près d'un mètre en 10 s, ne dérive plus que de 3 à 7 cm, aussi vite et toujours debout. La correction entre dans notre recette.",
       "en": "Our robots moved at a slant, like a crab, because their reward only paid for progress forward. We also paid for sideways position. The stilt-walker, which drifted nearly a metre in 10 s, now drifts only 3 to 7 cm, just as fast and still standing. The correction enters our recipe.",
       "src": "389facc6c7"
+    },
+    "R-597": {
+      "fr": "Notre robot de 50 cm lâche parfois sa boîte juste après l'avoir ramassée. Une idée : le choc d'un pas posé sans l'autre pied au sol. Rejouée image par image, la réponse est ailleurs : sa démarche n'a presque jamais deux pieds au sol, qu'il garde la boîte ou non. Ce qui sépare, c'est la boîte : remise décentrée dès le relais, serrée sans réserve, elle glisse lentement puis tourne hors des mains.",
+      "en": "Our 50 cm robot sometimes drops its box just after picking it up. One idea: the shock of a step landed without the other foot on the ground. Replayed frame by frame, the answer lies elsewhere: its gait almost never has two feet on the ground, whether it keeps the box or not. What separates is the box: handed over off-centre from the start, gripped with no reserve, it slowly slides and then turns out of its hands.",
+      "src": "2cd8c768b3"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 09:01",
+  "mis_a_jour": "2026-12-30 10:20",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -655,7 +655,8 @@
         "For the first time, N0.8 does the task end to end with the paper box, by composing its learned gestures: pick up, carry, stop, set down, let go, 22 times out of 32 (before: 0 out of 30). The wall is the hand-over from picking up to carrying: 5 starts lost just after the relay; setting down and letting go lose nothing (R-542).",
         "Learning starts taken at the hand-over, when control passes from picking up to carrying, teach the joint: for the same seed, the whole chain doubles (14 against 7 out of 32). But resuming the training of a part that did not save its critic makes it lose some of what it knew: the part alone did the chain 22 times out of 32, resumed without the bank it falls to 7 (R-543).",
         "Forty million more training decisions raise N0.8's whole task with the paper box to 24 times out of 32, the best so far; keeping the memory of learning adds nothing (R-550). The forgetting reported in R-543 is not explained: our resumption tool had a fault (it reset the arms to zero), but the same faulty resumption, measured afterwards, made it forget nothing (17 out of 32 against 14; corrected on 29 December, R-568).",
-        "N0.8's whole task no longer rises with time: a second 40 M training even lowers it (from 24 to 18, from 16 to 13 out of 32); from one training to the next, it swings from 13 to 24 depending on the seed. Carrying, right after the pickup, remains the link that breaks (R-568)."
+        "N0.8's whole task no longer rises with time: a second 40 M training even lowers it (from 24 to 18, from 16 to 13 out of 32); from one training to the next, it swings from 13 to 24 depending on the seed. Carrying, right after the pickup, remains the link that breaks (R-568).",
+        "Why our 50 cm robot drops the box just after picking it up: not on the shock of a step (its gait has almost no double support, whether it loses the box or not), nor through a weak shoulder; the box is handed to it off-centre, it grips it with no reserve, the box drifts and then turns out of its hands. Its falls come from a walk that leaves the ground (R-597)."
       ],
       "en_cours": "The carry link through its own bank of starts, taken right after the pickup (the trick that opened the stop).",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
@@ -713,7 +714,8 @@
         "R-542",
         "R-543",
         "R-550",
-        "R-568"
+        "R-568",
+        "R-597"
       ],
       "pistes": [
         {

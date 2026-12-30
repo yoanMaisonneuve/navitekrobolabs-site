@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 09:01",
- "n_etudes": 255,
+ "calcule": "2026-12-30 10:20",
+ "n_etudes": 256,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -378,6 +378,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-597",
     "R-572",
     "R-568",
     "R-570",
@@ -2372,6 +2373,13 @@
    "etat": "acquis",
    "resume": "Nos robots avançaient de biais, comme un crabe, parce que leur récompense ne payait que l’avance. Nous avons payé aussi la position de côté. L’échassier, qui dérivait de près d’un mètre en 10 s, ne dérive plus que de 3 à 7 cm, aussi vite et toujours debout. La correction entre dans notre recette.",
    "reponse": "oui"
+  },
+  "R-597": {
+   "id": "R-597",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Notre robot de 50 cm lâche parfois sa boîte juste après l’avoir ramassée. Une idée : le choc d’un pas posé sans l’autre pied au sol. Rejouée image par image, la réponse est ailleurs : sa démarche n’a presque jamais deux pieds au sol, qu’il garde la boîte ou non. Ce qui sépare, c’est la boîte : remise décentrée dès le relais, serrée sans réserve, elle glisse lentement puis tourne hors des mains.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3342,9 +3350,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 27,
+   "n": 28,
    "compte": {
-    "acquis": 14,
+    "acquis": 15,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3458,6 +3466,10 @@
     {
      "id": "R-594",
      "etat": "acquis"
+    },
+    {
+     "id": "R-597",
+     "etat": "acquis"
     }
    ]
   }
@@ -3520,11 +3532,21 @@
    }
   ],
   "depuis": [
-   "R-581"
+   "R-581",
+   "R-597"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-581",
+   "src": "/methode/films/marche-droite-r581.mp4",
+   "affiche": "/methode/films/marche-droite-r581-affiche.jpg",
+   "titre": "Payer le côté : l’échassier marche droit",
+   "legende": "Simulé. Notre échassier marche 10 s, vu de dessus, à l’échelle vraie (un carré : 50 cm). Deux apprentissages du même robot partent du même point, dans le même état. Le témoin, dont la récompense ne paie que l’avance, finit à 1 m de sa ligne ; celui qu’on paie aussi pour rester sur sa ligne, à 3,5 cm, à la même vitesse. Puis le second, de trois quarts arrière, avec la trace du premier au sol. Au banc de 16 départs, deux graines : 7 et 3 cm de côté contre 76 et 100 cm, tous debout.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-575",
    "src": "/methode/films/course-pied-long-r575.mp4",
