@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 15:19",
- "n_etudes": 265,
+ "calcule": "2026-12-30 15:24",
+ "n_etudes": 267,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -379,6 +379,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-604",
     "R-585",
     "R-601",
     "R-588",
@@ -796,6 +797,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-602",
     "R-600",
     "R-590",
     "R-583",
@@ -818,6 +820,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-602",
     "R-600",
     "R-590",
     "R-583",
@@ -840,6 +843,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-602",
     "R-600",
     "R-590",
     "R-583",
@@ -2380,7 +2384,7 @@
    "id": "R-597",
    "date": "2026-12-30",
    "etat": "acquis",
-   "resume": "Notre robot de 50 cm lâche parfois sa boîte juste après l’avoir ramassée. Une idée : le choc d’un pas posé sans l’autre pied au sol. Rejouée image par image, la réponse est ailleurs : sa démarche n’a presque jamais deux pieds au sol, qu’il garde la boîte ou non. Ce qui sépare, c’est la boîte : remise décentrée dès le relais, serrée sans réserve, elle glisse lentement puis tourne hors des mains.",
+   "resume": "Notre robot de 50 cm lâche parfois sa boîte juste après l’avoir ramassée. Une idée : le choc d’un pas posé sans l’autre pied au sol. Rejouée image par image, la réponse est ailleurs : sa démarche n’a presque jamais deux pieds au sol, qu’il garde la boîte ou non. Ce qui sépare, c’est la boîte : remise décentrée dès le relais, serrée sans réserve, elle glisse lentement puis tourne hors des mains. (Correction : ce robot mesure 38 cm, pas 50.)",
    "reponse": null
   },
   "R-584": {
@@ -2401,35 +2405,35 @@
    "id": "R-598",
    "date": "2026-12-30",
    "etat": "acquis",
-   "resume": "Pourquoi la boîte de notre robot de 50 cm est-elle décentrée ? Rejouée geste par geste, la réponse remonte au ramassage : ses mains la prennent trop en arrière, et rien ensuite ne la recentre. Nous avons essayé de serrer moins fort, pour garder une marge : il perd deux fois et demie plus de boîtes. La pince serrée à fond retient la boîte. C’est le geste de ramasser qu’il faut corriger.",
+   "resume": "Pourquoi la boîte de notre robot de 50 cm est-elle décentrée ? Rejouée geste par geste, la réponse remonte au ramassage : ses mains la prennent trop en arrière, et rien ensuite ne la recentre. Nous avons essayé de serrer moins fort, pour garder une marge : il perd deux fois et demie plus de boîtes. La pince serrée à fond retient la boîte. C’est le geste de ramasser qu’il faut corriger. (Correction : ce robot mesure 38 cm, pas 50.)",
    "reponse": null
   },
   "R-600": {
    "id": "R-600",
    "date": "2026-12-30",
    "etat": "scripte",
-   "resume": "Faire partir les bras du milieu d’abord aide notre meilleur planificateur sur certaines graines et lui nuit sur d’autres. Pourquoi ? Rien dans la tâche elle-même ne le dit. C’est son propre plan qui le dit : quand les bras des bouts y finissent tôt, ils peuvent attendre à la place du milieu, et le temps gagné revient ; quand ils finissent tard, non. Une idée à mettre à l’épreuve.",
+   "resume": "Faire partir les bras du milieu d’abord aide notre meilleur planificateur sur certaines graines et lui nuit sur d’autres. Pourquoi ? Rien dans la tâche elle-même ne le dit. C’est son propre plan qui le dit : quand les bras des bouts y finissent tôt, ils peuvent attendre à la place du milieu, et le temps gagné revient ; quand ils finissent tard, non. Une idée à mettre à l’épreuve. Mise à l’épreuve sur 20 tâches neuves, cette idée ne prédit pas mieux que le hasard (R-602).",
    "reponse": null
   },
   "R-588": {
    "id": "R-588",
    "date": "2026-12-30",
    "etat": "acquis",
-   "resume": "Quand nous reprenions l’entraînement de notre robot de 50 cm, il oubliait parfois tout d’un coup. Nous avons repris le même entraînement deux fois, aux mêmes graines : une fois avec sa mémoire (ce qu’il avait appris à prévoir, et son élan), une fois sans. Avec, il tient sa chaîne de gestes à chaque point ; sans, il tombe à zéro dès la reprise. La cause de l’oubli, c’était la mémoire perdue.",
+   "resume": "Quand nous reprenions l’entraînement de notre robot de 50 cm, il oubliait parfois tout d’un coup. Nous avons repris le même entraînement deux fois, aux mêmes graines : une fois avec sa mémoire (ce qu’il avait appris à prévoir, et son élan), une fois sans. Avec, il tient sa chaîne de gestes à chaque point ; sans, il tombe à zéro dès la reprise. La cause de l’oubli, c’était la mémoire perdue. (Correction : ce robot mesure 38 cm, pas 50.)",
    "reponse": "oui"
   },
   "R-601": {
    "id": "R-601",
    "date": "2026-12-30",
    "etat": "acquis",
-   "resume": "Notre robot de 50 cm perdait sa boîte juste après l’avoir ramassée. Trois études plus tard, la cause : il commençait à une distance un peu différente de la boîte à chaque essai, et ses mains la prenaient décentrée. Placé toujours à la même distance, sans rien réapprendre, il la prend au centre : deux fois moins de boîtes perdues, et sa chaîne complète, ramasser, porter, s’arrêter, poser, réussit 28 fois sur 32.",
+   "resume": "Notre robot de 50 cm perdait sa boîte juste après l’avoir ramassée. Trois études plus tard, la cause : il commençait à une distance un peu différente de la boîte à chaque essai, et ses mains la prenaient décentrée. Placé toujours à la même distance, sans rien réapprendre, il la prend au centre : deux fois moins de boîtes perdues, et sa chaîne complète, ramasser, porter, s’arrêter, poser, réussit 28 fois sur 32. (Correction : ce robot mesure 38 cm, pas 50.) Et « au centre » était trop fort : ses mains la prennent plus près du centre, 14 mm derrière le milieu au lieu de 17, et trois fois sur 128 seulement trop en arrière, au lieu de 39.",
    "reponse": "oui"
   },
   "R-585": {
    "id": "R-585",
    "date": "2026-12-30",
    "etat": "score",
-   "resume": "Pour apprendre à notre robot de 50 cm à porter sa boîte, nous l’avons entraîné en le faisant repartir des moments mêmes où il la perdait, juste après le ramassage. Il fait mieux que le même entraînement sans ces départs : 5 chaînes complètes de plus sur 32. Mais pas encore assez : il reste sous son point de départ, à un juge qui le place à une distance variable de la boîte, ce que l’étude suivante a désigné comme la vraie cause.",
+   "resume": "Pour apprendre à notre robot de 50 cm à porter sa boîte, nous l’avons entraîné en le faisant repartir des moments mêmes où il la perdait, juste après le ramassage. Il fait mieux que le même entraînement sans ces départs : 5 chaînes complètes de plus sur 32. Mais pas encore assez : il reste sous son point de départ, à un juge qui le place à une distance variable de la boîte, ce que l’étude suivante a désigné comme la vraie cause. (Correction : ce robot mesure 38 cm, pas 50.) Rejugé sur 128 départs, ce gain disparaît : il ne tenait que sur les 32 premiers (R-604).",
    "reponse": null
   },
   "R-592": {
@@ -2437,6 +2441,20 @@
    "date": "2026-12-30",
    "etat": "acquis",
    "resume": "Une autre façon de corriger le crabe : payer la vitesse de côté, comme la course de notre grand humanoïde. L’échassier se redresse, mais il ralentit de 10 à 12 % : à chaque pas, son corps balance un peu de côté, et il paie ce balancement en marchant moins vite. Payer la position de côté, elle, le redresse sans rien lui coûter : c’est elle qui entre dans notre recette.",
+   "reponse": null
+  },
+  "R-602": {
+   "id": "R-602",
+   "date": "2026-12-30",
+   "etat": "scripte",
+   "resume": "L’idée de l’étude précédente, mise à l’épreuve. Changer à la main la marge des bras des bouts change bien le gain dans le sens prévu. Mais sur 20 tâches neuves, prédire d’après la marge fait moins bien que de dire « l’ordre n’aide jamais » : 11 bonnes réponses sur 20 contre 12. Le lien venait surtout des premières tâches, sur lesquelles nous l’avions trouvé.",
+   "reponse": null
+  },
+  "R-604": {
+   "id": "R-604",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Les robots entraînés à porter depuis leurs moments difficiles semblaient mieux faire. Rejugés sur quatre fois plus de départs, et à distance de départ fixée, leur avance disparaît : elle ne tenait que sur les 32 premiers départs. Le meilleur porteur reste celui d’avant tout cet entraînement, placé à la bonne distance : 109 chaînes complètes sur 128.",
    "reponse": null
   }
  },
@@ -3304,11 +3322,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 27,
+   "n": 28,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 17,
+    "scripte": 18,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -3421,6 +3439,10 @@
     {
      "id": "R-600",
      "etat": "scripte"
+    },
+    {
+     "id": "R-602",
+     "etat": "scripte"
     }
    ]
   },
@@ -3432,9 +3454,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 31,
+   "n": 32,
    "compte": {
-    "acquis": 18,
+    "acquis": 19,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3564,6 +3586,10 @@
     {
      "id": "R-601",
      "etat": "acquis"
+    },
+    {
+     "id": "R-604",
+     "etat": "acquis"
     }
    ]
   }
@@ -3643,11 +3669,22 @@
    "R-588",
    "R-601",
    "R-585",
-   "R-592"
+   "R-592",
+   "R-602",
+   "R-604"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-601",
+   "src": "/methode/films/prise-au-centre-r601.mp4",
+   "affiche": "/methode/films/prise-au-centre-r601-affiche.jpg",
+   "titre": "Toujours à la même distance : la boîte prise plus près du centre",
+   "legende": "Simulé. Notre robot N0.8 (38 cm) ramasse une boîte de papier de 5 g, la porte, s’arrête et la pose ; le même départ, rien de réappris. À gauche, il commence à une distance tirée au hasard : ses mains prennent la boîte 21 mm derrière son milieu, elle glisse et tombe en portant. À droite, il commence toujours à la même distance : la prise est à 15 mm du milieu, la boîte glisse aussi un peu mais garde sa marge, et la chaîne va jusqu’au bout. Repère blanc : le milieu de la boîte ; jaune : la prise des mains. Sur 128 départs : 9 boîtes perdues au lieu de 20, 109 chaînes complètes au lieu de 84.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-584",
    "src": "/methode/films/pousse-apprise-r584.mp4",

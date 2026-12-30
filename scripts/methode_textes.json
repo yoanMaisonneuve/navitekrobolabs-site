@@ -1272,6 +1272,17 @@
         "legende": "Simulated. Our small robot N0.1 (37.5 cm), on its original foot, pushed in the back (1.4 N for 0.1 s) while walking. On the left, the walk learned without pushes: it falls. On the right, the same seed learned while being pushed at random during training, four times per attempt: it holds and walks on. The same start, the same push, the same camera; the slow motion at a fifth, each frame a real state of the simulation. Over 32 starts: 1 and 0 held without pushes, 30 and 30 with."
       },
       "src": "adc347cde7"
+    },
+    "R-601": {
+      "fr": {
+        "titre": "Toujours à la même distance : la boîte prise plus près du centre",
+        "legende": "Simulé. Notre robot N0.8 (38 cm) ramasse une boîte de papier de 5 g, la porte, s'arrête et la pose ; le même départ, rien de réappris. À gauche, il commence à une distance tirée au hasard : ses mains prennent la boîte 21 mm derrière son milieu, elle glisse et tombe en portant. À droite, il commence toujours à la même distance : la prise est à 15 mm du milieu, la boîte glisse aussi un peu mais garde sa marge, et la chaîne va jusqu'au bout. Repère blanc : le milieu de la boîte ; jaune : la prise des mains. Sur 128 départs : 9 boîtes perdues au lieu de 20, 109 chaînes complètes au lieu de 84."
+      },
+      "en": {
+        "titre": "Always at the same distance: the box gripped closer to the centre",
+        "legende": "Simulated. Our robot N0.8 (38 cm) picks up a 5 g paper box, carries it, stops and sets it down; the same start, nothing relearned. On the left, it starts at a distance drawn at random: its hands grip the box 21 mm behind its middle, it slides and falls while carried. On the right, it always starts at the same distance: the grip is 15 mm from the middle, the box also slides a little but keeps its margin, and the chain goes to the end. White mark: the middle of the box; yellow: the hands' grip. Over 128 starts: 9 boxes lost instead of 20, 109 complete chains instead of 84."
+      },
+      "src": "6c2605bb73"
     }
   },
   "etudes": {
@@ -2386,8 +2397,8 @@
       "src": "389facc6c7"
     },
     "R-597": {
-      "fr": "Notre robot de 50 cm lâche parfois sa boîte juste après l'avoir ramassée. Une idée : le choc d'un pas posé sans l'autre pied au sol. Rejouée image par image, la réponse est ailleurs : sa démarche n'a presque jamais deux pieds au sol, qu'il garde la boîte ou non. Ce qui sépare, c'est la boîte : remise décentrée dès le relais, serrée sans réserve, elle glisse lentement puis tourne hors des mains.",
-      "en": "Our 50 cm robot sometimes drops its box just after picking it up. One idea: the shock of a step landed without the other foot on the ground. Replayed frame by frame, the answer lies elsewhere: its gait almost never has two feet on the ground, whether it keeps the box or not. What separates is the box: handed over off-centre from the start, gripped with no reserve, it slowly slides and then turns out of its hands.",
+      "fr": "Notre robot de 50 cm lâche parfois sa boîte juste après l'avoir ramassée. Une idée : le choc d'un pas posé sans l'autre pied au sol. Rejouée image par image, la réponse est ailleurs : sa démarche n'a presque jamais deux pieds au sol, qu'il garde la boîte ou non. Ce qui sépare, c'est la boîte : remise décentrée dès le relais, serrée sans réserve, elle glisse lentement puis tourne hors des mains. (Correction : ce robot mesure 38 cm, pas 50.)",
+      "en": "Our 50 cm robot sometimes drops its box just after picking it up. One idea: the shock of a step landed without the other foot on the ground. Replayed frame by frame, the answer lies elsewhere: its gait almost never has two feet on the ground, whether it keeps the box or not. What separates is the box: handed over off-centre from the start, gripped with no reserve, it slowly slides and then turns out of its hands. (Correction: this robot is 38 cm tall, not 50.)",
       "src": "2cd8c768b3"
     },
     "R-582": {
@@ -2406,34 +2417,44 @@
       "src": "9697e69b0a"
     },
     "R-598": {
-      "fr": "Pourquoi la boîte de notre robot de 50 cm est-elle décentrée ? Rejouée geste par geste, la réponse remonte au ramassage : ses mains la prennent trop en arrière, et rien ensuite ne la recentre. Nous avons essayé de serrer moins fort, pour garder une marge : il perd deux fois et demie plus de boîtes. La pince serrée à fond retient la boîte. C'est le geste de ramasser qu'il faut corriger.",
-      "en": "Why is our 50 cm robot's box off-centre? Replayed move by move, the answer goes back to the pick-up: its hands grip it too far back, and nothing afterwards re-centres it. We tried gripping less hard, to keep a margin: it loses two and a half times more boxes. The fully closed gripper holds the box back. It is the picking-up gesture that needs correcting.",
+      "fr": "Pourquoi la boîte de notre robot de 50 cm est-elle décentrée ? Rejouée geste par geste, la réponse remonte au ramassage : ses mains la prennent trop en arrière, et rien ensuite ne la recentre. Nous avons essayé de serrer moins fort, pour garder une marge : il perd deux fois et demie plus de boîtes. La pince serrée à fond retient la boîte. C'est le geste de ramasser qu'il faut corriger. (Correction : ce robot mesure 38 cm, pas 50.)",
+      "en": "Why is our 50 cm robot's box off-centre? Replayed move by move, the answer goes back to the pick-up: its hands grip it too far back, and nothing afterwards re-centres it. We tried gripping less hard, to keep a margin: it loses two and a half times more boxes. The fully closed gripper holds the box back. It is the picking-up gesture that needs correcting. (Correction: this robot is 38 cm tall, not 50.)",
       "src": "3f16064e1b"
     },
     "R-600": {
-      "fr": "Faire partir les bras du milieu d'abord aide notre meilleur planificateur sur certaines graines et lui nuit sur d'autres. Pourquoi ? Rien dans la tâche elle-même ne le dit. C'est son propre plan qui le dit : quand les bras des bouts y finissent tôt, ils peuvent attendre à la place du milieu, et le temps gagné revient ; quand ils finissent tard, non. Une idée à mettre à l'épreuve.",
-      "en": "Setting off the middle arms first helps our best planner on some seeds and hurts it on others. Why? Nothing in the task itself says so. Its own plan does: when the end arms finish early in it, they can wait in the middle's place, and time is won back; when they finish late, it is not. An idea to put to the test.",
+      "fr": "Faire partir les bras du milieu d'abord aide notre meilleur planificateur sur certaines graines et lui nuit sur d'autres. Pourquoi ? Rien dans la tâche elle-même ne le dit. C'est son propre plan qui le dit : quand les bras des bouts y finissent tôt, ils peuvent attendre à la place du milieu, et le temps gagné revient ; quand ils finissent tard, non. Une idée à mettre à l'épreuve. Mise à l'épreuve sur 20 tâches neuves, cette idée ne prédit pas mieux que le hasard (R-602).",
+      "en": "Setting off the middle arms first helps our best planner on some seeds and hurts it on others. Why? Nothing in the task itself says so. Its own plan does: when the end arms finish early in it, they can wait in the middle's place, and time is won back; when they finish late, it is not. An idea to put to the test. Tested on 20 new tasks, this idea predicts no better than chance (R-602).",
       "src": "155b2a5086"
     },
     "R-588": {
-      "fr": "Quand nous reprenions l'entraînement de notre robot de 50 cm, il oubliait parfois tout d'un coup. Nous avons repris le même entraînement deux fois, aux mêmes graines : une fois avec sa mémoire (ce qu'il avait appris à prévoir, et son élan), une fois sans. Avec, il tient sa chaîne de gestes à chaque point ; sans, il tombe à zéro dès la reprise. La cause de l'oubli, c'était la mémoire perdue.",
-      "en": "When we resumed our 50 cm robot's training, it sometimes forgot everything at once. We resumed the same training twice, at the same seeds: once with its memory (what it had learned to predict, and its momentum), once without. With it, it keeps its chain of moves at every point; without, it drops to zero right at the resumption. The cause of the forgetting was the lost memory.",
+      "fr": "Quand nous reprenions l'entraînement de notre robot de 50 cm, il oubliait parfois tout d'un coup. Nous avons repris le même entraînement deux fois, aux mêmes graines : une fois avec sa mémoire (ce qu'il avait appris à prévoir, et son élan), une fois sans. Avec, il tient sa chaîne de gestes à chaque point ; sans, il tombe à zéro dès la reprise. La cause de l'oubli, c'était la mémoire perdue. (Correction : ce robot mesure 38 cm, pas 50.)",
+      "en": "When we resumed our 50 cm robot's training, it sometimes forgot everything at once. We resumed the same training twice, at the same seeds: once with its memory (what it had learned to predict, and its momentum), once without. With it, it keeps its chain of moves at every point; without, it drops to zero right at the resumption. The cause of the forgetting was the lost memory. (Correction: this robot is 38 cm tall, not 50.)",
       "src": "852115c3ca"
     },
     "R-601": {
-      "fr": "Notre robot de 50 cm perdait sa boîte juste après l'avoir ramassée. Trois études plus tard, la cause : il commençait à une distance un peu différente de la boîte à chaque essai, et ses mains la prenaient décentrée. Placé toujours à la même distance, sans rien réapprendre, il la prend au centre : deux fois moins de boîtes perdues, et sa chaîne complète, ramasser, porter, s'arrêter, poser, réussit 28 fois sur 32.",
-      "en": "Our 50 cm robot lost its box just after picking it up. Three studies later, the cause: it started at a slightly different distance from the box on each attempt, and its hands gripped it off-centre. Placed always at the same distance, without relearning anything, it grips it at the centre: half as many boxes lost, and its whole chain, pick up, carry, stop, set down, succeeds 28 times out of 32.",
+      "fr": "Notre robot de 50 cm perdait sa boîte juste après l'avoir ramassée. Trois études plus tard, la cause : il commençait à une distance un peu différente de la boîte à chaque essai, et ses mains la prenaient décentrée. Placé toujours à la même distance, sans rien réapprendre, il la prend au centre : deux fois moins de boîtes perdues, et sa chaîne complète, ramasser, porter, s'arrêter, poser, réussit 28 fois sur 32. (Correction : ce robot mesure 38 cm, pas 50.) Et « au centre » était trop fort : ses mains la prennent plus près du centre, 14 mm derrière le milieu au lieu de 17, et trois fois sur 128 seulement trop en arrière, au lieu de 39.",
+      "en": "Our 50 cm robot lost its box just after picking it up. Three studies later, the cause: it started at a slightly different distance from the box on each attempt, and its hands gripped it off-centre. Placed always at the same distance, without relearning anything, it grips it at the centre: half as many boxes lost, and its whole chain, pick up, carry, stop, set down, succeeds 28 times out of 32. (Correction: this robot is 38 cm tall, not 50.) And \"at the centre\" was too strong: its hands grip it closer to the centre, 14 mm behind the middle instead of 17, and only three times out of 128 too far back, instead of 39.",
       "src": "6c71b3f496"
     },
     "R-585": {
-      "fr": "Pour apprendre à notre robot de 50 cm à porter sa boîte, nous l'avons entraîné en le faisant repartir des moments mêmes où il la perdait, juste après le ramassage. Il fait mieux que le même entraînement sans ces départs : 5 chaînes complètes de plus sur 32. Mais pas encore assez : il reste sous son point de départ, à un juge qui le place à une distance variable de la boîte, ce que l'étude suivante a désigné comme la vraie cause.",
-      "en": "To teach our 50 cm robot to carry its box, we trained it by restarting from the very moments when it lost it, just after the pick-up. It does better than the same training without those starts: 5 more complete chains out of 32. But not enough yet: it stays below its starting point, at a judge that places it at a variable distance from the box, which the next study identified as the real cause.",
+      "fr": "Pour apprendre à notre robot de 50 cm à porter sa boîte, nous l'avons entraîné en le faisant repartir des moments mêmes où il la perdait, juste après le ramassage. Il fait mieux que le même entraînement sans ces départs : 5 chaînes complètes de plus sur 32. Mais pas encore assez : il reste sous son point de départ, à un juge qui le place à une distance variable de la boîte, ce que l'étude suivante a désigné comme la vraie cause. (Correction : ce robot mesure 38 cm, pas 50.) Rejugé sur 128 départs, ce gain disparaît : il ne tenait que sur les 32 premiers (R-604).",
+      "en": "To teach our 50 cm robot to carry its box, we trained it by restarting from the very moments when it lost it, just after the pick-up. It does better than the same training without those starts: 5 more complete chains out of 32. But not enough yet: it stays below its starting point, at a judge that places it at a variable distance from the box, which the next study identified as the real cause. (Correction: this robot is 38 cm tall, not 50.) Re-judged over 128 starts, this gain disappears: it held only on the first 32 (R-604).",
       "src": "a5a27121e6"
     },
     "R-592": {
       "fr": "Une autre façon de corriger le crabe : payer la vitesse de côté, comme la course de notre grand humanoïde. L'échassier se redresse, mais il ralentit de 10 à 12 % : à chaque pas, son corps balance un peu de côté, et il paie ce balancement en marchant moins vite. Payer la position de côté, elle, le redresse sans rien lui coûter : c'est elle qui entre dans notre recette.",
       "en": "Another way to correct the crab: pay for sideways speed, like our large humanoid's run. The stilt-walker straightens, but slows down by 10 to 12%: at each step its body sways a little sideways, and it pays for that sway by walking more slowly. Paying for sideways position straightens it at no cost: that is what enters our recipe.",
       "src": "5e353ce134"
+    },
+    "R-602": {
+      "fr": "L'idée de l'étude précédente, mise à l'épreuve. Changer à la main la marge des bras des bouts change bien le gain dans le sens prévu. Mais sur 20 tâches neuves, prédire d'après la marge fait moins bien que de dire « l'ordre n'aide jamais » : 11 bonnes réponses sur 20 contre 12. Le lien venait surtout des premières tâches, sur lesquelles nous l'avions trouvé.",
+      "en": "The previous study's idea, put to the test. Changing the end arms' margin by hand does move the gain in the predicted direction. But on 20 new tasks, predicting from the margin does worse than saying \"the order never helps\": 11 right answers out of 20 against 12. The link came mostly from the first tasks, on which we had found it.",
+      "src": "5a9629f81e"
+    },
+    "R-604": {
+      "fr": "Les robots entraînés à porter depuis leurs moments difficiles semblaient mieux faire. Rejugés sur quatre fois plus de départs, et à distance de départ fixée, leur avance disparaît : elle ne tenait que sur les 32 premiers départs. Le meilleur porteur reste celui d'avant tout cet entraînement, placé à la bonne distance : 109 chaînes complètes sur 128.",
+      "en": "The robots trained to carry from their difficult moments seemed to do better. Re-judged over four times as many starts, and at a fixed starting distance, their lead disappears: it held only on the first 32 starts. The best carrier remains the one from before all that training, placed at the right distance: 109 complete chains out of 128.",
+      "src": "1c45c88bbb"
     }
   }
 }
