@@ -2055,6 +2055,16 @@
       "fr": "Notre robot H1 qui court à 2,2 m/s apprend enfin à ralentir sur commande puis à s'arrêter debout, 27 à 29 fois sur 32, quand son entraînement reprend avec la mémoire de ce qu'il avait appris. Repris sans cette mémoire, il apprend plutôt à reculer et ne s'arrête jamais.",
       "en": "Our robot H1, running at 2.2 m/s, finally learns to slow down on command and then stop standing, 27 to 29 times out of 32, when its training resumes with the memory of what it had learned. Resumed without that memory, it learns to walk backwards instead and never stops.",
       "src": "c4bf3e3f93"
+    },
+    "R-555": {
+      "fr": "Sur trois entraînements neufs, notre robot H1 qui court apprend de nouveau à suivre sa consigne et à freiner à temps, quand ses copies sans mémoire reculent ; mais s'arrêter debout reste inégal d'un entraînement à l'autre, de 13 à 31 fois sur 32.",
+      "en": "On three new trainings, our running robot H1 again learns to follow its speed command and brake in time, while its copies without memory walk backwards; but stopping standing stays uneven from one training to the next, from 13 to 31 times out of 32.",
+      "src": "11e3bd6b52"
+    },
+    "R-556": {
+      "fr": "Un deuxième entraînement avec la mémoire du premier suffit : notre robot H1 suit sa consigne de près et s'arrête debout 27 à 30 fois sur 32, sans perdre la tenue de son buste, même quand on lui fait enchaîner course, arrêt et nouveau départ.",
+      "en": "A second training with the memory of the first is enough: our robot H1 follows its speed command closely and stops standing 27 to 30 times out of 32, without losing its torso posture, even when made to chain running, stopping and starting again.",
+      "src": "32e3bf0541"
     }
   }
 }
