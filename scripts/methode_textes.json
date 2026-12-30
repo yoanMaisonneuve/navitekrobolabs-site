@@ -2080,8 +2080,8 @@
       "src": "0dbfe15f2b"
     },
     "R-543": {
-      "fr": "Notre petit robot N0.8 s'entraîne aussi en partant du moment où il vient de ramasser la boîte : la tâche entière réussit deux fois plus souvent qu'avec le même entraînement sans ces départs (14 fois sur 32 contre 7). Mais reprendre l'entraînement lui a fait oublier une part de ce qu'il savait : avant, il réussissait 22 fois sur 32.",
-      "en": "Our small robot N0.8 also trains starting from the moment it has just picked up the box: the whole task succeeds twice as often as with the same training without those starts (14 times out of 32 against 7). But resuming the training made it forget part of what it knew: before, it succeeded 22 times out of 32.",
+      "fr": "Notre petit robot N0.8 s'entraîne aussi en partant du moment où il vient de ramasser la boîte : la tâche entière réussit deux fois plus souvent qu'avec le même entraînement sans ces départs (14 fois sur 32 contre 7). Mais reprendre l'entraînement lui a fait oublier une part de ce qu'il savait : avant, il réussissait 22 fois sur 32. Corrigé le 29 décembre : cet oubli venait probablement d'une faute de notre outil de reprise, qui remettait ses bras à zéro ; corrigé, il n'oublie plus (R-550).",
+      "en": "Our small robot N0.8 also trains starting from the moment it has just picked up the box: the whole task succeeds twice as often as with the same training without those starts (14 times out of 32 against 7). But resuming the training made it forget part of what it knew: before, it succeeded 22 times out of 32. Corrected on 29 December: this forgetting probably came from a fault in our resumption tool, which reset its arms to zero; fixed, it no longer forgets (R-550).",
       "src": "40fff8c6a7"
     },
     "R-545": {
@@ -2153,6 +2153,11 @@
       "fr": "Poussé dans le dos en marchant, notre petit robot tombe presque toujours. Est-ce la force de ses servos ou la longueur de son pied ? Le pied : 10 mm de plus à la pointe, et il tient 24 et 30 fois sur 32 ; des servos deux fois plus forts, 2 et 1. Le pied à imprimer : 15 mm de plus, avec une marche réapprise qui lève la pointe.",
       "en": "Pushed in the back while walking, our small robot almost always falls. Is it the strength of its servos or the length of its foot? The foot: 10 mm more at the toe, and it holds 24 and 30 times out of 32; servos twice as strong, 2 and 1. The foot to print: 15 mm more, with a relearned walk that lifts the toe.",
       "src": "a3deef72eb"
+    },
+    "R-550": {
+      "fr": "Notre petit robot N0.8 s'entraîne 40 millions de décisions de plus sur toute sa tâche avec la boîte de papier : la ramasser, la porter, s'arrêter, la poser, la lâcher. Il la réussit jusqu'à 24 fois sur 32, le meilleur à ce jour. Lui rendre aussi la mémoire de son entraînement n'ajoute rien. Ce qui casse encore : porter, juste après le ramassage.",
+      "en": "Our small robot N0.8 trains 40 million more decisions on its whole task with the paper box: pick it up, carry it, stop, put it down, let go. It succeeds up to 24 times out of 32, the best so far. Giving it back the memory of its training as well adds nothing. What still breaks: carrying, right after the pickup.",
+      "src": "d3a8890df8"
     }
   }
 }
