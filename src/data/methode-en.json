@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 16:45",
- "n_etudes": 272,
+ "calcule": "2026-12-30 17:38",
+ "n_etudes": 273,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -2489,6 +2489,13 @@
    "etat": "acquis",
    "resume": "Does the box slide in our small robot’s hands because of the simulation itself? In part: with firmer friction, it moves a third less, and the losses at the stop disappear. But two thirds of the slide remain under every setting: it is the way it holds the box that must change.",
    "reponse": null
+  },
+  "R-610": {
+   "id": "R-610",
+   "date": "2026-12-30",
+   "etat": "sans_objet",
+   "resume": "How much can we shorten our runs without changing their conclusion? Reread at 5, 10, 20, 30, 50 and 75% of their budget, 27 of our studies already had their final conclusion, in median, at 20%; the \"no\" answers are read earlier than the \"yes\" answers. But a \"no\" read early is not a \"no\": two studies that ended up succeeding said \"no\" at first. The only rule without an error stops only on a stable \"yes\", and it would have saved only about 9 hours of tower time in two weeks. The real lever: judge our robots along the way, at 30 and 50% of each run; 62 of our studies were judged only at the end. The price of a conclusion has already fallen from 276 to 57 minutes of tower time in two weeks.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3729,7 +3736,8 @@
    "R-605",
    "R-599",
    "R-603",
-   "R-607"
+   "R-607",
+   "R-610"
   ],
   "brut": false
  },

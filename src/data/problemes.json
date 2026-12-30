@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 16:45",
+  "mis_a_jour": "2026-12-30 17:38",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -920,7 +920,8 @@
         "Reprendre un entraînement sans sa mémoire (ce que l'apprenti a appris à prévoir, et son élan) fait s'effondrer la chaîne de notre robot de 50 cm dès la reprise : 0 sur 32, sur deux graines ; avec sa mémoire, elle tient à chaque point (9 à 17 sur 32). La cause de l'oubli était la mémoire perdue (R-588).",
         "Payer la vitesse de côté à chaque instant redresse aussi l'échassier, mais lui coûte 10 à 12 % de sa vitesse : il paie le balancement de son pas en marchant moins vite. Lissée, elle ne le redresse pas toujours. C'est la position de côté qu'il faut payer (R-592, avec R-581).",
         "Sur notre petit robot, la dérive de côté est petite et change d'une course refaite à l'autre (de 7 à 28 cm en 10 s, même recette, même graine) : le paiement du côté qui redresse l'échassier n'y a rien à corriger, et pourrait coûter un peu de tenue (R-599).",
-        "Remplir la mémoire d'un apprentissage sans le faire avancer (le critique et l'élan appris, l'acteur gelé), puis reprendre : la réception de notre grand humanoïde s'effondre quand même dès la reprise. La mémoire qui protège est celle d'un vrai entraînement (R-603)."
+        "Remplir la mémoire d'un apprentissage sans le faire avancer (le critique et l'élan appris, l'acteur gelé), puis reprendre : la réception de notre grand humanoïde s'effondre quand même dès la reprise. La mémoire qui protège est celle d'un vrai entraînement (R-603).",
+        "Nos verdicts se lisent, en médiane, à 20 % du budget d'un essai, mais un « non » lu tôt peut devenir un « oui » : on n'arrête tôt que sur un « oui » stable, et l'on juge désormais nos robots en route, à 30 et 50 % de chaque essai (R-610)."
       ],
       "en_cours": "Toute reprise avec sa mémoire ; la réception de H1 refaite d'une mère qui la porte.",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
@@ -945,7 +946,8 @@
         "R-588",
         "R-592",
         "R-599",
-        "R-603"
+        "R-603",
+        "R-610"
       ],
       "pistes": [
         {

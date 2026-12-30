@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 16:45",
+  "mis_a_jour": "2026-12-30 17:38",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -910,7 +910,8 @@
         "Resuming a training without its memory (what the learner had learned to predict, and its momentum) makes our 50 cm robot's chain collapse right at the resumption: 0 out of 32, on two seeds; with its memory, it holds at every point (9 to 17 out of 32). The cause of the forgetting was the lost memory (R-588).",
         "Paying for sideways speed at every instant also straightens the stilt-walker, but costs it 10 to 12% of its speed: it pays for the sway of its step by walking more slowly. Smoothed, it does not always straighten it. It is sideways position that should be paid for (R-592, with R-581).",
         "On our small robot, sideways drift is small and changes from one redone run to the next (7 to 28 cm in 10 s, same recipe, same seed): the side payment that straightens the stilt-walker has nothing to correct there, and might cost a little withstanding (R-599).",
-        "Filling a training's memory without moving it forward (the learned critic and momentum, the actor frozen), then resuming: our large humanoid's reception still collapses right at the resumption. The memory that protects is that of a real training (R-603)."
+        "Filling a training's memory without moving it forward (the learned critic and momentum, the actor frozen), then resuming: our large humanoid's reception still collapses right at the resumption. The memory that protects is that of a real training (R-603).",
+        "Our verdicts can be read, in median, at 20% of a run's budget, but a \"no\" read early can turn into a \"yes\": we stop early only on a stable \"yes\", and we now judge our robots along the way, at 30 and 50% of each run (R-610)."
       ],
       "en_cours": "Every resumption with its memory; H1's reception redone from a mother that carries it.",
       "prochaine_attaque": "The reference task for compute hours.",
@@ -935,7 +936,8 @@
         "R-588",
         "R-592",
         "R-599",
-        "R-603"
+        "R-603",
+        "R-610"
       ],
       "pistes": [
         {

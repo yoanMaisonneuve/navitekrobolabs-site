@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 16:45",
- "n_etudes": 272,
+ "calcule": "2026-12-30 17:38",
+ "n_etudes": 273,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -2489,6 +2489,13 @@
    "etat": "acquis",
    "resume": "La boîte glisse-t-elle dans les mains de notre petit robot à cause de la simulation elle-même ? En partie : avec un frottement plus ferme, elle avance d’un tiers de moins, et les pertes à l’arrêt disparaissent. Mais deux tiers du glissement restent sous tous les réglages : c’est la façon dont il tient la boîte qu’il faut changer.",
    "reponse": null
+  },
+  "R-610": {
+   "id": "R-610",
+   "date": "2026-12-30",
+   "etat": "sans_objet",
+   "resume": "De combien peut-on raccourcir nos essais sans changer leur conclusion ? Relues à 5, 10, 20, 30, 50 et 75 % de leur budget, 27 de nos études avaient déjà leur conclusion finale, en médiane, à 20 % ; les « non » se lisent plus tôt que les « oui ». Mais un « non » lu tôt n’est pas un « non » : deux études qui ont fini par réussir disaient « non » au début. La seule règle sans erreur n’arrête que sur un « oui » stable, et elle n’aurait sauvé qu’environ 9 h de tour en deux semaines. Le vrai levier : juger nos robots en route, à 30 et 50 % de chaque essai ; 62 de nos études ne se jugeaient qu’à la fin. Le prix d’une conclusion, lui, a déjà baissé de 276 à 57 minutes de tour en deux semaines.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3729,7 +3736,8 @@
    "R-605",
    "R-599",
    "R-603",
-   "R-607"
+   "R-607",
+   "R-610"
   ],
   "brut": false
  },
