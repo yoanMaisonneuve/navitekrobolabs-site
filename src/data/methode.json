@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 02:22",
- "n_etudes": 239,
+ "calcule": "2026-12-30 02:28",
+ "n_etudes": 240,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2272,6 +2272,13 @@
    "etat": "acquis",
    "resume": "Notre grand robot porte maintenant un sac de 2 kg, 30 % de sa masse. Son examen, avant tout entraînement, prédisait encore 0,70 m/s : il marche à 0,69 et 0,68, debout 16 fois sur 16. Le prix de son entraînement, lui, tombe entre nos deux règles : 40 millions de décisions, quand l’une en prédisait 65 et l’autre moins de 25. Le prix monte avec la charge, mais de moins en moins vite.",
    "reponse": "oui"
+  },
+  "R-577": {
+   "id": "R-577",
+   "date": "2026-12-30",
+   "etat": "sans_objet",
+   "resume": "Avant chaque mesure, nous écrivons nos prédictions avec une chance. Sont-elles justes ? Sur 1 583 prédictions de 211 études : quand nous écrivons moins de 50 %, oui ; au-dessus, nous sommes trop timides : ce que nous donnons à 75 % arrive 84 % du temps. Nos seuils passent un peu plus souvent que promis. Et notre score ne s’améliore pas encore avec le temps.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3367,7 +3374,8 @@
    }
   ],
   "depuis": [
-   "R-565"
+   "R-565",
+   "R-577"
   ],
   "brut": false
  },

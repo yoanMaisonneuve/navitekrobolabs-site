@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 02:22",
+  "mis_a_jour": "2026-12-30 02:28",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -831,7 +831,8 @@
         "When the 4,096 worlds of a resumed training restart at the same instant, they stay in step (a cohort); starting each at a random instant of its episode removes that synchrony, but on its own it barely prevents the collapse; with a low learning step it keeps 79 to 84% of the parent instead of 57 to 67% (R-539). It is the best remedy measured for a parent that saved nothing; a parent that saved its state does not need it (R-532).",
         "The collapse of a resumed training is not universal: our large robot G80, resumed on its walk, does not fall, whether or not the learning state is resumed; resuming that state only keeps the policy almost still at its plateau (R-545). H1's run, on the other hand, fell without it (R-532).",
         "Resuming the memory of learning is not always necessary: N0.8 resumed without it does not unlearn, neither through the exact resumption nor through the old, faulty one (R-550, R-568), like G80 (R-545). On H1's run, it remains necessary (R-532).",
-        "N0.8's forgetting in R-543 is real: the comparison, reread and remeasured start by start, was exact (22 tasks succeeded out of 32 before the resumption, 7 after; McNemar p 0.0003). It is neither the memory of training, nor our resumption tool, nor the measurement: that particular policy forgets when resumed; another of its lineage does not (R-570)."
+        "N0.8's forgetting in R-543 is real: the comparison, reread and remeasured start by start, was exact (22 tasks succeeded out of 32 before the resumption, 7 after; McNemar p 0.0003). It is neither the memory of training, nor our resumption tool, nor the measurement: that particular policy forgets when resumed; another of its lineage does not (R-570).",
+        "Our predictions written in advance, reread over 1,583 predictions from 211 studies: accurate when we write under 50%, too timid above (what we give at 75% happens 84% of the time); our thresholds pass a little more often than promised; our score does not yet improve over time (R-577)."
       ],
       "en_cours": "Where the resumption of this policy loses the task: a short resumption that keeps its stages, judged one by one.",
       "prochaine_attaque": "The reference task for compute hours.",
@@ -846,7 +847,8 @@
         "R-545",
         "R-550",
         "R-568",
-        "R-570"
+        "R-570",
+        "R-577"
       ],
       "pistes": [
         {

@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 02:22",
- "n_etudes": 239,
+ "calcule": "2026-12-30 02:28",
+ "n_etudes": 240,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2272,6 +2272,13 @@
    "etat": "acquis",
    "resume": "Our large robot now carries a 2 kg backpack, 30% of its mass. Its examination, before any training, still predicted 0.70 m/s: it walks at 0.69 and 0.68, standing 16 times out of 16. The price of its training, however, falls between our two rules: 40 million decisions, when one predicted 65 and the other under 25. The price rises with the load, but less and less quickly.",
    "reponse": "oui"
+  },
+  "R-577": {
+   "id": "R-577",
+   "date": "2026-12-30",
+   "etat": "sans_objet",
+   "resume": "Before every measurement, we write our predictions with a chance. Are they right? Over 1,583 predictions from 211 studies: when we write under 50%, yes; above, we are too timid: what we give at 75% happens 84% of the time. Our thresholds pass a little more often than promised. And our score does not yet improve over time.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3367,7 +3374,8 @@
    }
   ],
   "depuis": [
-   "R-565"
+   "R-565",
+   "R-577"
   ],
   "brut": false
  },

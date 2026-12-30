@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 02:22",
+  "mis_a_jour": "2026-12-30 02:28",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -841,7 +841,8 @@
         "Quand les 4 096 mondes d'une reprise repartent au même instant, ils restent au pas (une cohorte) ; les faire partir chacun à un instant tiré au hasard efface cette synchronie, mais seule elle n'empêche presque pas la chute ; avec un pas d'apprentissage bas, elle garde 79 à 84 % de la mère au lieu de 57 à 67 % (R-539). C'est le meilleur remède mesuré pour une mère qui n'a rien sauvé ; une mère qui a sauvé son état n'en a pas besoin (R-532).",
         "La chute d'une reprise n'est pas universelle : notre grand robot G80, repris sur sa marche, ne tombe pas, qu'on reprenne ou non l'état de l'apprentissage ; reprendre cet état garde seulement la politique presque immobile au plateau (R-545). La course de H1, elle, tombait sans lui (R-532).",
         "Reprendre la mémoire de l'apprentissage n'est pas toujours nécessaire : N0.8 repris sans elle ne désapprend pas, ni par la reprise exacte ni par l'ancienne, fautive (R-550, R-568), comme G80 (R-545). Sur la course de H1, elle reste nécessaire (R-532).",
-        "L'oubli de N0.8 en R-543 est réel : la comparaison, relue et remesurée départ par départ, était exacte (22 tâches réussies sur 32 avant la reprise, 7 après ; McNemar p 0,0003). Ce n'est ni la mémoire de l'entraînement, ni notre outil de reprise, ni la mesure : cette politique-là oublie quand on la reprend ; une autre de sa lignée, non (R-570)."
+        "L'oubli de N0.8 en R-543 est réel : la comparaison, relue et remesurée départ par départ, était exacte (22 tâches réussies sur 32 avant la reprise, 7 après ; McNemar p 0,0003). Ce n'est ni la mémoire de l'entraînement, ni notre outil de reprise, ni la mesure : cette politique-là oublie quand on la reprend ; une autre de sa lignée, non (R-570).",
+        "Nos prédictions écrites d'avance, relues sur 1 583 prédictions de 211 études : justes quand nous écrivons moins de 50 %, trop timides au-dessus (ce que nous donnons à 75 % arrive 84 % du temps) ; nos seuils passent un peu plus souvent que promis ; notre score ne s'améliore pas encore avec le temps (R-577)."
       ],
       "en_cours": "Où la reprise de cette politique perd la tâche : une reprise courte qui garde ses étapes, jugées une à une.",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
@@ -856,7 +857,8 @@
         "R-545",
         "R-550",
         "R-568",
-        "R-570"
+        "R-570",
+        "R-577"
       ],
       "pistes": [
         {
