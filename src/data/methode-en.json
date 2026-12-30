@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-29 21:57",
- "n_etudes": 231,
+ "calcule": "2026-12-29 22:12",
+ "n_etudes": 232,
  "cases_possibles": 81,
  "compte": {
   "score": 13,
@@ -776,6 +776,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-562",
     "R-549",
     "R-544",
     "R-541",
@@ -791,6 +792,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-562",
     "R-549",
     "R-544",
     "R-541",
@@ -806,6 +808,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-562",
     "R-549",
     "R-544",
     "R-541",
@@ -2239,6 +2242,13 @@
    "resume": "en reprise de 556012 sous la décision 19, payer des bras de coureur sans perdre la course ni la consigne, contre le témoin apparié",
    "reponse": null,
    "brut": true
+  },
+  "R-562": {
+   "id": "R-562",
+   "date": "2026-12-29",
+   "etat": "scripte",
+   "resume": "Why does our simple rule beat the best planner around a shared bin? Both make the arms wait almost as much, but the planner makes the middle ones wait, which carry the total time; our rule makes the end ones wait.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -3033,11 +3043,11 @@
    "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
    "brouillard": "The limit becomes the planner’s computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms.",
    "brut": false,
-   "n": 20,
+   "n": 21,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 10,
+    "scripte": 11,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -3121,6 +3131,10 @@
     },
     {
      "id": "R-549",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-562",
      "etat": "scripte"
     }
    ]
@@ -3290,7 +3304,8 @@
    "R-553",
    "R-559",
    "R-560",
-   "R-561"
+   "R-561",
+   "R-562"
   ],
   "brut": false
  },

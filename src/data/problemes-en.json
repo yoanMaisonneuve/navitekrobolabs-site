@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-29 21:57",
+  "mis_a_jour": "2026-12-29 22:12",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -733,9 +733,10 @@
         "Without the wake-up, the same guard keeps its safety and its margin (0.98 to 1.12 times the reference, below Cw89) and never reads more than 16 table entries per decision, from 4 to 64 arms: a line of arms has its rule with no planner, safe by construction, with bounded computation whatever their number (R-540).",
         "The rule holds on a grid of stacked rows of arms (8 to 16 arms): safe, at the planner's price or better (1.000 against 1.080), at most 20 entries read per decision; but at 0.40 m between rows, two rows almost never interfere (R-541): the grid that truly tests it remains to be done.",
         "On a grid where rows of arms really get in each other's way (13% of simultaneous moves of two rows refused by the guard, against 0.04% before), the planner-free rule stays safe and at the price of the best planner (1.09 against 1.08), with bounded computation at each decision; but it loses the lead it had when the rows did not interfere (R-544).",
-        "Two rows of arms facing each other and sharing their front bin, where half of the pairs of moves would collide: the planner-free rule stays safe, with bounded computation, and beats the best planner (1.06 against 1.23); interference costs first whoever waits (R-549)."
+        "Two rows of arms facing each other and sharing their front bin, where half of the pairs of moves would collide: the planner-free rule stays safe, with bounded computation, and beats the best planner (1.06 against 1.23); interference costs first whoever waits (R-549).",
+        "The best planner loses around a shared bin because it makes the middle arms wait, those that carry the total time; our rule waits almost as much, but at the ends, where waiting costs nothing; trying another slot changes almost nothing (R-562)."
       ],
-      "en_cours": "Robots that walk (the base moves); why the planner pays so much around a shared bin.",
+      "en_cours": "The planner that reserves the zone step by step (Cw1); then robots that walk.",
       "prochaine_attaque": "A cheaper planner, then robots that walk.",
       "etudes": [
         "R-375",
@@ -749,7 +750,8 @@
         "R-540",
         "R-541",
         "R-544",
-        "R-549"
+        "R-549",
+        "R-562"
       ],
       "pistes": [
         {
