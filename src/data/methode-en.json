@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 02:16",
- "n_etudes": 238,
+ "calcule": "2026-12-30 02:22",
+ "n_etudes": 239,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2265,6 +2265,13 @@
    "etat": "scripte",
    "resume": "What makes our simple rule win, isolated: at each step, it sets off the middle arms before the end ones. Given alone to the best planner, this order recovers 60% of its lag; making the end arms yield, alone, recovers nothing.",
    "reponse": null
+  },
+  "R-565": {
+   "id": "R-565",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Our large robot now carries a 2 kg backpack, 30% of its mass. Its examination, before any training, still predicted 0.70 m/s: it walks at 0.69 and 0.68, standing 16 times out of 16. The price of its training, however, falls between our two rules: 40 million decisions, when one predicted 65 and the other under 25. The price rises with the load, but less and less quickly.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2853,9 +2860,9 @@
    "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
    "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). No small set of stronger servos is enough: the knees alone give back 30 % of the gain, the knees and the hips 45 % (R-441, R-444).",
    "brut": false,
-   "n": 33,
+   "n": 34,
    "compte": {
-    "acquis": 6,
+    "acquis": 7,
     "score": 10,
     "mur": 12,
     "retiree": 5
@@ -2991,6 +2998,10 @@
     },
     {
      "id": "R-553",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-565",
      "etat": "acquis"
     }
    ]
@@ -3336,7 +3347,13 @@
    {
     "quoi": "Predict before paying: a new body walks at the speed its examination predicts (R-536, R-548, R-553); its price follows neither the cadence nor the start of the run (R-552, R-554), but perhaps the power demanded at the knee, right once (R-553); a 2 kg backpack should separate the two rules (R-565).",
     "pourquoi": "A robot we print should know what its learning will cost before it takes up the tower (P4).",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-565",
+      "etat": "acquis",
+      "reponse": "oui"
+     }
+    ]
    },
    {
     "quoi": "Arms that work together without a boss: our rule beats the best planner face to face around a shared bin (R-549); the planner loses where its waiting falls, on the middle arms (R-562); next, one change at a time: the planner that reserves the zone step by step, then robots that walk; the order of departures within a step carries the mechanism (R-574).",
@@ -3349,7 +3366,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-565"
+  ],
   "brut": false
  },
  "films": [

@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 02:16",
- "n_etudes": 238,
+ "calcule": "2026-12-30 02:22",
+ "n_etudes": 239,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2265,6 +2265,13 @@
    "etat": "scripte",
    "resume": "Ce qui fait gagner notre règle simple, isolé : à chaque pas, elle fait partir les bras du milieu avant ceux des bouts. Donné seul au meilleur planificateur, cet ordre lui rend 60 % de son retard ; faire céder les bras des bouts, seul, ne lui rend rien.",
    "reponse": null
+  },
+  "R-565": {
+   "id": "R-565",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Notre grand robot porte maintenant un sac de 2 kg, 30 % de sa masse. Son examen, avant tout entraînement, prédisait encore 0,70 m/s : il marche à 0,69 et 0,68, debout 16 fois sur 16. Le prix de son entraînement, lui, tombe entre nos deux règles : 40 millions de décisions, quand l’une en prédisait 65 et l’autre moins de 25. Le prix monte avec la charge, mais de moins en moins vite.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2853,9 +2860,9 @@
    "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
    "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c’est elle qui bride la course de N0.1 (R-438). Aucun petit ensemble de servos plus forts ne suffit : les genoux seuls rendent 30 % du gain, les genoux et les hanches 45 % (R-441, R-444).",
    "brut": false,
-   "n": 33,
+   "n": 34,
    "compte": {
-    "acquis": 6,
+    "acquis": 7,
     "score": 10,
     "mur": 12,
     "retiree": 5
@@ -2991,6 +2998,10 @@
     },
     {
      "id": "R-553",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-565",
      "etat": "acquis"
     }
    ]
@@ -3336,7 +3347,13 @@
    {
     "quoi": "Prédire avant de payer : un corps neuf marche à la vitesse que son examen prédit (R-536, R-548, R-553) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565).",
     "pourquoi": "Un robot qu’on imprime doit savoir ce que coûtera son apprentissage avant d’occuper la tour (P4).",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-565",
+      "etat": "acquis",
+      "reponse": "oui"
+     }
+    ]
    },
    {
     "quoi": "Des bras qui travaillent ensemble sans chef : notre règle bat le meilleur planificateur face à face autour d’un bac commun (R-549) ; il perd là où tombe son attente, sur les bras du milieu (R-562) ; la suite, une chose changée à la fois : le planificateur qui réserve la zone pas à pas, puis des robots qui marchent ; l’ordre des départs d’un même pas porte le mécanisme (R-574).",
@@ -3349,7 +3366,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-565"
+  ],
   "brut": false
  },
  "films": [
