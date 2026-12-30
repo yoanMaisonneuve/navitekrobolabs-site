@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 00:35",
- "n_etudes": 234,
+ "calcule": "2026-12-30 00:37",
+ "n_etudes": 235,
  "cases_possibles": 81,
  "compte": {
   "score": 12,
@@ -777,6 +777,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-569",
     "R-567",
     "R-562",
     "R-549",
@@ -794,6 +795,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-569",
     "R-567",
     "R-562",
     "R-549",
@@ -811,6 +813,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-569",
     "R-567",
     "R-562",
     "R-549",
@@ -2230,6 +2233,13 @@
    "etat": "scripte",
    "resume": "Et si le meilleur planificateur réservait la place pas à pas au lieu de réserver tout le geste d’un coup ? Il rattrape un tiers de son retard sur notre règle simple, mais ses bras du milieu attendent toujours, juste avant de prendre le cube, et une fois les bras se sont bloqués l’un l’autre. Notre règle reste devant : elle fait attendre les bras des bouts.",
    "reponse": "non"
+  },
+  "R-569": {
+   "id": "R-569",
+   "date": "2026-12-30",
+   "etat": "scripte",
+   "resume": "Si notre règle simple bat le meilleur planificateur parce qu’elle fait attendre les bras des bouts, alors donner cette seule priorité au planificateur devrait l’aider. Elle l’aide : il rattrape 60 % de son retard. La priorité inverse, les bouts d’abord, le ralentit. Qui attend, et où, décide du temps total.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3036,11 +3046,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 22,
+   "n": 23,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 12,
+    "scripte": 13,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -3132,6 +3142,10 @@
     },
     {
      "id": "R-567",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-569",
      "etat": "scripte"
     }
    ]
@@ -3290,7 +3304,8 @@
   ],
   "depuis": [
    "R-564",
-   "R-567"
+   "R-567",
+   "R-569"
   ],
   "brut": false
  },

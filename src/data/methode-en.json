@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 00:35",
- "n_etudes": 234,
+ "calcule": "2026-12-30 00:37",
+ "n_etudes": 235,
  "cases_possibles": 81,
  "compte": {
   "score": 12,
@@ -777,6 +777,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-569",
     "R-567",
     "R-562",
     "R-549",
@@ -794,6 +795,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-569",
     "R-567",
     "R-562",
     "R-549",
@@ -811,6 +813,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-569",
     "R-567",
     "R-562",
     "R-549",
@@ -2230,6 +2233,13 @@
    "etat": "scripte",
    "resume": "What if the best planner reserved the space step by step instead of reserving the whole movement at once? It recovers a third of its lag behind our simple rule, but its middle arms still wait, just before taking the cube, and once the arms blocked each other. Our rule stays ahead: it makes the end arms wait.",
    "reponse": "non"
+  },
+  "R-569": {
+   "id": "R-569",
+   "date": "2026-12-30",
+   "etat": "scripte",
+   "resume": "If our simple rule beats the best planner because it makes the end arms wait, then giving the planner this single priority should help it. It does: it recovers 60% of its lag. The opposite priority, the ends first, slows it down. Who waits, and where, decides the total time.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3036,11 +3046,11 @@
    "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
    "brouillard": "The limit becomes the planner’s computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms.",
    "brut": false,
-   "n": 22,
+   "n": 23,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 12,
+    "scripte": 13,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -3132,6 +3142,10 @@
     },
     {
      "id": "R-567",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-569",
      "etat": "scripte"
     }
    ]
@@ -3290,7 +3304,8 @@
   ],
   "depuis": [
    "R-564",
-   "R-567"
+   "R-567",
+   "R-569"
   ],
   "brut": false
  },
