@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 03:48",
- "n_etudes": 244,
+ "calcule": "2026-12-30 04:05",
+ "n_etudes": 245,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -781,6 +781,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-583",
     "R-574",
     "R-569",
     "R-567",
@@ -800,6 +801,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-583",
     "R-574",
     "R-569",
     "R-567",
@@ -819,6 +821,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-583",
     "R-574",
     "R-569",
     "R-567",
@@ -2309,6 +2312,13 @@
    "etat": "score",
    "resume": "Notre petit robot N0.8 réussissait sa tâche entière avec la boîte de papier jusqu’à 24 fois sur 32. Un deuxième entraînement ne l’améliore pas : il la fait même baisser, à 18 et 13. D’un entraînement à l’autre, la réussite oscille de 13 à 24 selon le hasard du départ. Ce qui casse encore : porter la boîte juste après l’avoir ramassée.",
    "reponse": "non"
+  },
+  "R-583": {
+   "id": "R-583",
+   "date": "2026-12-30",
+   "etat": "scripte",
+   "resume": "Faire céder les bras des bouts, seul, n’aide pas le planificateur, même quand la cession ne dépend plus de l’ordre dans lequel on examine les bras. Elle n’agit qu’une fois l’ordre posé : le milieu part d’abord, puis les bouts cèdent. Notre règle reste encore devant : un écart demeure, que ces deux gestes n’expliquent pas.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3135,11 +3145,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 24,
+   "n": 25,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 14,
+    "scripte": 15,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -3239,6 +3249,10 @@
     },
     {
      "id": "R-574",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-583",
      "etat": "scripte"
     }
    ]
@@ -3427,7 +3441,8 @@
    "R-579",
    "R-580",
    "R-566",
-   "R-568"
+   "R-568",
+   "R-583"
   ],
   "brut": false
  },

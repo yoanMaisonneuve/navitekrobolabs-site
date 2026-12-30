@@ -2277,6 +2277,11 @@
       "fr": "Notre petit robot N0.8 réussissait sa tâche entière avec la boîte de papier jusqu'à 24 fois sur 32. Un deuxième entraînement ne l'améliore pas : il la fait même baisser, à 18 et 13. D'un entraînement à l'autre, la réussite oscille de 13 à 24 selon le hasard du départ. Ce qui casse encore : porter la boîte juste après l'avoir ramassée.",
       "en": "Our small robot N0.8 succeeded at its whole task with the paper box up to 24 times out of 32. A second training does not improve it: it even lowers it, to 18 and 13. From one training to the next, success swings from 13 to 24 depending on the random start. What still breaks: carrying the box right after picking it up.",
       "src": "7c6b533c2d"
+    },
+    "R-583": {
+      "fr": "Faire céder les bras des bouts, seul, n'aide pas le planificateur, même quand la cession ne dépend plus de l'ordre dans lequel on examine les bras. Elle n'agit qu'une fois l'ordre posé : le milieu part d'abord, puis les bouts cèdent. Notre règle reste encore devant : un écart demeure, que ces deux gestes n'expliquent pas.",
+      "en": "Making the end arms yield, on its own, does not help the planner, even when the yielding no longer depends on the order in which the arms are examined. It only works once the order is set: the middle goes first, then the ends yield. Our rule still stays ahead: a gap remains that these two moves do not explain.",
+      "src": "1d2cbb854d"
     }
   }
 }
