@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 05:31",
+  "mis_a_jour": "2026-12-30 05:33",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -855,9 +855,10 @@
         "L'oubli de N0.8 en R-543 est réel : la comparaison, relue et remesurée départ par départ, était exacte (22 tâches réussies sur 32 avant la reprise, 7 après ; McNemar p 0,0003). Ce n'est ni la mémoire de l'entraînement, ni notre outil de reprise, ni la mesure : cette politique-là oublie quand on la reprend ; une autre de sa lignée, non (R-570).",
         "Nos prédictions écrites d'avance, relues sur 1 583 prédictions de 211 études : justes quand nous écrivons moins de 50 %, trop timides au-dessus (ce que nous donnons à 75 % arrive 84 % du temps) ; nos seuils passent un peu plus souvent que promis ; notre score ne s'améliore pas encore avec le temps (R-577).",
         "Les 180 prédictions restées sans résultat ne cachaient pas d'échec (2 oui, 0 non, le reste jamais mesuré ou sans objet) : nos chances hautes sont bien trop timides, et nous les relevons désormais (0,6 devient 0,70 ; 0,8 devient 0,89) (R-579).",
-        "Nos vitesses de marche publiées sont justes, mais nos robots avancent de biais, comme un crabe : leur corps reste face à la marche, leur route s'en écarte de 1 à 7° ; en 10 s, l'échassier dérive de 87 cm de côté, le robot au sac de 2 kg de 68 cm. La récompense ne paie que l'avance ; le côté n'y entre pas. La dérive entre désormais dans nos juges (R-580)."
+        "Nos vitesses de marche publiées sont justes, mais nos robots avancent de biais, comme un crabe : leur corps reste face à la marche, leur route s'en écarte de 1 à 7° ; en 10 s, l'échassier dérive de 87 cm de côté, le robot au sac de 2 kg de 68 cm. La récompense ne paie que l'avance ; le côté n'y entre pas. La dérive entre désormais dans nos juges (R-580).",
+        "Correction de R-570 : l'oubli n'est pas propre à une politique. Mesurée tous les 2 M, une reprise sans la mémoire de l'entraînement s'effondre d'emblée deux fois sur trois, selon la graine, quelle que soit la politique reprise, et ne remonte pas en 20 M ; la troisième ne s'effondre pas. La mémoire perdue redevient la cause la plus simple, à mesurer (R-572)."
       ],
-      "en_cours": "Où la reprise de cette politique perd la tâche : une reprise courte qui garde ses étapes, jugées une à une.",
+      "en_cours": "Sur N0.8, la même reprise avec et sans la mémoire de l'entraînement, aux mêmes graines, mesurée tous les 2 M.",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
       "etudes": [
         "R-398",
@@ -873,7 +874,8 @@
         "R-570",
         "R-577",
         "R-579",
-        "R-580"
+        "R-580",
+        "R-572"
       ],
       "pistes": [
         {

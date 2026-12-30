@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 05:31",
- "n_etudes": 247,
+ "calcule": "2026-12-30 05:33",
+ "n_etudes": 248,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -375,6 +375,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-572",
     "R-568",
     "R-570",
     "R-550",
@@ -2136,7 +2137,7 @@
    "id": "R-543",
    "date": "2026-12-28",
    "etat": "score",
-   "resume": "Notre petit robot N0.8 s’entraîne aussi en partant du moment où il vient de ramasser la boîte : la tâche entière réussit deux fois plus souvent qu’avec le même entraînement sans ces départs (14 fois sur 32 contre 7). Mais reprendre l’entraînement lui a fait oublier une part de ce qu’il savait : avant, il réussissait 22 fois sur 32. Mise à jour du 29 décembre : notre outil de reprise avait une faute (il remettait ses bras à zéro), mais elle n’explique pas cet oubli : la même reprise fautive, mesurée ensuite, ne lui a rien fait oublier (R-550, R-568). La cause reste à trouver. Remesuré le 30 décembre : l’oubli est réel ; il tient à cette politique-là (R-570).",
+   "resume": "Notre petit robot N0.8 s’entraîne aussi en partant du moment où il vient de ramasser la boîte : la tâche entière réussit deux fois plus souvent qu’avec le même entraînement sans ces départs (14 fois sur 32 contre 7). Mais reprendre l’entraînement lui a fait oublier une part de ce qu’il savait : avant, il réussissait 22 fois sur 32. Mise à jour du 29 décembre : notre outil de reprise avait une faute (il remettait ses bras à zéro), mais elle n’explique pas cet oubli : la même reprise fautive, mesurée ensuite, ne lui a rien fait oublier (R-550, R-568). La cause reste à trouver. Remesuré le 30 décembre : l’oubli est réel ; il tient à cette politique-là (R-570). Corrigé le 30 décembre (R-572) : l’oubli n’est pas propre à cette politique ; une autre, reprise de même, peut s’effondrer aussi.",
    "reponse": "non"
   },
   "R-546": {
@@ -2256,7 +2257,7 @@
    "id": "R-570",
    "date": "2026-12-30",
    "etat": "acquis",
-   "resume": "Nous avions écrit que notre robot N0.8 oubliait une part de ce qu’il savait quand on reprenait son entraînement, puis douté de cette mesure. Relue et remesurée départ par départ, elle était exacte : 22 tâches réussies sur 32 avant la reprise, 7 après. Ce n’est ni la mémoire de l’entraînement, ni notre outil de reprise : c’est cette politique-là qui oublie ; une autre de sa lignée, reprise de même, n’oublie pas.",
+   "resume": "Nous avions écrit que notre robot N0.8 oubliait une part de ce qu’il savait quand on reprenait son entraînement, puis douté de cette mesure. Relue et remesurée départ par départ, elle était exacte : 22 tâches réussies sur 32 avant la reprise, 7 après. Ce n’est ni la mémoire de l’entraînement, ni notre outil de reprise : c’est cette politique-là qui oublie ; une autre de sa lignée, reprise de même, n’oublie pas. Corrigé le 30 décembre (R-572) : l’oubli n’est pas propre à cette politique ; une autre, reprise de même, peut s’effondrer aussi.",
    "reponse": null
   },
   "R-573": {
@@ -2334,6 +2335,13 @@
    "date": "2026-12-30",
    "etat": "acquis",
    "resume": "Deux politiques ensemble, l’une qui court, l’autre qui prend la main pour s’arrêter, immobilisent notre grand humanoïde 85 fois sur 160. Pourquoi pas les 75 autres ? Surtout parce qu’il s’arrête trop tard : la première seconde après le relais, son tronc bouge encore ; ensuite, il est aussi immobile que les réussites. Régler le relais n’y change presque rien.",
+   "reponse": null
+  },
+  "R-572": {
+   "id": "R-572",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Pour voir où notre petit robot N0.8 oublie sa tâche quand on reprend son entraînement, nous l’avons mesurée tous les 2 millions de décisions. Deux reprises sur trois s’effondrent dès le début et ne remontent pas en 20 millions ; la troisième non. Et l’une des deux vient d’une politique que nous pensions à l’abri : l’oubli n’est pas propre à une politique, il dépend du hasard de la reprise.",
    "reponse": null
   }
  },
@@ -3289,9 +3297,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 23,
+   "n": 24,
    "compte": {
-    "acquis": 10,
+    "acquis": 11,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3389,6 +3397,10 @@
     {
      "id": "R-580",
      "etat": "acquis"
+    },
+    {
+     "id": "R-572",
+     "etat": "acquis"
     }
    ]
   }
@@ -3414,7 +3426,13 @@
    {
     "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la masse dite fait d’une seule politique la spécialiste des deux bouts (R-485), mais pas d’un facteur 10 (R-488 : de 5 à 50 g, un bout par graine) ; la chaîne de N0.8 bute sur sa réception (R-472) ; avec la vraie boîte de papier, elle casse après l’arrêt : la boîte colle aux pinces et tombe quand les mains s’ouvrent (R-502) ; poser et lâcher la passent maintenant depuis l’arrêt par des règles écrites, 30 fois sur 30 : poser tôt, pencher de 3° aux chevilles, ouvrir les deux pinces d’un coup (R-503, R-510) ; reste s’arrêter en portant : sous une consigne, N0.8 ralentit de moitié mais ne s’arrête pas (R-512) ; ses bras appris penchaient la boîte (R-520) ; les bras forcés à la prise, elle ne tombe plus, mais il piétine à 0,2 m/s (R-521) ; payer l’immobilité le ralentit à 0,065 m/s, au bord de l’arrêt, et quand il s’arrête la chaîne entière passe, mais 5 fois sur 32 (R-525) : l’arrêt appris en portant est mis de côté ; la seule idée pour le rouvrir, des départs pris dans son propre piétinement, la rouvre et la ferme : N0.8 s’arrête 32 fois sur 32 en portant, puis pose et lâche la boîte 31 fois ; la même reprise sans ces départs ne s’arrête jamais (R-529). Reste la chaîne entière, ramasser compris ; la reprise de porter remettait à zéro les bras de la mère : corrigée, la chaîne entière reprend en vraie continuation (R-550) ; 40 M de plus montent la chaîne entière à 24 sur 32 (R-550) ; l’oubli d’une reprise est réel et tient à la politique reprise (R-570, R-572).",
     "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner, avec l’objet réel.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-572",
+      "etat": "acquis",
+      "reponse": null
+     }
+    ]
    },
    {
     "quoi": "La course : le torse face à la course vient (R-480), le galop ne se corrige pas (R-493, R-496), mais une course qui a le rythme le garde en prenant la vitesse et le torse (R-499) ; restent le pas haut, le pivot du torse et la consigne, qui plafonne : le retard vient du départ du freinage, pas de son taux (R-504) ; l’arrêt droit : le torse vient (R-477), les bras viennent par l’espace d’action, le torse reste face aux hanches si l’on paie sa torsion (R-484, R-491), mais H1 penche en arrière ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l’arrêt droit : la tête vient, pas le torse ni les pieds (R-487), même les chevilles tenues (R-492) ; ce n’est pas le pied, c’est la politique (R-500), et une mère debout à plat ne trouve pas la marche, même avec plus d’exploration (R-507) : partir de la marche ; sur H1, la consigne de la course est parquée après trois échecs (R-504, R-514, R-518) : ni le budget, ni l’exposition, ni l’annonce ne font partir le freinage plus tôt ; et l’annonce n’y était pour rien : la reprise a chuté puis réappris une autre course (R-526) ; la consigne, parquée sur trois reprises sans critique, est reprise en vraie continuation (R-546) ; en deux continuations, H1 ralentit sous 0,15 m/s 25 à 32 fois sur 32 (R-557) et la boucle se ferme sur une seule politique (R-559) ; restent le vrai arrêt, immobile et droit (R-560), et les bras d’un coureur : en croix, ils annulent le lacet des jambes (R-561) ; le vrai arrêt résiste à la récompense (R-551, R-560) : on part d’un arrêt réussi (R-571) ; les bras s’abaissent quand on paie leur forme (R-561).",
@@ -3474,7 +3492,8 @@
    "R-568",
    "R-583",
    "R-571",
-   "R-587"
+   "R-587",
+   "R-572"
   ],
   "brut": false
  },

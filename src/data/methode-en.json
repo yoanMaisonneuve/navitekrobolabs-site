@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 05:31",
- "n_etudes": 247,
+ "calcule": "2026-12-30 05:33",
+ "n_etudes": 248,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -375,6 +375,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-572",
     "R-568",
     "R-570",
     "R-550",
@@ -2136,7 +2137,7 @@
    "id": "R-543",
    "date": "2026-12-28",
    "etat": "score",
-   "resume": "Our small robot N0.8 also trains starting from the moment it has just picked up the box: the whole task succeeds twice as often as with the same training without those starts (14 times out of 32 against 7). But resuming the training made it forget part of what it knew: before, it succeeded 22 times out of 32. Update of 29 December: our resumption tool had a fault (it reset its arms to zero), but it does not explain this forgetting: the same faulty resumption, measured afterwards, made it forget nothing (R-550, R-568). The cause is yet to be found. Remeasured on 30 December: the forgetting is real; it comes from that particular policy (R-570).",
+   "resume": "Our small robot N0.8 also trains starting from the moment it has just picked up the box: the whole task succeeds twice as often as with the same training without those starts (14 times out of 32 against 7). But resuming the training made it forget part of what it knew: before, it succeeded 22 times out of 32. Update of 29 December: our resumption tool had a fault (it reset its arms to zero), but it does not explain this forgetting: the same faulty resumption, measured afterwards, made it forget nothing (R-550, R-568). The cause is yet to be found. Remeasured on 30 December: the forgetting is real; it comes from that particular policy (R-570). Corrected on 30 December (R-572): the forgetting is not specific to that policy; another, resumed the same way, can collapse too.",
    "reponse": "non"
   },
   "R-546": {
@@ -2256,7 +2257,7 @@
    "id": "R-570",
    "date": "2026-12-30",
    "etat": "acquis",
-   "resume": "We had written that our robot N0.8 forgot part of what it knew when its training was resumed, then doubted that measurement. Reread and remeasured start by start, it was exact: 22 tasks succeeded out of 32 before the resumption, 7 after. It is neither the memory of training nor our resumption tool: it is that particular policy that forgets; another of its lineage, resumed the same way, does not.",
+   "resume": "We had written that our robot N0.8 forgot part of what it knew when its training was resumed, then doubted that measurement. Reread and remeasured start by start, it was exact: 22 tasks succeeded out of 32 before the resumption, 7 after. It is neither the memory of training nor our resumption tool: it is that particular policy that forgets; another of its lineage, resumed the same way, does not. Corrected on 30 December (R-572): the forgetting is not specific to that policy; another, resumed the same way, can collapse too.",
    "reponse": null
   },
   "R-573": {
@@ -2334,6 +2335,13 @@
    "date": "2026-12-30",
    "etat": "acquis",
    "resume": "Two policies together, one that runs, another that takes over to stop, make our large humanoid still 85 times out of 160. Why not the other 75? Mostly because it stops too late: in the first second after the handover, its trunk still moves; afterwards, it is as still as the successes. Tuning the handover changes almost nothing.",
+   "reponse": null
+  },
+  "R-572": {
+   "id": "R-572",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "To see where our small robot N0.8 forgets its task when its training is resumed, we measured it every 2 million decisions. Two resumptions out of three collapse from the start and do not recover within 20 million; the third does not. And one of the two comes from a policy we thought safe: the forgetting is not specific to one policy, it depends on the chance of the resumption.",
    "reponse": null
   }
  },
@@ -3289,9 +3297,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 23,
+   "n": 24,
    "compte": {
-    "acquis": 10,
+    "acquis": 11,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3389,6 +3397,10 @@
     {
      "id": "R-580",
      "etat": "acquis"
+    },
+    {
+     "id": "R-572",
+     "etat": "acquis"
     }
    ]
   }
@@ -3414,7 +3426,13 @@
    {
     "quoi": "Carrying while climbing with the real box comes (R-471, 7 out of 8); the told mass makes a single policy the specialist of both ends (R-485), but not over a factor of 10 (R-488: from 5 to 50 g, one end per seed); N0.8’s chain stalls at its hand-over (R-472); with the real paper box, it breaks after the stop: the box sticks to the grippers and falls as the hands open (R-502); setting it down and letting go now pass from a stop with written rules, 30 times out of 30: set down early, lean 3° at the ankles, open both grippers at once (R-503, R-510); stopping while carrying remains: under a command, N0.8 slows by half but does not stop (R-512); its learned arms tilted the box (R-520); with the arms forced to the grip, it no longer falls, but N0.8 shuffles at 0.2 m/s (R-521); paying for stillness slows it to 0.065 m/s, at the edge of a stop, and when it stops the whole chain passes, but 5 times out of 32 (R-525): the learned stop while carrying is set aside; the only idea to reopen it, starts taken from its own shuffling, reopens and closes it: N0.8 stops 32 times out of 32 while carrying, then sets down and lets go of the box 31 times; the same resumed training without these starts never stops (R-529). The whole chain remains, pick-up included; the carry resumption reset the mother’s arms to zero: fixed, the whole chain resumes in true continuation (R-550); 40 M more raise the whole chain to 24 out of 32 (R-550); the forgetting of a resumption is real and comes from the resumed policy (R-570, R-572).",
     "pourquoi": "N0.8’s course: its movements are there one by one, they need chaining, with the real object.",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-572",
+      "etat": "acquis",
+      "reponse": null
+     }
+    ]
    },
    {
     "quoi": "The run: the torso facing the run comes (R-480), the gallop cannot be corrected (R-493, R-496), but a run that has the rhythm keeps it while taking the speed and the torso (R-499); the high step, the torso pivot and the speed command remain, which plateaus: the lag comes from when braking starts, not its rate (R-504); an upright stop: the torso comes (R-477), the arms come through the action space, the torso stays square to the hips if its twist is paid for (R-484, R-491), but H1 leans back; the loop on N0.1 closes with a single policy (R-482): on H1, a single policy with a command; on N0.1, an upright stop: the head comes, not the torso nor the feet (R-487), not even with the ankles held (R-492); it is not the foot, it is the policy (R-500), and a parent standing flat does not find walking, even with more exploration (R-507): start from walking; on H1, the speed command for the run is parked after three failures (R-504, R-514, R-518): neither budget, nor exposure, nor announcing makes braking start earlier; and the announcement had nothing to do with it: the resumed training collapsed, then relearned a different run (R-526); the speed command, parked after three resumptions without the critic, resumes in true continuation (R-546); in two continuations, H1 slows below 0.15 m/s 25 to 32 times out of 32 (R-557) and the loop closes on a single policy (R-559); what remains is the true stop, still and upright (R-560), and a runner’s arms: held out wide, they cancel the legs' yaw (R-561); the true stop resists the reward (R-551, R-560): we start from a successful stop (R-571); the arms come down when their form is paid for (R-561).",
@@ -3474,7 +3492,8 @@
    "R-568",
    "R-583",
    "R-571",
-   "R-587"
+   "R-587",
+   "R-572"
   ],
   "brut": false
  },

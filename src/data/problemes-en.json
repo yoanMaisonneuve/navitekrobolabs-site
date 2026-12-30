@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 05:31",
+  "mis_a_jour": "2026-12-30 05:33",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -845,9 +845,10 @@
         "N0.8's forgetting in R-543 is real: the comparison, reread and remeasured start by start, was exact (22 tasks succeeded out of 32 before the resumption, 7 after; McNemar p 0.0003). It is neither the memory of training, nor our resumption tool, nor the measurement: that particular policy forgets when resumed; another of its lineage does not (R-570).",
         "Our predictions written in advance, reread over 1,583 predictions from 211 studies: accurate when we write under 50%, too timid above (what we give at 75% happens 84% of the time); our thresholds pass a little more often than promised; our score does not yet improve over time (R-577).",
         "The 180 predictions left without a result did not hide failures (2 yes, 0 no, the rest never measured or moot): our high chances are indeed too timid, and we now raise them (0.6 becomes 0.70; 0.8 becomes 0.89) (R-579).",
-        "Our published walking speeds are right, but our robots move forward at a slant, like a crab: their body stays facing the walk, their route veers off by 1 to 7°; in 10 s, the stilt-walker drifts 87 cm sideways, the robot with the 2 kg backpack 68 cm. The reward only pays for progress forward; the side does not enter it. Drift now enters our judges (R-580)."
+        "Our published walking speeds are right, but our robots move forward at a slant, like a crab: their body stays facing the walk, their route veers off by 1 to 7°; in 10 s, the stilt-walker drifts 87 cm sideways, the robot with the 2 kg backpack 68 cm. The reward only pays for progress forward; the side does not enter it. Drift now enters our judges (R-580).",
+        "Correction of R-570: the forgetting is not specific to one policy. Measured every 2 M, a resumption without the memory of training collapses at once two times out of three, depending on the seed, whatever the resumed policy, and does not recover within 20 M; the third does not collapse. The lost memory becomes the simplest cause again, to be measured (R-572)."
       ],
-      "en_cours": "Where the resumption of this policy loses the task: a short resumption that keeps its stages, judged one by one.",
+      "en_cours": "On N0.8, the same resumption with and without the memory of training, at the same seeds, measured every 2 M.",
       "prochaine_attaque": "The reference task for compute hours.",
       "etudes": [
         "R-398",
@@ -863,7 +864,8 @@
         "R-570",
         "R-577",
         "R-579",
-        "R-580"
+        "R-580",
+        "R-572"
       ],
       "pistes": [
         {
