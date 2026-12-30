@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 07:04",
+  "mis_a_jour": "2026-12-30 07:10",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -768,7 +768,8 @@
         "Reserving the space step by step instead of the whole movement does not catch up with our rule: the planner recovers a third of the gap, but its waiting moves to the approach of the cube and stays on the middle arms; and it can deadlock if a single movement is still reserved all at once (R-567). Our rule's lead comes from its structure: it makes the end arms wait.",
         "The mechanism measured: giving the best planner a single thing from our rule, letting the middle arms go first, recovers 60% of its lag; the opposite priority makes it worse. Who waits, and where, decides the total time (R-569).",
         "What makes our rule win, isolated: the order in which the arms set off at each step, the middle before the ends. Given alone to the best planner, it recovers 60% of its lag; making the ends yield, alone, recovers nothing (R-574).",
-        "Making the end arms yield does nothing on its own, even built independently of the order; behind the order of departures (the middle first), it completes the gain. Our rule's mechanism in two steps: the order, then the yielding; a gap remains that neither explains (R-583)."
+        "Making the end arms yield does nothing on its own, even built independently of the order; behind the order of departures (the middle first), it completes the gain. Our rule's mechanism in two steps: the order, then the yielding; a gap remains that neither explains (R-583).",
+        "On seven new seeds, setting off the middle arms first no longer helps the best planner in median: the effect has two modes, a gain on four seeds, a loss on three; the earlier 60% depended on the choice of seeds. Our rule stays ahead (on 11 seeds out of 12), but we no longer know why (R-590)."
       ],
       "en_cours": "A yielding that does not depend on the order; more seeds; then another cube; then robots that walk.",
       "prochaine_attaque": "A cheaper planner, then robots that walk.",
@@ -789,7 +790,8 @@
         "R-567",
         "R-569",
         "R-574",
-        "R-583"
+        "R-583",
+        "R-590"
       ],
       "pistes": [
         {
@@ -850,7 +852,8 @@
         "Our predictions written in advance, reread over 1,583 predictions from 211 studies: accurate when we write under 50%, too timid above (what we give at 75% happens 84% of the time); our thresholds pass a little more often than promised; our score does not yet improve over time (R-577).",
         "The 180 predictions left without a result did not hide failures (2 yes, 0 no, the rest never measured or moot): our high chances are indeed too timid, and we now raise them (0.6 becomes 0.70; 0.8 becomes 0.89) (R-579).",
         "Our published walking speeds are right, but our robots move forward at a slant, like a crab: their body stays facing the walk, their route veers off by 1 to 7°; in 10 s, the stilt-walker drifts 87 cm sideways, the robot with the 2 kg backpack 68 cm. The reward only pays for progress forward; the side does not enter it. Drift now enters our judges (R-580).",
-        "Correction of R-570: the forgetting is not specific to one policy. Measured every 2 M, a resumption without the memory of training collapses at once two times out of three, depending on the seed, whatever the resumed policy, and does not recover within 20 M; the third does not collapse. The lost memory becomes the simplest cause again, to be measured (R-572)."
+        "Correction of R-570: the forgetting is not specific to one policy. Measured every 2 M, a resumption without the memory of training collapses at once two times out of three, depending on the seed, whatever the resumed policy, and does not recover within 20 M; the third does not collapse. The lost memory becomes the simplest cause again, to be measured (R-572).",
+        "Our large humanoid's run goes straight (0.36° of route, 8 cm sideways over 13 m run): its reward pays for sideways speed, that of our walks does not. It is its pelvis that turns, up to 9°. Its published speed is its own to within 0.25%, except for one run that does not hold, corrected (R-591)."
       ],
       "en_cours": "On N0.8, the same resumption with and without the memory of training, at the same seeds, measured every 2 M.",
       "prochaine_attaque": "The reference task for compute hours.",
@@ -869,7 +872,8 @@
         "R-577",
         "R-579",
         "R-580",
-        "R-572"
+        "R-572",
+        "R-591"
       ],
       "pistes": [
         {

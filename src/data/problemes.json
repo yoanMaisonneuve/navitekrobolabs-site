@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 07:04",
+  "mis_a_jour": "2026-12-30 07:10",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -778,7 +778,8 @@
         "Réserver la place pas à pas au lieu du geste entier ne rattrape pas notre règle : le planificateur gagne un tiers de l'écart, mais son attente se déplace vers l'approche du cube et reste sur les bras du milieu ; et il peut se bloquer si un seul geste reste réservé d'un coup (R-567). L'avance de notre règle tient à sa structure : elle fait attendre les bouts.",
         "Le mécanisme mesuré : donner au meilleur planificateur une seule chose de notre règle, faire passer d'abord les bras du milieu, lui rend 60 % de son retard ; la priorité inverse l'aggrave. Qui attend, et où, décide du temps total (R-569).",
         "Ce qui fait gagner notre règle, isolé : l'ordre dans lequel les bras partent à chaque pas, le milieu avant les bouts. Donné seul au meilleur planificateur, il lui rend 60 % de son retard ; faire céder les bouts, seul, ne lui rend rien (R-574).",
-        "Faire céder les bras des bouts ne sert à rien seul, même construit sans dépendre de l'ordre ; derrière l'ordre des départs (le milieu d'abord), il complète le gain. Le mécanisme de notre règle en deux temps : l'ordre, puis la cession ; un écart reste, que ni l'un ni l'autre n'explique (R-583)."
+        "Faire céder les bras des bouts ne sert à rien seul, même construit sans dépendre de l'ordre ; derrière l'ordre des départs (le milieu d'abord), il complète le gain. Le mécanisme de notre règle en deux temps : l'ordre, puis la cession ; un écart reste, que ni l'un ni l'autre n'explique (R-583).",
+        "Sur sept graines neuves, faire partir les bras du milieu d'abord n'aide plus le meilleur planificateur en médiane : l'effet est à deux modes, un gain sur quatre graines, une perte sur trois ; les 60 % d'avant tenaient au choix des graines. Notre règle reste devant (sur 11 graines sur 12), mais nous ne savons plus pourquoi (R-590)."
       ],
       "en_cours": "Une cession qui ne dépend pas de l'ordre ; plus de graines ; puis un autre cube ; puis des robots qui marchent.",
       "prochaine_attaque": "Un planificateur moins cher, puis des robots qui marchent.",
@@ -799,7 +800,8 @@
         "R-567",
         "R-569",
         "R-574",
-        "R-583"
+        "R-583",
+        "R-590"
       ],
       "pistes": [
         {
@@ -860,7 +862,8 @@
         "Nos prédictions écrites d'avance, relues sur 1 583 prédictions de 211 études : justes quand nous écrivons moins de 50 %, trop timides au-dessus (ce que nous donnons à 75 % arrive 84 % du temps) ; nos seuils passent un peu plus souvent que promis ; notre score ne s'améliore pas encore avec le temps (R-577).",
         "Les 180 prédictions restées sans résultat ne cachaient pas d'échec (2 oui, 0 non, le reste jamais mesuré ou sans objet) : nos chances hautes sont bien trop timides, et nous les relevons désormais (0,6 devient 0,70 ; 0,8 devient 0,89) (R-579).",
         "Nos vitesses de marche publiées sont justes, mais nos robots avancent de biais, comme un crabe : leur corps reste face à la marche, leur route s'en écarte de 1 à 7° ; en 10 s, l'échassier dérive de 87 cm de côté, le robot au sac de 2 kg de 68 cm. La récompense ne paie que l'avance ; le côté n'y entre pas. La dérive entre désormais dans nos juges (R-580).",
-        "Correction de R-570 : l'oubli n'est pas propre à une politique. Mesurée tous les 2 M, une reprise sans la mémoire de l'entraînement s'effondre d'emblée deux fois sur trois, selon la graine, quelle que soit la politique reprise, et ne remonte pas en 20 M ; la troisième ne s'effondre pas. La mémoire perdue redevient la cause la plus simple, à mesurer (R-572)."
+        "Correction de R-570 : l'oubli n'est pas propre à une politique. Mesurée tous les 2 M, une reprise sans la mémoire de l'entraînement s'effondre d'emblée deux fois sur trois, selon la graine, quelle que soit la politique reprise, et ne remonte pas en 20 M ; la troisième ne s'effondre pas. La mémoire perdue redevient la cause la plus simple, à mesurer (R-572).",
+        "La course de notre grand humanoïde va droit (0,36° de route, 8 cm de côté pour 13 m courus) : sa récompense paie la vitesse de côté, celle de nos marches non. C'est son bassin qui tourne, jusqu'à 9°. Sa vitesse publiée est la sienne à 0,25 % près, sauf pour une course qui ne tient pas, corrigée (R-591)."
       ],
       "en_cours": "Sur N0.8, la même reprise avec et sans la mémoire de l'entraînement, aux mêmes graines, mesurée tous les 2 M.",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
@@ -879,7 +882,8 @@
         "R-577",
         "R-579",
         "R-580",
-        "R-572"
+        "R-572",
+        "R-591"
       ],
       "pistes": [
         {
