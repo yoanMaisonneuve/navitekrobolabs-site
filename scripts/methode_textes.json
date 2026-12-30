@@ -493,7 +493,7 @@
           "pourquoi": "La force des servos borne la course ; rien n'a encore été vérifié sur un vrai servo."
         },
         {
-          "quoi": "Prédire avant de payer : un corps neuf tient la vitesse de sa référence, celle que la récompense lui demande (R-536, R-548, R-553 : une consigne tenue, pas une prédiction) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565) ; le prix monte de moins en moins vite avec la puissance demandée au genou, plus vite à chaque kilo de charge (18,1, 26,05 puis 40,0 M, R-565) ; une règle qui sature, jugée sur un corps neuf (R-582) ; un corps d'une autre famille, prédit avant (R-586) ; sur un corps neuf de la famille, à 8 % près (R-582) ; hors de la famille, la vitesse tenue oui, le prix non (R-586).",
+          "quoi": "Prédire avant de payer : un corps neuf tient la vitesse de sa référence, celle que la récompense lui demande (R-536, R-548, R-553 : une consigne tenue, pas une prédiction) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565) ; le prix monte de moins en moins vite avec la puissance demandée au genou, plus vite à chaque kilo de charge (18,1, 26,05 puis 40,0 M, R-565) ; une règle qui sature, jugée sur un corps neuf (R-582) ; un corps d'une autre famille, prédit avant (R-586) ; sur un corps neuf de la famille, à 8 % près (R-582) ; hors de la famille, la vitesse tenue oui, le prix non (R-586) ; contre une constante, mieux en moyenne (facteur 1,38 contre 1,68, sur 15 cas), pas au-delà du hasard, à égalité sans H1 (R-613).",
           "pourquoi": "Un robot qu'on imprime doit savoir ce que coûtera son apprentissage avant d'occuper la tour (P4)."
         },
         {
@@ -544,7 +544,7 @@
           "pourquoi": "Servo strength bounds the run; nothing has yet been checked on a real servo."
         },
         {
-          "quoi": "Predict before paying: a new body keeps to its reference's speed, the one the reward asks of it (R-536, R-548, R-553: a target held, not a prediction); its price follows neither the cadence nor the start of the run (R-552, R-554), but perhaps the power demanded at the knee, right once (R-553); a 2 kg backpack should separate the two rules (R-565); the price rises less and less quickly with the power demanded at the knee, faster with each kilogram of load (18.1, 26.05 then 40.0 M, R-565); a saturating rule, judged on a new body (R-582); a body from another family, predicted beforehand (R-586); on a new body of the family, to within 8% (R-582); outside the family, the speed held yes, the price no (R-586).",
+          "quoi": "Predict before paying: a new body keeps to its reference's speed, the one the reward asks of it (R-536, R-548, R-553: a target held, not a prediction); its price follows neither the cadence nor the start of the run (R-552, R-554), but perhaps the power demanded at the knee, right once (R-553); a 2 kg backpack should separate the two rules (R-565); the price rises less and less quickly with the power demanded at the knee, faster with each kilogram of load (18.1, 26.05 then 40.0 M, R-565); a saturating rule, judged on a new body (R-582); a body from another family, predicted beforehand (R-586); on a new body of the family, to within 8% (R-582); outside the family, the speed held yes, the price no (R-586); against a constant, better on average (factor 1.38 against 1.68, over 15 cases), not beyond chance, level without H1 (R-613).",
           "pourquoi": "A robot we print should know what its learning will cost before it takes up the tower (P4)."
         },
         {
@@ -557,7 +557,7 @@
         }
       ]
     },
-    "src": "3942d564d2"
+    "src": "794a32892e"
   },
   "films": {
     "R-435": {
@@ -2487,6 +2487,11 @@
       "fr": "De combien peut-on raccourcir nos essais sans changer leur conclusion ? Relues à 5, 10, 20, 30, 50 et 75 % de leur budget, 27 de nos études avaient déjà leur conclusion finale, en médiane, à 20 % ; les « non » se lisent plus tôt que les « oui ». Mais un « non » lu tôt n'est pas un « non » : deux études qui ont fini par réussir disaient « non » au début. La seule règle sans erreur n'arrête que sur un « oui » stable, et elle n'aurait sauvé qu'environ 9 h de tour en deux semaines. Le vrai levier : juger nos robots en route, à 30 et 50 % de chaque essai ; 62 de nos études ne se jugeaient qu'à la fin. Le prix d'une conclusion, lui, a déjà baissé de 276 à 57 minutes de tour en deux semaines.",
       "en": "How much can we shorten our runs without changing their conclusion? Reread at 5, 10, 20, 30, 50 and 75% of their budget, 27 of our studies already had their final conclusion, in median, at 20%; the \"no\" answers are read earlier than the \"yes\" answers. But a \"no\" read early is not a \"no\": two studies that ended up succeeding said \"no\" at first. The only rule without an error stops only on a stable \"yes\", and it would have saved only about 9 hours of tower time in two weeks. The real lever: judge our robots along the way, at 30 and 50% of each run; 62 of our studies were judged only at the end. The price of a conclusion has already fallen from 276 to 57 minutes of tower time in two weeks.",
       "src": "2a64df7253"
+    },
+    "R-613": {
+      "fr": "Nos règles du prix d'apprendre font-elles mieux qu'une constante ? Notées honnêtement, un seul modèle par cas, celui choisi avant l'essai, sur 15 cas : elles se trompent d'un facteur 1,38 en moyenne, une constante d'un facteur 1,68. Mieux, mais pas encore au-delà du hasard, et presque à égalité si l'on retire notre grand humanoïde, où la règle était simple. Il faudrait environ sept cas de plus pour trancher, ou un test à l'aveugle sur des corps neufs.",
+      "en": "Do our rules for the price of learning beat a constant? Scored honestly, one model per case, the one chosen before the run, over 15 cases: they are off by a factor of 1.38 on average, a constant by a factor of 1.68. Better, but not yet beyond chance, and almost level once our large humanoid is removed, where the rule was simple. About seven more cases would settle it, or a blind test on new bodies.",
+      "src": "1a7adff6fd"
     }
   }
 }

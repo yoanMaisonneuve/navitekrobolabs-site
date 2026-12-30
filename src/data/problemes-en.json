@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 17:38",
+  "mis_a_jour": "2026-12-30 18:12",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -342,7 +342,8 @@
         "A first correct point: the cost of G80S, predicted before any training from the power demanded at the knee on one foot (read in the examination), 26.0 M, measured 26.05 M; the rule still has only one anchor point (R-553).",
         "The price does not follow a fixed power law: on our large robot loaded with 0, 1 and 2 kg, training costs 18.1, 26.05 and 40.0 million decisions; it rises less and less quickly. The rule with two anchor points predicted 65.3 for 2 kg (39% too much), the older rule 12.7 to 25.3 (too little) (R-565).",
         "The price of learning to walk can be predicted before paying it, on a body our rules had never seen (a 2.5 kg backpack, 39% of the robot's mass): our rule predicted 52 million decisions, it took 54 and 58; the two other rules said 104 and 13 to 25. The price rises less and less quickly with the load (R-582).",
-        "But its price, 24 and 30 million decisions, escapes our three rules: they come from a family where bodies lack both strength and speed; this one lacks only strength. A rule is needed for that regime (R-586)."
+        "But its price, 24 and 30 million decisions, escapes our three rules: they come from a family where bodies lack both strength and speed; this one lacks only strength. A rule is needed for that regime (R-586).",
+        "Against a constant, our price rules do better on average (an error of a factor of 1.38 against 1.68, over 15 cases), but not beyond chance, and level without the H1 cases: to be confirmed (R-613)."
       ],
       "en_cours": "A price rule for bodies limited in strength only; the cost bank (R-558).",
       "prochaine_attaque": "Test the invariance on a movement that is not locomotion.",
@@ -359,7 +360,8 @@
         "R-553",
         "R-565",
         "R-582",
-        "R-586"
+        "R-586",
+        "R-613"
       ],
       "pistes": [
         {

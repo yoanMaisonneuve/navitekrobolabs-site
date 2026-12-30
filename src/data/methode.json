@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 17:38",
- "n_etudes": 273,
+ "calcule": "2026-12-30 18:12",
+ "n_etudes": 274,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -2496,6 +2496,13 @@
    "etat": "sans_objet",
    "resume": "De combien peut-on raccourcir nos essais sans changer leur conclusion ? Relues à 5, 10, 20, 30, 50 et 75 % de leur budget, 27 de nos études avaient déjà leur conclusion finale, en médiane, à 20 % ; les « non » se lisent plus tôt que les « oui ». Mais un « non » lu tôt n’est pas un « non » : deux études qui ont fini par réussir disaient « non » au début. La seule règle sans erreur n’arrête que sur un « oui » stable, et elle n’aurait sauvé qu’environ 9 h de tour en deux semaines. Le vrai levier : juger nos robots en route, à 30 et 50 % de chaque essai ; 62 de nos études ne se jugeaient qu’à la fin. Le prix d’une conclusion, lui, a déjà baissé de 276 à 57 minutes de tour en deux semaines.",
    "reponse": null
+  },
+  "R-613": {
+   "id": "R-613",
+   "date": "2026-12-30",
+   "etat": "sans_objet",
+   "resume": "Nos règles du prix d’apprendre font-elles mieux qu’une constante ? Notées honnêtement, un seul modèle par cas, celui choisi avant l’essai, sur 15 cas : elles se trompent d’un facteur 1,38 en moyenne, une constante d’un facteur 1,68. Mieux, mais pas encore au-delà du hasard, et presque à égalité si l’on retire notre grand humanoïde, où la règle était simple. Il faudrait environ sept cas de plus pour trancher, ou un test à l’aveugle sur des corps neufs.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3716,9 +3723,15 @@
     "depuis": []
    },
    {
-    "quoi": "Prédire avant de payer : un corps neuf tient la vitesse de sa référence, celle que la récompense lui demande (R-536, R-548, R-553 : une consigne tenue, pas une prédiction) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565) ; le prix monte de moins en moins vite avec la puissance demandée au genou, plus vite à chaque kilo de charge (18,1, 26,05 puis 40,0 M, R-565) ; une règle qui sature, jugée sur un corps neuf (R-582) ; un corps d’une autre famille, prédit avant (R-586) ; sur un corps neuf de la famille, à 8 % près (R-582) ; hors de la famille, la vitesse tenue oui, le prix non (R-586).",
+    "quoi": "Prédire avant de payer : un corps neuf tient la vitesse de sa référence, celle que la récompense lui demande (R-536, R-548, R-553 : une consigne tenue, pas une prédiction) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565) ; le prix monte de moins en moins vite avec la puissance demandée au genou, plus vite à chaque kilo de charge (18,1, 26,05 puis 40,0 M, R-565) ; une règle qui sature, jugée sur un corps neuf (R-582) ; un corps d’une autre famille, prédit avant (R-586) ; sur un corps neuf de la famille, à 8 % près (R-582) ; hors de la famille, la vitesse tenue oui, le prix non (R-586) ; contre une constante, mieux en moyenne (facteur 1,38 contre 1,68, sur 15 cas), pas au-delà du hasard, à égalité sans H1 (R-613).",
     "pourquoi": "Un robot qu’on imprime doit savoir ce que coûtera son apprentissage avant d’occuper la tour (P4).",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-613",
+      "etat": "sans_objet",
+      "reponse": null
+     }
+    ]
    },
    {
     "quoi": "Des bras qui travaillent ensemble sans chef : notre règle bat le meilleur planificateur face à face autour d’un bac commun (R-549) ; il perd là où tombe son attente, sur les bras du milieu (R-562) ; la suite, une chose changée à la fois : le planificateur qui réserve la zone pas à pas, puis des robots qui marchent ; l’ordre des départs d’un même pas porte le mécanisme (R-574) ; sur sept graines neuves, le milieu d’abord n’aide plus en médiane, un effet à deux modes (R-590) : la règle reste devant, son mécanisme est à chercher ; sur dix graines : du même sens, cinq fois plus petit (R-590, n = 10) ; la marge des bouts ne prédit pas hors échantillon (R-602) : décider l’ordre pendant le plan.",
@@ -3737,7 +3750,8 @@
    "R-599",
    "R-603",
    "R-607",
-   "R-610"
+   "R-610",
+   "R-613"
   ],
   "brut": false
  },

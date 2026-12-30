@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 17:38",
- "n_etudes": 273,
+ "calcule": "2026-12-30 18:12",
+ "n_etudes": 274,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -2496,6 +2496,13 @@
    "etat": "sans_objet",
    "resume": "How much can we shorten our runs without changing their conclusion? Reread at 5, 10, 20, 30, 50 and 75% of their budget, 27 of our studies already had their final conclusion, in median, at 20%; the \"no\" answers are read earlier than the \"yes\" answers. But a \"no\" read early is not a \"no\": two studies that ended up succeeding said \"no\" at first. The only rule without an error stops only on a stable \"yes\", and it would have saved only about 9 hours of tower time in two weeks. The real lever: judge our robots along the way, at 30 and 50% of each run; 62 of our studies were judged only at the end. The price of a conclusion has already fallen from 276 to 57 minutes of tower time in two weeks.",
    "reponse": null
+  },
+  "R-613": {
+   "id": "R-613",
+   "date": "2026-12-30",
+   "etat": "sans_objet",
+   "resume": "Do our rules for the price of learning beat a constant? Scored honestly, one model per case, the one chosen before the run, over 15 cases: they are off by a factor of 1.38 on average, a constant by a factor of 1.68. Better, but not yet beyond chance, and almost level once our large humanoid is removed, where the rule was simple. About seven more cases would settle it, or a blind test on new bodies.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3716,9 +3723,15 @@
     "depuis": []
    },
    {
-    "quoi": "Predict before paying: a new body keeps to its reference’s speed, the one the reward asks of it (R-536, R-548, R-553: a target held, not a prediction); its price follows neither the cadence nor the start of the run (R-552, R-554), but perhaps the power demanded at the knee, right once (R-553); a 2 kg backpack should separate the two rules (R-565); the price rises less and less quickly with the power demanded at the knee, faster with each kilogram of load (18.1, 26.05 then 40.0 M, R-565); a saturating rule, judged on a new body (R-582); a body from another family, predicted beforehand (R-586); on a new body of the family, to within 8% (R-582); outside the family, the speed held yes, the price no (R-586).",
+    "quoi": "Predict before paying: a new body keeps to its reference’s speed, the one the reward asks of it (R-536, R-548, R-553: a target held, not a prediction); its price follows neither the cadence nor the start of the run (R-552, R-554), but perhaps the power demanded at the knee, right once (R-553); a 2 kg backpack should separate the two rules (R-565); the price rises less and less quickly with the power demanded at the knee, faster with each kilogram of load (18.1, 26.05 then 40.0 M, R-565); a saturating rule, judged on a new body (R-582); a body from another family, predicted beforehand (R-586); on a new body of the family, to within 8% (R-582); outside the family, the speed held yes, the price no (R-586); against a constant, better on average (factor 1.38 against 1.68, over 15 cases), not beyond chance, level without H1 (R-613).",
     "pourquoi": "A robot we print should know what its learning will cost before it takes up the tower (P4).",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-613",
+      "etat": "sans_objet",
+      "reponse": null
+     }
+    ]
    },
    {
     "quoi": "Arms that work together without a boss: our rule beats the best planner face to face around a shared bin (R-549); the planner loses where its waiting falls, on the middle arms (R-562); next, one change at a time: the planner that reserves the zone step by step, then robots that walk; the order of departures within a step carries the mechanism (R-574); on seven new seeds, the middle first no longer helps in median, a two-mode effect (R-590): the rule stays ahead, its mechanism is to be found; on ten seeds: in the same direction, five times smaller (R-590, n = 10); the ends' margin does not predict out of sample (R-602): decide the order during planning.",
@@ -3737,7 +3750,8 @@
    "R-599",
    "R-603",
    "R-607",
-   "R-610"
+   "R-610",
+   "R-613"
   ],
   "brut": false
  },
