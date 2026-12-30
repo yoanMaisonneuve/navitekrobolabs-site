@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 08:21",
+ "calcule": "2026-12-30 08:25",
  "n_etudes": 253,
  "cases_possibles": 81,
  "compte": {
@@ -2257,7 +2257,7 @@
    "id": "R-569",
    "date": "2026-12-30",
    "etat": "scripte",
-   "resume": "Si notre règle simple bat le meilleur planificateur parce qu’elle fait attendre les bras des bouts, alors donner cette seule priorité au planificateur devrait l’aider. Elle l’aide : il rattrape 60 % de son retard. La priorité inverse, les bouts d’abord, le ralentit. Qui attend, et où, décide du temps total. Sur sept graines de plus, ce gain ne tient pas en médiane : il est fort sur certaines graines, négatif sur d’autres (R-590).",
+   "resume": "Si notre règle simple bat le meilleur planificateur parce qu’elle fait attendre les bras des bouts, alors donner cette seule priorité au planificateur devrait l’aider. Elle l’aide : il rattrape 60 % de son retard. La priorité inverse, les bouts d’abord, le ralentit. Qui attend, et où, décide du temps total. Sur sept graines de plus, ce gain ne tient pas en médiane : il est fort sur certaines graines, négatif sur d’autres (R-590). Sur dix graines, comme la règle le voulait : le gain revient, du même sens, mais cinq fois plus petit (0,020 contre 0,097) et pas séparé du hasard (R-590).",
    "reponse": null
   },
   "R-570": {
@@ -2278,7 +2278,7 @@
    "id": "R-574",
    "date": "2026-12-30",
    "etat": "scripte",
-   "resume": "Ce qui fait gagner notre règle simple, isolé : à chaque pas, elle fait partir les bras du milieu avant ceux des bouts. Donné seul au meilleur planificateur, cet ordre lui rend 60 % de son retard ; faire céder les bras des bouts, seul, ne lui rend rien. Sur sept graines de plus, ce gain ne tient pas en médiane : il est fort sur certaines graines, négatif sur d’autres (R-590).",
+   "resume": "Ce qui fait gagner notre règle simple, isolé : à chaque pas, elle fait partir les bras du milieu avant ceux des bouts. Donné seul au meilleur planificateur, cet ordre lui rend 60 % de son retard ; faire céder les bras des bouts, seul, ne lui rend rien. Sur sept graines de plus, ce gain ne tient pas en médiane : il est fort sur certaines graines, négatif sur d’autres (R-590). Sur dix graines, l’ordre seul rend tout ce petit gain ; sur quinze, 29 % : la part de l’ordre ne se mesure pas encore (R-590).",
    "reponse": null
   },
   "R-566": {
@@ -2299,7 +2299,7 @@
    "id": "R-583",
    "date": "2026-12-30",
    "etat": "scripte",
-   "resume": "Faire céder les bras des bouts, seul, n’aide pas le planificateur, même quand la cession ne dépend plus de l’ordre dans lequel on examine les bras. Elle n’agit qu’une fois l’ordre posé : le milieu part d’abord, puis les bouts cèdent. Notre règle reste encore devant : un écart demeure, que ces deux gestes n’expliquent pas. Sur sept graines de plus, la cession derrière l’ordre ne rend plus rien (R-590).",
+   "resume": "Faire céder les bras des bouts, seul, n’aide pas le planificateur, même quand la cession ne dépend plus de l’ordre dans lequel on examine les bras. Elle n’agit qu’une fois l’ordre posé : le milieu part d’abord, puis les bouts cèdent. Notre règle reste encore devant : un écart demeure, que ces deux gestes n’expliquent pas. Sur sept graines de plus, la cession derrière l’ordre ne rend plus rien (R-590). Sur dix graines, de même : la cession derrière l’ordre ne rend rien (R-590).",
    "reponse": null
   },
   "R-571": {
@@ -2341,7 +2341,7 @@
    "id": "R-590",
    "date": "2026-12-30",
    "etat": "scripte",
-   "resume": "Une marge mince demande d’autres graines. Sur sept nouvelles, faire partir les bras du milieu d’abord n’aide plus le meilleur planificateur en médiane : il gagne beaucoup sur quatre graines et perd sur trois. Nos 60 % d’avant tenaient au choix des graines. Notre règle simple reste devant, sur 11 graines sur 12, mais nous ne savons plus pourquoi.",
+   "resume": "Une marge mince demande d’autres graines. Sur sept nouvelles, faire partir les bras du milieu d’abord n’aide plus le meilleur planificateur en médiane : il gagne beaucoup sur quatre graines et perd sur trois. Nos 60 % d’avant tenaient au choix des graines. Notre règle simple reste devant, sur 11 graines sur 12, mais nous ne savons plus pourquoi. Puis trois graines de plus, dix en tout comme la règle écrite avant le voulait, et l’autre réponse : le gain revient, du même sens, mais cinq fois plus petit qu’annoncé et pas séparé du hasard. Notre règle reste devant, sur 14 graines sur 15.",
    "reponse": null
   },
   "R-593": {
@@ -3456,7 +3456,7 @@
    "Les 28 et 29 décembre, la vraie continuation rouvre ce qui était parqué. La consigne de la course de H1 s’apprend en deux continuations de 40 M : H1 ralentit sous 0,15 m/s sans tomber 25 à 32 fois sur 32, sur les cinq graines mesurées (R-555, R-556, R-557), et une seule politique fait toute la boucle courir, ralentir, repartir, 32 fois sur 32 (R-559). Mais « arrêté » n’est que ce seuil : H1 trottine sur place, le torse en balance, et payer l’immobilité ne l’immobilise pas (R-551) ; le vrai arrêt, immobile et droit, est la question suivante (R-560). Un corps neuf entre par son examen seul même quand il ne ressemble à aucun autre : l’échassier par la géométrie (R-548), le robot au sac de 1 kg par la masse (R-553) marchent à la vitesse prédite avant tout entraînement. Le prix, lui, ne se lit ni dans la cadence ni dans le début de la course (R-552, R-554) ; une règle neuve, la puissance demandée au genou lue à l’examen, l’a prédit à 0,2 % près, sur un seul point d’appui (R-553). Autour d’un bac commun, notre règle bat le meilleur planificateur (R-549) : les deux font attendre leurs bras presque autant, mais lui fait attendre ceux du milieu, qui portent le temps total, et elle ceux des bouts (R-562). Deux mécanismes de méthode : une courte course d’essai en porte devant chaque étude, qui a arrêté en une minute une reprise fautive (R-550, corrigée et relancée) ; douze heures de réserve toujours en fin de file, pour que la tour ne reste plus jamais vide.",
    "La nuit du 29 au 30 décembre. Le pied de N0.1 : en marchant aussi, c’est sa longueur qui limite une poussée dans le dos, pas la force de ses servos (la pointe 10 mm plus longue : de 1 et 0 à 24 et 30 sur 32 ; des servos deux fois plus forts : 2 et 1) ; mais sa course apprise ne tolère aucune pointe plus longue (R-564, R-573) : le pied à imprimer oblige à réapprendre la marche et la course (R-566, R-575). Le vrai arrêt de H1 résiste à la récompense : payer l’immobilité, puis la posture, n’y fait rien (R-551, R-560 : aucun vrai arrêt sur 640) ; on part maintenant d’un arrêt réussi (R-571). Payer la forme des bras d’un coureur les abaisse sans coûter la course, sans encore l’opposition aux jambes (R-561). Autour d’un bac commun, ce qui fait gagner notre règle est isolé : l’ordre des départs à chaque pas, le milieu avant les bouts ; donné seul au meilleur planificateur, il lui rend 60 % de son retard (R-567, R-569, R-574). Une leçon de méthode : une cause publiée comme probable une heure avant la mesure qui la tranchait s’est révélée fausse (R-550, R-568) ; l’oubli de N0.8 en R-543 est réel et tient à la politique reprise (R-570) ; la garde des textes refuse désormais « probablement » quand la mesure est en file.",
    "Le 30 décembre, jusqu’au matin. Le vrai arrêt de H1 dans une seule politique est parqué après trois attaques (payer l’immobilité, payer la posture, partir d’un arrêt réussi : aucun vrai arrêt sur 640, R-551, R-560, R-571) ; il passe par la composition, qui s’arrête 85 fois sur 160 et rate surtout par la première seconde après le relais, trop tard pour le juge (R-587). Les bras de H1 descendent quand on paie leur forme de coureur, sans coûter la course (R-561). Le pied de N0.1 : réapprise sur le pied long, la marche dépense la longueur à marcher et tient mal la poussée (R-566) : la tenue doit s’apprendre, la poussée dans l’apprentissage (R-584, en file). Le robot au sac de 2 kg marche encore à la vitesse prédite, mais son prix tombe entre nos deux règles : il monte de moins en moins vite (R-565 ; une règle qui sature, R-582, en file). Nos vitesses sont justes, mais nos robots avancent de biais (R-580). Deux leçons de méthode : nos chances hautes étaient trop timides, relevées (R-577, R-579, la décision 21) ; et l’oubli de N0.8 à la reprise n’est propre à aucune politique : sans la mémoire de l’entraînement, deux reprises sur trois s’effondrent selon la graine (R-570 corrigée par R-572 ; R-588 le mesure).",
-   "Le 30 décembre, à 7 h. Le pied long de N0.1 ne coûte pas la course une fois réapprise : 32 et 30 debout sur 32, à 64 cm/s, comme sur son pied (R-575) ; mais sa pointe frotte le sol en courant, et la tenue de la marche reste à apprendre (R-584, en file) : la décision du pied approche. La course de H1 va droit parce que sa récompense paie la vitesse de côté, celle de nos marches non (R-591) : c’est le mécanisme du crabe, mis à l’épreuve sur une marche (R-592). Et une marge mince n’a pas tenu : sur sept graines neuves, faire partir le milieu d’abord n’aide plus le planificateur en médiane (R-590) ; notre règle reste devant, mais nous ne savons plus pourquoi. Trois études de ce jour, trois lectures plus justes que les précédentes. (Le film de R-575 corrige : la pointe ne frotte pas en l’air ; elle quitte le sol 80 ms après le reste du pied, à la fin de la poussée.)"
+   "Le 30 décembre, à 7 h. Le pied long de N0.1 ne coûte pas la course une fois réapprise : 32 et 30 debout sur 32, à 64 cm/s, comme sur son pied (R-575) ; mais sa pointe frotte le sol en courant, et la tenue de la marche reste à apprendre (R-584, en file) : la décision du pied approche. La course de H1 va droit parce que sa récompense paie la vitesse de côté, celle de nos marches non (R-591) : c’est le mécanisme du crabe, mis à l’épreuve sur une marche (R-592). Et une marge mince n’a pas tenu : sur sept graines neuves, faire partir le milieu d’abord n’aide plus le planificateur en médiane (R-590) ; notre règle reste devant, mais nous ne savons plus pourquoi. Trois études de ce jour, trois lectures plus justes que les précédentes. (Le film de R-575 corrige : la pointe ne frotte pas en l’air ; elle quitte le sol 80 ms après le reste du pied, à la fin de la poussée.) (Puis, sur dix graines comme la règle le voulait, l’autre réponse : le gain du milieu d’abord revient, du même sens, cinq fois plus petit, pas séparé du hasard ; R-590, n = 10.)"
   ],
   "cap": [
    {
@@ -3485,7 +3485,7 @@
     "depuis": []
    },
    {
-    "quoi": "Des bras qui travaillent ensemble sans chef : notre règle bat le meilleur planificateur face à face autour d’un bac commun (R-549) ; il perd là où tombe son attente, sur les bras du milieu (R-562) ; la suite, une chose changée à la fois : le planificateur qui réserve la zone pas à pas, puis des robots qui marchent ; l’ordre des départs d’un même pas porte le mécanisme (R-574) ; sur sept graines neuves, le milieu d’abord n’aide plus en médiane, un effet à deux modes (R-590) : la règle reste devant, son mécanisme est à chercher.",
+    "quoi": "Des bras qui travaillent ensemble sans chef : notre règle bat le meilleur planificateur face à face autour d’un bac commun (R-549) ; il perd là où tombe son attente, sur les bras du milieu (R-562) ; la suite, une chose changée à la fois : le planificateur qui réserve la zone pas à pas, puis des robots qui marchent ; l’ordre des départs d’un même pas porte le mécanisme (R-574) ; sur sept graines neuves, le milieu d’abord n’aide plus en médiane, un effet à deux modes (R-590) : la règle reste devant, son mécanisme est à chercher ; sur dix graines : du même sens, cinq fois plus petit (R-590, n = 10).",
     "pourquoi": "Plusieurs robots dans un même espace, sans planificateur central (P9).",
     "depuis": [
      {
