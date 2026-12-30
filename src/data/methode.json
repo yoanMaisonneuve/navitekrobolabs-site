@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 01:50",
- "n_etudes": 237,
+ "calcule": "2026-12-30 02:01",
+ "n_etudes": 238,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -779,6 +779,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-574",
     "R-569",
     "R-567",
     "R-562",
@@ -797,6 +798,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-574",
     "R-569",
     "R-567",
     "R-562",
@@ -815,6 +817,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-574",
     "R-569",
     "R-567",
     "R-562",
@@ -2255,6 +2258,13 @@
    "etat": "acquis",
    "resume": "Le pied 15 mm plus long à la pointe aide notre petit robot à tenir une poussée dans le dos. Mais sa course apprise, elle, ne le tolère pas : avec son pied, 31 robots sur 32 restent debout ; avec la pointe plus longue, aucun, dès 5 mm de plus. Imprimer ce pied, c’est réapprendre aussi la course.",
    "reponse": null
+  },
+  "R-574": {
+   "id": "R-574",
+   "date": "2026-12-30",
+   "etat": "scripte",
+   "resume": "Ce qui fait gagner notre règle simple, isolé : à chaque pas, elle fait partir les bras du milieu avant ceux des bouts. Donné seul au meilleur planificateur, cet ordre lui rend 60 % de son retard ; faire céder les bras des bouts, seul, ne lui rend rien.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3069,11 +3079,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 23,
+   "n": 24,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 13,
+    "scripte": 14,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -3169,6 +3179,10 @@
     },
     {
      "id": "R-569",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-574",
      "etat": "scripte"
     }
    ]
@@ -3334,7 +3348,8 @@
    "R-567",
    "R-569",
    "R-570",
-   "R-573"
+   "R-573",
+   "R-574"
   ],
   "brut": false
  },

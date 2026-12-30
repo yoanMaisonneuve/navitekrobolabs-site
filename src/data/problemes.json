@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 01:50",
+  "mis_a_jour": "2026-12-30 02:01",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -759,9 +759,10 @@
         "Deux rangs de bras face à face qui partagent leur bac de devant, où la moitié des paires de gestes se heurteraient : la règle sans planificateur reste sûre, au calcul borné, et bat le meilleur planificateur (1,06 contre 1,23) ; la gêne coûte d'abord à celui qui attend (R-549).",
         "Le meilleur planificateur perd autour d'un bac commun parce qu'il fait attendre les bras du milieu, ceux qui portent le temps total ; notre règle attend presque autant, mais aux bouts, là où l'attente ne coûte rien ; essayer une autre case n'y change presque rien (R-562).",
         "Réserver la place pas à pas au lieu du geste entier ne rattrape pas notre règle : le planificateur gagne un tiers de l'écart, mais son attente se déplace vers l'approche du cube et reste sur les bras du milieu ; et il peut se bloquer si un seul geste reste réservé d'un coup (R-567). L'avance de notre règle tient à sa structure : elle fait attendre les bouts.",
-        "Le mécanisme mesuré : donner au meilleur planificateur une seule chose de notre règle, faire passer d'abord les bras du milieu, lui rend 60 % de son retard ; la priorité inverse l'aggrave. Qui attend, et où, décide du temps total (R-569)."
+        "Le mécanisme mesuré : donner au meilleur planificateur une seule chose de notre règle, faire passer d'abord les bras du milieu, lui rend 60 % de son retard ; la priorité inverse l'aggrave. Qui attend, et où, décide du temps total (R-569).",
+        "Ce qui fait gagner notre règle, isolé : l'ordre dans lequel les bras partent à chaque pas, le milieu avant les bouts. Donné seul au meilleur planificateur, il lui rend 60 % de son retard ; faire céder les bouts, seul, ne lui rend rien (R-574)."
       ],
-      "en_cours": "Isoler l'ordre des départs d'un même pas (ce qui reste des 40 %) ; puis un autre cube ; puis des robots qui marchent.",
+      "en_cours": "Une cession qui ne dépend pas de l'ordre ; plus de graines ; puis un autre cube ; puis des robots qui marchent.",
       "prochaine_attaque": "Un planificateur moins cher, puis des robots qui marchent.",
       "etudes": [
         "R-375",
@@ -778,7 +779,8 @@
         "R-549",
         "R-562",
         "R-567",
-        "R-569"
+        "R-569",
+        "R-574"
       ],
       "pistes": [
         {

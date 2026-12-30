@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 01:50",
+  "mis_a_jour": "2026-12-30 02:01",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -749,9 +749,10 @@
         "Two rows of arms facing each other and sharing their front bin, where half of the pairs of moves would collide: the planner-free rule stays safe, with bounded computation, and beats the best planner (1.06 against 1.23); interference costs first whoever waits (R-549).",
         "The best planner loses around a shared bin because it makes the middle arms wait, those that carry the total time; our rule waits almost as much, but at the ends, where waiting costs nothing; trying another slot changes almost nothing (R-562).",
         "Reserving the space step by step instead of the whole movement does not catch up with our rule: the planner recovers a third of the gap, but its waiting moves to the approach of the cube and stays on the middle arms; and it can deadlock if a single movement is still reserved all at once (R-567). Our rule's lead comes from its structure: it makes the end arms wait.",
-        "The mechanism measured: giving the best planner a single thing from our rule, letting the middle arms go first, recovers 60% of its lag; the opposite priority makes it worse. Who waits, and where, decides the total time (R-569)."
+        "The mechanism measured: giving the best planner a single thing from our rule, letting the middle arms go first, recovers 60% of its lag; the opposite priority makes it worse. Who waits, and where, decides the total time (R-569).",
+        "What makes our rule win, isolated: the order in which the arms set off at each step, the middle before the ends. Given alone to the best planner, it recovers 60% of its lag; making the ends yield, alone, recovers nothing (R-574)."
       ],
-      "en_cours": "Isolate the order of departures within a step (what remains of the 40%); then another cube; then robots that walk.",
+      "en_cours": "A yielding that does not depend on the order; more seeds; then another cube; then robots that walk.",
       "prochaine_attaque": "A cheaper planner, then robots that walk.",
       "etudes": [
         "R-375",
@@ -768,7 +769,8 @@
         "R-549",
         "R-562",
         "R-567",
-        "R-569"
+        "R-569",
+        "R-574"
       ],
       "pistes": [
         {
