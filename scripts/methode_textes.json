@@ -1259,6 +1259,17 @@
         "legende": "Simulated. Our stilt-walker walks for 10 s, seen from above, at true scale (one square: 50 cm). Two trainings of the same robot start from the same point, in the same state. The control, whose reward only pays for progress forward, ends 1 m from its line; the one also paid to stay on its line, 3.5 cm, at the same speed. Then the second, from three-quarters behind, with the first one's track on the ground. Over 16 starts, two seeds: 7 and 3 cm sideways against 76 and 100 cm, all standing."
       },
       "src": "722f1f089b"
+    },
+    "R-584": {
+      "fr": {
+        "titre": "Poussé pendant l'apprentissage, il apprend à tenir",
+        "legende": "Simulé. Notre petit robot N0.1 (37,5 cm), sur son pied d'origine, poussé dans le dos (1,4 N pendant 0,1 s) en marchant. À gauche, la marche apprise sans poussées : il tombe. À droite, la même graine apprise en le poussant au hasard pendant l'apprentissage, quatre fois par essai : il tient et repart. Le même départ, la même poussée, la même caméra ; le ralenti au cinquième, chaque image un vrai état de la simulation. Sur 32 départs : 1 et 0 tenus sans poussées, 30 et 30 avec."
+      },
+      "en": {
+        "titre": "Pushed during training, it learns to withstand",
+        "legende": "Simulated. Our small robot N0.1 (37.5 cm), on its original foot, pushed in the back (1.4 N for 0.1 s) while walking. On the left, the walk learned without pushes: it falls. On the right, the same seed learned while being pushed at random during training, four times per attempt: it holds and walks on. The same start, the same push, the same camera; the slow motion at a fifth, each frame a real state of the simulation. Over 32 starts: 1 and 0 held without pushes, 30 and 30 with."
+      },
+      "src": "adc347cde7"
     }
   },
   "etudes": {
