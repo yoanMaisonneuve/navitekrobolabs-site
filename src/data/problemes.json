@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-29 22:12",
+  "mis_a_jour": "2026-12-29 22:30",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -241,7 +241,7 @@
         "Un test aveugle : G92E, un corps aux proportions qu'aucun corps connu n'a (un tibia très long), dont la copie avait démenti toutes les règles de similitude, marche à 0,718 et 0,706 m/s pour 0,755 prédits par son examen avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage (R-548). La règle d'entrée tient au-delà de la similitude.",
         "La règle d'entrée tient aussi quand le corps diffère par la masse : G80S, notre grand robot chargé d'un sac de 1 kg (une répartition de masse qu'aucun corps connu n'a), marche à 0,671 et 0,686 m/s pour 0,701 prédits avant tout entraînement, 16 sur 16 debout (R-553)."
       ],
-      "en_cours": "Un corps qui sépare les règles de coût (un sac de 2 kg, ou un corps léger et rapide) ; le film de G80S.",
+      "en_cours": "Un corps qui sépare les deux règles de coût : le même robot avec un sac de 2 kg (R-565).",
       "prochaine_attaque": "Mesurer chaque corps au lieu de le déclarer : un examen physique dans le simulateur (la hauteur de hanche, le temps de chute, la vitesse des articulations sous charge, le couple pour tenir).",
       "etudes": [
         "R-426",

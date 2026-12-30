@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-29 22:21",
+ "calcule": "2026-12-29 22:30",
  "n_etudes": 232,
  "cases_possibles": 81,
  "compte": {
@@ -3260,6 +3260,15 @@
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-553",
+   "src": "/methode/films/marche-g80s-r553.mp4",
+   "affiche": "/methode/films/marche-g80s-r553-affiche.jpg",
+   "titre": "A 1 kg backpack, and the predicted speed all the same",
+   "legende": "Simulated. On the left, G80S, \"the hiker\": our 80 cm robot with a 1 kg backpack (in cyan), 15% of its mass, a distribution none of our robots has, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training, where the backpack weighs nothing. Predicted: 0.701 m/s; learned: 0.671 m/s on this start, the median of 16 (0.671 and 0.686 on the two seeds), 16 robots standing out of 16. The learned walk swings its hip less than the copy and leans its trunk a little more; the red cube near the feet is the end of its hanging right arm.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-559",
    "src": "/methode/films/boucle-h1-r559.mp4",

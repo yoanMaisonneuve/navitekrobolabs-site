@@ -1155,6 +1155,17 @@
         "legende": "Simulated. A single learned part of our humanoid H1 runs the whole loop: it runs at 2.2 m/s, slows with its command, holds the stop for 2 s, then starts again and runs once more. What is left to learn shows: when stopped it trots in place, and its torso swings from one joint limit to the other (the orange curve) until running resumes. It restarts about half a second behind its command."
       },
       "src": "7ce9d9bf66"
+    },
+    "R-553": {
+      "fr": {
+        "titre": "Un sac de 1 kg au dos, et la vitesse prédite quand même",
+        "legende": "Simulé. À gauche, G80S, « le randonneur » : notre robot de 80 cm avec un sac de 1 kg au dos (en cyan), 15 % de sa masse, une répartition qu'aucun de nos robots n'a, appris par notre méthode générale sans aucun réglage ; à droite, la copie rejouée que son examen avait lue avant tout entraînement, où le sac ne pèse rien. Prédite : 0,701 m/s ; apprise : 0,671 m/s sur ce départ, le médian des 16 (0,671 et 0,686 sur les deux graines), 16 robots debout sur 16. L'appris balance moins la hanche que la copie et penche un peu plus le tronc ; le cube rouge, au ras des pieds, est le bout de son bras droit qui pend."
+      },
+      "en": {
+        "titre": "A 1 kg backpack, and the predicted speed all the same",
+        "legende": "Simulated. On the left, G80S, \"the hiker\": our 80 cm robot with a 1 kg backpack (in cyan), 15% of its mass, a distribution none of our robots has, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training, where the backpack weighs nothing. Predicted: 0.701 m/s; learned: 0.671 m/s on this start, the median of 16 (0.671 and 0.686 on the two seeds), 16 robots standing out of 16. The learned walk swings its hip less than the copy and leans its trunk a little more; the red cube near the feet is the end of its hanging right arm."
+      },
+      "src": "fa58c16494"
     }
   },
   "etudes": {
