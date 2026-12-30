@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 11:42",
- "n_etudes": 261,
+ "calcule": "2026-12-30 11:50",
+ "n_etudes": 262,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -379,6 +379,7 @@
   "N0.8|G09": {
    "etat": "acquis",
    "etudes": [
+    "R-588",
     "R-598",
     "R-597",
     "R-572",
@@ -2407,6 +2408,13 @@
    "etat": "scripte",
    "resume": "Setting off the middle arms first helps our best planner on some seeds and hurts it on others. Why? Nothing in the task itself says so. Its own plan does: when the end arms finish early in it, they can wait in the middle’s place, and time is won back; when they finish late, it is not. An idea to put to the test.",
    "reponse": null
+  },
+  "R-588": {
+   "id": "R-588",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "When we resumed our 50 cm robot’s training, it sometimes forgot everything at once. We resumed the same training twice, at the same seeds: once with its memory (what it had learned to predict, and its momentum), once without. With it, it keeps its chain of moves at every point; without, it drops to zero right at the resumption. The cause of the forgetting was the lost memory.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -3393,9 +3401,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 29,
+   "n": 30,
    "compte": {
-    "acquis": 16,
+    "acquis": 17,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3517,6 +3525,10 @@
     {
      "id": "R-598",
      "etat": "acquis"
+    },
+    {
+     "id": "R-588",
+     "etat": "acquis"
     }
    ]
   }
@@ -3587,7 +3599,8 @@
   ],
   "depuis": [
    "R-598",
-   "R-600"
+   "R-600",
+   "R-588"
   ],
   "brut": false
  },
