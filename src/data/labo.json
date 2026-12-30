@@ -1,5 +1,5 @@
 {
- "ecrit": "2026-12-30 17:06",
+ "ecrit": "2026-12-30 17:56",
  "record": {
   "vitesse": 66.31,
   "commande": 90.0,
@@ -239,154 +239,158 @@
    "debout": 26
   }
  ],
- "cahiers": 278,
+ "cahiers": 513,
  "debut": "2026-10-06",
- "fin": "2026-12-11",
- "hypotheses": 1944,
+ "fin": "2026-12-30",
+ "hypotheses": 3580,
  "verdicts": {
-  "partielle": 120,
-  "réfutée": 937,
-  "confirmée": 702,
-  "à revoir": 76,
-  "en attente": 109
+  "partielle": 123,
+  "réfutée": 1498,
+  "confirmée": 1625,
+  "à revoir": 173,
+  "en attente": 161
  },
  "erreurs": 266,
- "apprentissages": 3400,
- "pas_simulation": 165035000000,
+ "apprentissages": 3402,
+ "pas_simulation": 165195000000,
  "en_cours": [
   {
-   "id": "R-337",
-   "date": "2026-12-11",
-   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench sur le reste de la locomotion (crawl, hurdle, stair, slide, sit_simple, sit_hard), en combien de millions de pas et de minutes ?",
+   "id": "R-558",
+   "date": "2026-12-29",
+   "titre": "La banque des coûts : sur dix graines de plus, le prix de la marche de chaque corps est-il stable, et celui de R-552 juste ?",
    "attente": [
     {
-     "code": "H1952",
-     "enonce": "h1-crawl-v0 : au moins 2 graines sur 3 atteignent 700 en 50 M.",
-     "credence": 0.6
+     "code": "R-558-B1",
+     "enonce": "les 50 courses en code 0",
+     "credence": 0.85
     },
     {
-     "code": "H1953",
-     "enonce": "h1-sit_simple-v0 : au moins 2 graines sur 3 atteignent 750 en 50 M.",
+     "code": "R-558-B2",
+     "enonce": "la dispersion (l'écart-type sur la moyenne) du prix sous 0,30 pour quatre corps sur cinq",
      "credence": 0.45
     },
     {
-     "code": "H1954",
-     "enonce": "h1-sit_hard-v0 : au moins 1 graine sur 3 atteint 750 en 100 M.",
-     "credence": 0.3
+     "code": "R-558-B3",
+     "enonce": "la médiane du prix à 30 % de celle de R-552 pour quatre corps sur cinq",
+     "credence": 0.55
     },
     {
-     "code": "H1955",
-     "enonce": "h1-stair-v0 : aucune graine n'atteint 700 en 100 M ; et la médiane des trois retours finaux dépasse 134 (le meilleur DreamerV3 publié, avec mains).",
-     "credence": 0.8
+     "code": "R-558-B4",
+     "enonce": "G92E coûte plus que G80 (les médianes)",
+     "credence": 0.75
     }
    ],
-   "n_attente": 11
+   "n_attente": 6
   },
   {
-   "id": "R-336",
-   "date": "2026-12-11",
-   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench stand (800) et run (700), en combien de millions de pas et de minutes ?",
+   "id": "R-427",
+   "date": "2026-12-24",
+   "titre": "N0.1 apprend la zone morte sans coller le genou à sa borne : une pénalité de saturation",
    "attente": [
     {
-     "code": "H1931",
-     "enonce": "h1-stand-v0 : au moins 2 graines sur 3 atteignent un retour d'évaluation de 800 en 50 M de pas.",
-     "credence": 0.7
+     "code": "R-427-P1",
+     "enonce": "l'étude dit oui (deux graines P sur trois)",
+     "credence": 0.35
     },
     {
-     "code": "H1932",
-     "enonce": "h1-stand-v0 : la médiane du premier M au seuil (800) des graines qui l'atteignent est sous 24 M (la médiane de h1-walk au seuil 700 cette nuit) : se tenir immobile s'apprend avant marcher.",
-     "credence": 0.6
+     "code": "R-427-P2",
+     "enonce": "P : morte-05 à 115 ou plus sur deux graines",
+     "credence": 0.75
     },
     {
-     "code": "H1933",
-     "enonce": "h1-run-v0 : au moins 1 graine sur 3 atteint 700 en 100 M (≈ 4 m/s tenus 1 000 pas, § 0).",
-     "credence": 0.15
-    },
-    {
-     "code": "H1934",
-     "enonce": "h1-run-v0 à 100 M : les 3 graines dépassent 280 (plus vite que la marche à 1 m/s ; tous les publiés de run hors DreamerV3 sont sous 80) ; et la médiane des trois dépasse 400 (≈ 1,8 m/s).",
+     "code": "R-427-P3",
+     "enonce": "P : morte-1 à 115 ou plus sur deux graines",
      "credence": 0.65
+    },
+    {
+     "code": "R-427-P4",
+     "enonce": "P : sans défaut à 120 ou plus sur les trois graines",
+     "credence": 0.85
     }
    ],
-   "n_attente": 9
+   "n_attente": 8
   },
   {
-   "id": "R-334",
-   "date": "2026-12-10",
-   "titre": "E03, la récupération de poussée (N0.8 et N0.1, SIMULÉ)",
+   "id": "R-395",
+   "date": "2026-12-22",
+   "titre": "Les gestes de main à nous : Atteindre à portée de bras et Tenir les deux cubes, partis à chaud de la Posture de h1hand",
    "attente": [
     {
-     "code": "H1946",
-     "enonce": "Avec la rampe, les deux courses refaites atteignent un score E03 (à 0,01 m/s) d'au moins 0,25 N·s/kg",
-     "credence": 0.6
+     "code": "F1",
+     "enonce": "la fumée de la tour (la validation Warp contre MuJoCo CPU des deux couples h1hand:atteindre et h1:atteindre, puis 2 M de h1hand) finit en code 0",
+     "credence": 0.8
     },
     {
-     "code": "H1947",
-     "enonce": "Avec la rampe, les deux perdent au plus 5 cm/s contre 70,94 au banc de course à 90 cm/s commandés",
-     "credence": 0.5
+     "code": "A1h",
+     "enonce": "la cellule h1hand est tenue (2 graines sur 3, part réussie ≥ 0,80 et la planche)",
+     "credence": 0.28
     },
     {
-     "code": "H1948",
-     "enonce": "Les deux reprises sans poussées (R276-K16a-150283, -150284) gardent un score E03 sous 0,10 : ce sont les poussées, pas les pas en plus, qui apprennent à encaisser",
-     "credence": 0.7
+     "code": "A1s",
+     "enonce": "la cellule h1 est tenue",
+     "credence": 0.35
+    },
+    {
+     "code": "A2",
+     "enonce": "(la médiane des retours finaux de reach atteint 8 280) : non. Deux graines ont tourné (349001, 349002 ; les trois autres annulées par l'arrêt (b)) : finales 3 895,0 et 4 659,9 (meilleures 4 769,6 et 4 967,0), au plus 0,41 du seuil de 12 000.",
+     "credence": 0.45
     }
    ],
-   "n_attente": 3
+   "n_attente": 6
   }
  ],
  "derniers": [
   {
-   "id": "R-337",
-   "date": "2026-12-11",
-   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench sur le reste de la locomotion (crawl, hurdle, stair, slide, sit_simple, sit_hard), en combien de millions de pas et de minutes ?",
+   "id": "R-610",
+   "date": "2026-12-30",
+   "titre": "À quelle fraction de son budget le verdict d'une étude de tour se lit-il, et de combien peut-on raccourcir nos courses sans changer leur conclusion ?",
    "verdicts": {
     "confirmée": 2,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-599",
+   "date": "2026-12-30",
+   "titre": "Le paiement du côté qui a redressé l'échassier redresse-t-il la marche de N0.1, sans lui coûter sa vitesse, son équilibre ni sa tenue ?",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 7
+   }
+  },
+  {
+   "id": "R-595",
+   "date": "2026-12-30",
+   "titre": "Un genou moins haut en vol laisse-t-il descendre les bras de H1 ?",
+   "verdicts": {
+    "confirmée": 7,
+    "réfutée": 7
+   }
+  },
+  {
+   "id": "R-592",
+   "date": "2026-12-30",
+   "titre": "Payer la vitesse de côté redresse-t-il la marche de G92E, et faut-il payer chaque instant ou seulement la dérive ?",
+   "verdicts": {
+    "réfutée": 8,
+    "confirmée": 11
+   }
+  },
+  {
+   "id": "R-588",
+   "date": "2026-12-30",
+   "titre": "La reprise de N0.8 s'effondre-t-elle sans la mémoire de l'entraînement, et tient-elle avec ?",
+   "verdicts": {
+    "confirmée": 11,
     "réfutée": 1
    }
   },
   {
-   "id": "R-336",
-   "date": "2026-12-11",
-   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench stand (800) et run (700), en combien de millions de pas et de minutes ?",
+   "id": "R-586",
+   "date": "2026-12-30",
+   "titre": "La règle d'entrée prédit-elle la marche d'un corps d'une autre famille, N2G (N2 agrandi 1,25 fois, les mêmes servos) ?",
    "verdicts": {
-    "confirmée": 2
-   }
-  },
-  {
-   "id": "R-334",
-   "date": "2026-12-10",
-   "titre": "E03, la récupération de poussée (N0.8 et N0.1, SIMULÉ)",
-   "verdicts": {
-    "réfutée": 7,
-    "à revoir": 1,
-    "confirmée": 1
-   }
-  },
-  {
-   "id": "R-333",
-   "date": "2026-12-10",
-   "titre": "Le solveur jamais réglé (N0.1, MuJoCo Warp)",
-   "verdicts": {
-    "confirmée": 1,
-    "à revoir": 2
-   }
-  },
-  {
-   "id": "R-332",
-   "date": "2026-12-10",
-   "titre": "Le plafond de mémoire de la carte (N0.1, MuJoCo Warp)",
-   "verdicts": {
-    "confirmée": 7,
     "réfutée": 4,
-    "partielle": 1
-   }
-  },
-  {
-   "id": "R-330",
-   "date": "2026-12-10",
-   "titre": "Deux astuces de Seo et al. (la symétrie gauche-droite, le curriculum des pénalités) font-elles tenir N0.1 plus tôt et courir plus vite ?",
-   "verdicts": {
-    "réfutée": 7,
     "confirmée": 1
    }
   }
@@ -394,13 +398,2023 @@
  "records_en_attente_de_verdict": 0,
  "cahiers_liste": [
   {
+   "id": "R-610",
+   "date": "2026-12-30",
+   "titre": "À quelle fraction de son budget le verdict d'une étude de tour se lit-il, et de combien peut-on raccourcir nos courses sans changer leur conclusion ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-607",
+   "date": "2026-12-30",
+   "titre": "La boîte qui avance dans les mains de N0.8 en portant est-elle un artefact du contact de la simulation ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-605",
+   "date": "2026-12-30",
+   "titre": "À distance de départ fixée, pourquoi la chaîne de N0.8 casse-t-elle encore, et une rampe de freinage plus douce l'évite-t-elle ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-604",
+   "date": "2026-12-30",
+   "titre": "À distance de départ fixée, les porteurs appris avec leur banque battent-ils leurs témoins et la mère ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-603",
+   "date": "2026-12-30",
+   "titre": "La réception de H1, apprise d'une mère qui porte sa mémoire et payée pour s'immobiliser dans la première seconde, fait-elle de la composition un vrai arrêt ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-602",
+   "date": "2026-12-30",
+   "titre": "La marge des bouts dans le plan du planificateur prédit-elle, avant de lancer l'ordre, s'il gagnera ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-601",
+   "date": "2026-12-30",
+   "titre": "Si N0.8 part toujours à la même distance de la boîte, la prend-il au centre, et sa chaîne casse-t-elle moins en portant ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-600",
+   "date": "2026-12-30",
+   "titre": "Qu'est-ce qui distingue les graines où l'ordre des départs aide le meilleur planificateur de celles où il lui nuit ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-599",
+   "date": "2026-12-30",
+   "titre": "Le paiement du côté qui a redressé l'échassier redresse-t-il la marche de N0.1, sans lui coûter sa vitesse, son équilibre ni sa tenue ?",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 7
+   }
+  },
+  {
+   "id": "R-598",
+   "date": "2026-12-30",
+   "titre": "D'où vient la boîte décentrée de N0.8, et une prise avec une réserve la retient-elle mieux ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-597",
+   "date": "2026-12-30",
+   "titre": "Pourquoi la boîte de N0.8 part-elle juste après le ramassage ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-595",
+   "date": "2026-12-30",
+   "titre": "Un genou moins haut en vol laisse-t-il descendre les bras de H1 ?",
+   "verdicts": {
+    "confirmée": 7,
+    "réfutée": 7
+   }
+  },
+  {
+   "id": "R-594",
+   "date": "2026-12-30",
+   "titre": "Sur un sol avec un petit obstacle, la course de N0.1 sur le pied long accroche-t-elle plus que sur le pied d'origine ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-593",
+   "date": "2026-12-30",
+   "titre": "La course de N0.1 sur le pied long doit-elle apprendre à lever la pointe, ou la lève-t-elle déjà ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-592",
+   "date": "2026-12-30",
+   "titre": "Payer la vitesse de côté redresse-t-il la marche de G92E, et faut-il payer chaque instant ou seulement la dérive ?",
+   "verdicts": {
+    "réfutée": 8,
+    "confirmée": 11
+   }
+  },
+  {
+   "id": "R-591",
+   "date": "2026-12-30",
+   "titre": "La course de H1 va-t-elle droit, et sa vitesse publiée est-elle la sienne ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-590",
+   "date": "2026-12-30",
+   "titre": "Sur des graines neuves, les écarts de la règle, de l'ordre seul et du « milieu d'abord » tiennent-ils ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-588",
+   "date": "2026-12-30",
+   "titre": "La reprise de N0.8 s'effondre-t-elle sans la mémoire de l'entraînement, et tient-elle avec ?",
+   "verdicts": {
+    "confirmée": 11,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-587",
+   "date": "2026-12-30",
+   "titre": "Pourquoi la composition qui s'arrête vraiment rate-t-elle 75 arrêts sur 160, et quel réglage du relais en rattraperait ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-586",
+   "date": "2026-12-30",
+   "titre": "La règle d'entrée prédit-elle la marche d'un corps d'une autre famille, N2G (N2 agrandi 1,25 fois, les mêmes servos) ?",
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-585",
+   "date": "2026-12-30",
+   "titre": "Le maillon porter de N0.8 s'apprend-il par sa propre banque de départs, pris juste après le ramassage ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-584",
+   "date": "2026-12-30",
+   "titre": "Des poussées pendant l'apprentissage apprennent-elles à N0.1 à tenir une poussée de dos, et le pied long y sert-il ?",
+   "verdicts": {
+    "confirmée": 14,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-583",
+   "date": "2026-12-30",
+   "titre": "Une cession des bouts qui ne dépend pas de l'ordre des départs rend-elle, seule, une part du gain du milieu d'abord ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-582",
+   "date": "2026-12-30",
+   "titre": "Une règle de coût qui sature (le logarithme de la puissance demandée au genou) prédit-elle le prix d'un corps neuf, G80S25 ?",
+   "verdicts": {
+    "confirmée": 8
+   }
+  },
+  {
+   "id": "R-581",
+   "date": "2026-12-30",
+   "titre": "Payer la marche droite : l'échassier, payé pour rester sur sa ligne, cesse-t-il d'avancer de biais sans perdre sa vitesse ?",
+   "verdicts": {
+    "confirmée": 11
+   }
+  },
+  {
+   "id": "R-580",
+   "date": "2026-12-30",
+   "titre": "Nos marches apprises marchent-elles droit, et la vitesse publiée est-elle celle de la marche voulue ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-579",
+   "date": "2026-12-30",
+   "titre": "Les 180 prédictions sans résultat cachent-elles des « non » qui effaceraient l'écart de R-577 ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-577",
+   "date": "2026-12-30",
+   "titre": "Nos chances écrites d'avance sont-elles calibrées ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-576",
+   "date": "2026-12-30",
+   "titre": "Une deuxième continuation sous le terme des bras amène-t-elle les bras de H1 à la forme d'un coureur ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 8
+   }
+  },
+  {
+   "id": "R-575",
+   "date": "2026-12-30",
+   "titre": "La course de N0.1 réapprise sur un pied 15 mm plus long à la pointe court-elle aussi vite et aussi sûrement ?",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 8
+   }
+  },
+  {
+   "id": "R-574",
+   "date": "2026-12-30",
+   "titre": "Dans la priorité du milieu, qu'est-ce qui fait gagner le planificateur : l'ordre des départs d'un même pas, ou la cession des bouts ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-573",
+   "date": "2026-12-30",
+   "titre": "Le pied long (la pointe +10 et +15 mm) nuit-il à la course de N0.1 ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-572",
+   "date": "2026-12-30",
+   "titre": "Où la reprise de 529001 perd-elle la chaîne de N0.8, et la retrouve-t-elle ?",
+   "verdicts": {
+    "confirmée": 8,
+    "réfutée": 6
+   }
+  },
+  {
+   "id": "R-571",
+   "date": "2026-12-30",
+   "titre": "Le vrai arrêt de H1 s'apprend-il quand la moitié des départs d'apprentissage sont pris dans l'arrêt d'une composition qui sait s'arrêter ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 7
+   }
+  },
+  {
+   "id": "R-570",
+   "date": "2026-12-30",
+   "titre": "L'oubli de R-543 était-il réel, ou venait-il de la comparaison ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-569",
+   "date": "2026-12-29",
+   "titre": "Le meilleur planificateur, quand les bras du milieu passent d'abord, rattrape-t-il notre règle autour d'un bac commun ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-568",
+   "date": "2026-12-29",
+   "titre": "La chaîne de N0.8, une deuxième continuation : 40 M de plus montent-ils la chaîne entière à 28 sur 32 ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 7
+   }
+  },
+  {
+   "id": "R-567",
+   "date": "2026-12-29",
+   "titre": "Un planificateur qui réserve la zone pas à pas (Cw1) lève-t-il l'attente qui le fait perdre contre notre règle autour d'un bac commun ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-566",
+   "date": "2026-12-29",
+   "titre": "La marche de N0.1 réapprise sur un pied 15 mm plus long à la pointe tient-elle une poussée dans le dos ?",
+   "verdicts": {
+    "confirmée": 10,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-565",
+   "date": "2026-12-29",
+   "titre": "Un sac de 2 kg qui sépare les deux règles de coût : G80S2 marche-t-il à la vitesse prédite, et quelle règle dit son prix ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-564",
+   "date": "2026-12-29",
+   "titre": "En marchant, qu'est-ce qui empêche N0.1 de tenir une poussée de dos : ses SG90 ou son pied ? Et quel pied imprimer ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-562",
+   "date": "2026-12-29",
+   "titre": "Pourquoi le meilleur planificateur paie-t-il autant autour d'un bac commun : son attente, et une autre case la lèverait-elle ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-561",
+   "date": "2026-12-29",
+   "titre": "H1 court-il les bras d'un coureur quand la récompense paie leur forme, sans perdre la course ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-560",
+   "date": "2026-12-29",
+   "titre": "Le vrai arrêt de H1 : payée à v* = 0, la posture (les deux pieds au sol, le torse droit) s'apprend-elle en vraie continuation ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 7
+   }
+  },
+  {
+   "id": "R-559",
+   "date": "2026-12-29",
+   "titre": "Courir, s'arrêter, repartir : une seule politique de H1 fait-elle la boucle, et les cycles de R-514 la font-ils mieux ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-558",
+   "date": "2026-12-29",
+   "titre": "La banque des coûts : sur dix graines de plus, le prix de la marche de chaque corps est-il stable, et celui de R-552 juste ?",
+   "verdicts": {
+    "en attente": 6
+   }
+  },
+  {
+   "id": "R-557",
+   "date": "2026-12-29",
+   "titre": "L'arrêt qui manquait à deux bras de R-555 vient-il en continuant 40 M de plus, comme dans R-556 ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-556",
+   "date": "2026-12-28",
+   "titre": "Courir, s'arrêter, repartir : en vraie continuation, des cycles de rampes et de reprises gardent-ils l'arrêt de H1 et font-ils partir son freinage plus tôt ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-555",
+   "date": "2026-12-28",
+   "titre": "La consigne de la course de H1 apprise en vraie continuation : le bras qui s'arrête tient-il sur trois graines neuves ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-554",
+   "date": "2026-12-28",
+   "titre": "Le prix d'une marche se lit-il au début de sa course, dans les 8 premiers millions ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-553",
+   "date": "2026-12-28",
+   "titre": "Un corps qui diffère par la masse, G80S « le randonneur » (G80 et un sac de 1 kg au dos), marche-t-il comme son examen le prédit, et son coût suit-il la règle neuve ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-552",
+   "date": "2026-12-28",
+   "titre": "Le prix d'une marche se lit-il dans l'examen d'un corps, avant de le payer ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-551",
+   "date": "2026-12-28",
+   "titre": "La course de H1 : payer l'arrêt après la rampe la fait-il cesser de trottiner et de reculer, sans perdre la rampe ?",
+   "verdicts": {
+    "confirmée": 8,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-550",
+   "date": "2026-12-28",
+   "titre": "La chaîne de N0.8 en vraie continuation : reprise avec son critique, la meilleure graine de R-543 monte-t-elle vers 28 sur 32 ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-549",
+   "date": "2026-12-28",
+   "titre": "Deux rangs de bras face à face, qui partagent leur bac de devant : la règle sans planificateur tient-elle là où la gêne est la règle ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-548",
+   "date": "2026-12-28",
+   "titre": "Un corps qu'aucun autre ne prédit par similitude, G92E « l'échassier », marche-t-il comme son examen le prédit avant tout entraînement ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-546",
+   "date": "2026-12-28",
+   "titre": "La consigne de la course de H1 en vraie continuation : freiner à temps et rester arrêté, sans la chute de la reprise ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-545",
+   "date": "2026-12-28",
+   "titre": "La décision 19 tient-elle sur un second corps : G80 repris avec son critique et son optimiseur ne chute-t-il pas ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-544",
+   "date": "2026-12-28",
+   "titre": "La règle de coordination sans planificateur tient-elle sur une grille où les rangs de bras se gênent vraiment ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-543",
+   "date": "2026-12-28",
+   "titre": "N0.8 apprend-il à porter la boîte de papier depuis la tenue du ramassage, si ses épisodes partent du relais ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-542",
+   "date": "2026-12-27",
+   "titre": "N0.8 enchaîne-t-il ramasser, porter, s'arrêter, poser et lâcher la boîte de papier, par composition ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-541",
+   "date": "2026-12-27",
+   "titre": "La règle de coordination d'une ligne de bras tient-elle sur une grille, à quatre voisins ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-540",
+   "date": "2026-12-27",
+   "titre": "La garde au décalage sans réveil garde-t-elle la marge de la brigade, à calcul borné par décision ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-539",
+   "date": "2026-12-27",
+   "titre": "Désynchroniser les mondes au départ d'une reprise évite-t-il le creux qu'elle fait ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-538",
+   "date": "2026-12-27",
+   "titre": "Une garde moins prudente, toujours sûre par construction, donne-t-elle de la marge à la brigade de seaux ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-537",
+   "date": "2026-12-27",
+   "titre": "Une brigade de seaux, sans planificateur ni fenêtres, coordonne-t-elle les bras au prix de Cw89 ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-536",
+   "date": "2026-12-27",
+   "titre": "L'examen physique et la copie rejouée prédisent-ils, avant tout entraînement, la marche d'un corps neuf ?",
+   "verdicts": {
+    "confirmée": 7
+   }
+  },
+  {
+   "id": "R-535",
+   "date": "2026-12-27",
+   "titre": "Une horloge à quatre temps qui ne partage que le bac de derrière coordonne-t-elle les bras sûrement, au prix de Cw89 ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-534",
+   "date": "2026-12-27",
+   "titre": "Un examen physique dans le simulateur voit-il ce que la description déclarée d'un corps ne voit pas ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-533",
+   "date": "2026-12-27",
+   "titre": "L'horloge des gestes, rendue sûre par une table des paires de gestes permises, garde-t-elle le prix de Cw89 sans planificateur ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-532",
+   "date": "2026-12-27",
+   "titre": "Une reprise qui reprend aussi le critique et l'optimiseur de la mère évite-t-elle la chute ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-531",
+   "date": "2026-12-27",
+   "titre": "L'horloge pair-impair coordonne-t-elle plusieurs bras sans planificateur, au prix de Cw89 ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-530",
+   "date": "2026-12-27",
+   "titre": "Un pas d'apprentissage bas au dégel évite-t-il la chute d'une reprise ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-529",
+   "date": "2026-12-27",
+   "titre": "N0.8 apprend-il à s'arrêter en portant quand ses épisodes commencent dans son propre piétinement ?",
+   "verdicts": {
+    "confirmée": 6
+   }
+  },
+  {
+   "id": "R-528",
+   "date": "2026-12-27",
+   "titre": "Un gel plus long de l'acteur au départ d'une reprise évite-t-il l'effondrement qui la suit ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-526",
+   "date": "2026-12-27",
+   "titre": "Pourquoi la reprise de la course de H1 avec une colonne neuve (l'annonce) a-t-elle dégradé le suivi de la consigne ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-525",
+   "date": "2026-12-27",
+   "titre": "Payer l'immobilité et la posture tenue fait-il enfin s'arrêter N0.8 qui porte la boîte de papier ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-521",
+   "date": "2026-12-27",
+   "titre": "N0.8 apprend-il à s'arrêter en portant la boîte de papier quand ses bras sont forcés à la prise ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-520",
+   "date": "2026-12-27",
+   "titre": "Depuis la marche lente de N0.8 sous la consigne, relayer vers une posture tenue l'arrête-t-il debout, la boîte de papier en main, et la pose puis le lâcher passent-ils ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-519",
+   "date": "2026-12-27",
+   "titre": "Un contact de jambe qui coûte au lieu de finir l'épisode apprend-il à la réception de N0.1 à se reprendre après un pas fautif ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-518",
+   "date": "2026-12-27",
+   "titre": "La consigne annoncée une demi-seconde d'avance fait-elle partir à temps le freinage de la course de H1 ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-516",
+   "date": "2026-12-27",
+   "titre": "Pourquoi la réception apprise ne tient-elle pas N0.1 debout hors des départs de son étude : la banque, la poussée, ou la réception elle-même ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-515",
+   "date": "2026-12-27",
+   "titre": "Nos « oui » récents tiennent-ils sur des départs neufs ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-514",
+   "date": "2026-12-27",
+   "titre": "Plus de décisions sous des rampes comme celle du juge apprennent-elles à la course de H1 à partir à temps dans son freinage ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-512",
+   "date": "2026-12-27",
+   "titre": "Une course « porter à consigne » apprend-elle à N0.8 à s'arrêter debout, la boîte de papier en main, et la pose puis le lâcher passent-ils depuis cet arrêt ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-511",
+   "date": "2026-12-27",
+   "titre": "Une règle de relais qui lit aussi la vitesse du chariot supprime-t-elle le pas fautif de N0.1 au relais, sans rien réentraîner ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-510",
+   "date": "2026-12-27",
+   "titre": "Un penché fixe aux chevilles, la valeur nommée avant, porte-t-il la chaîne de N0.8 depuis l'arrêt à 27 sur 30 sur des graines neuves ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-508",
+   "date": "2026-12-27",
+   "titre": "La réception de R-501, reprise 80 M de plus, apprend-elle à ne plus toucher le chariot de la jambe au relais ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-507",
+   "date": "2026-12-27",
+   "titre": "Repris de la politique debout de N0.1 avec le bruit d'exploration d'un départ de zéro, N0.1 trouve-t-il le premier pas, puis la marche, l'arrêt à plat et la reprise ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-506",
+   "date": "2026-12-27",
+   "titre": "Quelle façon de poser laisse la boîte de papier de 5 g au centre du support, pour que la chaîne de N0.8 passe depuis l'arrêt ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-504",
+   "date": "2026-12-27",
+   "titre": "En reprise de 499001, la même tâche prolongée de 40 M apprend-elle à H1 à suivre la consigne de vitesse et à s'arrêter debout, sans perdre le rythme ni le torse ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-503",
+   "date": "2026-12-27",
+   "titre": "Quelle façon d'ouvrir les pinces pose la boîte de papier de 5 g droite à sa place, là où la règle de R-460 en perd la moitié ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-502",
+   "date": "2026-12-27",
+   "titre": "Avec la vraie boîte de papier (5 g), ralentir en portant ouvre-t-il la chaîne de N0.8, ou le mur est-il ailleurs ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-501",
+   "date": "2026-12-27",
+   "titre": "494001 pousse ; près de la place, une politique apprise depuis des états de sa poussée prend la main : N0.1 laisse-t-il le chariot à sa place, debout sur ses pieds, sans la jambe ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-500",
+   "date": "2026-12-27",
+   "titre": "Repris d'une politique qui se tient debout pieds à plat, N0.1, le robot à imprimer, apprend-il à marcher, à s'arrêter sur ses deux pieds à plat et à repartir ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-499",
+   "date": "2026-12-27",
+   "titre": "Une course de H1 qui a déjà le rythme d'une course, reprise sous la consigne, le torse, le pied devant et le rythme, garde-t-elle son rythme en prenant le reste ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-498",
+   "date": "2026-12-27",
+   "titre": "N0.1, le robot à imprimer, pousse-t-il le chariot qui freine jusqu'à sa place, l'y laisse-t-il, et reste-t-il debout sur ses pieds, sans la jambe ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-497",
+   "date": "2026-12-27",
+   "titre": "À deux pas par marche, la descente de l'escalier devient-elle à la portée du corps de H1 ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-496",
+   "date": "2026-12-27",
+   "titre": "H1, payé pour l'instant de ses poses, court-il d'un vrai rythme de course sans perdre la course ni le torse ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-495",
+   "date": "2026-12-27",
+   "titre": "H1 peut-il descendre l'escalier sans reposer le pied, si la référence pose le pied en douceur en descente comme en montée ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-494",
+   "date": "2026-12-27",
+   "titre": "N0.1, le robot à imprimer, pousse-t-il jusqu'au seuil, à plat et debout, un chariot qui freine au lieu de filer ?",
+   "verdicts": {
+    "confirmée": 6
+   }
+  },
+  {
+   "id": "R-493",
+   "date": "2026-12-27",
+   "titre": "H1, payé pour que chaque pied mène la moitié du temps, court-il d'une foulée symétrique en gardant la vitesse et le torse droit ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-492",
+   "date": "2026-12-27",
+   "titre": "N0.1, les chevilles tenues à l'angle du pied à plat sous l'arrêt, peu à peu au fil de l'apprentissage, s'arrête-t-il immobile sur ses deux pieds à plat et repart-il ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-491",
+   "date": "2026-12-27",
+   "titre": "H1, la torsion payée là où la récompense était plate, ramène-t-il ses bras au repos et s'arrête-t-il droit sur les deux graines ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-489",
+   "date": "2026-12-27",
+   "titre": "N0.1, le robot à imprimer, pousse-t-il à plat, debout et sans le pied, un chariot qui n'a plus de dessous à soulever ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-488",
+   "date": "2026-12-27",
+   "titre": "Une seule politique de N0.8, à qui l'on dit la masse de la boîte, la porte-t-elle en montant 7 fois sur 8 à 5 g ET à 50 g ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-487",
+   "date": "2026-12-27",
+   "titre": "N0.1, le robot à imprimer, s'arrête-t-il immobile et droit, puis repart-il, quand la posture est payée sous l'arrêt et la tête tenue droite ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-486",
+   "date": "2026-12-26",
+   "titre": "H1 pousse le chariot jusqu'à sa place, puis une réception apprise depuis la poussée le tient-elle debout, immobile, sans s'appuyer sur lui ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 6
+   }
+  },
+  {
+   "id": "R-485",
+   "date": "2026-12-26",
+   "titre": "Une seule politique de N0.8, à qui l'on dit la masse de la boîte, la porte-t-elle en montant 7 fois sur 8 à 5 g ET à 20 g ?",
+   "verdicts": {
+    "confirmée": 8
+   }
+  },
+  {
+   "id": "R-484",
+   "date": "2026-12-26",
+   "titre": "H1 s'arrête-t-il immobile quand l'espace d'action lui retire les bras de l'équilibre peu à peu ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-483",
+   "date": "2026-12-26",
+   "titre": "N0.1, le robot à imprimer, pousse-t-il le chariot des deux mains, à plat, sans le soulever, et reste-t-il debout jusqu'à 10 s ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-482",
+   "date": "2026-12-26",
+   "titre": "N0.1, le robot à imprimer, qui s'arrête immobile sur consigne par une seule politique, repart-il en marchant quand la consigne revient ?",
+   "verdicts": {
+    "confirmée": 7
+   }
+  },
+  {
+   "id": "R-481",
+   "date": "2026-12-26",
+   "titre": "H1 pousse-t-il le chariot droit jusqu'à une place et s'y arrête-t-il derrière lui, sans le pied, quand la récompense paie l'arrêt à la place ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-480",
+   "date": "2026-12-26",
+   "titre": "H1, sous la consigne de vitesse, court-il le torse face à la course, au lieu de galoper de côté, quand la récompense paie l'alignement ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-479",
+   "date": "2026-12-26",
+   "titre": "En reprise du spécialiste de la boîte de papier, la masse tirée entre 5 et 20 g, N0.8 garde-t-il la boîte de 5 g tout en devenant robuste ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-478",
+   "date": "2026-12-26",
+   "titre": "H1, arrêté immobile par la réception de R-470, repart-il en courant sur ordre quand la course reprend la main directement ?",
+   "verdicts": {
+    "confirmée": 7
+   }
+  },
+  {
+   "id": "R-477",
+   "date": "2026-12-26",
+   "titre": "H1 lancé, reçu par une politique de réception, s'arrête-t-il immobile ET droit quand la réception paie aussi la posture ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-476",
+   "date": "2026-12-26",
+   "titre": "N0.1, le robot à imprimer, pousse-t-il un chariot avec les bras, droit, sans jamais le toucher de la jambe ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-475",
+   "date": "2026-12-26",
+   "titre": "H1 pousse-t-il le chariot droit jusqu'au seuil, sans le pied, quand la récompense paie aussi son cap, une poussée centrée et les bras plutôt que le torse ?",
+   "verdicts": {
+    "confirmée": 7
+   }
+  },
+  {
+   "id": "R-473",
+   "date": "2026-12-26",
+   "titre": "N0.8 apprend-il à porter une boîte en montant trois marches de 3,4 cm quand sa masse est tirée au hasard entre 5 et 50 g, et la porte-t-il alors à 5 g comme à 50 g ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-472",
+   "date": "2026-12-26",
+   "titre": "Une politique de réception, apprise à arrêter N0.8 qui marche avec la boîte, ouvre-t-elle le maillon « porter → poser » de la chaîne de la boîte ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-471",
+   "date": "2026-12-26",
+   "titre": "N0.8 apprend-il à porter une boîte de papier de 5 g en montant trois marches de 3,4 cm, quand celle de 50 g le faisait tomber moins ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-470",
+   "date": "2026-12-26",
+   "titre": "Une politique de réception, apprise à recevoir H1 lancé au moment où la vitesse visée tombe à zéro, le tient-elle immobile ?",
+   "verdicts": {
+    "confirmée": 6
+   }
+  },
+  {
+   "id": "R-469",
+   "date": "2026-12-26",
+   "titre": "H1 pousse-t-il un chariot avec les bras, sans jamais le toucher du pied ni le lancer, quand la récompense ne paie qu'une poussée lente et suivie ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-468",
+   "date": "2026-12-26",
+   "titre": "N0.1 porte-t-il la boîte sans garder ses servos au couple maximal, quand la récompense paie un effort modéré et des consignes lisses ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-467",
+   "date": "2026-12-26",
+   "titre": "N0.1, le robot à imprimer, apprend-il à pousser une boîte posée au sol en marchant, comme N0.8 (R-457) ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-466",
+   "date": "2026-12-26",
+   "titre": "N0.8 porte-t-il la boîte en montant trois marches de 3,4 cm (la hauteur humaine à son échelle), en reprise de celui qui la porte sur trois marches de 2 cm ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-465",
+   "date": "2026-12-26",
+   "titre": "H1 apprend-il à pousser une boîte posée au sol en marchant, comme N0.8 (R-457), par la même méthode ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-464",
+   "date": "2026-12-26",
+   "titre": "Quand la récompense paie aussi l'immobilité du corps à l'arrêt, H1 lancé se tient-il vraiment immobile sur consigne, au lieu de courir sur place ?",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-463",
+   "date": "2026-12-26",
+   "titre": "En resserrant la marge du suivi aux grandes vitesses, H1 garde-t-il sa course sous la consigne sans perdre son arrêt ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-462",
+   "date": "2026-12-26",
+   "titre": "40 M de plus apprennent-ils à N0.8 à garder la boîte sur le palier après avoir monté l'escalier avec elle ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-461",
+   "date": "2026-12-26",
+   "titre": "N0.1, le robot à imprimer, apprend-il à porter une boîte entre ses deux bras en marchant, comme N0.8 (R-450) ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-460",
+   "date": "2026-12-26",
+   "titre": "N0.8 lâche-t-il la boîte posée quand une règle ouvre ses bras en une seconde et que seules ses jambes apprennent à le garder debout ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-459",
+   "date": "2026-12-26",
+   "titre": "H1 apprend-il à porter une boîte entre ses deux bras en marchant, le geste que N0.8 a appris (R-450), par la même méthode ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-458",
+   "date": "2026-12-26",
+   "titre": "H1 lancé à 2,2 m/s apprend-il à s'arrêter quand sa consigne est une vitesse visée qui descend en rampe jusqu'à zéro ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-457",
+   "date": "2026-12-26",
+   "titre": "N0.8 apprend-il à pousser une boîte posée au sol sur 50 cm en marchant, sans la renverser ni tomber ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-456",
+   "date": "2026-12-26",
+   "titre": "N0.8 porte-t-il la boîte entre ses bras en montant trois marches de 2 cm, deux gestes acquis composés ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-455",
+   "date": "2026-12-26",
+   "titre": "N0.8 apprend-il à lâcher la boîte qu'il a posée, quand la récompense paie le desserrage pas à pas ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-454",
+   "date": "2026-12-26",
+   "titre": "H1 lancé à 2,2 m/s apprend-il à s'arrêter sur consigne, à tous les instants du pas, en deux paliers ?",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-453",
+   "date": "2026-12-26",
+   "titre": "L'escalier de N0.8 à l'échelle humaine : trois marches de 3,4 cm, en reprise de celui qui monte trois marches de 2 cm",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-452",
+   "date": "2026-12-26",
+   "titre": "Le parcours de N0.8, bloc 4 : poser la boîte sur un support et la lâcher",
+   "verdicts": {
+    "confirmée": 1,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-451",
+   "date": "2026-12-26",
+   "titre": "L'arrêt payé : la marche qui s'arrête sur consigne, avec une récompense qui paie l'immobilité",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-450",
+   "date": "2026-12-26",
+   "titre": "Le parcours de N0.8, bloc 3 : porter la boîte entre ses deux bras en marchant",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-449",
+   "date": "2026-12-26",
+   "titre": "Le parcours de N0.8, bloc 6 : un escalier de trois marches de 2 cm, en reprise de la marche qui franchit",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-448",
+   "date": "2026-12-26",
+   "titre": "Le bloc 2 de N0.8 refait avec une pince qui tient la charge : l'apprentissage dépasse-t-il ce que la pince donne seule ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-447",
+   "date": "2026-12-25",
+   "titre": "Une marche qui sait s'arrêter d'elle-même : N0.1 s'arrête-t-il sur consigne, à toutes les phases du pas ?",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-446",
+   "date": "2026-12-25",
+   "titre": "Le parcours de N0.8, bloc 5 : franchir une seule marche de 2 cm",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-445",
+   "date": "2026-12-25",
+   "titre": "Le parcours de N0.8, bloc 1 refait avec deux rebords sous la boîte : le pivot arrêté, la tenue au centimètre ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-444",
+   "date": "2026-12-25",
+   "titre": "La force aux genoux : le plus petit ensemble de servos qui fait courir N0.1",
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-443",
+   "date": "2026-12-25",
+   "titre": "Le pas de rattrapage : N0.1 apprend-il à s'arrêter quand on lui passe la main à la pose du pied gauche ?",
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 2
+   }
+  },
+  {
+   "id": "R-442",
+   "date": "2026-12-25",
+   "titre": "Le parcours de N0.8, bloc 2 : ramasser une boîte posée sur un support, entre ses deux bras",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-441",
+   "date": "2026-12-25",
+   "titre": "La force aux seuls roulis : quatre servos plus forts suffisent-ils à faire courir N0.1 ?",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 2
+   }
+  },
+  {
+   "id": "R-440",
+   "date": "2026-12-25",
+   "titre": "Le parcours de N0.8, bloc 1 : tenir une boîte entre ses deux bras, debout",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-439",
+   "date": "2026-12-25",
+   "titre": "N0.1 aux servos plus forts, refait sur deux graines neuves jusqu'à 100 M : la force tient-elle, et jusqu'où court-il ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-438",
+   "date": "2026-12-25",
+   "titre": "N0.1 aux servos changés : le mur de sa course est-il la force sous le poids, ou la puissance ?",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-436",
+   "date": "2026-12-25",
+   "titre": "N2 court : le mur de la course de N0.1 est-il le sien, ou celui de la règle ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-435",
+   "date": "2026-12-25",
+   "titre": "La forme humaine sur N2 : la recette de R-430 sur un deuxième corps neuf",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-434",
+   "date": "2026-12-25",
+   "titre": "L'arrêt de N0.1 avec plus de temps : 150 M de pas au lieu de 60",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 3
+   }
+  },
+  {
+   "id": "R-433",
+   "date": "2026-12-24",
+   "titre": "N0.1 apprend à s'arrêter : la recette de R-425 sur le corps neuf, dans la chaîne de H1",
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 2
+   }
+  },
+  {
+   "id": "R-432",
+   "date": "2026-12-24",
+   "titre": "H1 apprend à s'arrêter depuis la marche rapide : la même recette, une banque de départs rapides",
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 2
+   }
+  },
+  {
+   "id": "R-431",
+   "date": "2026-12-24",
+   "titre": "N2 dans la chaîne de H1 : un deuxième corps neuf, et la marche au même prix ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-430",
+   "date": "2026-12-24",
+   "titre": "N0.1 et la forme : la recette de R-396 dans la chaîne de H1, sur un corps vraiment neuf",
+   "verdicts": {
+    "confirmée": 7
+   }
+  },
+  {
+   "id": "R-429",
+   "date": "2026-12-24",
+   "titre": "N0.1 court : la troisième case, prédite par deux cases mesurées",
+   "verdicts": {
+    "réfutée": 2,
+    "à revoir": 4,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-428",
+   "date": "2026-12-24",
+   "titre": "H1 : l'arrêt choisi à ses sauvegardes, sur trois graines neuves",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-427",
+   "date": "2026-12-24",
+   "titre": "N0.1 apprend la zone morte sans coller le genou à sa borne : une pénalité de saturation",
+   "verdicts": {
+    "en attente": 8
+   }
+  },
+  {
+   "id": "R-426",
+   "date": "2026-12-24",
+   "titre": "Une seule chaîne : faire entrer N0.1 dans la méthode de H1, et y mesurer ε sur un corps vraiment neuf",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-425",
+   "date": "2026-12-24",
+   "titre": "H1 apprend à s'arrêter : la politique debout reprise avec des départs lancés",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 1,
+    "à revoir": 1
+   }
+  },
+  {
+   "id": "R-424",
+   "date": "2026-12-24",
+   "titre": "H1 enchaîne des politiques apprises : debout, marcher, s'arrêter (la première transition sur un corps à jambes)",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 7
+   }
+  },
+  {
+   "id": "R-423",
+   "date": "2026-12-24",
+   "titre": "la recette de forme de R-396, portée sur H1 avec mains : son coût se prédit-il, et la forme suit-elle ?",
+   "verdicts": {
+    "confirmée": 8
+   }
+  },
+  {
+   "id": "R-422",
+   "date": "2026-12-24",
+   "titre": "N0.1 tombe quand ses servos ont une zone morte : corriger la consigne suffit-il, ou faut-il lui réapprendre à marcher ?",
+   "verdicts": {
+    "réfutée": 4,
+    "confirmée": 6,
+    "à revoir": 1
+   }
+  },
+  {
+   "id": "R-419",
+   "date": "2026-12-24",
+   "titre": "Le jumeau recalé de N0.1 dit-il encore vrai quand le robot a une zone morte, un frottement sec ou un retard que le jumeau n'a pas ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 7
+   }
+  },
+  {
+   "id": "R-418",
+   "date": "2026-12-24",
+   "titre": "Sous le bruit publié, laquelle des trois autres attaques fait tomber la posture de N2 : le coup plus fort, le retard ou le centre de masse faux ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-417",
+   "date": "2026-12-24",
+   "titre": "Un observateur placé entre les capteurs et la posture de N2 suffit-il à lui faire tenir le bruit publié ?",
+   "verdicts": {
+    "confirmée": 8,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-416",
+   "date": "2026-12-24",
+   "titre": "La posture par défaut de N2 tient-elle quand le coup est plus fort, que ses capteurs mentent, que ses ordres arrivent en retard et que son modèle est faux ?",
+   "verdicts": {
+    "confirmée": 11,
+    "réfutée": 4
+   }
+  },
+  {
+   "id": "R-413",
+   "date": "2026-12-23",
+   "titre": "N0.1 : une politique qui apprend à encaisser la poussée dans le jumeau recalé vaut-elle, une fois dans le monde, celle qui l'a apprise dans le monde ?",
+   "verdicts": {
+    "confirmée": 8,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-412",
+   "date": "2026-12-23",
+   "titre": "La Posture de N2 : des poussées plus rares à l'entraînement lui apprennent-elles à rester immobile, et à se rattraper seulement quand on le pousse ?",
+   "verdicts": {
+    "confirmée": 7,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-411",
+   "date": "2026-12-23",
+   "titre": "Lancer dans un panier qui bouge : un bras qui n'a appris que le panier immobile réussit-il si on lui dit où le panier SERA, la vitesse étant lue par une caméra, et à quelle vitesse le lancer lâche-t-il ?",
+   "verdicts": {
+    "confirmée": 9,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-410",
+   "date": "2026-12-23",
+   "titre": "Des milliers de petits agents qui se parlent, chaque neurone un agent : comment l'organiser, et par quel petit essai commencer ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-409",
+   "date": "2026-12-23",
+   "titre": "SuperSONIC de NVIDIA (18.12.2026) : est-ce que ça nous aide, et quelles pistes ça nous donne ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-408",
+   "date": "2026-12-23",
+   "titre": "Vers N0 : la méthode d'un corps neuf (le jumeau recalé, le jugement au banc perturbé, le plan, la sieste) passe-t-elle à N0.1, un corps à jambes ? Sinon, quelle est la plus petite première marche, et que dit-elle ?",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 6
+   }
+  },
+  {
+   "id": "R-407",
+   "date": "2026-12-23",
+   "titre": "L'escalier de H1 avec le motif d'appuis de la référence dans la récompense : la recette de R-403, inchangée, dont la récompense du suivi est multipliée par un facteur qui compare, à chaque décision …",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 6,
+    "à revoir": 1
+   }
+  },
+  {
+   "id": "R-406",
+   "date": "2026-12-23",
+   "titre": "La première fusion de deux briques : deux B0 lancent chacun dans son panier dans un espace commun, la règle Cw89 décide qui part ; le composé tient-il sans test propre, que coûte-t-il, quels couplages se produisent ?",
+   "verdicts": {
+    "confirmée": 10
+   }
+  },
+  {
+   "id": "R-405",
+   "date": "2026-12-23",
+   "titre": "L'escalier de H1 avec la portée de la correction élargie : la recette de R-403, la référence dessinée inchangée, mais la correction apprise portée de ±0,5 rad à ±C (1,0 ou 1,5 rad) …",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 5
+   }
+  },
+  {
+   "id": "R-404",
+   "date": "2026-12-23",
+   "titre": "L'escalier de H1 avec la référence passée par la physique : si un petit contrôleur (2×16) suit ref50-stair et qu'on enregistre ce que H1 fait vraiment, la recette de R-403, inchangée …",
+   "verdicts": {}
+  },
+  {
+   "id": "R-403",
+   "date": "2026-12-23",
+   "titre": "La généralité de R-396 : la recette du suivi (la référence en ENTRÉE, l'action en CORRECTION), sans y toucher, donne-t-elle la forme sur un second geste de H1, l'escalier (et la pente), comme sur la marche ?",
+   "verdicts": {
+    "confirmée": 16,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-402",
+   "date": "2026-12-23",
+   "titre": "B0 : le planificateur jugé au banc du jumeau : D, qui s'endort sur les 8 centres sans perturbation, tient-il les sept positions de B0 sans censure quand il juge ses plans et son arrêt sur les 64 départs du banc …",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 8
+   }
+  },
+  {
+   "id": "R-401",
+   "date": "2026-12-23",
+   "titre": "La Posture de N2 : le terme d'immobilité, en reprise à la tour — les vols des deux pieds, au poids 1, ôtent-ils le sautillement ?",
+   "verdicts": {
+    "confirmée": 8,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-400",
+   "date": "2026-12-23",
+   "titre": "La recette de la Posture de N2 : un terme d'immobilité à commande nulle ôte-t-il le sautillement, au processeur d'abord ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-399",
+   "date": "2026-12-23",
+   "titre": "Cw89 à huit bras : la règle de coordination Cw89 (deux cerveaux qui s'annoncent leur zone en fenêtres de 89 pas), confirmée à quatre bras B0 en ligne par R-389 …",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 8,
+    "à revoir": 10
+   }
+  },
+  {
+   "id": "R-398",
+   "date": "2026-12-23",
+   "titre": "La faille : quand la grille de forme v4 est une CONTRAINTE DURE de la recherche d'une marche paramétrée de N0.1 (un plan qui viole un critère n'est jamais retenu), et non un terme de la récompense …",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 7
+   }
+  },
+  {
+   "id": "R-396",
+   "date": "2026-12-23",
+   "titre": "H1 marche en suivant la référence humaine : quand la référence est DANS l'entrée et que l'action n'est qu'une correction de la pose suivante, la marche de H1 hérite-t-elle de la forme de la référence (la planche v4 …",
+   "verdicts": {
+    "confirmée": 7,
+    "réfutée": 5,
+    "à revoir": 2
+   }
+  },
+  {
+   "id": "R-395",
+   "date": "2026-12-22",
+   "titre": "Les gestes de main à nous : Atteindre à portée de bras et Tenir les deux cubes, partis à chaud de la Posture de h1hand",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 6,
+    "en attente": 6
+   }
+  },
+  {
+   "id": "R-394",
+   "date": "2026-12-22",
+   "titre": "B0 planifie dans un jumeau recalé, avec la recherche à la marge : le planificateur de D (le jumeau de R-387, la note à la marge de R-392) apprend-il les sept positions du mini-lancer sur un second corps à une fraction du coût de …",
+   "verdicts": {
+    "confirmée": 11,
+    "réfutée": 2,
+    "à revoir": 8
+   }
+  },
+  {
+   "id": "R-393",
+   "date": "2026-12-22",
+   "titre": "N2 à la jambe de 6 : la cheville-roulis revient-elle ôter à N2 ce qui le fait sautiller, pencher et tomber de côté ?",
+   "verdicts": {
+    "à revoir": 8
+   }
+  },
+  {
+   "id": "R-392",
+   "date": "2026-12-22",
+   "titre": "Planifier dans un ensemble de jumeaux : le plan de D cherché dans plusieurs jumeaux à la fois marque-t-il plus souvent dans le monde à jeu que le plan d'un seul jumeau recalé, et à quel coût de calcul ?",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-391",
+   "date": "2026-12-20",
+   "titre": "Qui fait quoi entre le modèle et le script : les gestes de tête de N4, d'où viennent les erreurs PROCESSUS de la méditation ?",
+   "verdicts": {
+    "à revoir": 7
+   }
+  },
+  {
+   "id": "R-390",
+   "date": "2026-12-19",
+   "titre": "Le jumeau au défaut de structure : quand le monde a un retard de commande ou un jeu que le jumeau n'a pas, le recalage des seuls paramètres rend-il encore à D son gain …",
+   "verdicts": {}
+  },
+  {
+   "id": "R-389",
+   "date": "2026-12-19",
+   "titre": "Quatre effecteurs : la règle Cw89 (deux cerveaux qui s'annoncent leur zone en fenêtres de 89 pas, confirmée en physique par R-375) garde-t-elle son avance quand QUATRE bras B0 se partagent la même table …",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 6,
+    "à revoir": 7
+   }
+  },
+  {
+   "id": "R-388",
+   "date": "2026-12-19",
+   "titre": "la note de relations : récompenser des relations entre parties du corps, pas des angles (H1, N0.1, N2 marche)",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-387",
+   "date": "2026-12-19",
+   "titre": "Le jumeau numérique : un second simulateur aux paramètres physiques faux, recalé sur les essais réels que D joue de toute façon, rend-il à D le gain qu'il avait quand il planifiait dans le simulateur lui-même ?",
+   "verdicts": {
+    "confirmée": 12,
+    "réfutée": 3,
+    "à revoir": 7
+   }
+  },
+  {
+   "id": "R-386",
+   "date": "2026-12-19",
+   "titre": "La référence du lancer REDESSINÉE (le poignet tenu comme 124_04, sans l'armé à +50° ni le claquement ; la sortie de balle relevée vers l'angle humain) : son rejeu passe-t-il les niveaux bloqués de S2 (B0 au niveau 2 …",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 11,
+    "à revoir": 2
+   }
+  },
+  {
+   "id": "R-385",
+   "date": "2026-12-19",
+   "titre": "C3, le coach regarde souvent : la course regardée aux 5 minutes et tuée sur échec de la grille (H1 marche)",
+   "verdicts": {
+    "confirmée": 8,
+    "réfutée": 8,
+    "à revoir": 1
+   }
+  },
+  {
+   "id": "R-384",
+   "date": "2026-12-19",
+   "titre": "C2'', la branche de C2' : la coupe du balancement posée APRÈS le décollage du score (H1 marche)",
+   "verdicts": {
+    "confirmée": 8,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-383",
+   "date": "2026-12-19",
+   "titre": "C1', la branche de C1 : les départs mélangés (la moitié à la pose de contact, la moitié au keyframe), H1 marche",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 4,
+    "à revoir": 1
+   }
+  },
+  {
+   "id": "R-382",
+   "date": "2026-12-19",
+   "titre": "C2', la branche de C2 : l'arrêt sur faute de forme avec X resserré (H1 marche)",
+   "verdicts": {
+    "confirmée": 2,
+    "réfutée": 7,
+    "à revoir": 4
+   }
+  },
+  {
+   "id": "R-381",
+   "date": "2026-12-19",
+   "titre": "le coach sur la marche de H1 : la pose de départ (C1), l'arrêt sur faute de forme (C2), le regard aux 5 minutes (C3)",
+   "verdicts": {
+    "à revoir": 6,
+    "réfutée": 3,
+    "confirmée": 4
+   }
+  },
+  {
+   "id": "R-380",
+   "date": "2026-12-19",
+   "titre": "D avec un modèle APPRIS des essais réels : planifier pendant l'essai dans un modèle appris de ce que le bras a vraiment lancé (et non dans le simulateur lui-même), puis distiller les plans en siestes …",
+   "verdicts": {
+    "confirmée": 10,
+    "réfutée": 10
+   }
+  },
+  {
+   "id": "R-379",
+   "date": "2026-12-19",
+   "titre": "La deuxième ronde à froid (19.12.2026), par l'agent à froid",
+   "verdicts": {
+    "en attente": 7,
+    "confirmée": 6,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-377",
+   "date": "2026-12-18",
+   "titre": "les cellules de h1hand (crawl, slide, run) refaites sous la KL par action (la branche oui de R-359)",
+   "verdicts": {
+    "à revoir": 6,
+    "confirmée": 5
+   }
+  },
+  {
+   "id": "R-376",
+   "date": "2026-12-18",
+   "titre": "Le mini-lancer au niveau 3 (124_04) par une RÉFÉRENCE DE GESTE REDESSINÉE : une référence du bras de N2 lue d'un fichier, choisie au-delà de ±15°, qui marque avec une marge et tient le niveau 3 …",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 5,
+    "en attente": 10
+   }
+  },
+  {
+   "id": "R-375",
+   "date": "2026-12-18",
+   "titre": "La règle Cw89 (deux cerveaux qui s'annoncent leur zone en quatre fenêtres de temps, R-369) tient-elle en physique : rejoués dans MuJoCo Warp sur la tour …",
+   "verdicts": {
+    "confirmée": 10,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-374",
+   "date": "2026-12-18",
+   "titre": "Le mini-lancer au niveau 3 de l'échelle (124_04, la référence précise) : le bras de N2, repris de ses politiques du niveau 2, gagne-t-il le 1,0 à 1,1 qui manque à son centre de masse et le 0,5 à 0,8 qui manque à son épaule …",
+   "verdicts": {
+    "réfutée": 2,
+    "confirmée": 5,
+    "en attente": 5
+   }
+  },
+  {
+   "id": "R-373",
+   "date": "2026-12-18",
+   "titre": "la démarche de N0.1 dans les jambes de h1, par le même canal que les bras (la branche oui de R-371-1)",
+   "verdicts": {
+    "confirmée": 5,
+    "réfutée": 5
+   }
+  },
+  {
+   "id": "R-372",
+   "date": "2026-12-18",
+   "titre": "Consolidation, bras D, E1 et E2 : sur la suite de positions de R-370, planifier dans un modèle pendant l'essai puis distiller pendant des siestes (D) …",
+   "verdicts": {
+    "confirmée": 26,
+    "réfutée": 1
+   }
+  },
+  {
+   "id": "R-371",
+   "date": "2026-12-18",
+   "titre": "la ronde à froid du 18.12.2026 : un essai court par bloqué, depuis la bibliothèque seule",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-370",
+   "date": "2026-12-18",
+   "titre": "Consolidation, bras A, B et C : sur une suite de positions du mini-lancer (bras de N2, bras fixe), le coût d'une combinaison nouvelle baisse-t-il quand la bibliothèque grandit …",
+   "verdicts": {
+    "confirmée": 17,
+    "réfutée": 10
+   }
+  },
+  {
+   "id": "R-369",
+   "date": "2026-12-18",
+   "titre": "La coordination de deux bras en boucle continue : en regardant les épisodes pendant qu'ils roulent, en les raccourcissant et en corrigeant la règle après chaque lot …",
+   "verdicts": {}
+  },
+  {
+   "id": "R-368",
+   "date": "2026-12-18",
+   "titre": "Le gel du critique allongé (HB_INIT_GEL 60 contre 20) garde-t-il au-dessus de 700, pendant l'apprentissage qui suit, la course (et la marche) de h1 copiées sur h1hand mains tenues ?",
+   "verdicts": {
+    "confirmée": 7,
+    "en attente": 8
+   }
+  },
+  {
+   "id": "R-367",
+   "date": "2026-12-18",
+   "titre": "Le canal de zone : deux robots qui s'annoncent la zone qu'ils vont occuper (sans les instants, sans leurs choix suivants) rattrapent-ils au moins la moitié de ce que l'organisation à un seul cerveau gagne sur eux ?",
+   "verdicts": {
+    "confirmée": 7,
+    "en attente": 9
+   }
+  },
+  {
+   "id": "R-366",
+   "date": "2026-12-18",
+   "titre": "Le mini-lancer au niveau 2 de l'échelle : payer S2 lui-même, à la fin de sa fenêtre, fait-il gagner au centre de masse de B0 les 0,6 qui lui manquent, sans perdre les paniers ?",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 7
+   }
+  },
+  {
+   "id": "R-364",
+   "date": "2026-12-18",
+   "titre": "La marche et la course de h1, copiées sur h1hand mains tenues, sont-elles déjà au seuil sans rien apprendre, et l'apprentissage qui suit les y garde-t-il ?",
+   "verdicts": {
+    "réfutée": 3,
+    "confirmée": 1
+   }
+  },
+  {
+   "id": "R-363",
+   "date": "2026-12-17",
+   "titre": "Un corps est-il déjà un monde : l'écart au temps optimal suit-il la même courbe avec deux bras sur un même robot qu'avec deux robots à un bras chacun ?",
+   "verdicts": {
+    "à revoir": 4,
+    "réfutée": 2,
+    "confirmée": 2
+   }
+  },
+  {
+   "id": "R-362",
+   "date": "2026-12-17",
+   "titre": "Le mini-lancer sur bras fixe peut-il entrer à la tour : B0 marque-t-il aussi, un humain qui lance donne-t-il une forme que nos bras peuvent jouer en marquant …",
+   "verdicts": {
+    "confirmée": 11,
+    "réfutée": 8
+   }
+  },
+  {
+   "id": "R-361",
+   "date": "2026-12-17",
+   "titre": "Les deux non de 18 h : la tour apprend-elle plus vite, et l'écart de reach est-il un défaut ou la précision de la carte ?",
+   "verdicts": {
+    "confirmée": 7,
+    "réfutée": 7
+   }
+  },
+  {
+   "id": "R-360",
+   "date": "2026-12-17",
+   "titre": "Le bras de N2 : quel est le bras le plus petit, le moins cher et imprimable qui, sur une base fixe, prend un cube et lance une balle de ping-pong dans un mini-panier à 50 cm, et quels moteurs lui faut-il ?",
+   "verdicts": {
+    "en attente": 7
+   }
+  },
+  {
+   "id": "R-359",
+   "date": "2026-12-17",
+   "titre": "La KL par action : rapporter la KL de contrôle de notre PPO au nombre d'actions rend-il à h1hand (61 actions) sa Posture et sa marche, sans rien changer aux corps où la règle d'aujourd'hui marche (h1, N2, N0.8) ?",
+   "verdicts": {
+    "confirmée": 11,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-358",
+   "date": "2026-12-17",
+   "titre": "Les cellules de h1hand : Atteindre et Saisir au seuil de HumanoidBench sont-ils faisables, à quelle chance, et la Posture de h1hand s'obtient-elle en partant de la politique stand de h1 ?",
+   "verdicts": {
+    "confirmée": 9,
+    "à revoir": 6,
+    "réfutée": 6
+   }
+  },
+  {
+   "id": "R-357",
+   "date": "2026-12-17",
+   "titre": "N2 minimal dans la chaîne de la tour : rl_n0.py peut-il porter N2 sans rien changer pour N0, et quelle fiche scellée met sa Posture et sa Locomotion en réserve, avec un seuil que la physique de N2 permet ?",
+   "verdicts": {
+    "confirmée": 6,
+    "en attente": 5
+   }
+  },
+  {
+   "id": "R-356",
+   "date": "2026-12-17",
+   "titre": "Le basketball sur N2 et H1 : un lancer franc, un tir en suspension, une passe et un tir à deux, fluides comme un humain, sont-ils à notre portée, et dans quel ordre ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-355",
+   "date": "2026-12-17",
+   "titre": "N2 minimal : quel est le plus petit corps d'enfant d'environ 1 m qui puisse faire les gestes d'E08 avec une pince de 5 cm, et tient-il debout, plie-t-il ses articulations sans se cogner et soulève-t-il un cube, au processeur …",
+   "verdicts": {
+    "confirmée": 6,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-354",
+   "date": "2026-12-17",
+   "titre": "La base de durées des micro-gestes, par robot et par vitesse : que valent, en secondes et en dispersion, les gestes déjà appris chez nous, et que devient E35 quand il lit des durées mesurées au lieu de ses lois provisoires ?",
+   "verdicts": {
+    "confirmée": 9,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-353",
+   "date": "2026-12-17",
+   "titre": "La bande de bruit des sentinelles, H1 et N0.8 : nos graines la donnent-elles déjà, et que reste-t-il à demander à la tour ?",
+   "verdicts": {
+    "réfutée": 1,
+    "à revoir": 3
+   }
+  },
+  {
+   "id": "R-351",
+   "date": "2026-12-17",
+   "titre": "E35 : l'ordonnanceur qui anticipe — un déroulé joué dans le simulateur ferme-t-il l'écart g au croisement N\\*, et ce qui reste vient-il de la variance des durées ?",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 4
+   }
+  },
+  {
+   "id": "R-350",
+   "date": "2026-12-17",
+   "titre": "E35 en simulation à événements discrets : la première courbe g(N) — où N robots qui trient 100 objets en 10 bacs perdent-ils du temps contre la borne de la recherche opérationnelle ?",
+   "verdicts": {
+    "réfutée": 5,
+    "confirmée": 3
+   }
+  },
+  {
+   "id": "R-349",
+   "date": "2026-12-17",
+   "titre": "Atteindre et saisir dans notre chaîne : quelle tâche de main de HumanoidBench isole chaque geste, que coûte de la porter, et que faut-il pour la fiche de E08 ?",
+   "verdicts": {
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-348",
+   "date": "2026-12-16",
+   "titre": "Qu'est-ce que le seuil de HumanoidBench ne voit pas dans nos films « confirmés », et pourquoi nos humanoïdes ont-ils tous les bras en l'air ?",
+   "verdicts": {}
+  },
+  {
+   "id": "R-347",
+   "date": "2026-12-16",
+   "titre": "Plus de géométrie, moins de réseau : des références dessinées à 50 ms pour chaque tâche",
+   "verdicts": {
+    "confirmée": 7,
+    "à revoir": 12,
+    "réfutée": 8,
+    "en attente": 5
+   }
+  },
+  {
+   "id": "R-346",
+   "date": "2026-12-16",
+   "titre": "La famille neuve de N0.1, reprise comme la lignée l'a été : une génération de reprise (4 096 mondes, 80 M, la ligne du record) porte-t-elle les mères nées de zéro au-delà de 65,73 cm/s …",
+   "verdicts": {
+    "en attente": 2,
+    "réfutée": 3,
+    "confirmée": 1,
+    "partielle": 1
+   }
+  },
+  {
+   "id": "R-345",
+   "date": "2026-12-16",
+   "titre": "Le programme des commandes compté en pas plutôt qu'en itérations : la reprise du record à 16 384 mondes passe-t-elle le plateau de 64-66 cm/s de N0.1 à minute égale ? (SIMULÉ)",
+   "verdicts": {
+    "confirmée": 4,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-343",
+   "date": "2026-12-15",
+   "titre": "N0.1 de zéro, au programme du record : une seule course rejoint-elle la lignée en une heure de carte, et 16 384 mondes y font-ils mieux que 4 096 quand le programme compte en itérations ? (SIMULÉ)",
+   "verdicts": {
+    "confirmée": 3,
+    "réfutée": 2
+   }
+  },
+  {
+   "id": "R-342",
+   "date": "2026-12-13",
+   "titre": "La main à trois doigts de Gemini (deux face à face, le troisième à 45°) tient-elle, en simulation, ce qu'elle promet : un fil de 2 mm, une canette de 66 mm, une secousse …",
+   "verdicts": {
+    "réfutée": 9,
+    "confirmée": 10
+   }
+  },
+  {
+   "id": "R-341",
+   "date": "2026-12-13",
+   "titre": "Sans contacts jetés (E179), les chiffres h1hand publiés de HumanoidBench tiennent-ils ? walk (2 graines sur 3 au seuil à 44 M, 63 min), run (2 sur 2 à 44 M, 62 et 64 min) et stand (0 sur 3), refaits sur hb_walk.py corrigé …",
+   "verdicts": {
+    "confirmée": 9,
+    "réfutée": 3
+   }
+  },
+  {
+   "id": "R-339",
+   "date": "2026-12-12",
+   "titre": "À minute égale, 16 384 mondes en 16 morceaux font-ils un coureur au moins aussi rapide au banc que 4 096 ? (N0.1, de zéro, recette J1, SIMULÉ)",
+   "verdicts": {
+    "confirmée": 9,
+    "réfutée": 4
+   }
+  },
+  {
    "id": "R-337",
    "date": "2026-12-11",
    "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench sur le reste de la locomotion (crawl, hurdle, stair, slide, sit_simple, sit_hard), en combien de millions de pas et de minutes ?",
    "verdicts": {
-    "confirmée": 2,
-    "réfutée": 1,
-    "en attente": 11
+    "partielle": 4,
+    "confirmée": 20,
+    "réfutée": 9,
+    "en attente": 3
    }
   },
   {
@@ -408,8 +2422,9 @@
    "date": "2026-12-11",
    "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench stand (800) et run (700), en combien de millions de pas et de minutes ?",
    "verdicts": {
-    "confirmée": 2,
-    "en attente": 9
+    "confirmée": 8,
+    "partielle": 2,
+    "réfutée": 1
    }
   },
   {
@@ -419,8 +2434,7 @@
    "verdicts": {
     "réfutée": 7,
     "à revoir": 1,
-    "confirmée": 1,
-    "en attente": 3
+    "confirmée": 4
    }
   },
   {
@@ -437,10 +2451,9 @@
    "date": "2026-12-10",
    "titre": "Le plafond de mémoire de la carte (N0.1, MuJoCo Warp)",
    "verdicts": {
-    "confirmée": 7,
+    "confirmée": 10,
     "réfutée": 4,
-    "partielle": 1,
-    "en attente": 3
+    "partielle": 1
    }
   },
   {
@@ -457,8 +2470,7 @@
    "titre": "Deux astuces de Seo et al. (la symétrie gauche-droite, le curriculum des pénalités) font-elles tenir N0.1 plus tôt et courir plus vite ?",
    "verdicts": {
     "réfutée": 7,
-    "confirmée": 1,
-    "en attente": 3
+    "confirmée": 4
    }
   },
   {
@@ -1744,16 +3756,6 @@
    }
   },
   {
-   "id": "R-170",
-   "date": "2026-11-15",
-   "titre": "Le flow : une marche fluide, sans accélération brusque, tout le corps ensemble",
-   "verdicts": {
-    "réfutée": 5,
-    "à revoir": 3,
-    "confirmée": 1
-   }
-  },
-  {
    "id": "R-169",
    "date": "2026-11-15",
    "titre": "La marche du mannequin : les bras fixes, le tronc qui ne tourne pas, plusieurs vitesses et grandeurs de pas",
@@ -1792,15 +3794,6 @@
     "réfutée": 5,
     "en attente": 2,
     "à revoir": 2
-   }
-  },
-  {
-   "id": "R-164",
-   "date": "2026-11-15",
-   "titre": "N0.1 apprend son corps : debout, jouer, la musique, danser au sol",
-   "verdicts": {
-    "réfutée": 3,
-    "confirmée": 5
    }
   },
   {
@@ -2096,16 +4089,6 @@
    }
   },
   {
-   "id": "R-131",
-   "date": "2026-11-13",
-   "titre": "Apprendre des humains en vidéo : la pose de chaque image",
-   "verdicts": {
-    "confirmée": 5,
-    "partielle": 1,
-    "réfutée": 1
-   }
-  },
-  {
    "id": "R-130",
    "date": "2026-11-13",
    "titre": "Le bassin et les genoux : bouger comme un athlète, pas sur des échasses",
@@ -2122,17 +4105,6 @@
    "verdicts": {
     "confirmée": 3,
     "réfutée": 11
-   }
-  },
-  {
-   "id": "R-128",
-   "date": "2026-11-13",
-   "titre": "Se retourner : la rotation du coup de pied, les pentagones, la vrille du fondateur",
-   "verdicts": {
-    "confirmée": 13,
-    "réfutée": 19,
-    "partielle": 1,
-    "à revoir": 1
    }
   },
   {
@@ -2476,15 +4448,6 @@
    }
   },
   {
-   "id": "R-087",
-   "date": "2026-11-11",
-   "titre": "N3 tire au but",
-   "verdicts": {
-    "réfutée": 3,
-    "confirmée": 1
-   }
-  },
-  {
    "id": "R-086",
    "date": "2026-11-11",
    "titre": "La hanche d'appui de PRIMER V7, en marchant sous les poussées",
@@ -2614,12 +4577,6 @@
    }
   },
   {
-   "id": "R-071",
-   "date": "2026-11-11",
-   "titre": "Comment on enseigne l'équilibre aux enfants",
-   "verdicts": {}
-  },
-  {
    "id": "R-070",
    "date": "2026-11-11",
    "titre": "N3 : la tête dans l'axe, la vague des bras",
@@ -2627,25 +4584,6 @@
     "réfutée": 2,
     "confirmée": 2,
     "à revoir": 2
-   }
-  },
-  {
-   "id": "R-069",
-   "date": "2026-11-11",
-   "titre": "N0 danse au sol",
-   "verdicts": {
-    "confirmée": 2,
-    "partielle": 1
-   }
-  },
-  {
-   "id": "R-068",
-   "date": "2026-11-10",
-   "titre": "N0 écoute la musique",
-   "verdicts": {
-    "confirmée": 4,
-    "réfutée": 1,
-    "partielle": 1
    }
   },
   {
