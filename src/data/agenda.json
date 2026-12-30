@@ -6443,6 +6443,556 @@
    ],
    "erreurs": "Nos fautes du jour : un projet privé est sorti sur le site pendant la journée (les résumés de trois études) : retiré, et une garde refuse maintenant de publier une étude privée, ici aussi. Notre carte graphique est restée sans travail une heure, deux fois, quand une coupure a arrêté les préparations : une étude se prépare maintenant en réserve sans dépendre d'un agent seul. Un ajout à la file s'est perdu une fois : chaque ajout se relit sur la carte.",
    "ensuite": "Cette nuit : notre robot N0.8 apprend-il à s'arrêter en portant si ses essais commencent dans son propre piétinement ? Rendre à une reprise la mémoire de son entraînement d'avant évite-t-il sa chute ? Le grand robot de 80 cm, jamais entraîné, marche-t-il comme son examen l'a prédit avant tout entraînement ?"
+  },
+  {
+   "date": "2026-12-28",
+   "titre": "Un robot que rien ne prédisait marche à la vitesse prédite ; la course de H1 apprend à s'arrêter ; des bras face à face",
+   "ecrit": "2026-12-29 19:31",
+   "chiffres": [
+    {
+     "n": "47",
+     "quoi": "courses sur la carte graphique"
+    },
+    {
+     "n": "8,2 h",
+     "quoi": "de calcul sur 24,0 h"
+    },
+    {
+     "n": "0",
+     "quoi": "verdict confirmé par la forme, image par image"
+    },
+    {
+     "n": "12",
+     "quoi": "verdicts tombés ce jour-là, chacun prédit par écrit avant sa première course"
+    },
+    {
+     "n": "2",
+     "quoi": "robots neufs prédits avant tout entraînement, à 1 % et à 6 % près de leur vitesse"
+    }
+   ],
+   "frise": {
+    "fin": 1440,
+    "courses": [
+     {
+      "d": 0.0,
+      "f": 6.0,
+      "e": "autres",
+      "nom": "HB-h1-course_rythme-CZ-532011",
+      "ok": true
+     },
+     {
+      "d": 6.0,
+      "f": 13.0,
+      "e": "autres",
+      "nom": "HB-h1-course_rythme-CZ-532021",
+      "ok": true
+     },
+     {
+      "d": 13.0,
+      "f": 20.0,
+      "e": "autres",
+      "nom": "HB-h1-course_rythme-CZ-532012",
+      "ok": true
+     },
+     {
+      "d": 20.0,
+      "f": 26.0,
+      "e": "autres",
+      "nom": "HB-h1-course_rythme-CZ-532022",
+      "ok": true
+     },
+     {
+      "d": 26.0,
+      "f": 27.0,
+      "e": "autres",
+      "nom": "HB-g80-walk-SC-536000",
+      "ok": true
+     },
+     {
+      "d": 27.0,
+      "f": 39.0,
+      "e": "autres",
+      "nom": "HB-g80-walk-SC-536001",
+      "ok": true
+     },
+     {
+      "d": 39.0,
+      "f": 51.0,
+      "e": "autres",
+      "nom": "HB-g80-walk-SC-536002",
+      "ok": true
+     },
+     {
+      "d": 51.0,
+      "f": 52.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 52.0,
+      "f": 73.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 73.0,
+      "f": 92.0,
+      "e": "autres",
+      "nom": "un essai privé",
+      "ok": true
+     },
+     {
+      "d": 92.0,
+      "f": 100.0,
+      "e": "R-539",
+      "nom": "HB-h1-course_rythme-CZ-539011",
+      "ok": true
+     },
+     {
+      "d": 100.0,
+      "f": 107.0,
+      "e": "R-539",
+      "nom": "HB-h1-course_rythme-CZ-539012",
+      "ok": true
+     },
+     {
+      "d": 107.0,
+      "f": 114.0,
+      "e": "R-539",
+      "nom": "HB-h1-course_rythme-CZ-539021",
+      "ok": true
+     },
+     {
+      "d": 114.0,
+      "f": 121.0,
+      "e": "R-539",
+      "nom": "HB-h1-course_rythme-CZ-539022",
+      "ok": true
+     },
+     {
+      "d": 121.0,
+      "f": 121.0,
+      "e": "R-545",
+      "nom": "HB-g80-walk-SC-545011",
+      "ok": false
+     },
+     {
+      "d": 122.0,
+      "f": 122.0,
+      "e": "R-545",
+      "nom": "HB-g80-walk-SC-545021",
+      "ok": false
+     },
+     {
+      "d": 122.0,
+      "f": 122.0,
+      "e": "R-545",
+      "nom": "HB-g80-walk-SC-545012",
+      "ok": false
+     },
+     {
+      "d": 122.0,
+      "f": 122.0,
+      "e": "R-545",
+      "nom": "HB-g80-walk-SC-545022",
+      "ok": false
+     },
+     {
+      "d": 122.0,
+      "f": 123.0,
+      "e": "R-543",
+      "nom": "HB-n08-relais_banque-CZ-543000",
+      "ok": true
+     },
+     {
+      "d": 123.0,
+      "f": 139.0,
+      "e": "R-543",
+      "nom": "HB-n08-relais_banque-CZ-543001",
+      "ok": true
+     },
+     {
+      "d": 139.0,
+      "f": 155.0,
+      "e": "R-543",
+      "nom": "HB-n08-arreter_banque-CZ-543001",
+      "ok": true
+     },
+     {
+      "d": 155.0,
+      "f": 172.0,
+      "e": "R-543",
+      "nom": "HB-n08-relais_banque-CZ-543002",
+      "ok": true
+     },
+     {
+      "d": 172.0,
+      "f": 172.0,
+      "e": "R-545",
+      "nom": "HB-g80-walk-SC-545000",
+      "ok": true
+     },
+     {
+      "d": 172.0,
+      "f": 176.0,
+      "e": "R-545",
+      "nom": "HB-g80-walk-SC-545111",
+      "ok": true
+     },
+     {
+      "d": 176.0,
+      "f": 179.0,
+      "e": "R-545",
+      "nom": "HB-g80-walk-SC-545121",
+      "ok": true
+     },
+     {
+      "d": 179.0,
+      "f": 183.0,
+      "e": "R-545",
+      "nom": "HB-g80-walk-SC-545112",
+      "ok": true
+     },
+     {
+      "d": 183.0,
+      "f": 186.0,
+      "e": "R-545",
+      "nom": "HB-g80-walk-SC-545122",
+      "ok": true
+     },
+     {
+      "d": 186.0,
+      "f": 206.0,
+      "e": "R-546",
+      "nom": "HB-h1-course_rythme-CZ-546011",
+      "ok": true
+     },
+     {
+      "d": 206.0,
+      "f": 206.0,
+      "e": "R-548",
+      "nom": "HB-g92e-walk-SC-548000",
+      "ok": true
+     },
+     {
+      "d": 206.0,
+      "f": 219.0,
+      "e": "R-548",
+      "nom": "HB-g92e-walk-SC-548001",
+      "ok": true
+     },
+     {
+      "d": 219.0,
+      "f": 231.0,
+      "e": "R-548",
+      "nom": "HB-g92e-walk-SC-548002",
+      "ok": true
+     },
+     {
+      "d": 231.0,
+      "f": 250.0,
+      "e": "R-546",
+      "nom": "HB-h1-course_rythme-CZ-546021",
+      "ok": true
+     },
+     {
+      "d": 250.0,
+      "f": 269.0,
+      "e": "R-546",
+      "nom": "HB-h1-course_rythme-CZ-546012",
+      "ok": true
+     },
+     {
+      "d": 269.0,
+      "f": 288.0,
+      "e": "R-546",
+      "nom": "HB-h1-course_rythme-CZ-546022",
+      "ok": true
+     },
+     {
+      "d": 288.0,
+      "f": 289.0,
+      "e": "R-550",
+      "nom": "HB-n08-relais_banque-CZ-550000",
+      "ok": true
+     },
+     {
+      "d": 289.0,
+      "f": 306.0,
+      "e": "R-550",
+      "nom": "HB-n08-relais_banque-CZ-550011",
+      "ok": true
+     },
+     {
+      "d": 306.0,
+      "f": 326.0,
+      "e": "R-555",
+      "nom": "HB-h1-course_rythme-CZ-555011",
+      "ok": true
+     },
+     {
+      "d": 326.0,
+      "f": 345.0,
+      "e": "R-555",
+      "nom": "HB-h1-course_rythme-CZ-555021",
+      "ok": true
+     },
+     {
+      "d": 345.0,
+      "f": 364.0,
+      "e": "R-555",
+      "nom": "HB-h1-course_rythme-CZ-555012",
+      "ok": true
+     },
+     {
+      "d": 364.0,
+      "f": 383.0,
+      "e": "R-555",
+      "nom": "HB-h1-course_rythme-CZ-555022",
+      "ok": true
+     },
+     {
+      "d": 383.0,
+      "f": 402.0,
+      "e": "R-555",
+      "nom": "HB-h1-course_rythme-CZ-555013",
+      "ok": true
+     },
+     {
+      "d": 402.0,
+      "f": 420.0,
+      "e": "R-555",
+      "nom": "HB-h1-course_rythme-CZ-555023",
+      "ok": true
+     },
+     {
+      "d": 420.0,
+      "f": 421.0,
+      "e": "R-556",
+      "nom": "HB-h1-course_rampes-CZ-556000",
+      "ok": true
+     },
+     {
+      "d": 421.0,
+      "f": 440.0,
+      "e": "R-556",
+      "nom": "HB-h1-course_rythme-CZ-556011",
+      "ok": true
+     },
+     {
+      "d": 440.0,
+      "f": 458.0,
+      "e": "R-556",
+      "nom": "HB-h1-course_rampes-CZ-556021",
+      "ok": true
+     },
+     {
+      "d": 458.0,
+      "f": 476.0,
+      "e": "R-556",
+      "nom": "HB-h1-course_rythme-CZ-556012",
+      "ok": true
+     },
+     {
+      "d": 476.0,
+      "f": 494.0,
+      "e": "R-556",
+      "nom": "HB-h1-course_rampes-CZ-556022",
+      "ok": true
+     }
+    ],
+    "etudes": [
+     {
+      "id": "R-539",
+      "nom": "Désynchroniser les mondes",
+      "n": 4,
+      "heures": 0.5,
+      "couleur": 1
+     },
+     {
+      "id": "R-545",
+      "nom": "La mémoire de l'entraînement sur le grand robot",
+      "n": 9,
+      "heures": 0.2,
+      "couleur": 2
+     },
+     {
+      "id": "R-543",
+      "nom": "Porter depuis la tenue",
+      "n": 4,
+      "heures": 0.8,
+      "couleur": 3
+     },
+     {
+      "id": "R-546",
+      "nom": "La consigne de la course, en continuant",
+      "n": 4,
+      "heures": 1.3,
+      "couleur": 4
+     },
+     {
+      "id": "R-548",
+      "nom": "L'échassier",
+      "n": 3,
+      "heures": 0.4,
+      "couleur": 5
+     },
+     {
+      "id": "R-550",
+      "nom": "La chaîne en continuant",
+      "n": 2,
+      "heures": 0.3,
+      "couleur": 6
+     },
+     {
+      "id": "R-555",
+      "nom": "La consigne sur trois graines",
+      "n": 6,
+      "heures": 1.9,
+      "couleur": 7
+     },
+     {
+      "id": "R-556",
+      "nom": "Courir, s'arrêter, repartir",
+      "n": 5,
+      "heures": 1.2,
+      "couleur": 8
+     },
+     {
+      "id": "autres",
+      "nom": "Autres essais",
+      "n": 10,
+      "heures": 1.5,
+      "couleur": 9
+     }
+    ]
+   },
+   "frise_legende": "Une rangée par étude, une barre par course d'apprentissage ; « Autres essais » regroupe aussi des essais privés.",
+   "graphiques": [
+    {
+     "type": "barres",
+     "titre": "La course de H1 apprend à s'arrêter, quand on lui rend la mémoire de son entraînement",
+     "legende": "Après la rampe de la consigne, combien de fois sur 32 notre grand humanoïde s'arrête debout. Repris sans la mémoire de son entraînement, il apprend plutôt à reculer ; repris avec, il s'arrête.",
+     "axe_y": "arrêtés debout (sur 32)",
+     "unite": "",
+     "series": [
+      {
+       "nom": "arrêtés debout"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "sans la mémoire, graine 1",
+       "valeurs": [
+        0.03
+       ]
+      },
+      {
+       "nom": "avec, graine 1",
+       "valeurs": [
+        28.7
+       ]
+      },
+      {
+       "nom": "sans la mémoire, graine 2",
+       "valeurs": [
+        0.0
+       ]
+      },
+      {
+       "nom": "avec, graine 2",
+       "valeurs": [
+        26.7
+       ]
+      }
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Prédit avant tout entraînement, mesuré après",
+     "legende": "La vitesse de marche de deux robots neufs, prédite par leur seul examen avant tout entraînement, puis apprise sans aucun réglage (m/s). Le second, l'échassier, ne ressemble à aucun de nos robots.",
+     "axe_y": "vitesse (m/s)",
+     "unite": "m/s",
+     "series": [
+      {
+       "nom": "prédite"
+      },
+      {
+       "nom": "apprise, graine 1"
+      },
+      {
+       "nom": "apprise, graine 2"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "le grand robot de 80 cm",
+       "valeurs": [
+        0.701,
+        0.695,
+        0.701
+       ]
+      },
+      {
+       "nom": "l'échassier",
+       "valeurs": [
+        0.755,
+        0.718,
+        0.706
+       ]
+      }
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Des bras qui travaillent ensemble : notre règle contre le meilleur planificateur",
+     "legende": "Le temps pour finir le travail, en fois une référence (plus bas, mieux). Notre règle simple, sans planificateur, ne laisse jamais deux bras se toucher ; face à face autour d'un bac commun, elle finit plus vite que le meilleur planificateur.",
+     "axe_y": "temps (fois la référence)",
+     "unite": "",
+     "series": [
+      {
+       "nom": "notre règle"
+      },
+      {
+       "nom": "le meilleur planificateur"
+      }
+     ],
+     "groupes": [
+      {
+       "nom": "rangées qui se gênent",
+       "valeurs": [
+        1.089,
+        1.08
+       ]
+      },
+      {
+       "nom": "face à face, un bac commun",
+       "valeurs": [
+        1.065,
+        1.228
+       ]
+      }
+     ]
+    }
+   ],
+   "films": [
+    {
+     "titre": "L'échassier marche à la vitesse prédite",
+     "legende": "Un robot aux jambes très longues, qui ne ressemble à aucun des nôtres, prédit par son seul examen à 0,755 m/s : il marche à 0,718. À droite, ce que l'examen avait lu.",
+     "src": "/agenda/2026-12-28/marche-g92e-r548.mp4",
+     "affiche": "/agenda/2026-12-28/marche-g92e-r548-affiche.jpg"
+    },
+    {
+     "titre": "Le grand robot de 80 cm, à 1 % de sa prédiction",
+     "legende": "Jamais entraîné par notre méthode, il marche à 0,695 m/s pour 0,701 prédits avant tout entraînement.",
+     "src": "/agenda/2026-12-28/marche-g80-r536.mp4",
+     "affiche": "/agenda/2026-12-28/marche-g80-r536-affiche.jpg"
+    }
+   ],
+   "erreurs": "Nos fautes du jour : une étude scellée sans essayer la reprise a planté en une minute (une course de deux millions passe maintenant devant chaque étude, et en a déjà sauvé une autre) ; deux agents ont effacé des fichiers qu'ils venaient de créer ; et la nuit suivante, une coupure de crédits a laissé la carte graphique sans travail 35 heures : douze heures de travail attendent maintenant toujours en fin de file.",
+   "ensuite": "La nuit : la consigne apprise tient-elle sur trois entraînements neufs ? Courir, s'arrêter et repartir sur une seule politique ?"
   }
  ]
 }
