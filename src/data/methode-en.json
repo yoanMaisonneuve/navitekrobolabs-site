@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 18:12",
- "n_etudes": 274,
+ "calcule": "2026-12-30 18:27",
+ "n_etudes": 275,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-596",
     "R-594",
     "R-593",
     "R-575",
@@ -2503,6 +2504,13 @@
    "etat": "sans_objet",
    "resume": "Do our rules for the price of learning beat a constant? Scored honestly, one model per case, the one chosen before the run, over 15 cases: they are off by a factor of 1.38 on average, a constant by a factor of 1.68. Better, but not yet beyond chance, and almost level once our large humanoid is removed, where the rule was simple. About seven more cases would settle it, or a blind test on new bodies.",
    "reponse": null
+  },
+  "R-596": {
+   "id": "R-596",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Can our small robot learn to run over a 5 mm step, without seeing anything, by training on floors with steps? A little: it stays standing 24 and 21 times out of 32, against 18 and 19 for its twin trained on flat ground, and its run on the flat stays intact (32 out of 32, 65 cm/s). But that is far from the 28 aimed for: blind, 80 million steps are not enough. Next: steps that rise as it holds, or letting it see the floor. Two seeds, to be confirmed.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3281,9 +3289,9 @@
    "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
    "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
    "brut": false,
-   "n": 20,
+   "n": 21,
    "compte": {
-    "acquis": 7,
+    "acquis": 8,
     "score": 3,
     "processeur+": 5,
     "mur": 2,
@@ -3370,6 +3378,10 @@
     {
      "id": "R-599",
      "etat": "score"
+    },
+    {
+     "id": "R-596",
+     "etat": "acquis"
     }
    ]
   },
@@ -3741,7 +3753,13 @@
    {
     "quoi": "N0.1’s foot to print: the toe 15 mm longer withstands the push in the back, but the walk and the run must be relearned on that foot (R-564, R-573, R-566, R-575); the decision is the founder’s; relearned on the long foot, the walk withstands the push poorly (R-566) and the frozen run falls (R-573): withstanding must be learned (R-584); relearned on the long foot, the run holds (R-575); its toe rubs; the film: the end of the push, not rubbing in the air; the toe lifts in flight (R-593); a step does not separate the feet below 5 mm, but no run passes 5 mm (R-594, R-596); withstanding is learned on either foot (R-584): the decision is the founder’s.",
     "pourquoi": "It is the robot we print: a single foot must serve for everything (P1).",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-596",
+      "etat": "acquis",
+      "reponse": null
+     }
+    ]
    }
   ],
   "depuis": [
@@ -3751,7 +3769,8 @@
    "R-603",
    "R-607",
    "R-610",
-   "R-613"
+   "R-613",
+   "R-596"
   ],
   "brut": false
  },

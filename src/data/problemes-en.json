@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 18:12",
+  "mis_a_jour": "2026-12-30 18:27",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -26,7 +26,8 @@
         "R-575's film corrects the previous sentence: the long foot's toe does not rub in the air; it stays on the ground about 80 ms after the rest of the foot, at the end of the push (over the 32 starts, none touches the ground again in flight). What stays low is the toe's clearance in flight (1.7 to 3.6 mm in median).",
         "And the clearance in the previous sentence was also read on the end of the push: measured in true flight, the long toe passes 6.2 and 4.7 mm above the ground (the original foot 6.6 and 7.3), never touching it again; a human at N0.1's size would pass around 2.9 mm. There is nothing to learn; what remains is the height of the real floor's obstacles (R-593).",
         "None of our N0.1 runs passes a 5 mm step: a third to a half of the robots fall by landing on it, whatever the foot, our record too. Before the real floor, the run must learn obstacles (R-594).",
-        "Pushed during its training, our small robot learns to withstand a push in the back, on either foot: 32 and 32 times out of 32 with the long foot, 30 and 30 with the original foot (against 14 and 3, then 1 and 0, without). What withstood the push was the training, not the sole: the long foot is no longer needed (R-584)."
+        "Pushed during its training, our small robot learns to withstand a push in the back, on either foot: 32 and 32 times out of 32 with the long foot, 30 and 30 with the original foot (against 14 and 3, then 1 and 0, without). What withstood the push was the training, not the sole: the long foot is no longer needed (R-584).",
+        "Trained without seeing on floors with steps of 0 to 8 mm, N0.1's run holds a 5 mm step a little better (24 and 21 standing out of 32, against 18 and 19 for its twin trained on flat ground), losing nothing on the flat, but far from the 28 aimed for; two seeds (R-596)."
       ],
       "en_cours": "Pushes during learning, on the long foot against the original foot; the relearned run (R-575).",
       "prochaine_attaque": "Measure a real SG90 on a bench (a known load, a video) and put its numbers into the simulator.",
@@ -40,7 +41,8 @@
         "R-575",
         "R-593",
         "R-594",
-        "R-584"
+        "R-584",
+        "R-596"
       ],
       "pistes": [
         {
@@ -490,7 +492,8 @@
         "R-575's film corrects the previous sentence: the long foot's toe does not rub in the air; it stays on the ground about 80 ms after the rest of the foot, at the end of the push (over the 32 starts, none touches the ground again in flight). What stays low is the toe's clearance in flight (1.7 to 3.6 mm in median).",
         "And the clearance in the previous sentence was also read on the end of the push: measured in true flight, the long toe passes 6.2 and 4.7 mm above the ground (the original foot 6.6 and 7.3), never touching it again; a human at N0.1's size would pass around 2.9 mm. There is nothing to learn; what remains is the height of the real floor's obstacles (R-593).",
         "A step on the floor does not separate the feet up to 5 mm: the long foot catches no more than the original foot (2 against 0, then 0 against 0 out of 64); at 8 mm, it catches more (20 against 6), where both feet already fall three times out of four (R-594).",
-        "Pushed during its training, our small robot learns to withstand a push in the back, on either foot: 32 and 32 times out of 32 with the long foot, 30 and 30 with the original foot (against 14 and 3, then 1 and 0, without). What withstood the push was the training, not the sole: the long foot is no longer needed (R-584)."
+        "Pushed during its training, our small robot learns to withstand a push in the back, on either foot: 32 and 32 times out of 32 with the long foot, 30 and 30 with the original foot (against 14 and 3, then 1 and 0, without). What withstood the push was the training, not the sole: the long foot is no longer needed (R-584).",
+        "Trained without seeing on floors with steps of 0 to 8 mm, N0.1's run holds a 5 mm step a little better (24 and 21 standing out of 32, against 18 and 19 for its twin trained on flat ground), losing nothing on the flat, but far from the 28 aimed for; two seeds (R-596)."
       ],
       "en_cours": "The foot decision, for the founder: the original foot suffices, the walk learned with pushes.",
       "prochaine_attaque": "Measure a real, stronger servo under load, on a bench: the simulation has no useful split left to make.",
@@ -507,7 +510,8 @@
         "R-575",
         "R-593",
         "R-594",
-        "R-584"
+        "R-584",
+        "R-596"
       ],
       "pistes": [
         {
