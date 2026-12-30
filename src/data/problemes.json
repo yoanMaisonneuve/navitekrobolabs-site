@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 02:48",
+  "mis_a_jour": "2026-12-30 03:18",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -20,16 +20,18 @@
         "N2 tient sa posture malgré le bruit des capteurs quand un filtre nettoie ses mesures, mais pas avec 20 ms de retard (R-418).",
         "Aucun vrai servo n'a encore été mesuré : le jeu, le retard et la courbe force-vitesse d'un SG90 sont supposés, pas lus.",
         "En marchant, ce qui empêche N0.1 de tenir une poussée dans le dos est la longueur de son pied, pas la force de ses SG90 : la pointe 10 mm plus longue fait passer les poussées tenues de 1 et 0 à 24 et 30 sur 32 ; doubler les servos, à 2 et 1. La marche apprise trébuche avec un pied plus long : il faut la réapprendre sur le pied qu'on imprimera (R-564).",
-        "La course apprise de N0.1 ne tolère pas un pied plus long à la pointe : 31 robots sur 32 restent debout avec son pied, aucun avec la pointe 10 ou 15 mm plus longue ; elle tombe dès 5 mm. Le pied qui tient les poussées oblige donc à réapprendre aussi la course (R-573)."
+        "La course apprise de N0.1 ne tolère pas un pied plus long à la pointe : 31 robots sur 32 restent debout avec son pied, aucun avec la pointe 10 ou 15 mm plus longue ; elle tombe dès 5 mm. Le pied qui tient les poussées oblige donc à réapprendre aussi la course (R-573).",
+        "Réapprise sur le pied 15 mm plus long, la marche de N0.1 tient la poussée de dos 14 et 3 fois sur 32, mieux que sur son pied (1 et 0) mais bien moins que la marche d'avant posée sur un pied plus long (24 et 30) : apprise pour ce pied, elle dépense la longueur à marcher. La tenue à une poussée doit être apprise, pas seulement le pied changé (R-566)."
       ],
-      "en_cours": "Réapprendre la marche de N0.1 sur un pied 15 mm plus long à la pointe, puis le pousser ; l'impression au fondateur.",
+      "en_cours": "Des poussées pendant l'apprentissage, sur le pied long contre le pied d'origine ; la course réapprise (R-575).",
       "prochaine_attaque": "Mesurer un vrai SG90 sur un banc (une charge connue, une vidéo) et mettre ses chiffres dans le simulateur.",
       "etudes": [
         "R-413",
         "R-418",
         "R-422",
         "R-564",
-        "R-573"
+        "R-573",
+        "R-566"
       ],
       "pistes": [
         {
