@@ -1124,6 +1124,17 @@
         "legende": "Simulated. Our humanoid H1 runs at 2.2 m/s, then its command ramps down to zero (the grey curve). On the left, trained with the memory of its earlier training: it slows below 0.15 m/s and stays up, but it trots in place, it does not stand still yet. On the right, without that memory: it walks backwards. Said plainly: the left also differs by its starting point and training programme."
       },
       "src": "8ac7776d9b"
+    },
+    "R-559": {
+      "fr": {
+        "titre": "Courir, s'arrêter, repartir, sur une seule politique",
+        "legende": "Simulé. Une seule partie apprise de notre humanoïde H1 fait toute la boucle : il court à 2,2 m/s, ralentit avec sa consigne, tient l'arrêt 2 s, puis repart et court de nouveau. Ce qui reste à apprendre se voit : à l'arrêt, il trottine sur place, et son buste balance d'une butée à l'autre (la courbe orange), jusqu'à ce que la course reprenne. Il repart environ une demi-seconde en retard sur sa consigne."
+      },
+      "en": {
+        "titre": "Run, stop, start again, in a single policy",
+        "legende": "Simulated. A single learned part of our humanoid H1 runs the whole loop: it runs at 2.2 m/s, slows with its command, holds the stop for 2 s, then starts again and runs once more. What is left to learn shows: when stopped it trots in place, and its torso swings from one joint limit to the other (the orange curve) until running resumes. It restarts about half a second behind its command."
+      },
+      "src": "7ce9d9bf66"
     }
   },
   "etudes": {
@@ -2073,8 +2084,8 @@
       "src": "11e3bd6b52"
     },
     "R-556": {
-      "fr": "Un deuxième entraînement avec la mémoire du premier suffit : H1 suit sa consigne de près et ralentit presque jusqu'à l'arrêt 27 à 30 fois sur 32, même en enchaînant course, arrêt et nouveau départ ; mais à l'arrêt il trottine sur place, le buste tourné (R-559).",
-      "en": "A second training with the memory of the first is enough: H1 follows its speed command closely and slows almost to a stop 27 to 30 times out of 32, even chaining running, stopping and starting again; but when stopped it trots in place, its torso twisted (R-559).",
+      "fr": "Un deuxième entraînement avec la mémoire du premier suffit : H1 suit sa consigne de près et ralentit presque jusqu'à l'arrêt 27 à 30 fois sur 32, même en enchaînant course, arrêt et nouveau départ ; mais à l'arrêt il trottine sur place, le buste qui balance (R-559).",
+      "en": "A second training with the memory of the first is enough: H1 follows its speed command closely and slows almost to a stop 27 to 30 times out of 32, even chaining running, stopping and starting again; but when stopped it trots in place, its torso swinging (R-559).",
       "src": "32e3bf0541"
     },
     "R-554": {
@@ -2083,8 +2094,8 @@
       "src": "e177f4359d"
     },
     "R-559": {
-      "fr": "Courir, s'arrêter, repartir : une seule partie apprise de H1 fait maintenant toute la boucle, 32 fois sur 32. Et un défaut que nous n'avions pas vu : à l'arrêt, il trottine sur place, le buste tourné ; le vrai arrêt, immobile et droit, reste à apprendre.",
-      "en": "Run, stop, start again: a single learned part of H1 now runs the whole loop, 32 times out of 32. And a flaw we had not seen: when stopped it trots in place, its torso twisted; the true stop, still and upright, is yet to be learned.",
+      "fr": "Courir, s'arrêter, repartir : une seule partie apprise de H1 fait maintenant toute la boucle, 32 fois sur 32. Et un défaut que nous n'avions pas vu : à l'arrêt, il trottine sur place, le buste qui balance ; le vrai arrêt, immobile et droit, reste à apprendre.",
+      "en": "Run, stop, start again: a single learned part of H1 now runs the whole loop, 32 times out of 32. And a flaw we had not seen: when stopped it trots in place, its torso swinging; the true stop, still and upright, is yet to be learned.",
       "src": "62fc592752"
     }
   }

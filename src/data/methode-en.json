@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-29 20:00",
+ "calcule": "2026-12-29 20:14",
  "n_etudes": 228,
  "cases_possibles": 81,
  "compte": {
@@ -2184,7 +2184,7 @@
    "id": "R-556",
    "date": "2026-12-29",
    "etat": "acquis",
-   "resume": "A second training with the memory of the first is enough: H1 follows its speed command closely and slows almost to a stop 27 to 30 times out of 32, even chaining running, stopping and starting again; but when stopped it trots in place, its torso twisted (R-559).",
+   "resume": "A second training with the memory of the first is enough: H1 follows its speed command closely and slows almost to a stop 27 to 30 times out of 32, even chaining running, stopping and starting again; but when stopped it trots in place, its torso swinging (R-559).",
    "reponse": "non"
   },
   "R-557": {
@@ -2222,7 +2222,7 @@
    "id": "R-559",
    "date": "2026-12-29",
    "etat": "acquis",
-   "resume": "Run, stop, start again: a single learned part of H1 now runs the whole loop, 32 times out of 32. And a flaw we had not seen: when stopped it trots in place, its torso twisted; the true stop, still and upright, is yet to be learned.",
+   "resume": "Run, stop, start again: a single learned part of H1 now runs the whole loop, 32 times out of 32. And a flaw we had not seen: when stopped it trots in place, its torso swinging; the true stop, still and upright, is yet to be learned.",
    "reponse": "non"
   }
  },
@@ -3266,6 +3266,15 @@
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-559",
+   "src": "/methode/films/boucle-h1-r559.mp4",
+   "affiche": "/methode/films/boucle-h1-r559-affiche.jpg",
+   "titre": "Run, stop, start again, in a single policy",
+   "legende": "Simulated. A single learned part of our humanoid H1 runs the whole loop: it runs at 2.2 m/s, slows with its command, holds the stop for 2 s, then starts again and runs once more. What is left to learn shows: when stopped it trots in place, and its torso swings from one joint limit to the other (the orange curve) until running resumes. It restarts about half a second behind its command.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-556",
    "src": "/methode/films/consigne-h1-r556.mp4",
