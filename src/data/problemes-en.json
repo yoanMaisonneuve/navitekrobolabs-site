@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 11:59",
+  "mis_a_jour": "2026-12-30 12:51",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -669,9 +669,10 @@
         "Why our 50 cm robot drops the box just after picking it up: not on the shock of a step (its gait has almost no double support, whether it loses the box or not), nor through a weak shoulder; the box is handed to it off-centre, it grips it with no reserve, the box drifts and then turns out of its hands. Its falls come from a walk that leaves the ground (R-597).",
         "The off-centre box comes from the pick-up: our 50 cm robot's hands grip it too far back, and neither the relay nor waiting re-centres it. Gripping less hard makes things worse (53 boxes lost out of 128 instead of 20): the fully closed gripper holds the box back. Next is the picking-up gesture (R-598).",
         "Resuming a training without its memory (what the learner had learned to predict, and its momentum) makes our 50 cm robot's chain collapse right at the resumption: 0 out of 32, on two seeds; with its memory, it holds at every point (9 to 17 out of 32). The cause of the forgetting was the lost memory (R-588).",
-        "The answer to our founder's question: the box left because the robot started at a variable distance from it, and its hands gripped it off-centre. Placing it always at the same distance, without any training, makes it grip the box at the centre: boxes lost while carrying fall from 20 to 9 out of 128, the whole chain rises from 84 to 109, 28 out of 32 at the judge (R-601)."
+        "The answer to our founder's question: the box left because the robot started at a variable distance from it, and its hands gripped it off-centre. Placing it always at the same distance, without any training, makes it grip the box at the centre: boxes lost while carrying fall from 20 to 9 out of 128, the whole chain rises from 84 to 109, 28 out of 32 at the judge (R-601).",
+        "Training the carry link from its own states, taken just after the pick-up, helps: 5 more chains than the same training without them, on both seeds; but without reaching 28 out of 32, and below the starting policy at the judge where the distance is drawn at random. To be re-read at a fixed distance (R-585)."
       ],
-      "en_cours": "A picker that grips the box at the centre whatever the distance; the carry link through its bank (R-585).",
+      "en_cours": "R-585's policies re-judged at a fixed starting distance; a picker that grips the box at the centre.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
       "etudes": [
         "R-316",
@@ -731,7 +732,8 @@
         "R-597",
         "R-598",
         "R-588",
-        "R-601"
+        "R-601",
+        "R-585"
       ],
       "pistes": [
         {
