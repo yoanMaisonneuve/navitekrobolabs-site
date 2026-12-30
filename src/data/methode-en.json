@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 08:25",
- "n_etudes": 253,
+ "calcule": "2026-12-30 08:42",
+ "n_etudes": 254,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-594",
     "R-593",
     "R-575",
     "R-573",
@@ -2357,6 +2358,13 @@
    "etat": "score",
    "resume": "We had taught our large humanoid to run with its arms lower, by paying for their form. A second time, for longer: the arms barely come down further. And when we stop paying, the arms of one seed out of two rise above the shoulder again. The payment holds the arms, it teaches them nothing: the cause lies in the twist the legs produce.",
    "reponse": null
+  },
+  "R-594": {
+   "id": "R-594",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "A step across our small robot’s run, 3, 5 then 8 mm high. Up to 5 mm, its long foot catches no more than its original foot; at 8 mm, it does. But the real lesson lies elsewhere: from 5 mm, a third to a half of the robots fall by landing on the step, with either foot, our record too. Our runs, learned on flat ground, will have to learn obstacles.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3323,9 +3331,9 @@
    "front": "A score for the style of a movement; a database of how long each movement takes; the safe speed of each robot (the one at which no start falls); two grids that judge the form of a walk; a watcher that compares each predicted cost with the measured cost.",
    "brouillard": "A form grid can guide a search only after we have tried to fool it: shuffling 2 cm filled ours without walking (R-398). We still lack a benchmark task to measure the output of our compute machine.",
    "brut": false,
-   "n": 26,
+   "n": 27,
    "compte": {
-    "acquis": 13,
+    "acquis": 14,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3435,6 +3443,10 @@
     {
      "id": "R-593",
      "etat": "acquis"
+    },
+    {
+     "id": "R-594",
+     "etat": "acquis"
     }
    ]
   }
@@ -3504,7 +3516,8 @@
   "depuis": [
    "R-590",
    "R-593",
-   "R-576"
+   "R-576",
+   "R-594"
   ],
   "brut": false
  },

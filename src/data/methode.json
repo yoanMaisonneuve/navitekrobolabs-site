@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 08:25",
- "n_etudes": 253,
+ "calcule": "2026-12-30 08:42",
+ "n_etudes": 254,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-594",
     "R-593",
     "R-575",
     "R-573",
@@ -2357,6 +2358,13 @@
    "etat": "score",
    "resume": "Nous avions appris à notre grand humanoïde à courir les bras plus bas, en payant leur forme. Une seconde fois, plus longtemps : les bras ne descendent presque plus. Et quand on cesse de payer, ceux d’une graine sur deux remontent au-dessus de l’épaule. Le paiement tient les bras, il ne leur apprend rien : la cause est dans la torsion que produisent les jambes.",
    "reponse": null
+  },
+  "R-594": {
+   "id": "R-594",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Une marche en travers de la course de notre petit robot, haute de 3, 5 puis 8 mm. Jusqu’à 5 mm, son pied long n’accroche pas plus que son pied d’origine ; à 8 mm, si. Mais la vraie leçon est ailleurs : dès 5 mm, un tiers à la moitié des robots tombent en se posant sur la marche, avec l’un ou l’autre pied, notre record aussi. Nos courses, apprises sur un sol plat, devront apprendre les obstacles.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3323,9 +3331,9 @@
    "front": "Une note du style d’un geste ; une base des durées de chaque mouvement ; la vitesse sûre de chaque robot (celle où aucun départ ne tombe) ; deux grilles qui jugent la forme d’une marche ; un veilleur qui compare chaque coût prédit au coût mesuré.",
    "brouillard": "Une grille de forme ne peut guider une recherche qu’après qu’on a essayé de la tromper : un piétinement de 2 cm remplissait la nôtre sans marcher (R-398). Il manque encore une tâche étalon pour mesurer le rendement de notre machine de calcul.",
    "brut": false,
-   "n": 26,
+   "n": 27,
    "compte": {
-    "acquis": 13,
+    "acquis": 14,
     "score": 4,
     "mur": 5,
     "ouverte": 1,
@@ -3435,6 +3443,10 @@
     {
      "id": "R-593",
      "etat": "acquis"
+    },
+    {
+     "id": "R-594",
+     "etat": "acquis"
     }
    ]
   }
@@ -3504,7 +3516,8 @@
   "depuis": [
    "R-590",
    "R-593",
-   "R-576"
+   "R-576",
+   "R-594"
   ],
   "brut": false
  },
