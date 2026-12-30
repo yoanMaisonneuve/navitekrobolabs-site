@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 16:03",
- "n_etudes": 269,
+ "calcule": "2026-12-30 16:39",
+ "n_etudes": 270,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -255,6 +255,7 @@
   "N0.1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-599",
     "R-584",
     "R-566",
     "R-564",
@@ -2465,6 +2466,13 @@
    "etat": "acquis",
    "resume": "Placé à la bonne distance, notre petit robot ne perd presque plus sa boîte, sauf parfois en s’arrêtant. Est-ce qu’il freine trop fort ? Non : freiner plus doucement lui en fait perdre davantage, et plus fort le fait tomber. La vraie cause est avant : en marchant, la boîte avance d’environ 15 mm dans ses mains, et arrive au bord juste quand il freine.",
    "reponse": null
+  },
+  "R-599": {
+   "id": "R-599",
+   "date": "2026-12-30",
+   "etat": "score",
+   "resume": "Le paiement qui a redressé l’échassier, essayé sur notre petit robot. Il marche droit, à 5 et 8 cm près en 10 s. Mais cette fois, ses témoins aussi : 12 et 7 cm. Sur ce petit robot, la dérive est petite et change d’un entraînement à l’autre ; il n’y a presque rien à corriger. La recette du petit robot reste sans ce paiement.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3239,10 +3247,10 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 19,
+   "n": 20,
    "compte": {
     "acquis": 7,
-    "score": 2,
+    "score": 3,
     "processeur+": 5,
     "mur": 2,
     "processeur-": 2,
@@ -3324,6 +3332,10 @@
     {
      "id": "R-592",
      "etat": "acquis"
+    },
+    {
+     "id": "R-599",
+     "etat": "score"
     }
    ]
   },
@@ -3684,7 +3696,8 @@
   ],
   "depuis": [
    "R-595",
-   "R-605"
+   "R-605",
+   "R-599"
   ],
   "brut": false
  },

@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 16:03",
+  "mis_a_jour": "2026-12-30 16:39",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -914,7 +914,8 @@
         "La course de notre grand humanoïde va droit (0,36° de route, 8 cm de côté pour 13 m courus) : sa récompense paie la vitesse de côté, celle de nos marches non. C'est son bassin qui tourne, jusqu'à 9°. Sa vitesse publiée est la sienne à 0,25 % près, sauf pour une course qui ne tient pas, corrigée (R-591).",
         "La marche de biais se corrige : payer la position de côté fait marcher l'échassier droit, de 76 et 100 cm de dérive en 10 s à 7 et 3 cm, sans perdre la vitesse ni l'équilibre. Le paiement entre dans notre recette ; chaque vitesse publiée viendra avec sa dérive (R-581).",
         "Reprendre un entraînement sans sa mémoire (ce que l'apprenti a appris à prévoir, et son élan) fait s'effondrer la chaîne de notre robot de 50 cm dès la reprise : 0 sur 32, sur deux graines ; avec sa mémoire, elle tient à chaque point (9 à 17 sur 32). La cause de l'oubli était la mémoire perdue (R-588).",
-        "Payer la vitesse de côté à chaque instant redresse aussi l'échassier, mais lui coûte 10 à 12 % de sa vitesse : il paie le balancement de son pas en marchant moins vite. Lissée, elle ne le redresse pas toujours. C'est la position de côté qu'il faut payer (R-592, avec R-581)."
+        "Payer la vitesse de côté à chaque instant redresse aussi l'échassier, mais lui coûte 10 à 12 % de sa vitesse : il paie le balancement de son pas en marchant moins vite. Lissée, elle ne le redresse pas toujours. C'est la position de côté qu'il faut payer (R-592, avec R-581).",
+        "Sur notre petit robot, la dérive de côté est petite et change d'une course refaite à l'autre (de 7 à 28 cm en 10 s, même recette, même graine) : le paiement du côté qui redresse l'échassier n'y a rien à corriger, et pourrait coûter un peu de tenue (R-599)."
       ],
       "en_cours": "Toute reprise avec sa mémoire ; la réception de H1 refaite d'une mère qui la porte.",
       "prochaine_attaque": "La tâche-étalon des heures de calcul.",
@@ -937,7 +938,8 @@
         "R-591",
         "R-581",
         "R-588",
-        "R-592"
+        "R-592",
+        "R-599"
       ],
       "pistes": [
         {

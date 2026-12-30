@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 16:03",
- "n_etudes": 269,
+ "calcule": "2026-12-30 16:39",
+ "n_etudes": 270,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -255,6 +255,7 @@
   "N0.1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-599",
     "R-584",
     "R-566",
     "R-564",
@@ -2465,6 +2466,13 @@
    "etat": "acquis",
    "resume": "Placed at the right distance, our small robot almost never loses its box, except sometimes when stopping. Does it brake too hard? No: braking more gently makes it lose more, and harder makes it fall. The real cause comes earlier: while walking, the box moves about 15 mm forward in its hands, and reaches the edge just as it brakes.",
    "reponse": null
+  },
+  "R-599": {
+   "id": "R-599",
+   "date": "2026-12-30",
+   "etat": "score",
+   "resume": "The payment that straightened the stilt-walker, tried on our small robot. It walks straight, to within 5 and 8 cm in 10 s. But this time, so do its controls: 12 and 7 cm. On this small robot, drift is small and changes from one training to the next; there is almost nothing to correct. The small robot’s recipe stays without this payment.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3239,10 +3247,10 @@
    "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
    "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
    "brut": false,
-   "n": 19,
+   "n": 20,
    "compte": {
     "acquis": 7,
-    "score": 2,
+    "score": 3,
     "processeur+": 5,
     "mur": 2,
     "processeur-": 2,
@@ -3324,6 +3332,10 @@
     {
      "id": "R-592",
      "etat": "acquis"
+    },
+    {
+     "id": "R-599",
+     "etat": "score"
     }
    ]
   },
@@ -3684,7 +3696,8 @@
   ],
   "depuis": [
    "R-595",
-   "R-605"
+   "R-605",
+   "R-599"
   ],
   "brut": false
  },
