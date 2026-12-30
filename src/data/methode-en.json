@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 11:13",
- "n_etudes": 260,
+ "calcule": "2026-12-30 11:42",
+ "n_etudes": 261,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -793,6 +793,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-600",
     "R-590",
     "R-583",
     "R-574",
@@ -814,6 +815,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-600",
     "R-590",
     "R-583",
     "R-574",
@@ -835,6 +837,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-600",
     "R-590",
     "R-583",
     "R-574",
@@ -2397,6 +2400,13 @@
    "etat": "acquis",
    "resume": "Why is our 50 cm robot’s box off-centre? Replayed move by move, the answer goes back to the pick-up: its hands grip it too far back, and nothing afterwards re-centres it. We tried gripping less hard, to keep a margin: it loses two and a half times more boxes. The fully closed gripper holds the box back. It is the picking-up gesture that needs correcting.",
    "reponse": null
+  },
+  "R-600": {
+   "id": "R-600",
+   "date": "2026-12-30",
+   "etat": "scripte",
+   "resume": "Setting off the middle arms first helps our best planner on some seeds and hurts it on others. Why? Nothing in the task itself says so. Its own plan does: when the end arms finish early in it, they can wait in the middle’s place, and time is won back; when they finish late, it is not. An idea to put to the test.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3255,11 +3265,11 @@
    "front": "Our coordination rule makes 2, 4, then 8 arms work together without the price growing with their number (R-375, R-389, R-399).",
    "brouillard": "The limit becomes the planner’s computation, which grows a little faster than the square of the number of robots. Sorting 100 objects into 10 bins with 12 robots (exercise E35) stays above the best possible time: blocked. Everything is done on fixed arms.",
    "brut": false,
-   "n": 26,
+   "n": 27,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 16,
+    "scripte": 17,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -3367,6 +3377,10 @@
     },
     {
      "id": "R-590",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-600",
      "etat": "scripte"
     }
    ]
@@ -3572,7 +3586,8 @@
    }
   ],
   "depuis": [
-   "R-598"
+   "R-598",
+   "R-600"
   ],
   "brut": false
  },

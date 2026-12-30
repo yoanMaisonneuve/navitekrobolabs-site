@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 11:13",
- "n_etudes": 260,
+ "calcule": "2026-12-30 11:42",
+ "n_etudes": 261,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -793,6 +793,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-600",
     "R-590",
     "R-583",
     "R-574",
@@ -814,6 +815,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-600",
     "R-590",
     "R-583",
     "R-574",
@@ -835,6 +837,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-600",
     "R-590",
     "R-583",
     "R-574",
@@ -2397,6 +2400,13 @@
    "etat": "acquis",
    "resume": "Pourquoi la boîte de notre robot de 50 cm est-elle décentrée ? Rejouée geste par geste, la réponse remonte au ramassage : ses mains la prennent trop en arrière, et rien ensuite ne la recentre. Nous avons essayé de serrer moins fort, pour garder une marge : il perd deux fois et demie plus de boîtes. La pince serrée à fond retient la boîte. C’est le geste de ramasser qu’il faut corriger.",
    "reponse": null
+  },
+  "R-600": {
+   "id": "R-600",
+   "date": "2026-12-30",
+   "etat": "scripte",
+   "resume": "Faire partir les bras du milieu d’abord aide notre meilleur planificateur sur certaines graines et lui nuit sur d’autres. Pourquoi ? Rien dans la tâche elle-même ne le dit. C’est son propre plan qui le dit : quand les bras des bouts y finissent tôt, ils peuvent attendre à la place du milieu, et le temps gagné revient ; quand ils finissent tard, non. Une idée à mettre à l’épreuve.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3255,11 +3265,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 26,
+   "n": 27,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 16,
+    "scripte": 17,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -3367,6 +3377,10 @@
     },
     {
      "id": "R-590",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-600",
      "etat": "scripte"
     }
    ]
@@ -3572,7 +3586,8 @@
    }
   ],
   "depuis": [
-   "R-598"
+   "R-598",
+   "R-600"
   ],
   "brut": false
  },

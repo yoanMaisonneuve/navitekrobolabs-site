@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 11:13",
+  "mis_a_jour": "2026-12-30 11:42",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -808,7 +808,8 @@
         "Ce qui fait gagner notre règle, isolé : l'ordre dans lequel les bras partent à chaque pas, le milieu avant les bouts. Donné seul au meilleur planificateur, il lui rend 60 % de son retard ; faire céder les bouts, seul, ne lui rend rien (R-574).",
         "Faire céder les bras des bouts ne sert à rien seul, même construit sans dépendre de l'ordre ; derrière l'ordre des départs (le milieu d'abord), il complète le gain. Le mécanisme de notre règle en deux temps : l'ordre, puis la cession ; un écart reste, que ni l'un ni l'autre n'explique (R-583).",
         "Sur sept graines neuves, faire partir les bras du milieu d'abord n'aide plus le meilleur planificateur en médiane : l'effet est à deux modes, un gain sur quatre graines, une perte sur trois ; les 60 % d'avant tenaient au choix des graines. Notre règle reste devant (sur 11 graines sur 12), mais nous ne savons plus pourquoi (R-590).",
-        "Avec trois graines de plus, dix en tout comme la règle le voulait, la réponse change : le gain de faire partir le milieu d'abord revient, du même sens, mais cinq fois plus petit qu'annoncé (0,020 contre 0,097) et pas séparé du hasard ; la phrase d'avant, écrite sur sept graines, allait trop loin. Notre règle reste devant le meilleur planificateur sur 14 graines sur 15 (R-590, n = 10)."
+        "Avec trois graines de plus, dix en tout comme la règle le voulait, la réponse change : le gain de faire partir le milieu d'abord revient, du même sens, mais cinq fois plus petit qu'annoncé (0,020 contre 0,097) et pas séparé du hasard ; la phrase d'avant, écrite sur sept graines, allait trop loin. Notre règle reste devant le meilleur planificateur sur 14 graines sur 15 (R-590, n = 10).",
+        "Quand faire partir les bras du milieu d'abord aide-t-il le planificateur ? Pas selon la tâche elle-même, mais selon son propre plan : quand les bras des bouts y finissent tôt et ont de la marge pour attendre à la place du milieu (rang +0,81 sur 15 graines) ; quand ils finissent tard, l'ordre n'aide pas. Une lecture à éprouver (R-600)."
       ],
       "en_cours": "Une cession qui ne dépend pas de l'ordre ; plus de graines ; puis un autre cube ; puis des robots qui marchent.",
       "prochaine_attaque": "Un planificateur moins cher, puis des robots qui marchent.",
@@ -830,7 +831,8 @@
         "R-569",
         "R-574",
         "R-583",
-        "R-590"
+        "R-590",
+        "R-600"
       ],
       "pistes": [
         {
