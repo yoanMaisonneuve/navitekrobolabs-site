@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 10:20",
- "n_etudes": 256,
+ "calcule": "2026-12-30 10:23",
+ "n_etudes": 257,
  "cases_possibles": 81,
  "compte": {
   "score": 10,
@@ -2380,6 +2380,13 @@
    "etat": "acquis",
    "resume": "Our 50 cm robot sometimes drops its box just after picking it up. One idea: the shock of a step landed without the other foot on the ground. Replayed frame by frame, the answer lies elsewhere: its gait almost never has two feet on the ground, whether it keeps the box or not. What separates is the box: handed over off-centre from the start, gripped with no reserve, it slowly slides and then turns out of its hands.",
    "reponse": null
+  },
+  "R-582": {
+   "id": "R-582",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "A robot we had never trained, a 2.5 kg backpack on its back. Before launching anything, three rules state what its training will cost: 13 to 25, 52, or 104 million decisions. It cost 54 and 58. The rule saying the price rises less and less quickly with the load is the only one that holds. And it walks at the predicted speed.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -2984,9 +2991,9 @@
    "front": "A single chain: N0.1 and N2 enter it through a plain description of their body (R-426, R-431). Learning to walk costs about the same number of steps on three bodies (24.1, 24.1 and 18.1 million); running does not (N2: 70 million, 2.7 times H1, R-436). The human form carries over to N0.1 and N2 (R-430, R-435), its price read on the neighbouring body within 0.5 %.",
    "brouillard": "The description measures size by the head and does not see the strength of the servos under the body’s weight: that is what holds back N0.1’s run (R-438). No small set of stronger servos is enough: the knees alone give back 30 % of the gain, the knees and the hips 45 % (R-441, R-444).",
    "brut": false,
-   "n": 34,
+   "n": 35,
    "compte": {
-    "acquis": 7,
+    "acquis": 8,
     "score": 10,
     "mur": 12,
     "retiree": 5
@@ -3126,6 +3133,10 @@
     },
     {
      "id": "R-565",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-582",
      "etat": "acquis"
     }
    ]
@@ -3518,7 +3529,13 @@
    {
     "quoi": "Predict before paying: a new body walks at the speed its examination predicts (R-536, R-548, R-553); its price follows neither the cadence nor the start of the run (R-552, R-554), but perhaps the power demanded at the knee, right once (R-553); a 2 kg backpack should separate the two rules (R-565); the price rises less and less quickly with the load (R-565); a saturating rule, judged on a new body (R-582); a body from another family, predicted beforehand (R-586).",
     "pourquoi": "A robot we print should know what its learning will cost before it takes up the tower (P4).",
-    "depuis": []
+    "depuis": [
+     {
+      "id": "R-582",
+      "etat": "acquis",
+      "reponse": "oui"
+     }
+    ]
    },
    {
     "quoi": "Arms that work together without a boss: our rule beats the best planner face to face around a shared bin (R-549); the planner loses where its waiting falls, on the middle arms (R-562); next, one change at a time: the planner that reserves the zone step by step, then robots that walk; the order of departures within a step carries the mechanism (R-574); on seven new seeds, the middle first no longer helps in median, a two-mode effect (R-590): the rule stays ahead, its mechanism is to be found; on ten seeds: in the same direction, five times smaller (R-590, n = 10).",
@@ -3533,7 +3550,8 @@
   ],
   "depuis": [
    "R-581",
-   "R-597"
+   "R-597",
+   "R-582"
   ],
   "brut": false
  },
