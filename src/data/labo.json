@@ -1,14 +1,14 @@
 {
- "ecrit": "2026-12-11 19:35",
+ "ecrit": "2026-12-30 17:06",
  "record": {
-  "vitesse": 65.35,
+  "vitesse": 66.31,
   "commande": 90.0,
-  "debout": 27,
-  "course": "R267-T-150267",
-  "date": "2026-11-29",
-  "froude": 0.1997,
-  "kmh_humain": 4.78,
-  "tailles_par_s": 1.74
+  "debout": 26,
+  "course": "R345-RP-150364",
+  "date": "2026-12-16",
+  "froude": 0.2056,
+  "kmh_humain": 4.85,
+  "tailles_par_s": 1.77
  },
  "objectif": {
   "vitesse": 90.0,
@@ -201,6 +201,42 @@
    "vitesse": 65.35,
    "course": "R267-T-150267",
    "debout": 27
+  },
+  {
+   "date": "2026-12-14",
+   "vitesse": 65.65,
+   "course": "R339-R-150347",
+   "debout": 26
+  },
+  {
+   "date": "2026-12-14",
+   "vitesse": 65.72,
+   "course": "R339-RQ-150347",
+   "debout": 30
+  },
+  {
+   "date": "2026-12-14",
+   "vitesse": 65.73,
+   "course": "R339-R-150348",
+   "debout": 21
+  },
+  {
+   "date": "2026-12-16",
+   "vitesse": 65.96,
+   "course": "R345-RP-150362",
+   "debout": 28
+  },
+  {
+   "date": "2026-12-16",
+   "vitesse": 66.18,
+   "course": "R345-RP-150363",
+   "debout": 21
+  },
+  {
+   "date": "2026-12-16",
+   "vitesse": 66.31,
+   "course": "R345-RP-150364",
+   "debout": 26
   }
  ],
  "cahiers": 278,
@@ -214,10 +250,66 @@
   "à revoir": 76,
   "en attente": 109
  },
- "erreurs": 175,
- "apprentissages": 1996,
- "pas_simulation": 117717000000,
+ "erreurs": 266,
+ "apprentissages": 3400,
+ "pas_simulation": 165035000000,
  "en_cours": [
+  {
+   "id": "R-337",
+   "date": "2026-12-11",
+   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench sur le reste de la locomotion (crawl, hurdle, stair, slide, sit_simple, sit_hard), en combien de millions de pas et de minutes ?",
+   "attente": [
+    {
+     "code": "H1952",
+     "enonce": "h1-crawl-v0 : au moins 2 graines sur 3 atteignent 700 en 50 M.",
+     "credence": 0.6
+    },
+    {
+     "code": "H1953",
+     "enonce": "h1-sit_simple-v0 : au moins 2 graines sur 3 atteignent 750 en 50 M.",
+     "credence": 0.45
+    },
+    {
+     "code": "H1954",
+     "enonce": "h1-sit_hard-v0 : au moins 1 graine sur 3 atteint 750 en 100 M.",
+     "credence": 0.3
+    },
+    {
+     "code": "H1955",
+     "enonce": "h1-stair-v0 : aucune graine n'atteint 700 en 100 M ; et la médiane des trois retours finaux dépasse 134 (le meilleur DreamerV3 publié, avec mains).",
+     "credence": 0.8
+    }
+   ],
+   "n_attente": 11
+  },
+  {
+   "id": "R-336",
+   "date": "2026-12-11",
+   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench stand (800) et run (700), en combien de millions de pas et de minutes ?",
+   "attente": [
+    {
+     "code": "H1931",
+     "enonce": "h1-stand-v0 : au moins 2 graines sur 3 atteignent un retour d'évaluation de 800 en 50 M de pas.",
+     "credence": 0.7
+    },
+    {
+     "code": "H1932",
+     "enonce": "h1-stand-v0 : la médiane du premier M au seuil (800) des graines qui l'atteignent est sous 24 M (la médiane de h1-walk au seuil 700 cette nuit) : se tenir immobile s'apprend avant marcher.",
+     "credence": 0.6
+    },
+    {
+     "code": "H1933",
+     "enonce": "h1-run-v0 : au moins 1 graine sur 3 atteint 700 en 100 M (≈ 4 m/s tenus 1 000 pas, § 0).",
+     "credence": 0.15
+    },
+    {
+     "code": "H1934",
+     "enonce": "h1-run-v0 à 100 M : les 3 graines dépassent 280 (plus vite que la marche à 1 m/s ; tous les publiés de run hors DreamerV3 sont sous 80) ; et la médiane des trois dépasse 400 (≈ 1,8 m/s).",
+     "credence": 0.65
+    }
+   ],
+   "n_attente": 9
+  },
   {
    "id": "R-334",
    "date": "2026-12-10",

@@ -1,98 +1,63 @@
 {
- "ecrit": "2026-12-11 19:51",
+ "ecrit": "2026-12-30 17:06",
  "regle": "écrit par navitek-sim/exporter_etat_site.py à chaque publication : la file locale de la tour, les cahiers de Navitek de recherche/journal (sans les paris sportifs, Syllabes, Defender ni les limites de session), les cahiers en ligne sur ymiaconseil.com (la branche poussée) ; jamais à la main",
  "en_cours": [
   {
-   "cahier": "R-336",
-   "en_cours": 1,
-   "en_attente": 0,
-   "millions": 100,
+   "cahier": "R-606",
+   "en_cours": 0,
+   "en_attente": 6,
+   "millions": 163,
    "robots": [],
-   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench stand (800) et run (700), en combien de millions de pas et de minutes ?",
-   "date": "2026-12-11",
-   "en_ligne": true,
-   "n_attente": 9,
-   "predictions": [
-    {
-     "code": "H1931",
-     "enonce": "h1-stand-v0 : au moins 2 graines sur 3 atteignent un retour d'évaluation de 800 en 50 M de pas.",
-     "credence": 0.7
-    },
-    {
-     "code": "H1932",
-     "enonce": "h1-stand-v0 : la médiane du premier M au seuil (800) des graines qui l'atteignent est sous 24 M (la médiane de h1-walk au seuil 700 cette nuit) : se tenir immobile s'apprend avant marcher.",
-     "credence": 0.6
-    }
-   ]
+   "titre": "Payer la torsion des jambes de H1 elle-même la fait-elle baisser, et les bras du coureur descendent-ils alors d'eux-mêmes ?",
+   "date": "2026-12-30",
+   "en_ligne": false,
+   "n_attente": 0,
+   "predictions": []
   },
   {
-   "cahier": "R-337",
+   "cahier": "R-558",
    "en_cours": 0,
-   "en_attente": 27,
-   "millions": 1950,
+   "en_attente": 50,
+   "millions": 2500,
    "robots": [],
-   "titre": "Notre PPO, de zéro, atteint-il les seuils de HumanoidBench sur le reste de la locomotion (crawl, hurdle, stair, slide, sit_simple, sit_hard), en combien de millions de pas et de minutes ?",
-   "date": "2026-12-11",
-   "en_ligne": true,
-   "n_attente": 11,
-   "predictions": [
-    {
-     "code": "H1952",
-     "enonce": "h1-crawl-v0 : au moins 2 graines sur 3 atteignent 700 en 50 M.",
-     "credence": 0.6
-    },
-    {
-     "code": "H1953",
-     "enonce": "h1-sit_simple-v0 : au moins 2 graines sur 3 atteignent 750 en 50 M.",
-     "credence": 0.45
-    }
-   ]
-  },
-  {
-   "cahier": "R-334",
-   "en_cours": 0,
-   "en_attente": 2,
-   "millions": 640,
-   "robots": [
-    "N0.8a"
-   ],
-   "nom_public": "le cahier écrit « N0.8 » ; ses courses n'ont pas la cheville inversée : N0.8a sur le site (E145)",
-   "titre": "E03, la récupération de poussée (N0.8a et N0.1, SIMULÉ)",
-   "date": "2026-12-10",
-   "en_ligne": true,
-   "n_attente": 3,
-   "predictions": [
-    {
-     "code": "H1946",
-     "enonce": "Avec la rampe, les deux courses refaites atteignent un score E03 (à 0,01 m/s) d'au moins 0,25 N·s/kg.",
-     "credence": 0.6
-    },
-    {
-     "code": "H1947",
-     "enonce": "Avec la rampe, les deux perdent au plus 5 cm/s contre 70,94 au banc de course à 90 cm/s commandés.",
-     "credence": 0.5
-    }
-   ]
+   "titre": "La banque des coûts : sur dix graines de plus, le prix de la marche de chaque corps est-il stable, et celui de R-552 juste ?",
+   "date": "2026-12-29",
+   "en_ligne": false,
+   "n_attente": 0,
+   "predictions": []
   }
  ],
  "cette_nuit": {
-  "depuis": "2026-12-10 19:51",
-  "courses": 90,
-  "apprentissages": 67,
-  "bancs": 23,
-  "millions": 4541,
+  "depuis": "2026-12-29 17:06",
+  "courses": 138,
+  "apprentissages": 138,
+  "bancs": 0,
+  "millions": 3710,
   "cahiers": [
-   "R-328",
-   "R-329",
-   "R-330",
-   "R-332",
-   "R-333",
-   "R-334",
-   "R-336",
-   "R-337"
+   "R-550",
+   "R-551",
+   "R-553",
+   "R-557",
+   "R-560",
+   "R-561",
+   "R-565",
+   "R-566",
+   "R-568",
+   "R-571",
+   "R-572",
+   "R-575",
+   "R-576",
+   "R-581",
+   "R-582",
+   "R-584",
+   "R-588",
+   "R-592",
+   "R-595",
+   "R-599",
+   "R-603"
   ]
  },
- "dernier_cahier": "R-337",
+ "dernier_cahier": "R-607",
  "cahiers_en_ligne": [
   "R-007",
   "R-036",
