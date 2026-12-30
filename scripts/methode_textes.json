@@ -1166,6 +1166,17 @@
         "legende": "Simulated. On the left, G80S, \"the hiker\": our 80 cm robot with a 1 kg backpack (in cyan), 15% of its mass, a distribution none of our robots has, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training, where the backpack weighs nothing. Predicted: 0.701 m/s; learned: 0.671 m/s on this start, the median of 16 (0.671 and 0.686 on the two seeds), 16 robots standing out of 16. The learned walk swings its hip less than the copy and leans its trunk a little more; the red cube near the feet is the end of its hanging right arm."
       },
       "src": "fa58c16494"
+    },
+    "R-562": {
+      "fr": {
+        "titre": "Huit bras, des bacs partagés : qui attend, et où ?",
+        "legende": "Simulé, sans physique : des gestes planifiés, des bras fixes. Deux rangs de quatre bras, face à face, rangent 24 cubes ; les trois bacs du milieu servent aux deux rangs. À gauche, notre règle sans planificateur ; à droite, Cw89, le meilleur planificateur testé ; le même travail, la même horloge, un bras en orange quand il attend son tour. Les deux font attendre leurs bras à peu près autant, mais pas les mêmes : notre règle fait attendre les bras des bouts, dont l'attente ne retarde pas la fin ; Cw89 fait attendre ceux du milieu, et c'est l'un d'eux qui finit en dernier. Sur ce tirage, celui de l'écart médian des cinq : 33,8 s contre 39,3 s. Le film va 2,5 fois plus vite que l'horloge ; à regarder le téléphone à l'horizontale."
+      },
+      "en": {
+        "titre": "Eight arms, shared bins: who waits, and where?",
+        "legende": "Simulated, without physics: planned movements, fixed arms. Two rows of four arms, face to face, put away 24 cubes; the three middle bins serve both rows. On the left, our rule without a planner; on the right, Cw89, the best planner tested; the same work, the same clock, an arm in orange when it waits its turn. Both make their arms wait about as much, but not the same ones: our rule makes the end arms wait, whose waiting does not delay the finish; Cw89 makes the middle ones wait, and one of them finishes last. On this draw, the one with the median gap of five: 33.8 s against 39.3 s. The film runs 2.5 times faster than the clock; best watched with the phone held sideways."
+      },
+      "src": "5ba1be905b"
     }
   },
   "etudes": {
@@ -2158,6 +2169,11 @@
       "fr": "Notre petit robot N0.8 s'entraîne 40 millions de décisions de plus sur toute sa tâche avec la boîte de papier : la ramasser, la porter, s'arrêter, la poser, la lâcher. Il la réussit jusqu'à 24 fois sur 32, le meilleur à ce jour. Lui rendre aussi la mémoire de son entraînement n'ajoute rien. Ce qui casse encore : porter, juste après le ramassage.",
       "en": "Our small robot N0.8 trains 40 million more decisions on its whole task with the paper box: pick it up, carry it, stop, put it down, let go. It succeeds up to 24 times out of 32, the best so far. Giving it back the memory of its training as well adds nothing. What still breaks: carrying, right after the pickup.",
       "src": "d3a8890df8"
+    },
+    "R-567": {
+      "fr": "Et si le meilleur planificateur réservait la place pas à pas au lieu de réserver tout le geste d'un coup ? Il rattrape un tiers de son retard sur notre règle simple, mais ses bras du milieu attendent toujours, juste avant de prendre le cube, et une fois les bras se sont bloqués l'un l'autre. Notre règle reste devant : elle fait attendre les bras des bouts.",
+      "en": "What if the best planner reserved the space step by step instead of reserving the whole movement at once? It recovers a third of its lag behind our simple rule, but its middle arms still wait, just before taking the cube, and once the arms blocked each other. Our rule stays ahead: it makes the end arms wait.",
+      "src": "5b542c613e"
     }
   }
 }

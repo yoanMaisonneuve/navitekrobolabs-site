@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-29 23:12",
- "n_etudes": 233,
+ "calcule": "2026-12-29 23:44",
+ "n_etudes": 234,
  "cases_possibles": 81,
  "compte": {
   "score": 12,
@@ -777,6 +777,7 @@
   "B0|G06": {
    "etat": "scripte",
    "etudes": [
+    "R-567",
     "R-562",
     "R-549",
     "R-544",
@@ -793,6 +794,7 @@
   "B0|G07": {
    "etat": "scripte",
    "etudes": [
+    "R-567",
     "R-562",
     "R-549",
     "R-544",
@@ -809,6 +811,7 @@
   "B0|G08": {
    "etat": "scripte",
    "etudes": [
+    "R-567",
     "R-562",
     "R-549",
     "R-544",
@@ -2221,6 +2224,13 @@
    "etat": "acquis",
    "resume": "Poussé dans le dos en marchant, notre petit robot tombe presque toujours. Est-ce la force de ses servos ou la longueur de son pied ? Le pied : 10 mm de plus à la pointe, et il tient 24 et 30 fois sur 32 ; des servos deux fois plus forts, 2 et 1. Le pied à imprimer : 15 mm de plus, avec une marche réapprise qui lève la pointe.",
    "reponse": null
+  },
+  "R-567": {
+   "id": "R-567",
+   "date": "2026-12-29",
+   "etat": "scripte",
+   "resume": "Et si le meilleur planificateur réservait la place pas à pas au lieu de réserver tout le geste d’un coup ? Il rattrape un tiers de son retard sur notre règle simple, mais ses bras du milieu attendent toujours, juste avant de prendre le cube, et une fois les bras se sont bloqués l’un l’autre. Notre règle reste devant : elle fait attendre les bras des bouts.",
+   "reponse": "non"
   }
  },
  "routes": [
@@ -3023,11 +3033,11 @@
    "front": "Notre règle de coordination fait travailler 2, 4 puis 8 bras ensemble sans que le prix grandisse avec leur nombre (R-375, R-389, R-399).",
    "brouillard": "La limite devient le calcul du planificateur, qui grandit un peu plus vite que le carré du nombre de robots. Le tri de 100 objets dans 10 bacs par 12 robots (l’exercice E35) reste au-dessus du meilleur temps possible : bloqué. Tout est fait sur des bras fixes.",
    "brut": false,
-   "n": 21,
+   "n": 22,
    "compte": {
     "acquis": 2,
     "score": 1,
-    "scripte": 11,
+    "scripte": 12,
     "mur": 5,
     "ouverte": 1,
     "retiree": 1
@@ -3115,6 +3125,10 @@
     },
     {
      "id": "R-562",
+     "etat": "scripte"
+    },
+    {
+     "id": "R-567",
      "etat": "scripte"
     }
    ]
@@ -3272,11 +3286,21 @@
    }
   ],
   "depuis": [
-   "R-564"
+   "R-564",
+   "R-567"
   ],
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-562",
+   "src": "/methode/films/bac-commun-r562.mp4",
+   "affiche": "/methode/films/bac-commun-r562-affiche.jpg",
+   "titre": "Huit bras, des bacs partagés : qui attend, et où ?",
+   "legende": "Simulé, sans physique : des gestes planifiés, des bras fixes. Deux rangs de quatre bras, face à face, rangent 24 cubes ; les trois bacs du milieu servent aux deux rangs. À gauche, notre règle sans planificateur ; à droite, Cw89, le meilleur planificateur testé ; le même travail, la même horloge, un bras en orange quand il attend son tour. Les deux font attendre leurs bras à peu près autant, mais pas les mêmes : notre règle fait attendre les bras des bouts, dont l’attente ne retarde pas la fin ; Cw89 fait attendre ceux du milieu, et c’est l’un d’eux qui finit en dernier. Sur ce tirage, celui de l’écart médian des cinq : 33,8 s contre 39,3 s. Le film va 2,5 fois plus vite que l’horloge ; à regarder le téléphone à l’horizontale.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-553",
    "src": "/methode/films/marche-g80s-r553.mp4",
