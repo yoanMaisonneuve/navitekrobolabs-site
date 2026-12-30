@@ -1222,6 +1222,17 @@
         "legende": "Simulated. On the left, G80S2: our 80 cm robot with a 2 kg backpack (in cyan), 30% of the robot's mass without the bag, learned by our general method with no tuning; on the right, the replayed copy its examination read before any training, where the backpack weighs nothing. Predicted: 0.701 m/s; learned: 0.688 m/s on this start, the median of 16 (0.688 and 0.679 on the two seeds), 16 robots standing out of 16. Said plainly: the learned walk leans clearly forward (9.7° against 3.4° for the copy), its hip swings less, and it drifts 64 cm sideways in 10 s, which the camera, following it, hides. The red cube near the feet is the end of its right arm."
       },
       "src": "457e95be58"
+    },
+    "R-580": {
+      "fr": {
+        "titre": "Vus de dessus : nos robots avancent de biais, comme un crabe",
+        "legende": "Simulé. Cinq de nos robots marchent 10 s, vus de dessus, à l'échelle vraie (un carré : 50 cm). Le pointillé est la direction voulue ; la flèche, où regarde le corps. Les flèches restent face à la marche, mais les traces s'en écartent : en 10 s, l'échassier dérive de 1,06 m sur le côté, le robot au sac de 2 kg de 0,70 m (ici le départ médian de la graine qui dérive le plus ; les médianes des corps : 87, 68, 28, 25 et 12 cm). Leurs vitesses vers l'avant sont justes ; la récompense ne payait que l'avance. Les robots partent du même point pour la comparaison. Une erreur d'étiquette : le film donne 33 cm à N0.1, la taille du premier N0 ; N0.1 mesure 37,5 cm."
+      },
+      "en": {
+        "titre": "Seen from above: our robots move at a slant, like a crab",
+        "legende": "Simulated. Five of our robots walk for 10 s, seen from above, at true scale (one square: 50 cm). The dotted line is the intended direction; the arrow, where the body faces. The arrows stay facing the walk, but the tracks veer off: in 10 s, the stilt-walker drifts 1.06 m sideways, the robot with the 2 kg backpack 0.70 m (here the median start of the seed that drifts most; the body medians: 87, 68, 28, 25 and 12 cm). Their forward speeds are right; the reward only paid for progress forward. The robots start from the same point for comparison. A labelling error: the film gives N0.1 as 33 cm, the height of the first N0; N0.1 is 37.5 cm."
+      },
+      "src": "5bc31dc5a0"
     }
   },
   "etudes": {
