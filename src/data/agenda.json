@@ -6997,15 +6997,15 @@
   {
    "date": "2026-12-29",
    "titre": "H1 apprend à ralentir jusqu'à presque l'arrêt ; un robot chargé d'un sac marche à la vitesse prédite ; où le meilleur planificateur perd son temps",
-   "ecrit": "2026-12-29 23:13",
+   "ecrit": "2026-12-29 23:46",
    "chiffres": [
     {
-     "n": "18",
+     "n": "20",
      "quoi": "courses sur la carte graphique"
     },
     {
-     "n": "3,9 h",
-     "quoi": "de calcul sur 23,2 h"
+     "n": "4,4 h",
+     "quoi": "de calcul sur 23,8 h"
     },
     {
      "n": "0",
@@ -7017,7 +7017,7 @@
     }
    ],
    "frise": {
-    "fin": 1393,
+    "fin": 1426,
     "courses": [
      {
       "d": 1161.0,
@@ -7140,9 +7140,23 @@
      },
      {
       "d": 1384.0,
-      "f": 1393.0,
+      "f": 1402.0,
       "e": "R-560",
       "nom": "HB-h1-course_posture-CZ-560011",
+      "ok": true
+     },
+     {
+      "d": 1402.0,
+      "f": 1420.0,
+      "e": "R-560",
+      "nom": "HB-h1-course_posture-CZ-560021",
+      "ok": true
+     },
+     {
+      "d": 1420.0,
+      "f": 1426.0,
+      "e": "R-560",
+      "nom": "HB-h1-course_posture-CZ-560012",
       "ok": true
      }
     ],
@@ -7178,8 +7192,8 @@
      {
       "id": "R-560",
       "nom": "Le vrai arrêt",
-      "n": 2,
-      "heures": 0.2,
+      "n": 4,
+      "heures": 0.7,
       "couleur": 5
      }
     ]
@@ -7280,6 +7294,12 @@
     }
    ],
    "films": [
+    {
+     "titre": "Huit bras, des bacs partagés : qui attend, et où ?",
+     "legende": "Un bras en orange attend son tour. À gauche, notre règle simple fait attendre les bras des bouts ; à droite, le meilleur planificateur fait attendre ceux du milieu, et la fin recule. Simulé, sans physique.",
+     "src": "/agenda/2026-12-29/bac-commun-r562.mp4",
+     "affiche": "/agenda/2026-12-29/bac-commun-r562-affiche.jpg"
+    },
     {
      "titre": "Le robot au sac, à la vitesse prédite",
      "legende": "Un sac de 1 kg au dos, 15 % de sa masse : son seul examen prédisait 0,701 m/s avant tout entraînement ; il marche à 0,671. À droite, ce que l'examen avait lu.",
