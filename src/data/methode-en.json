@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 00:47",
- "n_etudes": 236,
+ "calcule": "2026-12-30 01:37",
+ "n_etudes": 237,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-573",
     "R-558",
     "R-534",
     "R-523",
@@ -2248,6 +2249,13 @@
    "etat": "acquis",
    "resume": "We had written that our robot N0.8 forgot part of what it knew when its training was resumed, then doubted that measurement. Reread and remeasured start by start, it was exact: 22 tasks succeeded out of 32 before the resumption, 7 after. It is neither the memory of training nor our resumption tool: it is that particular policy that forgets; another of its lineage, resumed the same way, does not.",
    "reponse": null
+  },
+  "R-573": {
+   "id": "R-573",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "The foot 15 mm longer at the toe helps our small robot withstand a push in the back. But its learned run does not tolerate it: with its own foot, 31 robots out of 32 stay up; with the longer toe, none, from 5 mm on. Printing that foot means relearning the run too.",
+   "reponse": null
   }
  },
  "routes": [
@@ -2982,9 +2990,9 @@
    "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
    "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
    "brut": false,
-   "n": 13,
+   "n": 14,
    "compte": {
-    "acquis": 2,
+    "acquis": 3,
     "score": 1,
     "processeur+": 5,
     "mur": 2,
@@ -3042,6 +3050,10 @@
     },
     {
      "id": "R-564",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-573",
      "etat": "acquis"
     }
    ]
@@ -3318,7 +3330,8 @@
    "R-564",
    "R-567",
    "R-569",
-   "R-570"
+   "R-570",
+   "R-573"
   ],
   "brut": false
  },

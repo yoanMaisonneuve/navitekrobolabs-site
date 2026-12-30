@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 00:47",
+  "mis_a_jour": "2026-12-30 01:37",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -19,7 +19,8 @@
         "An unknown dead zone can be learned completely: 128 robots out of 128 stay standing with ±0.5° and ±1° of play (R-422).",
         "N2 holds its posture despite sensor noise when a filter cleans its measurements, but not with 20 ms of delay (R-418).",
         "No real servo has been measured yet: the play, the delay and the force-speed curve of an SG90 are assumed, not measured.",
-        "While walking, what keeps N0.1 from withstanding a push in the back is the length of its foot, not the strength of its SG90s: a toe 10 mm longer takes the pushes withstood from 1 and 0 to 24 and 30 out of 32; doubling the servos, to 2 and 1. The learned walk trips with a longer foot: it has to be relearned on the foot we will print (R-564)."
+        "While walking, what keeps N0.1 from withstanding a push in the back is the length of its foot, not the strength of its SG90s: a toe 10 mm longer takes the pushes withstood from 1 and 0 to 24 and 30 out of 32; doubling the servos, to 2 and 1. The learned walk trips with a longer foot: it has to be relearned on the foot we will print (R-564).",
+        "N0.1's learned run does not tolerate a longer toe: 31 robots out of 32 stay up with its own foot, none with the toe 10 or 15 mm longer; it falls from 5 mm on. The foot that withstands pushes therefore means relearning the run too (R-573)."
       ],
       "en_cours": "Relearn N0.1's walk on a foot 15 mm longer at the toe, then push it; printing is the founder's call.",
       "prochaine_attaque": "Measure a real SG90 on a bench (a known load, a video) and put its numbers into the simulator.",
@@ -27,7 +28,8 @@
         "R-413",
         "R-418",
         "R-422",
-        "R-564"
+        "R-564",
+        "R-573"
       ],
       "pistes": [
         {
@@ -441,9 +443,10 @@
         "The strength result redone on two new seeds: in 100 M, N0.1 with stronger servos runs at 0.78 and 0.79 m/s, 30 % above its old ceiling, but still far from the 2.2 m/s its scaled speed asks for (R-439).",
         "The knee carries most of it: making the four roll servos stronger keeps only 6 % of the gain; the roll joints and the two knees, 46 % (R-441). The side-balance hypothesis is refuted.",
         "No small set of servos is enough: the two knees alone give back 30 % of the gain, the knees and the hip pitch joints 45 % (R-444). The knee matters most; the full gain only comes with stronger servos almost everywhere.",
-        "The physical examination finds N0.1's knee limited under its weight (0.93 of maximum torque to hold on one foot), but power overestimates its ceiling (3.41 m/s for 0.60): it points to the wall without giving its height (R-534)."
+        "The physical examination finds N0.1's knee limited under its weight (0.93 of maximum torque to hold on one foot), but power overestimates its ceiling (3.41 m/s for 0.60): it points to the wall without giving its height (R-534).",
+        "N0.1's learned run does not tolerate a longer toe: 31 robots out of 32 stay up with its own foot, none with the toe 10 or 15 mm longer; it falls from 5 mm on. The foot that withstands pushes therefore means relearning the run too (R-573)."
       ],
-      "en_cours": null,
+      "en_cours": "N0.1's run relearned on the foot 15 mm longer at the toe, after the walk (R-566).",
       "prochaine_attaque": "Measure a real, stronger servo under load, on a bench: the simulation has no useful split left to make.",
       "etudes": [
         "R-265",
@@ -453,7 +456,8 @@
         "R-439",
         "R-441",
         "R-444",
-        "R-534"
+        "R-534",
+        "R-573"
       ],
       "pistes": [
         {

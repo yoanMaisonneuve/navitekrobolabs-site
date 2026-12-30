@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 00:47",
- "n_etudes": 236,
+ "calcule": "2026-12-30 01:37",
+ "n_etudes": 237,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-573",
     "R-558",
     "R-534",
     "R-523",
@@ -2248,6 +2249,13 @@
    "etat": "acquis",
    "resume": "Nous avions écrit que notre robot N0.8 oubliait une part de ce qu’il savait quand on reprenait son entraînement, puis douté de cette mesure. Relue et remesurée départ par départ, elle était exacte : 22 tâches réussies sur 32 avant la reprise, 7 après. Ce n’est ni la mémoire de l’entraînement, ni notre outil de reprise : c’est cette politique-là qui oublie ; une autre de sa lignée, reprise de même, n’oublie pas.",
    "reponse": null
+  },
+  "R-573": {
+   "id": "R-573",
+   "date": "2026-12-30",
+   "etat": "acquis",
+   "resume": "Le pied 15 mm plus long à la pointe aide notre petit robot à tenir une poussée dans le dos. Mais sa course apprise, elle, ne le tolère pas : avec son pied, 31 robots sur 32 restent debout ; avec la pointe plus longue, aucun, dès 5 mm de plus. Imprimer ce pied, c’est réapprendre aussi la course.",
+   "reponse": null
   }
  },
  "routes": [
@@ -2982,9 +2990,9 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 13,
+   "n": 14,
    "compte": {
-    "acquis": 2,
+    "acquis": 3,
     "score": 1,
     "processeur+": 5,
     "mur": 2,
@@ -3042,6 +3050,10 @@
     },
     {
      "id": "R-564",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-573",
      "etat": "acquis"
     }
    ]
@@ -3318,7 +3330,8 @@
    "R-564",
    "R-567",
    "R-569",
-   "R-570"
+   "R-570",
+   "R-573"
   ],
   "brut": false
  },
