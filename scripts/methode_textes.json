@@ -1285,6 +1285,17 @@
         "legende": "Simulated. Our robot N0.8 (38 cm) picks up a 5 g paper box, carries it, stops and sets it down; the same start, nothing relearned. On the left, it starts at a distance drawn at random: its hands grip the box 21 mm behind its middle, it slides and falls while carried. On the right, it always starts at the same distance: the grip is 15 mm from the middle, the box also slides a little but keeps its margin, and the chain goes to the end. White mark: the middle of the box; yellow: the hands' grip. Over 128 starts: 9 boxes lost instead of 20, 109 complete chains instead of 84."
       },
       "src": "6c2605bb73"
+    },
+    "R-608": {
+      "fr": {
+        "titre": "Il court, puis s'arrête vraiment",
+        "legende": "Simulé. Notre grand humanoïde H1 court à 2,2 m/s, puis reçoit l'ordre de s'arrêter. À gauche, la réception d'aujourd'hui ; à droite, une réception réapprise depuis sa simple tenue debout, sur le même départ et sous la même caméra. Au juge du vrai arrêt (les deux pieds au sol, le tronc sous 0,05 m/s, la torsion sous 20°), la réapprise se pose en 0,3 s et s'arrête vraiment 140 fois sur 160 départs, contre 85 ; celle d'aujourd'hui oscille et rate de peu. Deux graines seulement : à confirmer sur cinq. Les bras se lèvent encore après l'arrêt."
+      },
+      "en": {
+        "titre": "It runs, then truly stops",
+        "legende": "Simulated. Our large humanoid H1 runs at 2.2 m/s, then is told to stop. On the left, today's reception; on the right, a reception relearned from merely standing, from the same start and under the same camera. Under the true-stop judge (both feet down, torso under 0.05 m/s, twist under 20 degrees), the relearned one settles in 0.3 s and truly stops on 140 of 160 starts, against 85; today's oscillates and narrowly misses. Only two seeds: to be confirmed on five. The arms still rise after the stop."
+      },
+      "src": "b68f3096ec"
     }
   },
   "etudes": {
