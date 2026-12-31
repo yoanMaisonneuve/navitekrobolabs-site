@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 21:55",
+  "mis_a_jour": "2026-12-30 22:30",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -348,7 +348,8 @@
         "The price of learning to walk can be predicted before paying it, on a body our rules had never seen (a 2.5 kg backpack, 39% of the robot's mass): our rule predicted 52 million decisions, it took 54 and 58; the two other rules said 104 and 13 to 25. The price rises less and less quickly with the load (R-582).",
         "But its price, 24 and 30 million decisions, escapes our three rules: they come from a family where bodies lack both strength and speed; this one lacks only strength. A rule is needed for that regime (R-586).",
         "Against a constant, our price rules do better on average (an error of a factor of 1.38 against 1.68, over 15 cases), but not beyond chance, and level without the H1 cases: to be confirmed (R-613).",
-        "The true price of an acquired skill also counts the runs that searched for the right recipe: in median 12 hours of tower time, 9 studies and five and a half days, 8 times the last training alone; and that price does not yet fall from one skill to the next (R-615)."
+        "The true price of an acquired skill also counts the runs that searched for the right recipe: in median 12 hours of tower time, 9 studies and five and a half days, 8 times the last training alone; and that price does not yet fall from one skill to the next (R-615).",
+        "On a body twice too weak to stand on one foot, the price of learning to walk escapes all our rules: 96 million steps for one seed, when the rule written for this regime said 55, and the other seed does not get there in 115; two seeds (R-609)."
       ],
       "en_cours": "A price rule for bodies limited in strength only; the cost bank (R-558).",
       "prochaine_attaque": "Test the invariance on a movement that is not locomotion.",
@@ -367,7 +368,8 @@
         "R-582",
         "R-586",
         "R-613",
-        "R-615"
+        "R-615",
+        "R-609"
       ],
       "pistes": [
         {
@@ -692,7 +694,8 @@
         "Two corrections to the sentences above: N0.8 is 38 cm tall, not 50; and at a fixed starting distance, its hands grip the box closer to the centre (14 mm behind the middle instead of 17; too far back 3 times out of 128 instead of 39), not at the centre (R-601, its film).",
         "Re-judged over 128 starts, R-585's bank gain disappears, at the drawn start as at the fixed distance: it held only on its 32 starts. The best carrier remains the starting policy, at a fixed distance: 109 chains out of 128, 28 out of 32. What remains is mostly at the stop, box in hand (R-604).",
         "What remains, at a fixed distance: the box is not lost because of braking; braking more gently makes things worse, harder makes it fall. It moves about 15 mm forward in the hands throughout the carry and reaches the edge when the robot brakes (R-605).",
-        "A firmer contact in the simulation holds the box a little better (a third of its advance), and makes the losses at the stop disappear: those were an artefact. But two thirds of the advance remain: it is the way the box is held that must change (R-607)."
+        "A firmer contact in the simulation holds the box a little better (a third of its advance), and makes the losses at the stop disappear: those were an artefact. But two thirds of the advance remain: it is the way the box is held that must change (R-607).",
+        "With a frozen method, adding nothing, our N0.8 robot learns to stand in 4 million steps: a new skill reached without a researcher; but 45 of the 49 skills still unknown did not even have a task to try them on (R-612)."
       ],
       "en_cours": "An arm setpoint that holds the box differently, against the advance while carrying; judge under noslip too.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
@@ -758,7 +761,8 @@
         "R-585",
         "R-604",
         "R-605",
-        "R-607"
+        "R-607",
+        "R-612"
       ],
       "pistes": [
         {

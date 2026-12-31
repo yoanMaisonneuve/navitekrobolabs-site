@@ -1,13 +1,13 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 22:25",
- "n_etudes": 279,
+ "calcule": "2026-12-30 22:30",
+ "n_etudes": 281,
  "cases_possibles": 81,
  "compte": {
-  "score": 10,
+  "score": 11,
   "acquis": 12,
-  "brouillard": 49,
+  "brouillard": 48,
   "mur": 3,
   "retiree": 1,
   "ouverte": 2,
@@ -28,7 +28,7 @@
    "mot": "Score seul",
    "def": "Le but est atteint (le score), mais le geste n’a pas la forme d’un humain, ou sa forme n’a pas été jugée.",
    "grille": true,
-   "n": 10
+   "n": 11
   },
   {
    "id": "processeur+",
@@ -77,7 +77,7 @@
    "mot": "Jamais essayé",
    "def": "Aucune étude n’y a encore touché : c’est le brouillard.",
    "grille": true,
-   "n": 49
+   "n": 48
   },
   {
    "id": "sans_objet",
@@ -327,8 +327,10 @@
    "etudes": []
   },
   "N0.8|G01": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "score",
+   "etudes": [
+    "R-612"
+   ]
   },
   "N0.8|G02": {
    "etat": "score",
@@ -654,6 +656,7 @@
   "N2|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-609",
     "R-586",
     "R-558",
     "R-534",
@@ -2542,6 +2545,20 @@
    "etat": "acquis",
    "resume": "Notre grand humanoïde court, puis doit s’arrêter : une course, puis une réception qui le fige. Nous avons réappris la réception depuis sa simple tenue debout, avec ou sans une paie pour s’immobiliser dans la première seconde. Sans la paie, la réception réapprise fait mieux que celle d’aujourd’hui : un vrai arrêt 140 et 92 fois sur 160, contre 85. Avec la paie, c’est pire : le robot s’arrête plus tôt, mais ces arrêts ne tiennent pas. Deux graines, à confirmer.",
    "reponse": null
+  },
+  "R-609": {
+   "id": "R-609",
+   "date": "2026-12-30",
+   "etat": "score",
+   "resume": "Combien coûte d’apprendre à marcher à un robot deux fois trop faible pour tenir sur un pied ? Nous avions écrit une règle pour ce cas avant de choisir le corps : 55 millions de pas. Une graine en paie 96, l’autre n’y arrive pas en 115 : ses robots restent debout mais avancent à peine. Le prix monte bien plus vite que prévu quand la force manque, et il devient incertain d’un essai à l’autre. Deux graines.",
+   "reponse": null
+  },
+  "R-612": {
+   "id": "R-612",
+   "date": "2026-12-30",
+   "etat": "score",
+   "resume": "Notre méthode, figée, sans aucun réglage de chercheur, touche-t-elle des gestes encore jamais appris ? Elle n’a pu en essayer que 4 sur 49 : les autres n’avaient aucune tâche dans notre code. Le goulot était le banc d’essai, pas la méthode. Sur ce qu’elle a couru, notre robot N0.8 apprend à se tenir debout en 4 millions de pas. Nous avons depuis porté onze tâches publiques de plus.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3166,10 +3183,10 @@
    "front": "Une seule chaîne : N0.1 et N2 y entrent par une simple description de leur corps (R-426, R-431). Apprendre à marcher coûte à peu près le même nombre de pas sur trois corps (24,1, 24,1 et 18,1 millions) ; courir, non (N2 : 70 millions, 2,7 fois H1, R-436). La forme humaine passe à N0.1 et à N2 (R-430, R-435), son prix lu sur le corps voisin à 0,5 % près.",
    "brouillard": "La description mesure la taille par la tête et ne voit pas la force des servos sous le poids du corps : c’est elle qui bride la course de N0.1 (R-438). Aucun petit ensemble de servos plus forts ne suffit : les genoux seuls rendent 30 % du gain, les genoux et les hanches 45 % (R-441, R-444).",
    "brut": false,
-   "n": 36,
+   "n": 37,
    "compte": {
     "acquis": 9,
-    "score": 10,
+    "score": 11,
     "mur": 12,
     "retiree": 5
    },
@@ -3317,6 +3334,10 @@
     {
      "id": "R-586",
      "etat": "acquis"
+    },
+    {
+     "id": "R-609",
+     "etat": "score"
     }
    ]
   },
@@ -3813,7 +3834,9 @@
    "R-615",
    "R-606",
    "R-616",
-   "R-608"
+   "R-608",
+   "R-609",
+   "R-612"
   ],
   "brut": false
  },
