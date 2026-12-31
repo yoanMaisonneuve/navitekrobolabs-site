@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 22:30",
+  "mis_a_jour": "2026-12-30 23:50",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -137,7 +137,8 @@
         "Even when half of its training episodes start in a true stop, H1's run does not keep it: no true stop in 640 starts. After three attacks (paying for stillness, paying for posture, starting from the stop), the true stop within a single policy is parked; it goes through composition, where a receiving policy takes over at the stop (R-571).",
         "The composition that truly stops (85 times out of 160) fails mostly in the first second after the handover: its robots become just as still, but too late for the judge's window; tuning the handover recovers almost none (R-587).",
         "Filling a training's memory without moving it forward (the learned critic and momentum, the actor frozen), then resuming: our large humanoid's reception still collapses right at the resumption. The memory that protects is that of a real training (R-603).",
-        "Relearned from merely standing, H1's reception turns a run followed by a stop into a true stop 140 and 92 times out of 160, against 85 with today's; paying for the moment of the stop, however, hurts; two seeds (R-608)."
+        "Relearned from merely standing, H1's reception turns a run followed by a stop into a true stop 140 and 92 times out of 160, against 85 with today's; paying for the moment of the stop, however, hurts; two seeds (R-608).",
+        "Acquired over five seeds: relearned from merely standing, H1's reception turns a run followed by a stop into a true stop 112 times out of 160 in median (92 to 140), against 85 and 57 with today's (R-620)."
       ],
       "en_cours": "H1's reception learned from scratch with the first-second term, or the collapse's cause read in the smoke run.",
       "prochaine_attaque": "The rhythm of the run: each foot landing halfway through the other's stride (R-480 straightened the torso; R-493 evened out the leading foot, not the rhythm, which stays a gallop; paying for the timing of the landings, resuming from it, does not undo it, R-496; a run that already has the rhythm keeps it, R-499): following the speed command (slowing down by following it, stopping without falling), then the high step and the torso pivot; arms at rest at the stop come (R-484), the torso square to the hips if its twist is paid for (R-491); the backward lean (27 to 31°) remains to be paid for, and the twist as the ramp goes by; on H1, a single policy with a stop-and-go command, like N0.1 (R-482); on N0.1, it is not the foot (the ankle never at its stop) but the policy (R-500); a parent standing flat does not find walking in 40 M: the exploration noise of a start from scratch (R-507), or posture paid for while walking on 487001.",
@@ -183,7 +184,8 @@
         "R-571",
         "R-587",
         "R-603",
-        "R-608"
+        "R-608",
+        "R-620"
       ],
       "pistes": [
         {
