@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-31 01:19",
- "n_etudes": 285,
+ "calcule": "2026-12-31 08:50",
+ "n_etudes": 287,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2590,6 +2590,21 @@
    "etat": "sans_objet",
    "resume": "Can we tell, before launching training, what learning to walk will cost a robot nobody chose? We wrote our rules first, then drew two bodies at random. For the first, the rule said 49 million steps: it paid 48 and 46. For the second, it said 17: it paid 16 and 18. A simple constant was off by half. Only two bodies, close to those our rules knew: to be redone further out.",
    "reponse": null
+  },
+  "R-619": {
+   "id": "R-619",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "à n = 1, à finir : door non touchée, la meilleure évaluation 321,6 à 150 M (le seuil 600; la meilleure base publiée 179,8)",
+   "reponse": null,
+   "brut": true
+  },
+  "R-621": {
+   "id": "R-621",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "And further from the bodies our rules know? Three robots drawn at random after writing our rules. A robot with a 3 kg backpack: the rule said 69 million steps, it paid 82 and 84. A robot with very long shins: the rule said 39, it did not learn within the 80 we gave it. A taller robot: the rule said 34, it paid 30 and 20, closer to a simple constant. Our rules still beat the constant over 19 cases, but their shape needs rework far from the bases.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3880,7 +3895,9 @@
    "R-614",
    "R-620",
    "R-617",
-   "R-618"
+   "R-618",
+   "R-619",
+   "R-621"
   ],
   "brut": false
  },

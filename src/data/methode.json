@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-31 01:19",
- "n_etudes": 285,
+ "calcule": "2026-12-31 08:50",
+ "n_etudes": 287,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2590,6 +2590,21 @@
    "etat": "sans_objet",
    "resume": "Peut-on dire, avant de lancer l’entraînement, ce que coûtera d’apprendre à marcher à un robot que personne n’a choisi ? Nous avons écrit nos règles d’abord, puis tiré deux corps au hasard. Pour le premier, la règle disait 49 millions de pas : il en a payé 48 et 46. Pour le second, elle disait 17 : il en a payé 16 et 18. Une simple constante se trompait de moitié. Deux corps seulement, proches de ceux que nos règles connaissaient : à refaire plus loin.",
    "reponse": null
+  },
+  "R-619": {
+   "id": "R-619",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "à n = 1, à finir : door non touchée, la meilleure évaluation 321,6 à 150 M (le seuil 600; la meilleure base publiée 179,8)",
+   "reponse": null,
+   "brut": true
+  },
+  "R-621": {
+   "id": "R-621",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "Et plus loin des corps que nos règles connaissent ? Trois robots tirés au hasard après avoir écrit nos règles. Un robot au sac de 3 kg : la règle disait 69 millions de pas, il en a payé 82 et 84. Un robot aux tibias très longs : la règle disait 39, il n’a pas appris dans les 80 que nous lui donnions. Un robot plus grand : la règle disait 34, il en a payé 30 et 20, plus près d’une simple constante. Nos règles battent encore la constante sur 19 cas, mais leur forme est à reprendre loin des bases.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3880,7 +3895,9 @@
    "R-614",
    "R-620",
    "R-617",
-   "R-618"
+   "R-618",
+   "R-619",
+   "R-621"
   ],
   "brut": false
  },
