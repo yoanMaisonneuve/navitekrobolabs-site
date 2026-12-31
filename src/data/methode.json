@@ -1,14 +1,14 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-31 08:50",
- "n_etudes": 287,
+ "calcule": "2026-12-31 16:43",
+ "n_etudes": 289,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
   "acquis": 12,
-  "brouillard": 48,
-  "mur": 3,
+  "brouillard": 47,
+  "mur": 4,
   "retiree": 1,
   "ouverte": 2,
   "processeur+": 1,
@@ -49,7 +49,7 @@
    "mot": "Mur",
    "def": "Essayé, et ça ne passe pas encore.",
    "grille": true,
-   "n": 3
+   "n": 4
   },
   {
    "id": "processeur-",
@@ -77,7 +77,7 @@
    "mot": "Jamais essayé",
    "def": "Aucune étude n’y a encore touché : c’est le brouillard.",
    "grille": true,
-   "n": 48
+   "n": 47
   },
   {
    "id": "sans_objet",
@@ -196,7 +196,7 @@
    "id": "G11",
    "nom": "Suivre en contact",
    "dit": "Garder le contact le long d’un trajet : l’arc d’une porte, une ligne de coupe.",
-   "vide": true
+   "vide": false
   },
   {
    "id": "G12",
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-624",
     "R-596",
     "R-594",
     "R-593",
@@ -627,8 +628,10 @@
    "etudes": []
   },
   "h1hand|G11": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "mur",
+   "etudes": [
+    "R-619"
+   ]
   },
   "h1hand|G12": {
    "etat": "ouverte",
@@ -2594,7 +2597,7 @@
   "R-619": {
    "id": "R-619",
    "date": "2026-12-31",
-   "etat": "sans_objet",
+   "etat": "mur",
    "resume": "Notre méthode, figée, apprend-elle à ouvrir une porte avec un vrai budget ? Notre grand humanoïde à mains s’est entraîné 150 millions de pas, deux fois, sur la tâche publique de la porte : 321 et 342 points, pour un seuil de 600. Pas encore la porte ouverte, mais déjà au-delà des meilleurs résultats publiés sur cette tâche (180). Deux graines.",
    "reponse": null
   },
@@ -2603,6 +2606,21 @@
    "date": "2026-12-31",
    "etat": "sans_objet",
    "resume": "Et plus loin des corps que nos règles connaissent ? Trois robots tirés au hasard après avoir écrit nos règles. Un robot au sac de 3 kg : la règle disait 69 millions de pas, il en a payé 82 et 84. Un robot aux tibias très longs : la règle disait 39, il n’a pas appris dans les 80 que nous lui donnions. Un robot plus grand : la règle disait 34, il en a payé 30 et 20, plus près d’une simple constante. Nos règles battent encore la constante sur 19 cas, mais leur forme est à reprendre loin des bases.",
+   "reponse": null
+  },
+  "R-623": {
+   "id": "R-623",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "package et push passent sous Warp (nefc 820 et 1 002 pour 1 792; aucun débordement); window N, non courue",
+   "reponse": null,
+   "brut": true
+  },
+  "R-624": {
+   "id": "R-624",
+   "date": "2026-12-31",
+   "etat": "acquis",
+   "resume": "Et si notre petit robot voyait le sol devant ses pieds ? Nous lui avons donné huit mesures de hauteur, comme quatre petits télémètres par pied. Sur une marche de 5 mm, sa course reste debout 27 et 28 fois sur 32, contre 20 et 23 quand il est aveugle. Il en fallait 28, et sur le plat une graine perd un robot : de justesse. Le capteur est idéal ici ; le suivant aura le bruit d’un vrai.",
    "reponse": null
   }
  },
@@ -3398,9 +3416,9 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 21,
+   "n": 22,
    "compte": {
-    "acquis": 8,
+    "acquis": 9,
     "score": 3,
     "processeur+": 5,
     "mur": 2,
@@ -3490,6 +3508,10 @@
     },
     {
      "id": "R-596",
+     "etat": "acquis"
+    },
+    {
+     "id": "R-624",
      "etat": "acquis"
     }
    ]
@@ -3896,7 +3918,9 @@
    "R-617",
    "R-618",
    "R-619",
-   "R-621"
+   "R-621",
+   "R-623",
+   "R-624"
   ],
   "brut": false
  },
