@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-30 18:29",
+  "mis_a_jour": "2026-12-30 20:22",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -424,7 +424,8 @@
         "So far the form exists only for walking.",
         "Paying for a runner's arm form lowers the arms at no cost to H1's run: the hand above the shoulder goes from nearly a quarter of the time to almost never on one seed, speed and speed command intact; but not yet to a runner's form, and the arms do not yet oppose the legs (R-561).",
         "Paying for the form of H1's arms a second time only takes them from 0.73 to 0.75 (the goal: 0.80); and without that payment, the arms of one seed out of two rise above the shoulder again: the term holds the arms, it does not teach them. The problem lies elsewhere, in the yaw the legs produce (R-576).",
-        "Paid to run with its knee lower, our large humanoid does it: its right foot now rises only to 0.38 m instead of 0.7. But the twist of its legs barely drops, its arms do not come down, and they lose their swing. The twist does not come from the knee's height alone (R-595)."
+        "Paid to run with its knee lower, our large humanoid does it: its right foot now rises only to 0.38 m instead of 0.7. But the twist of its legs barely drops, its arms do not come down, and they lose their swing. The twist does not come from the knee's height alone (R-595).",
+        "Paying H1 for less leg twist reduces it a little (by 10 and 20%), but its arms then lose their swing: in H1, leg and arm compensate each other; two seeds (R-606)."
       ],
       "en_cours": "Pay for the legs' twist itself, or for the hips' rotation.",
       "prochaine_attaque": "The form on a second movement (standing up, carrying a box).",
@@ -436,7 +437,8 @@
         "R-435",
         "R-561",
         "R-576",
-        "R-595"
+        "R-595",
+        "R-606"
       ],
       "pistes": [
         {
