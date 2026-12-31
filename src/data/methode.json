@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-30 23:50",
- "n_etudes": 283,
+ "calcule": "2026-12-31 01:19",
+ "n_etudes": 285,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2575,6 +2575,21 @@
    "etat": "acquis",
    "resume": "La réception réapprise de notre grand humanoïde tient-elle sur cinq essais d’apprentissage, pas seulement sur deux ? Oui : après une course à 2,2 m/s, il s’arrête vraiment, les deux pieds au sol et le tronc immobile, 112 fois sur 160 en médiane (de 92 à 140), contre 85 et 57 avec la réception d’aujourd’hui. C’est désormais un acquis, mesuré sur cinq graines.",
    "reponse": null
+  },
+  "R-617": {
+   "id": "R-617",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "D : h1-door, h1-package, h1hand-balance_hard et h1hand-bookshelf_simple vérifiées sous Warp; h1hand-package (nefc 1 105 pour 1 024) et h1hand-push ratent",
+   "reponse": null,
+   "brut": true
+  },
+  "R-618": {
+   "id": "R-618",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "Peut-on dire, avant de lancer l’entraînement, ce que coûtera d’apprendre à marcher à un robot que personne n’a choisi ? Nous avons écrit nos règles d’abord, puis tiré deux corps au hasard. Pour le premier, la règle disait 49 millions de pas : il en a payé 48 et 46. Pour le second, elle disait 17 : il en a payé 16 et 18. Une simple constante se trompait de moitié. Deux corps seulement, proches de ceux que nos règles connaissaient : à refaire plus loin.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3815,11 +3830,16 @@
     "depuis": []
    },
    {
-    "quoi": "Prédire avant de payer : un corps neuf tient la vitesse de sa référence, celle que la récompense lui demande (R-536, R-548, R-553 : une consigne tenue, pas une prédiction) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565) ; le prix monte de moins en moins vite avec la puissance demandée au genou, plus vite à chaque kilo de charge (18,1, 26,05 puis 40,0 M, R-565) ; une règle qui sature, jugée sur un corps neuf (R-582) ; un corps d’une autre famille, prédit avant (R-586) ; sur un corps neuf de la famille, à 8 % près (R-582) ; hors de la famille, la vitesse tenue oui, le prix non (R-586) ; contre une constante, mieux en moyenne (facteur 1,38 contre 1,68, sur 15 cas), pas au-delà du hasard, à égalité sans H1 (R-613).",
+    "quoi": "Prédire avant de payer : un corps neuf tient la vitesse de sa référence, celle que la récompense lui demande (R-536, R-548, R-553 : une consigne tenue, pas une prédiction) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565) ; le prix monte de moins en moins vite avec la puissance demandée au genou, plus vite à chaque kilo de charge (18,1, 26,05 puis 40,0 M, R-565) ; une règle qui sature, jugée sur un corps neuf (R-582) ; un corps d’une autre famille, prédit avant (R-586) ; sur un corps neuf de la famille, à 8 % près (R-582) ; hors de la famille, la vitesse tenue oui, le prix non (R-586) ; contre une constante, mieux en moyenne (facteur 1,38 contre 1,68, sur 15 cas), pas au-delà du hasard, à égalité sans H1 (R-613) ; à l’aveugle, deux corps tirés après le sceau, à 5 % et 0,4 % près (R-618).",
     "pourquoi": "Un robot qu’on imprime doit savoir ce que coûtera son apprentissage avant d’occuper la tour (P4).",
     "depuis": [
      {
       "id": "R-613",
+      "etat": "sans_objet",
+      "reponse": null
+     },
+     {
+      "id": "R-618",
       "etat": "sans_objet",
       "reponse": null
      }
@@ -3858,7 +3878,9 @@
    "R-609",
    "R-612",
    "R-614",
-   "R-620"
+   "R-620",
+   "R-617",
+   "R-618"
   ],
   "brut": false
  },

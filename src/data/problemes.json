@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-30 23:50",
+  "mis_a_jour": "2026-12-31 01:19",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -356,7 +356,8 @@
         "Mais son prix, 24 et 30 millions de décisions, échappe à nos trois règles : elles viennent d'une famille où les corps manquent à la fois de force et de vitesse ; celui-ci ne manque que de force. Il faut une règle pour ce régime (R-586).",
         "Contre une constante, nos règles du prix font mieux en moyenne (une erreur d'un facteur 1,38 contre 1,68, sur 15 cas), mais pas au-delà du hasard, et à égalité sans les cas de H1 : à confirmer (R-613).",
         "Le vrai prix d'un geste acquis compte aussi les essais qui ont cherché la bonne recette : en médiane 12 h de tour, 9 études et 5 jours et demi, 8 fois le dernier entraînement seul ; et ce prix ne baisse pas encore d'un geste au suivant (R-615).",
-        "Sur un corps deux fois trop faible pour tenir sur un pied, le prix d'apprendre à marcher échappe à toutes nos règles : 96 millions de pas pour une graine, quand la règle écrite pour ce régime en disait 55, et l'autre graine n'y arrive pas en 115 ; deux graines (R-609)."
+        "Sur un corps deux fois trop faible pour tenir sur un pied, le prix d'apprendre à marcher échappe à toutes nos règles : 96 millions de pas pour une graine, quand la règle écrite pour ce régime en disait 55, et l'autre graine n'y arrive pas en 115 ; deux graines (R-609).",
+        "À l'aveugle, sur deux corps tirés au hasard après avoir écrit nos règles, le prix d'apprendre à marcher tombe à 5 % et à 0,4 % près, une constante à 55 % et 46 % ; sur 17 cas, nos règles battent la constante, de justesse ; deux corps, à refaire plus loin (R-618)."
       ],
       "en_cours": "Une règle du prix pour les corps limités en force seulement ; la banque des coûts (R-558).",
       "prochaine_attaque": "Éprouver l'invariance sur un geste qui n'est pas de la locomotion.",
@@ -378,7 +379,8 @@
         "R-586",
         "R-613",
         "R-615",
-        "R-609"
+        "R-609",
+        "R-618"
       ],
       "pistes": [
         {

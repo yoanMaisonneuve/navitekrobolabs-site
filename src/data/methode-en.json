@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-30 23:50",
- "n_etudes": 283,
+ "calcule": "2026-12-31 01:19",
+ "n_etudes": 285,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2575,6 +2575,21 @@
    "etat": "acquis",
    "resume": "Does our large humanoid’s relearned reception hold over five training runs, not just two? Yes: after a run at 2.2 m/s, it truly stops, both feet down and torso still, 112 times out of 160 in median (92 to 140), against 85 and 57 with today’s reception. It is now an acquired result, measured over five seeds.",
    "reponse": null
+  },
+  "R-617": {
+   "id": "R-617",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "D : h1-door, h1-package, h1hand-balance_hard et h1hand-bookshelf_simple vérifiées sous Warp; h1hand-package (nefc 1 105 pour 1 024) et h1hand-push ratent",
+   "reponse": null,
+   "brut": true
+  },
+  "R-618": {
+   "id": "R-618",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "Can we tell, before launching training, what learning to walk will cost a robot nobody chose? We wrote our rules first, then drew two bodies at random. For the first, the rule said 49 million steps: it paid 48 and 46. For the second, it said 17: it paid 16 and 18. A simple constant was off by half. Only two bodies, close to those our rules knew: to be redone further out.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3815,11 +3830,16 @@
     "depuis": []
    },
    {
-    "quoi": "Predict before paying: a new body keeps to its reference’s speed, the one the reward asks of it (R-536, R-548, R-553: a target held, not a prediction); its price follows neither the cadence nor the start of the run (R-552, R-554), but perhaps the power demanded at the knee, right once (R-553); a 2 kg backpack should separate the two rules (R-565); the price rises less and less quickly with the power demanded at the knee, faster with each kilogram of load (18.1, 26.05 then 40.0 M, R-565); a saturating rule, judged on a new body (R-582); a body from another family, predicted beforehand (R-586); on a new body of the family, to within 8% (R-582); outside the family, the speed held yes, the price no (R-586); against a constant, better on average (factor 1.38 against 1.68, over 15 cases), not beyond chance, level without H1 (R-613).",
+    "quoi": "Predict before paying: a new body keeps to its reference’s speed, the one the reward asks of it (R-536, R-548, R-553: a target held, not a prediction); its price follows neither the cadence nor the start of the run (R-552, R-554), but perhaps the power demanded at the knee, right once (R-553); a 2 kg backpack should separate the two rules (R-565); the price rises less and less quickly with the power demanded at the knee, faster with each kilogram of load (18.1, 26.05 then 40.0 M, R-565); a saturating rule, judged on a new body (R-582); a body from another family, predicted beforehand (R-586); on a new body of the family, to within 8% (R-582); outside the family, the speed held yes, the price no (R-586); against a constant, better on average (factor 1.38 against 1.68, over 15 cases), not beyond chance, level without H1 (R-613); blind, two bodies drawn after the seal, within 5% and 0.4% (R-618).",
     "pourquoi": "A robot we print should know what its learning will cost before it takes up the tower (P4).",
     "depuis": [
      {
       "id": "R-613",
+      "etat": "sans_objet",
+      "reponse": null
+     },
+     {
+      "id": "R-618",
       "etat": "sans_objet",
       "reponse": null
      }
@@ -3858,7 +3878,9 @@
    "R-609",
    "R-612",
    "R-614",
-   "R-620"
+   "R-620",
+   "R-617",
+   "R-618"
   ],
   "brut": false
  },

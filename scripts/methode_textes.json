@@ -493,7 +493,7 @@
           "pourquoi": "La force des servos borne la course ; rien n'a encore été vérifié sur un vrai servo."
         },
         {
-          "quoi": "Prédire avant de payer : un corps neuf tient la vitesse de sa référence, celle que la récompense lui demande (R-536, R-548, R-553 : une consigne tenue, pas une prédiction) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565) ; le prix monte de moins en moins vite avec la puissance demandée au genou, plus vite à chaque kilo de charge (18,1, 26,05 puis 40,0 M, R-565) ; une règle qui sature, jugée sur un corps neuf (R-582) ; un corps d'une autre famille, prédit avant (R-586) ; sur un corps neuf de la famille, à 8 % près (R-582) ; hors de la famille, la vitesse tenue oui, le prix non (R-586) ; contre une constante, mieux en moyenne (facteur 1,38 contre 1,68, sur 15 cas), pas au-delà du hasard, à égalité sans H1 (R-613).",
+          "quoi": "Prédire avant de payer : un corps neuf tient la vitesse de sa référence, celle que la récompense lui demande (R-536, R-548, R-553 : une consigne tenue, pas une prédiction) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565) ; le prix monte de moins en moins vite avec la puissance demandée au genou, plus vite à chaque kilo de charge (18,1, 26,05 puis 40,0 M, R-565) ; une règle qui sature, jugée sur un corps neuf (R-582) ; un corps d'une autre famille, prédit avant (R-586) ; sur un corps neuf de la famille, à 8 % près (R-582) ; hors de la famille, la vitesse tenue oui, le prix non (R-586) ; contre une constante, mieux en moyenne (facteur 1,38 contre 1,68, sur 15 cas), pas au-delà du hasard, à égalité sans H1 (R-613) ; à l'aveugle, deux corps tirés après le sceau, à 5 % et 0,4 % près (R-618).",
           "pourquoi": "Un robot qu'on imprime doit savoir ce que coûtera son apprentissage avant d'occuper la tour (P4)."
         },
         {
@@ -544,7 +544,7 @@
           "pourquoi": "Servo strength bounds the run; nothing has yet been checked on a real servo."
         },
         {
-          "quoi": "Predict before paying: a new body keeps to its reference's speed, the one the reward asks of it (R-536, R-548, R-553: a target held, not a prediction); its price follows neither the cadence nor the start of the run (R-552, R-554), but perhaps the power demanded at the knee, right once (R-553); a 2 kg backpack should separate the two rules (R-565); the price rises less and less quickly with the power demanded at the knee, faster with each kilogram of load (18.1, 26.05 then 40.0 M, R-565); a saturating rule, judged on a new body (R-582); a body from another family, predicted beforehand (R-586); on a new body of the family, to within 8% (R-582); outside the family, the speed held yes, the price no (R-586); against a constant, better on average (factor 1.38 against 1.68, over 15 cases), not beyond chance, level without H1 (R-613).",
+          "quoi": "Predict before paying: a new body keeps to its reference's speed, the one the reward asks of it (R-536, R-548, R-553: a target held, not a prediction); its price follows neither the cadence nor the start of the run (R-552, R-554), but perhaps the power demanded at the knee, right once (R-553); a 2 kg backpack should separate the two rules (R-565); the price rises less and less quickly with the power demanded at the knee, faster with each kilogram of load (18.1, 26.05 then 40.0 M, R-565); a saturating rule, judged on a new body (R-582); a body from another family, predicted beforehand (R-586); on a new body of the family, to within 8% (R-582); outside the family, the speed held yes, the price no (R-586); against a constant, better on average (factor 1.38 against 1.68, over 15 cases), not beyond chance, level without H1 (R-613); blind, two bodies drawn after the seal, within 5% and 0.4% (R-618).",
           "pourquoi": "A robot we print should know what its learning will cost before it takes up the tower (P4)."
         },
         {
@@ -557,7 +557,7 @@
         }
       ]
     },
-    "src": "794a32892e"
+    "src": "47e895f3ee"
   },
   "films": {
     "R-435": {
@@ -2538,6 +2538,11 @@
       "fr": "La réception réapprise de notre grand humanoïde tient-elle sur cinq essais d'apprentissage, pas seulement sur deux ? Oui : après une course à 2,2 m/s, il s'arrête vraiment, les deux pieds au sol et le tronc immobile, 112 fois sur 160 en médiane (de 92 à 140), contre 85 et 57 avec la réception d'aujourd'hui. C'est désormais un acquis, mesuré sur cinq graines.",
       "en": "Does our large humanoid's relearned reception hold over five training runs, not just two? Yes: after a run at 2.2 m/s, it truly stops, both feet down and torso still, 112 times out of 160 in median (92 to 140), against 85 and 57 with today's reception. It is now an acquired result, measured over five seeds.",
       "src": "66d9b1b7a3"
+    },
+    "R-618": {
+      "fr": "Peut-on dire, avant de lancer l'entraînement, ce que coûtera d'apprendre à marcher à un robot que personne n'a choisi ? Nous avons écrit nos règles d'abord, puis tiré deux corps au hasard. Pour le premier, la règle disait 49 millions de pas : il en a payé 48 et 46. Pour le second, elle disait 17 : il en a payé 16 et 18. Une simple constante se trompait de moitié. Deux corps seulement, proches de ceux que nos règles connaissaient : à refaire plus loin.",
+      "en": "Can we tell, before launching training, what learning to walk will cost a robot nobody chose? We wrote our rules first, then drew two bodies at random. For the first, the rule said 49 million steps: it paid 48 and 46. For the second, it said 17: it paid 16 and 18. A simple constant was off by half. Only two bodies, close to those our rules knew: to be redone further out.",
+      "src": "9749fce04b"
     }
   }
 }
