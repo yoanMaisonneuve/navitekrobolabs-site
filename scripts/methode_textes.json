@@ -2646,6 +2646,21 @@
       "fr": "Qu'est-ce qui arrête vraiment la porte ? Mesuré sans aucun robot qui apprend : le loquet ne la bloque qu'au tout début, quand la scène la pose de travers. Ensuite, la poignée baissée, c'est le corps de notre humanoïde qui la tient fermée, appuyé de près de 500 newtons. Pour ouvrir, il faudrait tenir la poignée, reculer, tirer, puis passer : exactement ce que sa récompense ne lui apprend pas.",
       "en": "What really stops the door? Measured with no learning robot at all: the latch blocks it only at the very start, when the scene sets it slightly off. Afterwards, handle down, it is our humanoid's body that holds it closed, leaning with nearly 500 newtons. To open, it would have to hold the handle, step back, pull, then pass: exactly what its reward does not teach it.",
       "src": "7260b3820f"
+    },
+    "R-611": {
+      "fr": "Notre laboratoire relit beaucoup : à chaque décision, l'assistant relit une grande partie de ce qu'il a déjà lu. Nous avons allégé ce qu'il lit au démarrage, et mesuré une journée entière : la relecture par conclusion n'a pas baissé, elle a monté (50,8 millions de jetons contre 36,0). Alléger ne suffit pas ; ce qui compte est le moment où la mémoire de travail se résume.",
+      "en": "Our lab rereads a lot: at each decision, the assistant rereads much of what it has already read. We lightened what it reads at start-up and measured a whole day: rereading per conclusion did not fall, it rose (50.8 million tokens against 36.0). Lightening is not enough; what matters is when the working memory gets summarised.",
+      "src": "a49696382b"
+    },
+    "R-628": {
+      "fr": "La tâche de nettoyer une fenêtre explosait dans notre simulateur : la tige de l'outil tournait de plus en plus vite sur elle-même jusqu'à casser le calcul. Un seul réglage, la façon dont le simulateur avance dans le temps, la stabilise sans toucher à la tâche. Première course de notre méthode figée : 31 points pour un seuil de 650. Au banc, pas encore réussie.",
+      "en": "The window-cleaning task blew up in our simulator: the tool's rod spun faster and faster on itself until the computation broke. A single setting, the way the simulator steps through time, stabilises it without touching the task. First run of our frozen method: 31 points for a pass mark of 650. On the bench, not yet passed.",
+      "src": "94ecaf2c06"
+    },
+    "R-634": {
+      "fr": "Un geste que notre grand humanoïde sans mains n'avait jamais essayé : recevoir un ballon en vol. 20 millions de pas : 39 points, pour un seuil de 1 200. Pas réussi, mais un peu mieux que la version à mains au même budget (36 contre 28) : c'est la tâche qui résiste, pour les deux. Une graine.",
+      "en": "A skill our large humanoid without hands had never tried: catching a ball in flight. 20 million steps: 39 points, for a pass mark of 1,200. Not passed, but slightly better than the version with hands at the same budget (36 against 28): it is the task that resists, for both. One seed.",
+      "src": "774e436bf3"
     }
   }
 }
