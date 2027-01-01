@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-31 22:41",
- "n_etudes": 295,
+ "calcule": "2026-12-31 23:21",
+ "n_etudes": 296,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-627",
     "R-624",
     "R-596",
     "R-594",
@@ -2613,6 +2614,13 @@
    "etat": "sans_objet",
    "resume": "Nos prédictions sont-elles trop sûres, ou trop timides ? Sur 2 138 prédictions écrites avant la mesure et vérifiées depuis, nos chances sont presque justes : l’erreur de calibration ne pèse que 1 % de notre score. Depuis que nous avons relevé nos chances moyennes, le 30 décembre, quand nous annonçons 73 % en moyenne, cela arrive 72 fois sur 100 (368 prédictions). Ce qui nous manque, c’est de mieux distinguer d’avance ce qui réussira de ce qui échouera. 176 de nos prédictions n’ont jamais été mesurées : nous le disons avec chaque chiffre.",
    "reponse": null
+  },
+  "R-627": {
+   "id": "R-627",
+   "date": "2026-12-31",
+   "etat": "mur",
+   "resume": "Et avec un vrai capteur ? Nous avons donné à notre petit robot le bruit d’un télémètre bon marché, 10 mm par mesure, au lieu du capteur idéal de la veille. Réappris sous ce bruit, son regard ne l’aide plus à passer la marche de 5 mm : −9, +3 et +3 robots sur 32 contre la même course aveugle. Et la course apprise avec le capteur idéal, posée telle quelle, tombe de 27 à 10. Voir juste s’apprend avec un maître qui voit juste : c’est la suite. Trois graines.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3411,12 +3419,12 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 22,
+   "n": 23,
    "compte": {
     "acquis": 8,
     "score": 4,
     "processeur+": 5,
-    "mur": 2,
+    "mur": 3,
     "processeur-": 2,
     "ouverte": 1
    },
@@ -3508,6 +3516,10 @@
     {
      "id": "R-624",
      "etat": "score"
+    },
+    {
+     "id": "R-627",
+     "etat": "mur"
     }
    ]
   },
@@ -3872,7 +3884,8 @@
    "R-630",
    "R-626",
    "R-632",
-   "R-633"
+   "R-633",
+   "R-627"
   ],
   "brut": false
  },

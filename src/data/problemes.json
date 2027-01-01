@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2026-12-31 22:06",
+  "mis_a_jour": "2026-12-31 23:21",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -28,7 +28,8 @@
         "Aucune de nos courses de N0.1 ne passe une marche de 5 mm : un tiers à la moitié des robots tombent en se posant dessus, quel que soit le pied, notre record aussi. Avant le vrai sol, la course doit apprendre les obstacles (R-594).",
         "Poussé pendant son apprentissage, notre petit robot apprend à tenir une poussée dans le dos, sur l'un ou l'autre pied : 32 et 32 fois sur 32 avec le pied long, 30 et 30 avec le pied d'origine (contre 14 et 3, puis 1 et 0, sans). Ce qui tenait la poussée, c'était l'apprentissage, pas la semelle : le pied long n'est plus nécessaire (R-584).",
         "Entraînée sans rien voir sur des sols à marches de 0 à 8 mm, la course de N0.1 tient un peu mieux une marche de 5 mm (24 et 21 debout sur 32, contre 18 et 19 pour son jumeau entraîné sur le plat), sans rien perdre sur le plat, mais loin des 28 visés ; deux graines (R-596).",
-        "Quand notre petit robot voit la hauteur du sol devant ses pieds, sa course passe mieux une marche de 5 mm : 27 et 28 robots debout sur 32, contre 20 et 23 pour la même course aveugle ; il en fallait 28, et sur le plat une graine n'en garde que 28 sur 32, pour 29 demandés : le seuil manqué de justesse ; un capteur idéal, deux graines (R-624)."
+        "Quand notre petit robot voit la hauteur du sol devant ses pieds, sa course passe mieux une marche de 5 mm : 27 et 28 robots debout sur 32, contre 20 et 23 pour la même course aveugle ; il en fallait 28, et sur le plat une graine n'en garde que 28 sur 32, pour 29 demandés : le seuil manqué de justesse ; un capteur idéal, deux graines (R-624).",
+        "Sous le bruit d'un vrai télémètre (10 mm), voir le sol n'aide plus notre petit robot à passer une marche de 5 mm : sur trois graines, l'avantage contre la même course aveugle est de −9, +3 et +3 robots sur 32 ; la course apprise avec un capteur idéal, posée telle quelle sous ce bruit, tombe de 27 et 28 à 10 et 21 debout (R-627)."
       ],
       "en_cours": "Des poussées pendant l'apprentissage, sur le pied long contre le pied d'origine ; la course réapprise (R-575).",
       "prochaine_attaque": "Mesurer un vrai SG90 sur un banc (une charge connue, une vidéo) et mettre ses chiffres dans le simulateur.",
@@ -44,7 +45,8 @@
         "R-594",
         "R-584",
         "R-596",
-        "R-624"
+        "R-624",
+        "R-627"
       ],
       "pistes": [
         {
