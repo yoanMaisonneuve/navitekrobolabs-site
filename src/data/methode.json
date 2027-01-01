@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-31 20:18",
- "n_etudes": 290,
+ "calcule": "2026-12-31 20:51",
+ "n_etudes": 291,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -630,6 +630,7 @@
   "h1hand|G11": {
    "etat": "mur",
    "etudes": [
+    "R-629",
     "R-619"
    ]
   },
@@ -2555,6 +2556,13 @@
    "etat": "score",
    "resume": "Et si notre petit robot voyait le sol devant ses pieds ? Nous lui avons donné huit mesures de hauteur, comme quatre petits télémètres par pied. Sur une marche de 5 mm, sa course reste debout 27 et 28 fois sur 32, contre 20 et 23 quand il est aveugle. Il en fallait 28 sur chacune, et sur le plat une graine n’en garde que 28 debout sur 32, pour 29 demandés : le seuil est manqué de justesse. Le capteur est idéal ici ; le suivant aura le bruit d’un vrai.",
    "reponse": null
+  },
+  "R-629": {
+   "id": "R-629",
+   "date": "2026-12-31",
+   "etat": "mur",
+   "resume": "Pourquoi notre méthode plafonne-t-elle à la moitié du seuil sur la porte ? Nous avons décomposé sa récompense, pas à pas, sur 128 essais simulés : le robot ne l’ouvre jamais. Il s’appuie dessus de tout son poids, la poignée baissée, alors qu’elle s’ouvre vers lui : il faudrait tirer. La récompense l’y enferme : elle paie d’avancer dès le seuil, et presque rien pour une porte à peine entrouverte. Ni plus d’entraînement ni un autre optimiseur n’y changent rien : c’est la forme de la récompense qu’il faudra changer, à l’entraînement seulement. Deux graines.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3805,7 +3813,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-629"
+  ],
   "brut": false
  },
  "films": [

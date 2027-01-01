@@ -2595,6 +2595,11 @@
       "fr": "Deux tâches publiques de plus tournent sur notre carte graphique : porter un colis et pousser une boîte, par notre humanoïde à mains, passent leur course d'essai sans déborder sa mémoire. La troisième, nettoyer une fenêtre, ne part pas : son outil est instable même sur le processeur ; elle attend sa réparation.",
       "en": "Two more public tasks run on our graphics card: carrying a package and pushing a box, by our humanoid with hands, pass their trial run without overflowing its memory. The third, cleaning a window, does not start: its tool is unstable even on the processor; it awaits its repair.",
       "src": "0f86323fde"
+    },
+    "R-629": {
+      "fr": "Pourquoi notre méthode plafonne-t-elle à la moitié du seuil sur la porte ? Nous avons décomposé sa récompense, pas à pas, sur 128 essais simulés : le robot ne l'ouvre jamais. Il s'appuie dessus de tout son poids, la poignée baissée, alors qu'elle s'ouvre vers lui : il faudrait tirer. La récompense l'y enferme : elle paie d'avancer dès le seuil, et presque rien pour une porte à peine entrouverte. Ni plus d'entraînement ni un autre optimiseur n'y changent rien : c'est la forme de la récompense qu'il faudra changer, à l'entraînement seulement. Deux graines.",
+      "en": "Why does our method plateau at half the pass mark on the door? We broke its reward down, step by step, over 128 simulated trials: the robot never opens it. It leans on it with all its weight, handle pressed down, while the door opens toward it: it would have to pull. The reward locks it there: it pays for moving forward from the threshold on, and almost nothing for a door barely ajar. Neither more training nor another optimiser changes that: it is the shape of the reward that must change, during training only. Two seeds.",
+      "src": "91851742fa"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-31 20:18",
- "n_etudes": 290,
+ "calcule": "2026-12-31 20:51",
+ "n_etudes": 291,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -630,6 +630,7 @@
   "h1hand|G11": {
    "etat": "mur",
    "etudes": [
+    "R-629",
     "R-619"
    ]
   },
@@ -2555,6 +2556,13 @@
    "etat": "score",
    "resume": "What if our small robot could see the floor ahead of its feet? We gave it eight height readings, like four small rangefinders per foot. On a 5 mm step, its run stays standing 27 and 28 times out of 32, against 20 and 23 when blind. 28 were needed on each, and on the flat one seed keeps only 28 of 32 standing, where 29 were required: the pass mark is narrowly missed. The sensor is ideal here; the next one will have a real one’s noise.",
    "reponse": null
+  },
+  "R-629": {
+   "id": "R-629",
+   "date": "2026-12-31",
+   "etat": "mur",
+   "resume": "Why does our method plateau at half the pass mark on the door? We broke its reward down, step by step, over 128 simulated trials: the robot never opens it. It leans on it with all its weight, handle pressed down, while the door opens toward it: it would have to pull. The reward locks it there: it pays for moving forward from the threshold on, and almost nothing for a door barely ajar. Neither more training nor another optimiser changes that: it is the shape of the reward that must change, during training only. Two seeds.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3805,7 +3813,9 @@
     "depuis": []
    }
   ],
-  "depuis": [],
+  "depuis": [
+   "R-629"
+  ],
   "brut": false
  },
  "films": [
