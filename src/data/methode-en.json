@@ -2674,7 +2674,7 @@
    "id": "R-637",
    "date": "2027-01-01",
    "etat": "score",
-   "resume": "Our simulated humanoid can slow down on command, but always about one step late, a quarter of a second. What if we announced the wanted speed a quarter of a second earlier? With nothing relearned, the gap to the command drops from 0.22 to 0.14 m/s; out of seven policies, all go under 0.15. Learning with the announcement, 40 million more steps on three seeds, adds nothing: the lag is a reaction time. So it is the planner’s job to announce each gesture one step ahead, and it is free.",
+   "resume": "Our simulated humanoid can slow down on command, but always about one step late, a quarter of a second. What if we announced the wanted speed a quarter of a second earlier? With nothing relearned, the gap to the command drops from 0.22 to 0.14 m/s; out of four policies that learned nothing, all go under 0.15. Learning with the announcement, 40 million more steps on three seeds, adds nothing: the lag is a reaction time. So it is the planner’s job to announce each gesture one step ahead, and it is free.",
    "reponse": "oui"
   }
  },
