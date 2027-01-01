@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-31 16:43",
- "n_etudes": 289,
+ "calcule": "2026-12-31 19:09",
+ "n_etudes": 290,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2622,6 +2622,13 @@
    "etat": "acquis",
    "resume": "What if our small robot could see the floor ahead of its feet? We gave it eight height readings, like four small rangefinders per foot. On a 5 mm step, its run stays standing 27 and 28 times out of 32, against 20 and 23 when blind. 28 were needed, and on the flat one seed loses one robot: a narrow miss. The sensor is ideal here; the next one will have a real one’s noise.",
    "reponse": null
+  },
+  "R-625": {
+   "id": "R-625",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "How many never-learned skills does our frozen method pass, with no tuning at all? Seven public tasks, one run of 16 million steps each: none. But it already beats the best published result for carrying a package, passes 270 points on the door, and comes close to the best results for keeping balance and shelving a book. One seed per task: a sweep.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3920,7 +3927,8 @@
    "R-619",
    "R-621",
    "R-623",
-   "R-624"
+   "R-624",
+   "R-625"
   ],
   "brut": false
  },
