@@ -1,14 +1,14 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-31 22:11",
+ "calcule": "2026-12-31 22:41",
  "n_etudes": 295,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
   "acquis": 12,
-  "brouillard": 47,
-  "mur": 4,
+  "brouillard": 40,
+  "mur": 11,
   "retiree": 1,
   "ouverte": 2,
   "processeur+": 1,
@@ -49,7 +49,7 @@
    "mot": "Mur",
    "def": "Essayé, et ça ne passe pas encore.",
    "grille": true,
-   "n": 4
+   "n": 11
   },
   {
    "id": "processeur-",
@@ -77,7 +77,7 @@
    "mot": "Jamais essayé",
    "def": "Aucune étude n’y a encore touché : c’est le brouillard.",
    "grille": true,
-   "n": 47
+   "n": 40
   },
   {
    "id": "sans_objet",
@@ -208,7 +208,7 @@
    "id": "G13",
    "nom": "Recevoir en vol",
    "dit": "Attraper un objet en mouvement et l’arrêter près de soi.",
-   "vide": true
+   "vide": false
   }
  ],
  "grille": {
@@ -537,8 +537,10 @@
    ]
   },
   "H1|G07": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "mur",
+   "etudes": [
+    "R-625"
+   ]
   },
   "H1|G08": {
    "etat": "brouillard",
@@ -561,8 +563,10 @@
    ]
   },
   "H1|G11": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "mur",
+   "etudes": [
+    "R-625"
+   ]
   },
   "H1|G12": {
    "etat": "brouillard",
@@ -596,8 +600,10 @@
    "etudes": []
   },
   "h1hand|G04": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "mur",
+   "etudes": [
+    "R-625"
+   ]
   },
   "h1hand|G05": {
    "etat": "brouillard",
@@ -617,16 +623,22 @@
    ]
   },
   "h1hand|G08": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "mur",
+   "etudes": [
+    "R-625"
+   ]
   },
   "h1hand|G09": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "mur",
+   "etudes": [
+    "R-625"
+   ]
   },
   "h1hand|G10": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "mur",
+   "etudes": [
+    "R-625"
+   ]
   },
   "h1hand|G11": {
    "etat": "mur",
@@ -642,8 +654,10 @@
    ]
   },
   "h1hand|G13": {
-   "etat": "brouillard",
-   "etudes": []
+   "etat": "mur",
+   "etudes": [
+    "R-625"
+   ]
   },
   "N2|G01": {
    "etat": "score",
@@ -2556,6 +2570,13 @@
    "date": "2026-12-31",
    "etat": "score",
    "resume": "Et si notre petit robot voyait le sol devant ses pieds ? Nous lui avons donné huit mesures de hauteur, comme quatre petits télémètres par pied. Sur une marche de 5 mm, sa course reste debout 27 et 28 fois sur 32, contre 20 et 23 quand il est aveugle. Il en fallait 28 sur chacune, et sur le plat une graine n’en garde que 28 debout sur 32, pour 29 demandés : le seuil est manqué de justesse. Le capteur est idéal ici ; le suivant aura le bruit d’un vrai.",
+   "reponse": null
+  },
+  "R-625": {
+   "id": "R-625",
+   "date": "2026-12-31",
+   "etat": "mur",
+   "resume": "Combien de gestes jamais appris notre méthode figée réussit-elle, sans aucun réglage ? Sept tâches publiques, une course de 16 millions de pas chacune : aucune. Sur la tâche du colis, son score dépasse dès 2 millions de pas le meilleur publié, obtenu à 5,7 millions, loin encore du seuil de réussite. Pour garder l’équilibre et ranger un livre, elle reste sous les meilleurs scores publiés, même avec deux à trois fois plus de pas. Sur la porte, 277 points (le seuil est à 600). Une graine par tâche : un balayage.",
    "reponse": null
   },
   "R-629": {
