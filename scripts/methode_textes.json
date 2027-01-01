@@ -2666,6 +2666,11 @@
       "fr": "Et si notre petit robot moyennait ses trois dernières mesures du sol, pour diviser le bruit ? Le bruit baisse, de 10 à 5,8 mm, mais l'avantage ne revient pas : +4, 0 et −5 robots sur 32. Le point mesuré avance avec le pied : la moyenne mélange du sol différent. La solution simple est écartée ; la suivante : apprendre d'un maître qui voit juste. Trois graines.",
       "en": "What if our small robot averaged its last three floor readings, to divide the noise? The noise drops, from 10 to 5.8 mm, but the advantage does not come back: +4, 0 and −5 robots out of 32. The measured point moves with the foot: the average mixes different ground. The simple fix is ruled out; next: learning from a teacher who sees right. Three seeds.",
       "src": "a06ebc5daa"
+    },
+    "R-637": {
+      "fr": "Notre humanoïde simulé sait ralentir sur ordre, mais toujours avec environ un pas de retard, un quart de seconde. Et si on lui annonçait la vitesse voulue un quart de seconde plus tôt ? Sans rien réapprendre, l'écart à la consigne tombe de 0,22 à 0,14 m/s ; sur sept politiques, toutes passent sous 0,15. L'apprendre avec l'annonce, 40 millions de pas de plus sur trois graines, n'ajoute rien : le retard est un temps de réaction. C'est donc au planificateur d'annoncer chaque geste un pas d'avance, et c'est gratuit.",
+      "en": "Our simulated humanoid can slow down on command, but always about one step late, a quarter of a second. What if we announced the wanted speed a quarter of a second earlier? With nothing relearned, the gap to the command drops from 0.22 to 0.14 m/s; out of seven policies, all go under 0.15. Learning with the announcement, 40 million more steps on three seeds, adds nothing: the lag is a reaction time. So it is the planner's job to announce each gesture one step ahead, and it is free.",
+      "src": "5a531f2ff3"
     }
   }
 }

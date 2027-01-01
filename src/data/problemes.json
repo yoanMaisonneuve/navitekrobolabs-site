@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2027-01-01 07:19",
+  "mis_a_jour": "2027-01-01 09:31",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -145,7 +145,8 @@
         "Remplir la mémoire d'un apprentissage sans le faire avancer (le critique et l'élan appris, l'acteur gelé), puis reprendre : la réception de notre grand humanoïde s'effondre quand même dès la reprise. La mémoire qui protège est celle d'un vrai entraînement (R-603).",
         "Réapprise depuis sa simple tenue debout, la réception de H1 fait de la course suivie d'un arrêt un vrai arrêt 140 et 92 fois sur 160, contre 85 avec celle d'aujourd'hui ; payer le moment de l'arrêt, lui, nuit ; deux graines (R-608).",
         "Acquis sur cinq graines : réapprise depuis sa simple tenue debout, la réception de H1 fait de la course suivie d'un arrêt un vrai arrêt 112 fois sur 160 en médiane (de 92 à 140), contre 85 et 57 avec celle d'aujourd'hui (R-620).",
-        "Repartir après un vrai arrêt ne s'apprend pas en reprenant la course : 40 millions de décisions de reprise effondrent le départ (27, 0 et 0 boucles sur 112 vrais arrêts) ; une banque de 1 947 arrêts réels le répare (93, 19 et 93), sans dépasser la course d'aujourd'hui posée telle quelle après l'arrêt (95) ; trois graines (R-626)."
+        "Repartir après un vrai arrêt ne s'apprend pas en reprenant la course : 40 millions de décisions de reprise effondrent le départ (27, 0 et 0 boucles sur 112 vrais arrêts) ; une banque de 1 947 arrêts réels le répare (93, 19 et 93), sans dépasser la course d'aujourd'hui posée telle quelle après l'arrêt (95) ; trois graines (R-626).",
+        "Annoncer la consigne de vitesse de la course de H1 un pas d'avance (12 décisions, 0,24 s) la fait suivre sous 0,15 m/s sans rien réapprendre : sept politiques sur sept (la politique de départ, 0,144 ; six continuations de 40 millions de pas, de 0,124 à 0,140). L'apprendre avec l'annonce n'ajoute rien (trois graines) : le retard d'un pas est un temps de réaction, l'avance revient au planificateur qui compose les gestes ; le mur de R-504 se ferme (R-637)."
       ],
       "en_cours": "La réception de H1 apprise de zéro avec le terme de la première seconde, ou la cause de l'effondrement lue dans la fumée.",
       "prochaine_attaque": "Le rythme de la course : chaque pied posé à mi-foulée de l'autre (R-480 a redressé le torse ; R-493 a équilibré le pied devant, pas le rythme, qui reste un galop ; payer l'instant des poses en reprise ne le défait pas, R-496 ; une course qui a déjà le rythme le garde, R-499) : suivre la consigne (ralentir en la suivant, s'arrêter sans tomber), puis le pas haut et le pivot du torse ; les bras au repos à l'arrêt viennent (R-484), le torse face aux hanches si l'on paie sa torsion (R-491) ; il reste le penché en arrière (27 à 31°) à payer, et la torsion au passage de la rampe ; sur H1, une politique à consigne d'arrêt et de reprise, comme N0.1 (R-482) ; sur N0.1, ce n'est pas le pied (la cheville jamais en butée) mais la politique (R-500) ; une mère debout à plat ne trouve pas la marche en 40 M : le bruit d'exploration d'un départ de zéro (R-507), ou la posture payée en marchant sur 487001.",
@@ -193,7 +194,8 @@
         "R-603",
         "R-608",
         "R-620",
-        "R-626"
+        "R-626",
+        "R-637"
       ],
       "pistes": [
         {

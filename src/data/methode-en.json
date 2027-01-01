@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2027-01-01 07:19",
- "n_etudes": 302,
+ "calcule": "2027-01-01 09:32",
+ "n_etudes": 303,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -500,6 +500,7 @@
   "H1|G04": {
    "etat": "acquis",
    "etudes": [
+    "R-637",
     "R-539",
     "R-532",
     "R-530",
@@ -2668,6 +2669,13 @@
    "etat": "mur",
    "resume": "What if our small robot averaged its last three floor readings, to divide the noise? The noise drops, from 10 to 5.8 mm, but the advantage does not come back: +4, 0 and −5 robots out of 32. The measured point moves with the foot: the average mixes different ground. The simple fix is ruled out; next: learning from a teacher who sees right. Three seeds.",
    "reponse": null
+  },
+  "R-637": {
+   "id": "R-637",
+   "date": "2027-01-01",
+   "etat": "score",
+   "resume": "Our simulated humanoid can slow down on command, but always about one step late, a quarter of a second. What if we announced the wanted speed a quarter of a second earlier? With nothing relearned, the gap to the command drops from 0.22 to 0.14 m/s; out of seven policies, all go under 0.15. Learning with the announcement, 40 million more steps on three seeds, adds nothing: the lag is a reaction time. So it is the planner’s job to announce each gesture one step ahead, and it is free.",
+   "reponse": "oui"
   }
  },
  "routes": [
@@ -3077,10 +3085,10 @@
    "front": "On H1, starting from standing into walking is free (R-424); stopping from 1 m/s holds on three new seeds (R-428), re-measured by the head: the robots are standing. On N0.1, a single policy with a command, and a reward that pays for standing still, stops at every moment of the step: 26 to 32 out of 32, over three seeds, without a sensor rule (R-447, R-451).",
    "brouillard": "From 2.2 m/s, H1 does not stop: neither by handing over (R-432; the robots we counted as stopped had their heads on the ground) nor by a binary command with standing still paid for (R-454: 0 out of 32 at every moment of the stride). A target speed that ramps down makes it stop advancing at every moment of the stride, 32 out of 32, but it runs in place (R-458); a tightened margin brings the run back (2.10 m/s, R-463), but it still runs in place; paying for the feet’s stillness does not make it still: it trots with a limp or comes apart (R-464); a receiving policy trained at the hand-over makes H1, launched, stand still at each of the 33 instants of its stride, 31 to 32 out of 32, without a step, in a twisted posture (R-470), which paying for posture after the stop straightens, except the arms (R-477), which the action space brings to rest little by little, the legs taking over balance, but their ramp twists the torso again on two seeds out of three (R-484); paying for the twist where the reward was flat keeps it square to the hips on both seeds, H1 leaning back 27 to 31° (R-491); N0.1 already stops still with a single policy (R-451, by the strict judge), and the same policy starts it walking again, at least 29 out of 32 at every instant, on unseen starts (R-482), but it does not stop upright (head against its stop, torso leaning); the head is held straight by the action space, but paying for the torso and flat feet under the stop does not move its posture (R-487), nor do its ankles held at the flat-foot angle: with the body leaning, its feet do not touch the ground flat and it falls at the stop (R-492); the ankle never reaches its stop: the policy raises the foot, and a parent standing with flat feet does not find walking in 40 M (R-500); the same receiving policy does not carry over to N0.8 walking with the box (0 out of 23, R-472); the run, stop, run-again loop closes on H1 by composition, at least 20 out of 32 at every instant (R-478), but its run is a sideways gallop; paying for the torso facing the run straightens it (13° instead of 57°), not the stride, which stays a gallop, right leg leading (R-480); paying for the share of time each foot is in front evens it out (55 to 59%), but the rhythm stays a gallop: the right foot lands just after the left, then a single flight (R-493); paying for the timing of the landings, resuming from it, does not undo that gallop (R-496); a run that already has the rhythm keeps it under the same terms, taking the target speed and the torso facing the run: two flights per stride, high-stepping, the torso pivoting at each stride (R-499); but it follows the speed command poorly, and 40 M more only bring the gap from 0.52 down to 0.40 m/s: a plateau (R-504). The walk with the human form does not start from the standing pose (R-424).",
    "brut": false,
-   "n": 51,
+   "n": 52,
    "compte": {
     "acquis": 7,
-    "score": 21,
+    "score": 22,
     "mur": 21,
     "processeur-": 1,
     "ouverte": 1
@@ -3289,6 +3297,10 @@
     {
      "id": "R-626",
      "etat": "mur"
+    },
+    {
+     "id": "R-637",
+     "etat": "score"
     }
    ]
   },
@@ -3942,7 +3954,8 @@
    "R-611",
    "R-628",
    "R-634",
-   "R-636"
+   "R-636",
+   "R-637"
   ],
   "brut": false
  },
