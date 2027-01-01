@@ -2605,6 +2605,11 @@
       "fr": "La vitesse dite « prédite » de nos robots neufs, avant tout entraînement, l'était-elle ? Lu dans le code : non. Elle se calcule de la seule taille du corps (1,05 fois sa vitesse de Froude), puis la récompense paie le robot pour la tenir. Nos robots tiennent donc, sans réglage, la consigne qu'on leur donne : utile, mais ce n'est pas une prédiction. Seuls leurs prix d'apprentissage en étaient. Nous avons corrigé chaque phrase qui le disait.",
       "en": "Was the speed we called \"predicted before any training\" for our new robots really predicted? Read in the code: no. It is computed from the body's size alone (1.05 times its Froude speed), then the reward pays the robot to hold it. So our robots hold, with no tuning, the target they are given: useful, but not a prediction. Only their training prices were predictions. We corrected every sentence that said otherwise.",
       "src": "3b4a1188de"
+    },
+    "R-626": {
+      "fr": "Après un vrai arrêt, notre grand humanoïde peut-il repartir en course sans tomber ? Nous avons repris sa course 40 millions de décisions, avec et sans une banque de 1 947 arrêts réels. Sans la banque, la reprise lui fait perdre le départ : 27, 0 et 0 départs réussis sur 112. Avec, il en retrouve 93, 19 et 93 ; mais sa course d'aujourd'hui, posée telle quelle après l'arrêt, en réussit déjà 95. Repartir ne s'apprend pas ainsi. Trois graines.",
+      "en": "After a true stop, can our large humanoid restart running without falling? We resumed its run for 40 million decisions, with and without a bank of 1,947 real stops. Without the bank, the resumption makes it lose the restart: 27, 0 and 0 successful restarts out of 112. With it, it gets back to 93, 19 and 93; but today's run, placed as is after the stop, already succeeds 95 times. Restarting is not learned this way. Three seeds.",
+      "src": "91921d0e04"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-31 21:50",
- "n_etudes": 292,
+ "calcule": "2026-12-31 21:56",
+ "n_etudes": 293,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -440,6 +440,7 @@
   "H1|G01": {
    "etat": "acquis",
    "etudes": [
+    "R-626",
     "R-620",
     "R-608",
     "R-603",
@@ -2570,6 +2571,13 @@
    "etat": "sans_objet",
    "resume": "La vitesse dite « prédite » de nos robots neufs, avant tout entraînement, l’était-elle ? Lu dans le code : non. Elle se calcule de la seule taille du corps (1,05 fois sa vitesse de Froude), puis la récompense paie le robot pour la tenir. Nos robots tiennent donc, sans réglage, la consigne qu’on leur donne : utile, mais ce n’est pas une prédiction. Seuls leurs prix d’apprentissage en étaient. Nous avons corrigé chaque phrase qui le disait.",
    "reponse": null
+  },
+  "R-626": {
+   "id": "R-626",
+   "date": "2026-12-31",
+   "etat": "mur",
+   "resume": "Après un vrai arrêt, notre grand humanoïde peut-il repartir en course sans tomber ? Nous avons repris sa course 40 millions de décisions, avec et sans une banque de 1 947 arrêts réels. Sans la banque, la reprise lui fait perdre le départ : 27, 0 et 0 départs réussis sur 112. Avec, il en retrouve 93, 19 et 93 ; mais sa course d’aujourd’hui, posée telle quelle après l’arrêt, en réussit déjà 95. Repartir ne s’apprend pas ainsi. Trois graines.",
+   "reponse": null
   }
  },
  "routes": [
@@ -2979,11 +2987,11 @@
    "front": "Sur H1, démarrer de debout vers la marche est gratuit (R-424) ; l’arrêt depuis 1 m/s tient sur trois graines neuves (R-428), re-mesuré par la tête : les robots sont debout. Sur N0.1, une seule politique avec une consigne, et une récompense qui paie l’immobilité, s’arrête à tous les instants du pas : 26 à 32 sur 32, sur trois graines, sans règle de capteur (R-447, R-451).",
    "brouillard": "Depuis 2,2 m/s, H1 ne s’arrête pas : ni par le passage de main (R-432 ; les robots qu’on comptait arrêtés avaient la tête au sol), ni par une consigne binaire, l’immobilité payée (R-454 : 0 sur 32 à chaque instant de la foulée). Une vitesse visée qui descend en rampe le fait cesser d’avancer à tous les instants de la foulée, 32 sur 32, mais il court sur place (R-458) ; une marge resserrée rend la course (2,10 m/s, R-463), mais il court toujours sur place ; payer l’immobilité des pieds ne l’immobilise pas : il trottine en boitant ou se défait (R-464) ; une réception apprise au relais immobilise H1 lancé à chacun des 33 instants de la foulée, 31 à 32 sur 32, sans un pas, dans une posture tordue (R-470), que la posture payée après l’arrêt redresse, sauf les bras (R-477), que l’espace d’action met au repos peu à peu, les jambes prenant l’équilibre, mais leur rampe retord le torse sur deux graines sur trois (R-484) ; payer la torsion là où la récompense était plate le garde face aux hanches sur les deux graines, H1 penché en arrière de 27 à 31° (R-491) ; N0.1 s’arrête déjà immobile par une seule politique (R-451, au juge strict), et la même politique le fait repartir, au moins 29 sur 32 à chaque instant, sur des départs jamais vus (R-482), mais il ne s’arrête pas droit (la tête contre sa butée, le torse penché) ; la tête se tient droite par l’espace d’action, mais payer le torse et les pieds à plat sous l’arrêt ne déplace pas sa posture (R-487), ni ses chevilles tenues à l’angle du pied à plat : le corps penché, ses pieds ne touchent pas le sol à plat et il tombe à l’arrêt (R-492) ; la cheville n’est jamais en butée : c’est la politique qui dresse le pied, et une mère debout pieds à plat ne trouve pas la marche en 40 M (R-500) ; la même réception ne passe pas à N0.8 qui marche avec la boîte (0 sur 23, R-472) ; la boucle courir, s’arrêter, repartir se ferme sur H1 par composition, au moins 20 sur 32 à chaque instant (R-478), mais sa course est un galop de côté ; payer le torse face à la course le redresse (13° au lieu de 57°), pas la foulée, qui reste un galop, la jambe droite en tête (R-480) ; payer la part du temps où chaque pied est devant l’équilibre (55 à 59 %), mais le rythme reste un galop : le pied droit se pose juste après le gauche, puis un seul vol (R-493) ; payer l’instant des poses en reprise ne défait pas ce galop (R-496) ; une course qui a déjà le rythme le garde sous les mêmes termes, en prenant la vitesse visée et le torse face à la course : deux vols par foulée, au pas haut, le torse qui pivote à chaque foulée (R-499) ; mais elle suit mal la consigne de vitesse, et 40 M de plus ne ramènent l’écart que de 0,52 à 0,40 m/s : un plateau (R-504). La marche avec la forme ne démarre pas de la pose debout (R-424).",
    "brut": false,
-   "n": 50,
+   "n": 51,
    "compte": {
     "acquis": 7,
     "score": 21,
-    "mur": 20,
+    "mur": 21,
     "processeur-": 1,
     "ouverte": 1
    },
@@ -3187,6 +3195,10 @@
     {
      "id": "R-620",
      "etat": "acquis"
+    },
+    {
+     "id": "R-626",
+     "etat": "mur"
     }
    ]
   },
@@ -3822,7 +3834,8 @@
   ],
   "depuis": [
    "R-629",
-   "R-630"
+   "R-630",
+   "R-626"
   ],
   "brut": false
  },
