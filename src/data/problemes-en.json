@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-31 21:56",
+  "mis_a_jour": "2026-12-31 22:06",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -359,7 +359,8 @@
         "The true price of an acquired skill also counts the runs that searched for the right recipe: in median 12 hours of tower time, 9 studies and five and a half days, 8 times the last training alone; and that price does not yet fall from one skill to the next (R-615).",
         "On a body twice too weak to stand on one foot, the price of learning to walk escapes all our rules: 96 million steps for one seed, when the rule written for this regime said 55, and the other seed does not get there in 115; two seeds (R-609).",
         "Blind, on two bodies drawn at random after writing our rules, the price of learning to walk lands within 5% and 0.4%, a constant within 55% and 46%; over 17 cases, our rules beat the constant, narrowly; two bodies, to be redone further out (R-618).",
-        "Further from the bodies our rules know, the price is predicted less well: blind, on three new bodies, an 18% error for a heavy backpack, a long shin that does not learn within the budget, and once the constant closer; over 19 cases, our rules still beat it (R-621)."
+        "Further from the bodies our rules know, the price is predicted less well: blind, on three new bodies, an 18% error for a heavy backpack, a long shin that does not learn within the budget, and once the constant closer; over 19 cases, our rules still beat it; at n = 3 bodies, to be finished (R-621).",
+        "To read these lines together: R-552 compared a single quantity from the examination with the constant, and lost; R-613 to R-621 compare the price rules written since (the power demanded at the knee, the body's family), which beat the constant narrowly, over 15 to 19 cases, with no safe margin: the price is predicted a little, not yet well (the session, 31 December)."
       ],
       "en_cours": "A price rule for bodies limited in strength only; the cost bank (R-558).",
       "prochaine_attaque": "Test the invariance on a movement that is not locomotion.",
