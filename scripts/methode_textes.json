@@ -1323,6 +1323,17 @@
         "legende": "Simulated. Our small robot N0.1 (37.5 cm) runs toward a 5 mm step, from the same start and the same training seed: on the left knowing nothing of the floor, on the right with eight readings of the floor height ahead of its feet (the green dots). In the first two starts, the blind one falls on the step and the one that sees passes; in the third, both pass; in the last, the one that sees falls. Over 32 starts, 27 stay standing with sight against 20 blind for this seed, 28 against 23 for a second one; 28 were needed on each, and the flat of the second keeps 28 where 29 were required: narrowly. The simulated sensor has 1 mm of noise; a real one is less precise, that is the next study."
       },
       "src": "80222b0076"
+    },
+    "R-629": {
+      "fr": {
+        "titre": "Il pousse une porte qu'il faudrait tirer",
+        "legende": "Simulé. Devant la porte de HumanoidBench, qui s'ouvre vers lui, notre grand humanoïde à mains l'atteint en une demi-seconde, baisse la poignée (de la main gauche, ou du coude, de côté) et reste appuyé contre le battant. La porte ne s'ouvre jamais de plus de 1,1° : la part de la récompense qui paie l'ouverture reste à 0 sur 450 points, pendant que celle qui paie d'avancer monte. La récompense l'enferme là : reculer pour tirer lui coûterait des points avant d'en rapporter. Deux politiques de 150 et 80 millions de pas."
+      },
+      "en": {
+        "titre": "It pushes a door it should pull",
+        "legende": "Simulated. Facing the HumanoidBench door, which opens toward it, our large humanoid with hands reaches it in half a second, pushes the handle down (with its left hand, or sideways with its elbow) and stays leaning against the door leaf. The door never opens more than 1.1°: the part of the reward that pays for opening stays at 0 out of 450 points, while the part that pays for moving forward rises. The reward locks it there: stepping back to pull would cost points before earning any. Two policies of 150 and 80 million steps."
+      },
+      "src": "a05e2986e6"
     }
   },
   "etudes": {

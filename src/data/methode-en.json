@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-31 21:56",
+ "calcule": "2026-12-31 21:59",
  "n_etudes": 293,
  "cases_possibles": 81,
  "compte": {
@@ -3840,6 +3840,15 @@
   "brut": false
  },
  "films": [
+  {
+   "etude": "R-629",
+   "src": "/methode/films/porte-r629.mp4",
+   "affiche": "/methode/films/porte-r629-affiche.jpg",
+   "titre": "It pushes a door it should pull",
+   "legende": "Simulated. Facing the HumanoidBench door, which opens toward it, our large humanoid with hands reaches it in half a second, pushes the handle down (with its left hand, or sideways with its elbow) and stays leaning against the door leaf. The door never opens more than 1.1°: the part of the reward that pays for opening stays at 0 out of 450 points, while the part that pays for moving forward rises. The reward locks it there: stepping back to pull would cost points before earning any. Two policies of 150 and 80 million steps.",
+   "largeur": 1280,
+   "hauteur": 720
+  },
   {
    "etude": "R-624",
    "src": "/methode/films/regard-marche-r624.mp4",
