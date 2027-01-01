@@ -1,7 +1,7 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-31 19:09",
+ "calcule": "2026-12-31 19:39",
  "n_etudes": 290,
  "cases_possibles": 81,
  "compte": {
@@ -2500,32 +2500,11 @@
    "resume": "La boîte glisse-t-elle dans les mains de notre petit robot à cause de la simulation elle-même ? En partie : avec un frottement plus ferme, elle avance d’un tiers de moins, et les pertes à l’arrêt disparaissent. Mais deux tiers du glissement restent sous tous les réglages : c’est la façon dont il tient la boîte qu’il faut changer.",
    "reponse": null
   },
-  "R-610": {
-   "id": "R-610",
-   "date": "2026-12-30",
-   "etat": "sans_objet",
-   "resume": "De combien peut-on raccourcir nos essais sans changer leur conclusion ? Relues à 5, 10, 20, 30, 50 et 75 % de leur budget, 27 de nos études avaient déjà leur conclusion finale, en médiane, à 20 % ; les « non » se lisent plus tôt que les « oui ». Mais un « non » lu tôt n’est pas un « non » : deux études qui ont fini par réussir disaient « non » au début. La seule règle sans erreur n’arrête que sur un « oui » stable, et elle n’aurait sauvé qu’environ 9 h de tour en deux semaines. Le vrai levier : juger nos robots en route, à 30 et 50 % de chaque essai ; 62 de nos études ne se jugeaient qu’à la fin. Le prix d’une conclusion, lui, a déjà baissé de 276 à 57 minutes de tour en deux semaines.",
-   "reponse": null
-  },
-  "R-613": {
-   "id": "R-613",
-   "date": "2026-12-30",
-   "etat": "sans_objet",
-   "resume": "Nos règles du prix d’apprendre font-elles mieux qu’une constante ? Notées honnêtement, un seul modèle par cas, celui choisi avant l’essai, sur 15 cas : elles se trompent d’un facteur 1,38 en moyenne, une constante d’un facteur 1,68. Mieux, mais pas encore au-delà du hasard, et presque à égalité si l’on retire notre grand humanoïde, où la règle était simple. Il faudrait environ sept cas de plus pour trancher, ou un test à l’aveugle sur des corps neufs.",
-   "reponse": null
-  },
   "R-596": {
    "id": "R-596",
    "date": "2026-12-30",
    "etat": "acquis",
    "resume": "Notre petit robot peut-il apprendre à courir par-dessus une marche de 5 mm, sans rien voir, en s’entraînant sur des sols à marches ? Un peu : il reste debout 24 et 21 fois sur 32, contre 18 et 19 pour son jumeau entraîné sur le plat, et sa course sur le plat reste intacte (32 sur 32, 65 cm/s). Mais c’est loin des 28 visés : à l’aveugle, 80 millions de pas ne suffisent pas. La suite : des marches qui montent à mesure qu’il tient, ou lui donner à voir le sol. Deux graines, à confirmer.",
-   "reponse": null
-  },
-  "R-615": {
-   "id": "R-615",
-   "date": "2026-12-30",
-   "etat": "sans_objet",
-   "resume": "Que coûte vraiment un geste appris, quand on compte aussi les essais qui ont cherché la bonne recette ? Sur les 12 gestes acquis de notre carte : en médiane 12 heures de tour, 9 études et 5 jours et demi, 8 fois le dernier entraînement qui a réussi. La marche de H1 a coûté 40 heures et 17 études, celle de notre petit robot 33 heures. Et ce prix ne baisse pas encore d’un geste au suivant : notre méthode n’apprend pas plus vite quand on compte le chercheur. Nous traçons désormais les deux courbes côte à côte.",
    "reponse": null
   },
   "R-606": {
@@ -2534,14 +2513,6 @@
    "etat": "score",
    "resume": "Les jambes de notre grand humanoïde tournent cinq fois plus qu’un coureur humain ramené à sa taille. Si on le paie pour qu’elles tournent moins, ses bras descendent-ils d’eux-mêmes ? Ses jambes tournent un peu moins (de 10 et 20 %, il en fallait 15 sur les deux), sa course tient, mais ses bras perdent leur balancier : chez lui, la jambe et le bras se compensent, et en calmer un éteint l’autre. Deux graines, à confirmer.",
    "reponse": null
-  },
-  "R-616": {
-   "id": "R-616",
-   "date": "2026-12-30",
-   "etat": "sans_objet",
-   "resume": "l’état « interrompu » n’arrêtait rien; trois outils écrits et essayés (lire en route : 100 valeurs sur 100 contre le juge de R-428; l’arrêt : 16 contrôles sur 16, 3,2 s; la règle : 0 erreur sur 27); la décision 25 corrigée (lire à chaque sauvegarde)",
-   "reponse": null,
-   "brut": true
   },
   "R-608": {
    "id": "R-608",
@@ -2564,14 +2535,6 @@
    "resume": "Notre méthode, figée, sans aucun réglage de chercheur, touche-t-elle des gestes encore jamais appris ? Elle n’a pu en essayer que 4 sur 49 : les autres n’avaient aucune tâche dans notre code. Le goulot était le banc d’essai, pas la méthode. Sur ce qu’elle a couru, notre robot N0.8 apprend à se tenir debout en 4 millions de pas. Nous avons depuis porté onze tâches publiques de plus.",
    "reponse": null
   },
-  "R-614": {
-   "id": "R-614",
-   "date": "2026-12-30",
-   "etat": "sans_objet",
-   "resume": "D : la porte fermée; les deux vérifications sous Warp passent, l’apprentissage de window déborde (7 débordements nefc, 25 mondes non finis); basketball au banc, window à corriger",
-   "reponse": null,
-   "brut": true
-  },
   "R-620": {
    "id": "R-620",
    "date": "2026-12-30",
@@ -2579,55 +2542,18 @@
    "resume": "La réception réapprise de notre grand humanoïde tient-elle sur cinq essais d’apprentissage, pas seulement sur deux ? Oui : après une course à 2,2 m/s, il s’arrête vraiment, les deux pieds au sol et le tronc immobile, 112 fois sur 160 en médiane (de 92 à 140), contre 85 et 57 avec la réception d’aujourd’hui. C’est désormais un acquis, mesuré sur cinq graines.",
    "reponse": null
   },
-  "R-617": {
-   "id": "R-617",
-   "date": "2026-12-31",
-   "etat": "sans_objet",
-   "resume": "D : h1-door, h1-package, h1hand-balance_hard et h1hand-bookshelf_simple vérifiées sous Warp; h1hand-package (nefc 1 105 pour 1 024) et h1hand-push ratent",
-   "reponse": null,
-   "brut": true
-  },
-  "R-618": {
-   "id": "R-618",
-   "date": "2026-12-31",
-   "etat": "sans_objet",
-   "resume": "Peut-on dire, avant de lancer l’entraînement, ce que coûtera d’apprendre à marcher à un robot que personne n’a choisi ? Nous avons écrit nos règles d’abord, puis tiré deux corps au hasard. Pour le premier, la règle disait 49 millions de pas : il en a payé 48 et 46. Pour le second, elle disait 17 : il en a payé 16 et 18. Une simple constante se trompait de moitié. Deux corps seulement, proches de ceux que nos règles connaissaient : à refaire plus loin.",
-   "reponse": null
-  },
   "R-619": {
    "id": "R-619",
    "date": "2026-12-31",
    "etat": "mur",
-   "resume": "Notre méthode, figée, apprend-elle à ouvrir une porte avec un vrai budget ? Notre grand humanoïde à mains s’est entraîné 150 millions de pas, deux fois, sur la tâche publique de la porte : 321 et 342 points, pour un seuil de 600. Pas encore la porte ouverte, mais déjà au-delà des meilleurs résultats publiés sur cette tâche (180). Deux graines.",
+   "resume": "Notre méthode, figée, apprend-elle à ouvrir une porte avec un vrai budget ? Notre grand humanoïde à mains s’est entraîné 150 millions de pas, deux fois, sur la tâche publique de la porte : au mieux 321,6 et 342,1 points, pour un seuil de 600. Pas encore la porte ouverte. Le meilleur résultat publié sur cette tâche est à 180 points, mais mesuré à 2 millions de pas : nous en avons pris 75 fois plus. Deux graines.",
    "reponse": null
-  },
-  "R-621": {
-   "id": "R-621",
-   "date": "2026-12-31",
-   "etat": "sans_objet",
-   "resume": "Et plus loin des corps que nos règles connaissent ? Trois robots tirés au hasard après avoir écrit nos règles. Un robot au sac de 3 kg : la règle disait 69 millions de pas, il en a payé 82 et 84. Un robot aux tibias très longs : la règle disait 39, il n’a pas appris dans les 80 que nous lui donnions. Un robot plus grand : la règle disait 34, il en a payé 30 et 20, plus près d’une simple constante. Nos règles battent encore la constante sur 19 cas, mais leur forme est à reprendre loin des bases.",
-   "reponse": null
-  },
-  "R-623": {
-   "id": "R-623",
-   "date": "2026-12-31",
-   "etat": "sans_objet",
-   "resume": "package et push passent sous Warp (nefc 820 et 1 002 pour 1 792; aucun débordement); window N, non courue",
-   "reponse": null,
-   "brut": true
   },
   "R-624": {
    "id": "R-624",
    "date": "2026-12-31",
-   "etat": "acquis",
-   "resume": "Et si notre petit robot voyait le sol devant ses pieds ? Nous lui avons donné huit mesures de hauteur, comme quatre petits télémètres par pied. Sur une marche de 5 mm, sa course reste debout 27 et 28 fois sur 32, contre 20 et 23 quand il est aveugle. Il en fallait 28, et sur le plat une graine perd un robot : de justesse. Le capteur est idéal ici ; le suivant aura le bruit d’un vrai.",
-   "reponse": null
-  },
-  "R-625": {
-   "id": "R-625",
-   "date": "2026-12-31",
-   "etat": "sans_objet",
-   "resume": "Combien de gestes jamais appris notre méthode figée réussit-elle, sans aucun réglage ? Sept tâches publiques, une course de 16 millions de pas chacune : aucune. Mais elle dépasse déjà le meilleur résultat publié pour porter un colis, passe 270 points sur la porte, et s’approche des meilleurs résultats pour garder l’équilibre et ranger un livre. Une graine par tâche : un balayage.",
+   "etat": "score",
+   "resume": "Et si notre petit robot voyait le sol devant ses pieds ? Nous lui avons donné huit mesures de hauteur, comme quatre petits télémètres par pied. Sur une marche de 5 mm, sa course reste debout 27 et 28 fois sur 32, contre 20 et 23 quand il est aveugle. Il en fallait 28 sur chacune, et sur le plat une graine n’en garde que 28 debout sur 32, pour 29 demandés : le seuil est manqué de justesse. Le capteur est idéal ici ; le suivant aura le bruit d’un vrai.",
    "reponse": null
   }
  },
@@ -3425,8 +3351,8 @@
    "brut": false,
    "n": 22,
    "compte": {
-    "acquis": 9,
-    "score": 3,
+    "acquis": 8,
+    "score": 4,
     "processeur+": 5,
     "mur": 2,
     "processeur-": 2,
@@ -3519,7 +3445,7 @@
     },
     {
      "id": "R-624",
-     "etat": "acquis"
+     "etat": "score"
     }
    ]
   },
@@ -3812,8 +3738,8 @@
   }
  ],
  "boussole": {
-  "date": "2026-12-30 15:29",
-  "apres": "R-604",
+  "date": "2026-12-31 19:24",
+  "apres": "R-625",
   "lecture": [
    "La méthode tient sur quatre corps pour la marche, avec la forme d’un humain (H1, H1 avec mains, N0.1, N2), mais quatre corps sur cinq dérivent de côté en marchant (jusqu’à 87 cm en 10 s, R-580) ; payer la position de côté les redresse (R-581), et le juge ne compte la dérive que depuis le 30 décembre. Le prix de la marche ne se prédit pas encore en général : une constante faisait aussi bien que notre examen (R-552) ; une règle tient dans la famille de G80 (R-582), pas hors d’elle (R-586).",
    "Trois murs sont tombés les 25 et 26 décembre par un diagnostic, pas par du budget : la course de N0.1 bute sur la force de ses servos (R-438) ; la boîte de N0.8 glissait parce que sa pince était trop faible (R-442, R-448) ; l’arrêt de N0.1 s’apprend dès que la récompense paie l’immobilité (R-451).",
@@ -3831,41 +3757,27 @@
    "Le 30 décembre, à 7 h. Le pied long de N0.1 ne coûte pas la course une fois réapprise : 32 et 30 debout sur 32, à 64 cm/s, comme sur son pied (R-575) ; mais sa pointe frotte le sol en courant, et la tenue de la marche reste à apprendre (R-584, en file) : la décision du pied approche. La course de H1 va droit parce que sa récompense paie la vitesse de côté, celle de nos marches non (R-591) : c’est le mécanisme du crabe, mis à l’épreuve sur une marche (R-592). Et une marge mince n’a pas tenu : sur sept graines neuves, faire partir le milieu d’abord n’aide plus le planificateur en médiane (R-590) ; notre règle reste devant, mais nous ne savons plus pourquoi. Trois études de ce jour, trois lectures plus justes que les précédentes. (Le film de R-575 corrige : la pointe ne frotte pas en l’air ; elle quitte le sol 80 ms après le reste du pied, à la fin de la poussée.) (Puis, sur dix graines comme la règle le voulait, l’autre réponse : le gain du milieu d’abord revient, du même sens, cinq fois plus petit, pas séparé du hasard ; R-590, n = 10.)",
    "Le 30 décembre, vers 9 h. Le pied long de N0.1 ne coûte plus rien de mesuré : sa pointe se lève en vol (5 à 6 mm, R-593), et une marche au sol ne le départage pas du pied d’origine jusqu’à 5 mm (R-594) ; reste la tenue de la marche (R-584, en file). Mais R-594 montre une limite plus grande que le pied : aucune de nos courses ne passe une marche de 5 mm, elles tombent en se posant dessus ; la course doit apprendre les obstacles (R-596, en préparation). Les bras de H1 : les payer plus longtemps ne les descend plus, et sans paiement ils remontent (R-576) : la cause est dans la torsion des jambes (R-595, en préparation). Et trois fois ce matin, nous avons publié une lecture trop vite (le nom d’une mesure, une correction lue de même, un verdict partiel) ; chaque fois, la mesure suivante l’a corrigée, et une garde est née (E260 à E262).",
    "Le 30 décembre, vers 11 h. Le pied de N0.1 est tranché par la mesure, la décision au fondateur : ce qui tenait la poussée dans le dos, c’était l’apprentissage, pas la semelle ; poussé pendant qu’il apprend, le robot tient sur l’un ou l’autre pied (R-584). Le crabe se corrige : payer la position de côté fait marcher l’échassier droit, sans rien lui coûter (R-581) ; le petit robot suit (R-599, en file). Le prix de la marche se prédit sur un corps neuf de la famille de G80, à 8 % près (R-582), mais pas sur un corps d’une autre famille, limité en force seulement, qui tient pourtant la vitesse de sa référence (R-586). Et la boîte de N0.8 ne part pas sur le choc d’un pas : elle est remise décentrée au relais, puis glisse (R-597, la question du fondateur).",
-   "Le 30 décembre, l’après-midi. La question du fondateur sur la boîte de N0.8 a sa réponse, en quatre études : ni le choc d’un pas ni la pince (R-597, R-598) ; le robot commençait à une distance variable de la boîte et la prenait décentrée ; placé toujours à la même distance, sans rien réapprendre, sa chaîne complète passe de 84 à 109 sur 128 (R-601) ; et la banque de porter n’y ajoute rien, une fois rejugée sur 128 départs (R-604). L’oubli à la reprise était la mémoire perdue de l’entraînement (R-588) : toute reprise la garde désormais. Des trois façons de payer le côté, la position seule redresse sans rien coûter (R-581, R-592). Un genou plus bas ne libère pas les bras de H1 (R-595). Et deux lectures sont tombées à l’épreuve : la marge des bouts ne prédit pas hors échantillon (R-600, R-602) ; le gain de la banque ne tenait que sur 32 départs (R-585, R-604). Rejuger sur plus de départs avant de croire est devenu une habitude."
+   "Le 30 décembre, l’après-midi. La question du fondateur sur la boîte de N0.8 a sa réponse, en quatre études : ni le choc d’un pas ni la pince (R-597, R-598) ; le robot commençait à une distance variable de la boîte et la prenait décentrée ; placé toujours à la même distance, sans rien réapprendre, sa chaîne complète passe de 84 à 109 sur 128 (R-601) ; et la banque de porter n’y ajoute rien, une fois rejugée sur 128 départs (R-604). L’oubli à la reprise était la mémoire perdue de l’entraînement (R-588) : toute reprise la garde désormais. Des trois façons de payer le côté, la position seule redresse sans rien coûter (R-581, R-592). Un genou plus bas ne libère pas les bras de H1 (R-595). Et deux lectures sont tombées à l’épreuve : la marge des bouts ne prédit pas hors échantillon (R-600, R-602) ; le gain de la banque ne tenait que sur 32 départs (R-585, R-604). Rejuger sur plus de départs avant de croire est devenu une habitude.",
+   "Le 30 décembre, de 15 h à 18 h. Payé, le genou de H1 descend (le pied droit de 0,79 et 0,67 m à 0,39 et 0,37 m), mais le lacet des jambes ne baisse presque pas (0,95 et 0,89 fois le témoin) et les bras perdent leur balancier (l’opposition à 0,19 et 0,30 contre 0,56 et 0,55) : la torsion des jambes ne vient pas de la hauteur du genou (R-595, à n = 2). Sur N0.8, la boîte ne se perd pas au freinage : elle avance de 14,5 mm dans les mains pendant tout le portage et arrive au bord quand la rampe commence ; freiner plus doucement en perd davantage (35 et 13 boîtes perdues au freinage contre 6, R-605). Aucun contact plus ferme ne ramène cette avance sous 5 mm (au moins 8 mm restent, les deux tiers) ; les boîtes perdues à l’arrêt disparaissent, elles, sous un contact plus ferme : cette part était un artefact de la simulation, et la chaîne ne monte pas (de 96 à 108 sur 128, contre 109, R-607). Sur N0.1, la dérive de côté est petite et change d’une course à l’autre (de 7 à 28 cm, même recette, même graine) : payer la position de côté n’y est pas nécessaire, l’effet n’est pas montré (R-599, à n = 2). La course de N0.1 apprise à l’aveugle sur des marches de 0 à 8 mm (80 M) ne passe pas la marche de 5 mm : 24 et 21 debout sur 32, contre 18 et 19 pour son témoin, il en fallait 8 de plus ; le plat ne perd rien (R-596, à n = 2). Et la reprise de la réception de H1 sur une sauvegarde à la mémoire remplie s’effondre au dégel (474,9 à 18,4) : la leçon de R-588 ne passe pas par une sauvegarde (R-603, quatre courses annulées à la fumée).",
+   "Le 30 décembre, le soir. À la demande du fondateur de raccourcir les essais : un verdict se lit en médiane à 20 % du budget (les non à 20 %, les oui à 40 %), mais un non lu tôt n’est pas un non (R-428 et R-438 ont fini par oui) ; on lit donc en route et l’on n’arrête que sur un oui stable (R-610 : 27 études lues, 62 sur 117 ne se jugeaient que sur leur finale ; la règle, choisie après avoir vu ces 27 études, se juge sur les dix prochaines qui la déclarent). Écrite avec des points de lecture à 30 et 50 %, elle n’arrêtait jamais rien : on lit chaque sauvegarde, au moins à chaque dixième du budget ; les trois outils tiennent à l’essai (100 valeurs sur 100 contre le juge de R-428, 16 contrôles sur 16 pour l’arrêt, 0 erreur sur 27 pour la règle), la chaîne réelle n’est éprouvée qu’à blanc (R-616). Le prix de la marche contre une constante : sur 15 cas, nos règles se trompent d’un facteur 1,38 en moyenne, une constante d’un facteur 1,68 ; l’intervalle touche 0, et l’avantage tient presque tout à H1 avec mains (hors de lui, 0,42 contre 0,49 : à égalité) ; seul un test à l’aveugle sur des corps neufs dira le reste (R-613, à n = 15). Compté avec le chercheur, une case acquise coûte en médiane 12,4 h de tour, 9 études et 5,5 jours, 8,3 fois l’étude qui réussit ; la courbe du coût d’une case ne baisse pas dans le temps (R-615). Pour les bras de H1 : payer la torsion des jambes ne la baisse pas de 15 % sur les deux graines (0,905 et 0,795 fois le témoin) et éteint le balancier des bras (l’opposition de 0,546 à 0,474 et de 0,582 à 0,464) : la jambe et le bras se compensent ; la course tient (R-606, à n = 2). Le vrai arrêt de H1 par la composition (le juge de R-587) avance : la réception réapprise depuis la politique debout, sans le terme de la première seconde, bat celle d’aujourd’hui (140 et 92 vrais arrêts sur 160 contre 85, R-608) et tient sur cinq graines, 112 sur 160 en médiane, de 92 à 140 (R-620). Le terme de la première seconde, lui, nuit : le robot s’arrête plus tôt, mais pas vrai (53 et 20 vrais arrêts contre 140 et 92, R-608, à n = 2). La courbe d’une graine aux sauvegardes n’est pas monotone (0, 0, 22, 92, 22, 47, 116) : un non lu tôt se serait trompé (R-620). Restent les bras levés après l’arrêt (R-620).",
+   "Le 30 décembre, tard, jusqu’au 31 décembre au matin. Le prix d’un corps limité en force seulement (N2G14) : une graine atteint 700 à 96,0 M, l’autre n’y arrive pas en 115 M (428,8, des robots debout à 0,38 m/s) ; la règle en disait 55,19 (de 42,45 à 71,74). Au-delà de f1 = 2,27, le prix monte plus vite que la droite et varie d’une graine à l’autre ; l’examen, lui, tient ses cinq prédictions (R-609, à n = 2). À l’aveugle, sur deux corps tirés après le sceau, le modèle principal tombe à 4,5 % et 0,4 % près (un sac de 2,23 kg : 49,21 M prédits, 48,07 et 46,01 mesurés ; N2 à 1,18 : 17,00 prédits, 16,02 et 18,09), la constante à 55 % et 46 % ; sur 17 cas, l’intervalle de la différence est sous 0, de justesse (R-618, à n = 2, à finir). Plus loin des bases, il tient moins bien : sur trois corps, le modèle en gagne deux (un sac de 2,97 kg : 69,41 prédits, 82,08 et 84,05 mesurés ; un tibia plus long de 0,17 m : 39,31 prédits, au-delà de 80 M pour les deux graines, un prix censuré), la constante un (N2 à 1,29 : 33,66 prédits, 30,08 et 20,05) ; l’erreur moyenne passe de 0,02 à 0,24, et sur 19 cas l’intervalle reste sous 0 (de −0,453 à −0,028) (R-621, à n = 3, à finir). Le banc public, HumanoidBench : une méthode figée, sans opérateur, touche une case neuve, N0.8 debout (800 à 4,03 M, 806,4 au mieux, une graine) ; c’est le geste le plus simple, la case est au score et sa forme n’est pas lue ; et 45 des 49 cases du brouillard n’avaient aucune tâche dans notre code : le goulot est le banc (R-612). Basketball passe sa vérification sous Warp ; window ne la passe pas (7 débordements de contraintes dans le premier million de pas, jusqu’à 25 mondes non finis : l’outil est instable) (R-614). Quatre tâches de plus passent (h1-door, h1-package, h1hand-balance_hard, h1hand-bookshelf_simple) ; deux ratent (h1hand-package : 1 105 contraintes pour une capacité de 1 024 ; h1hand-push : sa vérification n’écrit pas son fichier, la capacité de contacts étant le risque dit avant) (R-617).",
+   "Le 31 décembre. À budget réel (150 M, deux graines), la méthode figée ne touche pas la porte de h1hand : 321,6 et 342,1 au mieux pour un seuil de 600, mais au-dessus de la meilleure base publiée (179,8, mesurée à 2 M) ; elle plafonne vers la moitié du seuil (R-619, à n = 2 ; le premier verdict, à n = 1, disait déjà la même chose). bookshelf_simple n’a pas été courue, par une faute de la session : la chaîne a lu la fumée de R-617 encore en cours (E267) ; la tâche attend une étude à elle. Package et push de h1hand passent sous Warp (au plus 820 et 1 002 contraintes pour une capacité de 1 792, aucun débordement) : huit tâches sont au banc ; window reste à stabiliser, son outil, pas sa capacité (R-623). Voir le sol devant ses pieds aide la course de N0.1 à passer la marche de 5 mm : 27 et 28 debout sur 32, contre 20 et 23 pour l’aveugle (+7 et +5), la plus forte attaque jusqu’ici (R-596 : 24 et 21) ; mais il en fallait 28 sur les deux, et le plat de la seconde graine perd un robot (28 debout, il en fallait 29) : le seuil est manqué de justesse ; le capteur imité est idéalisé (1 mm de bruit, le vrai à environ 10 mm) (R-624, à n = 2). La méthode figée sur les sept tâches publiques, une graine, 16 M : aucune case touchée ; le compteur reste à une (R-612). Sur package avec mains, son score dépasse pourtant la meilleure base publiée dès 2,1 M (−6 177 contre −6 947, la base mesurée à 5,67 M), loin du seuil de 1 500 ; 277,4 sur la porte de H1 (le seuil à 600) ; sous les bases de balance_hard (47,9 pour 50,8) et de bookshelf_simple (631 pour 774), même avec deux à trois fois leur budget ; loin sur basketball (28,4 pour 120,7) et sur push (−125 pour 36,1) ; un balayage, pas un verdict sur une tâche (R-625, à n = 1 graine par tâche). Reste : le même regard sous un bruit de 10 mm, une graine de plus pour savoir si la perte sur le plat est du bruit (R-624) ; window à stabiliser (R-623) ; bookshelf_simple à reprendre dans une étude à elle (R-619)."
   ],
   "cap": [
    {
-    "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la masse dite fait d’une seule politique la spécialiste des deux bouts (R-485), mais pas d’un facteur 10 (R-488 : de 5 à 50 g, un bout par graine) ; la chaîne de N0.8 bute sur sa réception (R-472) ; avec la vraie boîte de papier, elle casse après l’arrêt : la boîte colle aux pinces et tombe quand les mains s’ouvrent (R-502) ; poser et lâcher la passent maintenant depuis l’arrêt par des règles écrites, 30 fois sur 30 : poser tôt, pencher de 3° aux chevilles, ouvrir les deux pinces d’un coup (R-503, R-510) ; reste s’arrêter en portant : sous une consigne, N0.8 ralentit de moitié mais ne s’arrête pas (R-512) ; ses bras appris penchaient la boîte (R-520) ; les bras forcés à la prise, elle ne tombe plus, mais il piétine à 0,2 m/s (R-521) ; payer l’immobilité le ralentit à 0,065 m/s, au bord de l’arrêt, et quand il s’arrête la chaîne entière passe, mais 5 fois sur 32 (R-525) : l’arrêt appris en portant est mis de côté ; la seule idée pour le rouvrir, des départs pris dans son propre piétinement, la rouvre et la ferme : N0.8 s’arrête 32 fois sur 32 en portant, puis pose et lâche la boîte 31 fois ; la même reprise sans ces départs ne s’arrête jamais (R-529). Reste la chaîne entière, ramasser compris ; la reprise de porter remettait à zéro les bras de la mère : corrigée, la chaîne entière reprend en vraie continuation (R-550) ; 40 M de plus montent la chaîne entière à 24 sur 32 (R-550) ; l’oubli d’une reprise est réel et tient à la politique reprise (R-570, R-572) ; la chaîne ne monte plus par le temps, elle oscille de 13 à 24 (R-568) : le maillon porter par sa propre banque (R-585, en file) ; la boîte part décentrée du relais, pas sur un choc (R-597) : un relais qui la recentre (R-598) ; à distance de départ fixée, 109 sur 128 (R-601) ; la banque n’y ajoute rien (R-604) ; ce qui reste est à l’arrêt (R-605).",
+    "quoi": "Porter en montant avec la vraie boîte vient (R-471, 7 sur 8) ; la masse dite fait d’une seule politique la spécialiste des deux bouts (R-485), mais pas d’un facteur 10 (R-488 : de 5 à 50 g, un bout par graine) ; la chaîne de N0.8 bute sur sa réception (R-472) ; avec la vraie boîte de papier, elle casse après l’arrêt : la boîte colle aux pinces et tombe quand les mains s’ouvrent (R-502) ; poser et lâcher la passent maintenant depuis l’arrêt par des règles écrites, 30 fois sur 30 : poser tôt, pencher de 3° aux chevilles, ouvrir les deux pinces d’un coup (R-503, R-510) ; reste s’arrêter en portant : sous une consigne, N0.8 ralentit de moitié mais ne s’arrête pas (R-512) ; ses bras appris penchaient la boîte (R-520) ; les bras forcés à la prise, elle ne tombe plus, mais il piétine à 0,2 m/s (R-521) ; payer l’immobilité le ralentit à 0,065 m/s, au bord de l’arrêt, et quand il s’arrête la chaîne entière passe, mais 5 fois sur 32 (R-525) : l’arrêt appris en portant est mis de côté ; la seule idée pour le rouvrir, des départs pris dans son propre piétinement, la rouvre et la ferme : N0.8 s’arrête 32 fois sur 32 en portant, puis pose et lâche la boîte 31 fois ; la même reprise sans ces départs ne s’arrête jamais (R-529). Reste la chaîne entière, ramasser compris ; la reprise de porter remettait à zéro les bras de la mère : corrigée, la chaîne entière reprend en vraie continuation (R-550) ; 40 M de plus montent la chaîne entière à 24 sur 32 (R-550) ; l’oubli d’une reprise est réel et tient à la politique reprise (R-570, R-572) ; la chaîne ne monte plus par le temps, elle oscille de 13 à 24 (R-568) : le maillon porter par sa propre banque (R-585, en file) ; la boîte part décentrée du relais, pas sur un choc (R-597) : un relais qui la recentre (R-598) ; à distance de départ fixée, 109 sur 128 (R-601) ; la banque n’y ajoute rien (R-604) ; ce qui reste est à l’arrêt (R-605). La boîte ne se perd pas au freinage : elle avance de 14,5 mm dans les mains pendant tout le portage et arrive au bord quand la rampe commence (R-605) ; aucun contact plus ferme ne ramène l’avance sous 5 mm (les deux tiers restent), les boîtes perdues à l’arrêt disparaissent sous un contact plus ferme (en partie un artefact de la simulation) et la chaîne ne monte pas (de 96 à 108 sur 128, contre 109, R-607) ; pour le vrai robot, une butée ou une texture sur les pinces reste le remède le moins cher ; reste une consigne des bras qui tienne la boîte autrement, et tout entraînement neuf jugé aussi sous noslip, le seul réglage de contact qui n’ajoute pas de chutes (R-607).",
     "pourquoi": "Le parcours de N0.8 : ses gestes sont là un à un, il faut les enchaîner, avec l’objet réel.",
-    "depuis": [
-     {
-      "id": "R-605",
-      "etat": "acquis",
-      "reponse": null
-     }
-    ]
+    "depuis": []
    },
    {
-    "quoi": "La course : le torse face à la course vient (R-480), le galop ne se corrige pas (R-493, R-496), mais une course qui a le rythme le garde en prenant la vitesse et le torse (R-499) ; restent le pas haut, le pivot du torse et la consigne, qui plafonne : le retard vient du départ du freinage, pas de son taux (R-504) ; l’arrêt droit : le torse vient (R-477), les bras viennent par l’espace d’action, le torse reste face aux hanches si l’on paie sa torsion (R-484, R-491), mais H1 penche en arrière ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l’arrêt droit : la tête vient, pas le torse ni les pieds (R-487), même les chevilles tenues (R-492) ; ce n’est pas le pied, c’est la politique (R-500), et une mère debout à plat ne trouve pas la marche, même avec plus d’exploration (R-507) : partir de la marche ; sur H1, la consigne de la course est parquée après trois échecs (R-504, R-514, R-518) : ni le budget, ni l’exposition, ni l’annonce ne font partir le freinage plus tôt ; et l’annonce n’y était pour rien : la reprise a chuté puis réappris une autre course (R-526) ; la consigne, parquée sur trois reprises sans critique, est reprise en vraie continuation (R-546) ; en deux continuations, H1 ralentit sous 0,15 m/s 25 à 32 fois sur 32 (R-557) et la boucle se ferme sur une seule politique (R-559) ; restent le vrai arrêt, immobile et droit (R-560), et les bras d’un coureur : en croix, ils annulent le lacet des jambes (R-561) ; le vrai arrêt résiste à la récompense (R-551, R-560) : on part d’un arrêt réussi (R-571) ; les bras s’abaissent quand on paie leur forme (R-561) ; le vrai arrêt dans une seule politique parqué après trois échecs (R-571) : la composition, dont la première seconde après le relais est à payer (R-587, R-589) ; la course va droit, elle paie la vitesse de côté (R-591) ; le bassin tourne jusqu’à 9° ; les bras : les payer plus longtemps ne les descend plus (R-576), la torsion des jambes d’abord (R-595) ; un genou plus bas ne libère pas les bras (R-595) : la torsion des jambes elle-même ensuite.",
+    "quoi": "La course : le torse face à la course vient (R-480), le galop ne se corrige pas (R-493, R-496), mais une course qui a le rythme le garde en prenant la vitesse et le torse (R-499) ; restent le pas haut, le pivot du torse et la consigne, qui plafonne : le retard vient du départ du freinage, pas de son taux (R-504) ; l’arrêt droit : le torse vient (R-477), les bras viennent par l’espace d’action, le torse reste face aux hanches si l’on paie sa torsion (R-484, R-491), mais H1 penche en arrière ; la boucle sur N0.1 se ferme par une seule politique (R-482) : sur H1, une politique à consigne ; sur N0.1, l’arrêt droit : la tête vient, pas le torse ni les pieds (R-487), même les chevilles tenues (R-492) ; ce n’est pas le pied, c’est la politique (R-500), et une mère debout à plat ne trouve pas la marche, même avec plus d’exploration (R-507) : partir de la marche ; sur H1, la consigne de la course est parquée après trois échecs (R-504, R-514, R-518) : ni le budget, ni l’exposition, ni l’annonce ne font partir le freinage plus tôt ; et l’annonce n’y était pour rien : la reprise a chuté puis réappris une autre course (R-526) ; la consigne, parquée sur trois reprises sans critique, est reprise en vraie continuation (R-546) ; en deux continuations, H1 ralentit sous 0,15 m/s 25 à 32 fois sur 32 (R-557) et la boucle se ferme sur une seule politique (R-559) ; restent le vrai arrêt, immobile et droit (R-560), et les bras d’un coureur : en croix, ils annulent le lacet des jambes (R-561) ; le vrai arrêt résiste à la récompense (R-551, R-560) : on part d’un arrêt réussi (R-571) ; les bras s’abaissent quand on paie leur forme (R-561) ; le vrai arrêt dans une seule politique parqué après trois échecs (R-571) : la composition, dont la première seconde après le relais est à payer (R-587, R-589) ; la course va droit, elle paie la vitesse de côté (R-591) ; le bassin tourne jusqu’à 9° ; les bras : les payer plus longtemps ne les descend plus (R-576), la torsion des jambes d’abord (R-595) ; un genou plus bas ne libère pas les bras (R-595) : la torsion des jambes elle-même ensuite. Payer la torsion des jambes ne la baisse pas de 15 % (0,905 et 0,795 fois le témoin) et éteint le balancier des bras : la jambe et le bras se compensent (R-606, à n = 2) ; le vrai arrêt par la composition : la réception réapprise depuis la politique debout, sans le terme de la première seconde, fait 112 vrais arrêts sur 160 en médiane sur cinq graines, de 92 à 140, contre 85 (R-620) ; le terme de la première seconde nuit (53 et 20 contre 140 et 92, R-608, à n = 2) : on change d’attaque, on n’ajoute pas une troisième récompense ; la composition avec cette réception devient la brique de P2 (R-620) ; la reprise de la réception sur une sauvegarde à la mémoire remplie s’effondre au dégel (R-603, annulée) ; restent les bras levés après l’arrêt.",
     "pourquoi": "La boucle courir, s’arrêter, repartir se ferme par composition (R-470, R-478), mais la foulée de H1 reste un galop, la jambe droite en tête, et, à l’arrêt, un bras reste tendu.",
-    "depuis": [
-     {
-      "id": "R-595",
-      "etat": "score",
-      "reponse": null
-     }
-    ]
+    "depuis": []
    },
    {
-    "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter) ; sur N0.1, pousser vient (R-494), pas s’arrêter à une place (R-498) : la composition (une réception qui prend la main) l’arrête à sa place le plus souvent (R-501) ; mais N0.1 tombe une fois sur deux sur des départs neufs : la réception est le mur (R-511) ; elle tombe après un contact de jambe qu’elle n’avait jamais appris (R-516) ; payé au lieu de fini, elle se reprend, mais touche plus (R-519) ; passer la main au chariot arrêté aide (R-508) ; la réception refaite avec sa mémoire (R-588, R-603, en file).",
+    "quoi": "Les gestes de la boîte sur H1 et N0.1 (tenir, porter) ; sur N0.1, pousser vient (R-494), pas s’arrêter à une place (R-498) : la composition (une réception qui prend la main) l’arrête à sa place le plus souvent (R-501) ; mais N0.1 tombe une fois sur deux sur des départs neufs : la réception est le mur (R-511) ; elle tombe après un contact de jambe qu’elle n’avait jamais appris (R-516) ; payé au lieu de fini, elle se reprend, mais touche plus (R-519) ; passer la main au chariot arrêté aide (R-508) ; la réception refaite avec sa mémoire (R-588) ; pour H1, la même reprise sur une sauvegarde à la mémoire remplie s’effondre au dégel (R-603, annulée à la fumée).",
     "pourquoi": "Chaque geste sur chaque corps, par la même méthode.",
-    "depuis": [
-     {
-      "id": "R-603",
-      "etat": "mur",
-      "reponse": null
-     }
-    ]
+    "depuis": []
    },
    {
     "quoi": "Mesurer un vrai servo, sous charge, sur un banc : le banc est prêt, sans achat, au ralenti du téléphone (R-523) ; il attend la main du fondateur.",
@@ -3873,20 +3785,9 @@
     "depuis": []
    },
    {
-    "quoi": "Prédire avant de payer : un corps neuf tient la vitesse de sa référence, celle que la récompense lui demande (R-536, R-548, R-553 : une consigne tenue, pas une prédiction) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565) ; le prix monte de moins en moins vite avec la puissance demandée au genou, plus vite à chaque kilo de charge (18,1, 26,05 puis 40,0 M, R-565) ; une règle qui sature, jugée sur un corps neuf (R-582) ; un corps d’une autre famille, prédit avant (R-586) ; sur un corps neuf de la famille, à 8 % près (R-582) ; hors de la famille, la vitesse tenue oui, le prix non (R-586) ; contre une constante, mieux en moyenne (facteur 1,38 contre 1,68, sur 15 cas), pas au-delà du hasard, à égalité sans H1 (R-613) ; à l’aveugle, deux corps tirés après le sceau, à 5 % et 0,4 % près (R-618).",
+    "quoi": "Prédire avant de payer : un corps neuf tient la vitesse de sa référence, celle que la récompense lui demande (R-536, R-548, R-553 : une consigne tenue, pas une prédiction) ; son prix ne suit ni la cadence ni le début de la course (R-552, R-554), mais peut-être la puissance demandée au genou, juste une fois (R-553) ; un sac de 2 kg doit séparer les deux règles (R-565) ; le prix monte de moins en moins vite avec la puissance demandée au genou, plus vite à chaque kilo de charge (18,1, 26,05 puis 40,0 M, R-565) ; une règle qui sature, jugée sur un corps neuf (R-582) ; un corps d’une autre famille, prédit avant (R-586) ; sur un corps neuf de la famille, à 8 % près (R-582) ; hors de la famille, la vitesse tenue oui, le prix non (R-586) ; contre une constante, mieux en moyenne (facteur 1,38 contre 1,68, sur 15 cas), pas au-delà du hasard, à égalité sans H1 (R-613) ; à l’aveugle, deux corps tirés après le sceau, à 5 % et 0,4 % près (R-618). Sur 17 cas, l’intervalle de la différence avec la constante est sous 0, de justesse (−0,234 ; de −0,446 à −0,0003, R-618) ; un corps limité en force seulement, au-delà de f1 = 2,27, ne suit pas la droite : 96,0 M pour une graine, plus de 115 M pour l’autre, la règle en disait 55,19 (R-609, à n = 2) ; plus loin des bases, le modèle gagne deux corps sur trois, l’erreur moyenne passe de 0,02 à 0,24 (le sac de 2,97 kg et le tibia long sous-estimés, N2 à 1,29 surestimé), et sur 19 cas l’intervalle reste sous 0 (de −0,453 à −0,028) (R-621, à n = 3, à finir) ; la forme de la règle de la famille de N2 est à reprendre (elle surestime à f1 = 1,63 et sous-estime à 2,27) ; compté avec le chercheur, une case acquise coûte en médiane 12,4 h de tour, 9 études et 5,5 jours, 8,3 fois l’étude qui réussit (R-615).",
     "pourquoi": "Un robot qu’on imprime doit savoir ce que coûtera son apprentissage avant d’occuper la tour (P4).",
-    "depuis": [
-     {
-      "id": "R-613",
-      "etat": "sans_objet",
-      "reponse": null
-     },
-     {
-      "id": "R-618",
-      "etat": "sans_objet",
-      "reponse": null
-     }
-    ]
+    "depuis": []
    },
    {
     "quoi": "Des bras qui travaillent ensemble sans chef : notre règle bat le meilleur planificateur face à face autour d’un bac commun (R-549) ; il perd là où tombe son attente, sur les bras du milieu (R-562) ; la suite, une chose changée à la fois : le planificateur qui réserve la zone pas à pas, puis des robots qui marchent ; l’ordre des départs d’un même pas porte le mécanisme (R-574) ; sur sept graines neuves, le milieu d’abord n’aide plus en médiane, un effet à deux modes (R-590) : la règle reste devant, son mécanisme est à chercher ; sur dix graines : du même sens, cinq fois plus petit (R-590, n = 10) ; la marge des bouts ne prédit pas hors échantillon (R-602) : décider l’ordre pendant le plan.",
@@ -3894,42 +3795,17 @@
     "depuis": []
    },
    {
-    "quoi": "Le pied de N0.1 à imprimer : la pointe 15 mm plus longue tient la poussée de dos, mais la marche et la course doivent être réapprises sur ce pied (R-564, R-573, R-566, R-575) ; la décision est au fondateur ; réapprise sur le pied long, la marche tient mal la poussée (R-566) et la course figée tombe (R-573) : la tenue doit s’apprendre (R-584) ; réapprise sur le pied long, la course tient (R-575) ; sa pointe frotte ; le film : la fin de la poussée, pas un frottement en l’air ; la pointe se lève en vol (R-593) ; une marche ne départage pas les pieds sous 5 mm, mais aucune course ne passe 5 mm (R-594, R-596) ; la tenue s’apprend sur l’un ou l’autre pied (R-584) : la décision au fondateur.",
+    "quoi": "Le pied de N0.1 à imprimer : la pointe 15 mm plus longue tient la poussée de dos, mais la marche et la course doivent être réapprises sur ce pied (R-564, R-573, R-566, R-575) ; la décision est au fondateur ; réapprise sur le pied long, la marche tient mal la poussée (R-566) et la course figée tombe (R-573) : la tenue doit s’apprendre (R-584) ; réapprise sur le pied long, la course tient (R-575) ; sa pointe frotte ; le film : la fin de la poussée, pas un frottement en l’air ; la pointe se lève en vol (R-593) ; une marche ne départage pas les pieds sous 5 mm, mais aucune course ne passe 5 mm (R-594, R-596) ; la tenue s’apprend sur l’un ou l’autre pied (R-584) : la décision au fondateur. La course apprise à l’aveugle sur des marches de 0 à 8 mm (80 M) ne passe pas la marche de 5 mm : 24 et 21 debout sur 32, contre 18 et 19 pour son témoin (R-596, à n = 2) ; voir le sol devant ses pieds la fait passer de 20 et 23 à 27 et 28 debout sur 32, le seuil manqué de justesse sur le plat de la seconde graine (28, il en fallait 29), avec un capteur imité idéalisé (1 mm de bruit, le vrai à environ 10 mm) (R-624, à n = 2) ; la suite : le même regard sous un bruit réaliste, puis le vrai capteur sur le vrai pied ; sur le pied, la marche de N0.1 dérive peu et de façon changeante (de 7 à 28 cm) : payer le côté n’y est pas nécessaire (R-599, à n = 2).",
     "pourquoi": "C’est le robot qu’on imprime : un seul pied doit servir à tout (P1).",
-    "depuis": [
-     {
-      "id": "R-596",
-      "etat": "acquis",
-      "reponse": null
-     }
-    ]
+    "depuis": []
+   },
+   {
+    "quoi": "Le banc public : la méthode figée (M-2026-12-30, sans opérateur) sur les tâches de HumanoidBench. N0.8 debout est touchée en 4,03 M, au score, une graine (R-612) ; huit tâches sont au banc sous Warp (basketball, R-614 ; h1-door, h1-package, h1hand-balance_hard, h1hand-bookshelf_simple, R-617 ; h1hand-package et h1hand-push, R-623 ; h1hand-door, R-619), window ne l’est pas : 7 débordements de contraintes, jusqu’à 25 mondes non finis, un outil instable (R-614, R-623) ; à budget réel, door de h1hand plafonne vers la moitié du seuil, 321,6 et 342,1 sur 600, au-dessus de la meilleure base publiée (179,8, mesurée à 2 M) (R-619, à n = 2) ; sur sept tâches à 16 M, une graine, aucune n’est touchée : au-dessus de la base publiée sur package avec mains dès 2,1 M, à budget moindre, 277 sur la porte de H1, sous les bases de balance_hard et bookshelf_simple même avec deux à trois fois leur budget, loin sur basketball et push (R-625, à n = 1) ; le compteur des cases neuves reste à une (R-612) ; bookshelf_simple attend une étude à elle (R-619), window un outil stable (R-623).",
+    "pourquoi": "Une méthode qui vaut pour chaque geste sur chaque corps se mesure aussi sur des tâches publiques, contre les meilleurs scores que d’autres ont publiés, à budget égal (P8).",
+    "depuis": []
    }
   ],
-  "depuis": [
-   "R-595",
-   "R-605",
-   "R-599",
-   "R-603",
-   "R-607",
-   "R-610",
-   "R-613",
-   "R-596",
-   "R-615",
-   "R-606",
-   "R-616",
-   "R-608",
-   "R-609",
-   "R-612",
-   "R-614",
-   "R-620",
-   "R-617",
-   "R-618",
-   "R-619",
-   "R-621",
-   "R-623",
-   "R-624",
-   "R-625"
-  ],
+  "depuis": [],
   "brut": false
  },
  "films": [
