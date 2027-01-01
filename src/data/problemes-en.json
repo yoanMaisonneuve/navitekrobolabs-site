@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2027-01-01 06:07",
+  "mis_a_jour": "2027-01-01 07:19",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -29,7 +29,8 @@
         "Pushed during its training, our small robot learns to withstand a push in the back, on either foot: 32 and 32 times out of 32 with the long foot, 30 and 30 with the original foot (against 14 and 3, then 1 and 0, without). What withstood the push was the training, not the sole: the long foot is no longer needed (R-584).",
         "Trained without seeing on floors with steps of 0 to 8 mm, N0.1's run holds a 5 mm step a little better (24 and 21 standing out of 32, against 18 and 19 for its twin trained on flat ground), losing nothing on the flat, but far from the 28 aimed for; two seeds (R-596).",
         "When our small robot sees the floor height ahead of its feet, its run handles a 5 mm step better: 27 and 28 robots standing out of 32, against 20 and 23 for the same run blind; 28 were needed, and on the flat one seed keeps only 28 of 32, where 29 were required: the pass mark narrowly missed; an ideal sensor, two seeds (R-624).",
-        "Under the noise of a real rangefinder (10 mm), seeing the floor no longer helps our small robot over a 5 mm step: over three seeds, the advantage over the same run blind is −9, +3 and +3 robots out of 32; the run learned with an ideal sensor, placed as is under that noise, falls from 27 and 28 to 10 and 21 standing (R-627)."
+        "Under the noise of a real rangefinder (10 mm), seeing the floor no longer helps our small robot over a 5 mm step: over three seeds, the advantage over the same run blind is −9, +3 and +3 robots out of 32; the run learned with an ideal sensor, placed as is under that noise, falls from 27 and 28 to 10 and 21 standing (R-627).",
+        "Averaging the rangefinder's last three readings (the noise brought from 10 down to 5.8 mm) does not bring back the sight's advantage: the effect against the same run without averaging is +4, 0 and −5 robots out of 32; the measured point moves with the foot, the average mixes different ground (R-636)."
       ],
       "en_cours": "Pushes during learning, on the long foot against the original foot; the relearned run (R-575).",
       "prochaine_attaque": "Measure a real SG90 on a bench (a known load, a video) and put its numbers into the simulator.",
@@ -46,7 +47,8 @@
         "R-584",
         "R-596",
         "R-624",
-        "R-627"
+        "R-627",
+        "R-636"
       ],
       "pistes": [
         {

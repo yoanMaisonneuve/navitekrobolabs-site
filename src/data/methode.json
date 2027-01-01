@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2027-01-01 06:07",
- "n_etudes": 301,
+ "calcule": "2027-01-01 07:19",
+ "n_etudes": 302,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-636",
     "R-627",
     "R-624",
     "R-596",
@@ -2660,6 +2661,13 @@
    "etat": "mur",
    "resume": "Un geste que notre grand humanoïde sans mains n’avait jamais essayé : recevoir un ballon en vol. 20 millions de pas : 39 points, pour un seuil de 1 200. Pas réussi, mais un peu mieux que la version à mains au même budget (36 contre 28) : c’est la tâche qui résiste, pour les deux. Une graine.",
    "reponse": null
+  },
+  "R-636": {
+   "id": "R-636",
+   "date": "2027-01-01",
+   "etat": "mur",
+   "resume": "Et si notre petit robot moyennait ses trois dernières mesures du sol, pour diviser le bruit ? Le bruit baisse, de 10 à 5,8 mm, mais l’avantage ne revient pas : +4, 0 et −5 robots sur 32. Le point mesuré avance avec le pied : la moyenne mélange du sol différent. La solution simple est écartée ; la suivante : apprendre d’un maître qui voit juste. Trois graines.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3458,12 +3466,12 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 23,
+   "n": 24,
    "compte": {
     "acquis": 8,
     "score": 4,
     "processeur+": 5,
-    "mur": 3,
+    "mur": 4,
     "processeur-": 2,
     "ouverte": 1
    },
@@ -3558,6 +3566,10 @@
     },
     {
      "id": "R-627",
+     "etat": "mur"
+    },
+    {
+     "id": "R-636",
      "etat": "mur"
     }
    ]
@@ -3929,7 +3941,8 @@
    "R-638",
    "R-611",
    "R-628",
-   "R-634"
+   "R-634",
+   "R-636"
   ],
   "brut": false
  },
