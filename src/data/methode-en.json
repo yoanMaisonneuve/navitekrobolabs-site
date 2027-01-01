@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2027-01-01 15:34",
- "n_etudes": 304,
+ "calcule": "2027-01-01 16:26",
+ "n_etudes": 305,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-641",
     "R-636",
     "R-627",
     "R-624",
@@ -2684,6 +2685,13 @@
    "etat": "mur",
    "resume": "What if the door were already ajar at the start: would our humanoid learn to pull it? We set it at 17 degrees, the robot moved back, in half of the training worlds, for 150 million steps: no. It walks into the door and shuts it, in about a second, in 27 starts out of 32, then pushes against it. The reward pays every step forward; pulling a door that opens toward you means stepping back first. The wall was not the start: it is the reward. One seed.",
    "reponse": null
+  },
+  "R-641": {
+   "id": "R-641",
+   "date": "2027-01-01",
+   "etat": "mur",
+   "resume": "Noise, or blur? Averaging three floor readings had not given our small robot back the advantage of seeing a step (R-636). We kept the same noise, 5.8 mm, without the average: the advantage does not come back either, −1, −1 and −6 robots out of 32 against the same blind robot, after 80 million steps. It was not the blur: under this noise, it does not learn to see the step. Yet the robot that learned to see with a near-perfect sensor keeps part of its lead under the same noise: 24 and 25 standing, against 20 and 23 for its blind twin (two seeds). The noise stops the robot from learning to see more than from seeing. Three seeds, to be confirmed.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3486,12 +3494,12 @@
    "front": "Training in a copy of the simulator whose settings were recalibrated is as good as training in the original (R-413). An unknown dead zone in the servos (play where the motor does not respond) can be fully learned: 128 robots out of 128 stay standing with ± 0.5° and ± 1° of play (R-422), but the knee hits its maximum force more often (+28 points; +16 to +22 for the control). N2’s posture withstands sensor noise behind a filter that cleans its measurements, but not 20 ms of delay (R-418).",
    "brouillard": "Nothing has been measured on a real servo yet. The knee hitting its maximum force must become something training watches; the measured play of a real SG90 will set the range of play drawn at random during training.",
    "brut": false,
-   "n": 24,
+   "n": 25,
    "compte": {
     "acquis": 8,
     "score": 4,
     "processeur+": 5,
-    "mur": 4,
+    "mur": 5,
     "processeur-": 2,
     "ouverte": 1
    },
@@ -3590,6 +3598,10 @@
     },
     {
      "id": "R-636",
+     "etat": "mur"
+    },
+    {
+     "id": "R-641",
      "etat": "mur"
     }
    ]
@@ -3964,7 +3976,8 @@
    "R-634",
    "R-636",
    "R-637",
-   "R-639"
+   "R-639",
+   "R-641"
   ],
   "brut": false
  },

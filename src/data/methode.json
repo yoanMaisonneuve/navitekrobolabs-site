@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2027-01-01 15:34",
- "n_etudes": 304,
+ "calcule": "2027-01-01 16:26",
+ "n_etudes": 305,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -221,6 +221,7 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-641",
     "R-636",
     "R-627",
     "R-624",
@@ -2684,6 +2685,13 @@
    "etat": "mur",
    "resume": "Et si la porte était déjà entrouverte au départ, notre humanoïde apprendrait-il à la tirer ? Nous l’avons posée à 17 degrés, le robot reculé, dans la moitié des mondes d’entraînement, 150 millions de pas : non. Il marche dans le battant et la referme, en une seconde, dans 27 départs sur 32, puis pousse contre elle. La récompense paie chaque pas vers l’avant ; tirer une porte qui s’ouvre vers soi demande de reculer d’abord. Le mur n’était pas le départ : c’est la récompense. Une graine.",
    "reponse": null
+  },
+  "R-641": {
+   "id": "R-641",
+   "date": "2027-01-01",
+   "etat": "mur",
+   "resume": "Le bruit, ou le flou ? Moyenner trois mesures du sol n’avait pas rendu à notre petit robot l’avantage de voir une marche (R-636). Nous avons gardé le même bruit, 5,8 mm, sans la moyenne : l’avantage ne revient pas non plus, −1, −1 et −6 robots sur 32 contre le même robot aveugle, après 80 millions de pas. Ce n’était pas le flou : sous ce bruit, il n’apprend pas à voir la marche. Pourtant, le robot qui a appris à voir avec un capteur presque parfait garde sous ce même bruit une partie de son avance : 24 et 25 debout, contre 20 et 23 pour son jumeau aveugle (deux graines). Le bruit empêche d’apprendre à voir plus que de voir. Trois graines, à confirmer.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3486,12 +3494,12 @@
    "front": "Apprendre dans une copie du simulateur dont on a recalé les réglages vaut autant qu’apprendre dans l’original (R-413). Une zone morte inconnue dans les servos (un jeu où le moteur ne répond pas) s’apprend entièrement : 128 robots sur 128 restent debout avec ± 0,5° et ± 1° de jeu (R-422), mais le genou force plus souvent au maximum (+28 points ; +16 à +22 pour le témoin). La posture de N2 résiste au bruit des capteurs derrière un filtre qui nettoie ses mesures, pas à 20 ms de retard (R-418).",
    "brouillard": "Rien n’a encore été mesuré sur un vrai servo. Le genou qui force au maximum doit entrer dans ce que l’apprentissage surveille ; le jeu mesuré d’un vrai SG90 fixera l’étendue du jeu tiré au hasard pendant l’apprentissage.",
    "brut": false,
-   "n": 24,
+   "n": 25,
    "compte": {
     "acquis": 8,
     "score": 4,
     "processeur+": 5,
-    "mur": 4,
+    "mur": 5,
     "processeur-": 2,
     "ouverte": 1
    },
@@ -3590,6 +3598,10 @@
     },
     {
      "id": "R-636",
+     "etat": "mur"
+    },
+    {
+     "id": "R-641",
      "etat": "mur"
     }
    ]
@@ -3964,7 +3976,8 @@
    "R-634",
    "R-636",
    "R-637",
-   "R-639"
+   "R-639",
+   "R-641"
   ],
   "brut": false
  },
