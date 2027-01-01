@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-31 20:51",
- "n_etudes": 291,
+ "calcule": "2026-12-31 21:50",
+ "n_etudes": 292,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2414,7 +2414,7 @@
    "id": "R-586",
    "date": "2026-12-30",
    "etat": "acquis",
-   "resume": "A robot from another family, scaled up by a quarter without changing its motors. Before any training, its exam announces its speed: 0.88 m/s. It walks at 0.89 and 0.90, standing, in the right form. But its training price, 24 and 30 million decisions, fits none of our rules: they come from robots that lack both strength and speed; this one lacks only strength.",
+   "resume": "A robot from another family, scaled up by a quarter without changing its motors. Its reward asks it for 0.88 m/s, the speed its size dictates: it walks at 0.89 and 0.90, standing, in the right form. But its training price, 24 and 30 million decisions, fits none of our rules: they come from robots that lack both strength and speed; this one lacks only strength.",
    "reponse": "oui"
   },
   "R-598": {
@@ -2562,6 +2562,13 @@
    "date": "2026-12-31",
    "etat": "mur",
    "resume": "Why does our method plateau at half the pass mark on the door? We broke its reward down, step by step, over 128 simulated trials: the robot never opens it. It leans on it with all its weight, handle pressed down, while the door opens toward it: it would have to pull. The reward locks it there: it pays for moving forward from the threshold on, and almost nothing for a door barely ajar. Neither more training nor another optimiser changes that: it is the shape of the reward that must change, during training only. Two seeds.",
+   "reponse": null
+  },
+  "R-630": {
+   "id": "R-630",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "Was the speed we called \"predicted before any training\" for our new robots really predicted? Read in the code: no. It is computed from the body’s size alone (1.05 times its Froude speed), then the reward pays the robot to hold it. So our robots hold, with no tuning, the target they are given: useful, but not a prediction. Only their training prices were predictions. We corrected every sentence that said otherwise.",
    "reponse": null
   }
  },
@@ -3758,7 +3765,7 @@
    "On the evening of 27 December, a second lesson in method: resuming a training does not continue it. With a fresh critic, the evaluation loses 18 to 64% in the first 10 million decisions, then the run is relearned, sometimes differently (R-526). A change made in a resumed training is therefore judged against a twin resumed without it, never against the parent; a longer freeze does not avoid it, it makes it worse: the collapse comes from the actor’s first steps, which we are now trying to make small, or to resume with the parent’s memory (R-528, R-530, R-532).",
    "The same evening, two problems left aside resume, on the processor. Coordinating several arms without a planner: a rule that is safe by construction with constant computation exists for a line, at one and a half times the reference time, and all the interference comes from a single case, two neighbours at the same bin (R-531, R-533). Bringing in a new body: a physical examination in the simulator sees N2’s short leg and N0.1’s weakness, which their description did not, and replaying a walk on the body gives its cadence (R-534).",
    "Late the same evening: a line of arms can coordinate without a planner, safely by construction, faster than the planner, with bounded computation at each decision whatever the number of arms: a chain where each makes room for its neighbour, guarded by the actual gap between starts (R-537, R-538, R-540); the grid follows. And the collapse of a resumed training comes neither from the critic nor from the first step (R-528, R-530): the remaining lead is thousands of training copies restarting at the same instant (R-539).",
-   "The night of 28 December: the collapse of every resumed training came from the lost learning state; resuming the mother’s critic and optimizer as well makes it a true continuation, without a dip (R-532, decision 19), and the paths parked on resumed trainings are reread: H1’s speed command for the run resumes this way (R-546). A new body enters through its examination alone: G80, 80 cm, never trained by the method, walks at 0.695 and 0.701 m/s for 0.701 predicted before any training (R-536). N0.8 completes the whole chain with the paper box for the first time, 22 times out of 32; the link that breaks is carrying right after the pickup (R-542). The rule for arms without a planner holds on a grid of rows, but rows that almost never interfere: the grid is not yet acquired (R-541).",
+   "The night of 28 December: the collapse of every resumed training came from the lost learning state; resuming the mother’s critic and optimizer as well makes it a true continuation, without a dip (R-532, decision 19), and the paths parked on resumed trainings are reread: H1’s speed command for the run resumes this way (R-546). A new body enters through its examination alone: G80, 80 cm, never trained by the method, holds with no tuning the speed its reward asks of it, 0.701 m/s, set beforehand by its size: 0.695 and 0.701 (R-536, R-630). N0.8 completes the whole chain with the paper box for the first time, 22 times out of 32; the link that breaks is carrying right after the pickup (R-542). The rule for arms without a planner holds on a grid of rows, but rows that almost never interfere: the grid is not yet acquired (R-541).",
    "On 28 and 29 December, true continuation reopens what was parked. H1’s speed command for the run is learned in two 40 M continuations: H1 slows below 0.15 m/s without falling 25 to 32 times out of 32, on all five seeds measured (R-555, R-556, R-557), and a single policy does the whole loop of running, slowing, restarting, 32 times out of 32 (R-559). But \"stopped\" is only that threshold: H1 trots in place, its torso swinging, and paying for stillness does not make it still (R-551); the true stop, still and upright, is the next question (R-560). A new body enters through its examination alone even when it resembles no other: the stilt-walker through its geometry (R-548), the robot with a 1 kg backpack through its mass (R-553) keep with no tuning to their reference’s speed, the one the reward asks of them: a target held, not a prediction. The price, however, cannot be read from the cadence or from the start of the run (R-552, R-554); a new rule, the power demanded at the knee read in the examination, predicted it to within 0.2%, on a single anchor point (R-553). Around a shared bin, our rule beats the best planner (R-549): both make their arms wait almost as much, but the planner makes the middle ones wait, which carry the total time, and our rule the end ones (R-562). Two method mechanisms: a short trial run as a gate in front of every study, which stopped a faulty resumption within a minute (R-550, fixed and relaunched); twelve hours of reserve always at the end of the queue, so the tower is never idle again.",
    "The night of 29 to 30 December. N0.1’s foot: while walking too, it is its length that limits a push in the back, not the strength of its servos (the toe 10 mm longer: from 1 and 0 to 24 and 30 out of 32; servos twice as strong: 2 and 1); but its learned run tolerates no longer toe (R-564, R-573): the foot to print means relearning the walk and the run (R-566, R-575). H1’s true stop resists the reward: paying for stillness, then for posture, does nothing (R-551, R-560: no true stop in 640); we now start from a successful stop (R-571). Paying for a runner’s arm form lowers the arms at no cost to the run, without yet the opposition to the legs (R-561). Around a shared bin, what makes our rule win is isolated: the order of departures at each step, the middle before the ends; given alone to the best planner, it recovers 60% of its lag (R-567, R-569, R-574). A lesson of method: a cause published as likely an hour before the measurement that settled it turned out wrong (R-550, R-568); N0.8’s forgetting in R-543 is real and comes from the resumed policy (R-570); the text guard now refuses \"probably\" when the measurement is queued.",
    "On 30 December, until morning. H1’s true stop within a single policy is parked after three attacks (paying for stillness, paying for posture, starting from a successful stop: no true stop in 640, R-551, R-560, R-571); it goes through composition, which stops 85 times out of 160 and fails mostly in the first second after the handover, too late for the judge (R-587). H1’s arms come down when their runner’s form is paid for, at no cost to the run (R-561). N0.1’s foot: relearned on the long foot, the walk spends the length on walking and withstands the push poorly (R-566): withstanding must be learned, pushes in training (R-584, queued). The robot with the 2 kg backpack still keeps to its reference’s speed, but its price falls between our two rules: it rises less and less quickly with the power demanded at the knee, but faster with each kilogram (R-565; a saturating rule, R-582, queued). Our speeds are right, but our robots move at a slant (R-580). Two lessons of method: our high chances were too timid, now raised (R-577, R-579, decision 21); and N0.8’s forgetting on resumption belongs to no particular policy: without the memory of training, two resumptions out of three collapse depending on the seed (R-570 corrected by R-572; R-588 measures it).",
@@ -3814,7 +3821,8 @@
    }
   ],
   "depuis": [
-   "R-629"
+   "R-629",
+   "R-630"
   ],
   "brut": false
  },

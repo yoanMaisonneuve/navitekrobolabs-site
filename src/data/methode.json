@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-31 20:51",
- "n_etudes": 291,
+ "calcule": "2026-12-31 21:50",
+ "n_etudes": 292,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2414,7 +2414,7 @@
    "id": "R-586",
    "date": "2026-12-30",
    "etat": "acquis",
-   "resume": "Un robot d’une autre famille, agrandi d’un quart sans changer ses moteurs. Avant tout entraînement, son examen annonce sa vitesse : 0,88 m/s. Il marche à 0,89 et 0,90, debout, dans la bonne forme. Mais son prix d’apprentissage, 24 et 30 millions de décisions, n’entre dans aucune de nos règles : elles viennent de robots qui manquent à la fois de force et de vitesse ; celui-ci ne manque que de force.",
+   "resume": "Un robot d’une autre famille, agrandi d’un quart sans changer ses moteurs. Sa récompense lui demande 0,88 m/s, la vitesse que sa taille dicte : il marche à 0,89 et 0,90, debout, dans la bonne forme. Mais son prix d’apprentissage, 24 et 30 millions de décisions, n’entre dans aucune de nos règles : elles viennent de robots qui manquent à la fois de force et de vitesse ; celui-ci ne manque que de force.",
    "reponse": "oui"
   },
   "R-598": {
@@ -2562,6 +2562,13 @@
    "date": "2026-12-31",
    "etat": "mur",
    "resume": "Pourquoi notre méthode plafonne-t-elle à la moitié du seuil sur la porte ? Nous avons décomposé sa récompense, pas à pas, sur 128 essais simulés : le robot ne l’ouvre jamais. Il s’appuie dessus de tout son poids, la poignée baissée, alors qu’elle s’ouvre vers lui : il faudrait tirer. La récompense l’y enferme : elle paie d’avancer dès le seuil, et presque rien pour une porte à peine entrouverte. Ni plus d’entraînement ni un autre optimiseur n’y changent rien : c’est la forme de la récompense qu’il faudra changer, à l’entraînement seulement. Deux graines.",
+   "reponse": null
+  },
+  "R-630": {
+   "id": "R-630",
+   "date": "2026-12-31",
+   "etat": "sans_objet",
+   "resume": "La vitesse dite « prédite » de nos robots neufs, avant tout entraînement, l’était-elle ? Lu dans le code : non. Elle se calcule de la seule taille du corps (1,05 fois sa vitesse de Froude), puis la récompense paie le robot pour la tenir. Nos robots tiennent donc, sans réglage, la consigne qu’on leur donne : utile, mais ce n’est pas une prédiction. Seuls leurs prix d’apprentissage en étaient. Nous avons corrigé chaque phrase qui le disait.",
    "reponse": null
   }
  },
@@ -3758,7 +3765,7 @@
    "Le 27 décembre au soir, une seconde leçon de méthode : reprendre un entraînement ne le continue pas. Avec un critique neuf, l’évaluation perd 18 à 64 % dans les 10 premiers millions de décisions, puis la course est réapprise, parfois autrement (R-526). Un changement fait en reprise se juge donc contre une jumelle reprise sans lui, jamais contre la mère ; un gel plus long ne l’évite pas, il la rend pire : la chute vient des premiers pas de l’acteur, qu’on essaie maintenant de faire petits, ou de reprendre avec la mémoire de la mère (R-528, R-530, R-532).",
    "Le même soir, deux problèmes laissés de côté reprennent, au processeur. Coordonner plusieurs bras sans planificateur : une règle sûre par construction et au calcul constant existe pour une ligne, à une fois et demie le temps de la référence, et toute la gêne tient en un seul cas, deux voisins au même bac (R-531, R-533). Faire entrer un corps neuf : un examen physique dans le simulateur voit la jambe courte de N2 et la faiblesse de N0.1, que leur description ne voyait pas, et rejouer une marche sur le corps donne sa cadence (R-534).",
    "Tard le même soir : une ligne de bras sait se coordonner sans planificateur, sûrement par construction, plus vite que le planificateur, avec un calcul borné à chaque décision quel que soit le nombre de bras : une chaîne où chacun laisse la place à son voisin, gardée par le vrai écart entre les départs (R-537, R-538, R-540) ; la grille suit. Et la chute d’une reprise ne vient ni du critique ni du premier pas (R-528, R-530) : la piste qui reste, des milliers de copies d’entraînement qui repartent au même instant (R-539).",
-   "La nuit du 28 décembre : la chute de toute reprise venait de l’état d’apprentissage perdu ; reprendre aussi le critique et l’optimiseur de la mère en fait une vraie continuation, sans creux (R-532, la décision 19), et les voies parquées sur des reprises se relisent : la consigne de la course de H1 reprend ainsi (R-546). Un corps neuf entre par son examen seul : G80, 80 cm, jamais entraîné par la méthode, marche à 0,695 et 0,701 m/s pour 0,701 prédits avant tout entraînement (R-536). N0.8 fait pour la première fois la chaîne entière avec la boîte de papier, 22 fois sur 32 ; le maillon qui casse est porter juste après le ramassage (R-542). La règle des bras sans planificateur tient sur une grille de rangs, mais des rangs qui ne se gênent presque jamais : la grille n’est pas encore acquise (R-541).",
+   "La nuit du 28 décembre : la chute de toute reprise venait de l’état d’apprentissage perdu ; reprendre aussi le critique et l’optimiseur de la mère en fait une vraie continuation, sans creux (R-532, la décision 19), et les voies parquées sur des reprises se relisent : la consigne de la course de H1 reprend ainsi (R-546). Un corps neuf entre par son examen seul : G80, 80 cm, jamais entraîné par la méthode, tient sans réglage la vitesse que sa récompense lui demande, 0,701 m/s, fixée d’avance par sa taille : 0,695 et 0,701 (R-536, R-630). N0.8 fait pour la première fois la chaîne entière avec la boîte de papier, 22 fois sur 32 ; le maillon qui casse est porter juste après le ramassage (R-542). La règle des bras sans planificateur tient sur une grille de rangs, mais des rangs qui ne se gênent presque jamais : la grille n’est pas encore acquise (R-541).",
    "Les 28 et 29 décembre, la vraie continuation rouvre ce qui était parqué. La consigne de la course de H1 s’apprend en deux continuations de 40 M : H1 ralentit sous 0,15 m/s sans tomber 25 à 32 fois sur 32, sur les cinq graines mesurées (R-555, R-556, R-557), et une seule politique fait toute la boucle courir, ralentir, repartir, 32 fois sur 32 (R-559). Mais « arrêté » n’est que ce seuil : H1 trottine sur place, le torse en balance, et payer l’immobilité ne l’immobilise pas (R-551) ; le vrai arrêt, immobile et droit, est la question suivante (R-560). Un corps neuf entre par son examen seul même quand il ne ressemble à aucun autre : l’échassier par la géométrie (R-548), le robot au sac de 1 kg par la masse (R-553) tiennent sans réglage la vitesse de leur référence, celle que la récompense leur demande : une consigne tenue, pas une prédiction. Le prix, lui, ne se lit ni dans la cadence ni dans le début de la course (R-552, R-554) ; une règle neuve, la puissance demandée au genou lue à l’examen, l’a prédit à 0,2 % près, sur un seul point d’appui (R-553). Autour d’un bac commun, notre règle bat le meilleur planificateur (R-549) : les deux font attendre leurs bras presque autant, mais lui fait attendre ceux du milieu, qui portent le temps total, et elle ceux des bouts (R-562). Deux mécanismes de méthode : une courte course d’essai en porte devant chaque étude, qui a arrêté en une minute une reprise fautive (R-550, corrigée et relancée) ; douze heures de réserve toujours en fin de file, pour que la tour ne reste plus jamais vide.",
    "La nuit du 29 au 30 décembre. Le pied de N0.1 : en marchant aussi, c’est sa longueur qui limite une poussée dans le dos, pas la force de ses servos (la pointe 10 mm plus longue : de 1 et 0 à 24 et 30 sur 32 ; des servos deux fois plus forts : 2 et 1) ; mais sa course apprise ne tolère aucune pointe plus longue (R-564, R-573) : le pied à imprimer oblige à réapprendre la marche et la course (R-566, R-575). Le vrai arrêt de H1 résiste à la récompense : payer l’immobilité, puis la posture, n’y fait rien (R-551, R-560 : aucun vrai arrêt sur 640) ; on part maintenant d’un arrêt réussi (R-571). Payer la forme des bras d’un coureur les abaisse sans coûter la course, sans encore l’opposition aux jambes (R-561). Autour d’un bac commun, ce qui fait gagner notre règle est isolé : l’ordre des départs à chaque pas, le milieu avant les bouts ; donné seul au meilleur planificateur, il lui rend 60 % de son retard (R-567, R-569, R-574). Une leçon de méthode : une cause publiée comme probable une heure avant la mesure qui la tranchait s’est révélée fausse (R-550, R-568) ; l’oubli de N0.8 en R-543 est réel et tient à la politique reprise (R-570) ; la garde des textes refuse désormais « probablement » quand la mesure est en file.",
    "Le 30 décembre, jusqu’au matin. Le vrai arrêt de H1 dans une seule politique est parqué après trois attaques (payer l’immobilité, payer la posture, partir d’un arrêt réussi : aucun vrai arrêt sur 640, R-551, R-560, R-571) ; il passe par la composition, qui s’arrête 85 fois sur 160 et rate surtout par la première seconde après le relais, trop tard pour le juge (R-587). Les bras de H1 descendent quand on paie leur forme de coureur, sans coûter la course (R-561). Le pied de N0.1 : réapprise sur le pied long, la marche dépense la longueur à marcher et tient mal la poussée (R-566) : la tenue doit s’apprendre, la poussée dans l’apprentissage (R-584, en file). Le robot au sac de 2 kg tient encore la vitesse de sa référence, mais son prix tombe entre nos deux règles : il monte de moins en moins vite avec la puissance demandée au genou, mais plus vite à chaque kilo (R-565 ; une règle qui sature, R-582, en file). Nos vitesses sont justes, mais nos robots avancent de biais (R-580). Deux leçons de méthode : nos chances hautes étaient trop timides, relevées (R-577, R-579, la décision 21) ; et l’oubli de N0.8 à la reprise n’est propre à aucune politique : sans la mémoire de l’entraînement, deux reprises sur trois s’effondrent selon la graine (R-570 corrigée par R-572 ; R-588 le mesure).",
@@ -3814,7 +3821,8 @@
    }
   ],
   "depuis": [
-   "R-629"
+   "R-629",
+   "R-630"
   ],
   "brut": false
  },

@@ -268,14 +268,15 @@
         "La règle ne voit ni la force ni la vitesse réelles des servos ; N0.1 plafonne en course dans deux chaînes, pour une raison qu'on n'a pas encore isolée (R-429).",
         "Il lui manque aussi la force des servos sous le poids du corps : c'est elle qui borne la course de N0.1 (R-438).",
         "Un examen physique dans le simulateur (la hauteur de hanche et le pivot de la jambe, la chute sans couple, le genou sous le poids, le couple pour tenir) voit ce que la description déclarée rate : il prédit la lenteur de N2 (28,7 % pour 26,4 mesurés) et désigne N0.1 seul comme limité. Mais aucune longueur de jambe ne prédit la marche des quatre corps : rejouer la marche de H1 sur le corps, quelques secondes de calcul, devient la cinquième épreuve, et donne sa cadence (R-534).",
-        "Un corps jamais entraîné par la méthode, G80 (80 cm), entre par l'examen et la copie rejouée seuls : sa marche apprise va à 0,695 et 0,701 m/s pour 0,701 prédits avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage à la main (R-536). L'examen et la copie rejouée deviennent la règle d'entrée.",
-        "Un test aveugle : G92E, un corps aux proportions qu'aucun corps connu n'a (un tibia très long), dont la copie avait démenti toutes les règles de similitude, marche à 0,718 et 0,706 m/s pour 0,755 prédits par son examen avant tout entraînement, 16 robots sur 16 debout, sans aucun réglage (R-548). La règle d'entrée tient au-delà de la similitude.",
-        "La règle d'entrée tient aussi quand le corps diffère par la masse : G80S, notre grand robot chargé d'un sac de 1 kg (une répartition de masse qu'aucun corps connu n'a), marche à 0,671 et 0,686 m/s pour 0,701 prédits avant tout entraînement, 16 sur 16 debout (R-553).",
-        "La règle d'entrée tient jusqu'à une charge de 30 % de la masse : notre grand robot avec un sac de 2 kg marche à 0,688 et 0,679 m/s pour 0,701 prédits avant tout entraînement, 16 sur 16 debout (R-565).",
+        "Un corps jamais entraîné par la méthode, G80 (80 cm), entre par l'examen et la copie rejouée seuls : sa marche apprise tient à 1 % près la consigne que sa récompense lui paie, 0,701 m/s (1,05 fois la vitesse de Froude de sa taille, fixée avant tout entraînement), 16 robots sur 16 debout, sans aucun réglage à la main (R-536, R-630). L'examen et la copie rejouée deviennent la règle d'entrée : la copie en donne la cadence, pas la vitesse.",
+        "Un corps hors de toute similitude : G92E, un corps aux proportions qu'aucun corps connu n'a (un tibia très long), dont la copie avait démenti toutes les règles de similitude, marche à 0,718 et 0,706 m/s, 5 et 6,5 % sous la consigne de sa taille (0,755), 16 robots sur 16 debout, sans aucun réglage (R-548). La règle d'entrée tient au-delà de la similitude.",
+        "La règle d'entrée tient aussi quand le corps diffère par la masse : G80S, notre grand robot chargé d'un sac de 1 kg (une répartition de masse qu'aucun corps connu n'a), marche à 0,671 et 0,686 m/s pour la consigne de 0,701 (celle de G80 : le sac n'entre pas dans la consigne), 16 sur 16 debout (R-553).",
+        "La règle d'entrée tient jusqu'à une charge de 30 % de la masse : notre grand robot avec un sac de 2 kg marche à 0,688 et 0,679 m/s pour la consigne de 0,701 (le sac n'y entre pas), 16 sur 16 debout (R-565).",
         "Nos vitesses de marche publiées sont justes, mais nos robots avancent de biais, comme un crabe : leur corps reste face à la marche, leur route s'en écarte de 1 à 7° ; en 10 s, l'échassier dérive de 87 cm de côté, le robot au sac de 2 kg de 68 cm. La récompense ne paie que l'avance ; le côté n'y entre pas. La dérive entre désormais dans nos juges (R-580).",
         "La marche de biais se corrige : payer la position de côté fait marcher l'échassier droit, de 76 et 100 cm de dérive en 10 s à 7 et 3 cm, sans perdre la vitesse ni l'équilibre. Le paiement entre dans notre recette ; chaque vitesse publiée viendra avec sa dérive (R-581).",
-        "Un corps d'une autre famille, agrandi de 25 % sans changer ses moteurs, marche à la vitesse que son seul examen prédisait (0,89 et 0,90 m/s pour 0,88), debout, dans la forme de la référence : notre règle d'entrée tient hors de la famille où elle est née (R-586).",
-        "Payer la vitesse de côté à chaque instant redresse aussi l'échassier, mais lui coûte 10 à 12 % de sa vitesse : il paie le balancement de son pas en marchant moins vite. Lissée, elle ne le redresse pas toujours. C'est la position de côté qu'il faut payer (R-592, avec R-581)."
+        "Un corps d'une autre famille, agrandi de 25 % sans changer ses moteurs, tient la consigne de vitesse de sa taille (0,89 et 0,90 m/s pour 0,88), debout, dans la forme de la référence : notre règle d'entrée tient hors de la famille où elle est née (R-586).",
+        "Payer la vitesse de côté à chaque instant redresse aussi l'échassier, mais lui coûte 10 à 12 % de sa vitesse : il paie le balancement de son pas en marchant moins vite. Lissée, elle ne le redresse pas toujours. C'est la position de côté qu'il faut payer (R-592, avec R-581).",
+        "La vitesse d'un corps neuf n'est pas une prédiction : elle se calcule de sa taille seule (1,05 fois sa vitesse de Froude ; le 1,05 choisi à la main en R-396), puis la récompense la paie ; la copie rejouée n'en donne que la cadence. Ce qu'on mesure, c'est que la consigne se tient sans réglage ; seul le prix de l'apprentissage se prédit (R-630)."
       ],
       "en_cours": "Un corps neuf d'une autre famille, prédit avant ; la banque des coûts (R-558).",
       "prochaine_attaque": "Mesurer chaque corps au lieu de le déclarer : un examen physique dans le simulateur (la hauteur de hanche, le temps de chute, la vitesse des articulations sous charge, le couple pour tenir).",
@@ -293,7 +294,8 @@
         "R-580",
         "R-581",
         "R-586",
-        "R-592"
+        "R-592",
+        "R-630"
       ],
       "pistes": [
         {

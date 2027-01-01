@@ -265,14 +265,15 @@
         "The rule sees neither the real strength nor the real speed of the servos; N0.1 tops out when running, in two pipelines, for a reason we have not isolated yet (R-429).",
         "It also lacks the strength of the servos under the body's weight: that is what limits N0.1's run (R-438).",
         "A physical examination in the simulator (hip height and leg pivot, the fall with no torque, the knee under the body's weight, the torque needed to hold) sees what the declared description misses: it predicts N2's slowness (28.7% for 26.4 measured) and singles out N0.1 alone as limited. But no single leg length predicts the walk of all four bodies: replaying H1's walk on the body, a few seconds of computation, becomes the fifth test, and gives its cadence (R-534).",
-        "A body never trained by the method, G80 (80 cm), enters through the examination and the replayed copy alone: its learned walk goes at 0.695 and 0.701 m/s for 0.701 predicted before any training, 16 robots out of 16 standing, with no hand tuning (R-536). The examination and the replayed copy become the entry rule.",
-        "A blind test: G92E, a body with proportions no known body has (a very long shin), whose copy had contradicted every similarity rule, walks at 0.718 and 0.706 m/s for 0.755 predicted by its examination before any training, 16 robots out of 16 standing, with no tuning (R-548). The entry rule holds beyond similarity.",
-        "The entry rule also holds when the body differs in mass: G80S, our large robot carrying a 1 kg backpack (a mass distribution no known body has), walks at 0.671 and 0.686 m/s for 0.701 predicted before any training, 16 out of 16 standing (R-553).",
-        "The entry rule holds up to a load of 30% of the mass: our large robot with a 2 kg backpack walks at 0.688 and 0.679 m/s for 0.701 predicted before any training, 16 out of 16 standing (R-565).",
+        "A body never trained by the method, G80 (80 cm), enters through the examination and the replayed copy alone: its learned walk holds within 1% the target its reward pays, 0.701 m/s (1.05 times the Froude speed of its size, set before any training), 16 robots out of 16 standing, with no hand tuning (R-536, R-630). The examination and the replayed copy become the entry rule: the copy gives the cadence, not the speed.",
+        "A body beyond any similarity: G92E, a body with proportions no known body has (a very long shin), whose copy had contradicted every similarity rule, walks at 0.718 and 0.706 m/s, 5 and 6.5% below its size's target (0.755), 16 robots out of 16 standing, with no tuning (R-548). The entry rule holds beyond similarity.",
+        "The entry rule also holds when the body differs in mass: G80S, our large robot carrying a 1 kg backpack (a mass distribution no known body has), walks at 0.671 and 0.686 m/s for the 0.701 target (G80's: the backpack does not enter the target), 16 out of 16 standing (R-553).",
+        "The entry rule holds up to a load of 30% of the mass: our large robot with a 2 kg backpack walks at 0.688 and 0.679 m/s for the 0.701 target (the backpack does not enter it), 16 out of 16 standing (R-565).",
         "Our published walking speeds are right, but our robots move forward at a slant, like a crab: their body stays facing the walk, their route veers off by 1 to 7°; in 10 s, the stilt-walker drifts 87 cm sideways, the robot with the 2 kg backpack 68 cm. The reward only pays for progress forward; the side does not enter it. Drift now enters our judges (R-580).",
         "Walking at a slant can be corrected: paying for sideways position makes the stilt-walker walk straight, from 76 and 100 cm of drift in 10 s to 7 and 3 cm, without losing speed or balance. The payment enters our recipe; each published speed will come with its drift (R-581).",
-        "A body from another family, scaled up by 25% without changing its motors, walks at the speed its exam alone predicted (0.89 and 0.90 m/s for 0.88), standing, in the reference's form: our entry rule holds outside the family where it was born (R-586).",
-        "Paying for sideways speed at every instant also straightens the stilt-walker, but costs it 10 to 12% of its speed: it pays for the sway of its step by walking more slowly. Smoothed, it does not always straighten it. It is sideways position that should be paid for (R-592, with R-581)."
+        "A body from another family, scaled up by 25% without changing its motors, holds its size's speed target (0.89 and 0.90 m/s for 0.88), standing, in the reference's form: our entry rule holds outside the family where it was born (R-586).",
+        "Paying for sideways speed at every instant also straightens the stilt-walker, but costs it 10 to 12% of its speed: it pays for the sway of its step by walking more slowly. Smoothed, it does not always straighten it. It is sideways position that should be paid for (R-592, with R-581).",
+        "A new body's speed is not a prediction: it is computed from its size alone (1.05 times its Froude speed; the 1.05 chosen by hand in R-396), then the reward pays it; the replayed copy only gives its cadence. What we measure is that the target is held with no tuning; only the training price is predicted (R-630)."
       ],
       "en_cours": "A new body from another family, predicted beforehand; the cost bank (R-558).",
       "prochaine_attaque": "Measure each body instead of declaring it: a physical exam in the simulator (hip height, fall time, joint speed under load, the torque needed to stand).",
@@ -289,7 +290,8 @@
         "R-580",
         "R-581",
         "R-586",
-        "R-592"
+        "R-592",
+        "R-630"
       ],
       "pistes": [
         {
