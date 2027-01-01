@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2026-12-31 23:21",
- "n_etudes": 296,
+ "calcule": "2027-01-01 05:21",
+ "n_etudes": 297,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -644,6 +644,7 @@
   "h1hand|G11": {
    "etat": "mur",
    "etudes": [
+    "R-631",
     "R-629",
     "R-619"
    ]
@@ -2621,6 +2622,13 @@
    "etat": "mur",
    "resume": "And with a real sensor? We gave our small robot the noise of a cheap rangefinder, 10 mm per reading, instead of the previous day’s ideal sensor. Relearned under that noise, its sight no longer helps it over the 5 mm step: −9, +3 and +3 robots out of 32 against the same run blind. And the run learned with the ideal sensor, placed as is, falls from 27 to 10. Seeing right may be learned from a teacher who sees right: that is next. Three seeds.",
    "reponse": null
+  },
+  "R-631": {
+   "id": "R-631",
+   "date": "2027-01-01",
+   "etat": "mur",
+   "resume": "If the reward paid better for opening, would our humanoid pull the door? We paid it in a straight line rather than a curve, during training only, for 150 million steps: no, the door stays closed. One detail changes the question: under both trainings, it stops at exactly the same angle, 1.2 degrees. It may be the latch, not the reward: that is what we check now. One seed.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3885,7 +3893,8 @@
    "R-626",
    "R-632",
    "R-633",
-   "R-627"
+   "R-627",
+   "R-631"
   ],
   "brut": false
  },

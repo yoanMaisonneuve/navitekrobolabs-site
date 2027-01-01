@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2026-12-31 23:21",
- "n_etudes": 296,
+ "calcule": "2027-01-01 05:21",
+ "n_etudes": 297,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -644,6 +644,7 @@
   "h1hand|G11": {
    "etat": "mur",
    "etudes": [
+    "R-631",
     "R-629",
     "R-619"
    ]
@@ -2621,6 +2622,13 @@
    "etat": "mur",
    "resume": "Et avec un vrai capteur ? Nous avons donné à notre petit robot le bruit d’un télémètre bon marché, 10 mm par mesure, au lieu du capteur idéal de la veille. Réappris sous ce bruit, son regard ne l’aide plus à passer la marche de 5 mm : −9, +3 et +3 robots sur 32 contre la même course aveugle. Et la course apprise avec le capteur idéal, posée telle quelle, tombe de 27 à 10. Voir juste s’apprend avec un maître qui voit juste : c’est la suite. Trois graines.",
    "reponse": null
+  },
+  "R-631": {
+   "id": "R-631",
+   "date": "2027-01-01",
+   "etat": "mur",
+   "resume": "Si la récompense payait mieux l’ouverture, notre humanoïde tirerait-il la porte ? Nous l’avons payée en ligne droite plutôt qu’en courbe, à l’entraînement seulement, 150 millions de pas : non, la porte reste fermée. Un détail change la question : sous les deux entraînements, elle s’arrête exactement au même angle, 1,2 degré. C’est peut-être le loquet, pas la récompense : c’est ce que nous vérifions maintenant. Une graine.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3885,7 +3893,8 @@
    "R-626",
    "R-632",
    "R-633",
-   "R-627"
+   "R-627",
+   "R-631"
   ],
   "brut": false
  },

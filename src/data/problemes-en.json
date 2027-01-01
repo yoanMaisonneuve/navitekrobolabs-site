@@ -1,6 +1,6 @@
 {
   "_note": "The register of Navitek Robolabs' open problems, in English: the translation of src/data/problemes.json (same ids, same fields). The order, the status and the studies are always read from the French file, which is the reference; the English page takes only the texts from here, and shows the French text for any problem or field not translated yet. Keep mis_a_jour equal to the French file's when the translation is brought up to date: if it is older, the English page says so. R-NNN stays as is. The leads (pistes) and recommendations are translated too; each lead's flag (plus_de_la_meme_chose) is copied from the French file, which stays the reference.",
-  "mis_a_jour": "2026-12-31 23:21",
+  "mis_a_jour": "2027-01-01 05:20",
   "statuts": {
     "ouvert": "Nobody here has solved it; we only know where it gets stuck.",
     "attaque": "A study is running on it right now.",
@@ -715,7 +715,8 @@
         "With a frozen method, adding nothing, our N0.8 robot learns to stand in 4 million steps: a new skill reached without a researcher; but 45 of the 49 skills still unknown did not even have a task to try them on (R-612).",
         "With a real budget (150 million steps), our frozen method does not yet open HumanoidBench's door: at best 321.6 and 342.1 points for a pass mark of 600; the best published baseline, 180, is measured at 2 million steps; two seeds (R-619).",
         "On seven public HumanoidBench tasks, our frozen method, one seed of 16 million steps each, passes none. On the package task its score still beats the best published one from 2 million steps on (the published one: at 5.7 million), far from the success threshold; on two others it stays below the best published score, even with two to three times more steps (R-625).",
-        "On HumanoidBench's door, our method plateaus because the robot pushes a door that opens toward it: broken down term by term over 128 trials, the opening reward stays at 0 out of 450; it pays q|q|, with zero slope while the door is closed, while the passage term pulls the robot forward; two seeds (R-629)."
+        "On HumanoidBench's door, our method plateaus because the robot pushes a door that opens toward it: broken down term by term over 128 trials, the opening reward stays at 0 out of 450; it pays q|q|, with zero slope while the door is closed, while the passage term pulls the robot forward; two seeds (R-629).",
+        "Paying the door's opening linearly, during training only, does not make it open: in 150 million steps it stays closed and the score does not beat the original reward's (316.9 against 321.6); one seed. It stops at the same angle under both trainings: a latch stop is to be checked (R-631)."
       ],
       "en_cours": "An arm setpoint that holds the box differently, against the advance while carrying; judge under noslip too.",
       "prochaine_attaque": "The whole chain (pick up, carry, set down, let go), letting go by a rule triggered by the set-down; pushing with the arms, up to a spot; the same blocks on N0.1 (R-461); for H1, a push rather than a throw: progress paid only while the box slides slowly (R-465); for N0.1, pushing a light box with the arms, feet forbidden (R-467); for H1, paying for a straight cart (its yaw) and a centred push (R-469); for N0.1, not leaning is acquired (R-483), and pushing while staying upright to the end on a cart that brakes (R-494); stopping at a spot is not learned by resuming from the push (R-498): composition, a receiving policy learned from its pushing that takes over; both hands and a push that does not lift remain: pay for them over the whole movement, or a cart with handles within its reach (R-483); for N0.8, the told mass makes one policy the specialist of both ends (R-485): from 5 to 50 g, distil two policies that read the mass into one (R-488), then estimate it instead of telling it; and hold the box flat (R-479, R-485).",
@@ -785,7 +786,8 @@
         "R-612",
         "R-619",
         "R-625",
-        "R-629"
+        "R-629",
+        "R-631"
       ],
       "pistes": [
         {
