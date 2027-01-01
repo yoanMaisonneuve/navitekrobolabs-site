@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2027-01-01 09:32",
- "n_etudes": 303,
+ "calcule": "2027-01-01 15:34",
+ "n_etudes": 304,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -648,6 +648,7 @@
   "h1hand|G11": {
    "etat": "mur",
    "etudes": [
+    "R-639",
     "R-628",
     "R-631",
     "R-629",
@@ -2676,6 +2677,13 @@
    "etat": "score",
    "resume": "Our simulated humanoid can slow down on command, but always about one step late, a quarter of a second. What if we announced the wanted speed a quarter of a second earlier? With nothing relearned, the gap to the command drops from 0.22 to 0.14 m/s; out of four policies that learned nothing, all go under 0.15. Learning with the announcement, 40 million more steps on three seeds, adds nothing: the lag is a reaction time. So it is the planner’s job to announce each gesture one step ahead, and it is free.",
    "reponse": "oui"
+  },
+  "R-639": {
+   "id": "R-639",
+   "date": "2027-01-01",
+   "etat": "mur",
+   "resume": "What if the door were already ajar at the start: would our humanoid learn to pull it? We set it at 17 degrees, the robot moved back, in half of the training worlds, for 150 million steps: no. It walks into the door and shuts it, in about a second, in 27 starts out of 32, then pushes against it. The reward pays every step forward; pulling a door that opens toward you means stepping back first. The wall was not the start: it is the reward. One seed.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3955,7 +3963,8 @@
    "R-628",
    "R-634",
    "R-636",
-   "R-637"
+   "R-637",
+   "R-639"
   ],
   "brut": false
  },

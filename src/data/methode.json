@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2027-01-01 09:32",
- "n_etudes": 303,
+ "calcule": "2027-01-01 15:34",
+ "n_etudes": 304,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -648,6 +648,7 @@
   "h1hand|G11": {
    "etat": "mur",
    "etudes": [
+    "R-639",
     "R-628",
     "R-631",
     "R-629",
@@ -2676,6 +2677,13 @@
    "etat": "score",
    "resume": "Notre humanoïde simulé sait ralentir sur ordre, mais toujours avec environ un pas de retard, un quart de seconde. Et si on lui annonçait la vitesse voulue un quart de seconde plus tôt ? Sans rien réapprendre, l’écart à la consigne tombe de 0,22 à 0,14 m/s ; sur quatre politiques qui n’ont rien appris, toutes passent sous 0,15. L’apprendre avec l’annonce, 40 millions de pas de plus sur trois graines, n’ajoute rien : le retard est un temps de réaction. C’est donc au planificateur d’annoncer chaque geste un pas d’avance, et c’est gratuit.",
    "reponse": "oui"
+  },
+  "R-639": {
+   "id": "R-639",
+   "date": "2027-01-01",
+   "etat": "mur",
+   "resume": "Et si la porte était déjà entrouverte au départ, notre humanoïde apprendrait-il à la tirer ? Nous l’avons posée à 17 degrés, le robot reculé, dans la moitié des mondes d’entraînement, 150 millions de pas : non. Il marche dans le battant et la referme, en une seconde, dans 27 départs sur 32, puis pousse contre elle. La récompense paie chaque pas vers l’avant ; tirer une porte qui s’ouvre vers soi demande de reculer d’abord. Le mur n’était pas le départ : c’est la récompense. Une graine.",
+   "reponse": null
   }
  },
  "routes": [
@@ -3955,7 +3963,8 @@
    "R-628",
    "R-634",
    "R-636",
-   "R-637"
+   "R-637",
+   "R-639"
   ],
   "brut": false
  },

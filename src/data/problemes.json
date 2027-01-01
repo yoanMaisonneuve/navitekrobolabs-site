@@ -1,6 +1,6 @@
 {
   "_note": "Le registre des problèmes ouverts de Navitek Robolabs, sur le modèle des problèmes du millénaire : un énoncé, pourquoi il compte, son statut, ce qu'on sait. Demandé par le fondateur le 25.12.2026 à 08:04. Ordonné par importance : ce que chaque problème bloque sur le chemin d'un humanoïde qu'on imprime et qui marche pour de vrai. Tout ce qui est mesuré l'est en simulation, sauf mention contraire. Le site le recopie dans src/data/problemes.json ; les pistes viennent d'un agent de recherche, relues par la session. Les pistes (43, dont 33 divergentes) : un agent de recherche, le 25.12 à 08:25 ; deux corrections de l'agent vérifiées et reportées (P6, P7).",
-  "mis_a_jour": "2027-01-01 09:31",
+  "mis_a_jour": "2027-01-01 15:28",
   "statuts": {
     "ouvert": "Personne chez nous ne l'a résolu ; on sait seulement où il bloque.",
     "attaque": "Une étude tourne en ce moment dessus.",
@@ -733,7 +733,8 @@
         "Payer l'ouverture de la porte linéairement, à l'entraînement seulement, ne la fait pas ouvrir : en 150 millions de pas, elle reste fermée et le score ne dépasse pas celui de la récompense d'origine (316,9 contre 321,6) ; une graine. Ce qui la tient fermée, c'est le corps du robot que la récompense pousse dans le battant, pas le loquet (R-631, R-638).",
         "Ce qui arrête la porte, mesuré sans politique : le loquet ne la bloque qu'avant l'arrivée du robot (le bruit de départ la jette contre le pêne) ; ensuite, la poignée baissée, c'est le corps du robot qui la tient fermée, à 488 N en moyenne. Pour ouvrir : tenir la poignée baissée, sortir le corps du battant, tirer, puis avancer (R-638).",
         "La tâche de la fenêtre entre au banc : son outil explosait numériquement, un seul réglage du simulateur (l'intégrateur) le stabilise sans changer la tâche ; notre méthode figée y fait 31 points en 16 millions de pas, pour un seuil de 650 ; une graine (R-628).",
-        "Recevoir un ballon en vol, sur notre grand humanoïde sans mains, pour la première fois : 39 points en 20 millions de pas, pour un seuil de 1 200 ; au même budget, 36 contre 28 pour la version à mains : la tâche reste hors de portée des deux corps ; une graine (R-634)."
+        "Recevoir un ballon en vol, sur notre grand humanoïde sans mains, pour la première fois : 39 points en 20 millions de pas, pour un seuil de 1 200 ; au même budget, 36 contre 28 pour la version à mains : la tâche reste hors de portée des deux corps ; une graine (R-634).",
+        "Poser la porte entrouverte au départ de l'entraînement, le robot reculé, ne lui apprend pas à la tirer : en 150 millions de pas, il la referme en une seconde dans 27 départs sur 32 et pousse contre elle ; aux départs de la tâche, elle reste fermée (0 point sur 450). Le passage paie chaque pas vers la porte, et la tirer demande de reculer : notre lecture, non une mesure, est que le mur est la récompense, pas le départ ; une graine (R-639)."
       ],
       "en_cours": "Une consigne des bras qui tient la boîte autrement, contre l'avance en portant ; juger aussi sous noslip.",
       "prochaine_attaque": "La chaîne entière (ramasser, porter, poser, lâcher), le lâcher par une règle déclenchée par la pose ; pousser avec les bras, jusqu'à une place ; les mêmes blocs sur N0.1 (R-461) ; pour H1, une poussée plutôt qu'un lancer : l'avance payée seulement quand la boîte glisse lentement (R-465) ; pour N0.1, pousser avec les bras une boîte légère, le pied interdit (R-467) ; pour H1, le chariot droit payé (son lacet) et une poussée centrée (R-469) ; pour N0.1, l'appui est acquis (R-483), et la poussée debout jusqu'au bout sur un chariot qui freine (R-494) ; s'arrêter à une place ne s'apprend pas en reprise de la poussée (R-498) : la composition, une réception apprise depuis sa poussée qui prend la main ; les deux mains et une poussée qui ne soulève pas restent : les payer sur tout le geste, ou un chariot à poignées à sa portée (R-483) ; pour N0.8, la masse dite fait la spécialiste des deux bouts (R-485) : de 5 à 50 g, distiller deux politiques qui lisent la masse dans une seule (R-488), puis l'estimer au lieu de la dire ; et tenir la boîte à plat (R-479, R-485).",
@@ -807,7 +808,8 @@
         "R-631",
         "R-638",
         "R-628",
-        "R-634"
+        "R-634",
+        "R-639"
       ],
       "pistes": [
         {
