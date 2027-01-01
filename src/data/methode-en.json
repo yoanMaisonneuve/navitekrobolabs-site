@@ -2690,7 +2690,7 @@
    "id": "R-641",
    "date": "2027-01-01",
    "etat": "mur",
-   "resume": "Noise, or blur? Averaging three floor readings had not given our small robot back the advantage of seeing a step (R-636). We kept the same noise, 5.8 mm, without the average: the advantage does not come back either, −1, −1 and −6 robots out of 32 against the same blind robot, after 80 million steps. It was not the blur: under this noise, it does not learn to see the step. Yet the robot that learned to see with a near-perfect sensor keeps part of its lead under the same noise: 24 and 25 standing, against 20 and 23 for its blind twin (two seeds). The noise stops the robot from learning to see more than from seeing. Three seeds, to be confirmed.",
+   "resume": "Noise, or blur? Averaging three floor readings had not given our small robot back the advantage of seeing a step (R-636). We kept the same noise, 5.8 mm, without the average: the advantage does not come back either, −1, −1 and −6 robots out of 32 against the same blind robot, after 80 million steps. The blur was not necessary: under this noise, it does not learn to see the step. Yet the robot that learned to see with a near-perfect sensor keeps part of its lead under the same noise: 24 and 25 standing (two seeds). Our reading of two measurements, to be tested: the noise may stop the robot from learning to see more than from seeing. Three seeds, to be confirmed.",
    "reponse": null
   }
  },
