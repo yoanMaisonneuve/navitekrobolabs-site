@@ -2638,9 +2638,14 @@
       "src": "d7c3bca380"
     },
     "R-631": {
-      "fr": "Si la récompense payait mieux l'ouverture, notre humanoïde tirerait-il la porte ? Nous l'avons payée en ligne droite plutôt qu'en courbe, à l'entraînement seulement, 150 millions de pas : non, la porte reste fermée. Un détail change la question : sous les deux entraînements, elle s'arrête exactement au même angle, 1,2 degré. C'est peut-être le loquet, pas la récompense : c'est ce que nous vérifions maintenant. Une graine.",
-      "en": "If the reward paid better for opening, would our humanoid pull the door? We paid it in a straight line rather than a curve, during training only, for 150 million steps: no, the door stays closed. One detail changes the question: under both trainings, it stops at exactly the same angle, 1.2 degrees. It may be the latch, not the reward: that is what we check now. One seed.",
+      "fr": "Si la récompense payait mieux l'ouverture, notre humanoïde tirerait-il la porte ? Nous l'avons payée en ligne droite plutôt qu'en courbe, à l'entraînement seulement, 150 millions de pas : non, la porte reste fermée. Nous avions soupçonné le loquet ; la mesure dit autre chose : c'est le corps du robot, poussé dans le battant par la récompense, qui la tient fermée. Une graine.",
+      "en": "If the reward paid better for opening, would our humanoid pull the door? We paid it in a straight line rather than a curve, during training only, for 150 million steps: no, the door stays closed. We suspected the latch; the measurement says otherwise: it is the robot's body, pushed into the door leaf by the reward, that holds it closed. One seed.",
       "src": "73bdb35183"
+    },
+    "R-638": {
+      "fr": "Qu'est-ce qui arrête vraiment la porte ? Mesuré sans aucun robot qui apprend : le loquet ne la bloque qu'au tout début, quand la scène la pose de travers. Ensuite, la poignée baissée, c'est le corps de notre humanoïde qui la tient fermée, appuyé de près de 500 newtons. Pour ouvrir, il faudrait tenir la poignée, reculer, tirer, puis passer : exactement ce que sa récompense ne lui apprend pas.",
+      "en": "What really stops the door? Measured with no learning robot at all: the latch blocks it only at the very start, when the scene sets it slightly off. Afterwards, handle down, it is our humanoid's body that holds it closed, leaning with nearly 500 newtons. To open, it would have to hold the handle, step back, pull, then pass: exactly what its reward does not teach it.",
+      "src": "7260b3820f"
     }
   }
 }

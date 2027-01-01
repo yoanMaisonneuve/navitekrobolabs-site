@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2027-01-01 05:21",
- "n_etudes": 297,
+ "calcule": "2027-01-01 05:38",
+ "n_etudes": 298,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2627,7 +2627,14 @@
    "id": "R-631",
    "date": "2027-01-01",
    "etat": "mur",
-   "resume": "If the reward paid better for opening, would our humanoid pull the door? We paid it in a straight line rather than a curve, during training only, for 150 million steps: no, the door stays closed. One detail changes the question: under both trainings, it stops at exactly the same angle, 1.2 degrees. It may be the latch, not the reward: that is what we check now. One seed.",
+   "resume": "If the reward paid better for opening, would our humanoid pull the door? We paid it in a straight line rather than a curve, during training only, for 150 million steps: no, the door stays closed. We suspected the latch; the measurement says otherwise: it is the robot’s body, pushed into the door leaf by the reward, that holds it closed. One seed.",
+   "reponse": null
+  },
+  "R-638": {
+   "id": "R-638",
+   "date": "2027-01-01",
+   "etat": "sans_objet",
+   "resume": "What really stops the door? Measured with no learning robot at all: the latch blocks it only at the very start, when the scene sets it slightly off. Afterwards, handle down, it is our humanoid’s body that holds it closed, leaning with nearly 500 newtons. To open, it would have to hold the handle, step back, pull, then pass: exactly what its reward does not teach it.",
    "reponse": null
   }
  },
@@ -3894,7 +3901,8 @@
    "R-632",
    "R-633",
    "R-627",
-   "R-631"
+   "R-631",
+   "R-638"
   ],
   "brut": false
  },

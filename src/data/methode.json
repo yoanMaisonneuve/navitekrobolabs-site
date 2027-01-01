@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2027-01-01 05:21",
- "n_etudes": 297,
+ "calcule": "2027-01-01 05:38",
+ "n_etudes": 298,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -2627,7 +2627,14 @@
    "id": "R-631",
    "date": "2027-01-01",
    "etat": "mur",
-   "resume": "Si la récompense payait mieux l’ouverture, notre humanoïde tirerait-il la porte ? Nous l’avons payée en ligne droite plutôt qu’en courbe, à l’entraînement seulement, 150 millions de pas : non, la porte reste fermée. Un détail change la question : sous les deux entraînements, elle s’arrête exactement au même angle, 1,2 degré. C’est peut-être le loquet, pas la récompense : c’est ce que nous vérifions maintenant. Une graine.",
+   "resume": "Si la récompense payait mieux l’ouverture, notre humanoïde tirerait-il la porte ? Nous l’avons payée en ligne droite plutôt qu’en courbe, à l’entraînement seulement, 150 millions de pas : non, la porte reste fermée. Nous avions soupçonné le loquet ; la mesure dit autre chose : c’est le corps du robot, poussé dans le battant par la récompense, qui la tient fermée. Une graine.",
+   "reponse": null
+  },
+  "R-638": {
+   "id": "R-638",
+   "date": "2027-01-01",
+   "etat": "sans_objet",
+   "resume": "Qu’est-ce qui arrête vraiment la porte ? Mesuré sans aucun robot qui apprend : le loquet ne la bloque qu’au tout début, quand la scène la pose de travers. Ensuite, la poignée baissée, c’est le corps de notre humanoïde qui la tient fermée, appuyé de près de 500 newtons. Pour ouvrir, il faudrait tenir la poignée, reculer, tirer, puis passer : exactement ce que sa récompense ne lui apprend pas.",
    "reponse": null
   }
  },
@@ -3894,7 +3901,8 @@
    "R-632",
    "R-633",
    "R-627",
-   "R-631"
+   "R-631",
+   "R-638"
   ],
   "brut": false
  },
