@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "en",
- "calcule": "2027-01-01 16:26",
- "n_etudes": 305,
+ "calcule": "2027-01-01 22:40",
+ "n_etudes": 308,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -221,6 +221,8 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-643",
+    "R-642",
     "R-641",
     "R-636",
     "R-627",
@@ -2692,6 +2694,29 @@
    "etat": "mur",
    "resume": "Noise, or blur? Averaging three floor readings had not given our small robot back the advantage of seeing a step (R-636). We kept the same noise, 5.8 mm, without the average: the advantage does not come back either, −1, −1 and −6 robots out of 32 against the same blind robot, after 80 million steps. The blur was not necessary: under this noise, it does not learn to see the step. Yet the robot that learned to see with a near-perfect sensor keeps part of its lead under the same noise: 24 and 25 standing (two seeds). Our reading of two measurements, to be tested: the noise may stop the robot from learning to see more than from seeing. Three seeds, to be confirmed.",
    "reponse": null
+  },
+  "R-642": {
+   "id": "R-642",
+   "date": "2027-01-01",
+   "etat": "ouverte",
+   "resume": "B, à n = 2, à finir : Lm(5,774) +3,5 et +0,5 (624002 : L +2 puis −1 aux deux tirages); SIGMA_GARDE 3 mm; σ* 7,15 et 7 mm; RHO −0,976 et −0,994; DG_MED 2 (jusqu’à 8); PH 13 et 2",
+   "reponse": null,
+   "brut": true
+  },
+  "R-644": {
+   "id": "R-644",
+   "date": "2027-01-01",
+   "etat": "ouverte",
+   "resume": "One servo or two for a three-finger tendon-driven hand? We fixed the rule before measuring, then tried a full can, a pen, a ball and other objects, nine placements per case. In simulation, two servos hold the full can (9 out of 9, 0 with one); a single-tendon finger does not yet pinch thin objects: 0 N on the 10 mm block, although the tendon pulls at 35 N, the fingers curling all the way to their stops. Five predictions out of seven came true (Brier 0.117); the two-servo grip holds 6.5 N on a 30 mm object. The reviewer reran the calculation and got the same numbers.",
+   "reponse": null
+  },
+  "R-643": {
+   "id": "R-643",
+   "date": "2027-01-01",
+   "etat": "ouverte",
+   "resume": "B, à n = 2, à finir : SIGMA_GARDE4 4 mm (L4 à 4 mm : +5,25 et +3,0, au seuil exact); SG_CHAQUE 3 mm (LMIN de 624002 : +3 à 1, 2 et 3 mm); SIGMA_GARDE_NEUF 4 mm; DE_BAS 3, DE_HAUT 4,5; L4(624002, 5,774) +1,25; C1 28, C2 26",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -3977,7 +4002,10 @@
    "R-636",
    "R-637",
    "R-639",
-   "R-641"
+   "R-641",
+   "R-642",
+   "R-644",
+   "R-643"
   ],
   "brut": false
  },

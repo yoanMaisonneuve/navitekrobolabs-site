@@ -1,8 +1,8 @@
 {
  "_note": "Écrit par le script methode_publique (dossier scripts du site) depuis la carte du harnais ; ne pas modifier à la main.",
  "langue": "fr",
- "calcule": "2027-01-01 16:26",
- "n_etudes": 305,
+ "calcule": "2027-01-01 22:40",
+ "n_etudes": 308,
  "cases_possibles": 81,
  "compte": {
   "score": 11,
@@ -221,6 +221,8 @@
   "N0.1|G02": {
    "etat": "acquis",
    "etudes": [
+    "R-643",
+    "R-642",
     "R-641",
     "R-636",
     "R-627",
@@ -2692,6 +2694,29 @@
    "etat": "mur",
    "resume": "Le bruit, ou le flou ? Moyenner trois mesures du sol n’avait pas rendu à notre petit robot l’avantage de voir une marche (R-636). Nous avons gardé le même bruit, 5,8 mm, sans la moyenne : l’avantage ne revient pas non plus, −1, −1 et −6 robots sur 32 contre le même robot aveugle, après 80 millions de pas. Le flou n’était pas nécessaire : sous ce bruit, il n’apprend pas à voir la marche. Pourtant, le robot qui a appris à voir avec un capteur presque parfait garde sous ce même bruit une partie de son avance : 24 et 25 debout (deux graines). Notre lecture de deux mesures, à tester : le bruit empêcherait d’apprendre à voir plus que de voir. Trois graines, à confirmer.",
    "reponse": null
+  },
+  "R-642": {
+   "id": "R-642",
+   "date": "2027-01-01",
+   "etat": "ouverte",
+   "resume": "B, à n = 2, à finir : Lm(5,774) +3,5 et +0,5 (624002 : L +2 puis −1 aux deux tirages); SIGMA_GARDE 3 mm; σ* 7,15 et 7 mm; RHO −0,976 et −0,994; DG_MED 2 (jusqu’à 8); PH 13 et 2",
+   "reponse": null,
+   "brut": true
+  },
+  "R-644": {
+   "id": "R-644",
+   "date": "2027-01-01",
+   "etat": "ouverte",
+   "resume": "Un ou deux servos pour une main à trois doigts à tendons ? Nous avons fixé la règle avant de mesurer, puis essayé une canette pleine, un stylo, une balle et d’autres objets, neuf placements par cas. En simulation, deux servos tiennent la canette pleine (9 sur 9, 0 avec un) ; un doigt à un tendon ne pince pas encore les objets fins : 0 N sur le bloc de 10 mm, alors que le tendon tire à 35 N, les doigts s’enroulant jusqu’en butée. Cinq prédictions sur sept se sont réalisées (Brier 0,117) ; la pince à deux servos tient 6,5 N sur un objet de 30 mm. Le relecteur a refait le calcul à l’identique.",
+   "reponse": null
+  },
+  "R-643": {
+   "id": "R-643",
+   "date": "2027-01-01",
+   "etat": "ouverte",
+   "resume": "B, à n = 2, à finir : SIGMA_GARDE4 4 mm (L4 à 4 mm : +5,25 et +3,0, au seuil exact); SG_CHAQUE 3 mm (LMIN de 624002 : +3 à 1, 2 et 3 mm); SIGMA_GARDE_NEUF 4 mm; DE_BAS 3, DE_HAUT 4,5; L4(624002, 5,774) +1,25; C1 28, C2 26",
+   "reponse": null,
+   "brut": true
   }
  },
  "routes": [
@@ -3977,7 +4002,10 @@
    "R-636",
    "R-637",
    "R-639",
-   "R-641"
+   "R-641",
+   "R-642",
+   "R-644",
+   "R-643"
   ],
   "brut": false
  },
